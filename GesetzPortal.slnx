@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GesetzPortal.Ai/GesetzPortal.Ai.csproj" />
+    <Project Path="src/GesetzPortal.Core/GesetzPortal.Core.csproj" />
+    <Project Path="src/GesetzPortal.Importer/GesetzPortal.Importer.csproj" />
+    <Project Path="src/GesetzPortal.Infrastructure/GesetzPortal.Infrastructure.csproj" />
+    <Project Path="src/GesetzPortal.Web/GesetzPortal.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GesetzPortal.Tests/GesetzPortal.Tests.csproj" />
+  </Folder>
+</Solution>

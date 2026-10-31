@@ -1,0 +1,20 @@
+# База данных для GesetzPortal: PostgreSQL 17 с расширением pgvector
+# Запуск:   docker compose up -d
+# Остановка: docker compose down   (данные сохраняются в томе pgdata)
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: gesetzportal-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: gesetzportal
+      POSTGRES_USER: gesetzportal
+      POSTGRES_PASSWORD: dev_password_change_me
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
