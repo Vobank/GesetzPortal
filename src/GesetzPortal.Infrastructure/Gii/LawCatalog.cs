@@ -1,0 +1,82 @@
+using GesetzPortal.Core.Laws;
+
+namespace GesetzPortal.Infrastructure.Gii;
+
+/// <summary>
+/// Справочник законов: какие входят в проверенное ядро для консультаций и к какой отрасли
+/// относятся. Адреса (slug) сверены с gesetze-im-internet.de.
+/// </summary>
+public static class LawCatalog
+{
+    /// <summary>Ядро первой волны: законы, по которым консультация тестируется в первую очередь.</summary>
+    public static readonly IReadOnlyList<string> ConsultationCore =
+    [
+        "gg",            // Grundgesetz
+        "bgb",           // Bürgerliches Gesetzbuch
+        "stgb",          // Strafgesetzbuch
+        "zpo",           // Zivilprozessordnung
+        "stpo",          // Strafprozessordnung
+        "hgb",           // Handelsgesetzbuch
+        "aufenthg_2004", // Aufenthaltsgesetz
+        "asylvfg_1992",  // Asylgesetz
+        "stag",          // Staatsangehörigkeitsgesetz
+        "sgb_2",         // SGB II — Bürgergeld
+        "sgb_12",        // SGB XII — Sozialhilfe
+        "kschg",         // Kündigungsschutzgesetz
+        "burlg",         // Bundesurlaubsgesetz
+        "tzbfg",         // Teilzeit- und Befristungsgesetz
+        "estg",          // Einkommensteuergesetz
+        "vwvfg",         // Verwaltungsverfahrensgesetz
+        "vwgo",          // Verwaltungsgerichtsordnung
+    ];
+
+    private static readonly HashSet<string> CoreSet = new(ConsultationCore, StringComparer.OrdinalIgnoreCase);
+
+    private static readonly Dictionary<string, LegalArea> AreaByAbbreviation = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["GG"] = LegalArea.Constitutional,
+        ["BVerfGG"] = LegalArea.Constitutional,
+        ["BGB"] = LegalArea.Civil,
+        ["EGBGB"] = LegalArea.Civil,
+        ["WEG"] = LegalArea.Civil,
+        ["HGB"] = LegalArea.Commercial,
+        ["GmbHG"] = LegalArea.Commercial,
+        ["AktG"] = LegalArea.Commercial,
+        ["KSchG"] = LegalArea.Labour,
+        ["BUrlG"] = LegalArea.Labour,
+        ["TzBfG"] = LegalArea.Labour,
+        ["ArbZG"] = LegalArea.Labour,
+        ["BetrVG"] = LegalArea.Labour,
+        ["MiLoG"] = LegalArea.Labour,
+        ["StGB"] = LegalArea.Criminal,
+        ["BtMG"] = LegalArea.Criminal,
+        ["VwVfG"] = LegalArea.Administrative,
+        ["AufenthG"] = LegalArea.Migration,
+        ["AsylG"] = LegalArea.Migration,
+        ["StAG"] = LegalArea.Migration,
+        ["FreizügG/EU"] = LegalArea.Migration,
+        ["SGB 1"] = LegalArea.Social,
+        ["SGB 2"] = LegalArea.Social,
+        ["SGB 3"] = LegalArea.Social,
+        ["SGB 5"] = LegalArea.Social,
+        ["SGB 6"] = LegalArea.Social,
+        ["SGB 10"] = LegalArea.Social,
+        ["SGB 12"] = LegalArea.Social,
+        ["BEEG"] = LegalArea.Social,
+        ["BKGG"] = LegalArea.Social,
+        ["EStG"] = LegalArea.Tax,
+        ["AO"] = LegalArea.Tax,
+        ["UStG"] = LegalArea.Tax,
+        ["ZPO"] = LegalArea.Procedure,
+        ["StPO"] = LegalArea.Procedure,
+        ["VwGO"] = LegalArea.Procedure,
+        ["SGG"] = LegalArea.Procedure,
+        ["ArbGG"] = LegalArea.Procedure,
+        ["FamFG"] = LegalArea.Procedure,
+    };
+
+    public static bool IsConsultationCore(string slug) => CoreSet.Contains(slug);
+
+    public static LegalArea AreaFor(string abbreviation) =>
+        AreaByAbbreviation.GetValueOrDefault(abbreviation.Trim(), LegalArea.Unclassified);
+}

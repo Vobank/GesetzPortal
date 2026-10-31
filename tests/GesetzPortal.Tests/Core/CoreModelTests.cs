@@ -10,15 +10,19 @@ public class CitationTests
 
     [Fact]
     public void Formats_citation_with_subsection() =>
-        Assert.Equal("§ 535 Abs. 1 BGB", Citation.For(Bgb, P535, 1).ToString());
+        Assert.Equal("§ 535 Abs. 1 BGB", Citation.For(Bgb, P535, "1").ToString());
 
     [Fact]
     public void Formats_citation_without_subsection() =>
         Assert.Equal("§ 535 BGB", Citation.For(Bgb, P535).ToString());
 
     [Fact]
+    public void Formats_citation_with_lettered_subsection() =>
+        Assert.Equal("§ 573 Abs. 2a BGB", new Citation("BGB", "§ 573", "2a").ToString());
+
+    [Fact]
     public void Builds_site_path_with_subsection_anchor() =>
-        Assert.Equal("gesetze/bgb/535#abs-2", Citation.PathFor(Bgb, P535, 2));
+        Assert.Equal("gesetze/bgb/535#abs-2", Citation.PathFor(Bgb, P535, "2"));
 }
 
 public class NormVersionTests

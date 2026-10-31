@@ -11,8 +11,11 @@ public sealed class Subsection
     public int NormVersionId { get; set; }
     public NormVersion NormVersion { get; set; } = null!;
 
-    /// <summary>Номер абзаца: 1 для "(1)". null — у нормы нет нумерованных абзацев.</summary>
-    public int? Number { get; set; }
+    /// <summary>
+    /// Номер абзаца: "1" для "(1)", "1a" для "(1a)". Строка, потому что вставленные
+    /// абзацы с буквами в немецких законах обычны. null — у нормы нет нумерованных абзацев.
+    /// </summary>
+    public string? Number { get; set; }
 
     /// <summary>Порядок внутри редакции.</summary>
     public int Order { get; set; }

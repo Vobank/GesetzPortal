@@ -1,0 +1,34 @@
+namespace GesetzPortal.Importer;
+
+public enum ImportMode
+{
+    /// <summary>Только ядро для консультаций (~17 законов, несколько минут). Для разработки.</summary>
+    Core,
+    /// <summary>Все законы с gesetze-im-internet.de (~6500, несколько часов при первом запуске).</summary>
+    All,
+    /// <summary>Только законы из <see cref="ImportOptions.Laws"/>.</summary>
+    List,
+}
+
+/// <summary>Настройки из секции "Import" в appsettings.json.</summary>
+public sealed class ImportOptions
+{
+    public const string Section = "Import";
+
+    public ImportMode Mode { get; set; } = ImportMode.Core;
+
+    /// <summary>Адреса законов (slug) для режима List; в режиме Core добавляются к ядру.</summary>
+    public string[] Laws { get; set; } = [];
+
+    /// <summary>Запустить импорт сразу при старте.</summary>
+    public bool RunOnStartup { get; set; } = true;
+
+    /// <summary>Завершить программу после одного прогона (удобно для ручного запуска).</summary>
+    public bool ExitAfterRun { get; set; }
+
+    /// <summary>Время ежедневного обновления по Берлину.</summary>
+    public TimeSpan DailyAt { get; set; } = new(4, 0, 0);
+
+    /// <summary>Пауза между законами, чтобы не перегружать сайт-источник.</summary>
+    public int DelayBetweenLawsMs { get; set; } = 300;
+}

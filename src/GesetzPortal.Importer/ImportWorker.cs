@@ -1,0 +1,148 @@
+using System.Diagnostics;
+using GesetzPortal.Infrastructure.Gii;
+using GesetzPortal.Infrastructure.Import;
+using GesetzPortal.Infrastructure.Persistence;
+using Microsoft.Extensions.Options;
+
+namespace GesetzPortal.Importer;
+
+/// <summary>
+/// Фоновый сервис: импортирует законы при старте, а затем каждый день в заданное время.
+/// Ошибка в одном законе не останавливает весь прогон.
+/// </summary>
+public sealed class ImportWorker(
+    IServiceScopeFactory scopes,
+    GiiClient gii,
+    IOptions<ImportOptions> options,
+    TimeProvider time,
+    IHostApplicationLifetime lifetime,
+    ILogger<ImportWorker> logger) : BackgroundService
+{
+    private static readonly TimeZoneInfo Berlin = TimeZoneInfo.FindSystemTimeZoneById("Europe/Berlin");
+
+    protected override async Task ExecuteAsync(CancellationToken ct)
+    {
+        var o = options.Value;
+
+        if (!await CanConnectAsync(ct))
+        {
+            logger.LogCritical("Нет подключения к базе данных. Запущен ли Docker и применены ли миграции (db-migrate.ps1)?");
+            lifetime.StopApplication();
+            return;
+        }
+
+        if (o.RunOnStartup) await RunOnceAsync(o, ct);
+
+        if (o.ExitAfterRun)
+        {
+            lifetime.StopApplication();
+            return;
+        }
+
+        while (!ct.IsCancellationRequested)
+        {
+            var delay = DelayUntilNextRun(o.DailyAt);
+            logger.LogInformation("Следующее обновление через {Hours:F1} ч", delay.TotalHours);
+            await Task.Delay(delay, time, ct);
+            await RunOnceAsync(o, ct);
+        }
+    }
+
+    private async Task RunOnceAsync(ImportOptions o, CancellationToken ct)
+    {
+        var stopwatch = Stopwatch.StartNew();
+        var slugs = await SelectLawsAsync(o, ct);
+        logger.LogInformation("Импорт начат: режим {Mode}, законов {Count}", o.Mode, slugs.Count);
+
+        var counts = new Dictionary<LawImportStatus, int>();
+        var failed = new List<string>();
+
+        for (var i = 0; i < slugs.Count; i++)
+        {
+            ct.ThrowIfCancellationRequested();
+            var slug = slugs[i];
+            try
+            {
+                using var scope = scopes.CreateScope();
+                var importer = scope.ServiceProvider.GetRequiredService<LawImporter>();
+                var result = await importer.ImportAsync(slug, ct);
+                counts[result.Status] = counts.GetValueOrDefault(result.Status) + 1;
+
+                if (result.Status == LawImportStatus.NotFound)
+                    logger.LogWarning("Закон '{Slug}' не найден на gesetze-im-internet.de", slug);
+
+                // Ссылки внутри закона и на уже загруженные законы
+                if (result.Status is LawImportStatus.Created or LawImportStatus.Updated && result.LawId is { } lawId)
+                    await scope.ServiceProvider.GetRequiredService<ReferenceResolver>().ResolveAsync(lawId, ct);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                failed.Add(slug);
+                logger.LogError(ex, "Ошибка импорта закона '{Slug}'", slug);
+            }
+
+            if ((i + 1) % 100 == 0)
+                logger.LogInformation("Прогресс: {Done} из {Total}", i + 1, slugs.Count);
+
+            if (o.DelayBetweenLawsMs > 0 && i + 1 < slugs.Count)
+                await Task.Delay(o.DelayBetweenLawsMs, ct);
+        }
+
+        // Финальный проход: ссылки на законы, которые загрузились позже ссылающихся
+        using (var scope = scopes.CreateScope())
+            await scope.ServiceProvider.GetRequiredService<ReferenceResolver>().ResolveAsync(null, ct);
+
+        logger.LogInformation(
+            "Импорт завершён за {Minutes:F1} мин. Новых: {Created}, обновлено: {Updated}, без изменений: {Unchanged}, не найдено: {NotFound}, ошибок: {Failed}",
+            stopwatch.Elapsed.TotalMinutes,
+            counts.GetValueOrDefault(LawImportStatus.Created),
+            counts.GetValueOrDefault(LawImportStatus.Updated),
+            counts.GetValueOrDefault(LawImportStatus.Unchanged),
+            counts.GetValueOrDefault(LawImportStatus.NotFound),
+            failed.Count);
+
+        if (failed.Count > 0)
+            logger.LogWarning("Законы с ошибками: {Slugs}", string.Join(", ", failed));
+    }
+
+    private async Task<IReadOnlyList<string>> SelectLawsAsync(ImportOptions o, CancellationToken ct)
+    {
+        IEnumerable<string> slugs = o.Mode switch
+        {
+            ImportMode.All => (await gii.GetTableOfContentsAsync(ct)).Select(e => e.Slug),
+            ImportMode.List => o.Laws,
+            _ => LawCatalog.ConsultationCore.Concat(o.Laws),
+        };
+
+        // В режиме All ядро идёт первым, чтобы главные законы были доступны как можно раньше
+        if (o.Mode == ImportMode.All)
+            slugs = LawCatalog.ConsultationCore.Concat(slugs);
+
+        return slugs
+            .Select(s => s.Trim().ToLowerInvariant())
+            .Where(s => s.Length > 0)
+            .Distinct()
+            .ToList();
+    }
+
+    private async Task<bool> CanConnectAsync(CancellationToken ct)
+    {
+        using var scope = scopes.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<GesetzPortalDbContext>();
+        try { return await db.Database.CanConnectAsync(ct); }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogError(ex, "Ошибка подключения к базе");
+            return false;
+        }
+    }
+
+    private TimeSpan DelayUntilNextRun(TimeSpan dailyAt)
+    {
+        var nowBerlin = TimeZoneInfo.ConvertTime(time.GetUtcNow(), Berlin);
+        var next = new DateTimeOffset(nowBerlin.Date + dailyAt, nowBerlin.Offset);
+        if (next <= nowBerlin) next = next.AddDays(1);
+        var delay = next - nowBerlin;
+        return delay < TimeSpan.FromMinutes(1) ? TimeSpan.FromMinutes(1) : delay;
+    }
+}

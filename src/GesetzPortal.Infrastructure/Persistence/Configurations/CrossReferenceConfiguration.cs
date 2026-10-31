@@ -9,10 +9,16 @@ internal sealed class CrossReferenceConfiguration : IEntityTypeConfiguration<Cro
     public void Configure(EntityTypeBuilder<CrossReference> b)
     {
         b.Property(x => x.RawText).HasMaxLength(500);
+        b.Property(x => x.TargetLawAbbreviation).HasMaxLength(100);
+        b.Property(x => x.TargetNormNumber).HasMaxLength(50);
+        b.Property(x => x.TargetSubsectionNumber).HasMaxLength(10);
         b.Ignore(x => x.IsResolved);
 
         // "Какие нормы ссылаются на § 573?" — обратные ссылки для чтения и обучения
         b.HasIndex(x => x.TargetNormId);
+
+        // Быстрый поиск ещё не распознанных ссылок
+        b.HasIndex(x => x.TargetLawAbbreviation).HasFilter("\"TargetNormId\" IS NULL");
 
         b.HasOne(x => x.TargetNorm)
             .WithMany()

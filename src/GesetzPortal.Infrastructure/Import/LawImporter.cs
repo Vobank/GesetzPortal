@@ -1,0 +1,231 @@
+using System.Security.Cryptography;
+using System.Text;
+using GesetzPortal.Core.Laws;
+using GesetzPortal.Infrastructure.Gii;
+using GesetzPortal.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+
+namespace GesetzPortal.Infrastructure.Import;
+
+public enum LawImportStatus { Created, Updated, Unchanged, NotFound }
+
+public sealed record LawImportResult(string Slug, LawImportStatus Status, int? LawId = null,
+    int NewVersions = 0, int ClosedVersions = 0)
+{
+    public override string ToString() => Status switch
+    {
+        LawImportStatus.Created or LawImportStatus.Updated =>
+            $"{Slug}: {Status}, новых редакций {NewVersions}, закрытых {ClosedVersions}",
+        _ => $"{Slug}: {Status}",
+    };
+}
+
+/// <summary>
+/// Импорт одного закона: скачивает XML, сравнивает с базой и сохраняет только изменения.
+/// Изменённая норма получает новую редакцию, старая закрывается датой — история сохраняется.
+/// </summary>
+/// <remarks>
+/// gesetze-im-internet.de публикует только действующий текст, без истории и без дат вступления
+/// изменений в силу. Поэтому <see cref="NormVersion.ValidFrom"/> здесь — дата, когда изменение
+/// появилось в нашей базе. Точные даты можно будет взять позже из NeuRIS (rechtsinformationen.bund.de).
+/// </remarks>
+public sealed class LawImporter(
+    GesetzPortalDbContext db,
+    GiiClient gii,
+    TimeProvider time,
+    ILogger<LawImporter> logger)
+{
+    private static readonly TimeZoneInfo Berlin = TimeZoneInfo.FindSystemTimeZoneById("Europe/Berlin");
+
+    public async Task<LawImportResult> ImportAsync(string slug, CancellationToken ct)
+    {
+        var xml = await gii.DownloadLawXmlAsync(slug, ct);
+        if (xml is null) return new(slug, LawImportStatus.NotFound);
+
+        var sourceHash = Sha256Hex(xml);
+        var law = await db.Laws.SingleOrDefaultAsync(l => l.Slug == slug, ct);
+        if (law is not null && law.SourceHash == sourceHash)
+            return new(slug, LawImportStatus.Unchanged, law.Id);
+
+        GiiLaw parsed;
+        using (var stream = new MemoryStream(xml))
+            parsed = GiiXmlParser.Parse(stream);
+
+        var now = time.GetUtcNow();
+        var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(now, Berlin).DateTime);
+
+        await using var transaction = await db.Database.BeginTransactionAsync(ct);
+
+        // ---- Закон ----
+        var isNew = law is null;
+        if (law is null)
+        {
+            law = new Law
+            {
+                Slug = slug,
+                Abbreviation = parsed.Abbreviation,
+                Title = parsed.Title,
+                IsConsultationEnabled = LawCatalog.IsConsultationCore(slug),
+            };
+            db.Laws.Add(law);
+        }
+
+        law.Abbreviation = parsed.Abbreviation;
+        law.OfficialAbbreviation = parsed.OfficialAbbreviation;
+        law.Title = parsed.Title;
+        law.ShortTitle = parsed.ShortTitle;
+        law.EnactedOn = parsed.EnactedOn;
+        law.PublicationReference = parsed.PublicationReference;
+        law.StatusNote = parsed.StatusNote;
+        law.Kind = GuessKind(parsed);
+        if (law.Area == LegalArea.Unclassified) law.Area = LawCatalog.AreaFor(parsed.Abbreviation);
+        law.SourceHash = sourceHash;
+        law.LastImportedAt = now;
+        await db.SaveChangesAsync(ct);
+
+        // ---- Оглавление: пересоздаём целиком, это только навигация ----
+        if (!isNew)
+        {
+            var oldNodes = db.StructureNodes.Where(s => s.LawId == law.Id);
+            await oldNodes.ExecuteUpdateAsync(s => s.SetProperty(x => x.ParentId, (int?)null), ct);
+            await oldNodes.ExecuteDeleteAsync(ct);
+        }
+
+        var nodesByCode = new Dictionary<string, StructureNode>();
+        foreach (var n in parsed.StructureNodes)
+        {
+            var node = new StructureNode
+            {
+                LawId = law.Id,
+                Code = n.Code,
+                Designation = n.Designation,
+                Title = n.Title,
+                Order = n.Order,
+                Parent = n.ParentCode is { } parentCode ? nodesByCode.GetValueOrDefault(parentCode) : null,
+            };
+            nodesByCode[n.Code] = node;
+            db.StructureNodes.Add(node);
+        }
+
+        // ---- Нормы ----
+        var existing = isNew
+            ? new Dictionary<string, Norm>()
+            : await db.Norms
+                .Where(n => n.LawId == law.Id)
+                .Include(n => n.Versions.Where(v => v.ValidTo == null))
+                .ToDictionaryAsync(n => n.SourceId, ct);
+
+        var pending = new List<(Norm Norm, NormVersion? Reused, GiiNorm Parsed, string Hash)>();
+        var closed = 0;
+
+        foreach (var p in parsed.Norms)
+        {
+            if (!existing.Remove(p.SourceId, out var norm))
+            {
+                norm = new Norm { LawId = law.Id, SourceId = p.SourceId, Designation = p.Designation };
+                db.Norms.Add(norm);
+            }
+
+            norm.Kind = p.Kind;
+            norm.Designation = p.Designation;
+            norm.Number = p.Number;
+            norm.Title = p.Title;
+            norm.Order = p.Order;
+            norm.StructureNode = p.StructureCode is { } code ? nodesByCode.GetValueOrDefault(code) : null;
+
+            var hash = NormHash(p);
+            var current = norm.Versions.FirstOrDefault(v => v.ValidTo == null);
+            if (current?.ContentHash == hash) continue;
+
+            if (current is not null && current.ValidFrom >= today)
+            {
+                // Норма уже менялась сегодня — обновляем ту же редакцию, а не плодим однодневные
+                await db.Subsections.Where(s => s.NormVersionId == current.Id).ExecuteDeleteAsync(ct);
+                pending.Add((norm, current, p, hash));
+            }
+            else
+            {
+                if (current is not null)
+                {
+                    current.ValidTo = today.AddDays(-1);
+                    closed++;
+                }
+                pending.Add((norm, null, p, hash));
+            }
+        }
+
+        // Нормы, исчезнувшие из закона: закрываем действующую редакцию, саму норму сохраняем
+        foreach (var gone in existing.Values)
+        {
+            if (gone.Versions.FirstOrDefault(v => v.ValidTo == null) is { } current)
+            {
+                current.ValidTo = current.ValidFrom >= today ? current.ValidFrom : today.AddDays(-1);
+                closed++;
+            }
+        }
+
+        // Сначала сохраняем закрытие старых редакций, потом добавляем новые:
+        // база не допускает двух действующих редакций одной нормы одновременно
+        await db.SaveChangesAsync(ct);
+
+        foreach (var (norm, reused, p, hash) in pending)
+        {
+            var version = reused ?? new NormVersion { ValidFrom = today, ContentHash = hash };
+            version.ContentHash = hash;
+            version.IsRepealed = p.IsRepealed;
+            version.ImportedAt = now;
+
+            var order = 0;
+            foreach (var s in p.Subsections)
+            {
+                var subsection = new Subsection { Number = s.Number, Order = ++order, Text = s.Text, Html = s.Html };
+                foreach (var r in s.References)
+                {
+                    subsection.OutgoingReferences.Add(new CrossReference
+                    {
+                        RawText = Truncate(r.RawText, 500),
+                        TargetLawAbbreviation = r.LawAbbreviation,
+                        TargetNormNumber = Truncate(r.NormNumber, 50),
+                        TargetSubsectionNumber = r.SubsectionNumber,
+                    });
+                }
+                version.Subsections.Add(subsection);
+            }
+
+            if (reused is null) norm.Versions.Add(version);
+        }
+
+        await db.SaveChangesAsync(ct);
+        await transaction.CommitAsync(ct);
+        db.ChangeTracker.Clear();
+
+        var result = new LawImportResult(slug, isNew ? LawImportStatus.Created : LawImportStatus.Updated,
+            law.Id, pending.Count, closed);
+        logger.LogInformation("Импорт {Result}", result);
+        return result;
+    }
+
+    private static LawKind GuessKind(GiiLaw law)
+    {
+        var title = law.Title;
+        if (title.Contains("verordnung", StringComparison.OrdinalIgnoreCase)) return LawKind.Ordinance;
+        if (title.Contains("gesetz", StringComparison.OrdinalIgnoreCase)
+            || title.Contains("ordnung", StringComparison.OrdinalIgnoreCase)) return LawKind.Law;
+        return LawKind.Other;
+    }
+
+    /// <summary>Отпечаток содержания нормы: меняется только при изменении текста, заголовка или статуса.</summary>
+    private static string NormHash(GiiNorm n)
+    {
+        var sb = new StringBuilder();
+        sb.Append(n.Title).Append('\u001F').Append(n.IsRepealed).Append('\u001E');
+        foreach (var s in n.Subsections)
+            sb.Append(s.Number).Append('\u001F').Append(s.Text).Append('\u001E');
+        return Sha256Hex(Encoding.UTF8.GetBytes(sb.ToString()));
+    }
+
+    private static string Sha256Hex(byte[] data) => Convert.ToHexStringLower(SHA256.HashData(data));
+
+    private static string Truncate(string value, int max) => value.Length <= max ? value : value[..max];
+}

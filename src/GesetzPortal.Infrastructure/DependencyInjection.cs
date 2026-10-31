@@ -1,6 +1,9 @@
+using GesetzPortal.Infrastructure.Gii;
+using GesetzPortal.Infrastructure.Import;
 using GesetzPortal.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Pgvector.EntityFrameworkCore;
 
 namespace GesetzPortal.Infrastructure;
@@ -21,6 +24,17 @@ public static class DependencyInjection
                 npgsql.MigrationsAssembly(typeof(GesetzPortalDbContext).Assembly.FullName);
             }));
 
+        services.TryAddSingleton(TimeProvider.System);
+        return services;
+    }
+
+    /// <summary>Импорт законов с gesetze-im-internet.de.</summary>
+    public static IServiceCollection AddLawImport(this IServiceCollection services)
+    {
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddSingleton(_ => new GiiClient(GiiClient.CreateHttpClient()));
+        services.AddScoped<LawImporter>();
+        services.AddScoped<ReferenceResolver>();
         return services;
     }
 }

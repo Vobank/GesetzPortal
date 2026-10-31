@@ -13,6 +13,7 @@ internal sealed class SubsectionConfiguration : IEntityTypeConfiguration<Subsect
     public void Configure(EntityTypeBuilder<Subsection> b)
     {
         b.Property(x => x.Text).IsRequired();
+        b.Property(x => x.Number).HasMaxLength(10);
 
         b.HasIndex(x => new { x.NormVersionId, x.Order });
 

@@ -120,15 +120,28 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                     b.Property<long>("SourceSubsectionId")
                         .HasColumnType("bigint");
 
+                    b.Property<string>("TargetLawAbbreviation")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
                     b.Property<int?>("TargetNormId")
                         .HasColumnType("integer");
 
-                    b.Property<int?>("TargetSubsectionNumber")
-                        .HasColumnType("integer");
+                    b.Property<string>("TargetNormNumber")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("TargetSubsectionNumber")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("SourceSubsectionId");
+
+                    b.HasIndex("TargetLawAbbreviation")
+                        .HasFilter("\"TargetNormId\" IS NULL");
 
                     b.HasIndex("TargetNormId");
 
@@ -359,8 +372,9 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                     b.Property<int>("NormVersionId")
                         .HasColumnType("integer");
 
-                    b.Property<int?>("Number")
-                        .HasColumnType("integer");
+                    b.Property<string>("Number")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
 
                     b.Property<int>("Order")
                         .HasColumnType("integer");
