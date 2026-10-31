@@ -26,6 +26,12 @@ public sealed class ImportOptions
     /// <summary>Завершить программу после одного прогона (удобно для ручного запуска).</summary>
     public bool ExitAfterRun { get; set; }
 
+    /// <summary>
+    /// Разобрать законы заново, даже если файлы не изменились. Включается разово после
+    /// улучшения парсера: dotnet run --project src\GesetzPortal.Importer -- --Import:ForceReparse=true
+    /// </summary>
+    public bool ForceReparse { get; set; }
+
     /// <summary>Время ежедневного обновления по Берлину.</summary>
     public TimeSpan DailyAt { get; set; } = new(4, 0, 0);
 

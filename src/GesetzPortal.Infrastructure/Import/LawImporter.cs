@@ -38,14 +38,18 @@ public sealed class LawImporter(
 {
     private static readonly TimeZoneInfo Berlin = TimeZoneInfo.FindSystemTimeZoneById("Europe/Berlin");
 
-    public async Task<LawImportResult> ImportAsync(string slug, CancellationToken ct)
+    /// <param name="reparse">
+    /// Разобрать закон заново, даже если файл не изменился. Нужно после улучшения парсера:
+    /// тексты и редакции остаются прежними, а ссылки между нормами пересоздаются.
+    /// </param>
+    public async Task<LawImportResult> ImportAsync(string slug, bool reparse, CancellationToken ct)
     {
         var xml = await gii.DownloadLawXmlAsync(slug, ct);
         if (xml is null) return new(slug, LawImportStatus.NotFound);
 
         var sourceHash = Sha256Hex(xml);
         var law = await db.Laws.SingleOrDefaultAsync(l => l.Slug == slug, ct);
-        if (law is not null && law.SourceHash == sourceHash)
+        if (law is not null && law.SourceHash == sourceHash && !reparse)
             return new(slug, LawImportStatus.Unchanged, law.Id);
 
         GiiLaw parsed;
@@ -117,6 +121,7 @@ public sealed class LawImporter(
                 .ToDictionaryAsync(n => n.SourceId, ct);
 
         var pending = new List<(Norm Norm, NormVersion? Reused, GiiNorm Parsed, string Hash)>();
+        var unchanged = new List<(Norm Norm, GiiNorm Parsed)>();
         var closed = 0;
 
         foreach (var p in parsed.Norms)
@@ -136,7 +141,11 @@ public sealed class LawImporter(
 
             var hash = NormHash(p);
             var current = norm.Versions.FirstOrDefault(v => v.ValidTo == null);
-            if (current?.ContentHash == hash) continue;
+            if (current?.ContentHash == hash)
+            {
+                unchanged.Add((norm, p));
+                continue;
+            }
 
             if (current is not null && current.ValidFrom >= today)
             {
@@ -169,6 +178,8 @@ public sealed class LawImporter(
         // база не допускает двух действующих редакций одной нормы одновременно
         await db.SaveChangesAsync(ct);
 
+        if (reparse) await RebuildReferencesAsync(law.Id, unchanged, ct);
+
         foreach (var (norm, reused, p, hash) in pending)
         {
             var version = reused ?? new NormVersion { ValidFrom = today, ContentHash = hash };
@@ -181,15 +192,7 @@ public sealed class LawImporter(
             {
                 var subsection = new Subsection { Number = s.Number, Order = ++order, Text = s.Text, Html = s.Html };
                 foreach (var r in s.References)
-                {
-                    subsection.OutgoingReferences.Add(new CrossReference
-                    {
-                        RawText = Truncate(r.RawText, 500),
-                        TargetLawAbbreviation = r.LawAbbreviation,
-                        TargetNormNumber = Truncate(r.NormNumber, 50),
-                        TargetSubsectionNumber = r.SubsectionNumber,
-                    });
-                }
+                    subsection.OutgoingReferences.Add(ToEntity(r));
                 version.Subsections.Add(subsection);
             }
 
@@ -205,6 +208,53 @@ public sealed class LawImporter(
         logger.LogInformation("Импорт {Result}", result);
         return result;
     }
+
+    /// <summary>
+    /// Пересоздаёт ссылки в действующих редакциях закона: старые удаляются,
+    /// для неизменённых норм ссылки строятся заново из свежего разбора.
+    /// Нормы с новыми редакциями получат ссылки вместе с новыми абзацами.
+    /// </summary>
+    private async Task RebuildReferencesAsync(int lawId, List<(Norm Norm, GiiNorm Parsed)> unchanged, CancellationToken ct)
+    {
+        await db.CrossReferences
+            .Where(r => r.SourceSubsection.NormVersion.Norm.LawId == lawId && r.SourceSubsection.NormVersion.ValidTo == null)
+            .ExecuteDeleteAsync(ct);
+
+        if (unchanged.Count == 0) return;
+
+        var parsedByNormId = unchanged.ToDictionary(u => u.Norm.Id, u => u.Parsed);
+        var normIds = parsedByNormId.Keys.ToList();
+
+        var subsections = await db.Subsections
+            .Where(s => normIds.Contains(s.NormVersion.NormId) && s.NormVersion.ValidTo == null)
+            .Select(s => new { s.Id, s.NormVersion.NormId, s.Order })
+            .ToListAsync(ct);
+
+        // Текст не изменился, поэтому абзацы совпадают с разбором по порядку
+        foreach (var s in subsections)
+        {
+            var parsedSubsections = parsedByNormId[s.NormId].Subsections;
+            if (s.Order < 1 || s.Order > parsedSubsections.Count) continue;
+
+            foreach (var r in parsedSubsections[s.Order - 1].References)
+            {
+                var entity = ToEntity(r);
+                entity.SourceSubsectionId = s.Id;
+                db.CrossReferences.Add(entity);
+            }
+        }
+    }
+
+    private static CrossReference ToEntity(GiiReference r) => new()
+    {
+        RawText = Truncate(r.RawText, 500),
+        TargetKind = r.Kind,
+        TargetLawAbbreviation = r.LawAbbreviation is { } a ? Truncate(a, 100) : null,
+        TargetLawName = r.LawName is { } n ? Truncate(n, 300) : null,
+        IsExternal = r.IsExternal,
+        TargetNormNumber = Truncate(r.NormNumber, 50),
+        TargetSubsectionNumber = r.SubsectionNumber is { } sn ? Truncate(sn, 10) : null,
+    };
 
     private static LawKind GuessKind(GiiLaw law)
     {

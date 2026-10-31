@@ -52,7 +52,8 @@ public sealed class ImportWorker(
     {
         var stopwatch = Stopwatch.StartNew();
         var slugs = await SelectLawsAsync(o, ct);
-        logger.LogInformation("Импорт начат: режим {Mode}, законов {Count}", o.Mode, slugs.Count);
+        logger.LogInformation("Импорт начат: режим {Mode}, законов {Count}{Reparse}", o.Mode, slugs.Count,
+            o.ForceReparse ? ", повторный разбор всех законов" : "");
 
         var counts = new Dictionary<LawImportStatus, int>();
         var failed = new List<string>();
@@ -65,7 +66,7 @@ public sealed class ImportWorker(
             {
                 using var scope = scopes.CreateScope();
                 var importer = scope.ServiceProvider.GetRequiredService<LawImporter>();
-                var result = await importer.ImportAsync(slug, ct);
+                var result = await importer.ImportAsync(slug, o.ForceReparse, ct);
                 counts[result.Status] = counts.GetValueOrDefault(result.Status) + 1;
 
                 if (result.Status == LawImportStatus.NotFound)

@@ -36,5 +36,18 @@ public sealed record GiiNorm(
 
 public sealed record GiiSubsection(string? Number, string Text, string Html, IReadOnlyList<GiiReference> References);
 
-/// <param name="LawAbbreviation">Сокращение закона, если указано ("BGB"); null — тот же закон.</param>
-public sealed record GiiReference(string RawText, string? LawAbbreviation, string NormNumber, string? SubsectionNumber);
+/// <param name="Kind">Section для "§", Article для "Art."/"Artikel".</param>
+/// <param name="LawAbbreviation">Сокращение закона ("BGB", "SGB 2"); null — не указано.</param>
+/// <param name="LawName">Полное название из текста ("Strafgesetzbuches"); null — не указано.</param>
+/// <param name="IsExternal">Акт ЕС или другой внешний акт — не связывается с нормами в базе.</param>
+public sealed record GiiReference(
+    string RawText,
+    NormKind Kind,
+    string NormNumber,
+    string? SubsectionNumber,
+    string? LawAbbreviation = null,
+    string? LawName = null,
+    bool IsExternal = false)
+{
+    public bool IsInternal => LawAbbreviation is null && LawName is null && !IsExternal;
+}

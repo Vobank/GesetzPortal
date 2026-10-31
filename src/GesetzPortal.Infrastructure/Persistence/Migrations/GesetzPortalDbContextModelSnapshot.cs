@@ -112,6 +112,9 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
+                    b.Property<bool>("IsExternal")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("RawText")
                         .IsRequired()
                         .HasMaxLength(500)
@@ -120,9 +123,20 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                     b.Property<long>("SourceSubsectionId")
                         .HasColumnType("bigint");
 
+                    b.Property<string>("TargetKind")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasDefaultValueSql("'Section'");
+
                     b.Property<string>("TargetLawAbbreviation")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
+
+                    b.Property<string>("TargetLawName")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
 
                     b.Property<int?>("TargetNormId")
                         .HasColumnType("integer");

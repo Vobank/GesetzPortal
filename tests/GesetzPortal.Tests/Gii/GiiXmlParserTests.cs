@@ -132,6 +132,90 @@ public class ReferenceExtractorTests
         Assert.Equal(law, r.LawAbbreviation);
     }
 
+    // Примеры из реального импорта, где раньше ссылка ошибочно считалась внутренней
+    [Theory]
+    [InlineData("§ 129b Abs. 1, des Strafgesetzbuches", "129b", "Strafgesetzbuches")]
+    [InlineData("§ 49 des Aufenthaltsgesetzes", "49", "Aufenthaltsgesetzes")]
+    [InlineData("§ 35 des Zivildienstgesetzes", "35", "Zivildienstgesetzes")]
+    [InlineData("§ 1598 Absatz 1 Satz 2 des Bürgerlichen Gesetzbuchs", "1598", "Bürgerlichen Gesetzbuchs")]
+    [InlineData("§ 93c der Abgabenordnung", "93c", "Abgabenordnung")]
+    [InlineData("§ 8b des Körperschaftsteuergesetzes", "8b", "Körperschaftsteuergesetzes")]
+    [InlineData("§ 5a Altersvorsorgeverträge-Zertifizierungsgesetz", "5a", "Altersvorsorgeverträge-Zertifizierungsgesetz")]
+    public void Recognizes_full_law_names(string text, string norm, string name)
+    {
+        var r = Assert.Single(ReferenceExtractor.Extract(text));
+        Assert.Equal(norm, r.NormNumber);
+        Assert.Equal(name, r.LawName);
+        Assert.False(r.IsInternal);
+    }
+
+    [Fact]
+    public void Applies_law_name_to_every_number_in_a_list()
+    {
+        var refs = ReferenceExtractor.Extract("§§ 176c, 176d, 211, 212 des Strafgesetzbuches");
+        Assert.Equal(["176c", "176d", "211", "212"], refs.Select(r => r.NormNumber));
+        Assert.All(refs, r => Assert.Equal("Strafgesetzbuches", r.LawName));
+
+        var range = ReferenceExtractor.Extract("§§ 52 bis 54 der Abgabenordnung");
+        Assert.Equal(["52", "54"], range.Select(r => r.NormNumber));
+        Assert.All(range, r => Assert.Equal("Abgabenordnung", r.LawName));
+    }
+
+    [Fact]
+    public void Lists_inside_qualifiers_are_not_separate_norms()
+    {
+        var r = Assert.Single(ReferenceExtractor.Extract("§ 129b Abs. 1 Satz 1 und 2 des Strafgesetzbuches"));
+        Assert.Equal("129b", r.NormNumber);
+        Assert.Equal("1", r.SubsectionNumber);
+    }
+
+    [Theory]
+    [InlineData("Artikel 4 der Verordnung (EU) 2020/1784")]
+    [InlineData("Artikel 67 Absatz 7 Unterabsatz 2 der Verordnung (EU) 2024/1348")]
+    [InlineData("Artikel 2 der Richtlinie 2013/33/EU")]
+    [InlineData("Artikel 3 der Durchführungsverordnung (EU) Nr. 1")]
+    public void Marks_eu_acts_as_external(string text)
+    {
+        var r = Assert.Single(ReferenceExtractor.Extract(text));
+        Assert.True(r.IsExternal);
+        Assert.Equal(NormKind.Article, r.Kind);
+    }
+
+    [Theory]
+    [InlineData("§ 20 des Zweiten Buches Sozialgesetzbuch", "SGB 2")]
+    [InlineData("§ 27 des Zwölften Buches Sozialgesetzbuch", "SGB 12")]
+    public void Converts_sgb_books_to_abbreviations(string text, string abbreviation)
+    {
+        var r = Assert.Single(ReferenceExtractor.Extract(text));
+        Assert.Equal(abbreviation, r.LawAbbreviation);
+        Assert.Null(r.LawName);
+    }
+
+    [Fact]
+    public void Distinguishes_articles_from_sections()
+    {
+        Assert.Equal(NormKind.Article, Assert.Single(ReferenceExtractor.Extract("Artikel 246a")).Kind);
+        Assert.Equal(NormKind.Section, Assert.Single(ReferenceExtractor.Extract("§ 246a")).Kind);
+    }
+
+    [Fact]
+    public void Relative_clause_after_reference_is_not_a_law_name()
+    {
+        var r = Assert.Single(ReferenceExtractor.Extract("§ 5, der die Frist regelt"));
+        Assert.True(r.IsInternal);
+    }
+
+    [Theory]
+    [InlineData("des Bürgerlichen Gesetzbuchs", "Bürgerliches Gesetzbuch")]
+    [InlineData("Strafgesetzbuches", "Strafgesetzbuch")]
+    [InlineData("Aufenthaltsgesetzes", "Aufenthaltsgesetz")]
+    [InlineData("Abkommens", "Abkommen")]
+    [InlineData("Einführungsgesetz zum Bürgerlichen Gesetzbuche", "Einführungsgesetz zum Bürgerlichen Gesetzbuch")]
+    public void Law_name_keys_ignore_case_endings(string inText, string title) =>
+        Assert.Equal(
+            ReferenceExtractor.LawNameKey(title),
+            ReferenceExtractor.LawNameKey(inText.Replace("des ", "")));
+
     [Theory]
     [InlineData("SGB II", "SGB2")]
     [InlineData("SGB 2", "SGB2")]

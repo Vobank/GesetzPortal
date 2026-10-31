@@ -64,7 +64,8 @@ public static partial class GiiXmlParser
             if (designation is null) continue;
 
             // Оглавление закона дублирует структуру и засоряет поиск
-            if (designation.StartsWith("Inhaltsübersicht", StringComparison.OrdinalIgnoreCase)) continue;
+            if (designation.StartsWith("Inhaltsübersicht", StringComparison.OrdinalIgnoreCase)
+                || designation.StartsWith("Inhaltsverzeichnis", StringComparison.OrdinalIgnoreCase)) continue;
 
             var sourceId = norm.Attribute("doknr")?.Value;
             if (string.IsNullOrWhiteSpace(sourceId)) continue;
