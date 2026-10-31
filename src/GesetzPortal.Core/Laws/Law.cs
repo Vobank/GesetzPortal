@@ -1,0 +1,89 @@
+namespace GesetzPortal.Core.Laws;
+
+/// <summary>
+/// Закон или другой нормативный акт (Gesetz, Verordnung …),
+/// как он опубликован на gesetze-im-internet.de.
+/// </summary>
+public sealed class Law
+{
+    public int Id { get; set; }
+
+    /// <summary>Короткое имя в URL, совпадает с папкой на gesetze-im-internet.de: "bgb", "stgb", "aufenthg_2004".</summary>
+    public required string Slug { get; set; }
+
+    /// <summary>Юридическое сокращение (jurabk): "BGB", "StGB", "AufenthG".</summary>
+    public required string Abbreviation { get; set; }
+
+    /// <summary>Официальное сокращение (amtabk), если отличается от юридического.</summary>
+    public string? OfficialAbbreviation { get; set; }
+
+    /// <summary>Полное название (langue): "Bürgerliches Gesetzbuch".</summary>
+    public required string Title { get; set; }
+
+    /// <summary>Краткое название (kurzue), если есть.</summary>
+    public string? ShortTitle { get; set; }
+
+    public LawKind Kind { get; set; } = LawKind.Law;
+
+    public LegalArea Area { get; set; } = LegalArea.Unclassified;
+
+    /// <summary>Дата подписания (Ausfertigungsdatum).</summary>
+    public DateOnly? EnactedOn { get; set; }
+
+    /// <summary>Место публикации: "BGBl. I S. 42, 2909".</summary>
+    public string? PublicationReference { get; set; }
+
+    /// <summary>Отметка о последних изменениях (Stand) в исходном виде.</summary>
+    public string? StatusNote { get; set; }
+
+    /// <summary>
+    /// Входит ли закон в проверенное ядро для консультаций.
+    /// Читать и искать можно все законы, а консультация сначала включается только для ядра.
+    /// </summary>
+    public bool IsConsultationEnabled { get; set; }
+
+    /// <summary>SHA-256 скачанного XML: если не изменился, импорт закон пропускает.</summary>
+    public string? SourceHash { get; set; }
+
+    public DateTimeOffset? LastImportedAt { get; set; }
+
+    public List<StructureNode> StructureNodes { get; } = [];
+
+    public List<Norm> Norms { get; } = [];
+}
+
+public enum LawKind
+{
+    /// <summary>Gesetz</summary>
+    Law,
+    /// <summary>Verordnung</summary>
+    Ordinance,
+    /// <summary>Bekanntmachung, Abkommen и прочее</summary>
+    Other
+}
+
+/// <summary>Отрасль права. Используется для навигации, фильтров и режима обучения.</summary>
+public enum LegalArea
+{
+    Unclassified,
+    /// <summary>Verfassungsrecht</summary>
+    Constitutional,
+    /// <summary>Zivilrecht (включая семейное и наследственное)</summary>
+    Civil,
+    /// <summary>Handels- und Gesellschaftsrecht</summary>
+    Commercial,
+    /// <summary>Arbeitsrecht</summary>
+    Labour,
+    /// <summary>Strafrecht</summary>
+    Criminal,
+    /// <summary>Verwaltungsrecht</summary>
+    Administrative,
+    /// <summary>Aufenthalts- und Migrationsrecht</summary>
+    Migration,
+    /// <summary>Sozialrecht</summary>
+    Social,
+    /// <summary>Steuerrecht</summary>
+    Tax,
+    /// <summary>Prozessrecht (ZPO, StPO, VwGO …)</summary>
+    Procedure
+}

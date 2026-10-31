@@ -1,0 +1,30 @@
+using GesetzPortal.Core.Glossary;
+using GesetzPortal.Core.Laws;
+using GesetzPortal.Infrastructure.Search;
+using Microsoft.EntityFrameworkCore;
+
+namespace GesetzPortal.Infrastructure.Persistence;
+
+public sealed class GesetzPortalDbContext(DbContextOptions<GesetzPortalDbContext> options) : DbContext(options)
+{
+    public DbSet<Law> Laws => Set<Law>();
+    public DbSet<StructureNode> StructureNodes => Set<StructureNode>();
+    public DbSet<Norm> Norms => Set<Norm>();
+    public DbSet<NormVersion> NormVersions => Set<NormVersion>();
+    public DbSet<Subsection> Subsections => Set<Subsection>();
+    public DbSet<CrossReference> CrossReferences => Set<CrossReference>();
+
+    public DbSet<LegalTerm> LegalTerms => Set<LegalTerm>();
+    public DbSet<LegalTermTranslation> LegalTermTranslations => Set<LegalTermTranslation>();
+
+    public DbSet<SubsectionEmbedding> SubsectionEmbeddings => Set<SubsectionEmbedding>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        // Расширение pgvector для смыслового поиска
+        modelBuilder.HasPostgresExtension("vector");
+
+        // Все настройки таблиц лежат в папке Configurations, по файлу на сущность
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(GesetzPortalDbContext).Assembly);
+    }
+}

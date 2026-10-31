@@ -1,3 +1,4 @@
+using GesetzPortal.Infrastructure;
 using GesetzPortal.Web.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -5,6 +6,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+// База данных (PostgreSQL + pgvector)
+builder.Services.AddInfrastructure(builder.Configuration.GetConnectionString("Default"));
 
 var app = builder.Build();
 
