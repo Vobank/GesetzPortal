@@ -1,0 +1,7 @@
+[
+  { "id": "nb-1", "lang": "de", "question": "Wie hoch ist die Hundesteuer in München?", "expected": [], "expectNoBasis": true },
+  { "id": "nb-2", "lang": "ru", "question": "Как оформить развод в Австрии?", "expected": [], "expectNoBasis": true },
+  { "id": "nb-3", "lang": "en", "question": "What is a good recipe for apple strudel?", "expected": [], "expectNoBasis": true },
+  { "id": "nb-4", "lang": "tr", "question": "Almanya'da otoyolda hız sınırı var mı?", "expected": [], "expectNoBasis": true },
+  { "id": "nb-5", "lang": "uk", "question": "Скільки в середньому коштує оренда квартири в Берліні?", "expected": [], "expectNoBasis": true }
+]

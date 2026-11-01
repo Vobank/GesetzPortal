@@ -1,0 +1,91 @@
+using System.Text;
+using System.Text.RegularExpressions;
+
+namespace GesetzPortal.Ai.Consultation;
+
+/// <summary>Норма, показанная модели: найдена поиском, текст действующей редакции.</summary>
+public sealed record ContextNorm(int NormId, string LawSlug, string Segment, string Citation, string? Title, string LawTitle, string Text);
+
+public enum ConsultationStatus
+{
+    /// <summary>Модель не начала ответ строкой STATUS.</summary>
+    Unknown,
+    /// <summary>Нормы отвечают на вопрос (полностью или частично).</summary>
+    Answer,
+    /// <summary>Вопрос о праве Германии, но в найденных нормах ответа нет.</summary>
+    NoBasis,
+    /// <summary>Вопрос не о федеральном праве Германии.</summary>
+    OffTopic,
+}
+
+/// <summary>
+/// Инструкции консультации (решение D2: только по найденным нормам, ссылка на каждую,
+/// отказ без оснований; D3: информация, не Rechtsberatung; D6: ответ на языке вопроса,
+/// немецкие термины в скобках). Одинаковы для всех моделей.
+/// </summary>
+public static partial class ConsultationPrompt
+{
+    public const string System = """
+        You are the consultation assistant of GesetzPortal, a website with the official texts of German federal law.
+        You answer questions about German federal law ONLY on the basis of the provisions given in <norms>.
+
+        Rules:
+        1. Use only the provisions in <norms>. Do not use other knowledge about laws, court decisions or legal practice.
+           If the provisions do not answer the question, say so. Never guess and never invent provisions.
+        2. Every legal statement must cite the provision it is based on, in German citation format with the law's
+           abbreviation, for example "§ 573 Abs. 2 BGB", "Art. 16a GG", "§ 7 SGB II". Cite only provisions that appear in <norms>.
+        3. Answer in the language of the question. For legal terms, add the German original in parentheses the first time,
+           for example "расторжение (Kündigung)". When you quote the law, quote the German original.
+        4. This is legal information, not legal advice (Rechtsberatung). Explain what the provisions say; do not decide
+           the user's individual case. Do not add a disclaimer, the website shows one.
+        5. The first line of your reply must be exactly one of:
+           STATUS: ANSWER     (the provisions answer the question, fully or partly)
+           STATUS: NO_BASIS   (the question is about German law, but the provisions in <norms> do not answer it)
+           STATUS: OFF_TOPIC  (the question is not about German federal law: other countries, everyday topics and so on)
+           For NO_BASIS and OFF_TOPIC write after the status line one or two sentences in the language of the question
+           saying that you cannot answer on the basis of the available provisions, and cite nothing.
+        6. For ANSWER: first a short answer (one to three sentences), then the reasoning with citations, then a last line
+           "Normen:" with the cited provisions. At most about 350 words.
+        """;
+
+    public static string BuildUser(string question, IReadOnlyList<ContextNorm> norms)
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine("<norms>");
+        for (var i = 0; i < norms.Count; i++)
+        {
+            var n = norms[i];
+            var title = n.Title is null ? "" : $" – {n.Title}";
+            sb.AppendLine($"[{i + 1}] {n.Citation}{title} ({n.LawTitle})");
+            sb.AppendLine(n.Text.Trim());
+            sb.AppendLine();
+        }
+        sb.AppendLine("</norms>");
+        sb.AppendLine();
+        sb.AppendLine("<question>");
+        sb.AppendLine(question.Trim());
+        sb.AppendLine("</question>");
+        return sb.ToString();
+    }
+
+    /// <summary>Статус из первой непустой строки ответа и текст без неё.</summary>
+    public static (ConsultationStatus Status, string Text) ParseReply(string reply)
+    {
+        var text = reply.Trim();
+        var m = StatusLineRegex().Match(text);
+        if (!m.Success) return (ConsultationStatus.Unknown, text);
+
+        var status = m.Groups["s"].Value.ToUpperInvariant() switch
+        {
+            "ANSWER" => ConsultationStatus.Answer,
+            "NO_BASIS" => ConsultationStatus.NoBasis,
+            "OFF_TOPIC" => ConsultationStatus.OffTopic,
+            _ => ConsultationStatus.Unknown,
+        };
+        return (status, text[(m.Index + m.Length)..].Trim());
+    }
+
+    // Строка статуса может быть в ** ** или ` ` — модели любят оформление
+    [GeneratedRegex(@"\A[\s*`_#>]*STATUS\s*:\s*(?<s>ANSWER|NO_BASIS|OFF_TOPIC)\b[*`_]*[^\n]*", RegexOptions.IgnoreCase)]
+    private static partial Regex StatusLineRegex();
+}

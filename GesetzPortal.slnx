@@ -9,4 +9,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/GesetzPortal.Tests/GesetzPortal.Tests.csproj" />
   </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/GesetzPortal.Eval/GesetzPortal.Eval.csproj" />
+  </Folder>
 </Solution>

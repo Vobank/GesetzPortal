@@ -20,7 +20,8 @@ public sealed record SearchHit(
     string SnippetHtml,
     bool ByText,
     bool ByMeaning,
-    bool ByCitation)
+    bool ByCitation,
+    int NormId)
 {
     public Citation Citation => new(LawAbbreviation, Designation);
 }
@@ -175,7 +176,7 @@ public sealed class LawSearch(
                 n.Number ?? n.SourceId,
                 subsectionNumber,
                 snippet,
-                c.ByText, c.ByMeaning, c.ByCitation));
+                c.ByText, c.ByMeaning, c.ByCitation, normId));
         }
 
         return new SearchResult(query, hits, meaningUsed);

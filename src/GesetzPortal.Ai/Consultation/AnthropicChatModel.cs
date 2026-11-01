@@ -1,0 +1,48 @@
+using System.Diagnostics;
+using Anthropic;
+using Anthropic.Models.Messages;
+
+namespace GesetzPortal.Ai.Consultation;
+
+/// <summary>
+/// Claude через Anthropic API (платно). Ключ — переменная окружения ANTHROPIC_API_KEY (или user-secrets),
+/// не в репозитории. Включается настройкой Consultation:Provider = "Anthropic" — только с согласия владельца.
+/// </summary>
+/// <remarks>
+/// [не проверено запуском] — к платному API ещё не обращались. При первом запуске проверить по живой
+/// документации ответ при отказе модели (stop_reason = "refusal") и включить серверный запасной маршрут
+/// (fallbacks), который рекомендуется для claude-opus-5-5.
+/// </remarks>
+public sealed class AnthropicChatModel(ConsultationOptions options) : IChatModel
+{
+    // Клиент создаётся при первом вызове: без ключа сайт и проба на Ollama работают
+    private readonly Lazy<AnthropicClient> _client = new(() => new AnthropicClient());
+
+    public string Name => $"anthropic:{options.Model}";
+
+    public async Task<ChatReply> CompleteAsync(string system, string user, CancellationToken ct)
+    {
+        var stopwatch = Stopwatch.StartNew();
+        var response = await _client.Value.Messages.Create(new MessageCreateParams
+        {
+            Model = options.Model,
+            // Рассуждение модели (adaptive thinking) тоже входит в max_tokens
+            MaxTokens = 16000,
+            System = system,
+            OutputConfig = new OutputConfig { Effort = ParseEffort(options.Effort) },
+            Messages = [new UserMessageParam { Content = user }],
+        }, cancellationToken: ct);
+
+        var text = string.Concat(response.Content.Select(b => b.Value).OfType<TextBlock>().Select(t => t.Text));
+        var stopReason = response.StopReason?.ToString();
+        return new ChatReply(text, (int?)response.Usage.InputTokens, (int?)response.Usage.OutputTokens, stopwatch.Elapsed, stopReason);
+    }
+
+    private static Effort ParseEffort(string value) => value.Trim().ToLowerInvariant() switch
+    {
+        "low" => Effort.Low,
+        "high" => Effort.High,
+        "max" => Effort.Max,
+        _ => Effort.Medium,
+    };
+}
