@@ -31,7 +31,9 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
-app.UseHttpsRedirection();
+
+// На сервере — только https. Локально сайт работает по http (профиль "http"), перенаправление не нужно.
+if (!app.Environment.IsDevelopment()) app.UseHttpsRedirection();
 
 // Язык страницы — из первого сегмента адреса ("/ru/…"); без него — немецкий
 var cultures = SupportedLanguages.All.Select(l => CultureInfo.GetCultureInfo(l.Code)).ToList();

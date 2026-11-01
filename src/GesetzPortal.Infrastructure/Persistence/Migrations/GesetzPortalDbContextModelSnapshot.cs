@@ -125,10 +125,8 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("TargetKind")
                         .IsRequired()
-                        .ValueGeneratedOnAdd()
                         .HasMaxLength(30)
-                        .HasColumnType("character varying(30)")
-                        .HasDefaultValueSql("'Section'");
+                        .HasColumnType("character varying(30)");
 
                     b.Property<string>("TargetLawAbbreviation")
                         .HasMaxLength(100)

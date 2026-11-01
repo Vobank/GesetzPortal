@@ -9,8 +9,9 @@ internal sealed class CrossReferenceConfiguration : IEntityTypeConfiguration<Cro
     public void Configure(EntityTypeBuilder<CrossReference> b)
     {
         b.Property(x => x.RawText).HasMaxLength(500);
-        // Значение по умолчанию нужно для строк, которые уже лежат в базе на момент миграции
-        b.Property(x => x.TargetKind).HasConversion<string>().HasMaxLength(30).HasDefaultValueSql("'Section'");
+        // Без значения по умолчанию в базе: EF всегда передаёт вид ссылки сам.
+        // (С DEFAULT 'Section' EF не передавал Section — значение по умолчанию у перечисления.)
+        b.Property(x => x.TargetKind).HasConversion<string>().HasMaxLength(30);
         b.Property(x => x.TargetLawAbbreviation).HasMaxLength(100);
         b.Property(x => x.TargetLawName).HasMaxLength(300);
         b.Property(x => x.TargetNormNumber).HasMaxLength(50);
