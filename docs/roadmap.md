@@ -84,7 +84,7 @@
   цепочка), исчезло 72 ложные ссылки на номера пунктов, 189 связей добавилось.
   Цифры и остаток — `docs/known-issues.md`.
 
-## ✅ Шаг 4. Страницы чтения законов (Web) — коммит «Страницы чтения законов»
+## ✅ Шаг 4. Страницы чтения законов (Web) — `efab776`
 Решения — `docs/decisions.md`, раздел 8 (W1–W7). Посмотреть: `dotnet run --project src\GesetzPortal.Web`,
 браузер — http://localhost:5161 (переход на язык браузера) или http://localhost:5161/de/gesetze.
 - Маршруты: `/{lang}/gesetze` (фильтр `?gebiet=strafrecht`), `/{lang}/gesetze/{slug}`,
