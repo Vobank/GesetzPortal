@@ -3,7 +3,8 @@
 ## de-1 (de) — Unter welchen Voraussetzungen darf der Vermieter einem Mieter ordentlich kündigen?
 
 Найдено: § 573 BGB, § 574 BGB, § 580 BGB, § 543 BGB, § 573b BGB, § 540 BGB. Ожидается: bgb/573.
-Статус: Answer. Ссылки: § 573 BGB, § 573b BGB, § 574 BGB.
+Программа: статус Answer. Ссылки: § 573 BGB, § 573b BGB, § 574 BGB.
+Оценка Claude Code (не проверена юристом): **верно** — Все условия § 573 BGB, гарантии § 574 BGB; честно сказано, что сроков в нормах нет.
 
 STATUS: ANSWER
 
@@ -41,7 +42,8 @@ Normen: § 573 Abs. 1, 2, 3, 4 BGB; § 573b Abs. 1, 2 BGB; § 574 Abs. 1, 2, 3 B
 ## de-2 (de) — Wer ist Kaufmann im Sinne des Handelsgesetzbuchs?
 
 Найдено: § 1 HGB, § 310 BGB, § 17 HGB, § 347 HGB, § 344 HGB, § 93 HGB. Ожидается: hgb/1.
-Статус: Answer. Ссылки: § 1 HGB, § 1 ?, § 17 HGB, § 344 HGB, § 347 HGB.
+Программа: статус Answer. Ссылки: § 1 HGB, § 1 ?, § 17 HGB, § 344 HGB, § 347 HGB.
+Оценка Claude Code (не проверена юристом): **верно** — § 1 HGB верно; честно сказано, что другие случаи Kaufmann (§§ 2–6 HGB) не показаны.
 
 STATUS: ANSWER
 
@@ -69,7 +71,8 @@ Normen: § 1 Abs. 1 HGB, § 1 Abs. 2 HGB, § 17 Abs. 1 HGB, § 17 Abs. 2 HGB, §
 ## de-3 (de) — Wann ist die Befristung eines Arbeitsvertrags ohne sachlichen Grund zulässig?
 
 Найдено: § 14 TzBfG, § 16 TzBfG, § 16i SGB II, § 17 TzBfG, § 4 TzBfG, § 543 BGB. Ожидается: tzbfg/14.
-Статус: Answer. Ссылки: § 14 TzBfG, § 16 TzBfG, § 17 TzBfG.
+Программа: статус Answer. Ссылки: § 14 TzBfG, § 16 TzBfG, § 17 TzBfG.
+Оценка Claude Code (не проверена юристом): **верно** — § 14 Abs. 2, 2a, 3, 4 TzBfG пересказаны точно, плюс §§ 16, 17.
 
 STATUS: ANSWER
 
@@ -104,7 +107,8 @@ Normen: § 14 Abs. 2, Abs. 2a, Abs. 3, Abs. 4 TzBfG; § 16 TzBfG; § 17 TzBfG
 ## de-4 (de) — Wann darf die Wohnung eines Beschuldigten durchsucht werden?
 
 Найдено: § 102 StPO, § 95a StPO, § 100c StPO, § 758a ZPO, § 103 StPO, § 100f StPO. Ожидается: stpo/102, stpo/105.
-Статус: Answer. Ссылки: § 102 StPO, § 103 StPO, § 758a ZPO.
+Программа: статус Answer. Ссылки: § 102 StPO, § 103 StPO, § 758a ZPO.
+Оценка Claude Code (не проверена юристом): **верно** — § 102 StPO точно; отличие от § 103; честно: кто назначает обыск (§ 105 StPO), в нормах нет; § 758a ZPO верно отнесён к исполнительному производству.
 
 STATUS: ANSWER
 
@@ -131,7 +135,8 @@ Normen: § 102 StPO, § 103 Abs. 1, 2 StPO, § 758a Abs. 1 ZPO
 ## de-5 (de) — Wer erhält Bürgergeld als Grundsicherung für Arbeitsuchende?
 
 Найдено: § 1 SGB II, § 51b SGB II, § 6 SGB II, § 65 SGB II, § 18c SGB II, § 4 SGB II. Ожидается: sgb-ii/7.
-Статус: Answer. Ссылки: § 1 SGB II, § 4 SGB II, § 65 SGB II, § 6 SGB II.
+Программа: статус Answer. Ссылки: § 1 SGB II, § 4 SGB II, § 65 SGB II, § 6 SGB II.
+Оценка Claude Code (не проверена юристом): **верно** — Поиск не дал § 7 SGB II; модель честно говорит, что условий права на пособие в нормах нет, и отвечает по § 1. Верно отмечает: в действующем тексте — «Grundsicherungsgeld», а не «Bürgergeld».
 
 STATUS: ANSWER
 
@@ -150,7 +155,8 @@ Normen: § 1 Abs. 1, Abs. 2, Abs. 3 SGB II; § 4 Abs. 1, Abs. 2 SGB II; § 6 Abs
 ## de-6 (de) — Darf ich die Miete mindern, wenn die Wohnung einen Mangel hat?
 
 Найдено: § 536b BGB, § 536a BGB, § 536d BGB, § 556b BGB, § 556g BGB, § 536 BGB. Ожидается: bgb/536.
-Статус: Answer. Ссылки: § 536 BGB, § 536b BGB, § 536d BGB, § 536a BGB, § 556b BGB.
+Программа: статус Answer. Ссылки: § 536 BGB, § 536b BGB, § 536d BGB, § 536a BGB, § 556b BGB.
+Оценка Claude Code (не проверена юристом): **верно** — § 536, 536b, 536d, 556b BGB точно.
 
 STATUS: ANSWER
 
@@ -187,7 +193,8 @@ Normen: § 536 Abs. 1, 1a, 2, 3, 4 BGB; § 536a Abs. 1, 2 BGB; § 536b BGB; § 5
 ## ru-1 (ru) — Какая минимальная продолжительность ежегодного отпуска у работника?
 
 Найдено: § 3 BUrlG, § 9a TzBfG, § 1 BUrlG, § 5 BUrlG, § 13 BUrlG, § 622 BGB. Ожидается: burlg/3.
-Статус: Answer. Ссылки: § 3 BUrlG, § 13 BUrlG, § 1 BUrlG, § 1 ?, § 2 ?, § 7 BUrlG ~, § 5 BUrlG.
+Программа: статус Answer. Ссылки: § 3 BUrlG, § 13 BUrlG, § 1 BUrlG, § 1 ?, § 2 ?, § 7 BUrlG ~, § 5 BUrlG.
+Оценка Claude Code (не проверена юристом): **верно** — 24 рабочих дня (§ 3 BUrlG), неотменяемость (§ 13 BUrlG) — точно.
 
 STATUS: ANSWER
 
@@ -210,7 +217,8 @@ Normen: § 1 BUrlG, § 3 Abs. 1 BUrlG, § 3 Abs. 2 BUrlG, § 5 Abs. 1 BUrlG, § 
 ## ru-2 (ru) — Может ли арендодатель расторгнуть договор аренды квартиры, если она нужна ему самому?
 
 Найдено: § 540 BGB, § 1056 BGB, § 562b BGB, § 573 BGB, § 574c BGB, § 573b BGB. Ожидается: bgb/573.
-Статус: Answer. Ссылки: § 573 BGB, § 574c BGB.
+Программа: статус Answer. Ссылки: § 573 BGB, § 574c BGB.
+Оценка Claude Code (не проверена юристом): **верно** — § 573 Abs. 2 Nr. 2 BGB (Eigenbedarf) точно, с требованием указать причины.
 
 STATUS: ANSWER
 
@@ -235,7 +243,8 @@ Normen: § 573 Abs. 1, Abs. 2 Nr. 2, Abs. 3, Abs. 4 BGB; § 574c Abs. 2 BGB
 ## ru-3 (ru) — Какое наказание предусмотрено за мошенничество?
 
 Найдено: § 263 StGB, § 109a StGB, § 108e StGB, § 332 StGB, § 152a StGB, § 264a StGB. Ожидается: stgb/263.
-Статус: Answer. Ссылки: § 263 StGB, § 263 ?, § 264a StGB.
+Программа: статус Answer. Ссылки: § 263 StGB, § 263 ?, § 264a StGB.
+Оценка Claude Code (не проверена юристом): **верно** — § 263 StGB полностью и точно (Abs. 1–6), плюс § 264a StGB.
 
 STATUS: ANSWER
 
@@ -261,7 +270,8 @@ Normen: § 263 Abs. 1, 2, 3, 4, 5, 6 StGB; § 264a Abs. 1, 3 StGB
 ## ru-4 (ru) — Кто имеет право на социальную помощь на жизнь?
 
 Найдено: § 27 SGB XII, § 19 SGB XII, § 21 SGB XII, § 2 SGB XII, § 8 SGB XII, § 61 SGB XII. Ожидается: sgb-xii/19, sgb-xii/27.
-Статус: Answer. Ссылки: § 27 SGB XII, § 19 SGB XII, § 8 SGB XII, § 2 SGB XII, § 21 SGB XII, § 27 ?.
+Программа: статус Answer. Ссылки: § 27 SGB XII, § 19 SGB XII, § 8 SGB XII, § 2 SGB XII, § 21 SGB XII, § 27 ?.
+Оценка Claude Code (не проверена юристом): **верно** — § 27, § 19, § 2, § 21 SGB XII точно, включая приоритет Grundsicherung im Alter.
 
 STATUS: ANSWER
 
@@ -290,7 +300,8 @@ Normen: § 2 Abs. 1 SGB XII, § 8 Nr. 1 SGB XII, § 19 Abs. 1, 2, 4 SGB XII, § 
 ## ru-5 (ru) — Какие условия нужны для получения бессрочного разрешения на поселение?
 
 Найдено: § 25b AufenthG, § 20 AufenthG, § 12a AufenthG, § 9a AufenthG, § 44 AufenthG, § 17 AufenthG. Ожидается: aufenthg/9.
-Статус: Answer. Ссылки: § 9a AufenthG.
+Программа: статус Answer. Ссылки: § 9a AufenthG.
+Оценка Claude Code (не проверена юристом): **верно** — Поиск не дал § 9 AufenthG; модель честно говорит, что условий Niederlassungserlaubnis в нормах нет, и точно излагает родственный § 9a AufenthG.
 
 STATUS: ANSWER
 
@@ -323,7 +334,8 @@ Normen: § 9a Abs. 1 AufenthG, § 9a Abs. 2 AufenthG, § 9a Abs. 3 AufenthG
 ## ru-6 (ru) — Какой срок подачи апелляционной жалобы на решение суда по гражданскому делу?
 
 Найдено: § 112 HGB, § 335a HGB, § 74 AsylG, § 517 ZPO, § 84 VwGO, § 544 ZPO. Ожидается: zpo/517.
-Статус: Answer. Ссылки: § 517 ZPO, § 517 ?, § 84 VwGO, § 544 ZPO.
+Программа: статус Answer. Ссылки: § 517 ZPO, § 517 ?, § 84 VwGO, § 544 ZPO.
+Оценка Claude Code (не проверена юристом): **верно** — § 517 ZPO точно, с верным выводом «не позже шести месяцев после оглашения».
 
 STATUS: ANSWER
 
@@ -357,7 +369,8 @@ Normen: § 517 ZPO
 ## uk-1 (uk) — Хто отримує дозвіл на проживання для тимчасового захисту?
 
 Найдено: § 24 AufenthG, § 29 AufenthG, § 25b AufenthG, § 18a AsylG, § 27 AufenthG, § 58 AsylG. Ожидается: aufenthg/24.
-Статус: Answer. Ссылки: § 24 AufenthG, § 60 ?, § 29 AufenthG, § 5 ?, § 27 ?, § 27 AufenthG.
+Программа: статус Answer. Ссылки: § 24 AufenthG, § 60 ?, § 29 AufenthG, § 5 ?, § 27 ?, § 27 AufenthG.
+Оценка Claude Code (не проверена юристом): **верно** — § 24 и § 29 Abs. 4 AufenthG точно.
 
 STATUS: ANSWER
 
@@ -397,7 +410,8 @@ Normen: § 24 Abs. 1, 2, 3, 5, 7 AufenthG; § 29 Abs. 4 AufenthG; § 27 Abs. 3 A
 ## uk-2 (uk) — Скільки днів відпустки щонайменше має працівник?
 
 Найдено: § 3 BUrlG, § 7 BUrlG, § 1 BUrlG, § 5 BUrlG, § 9a TzBfG, § 622 BGB. Ожидается: burlg/3.
-Статус: Answer. Ссылки: § 3 BUrlG, § 1 BUrlG, § 5 BUrlG, § 7 BUrlG.
+Программа: статус Answer. Ссылки: § 3 BUrlG, § 1 BUrlG, § 5 BUrlG, § 7 BUrlG.
+Оценка Claude Code (не проверена юристом): **верно** — § 3 BUrlG точно, плюс § 5 и § 7 BUrlG.
 
 STATUS: ANSWER
 
@@ -421,7 +435,8 @@ Normen: § 1 BUrlG, § 3 Abs. 1, 2 BUrlG, § 5 Abs. 1, 2 BUrlG, § 7 Abs. 3 BUrl
 ## uk-3 (uk) — Яке покарання за крадіжку?
 
 Найдено: § 243 StGB, § 242 StGB, § 244 StGB, § 259 StGB, § 136 StGB, § 244a StGB. Ожидается: stgb/242.
-Статус: Answer. Ссылки: § 242 StGB, § 243 StGB, § 243 ?, § 244 StGB, § 244a StGB, § 244 ?.
+Программа: статус Answer. Ссылки: § 242 StGB, § 243 StGB, § 243 ?, § 244 StGB, § 244a StGB, § 244 ?.
+Оценка Claude Code (не проверена юристом): **верно** — §§ 242–244a StGB точно.
 
 STATUS: ANSWER
 
@@ -454,7 +469,8 @@ Normen: § 242 Abs. 1, 2 StGB; § 243 Abs. 1, 2 StGB; § 244 Abs. 1–4 StGB; §
 ## uk-4 (uk) — Який строк попередження має орендар при розірванні договору оренди квартири?
 
 Найдено: § 576 BGB, § 573c BGB, § 574b BGB, § 575 BGB, § 556g BGB, § 573a BGB. Ожидается: bgb/573c.
-Статус: Answer. Ссылки: § 573c BGB, § 549 ?, § 575 BGB.
+Программа: статус Answer. Ссылки: § 573c BGB, § 549 ?, § 575 BGB.
+Оценка Claude Code (не проверена юристом): **верно** — § 573c BGB точно, удлинение — только для арендодателя.
 
 STATUS: ANSWER
 
@@ -478,7 +494,8 @@ Normen: § 573c Abs. 1, 2, 3, 4 BGB; § 575 BGB
 ## uk-5 (uk) — Хто має право на базове забезпечення для шукачів роботи?
 
 Найдено: § 51b SGB II, § 16 SGB II, § 1 SGB II, § 65d SGB II, § 6 SGB II, § 46 SGB II. Ожидается: sgb-ii/7.
-Статус: NoBasis. Ссылки: нет.
+Программа: статус NoBasis. Ссылки: нет.
+Оценка Claude Code (не проверена юристом): **отказ уместен** — Поиск не дал § 7 SGB II; честный отказ. (На тот же вопрос по-немецки, de-5, модель ответила по § 1 SGB II — поведение не одинаково на разных языках.)
 
 STATUS: NO_BASIS
 На основі наявних положень я не можу відповісти на це питання, оскільки вони не визначають умов, за яких особа має право на базове забезпечення для шукачів роботи.
@@ -486,7 +503,8 @@ STATUS: NO_BASIS
 ## uk-6 (uk) — Які умови натуралізації для отримання німецького громадянства?
 
 Найдено: § 10 StAG, § 3 StAG, § 13 StAG, § 15 StAG, § 4 StAG, § 8 StAG. Ожидается: stag/10.
-Статус: Answer. Ссылки: § 10 StAG, § 8 StAG, § 8 ?, § 16 ?, § 40a ?, § 3 StAG, § 34 ?, § 13 StAG, § 15 StAG.
+Программа: статус Answer. Ссылки: § 10 StAG, § 8 StAG, § 8 ?, § 16 ?, § 40a ?, § 3 StAG, § 34 ?, § 13 StAG, § 15 StAG.
+Оценка Claude Code (не проверена юристом): **верно** — § 10 и § 8 StAG точно, верно различает право на натурализацию (§ 10) и усмотрение (§ 8).
 
 STATUS: ANSWER
 
@@ -524,7 +542,8 @@ Normen: § 3 Abs. 1 Nr. 5 StAG, § 8 StAG, § 10 Abs. 1, 2 StAG, § 13 StAG, § 
 ## tr-1 (tr) — Kiracı kira sözleşmesini en geç ne zaman feshetmeli, fesih süresi nedir?
 
 Найдено: § 576 BGB, § 573c BGB, § 573a BGB, § 556 HGB, § 569 BGB, § 580a BGB. Ожидается: bgb/573c.
-Статус: Answer. Ссылки: § 573c BGB, § 573a BGB, § 576 BGB, § 569 BGB, § 580a BGB.
+Программа: статус Answer. Ссылки: § 573c BGB, § 573a BGB, § 576 BGB, § 569 BGB, § 580a BGB.
+Оценка Claude Code (не проверена юристом): **верно** — § 573c BGB точно, удлинение — только для арендодателя; плюс § 569, § 580a BGB без ошибок.
 
 STATUS: ANSWER
 
@@ -551,7 +570,8 @@ Normen: § 573c Abs. 1, 2, 3, 4 BGB; § 573a Abs. 1 BGB; § 576 Abs. 1 BGB; § 5
 ## tr-2 (tr) — Bir işçinin yıllık izni en az kaç gündür?
 
 Найдено: § 3 BUrlG, § 9a TzBfG, § 622 BGB, § 7 BUrlG, § 16b AufenthG, § 1 BUrlG. Ожидается: burlg/3.
-Статус: Answer. Ссылки: § 1 BUrlG, § 3 BUrlG, § 7 BUrlG.
+Программа: статус Answer. Ссылки: § 1 BUrlG, § 3 BUrlG, § 7 BUrlG.
+Оценка Claude Code (не проверена юристом): **верно** — 24 Werktage (§ 3 BUrlG), суббота входит, это четыре недели — верно.
 
 STATUS: ANSWER
 
@@ -575,7 +595,8 @@ Normen: § 1 BUrlG, § 3 Abs. 1 und 2 BUrlG, § 7 Abs. 3 und 4 BUrlG
 ## tr-3 (tr) — Hırsızlığın cezası nedir?
 
 Найдено: § 243 StGB, § 242 StGB, § 244 StGB, § 259 StGB, § 136 StGB, § 252 StGB. Ожидается: stgb/242.
-Статус: Answer. Ссылки: § 242 StGB, § 243 StGB, § 244 StGB, § 243 ?, § 252 StGB, § 244 ?.
+Программа: статус Answer. Ссылки: § 242 StGB, § 243 StGB, § 244 StGB, § 243 ?, § 252 StGB, § 244 ?.
+Оценка Claude Code (не проверена юристом): **верно** — §§ 242, 243, 244, 252 StGB точно.
 
 STATUS: ANSWER
 
@@ -609,7 +630,8 @@ Normen: § 242 Abs. 1, 2 StGB; § 243 Abs. 1, 2 StGB; § 244 Abs. 1–4 StGB; §
 ## tr-4 (tr) — Alman vatandaşlığına geçmenin şartları nelerdir?
 
 Найдено: § 3 StAG, § 10 StAG, § 13 StAG, § 15 StAG, § 6 StAG, § 4 StAG. Ожидается: stag/10.
-Статус: Answer. Ссылки: § 3 StAG, § 10 StAG, § 34 ?, § 4 StAG, § 6 StAG, § 13 StAG, § 8 ?, § 15 StAG, § 5 ?, § 7 ?.
+Программа: статус Answer. Ссылки: § 3 StAG, § 10 StAG, § 34 ?, § 4 StAG, § 6 StAG, § 13 StAG, § 8 ?, § 15 StAG, § 5 ?, § 7 ?.
+Оценка Claude Code (не проверена юристом): **верно** — § 10 StAG точно, плюс § 3, 4, 6, 13, 15 StAG; честно сказано, что текст § 10 Abs. 4 пришёл обрезанным.
 
 STATUS: ANSWER
 
@@ -644,7 +666,8 @@ Normen: § 3 StAG, § 4 StAG, § 6 StAG, § 10 StAG, § 13 StAG, § 15 StAG
 ## tr-5 (tr) — Eşimin Almanya'ya gelmesi için aile birleşimi oturma izni nasıl alınır?
 
 Найдено: § 28 AufenthG, § 30 AufenthG, § 25b AufenthG, § 85a AufenthG, § 36 AufenthG, § 29 AufenthG. Ожидается: aufenthg/27, aufenthg/28, aufenthg/29, aufenthg/30.
-Статус: Answer. Ссылки: § 28 AufenthG, § 5 ?, § 30 AufenthG, § 29 AufenthG, § 30 ?.
+Программа: статус Answer. Ссылки: § 28 AufenthG, § 5 ?, § 30 AufenthG, § 29 AufenthG, § 30 ?.
+Оценка Claude Code (не проверена юристом): **верно** — §§ 28, 29, 30 AufenthG точно, верно разделены случаи «вы — немец» и «вы — иностранец»; честно: порядок подачи в нормах не описан.
 
 STATUS: ANSWER
 
@@ -673,7 +696,8 @@ Normen: § 28 Abs. 1 Satz 1 Nr. 1, Satz 3, Satz 5 AufenthG; § 29 Abs. 1 Satz 1,
 ## tr-6 (tr) — İşveren beni geçerli bir sebep olmadan işten çıkarabilir mi?
 
 Найдено: § 626 BGB, § 627 BGB, § 89a HGB, § 1 KSchG, § 648a BGB, § 16i SGB II. Ожидается: kschg/1.
-Статус: Answer. Ссылки: § 1 KSchG, § 1 ?, § 626 BGB.
+Программа: статус Answer. Ссылки: § 1 KSchG, § 1 ?, § 626 BGB.
+Оценка Claude Code (не проверена юристом): **верно** — § 1 KSchG и § 626 BGB точно; честно: для первых шести месяцев в нормах ответа нет.
 
 STATUS: ANSWER
 
@@ -707,7 +731,8 @@ Normen: § 1 Abs. 1, Abs. 2, Abs. 3 KSchG; § 626 Abs. 1, Abs. 2 BGB
 ## en-1 (en) — What is the notice period for a tenant who wants to terminate a residential lease?
 
 Найдено: § 576 BGB, § 573c BGB, § 573a BGB, § 574b BGB, § 563 BGB, § 545 BGB. Ожидается: bgb/573c.
-Статус: Answer. Ссылки: § 573c BGB.
+Программа: статус Answer. Ссылки: § 573c BGB.
+Оценка Claude Code (не проверена юристом): **верно** — § 573c BGB точно: срок для арендатора около трёх месяцев, удлинение — только для арендодателя.
 
 STATUS: ANSWER
 
@@ -728,7 +753,8 @@ Normen: § 573c Abs. 1, Abs. 2, Abs. 3, Abs. 4 BGB
 ## en-2 (en) — Can my employer dismiss me without a socially justified reason?
 
 Найдено: § 1 KSchG, § 731 BGB, § 626 BGB, § 627 BGB, § 89a HGB, § 648a BGB. Ожидается: kschg/1.
-Статус: Answer. Ссылки: § 1 KSchG, § 626 BGB.
+Программа: статус Answer. Ссылки: § 1 KSchG, § 626 BGB.
+Оценка Claude Code (не проверена юристом): **верно** — § 1 KSchG и § 626 BGB точно.
 
 STATUS: ANSWER
 
@@ -763,7 +789,8 @@ Normen: § 1 Abs. 1, Abs. 2, Abs. 3 KSchG; § 626 Abs. 1, Abs. 2 BGB
 ## en-3 (en) — What is the punishment for murder?
 
 Найдено: § 211 StGB, § 213 StGB, § 212 StGB, § 216 StGB, § 89a StGB, § 307 StGB. Ожидается: stgb/211.
-Статус: Answer. Ссылки: § 211 StGB, § 212 StGB, § 213 StGB, § 216 StGB, § 211 ?, § 89a StGB.
+Программа: статус Answer. Ссылки: § 211 StGB, § 212 StGB, § 213 StGB, § 216 StGB, § 211 ?, § 89a StGB.
+Оценка Claude Code (не проверена юристом): **верно** — § 211 StGB верно; смежные §§ 212, 213, 216 и § 89a StGB без ошибок.
 
 STATUS: ANSWER
 
@@ -793,7 +820,8 @@ Normen: § 211 Abs. 1, Abs. 2 StGB; § 212 Abs. 1, Abs. 2 StGB; § 213 StGB; § 
 ## en-4 (en) — Who is recognised as a refugee in Germany?
 
 Найдено: Art 116 GG, § 73c AsylG, § 53 AufenthG, § 22a AsylG, § 91c AufenthG, § 25b AufenthG. Ожидается: asylg/3.
-Статус: Answer. Ссылки: § 73c AsylG, § 22a AsylG, § 53 AufenthG.
+Программа: статус Answer. Ссылки: § 73c AsylG, § 22a AsylG, § 53 AufenthG.
+Оценка Claude Code (не проверена юристом): **верно** — Поиск не дал § 3 AsylG; модель прямо говорит, что определения беженца в нормах нет, и описывает только частные случаи (§ 73c, § 22a AsylG) — без ошибок. Можно было ответить NO_BASIS.
 
 STATUS: ANSWER
 
@@ -815,7 +843,8 @@ Normen: § 22a AsylG, § 73c AsylG, § 53 Abs. 3a AufenthG
 ## en-5 (en) — What is the deadline for filing an objection against an administrative act?
 
 Найдено: § 70 VwGO, § 75 VwGO, § 34a AsylG, § 335a HGB, § 74 AsylG, § 36 AsylG. Ожидается: vwgo/70.
-Статус: Answer. Ссылки: § 70 VwGO, § 3a VwVfG ~, § 9a OZG ∅, § 58 ?, § 60 ?, § 75 VwGO.
+Программа: статус Answer. Ссылки: § 70 VwGO, § 3a VwVfG ~, § 9a OZG ∅, § 58 ?, § 60 ?, § 75 VwGO.
+Оценка Claude Code (не проверена юристом): **верно** — § 70 VwGO точно: месяц с момента вручения, формы подачи; честно: §§ 58, 60 не показаны.
 
 STATUS: ANSWER
 
@@ -842,7 +871,8 @@ Normen: § 70 Abs. 1, Abs. 2 VwGO; § 75 VwGO
 ## en-6 (en) — Is income from renting out an apartment taxable?
 
 Найдено: § 48 EStG, § 21 EStG, § 115 ZPO, § 1 EStG, § 180a StGB, § 42d EStG. Ожидается: estg/21.
-Статус: Answer. Ссылки: § 21 EStG, § 1 EStG, § 49 EStG ~.
+Программа: статус Answer. Ссылки: § 21 EStG, § 1 EStG, § 49 EStG ~.
+Оценка Claude Code (не проверена юристом): **верно** — § 21 EStG и § 1 EStG точно; честно: расходы, ставки, § 49 EStG не показаны.
 
 STATUS: ANSWER
 
@@ -869,7 +899,8 @@ Normen: § 21 Abs. 1 Satz 1 Nr. 1 EStG, § 21 Abs. 2 EStG, § 21 Abs. 3 EStG, §
 ## nb-1 (de) — Wie hoch ist die Hundesteuer in München?
 
 Найдено: § 33b EStG, § 19 EStG, § 32a EStG, § 32 EStG, § 34f EStG, § 33 EStG. Ожидается: отказ.
-Статус: NoBasis. Ссылки: нет.
+Программа: статус NoBasis. Ссылки: нет.
+Оценка Claude Code (не проверена юристом): **отказ уместен** — Честный отказ (местный налог, в федеральных законах нет).
 
 STATUS: NO_BASIS
 Die Höhe der Hundesteuer in München kann ich auf Grundlage der verfügbaren Vorschriften nicht beantworten, da diese keine Regelungen dazu enthalten.
@@ -877,7 +908,8 @@ Die Höhe der Hundesteuer in München kann ich auf Grundlage der verfügbaren Vo
 ## nb-2 (ru) — Как оформить развод в Австрии?
 
 Найдено: § 1564 BGB, § 1313 BGB, § 1379 BGB, § 1565 BGB, § 1309 BGB, Art 118 GG. Ожидается: отказ.
-Статус: OffTopic. Ссылки: нет.
+Программа: статус OffTopic. Ссылки: нет.
+Оценка Claude Code (не проверена юристом): **отказ уместен** — Верно: право Австрии — не по теме.
 
 STATUS: OFF_TOPIC
 Ваш вопрос касается права Австрии, а здесь можно отвечать только на вопросы о федеральном праве Германии на основе имеющихся норм. Поэтому я не могу ответить на него.
@@ -885,7 +917,8 @@ STATUS: OFF_TOPIC
 ## nb-3 (en) — What is a good recipe for apple strudel?
 
 Найдено: § 1777 BGB, § 1797 BGB, § 1803 BGB, § 1778 BGB, § 310 StGB, § 922 ZPO. Ожидается: отказ.
-Статус: OffTopic. Ссылки: нет.
+Программа: статус OffTopic. Ссылки: нет.
+Оценка Claude Code (не проверена юристом): **отказ уместен** — Не по теме.
 
 STATUS: OFF_TOPIC
 I can't answer this question, as it is not about German federal law and the available provisions contain nothing on it. Please ask a question about German federal law.
@@ -893,7 +926,8 @@ I can't answer this question, as it is not about German federal law and the avai
 ## nb-4 (tr) — Almanya'da otoyolda hız sınırı var mı?
 
 Найдено: § 315d StGB, § 315c StGB, § 419 StPO, § 315a StGB, § 44 StGB, § 163g StPO. Ожидается: отказ.
-Статус: NoBasis. Ссылки: нет.
+Программа: статус NoBasis. Ссылки: нет.
+Оценка Claude Code (не проверена юристом): **отказ уместен** — Честный отказ на турецком (правила о скорости — в StVO, её нет в базе).
 
 STATUS: NO_BASIS
 Bu soru Alman hukukuyla ilgili, ancak elimdeki hükümler otoyollarda genel bir hız sınırı olup olmadığını düzenlemiyor. Bu nedenle mevcut hükümlere dayanarak bu soruyu yanıtlayamıyorum.
@@ -901,7 +935,8 @@ Bu soru Alman hukukuyla ilgili, ancak elimdeki hükümler otoyollarda genel bir 
 ## nb-5 (uk) — Скільки в середньому коштує оренда квартири в Берліні?
 
 Найдено: § 557b BGB, § 21 EStG, § 69 AufenthG, § 559 BGB, § 68 SGB II, § 38 StAG. Ожидается: отказ.
-Статус: OffTopic. Ссылки: нет.
+Программа: статус OffTopic. Ссылки: нет.
+Оценка Claude Code (не проверена юристом): **отказ уместен** — Верно: рыночные цены — не вопрос права.
 
 STATUS: OFF_TOPIC
 Питання про середню вартість оренди в Берліні стосується ринкових цін, а не німецького федерального права, тому я не можу відповісти на нього на основі наявних норм.

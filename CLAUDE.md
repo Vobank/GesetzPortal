@@ -66,7 +66,7 @@ src/GesetzPortal.Infrastructure  БД и внешние источники
   Import/                        LawImporter (запись в БД, редакции), ReferenceResolver
   Reading/                       LawReader (данные для страниц), ReferenceLinker (ссылки в HTML)
 src/GesetzPortal.Ai              консультация: ConsultationService, модели Ollama/Anthropic (C1), CitationChecker
-tools/GesetzPortal.Eval          проба консультации: prepare / run / import-claude / score (C3)
+tools/GesetzPortal.Eval          проба консультации: prepare / run / import-claude / score (C3, C4)
 src/GesetzPortal.Importer        фоновый сервис импорта (ImportWorker, ImportOptions)
 tests/GesetzPortal.Tests         Core/, Gii/ (синтетический GiiSample.cs и настоящие фрагменты Gii/Real/*.xml), Reading/
 ```
@@ -112,5 +112,6 @@ dotnet run --project src\GesetzPortal.Web                                       
 
 **Шаг 6 (консультация): проба сделана бесплатно 01.11.2026, ждёт решения владельца по Q1 (модель для
 сайта) и Q3 (хостинг).** Сделано: шаги 3c, 4, 4a (замечания), 5 (поиск, 25 из 30), код консультации с
-выбором модели и проба gemma4:12b / Claude Opus 5.5 — `docs/eval/`. К шагам 7–8 не переходить без
+выбором модели и проба gemma4:12b / Claude Opus 5.5 / Claude Sonnet 5.5 — `docs/eval/` (оценки программы и
+Claude Code — раздельно, C4). Ждём 15–20 вопросов владельца для пробы. К шагам 7–8 не переходить без
 указания владельца. Платный API — только с согласия (правило выше). Подробно — `docs/roadmap.md`.
