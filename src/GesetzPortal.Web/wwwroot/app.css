@@ -256,7 +256,7 @@ h1:focus { outline: none; }
 
 .page-head { margin-block-end: 1.75rem; }
 
-.page-head h1, .page-narrow h1 {
+.page-head h1, .page-narrow h1, .page-reading > h1 {
     font-family: var(--font-text);
     font-size: 2rem;
     font-weight: 600;
