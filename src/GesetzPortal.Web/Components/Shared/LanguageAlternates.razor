@@ -1,8 +1,9 @@
 @inject NavigationManager Nav
+@inject VisibleLanguages Visible
 
 @* Для поисковиков: та же страница на всех языках сайта. Ставится внутри <HeadContent> страницы. *@
 <link rel="canonical" href="@Absolute(SiteLanguage.Current)" />
-@foreach (var language in SupportedLanguages.All)
+@foreach (var language in Visible.All)
 {
     <link rel="alternate" hreflang="@language.Code" href="@Absolute(language)" />
 }

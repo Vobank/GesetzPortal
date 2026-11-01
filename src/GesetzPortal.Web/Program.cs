@@ -23,6 +23,10 @@ builder.Services.AddLawSearch(builder.Configuration.GetSection(EmbeddingOptions.
 // Переписывание вопроса перед поиском (S8): модель — секция "QueryRewrite", "Off" — выключено
 builder.Services.AddQueryRewrite(builder.Configuration.GetSection(QueryRewriteOptions.Section).Get<QueryRewriteOptions>());
 
+// Видимые языки (L2): на запущенном сайте — только проверенные переводы интерфейса
+builder.Services.AddSingleton(new VisibleLanguages(
+    builder.Configuration.GetSection(SiteOptions.Section).Get<SiteOptions>() ?? new SiteOptions()));
+
 // HTML без лишних сущностей: кириллица и умляуты выводятся как есть (страницы на ~30 % меньше)
 builder.Services.AddWebEncoders(options => options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
 
@@ -42,6 +46,18 @@ app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages:
 // На сервере — только https. Локально сайт работает по http (профиль "http"), перенаправление не нужно.
 if (!app.Environment.IsDevelopment()) app.UseHttpsRedirection();
 
+// Адрес скрытого языка ("/uk/…") — та же страница по-немецки
+var visible = app.Services.GetRequiredService<VisibleLanguages>();
+app.Use(async (context, next) =>
+{
+    if (visible.RedirectFor(context.Request.Path.Value ?? "", context.Request.QueryString.Value) is { } target)
+    {
+        context.Response.Redirect(target);
+        return;
+    }
+    await next();
+});
+
 // Язык страницы — из первого сегмента адреса ("/ru/…"); без него — немецкий
 var cultures = SupportedLanguages.All.Select(l => CultureInfo.GetCultureInfo(l.Code)).ToList();
 app.UseRequestLocalization(new RequestLocalizationOptions
@@ -59,8 +75,9 @@ app.MapStaticAssets();
 // Корень сайта: язык, выбранный посетителем раньше; иначе язык браузера (Accept-Language); иначе немецкий
 app.MapGet("/", (HttpContext context) =>
 {
-    var language = SiteCookies.ChosenLanguage(context)
-        ?? SupportedLanguages.BestMatch(context.Request.Headers.AcceptLanguage.ToString())
+    var chosen = SiteCookies.ChosenLanguage(context);
+    var language = (chosen is not null && visible.IsVisible(chosen) ? chosen : null)
+        ?? visible.BestMatch(context.Request.Headers.AcceptLanguage.ToString())
         ?? SupportedLanguages.German;
     return Results.Redirect($"/{language.Code}/gesetze");
 });
@@ -68,7 +85,7 @@ app.MapGet("/", (HttpContext context) =>
 // Выбор языка в переключателе: запомнить и открыть ту же страницу на этом языке
 app.MapGet("/sprache/{code}", (string code, string? zurueck, HttpContext context) =>
 {
-    if (!SupportedLanguages.TryGet(code, out var language)) return Results.NotFound();
+    if (!SupportedLanguages.TryGet(code, out var language) || !visible.IsVisible(language)) return Results.NotFound();
     SiteCookies.Remember(context, SiteCookies.Language, language.Code);
     return Results.Redirect(SiteLanguage.SwitchTo(language, SiteCookies.LocalPath(zurueck)));
 });

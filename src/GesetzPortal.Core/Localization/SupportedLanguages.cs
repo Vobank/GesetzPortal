@@ -59,7 +59,8 @@ public static class SupportedLanguages
     /// Лучший поддерживаемый язык по заголовку Accept-Language ("ru-RU,ru;q=0.9,en;q=0.8"):
     /// по убыванию веса q, региональный вариант сводится к языку ("pt-BR" → pt). null — ничего не подошло.
     /// </summary>
-    public static Language? BestMatch(string? acceptLanguage)
+    /// <param name="among">Из каких языков выбирать (например, только видимые на сайте); null — из всех.</param>
+    public static Language? BestMatch(string? acceptLanguage, IReadOnlyCollection<Language>? among = null)
     {
         if (string.IsNullOrWhiteSpace(acceptLanguage)) return null;
 
@@ -83,7 +84,7 @@ public static class SupportedLanguages
         }
 
         foreach (var c in candidates.OrderByDescending(c => c.Q).ThenBy(c => c.Index))
-            if (TryGet(c.Code, out var language)) return language;
+            if (TryGet(c.Code, out var language) && (among is null || among.Contains(language))) return language;
         return null;
     }
 }

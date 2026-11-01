@@ -1,4 +1,5 @@
 @inject NavigationManager Nav
+@inject VisibleLanguages Visible
 @inject IStringLocalizer<SharedResource> T
 
 @* Предложение языка из настроек браузера. Не показывается, если посетитель уже выбрал язык
@@ -30,7 +31,7 @@
         if (Uri.TryCreate(referer, UriKind.Absolute, out var from)
             && string.Equals(from.Host, HttpContext.Request.Host.Host, StringComparison.OrdinalIgnoreCase)) return;
 
-        var preferred = SupportedLanguages.BestMatch(HttpContext.Request.Headers.AcceptLanguage.ToString());
+        var preferred = Visible.BestMatch(HttpContext.Request.Headers.AcceptLanguage.ToString());
         if (preferred is not null && preferred != SiteLanguage.Current) _suggested = preferred;
     }
 }

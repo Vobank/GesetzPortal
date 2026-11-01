@@ -1,4 +1,5 @@
 @inject NavigationManager Nav
+@inject VisibleLanguages Visible
 @inject IStringLocalizer<SharedResource> T
 
 @* Без JavaScript: <details> раскрывается браузером. Ссылка ведёт через /sprache/{код}:
@@ -9,7 +10,7 @@
         <span class="lang-switch__name">@Current.NativeName</span>
     </summary>
     <ul class="lang-switch__list">
-        @foreach (var language in SupportedLanguages.All)
+        @foreach (var language in Visible.All)
         {
             <li>
                 <a href="@($"/sprache/{language.Code}?zurueck={Uri.EscapeDataString(CurrentPath)}")"
