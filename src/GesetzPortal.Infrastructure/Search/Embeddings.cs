@@ -21,6 +21,13 @@ public sealed class EmbeddingOptions
 
     /// <summary>Длинные абзацы (таблицы, приложения) обрезаются: смысл задаёт начало, а расчёт быстрее.</summary>
     public int MaxChars { get; set; } = 4000;
+
+    /// <summary>
+    /// true — векторы для абзацев всех загруженных законов, false — только ядра консультации
+    /// (<see cref="GesetzPortal.Core.Laws.Law.IsConsultationEnabled"/>). Включается разово, например:
+    /// dotnet run --project src\GesetzPortal.Importer -- --Embeddings:AllLaws=true
+    /// </summary>
+    public bool AllLaws { get; set; }
 }
 
 /// <summary>Превращает тексты в векторы (эмбеддинги) для смыслового поиска.</summary>

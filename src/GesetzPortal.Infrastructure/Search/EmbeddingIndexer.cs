@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Linq.Expressions;
 using GesetzPortal.Core.Laws;
 using GesetzPortal.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -8,9 +9,9 @@ using Pgvector;
 namespace GesetzPortal.Infrastructure.Search;
 
 /// <summary>
-/// Считает векторы для абзацев действующих редакций законов ядра (<see cref="Law.IsConsultationEnabled"/>),
-/// у которых вектора ещё нет. Векторы другой модели и закрытых редакций удаляются.
-/// Повторный запуск продолжает с того места, где остановился.
+/// Считает векторы для абзацев действующих редакций законов ядра (<see cref="Law.IsConsultationEnabled"/>)
+/// или всех законов (<see cref="EmbeddingOptions.AllLaws"/>), у которых вектора ещё нет.
+/// Векторы другой модели и закрытых редакций удаляются. Повторный запуск продолжает с того места, где остановился.
 /// </summary>
 public sealed class EmbeddingIndexer(
     GesetzPortalDbContext db,
@@ -33,10 +34,14 @@ public sealed class EmbeddingIndexer(
         logger.LogInformation("Расчёт векторов ({Model}): абзацев {Total}", embeddings.Model, total);
         var stopwatch = Stopwatch.StartNew();
         var done = 0;
+        // Порции идут по возрастанию Id: следующая начинается после последнего обработанного абзаца,
+        // иначе база каждый раз заново просматривает все уже посчитанные (сотни тысяч при AllLaws)
+        var lastId = 0L;
 
         while (true)
         {
             var batch = await Pending()
+                .Where(s => s.Id > lastId)
                 .OrderBy(s => s.Id)
                 .Take(options.BatchSize)
                 .Select(s => new
@@ -50,6 +55,7 @@ public sealed class EmbeddingIndexer(
                 })
                 .ToListAsync(ct);
             if (batch.Count == 0) break;
+            lastId = batch[^1].Id;
 
             var texts = batch
                 .Select(b => TextFor(LawNames.DisplayAbbreviation(b.OfficialAbbreviation, b.Abbreviation), b.Designation, b.Title, b.Text, options.MaxChars))
@@ -90,8 +96,12 @@ public sealed class EmbeddingIndexer(
     }
 
     private IQueryable<Subsection> Pending() =>
-        db.Subsections.Where(s =>
-            s.NormVersion.ValidTo == null
-            && s.NormVersion.Norm.Law.IsConsultationEnabled
-            && !db.SubsectionEmbeddings.Any(e => e.SubsectionId == s.Id));
+        db.Subsections
+            .Where(InScope(options.AllLaws))
+            .Where(s => !db.SubsectionEmbeddings.Any(e => e.SubsectionId == s.Id));
+
+    /// <summary>Какие абзацы нуждаются в векторе: действующая редакция; закон ядра, если не <paramref name="allLaws"/>.</summary>
+    public static Expression<Func<Subsection, bool>> InScope(bool allLaws) => allLaws
+        ? s => s.NormVersion.ValidTo == null
+        : s => s.NormVersion.ValidTo == null && s.NormVersion.Norm.Law.IsConsultationEnabled;
 }
