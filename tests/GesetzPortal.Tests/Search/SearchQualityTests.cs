@@ -30,9 +30,9 @@ public class SearchQualityTests(ITestOutputHelper output)
 {
     /// <summary>
     /// Нижняя граница доли вопросов, у которых ожидаемая норма в первых пяти результатах (гибридный поиск).
-    /// Выставлена по замеру 01.11.2026 с небольшим запасом — тест ловит ухудшение.
+    /// Замер 01.11.2026: вместе 25 из 30 (83 %), по смыслу 26, по словам 2. Порог с запасом — тест ловит ухудшение.
     /// </summary>
-    public const double MinimumTop5 = 0.70;
+    public const double MinimumTop5 = 0.75;
 
     private sealed record Question(string Id, string Lang, string Question_, string[] Expected);
 

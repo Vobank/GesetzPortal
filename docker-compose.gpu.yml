@@ -1,0 +1,16 @@
+# Ollama на видеокарте NVIDIA (на машине владельца — RTX 5080, 16 ГБ).
+# Подключается поверх docker-compose.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+# На машине владельца это прописано в локальном .env (не в git):
+#   COMPOSE_FILE=docker-compose.yml;docker-compose.gpu.yml
+# Без видеокарты NVIDIA этот файл не подключать — контейнер не запустится.
+
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

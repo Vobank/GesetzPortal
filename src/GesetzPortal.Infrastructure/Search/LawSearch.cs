@@ -58,6 +58,12 @@ public sealed class LawSearch(
 
     private const int RrfK = 60;
 
+    // Веса списков в RRF. Поиск по смыслу работает на любом языке и надёжнее всего (замер 01.11.2026:
+    // 26 из 30 против 2 из 30 по словам); слова и заголовки — дополнение для немецких запросов.
+    private const double MeaningWeight = 1.0;
+    private const double TextWeight = 0.5;
+    private const double TitleWeight = 0.5;
+
     /// <summary>До какого времени не обращаться к Ollama после отказа (общий для всех запросов).</summary>
     private static DateTimeOffset _meaningUnavailableUntil;
     // Маркеры найденных слов в ts_headline: символы, которых нет в текстах законов
@@ -71,8 +77,11 @@ public sealed class LawSearch(
         if (query.Length > 500) query = query[..500];
         if (query.Length == 0) return new(query, [], false);
 
-        var text = sources.HasFlag(SearchSources.Text) ? await TextSearchAsync(query, ct) : [];
-        var titles = sources.HasFlag(SearchSources.Text) ? await TitleSearchAsync(query, ct) : [];
+        // По словам — только немецкий запрос или короткий (номер, термин): иначе английские и турецкие
+        // слова ("the", "is") совпадают с огромными абзацами и вытесняют найденное по смыслу
+        var useText = sources.HasFlag(SearchSources.Text) && UseTextSearch(query);
+        var text = useText ? await TextSearchAsync(query, ct) : [];
+        var titles = useText ? await TitleSearchAsync(query, ct) : [];
         var (meaning, meaningUsed) = sources.HasFlag(SearchSources.Meaning) ? await MeaningSearchAsync(query, ct) : ([], false);
         var cited = sources.HasFlag(SearchSources.Citation) ? await CitedNormsAsync(query, ct) : [];
 
@@ -93,7 +102,7 @@ public sealed class LawSearch(
             var c = For(s.NormId);
             if (c.ByText) continue;
             c.ByText = true;
-            c.Score += 1.0 / (RrfK + ++rank);
+            c.Score += TextWeight / (RrfK + ++rank);
             c.SubsectionId = hit.SubsectionId;
             c.Headline = hit.Headline;
         }
@@ -105,7 +114,7 @@ public sealed class LawSearch(
             var c = For(s.NormId);
             if (c.ByMeaning) continue;
             c.ByMeaning = true;
-            c.Score += 1.0 / (RrfK + ++rank);
+            c.Score += MeaningWeight / (RrfK + ++rank);
             c.SubsectionId ??= id;
         }
 
@@ -115,7 +124,7 @@ public sealed class LawSearch(
         {
             var c = For(normId);
             c.ByText = true;
-            c.Score += 1.0 / (RrfK + ++rank);
+            c.Score += TitleWeight / (RrfK + ++rank);
         }
 
         foreach (var normId in cited)
@@ -196,7 +205,8 @@ public sealed class LawSearch(
             JOIN "NormVersions" v ON v."Id" = s."NormVersionId" AND v."ValidTo" IS NULL
             CROSS JOIN q
             WHERE s."SearchVector" @@ q.query
-            ORDER BY ts_rank_cd(s."SearchVector", q.query) DESC, s."Id"
+            -- 1: поправка на длину абзаца (огромные таблицы иначе совпадают со всем)
+            ORDER BY ts_rank_cd(s."SearchVector", q.query, 1) DESC, s."Id"
             LIMIT {CandidateLimit}
             """).ToListAsync(ct);
     }
@@ -282,6 +292,29 @@ public sealed class LawSearch(
             if (normId is { } id && !result.Contains(id)) result.Add(id);
         }
         return result;
+    }
+
+    private static readonly HashSet<string> GermanFunctionWords =
+    [
+        "der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer", "und", "oder",
+        "ist", "sind", "wird", "werden", "nicht", "ich", "mit", "von", "bei", "für", "wer", "wie", "was",
+        "wann", "wo", "darf", "kann", "muss", "welche", "welcher", "welches", "nach", "auf", "im", "zum",
+        "zur", "wenn", "mein", "meine", "mir", "mich", "gilt", "gelten",
+    ];
+
+    /// <summary>
+    /// Искать ли по словам: запрос из 1–3 слов (номер нормы, термин) или похожий на немецкий
+    /// (умляут, ß или немецкое служебное слово). Тексты законов — немецкие.
+    /// </summary>
+    public static bool UseTextSearch(string query)
+    {
+        var words = query.ToLowerInvariant()
+            .Split((char[])[' ', ',', '.', '?', '!', ';', ':', '(', ')', '"', '\'', '\n', '\t'], StringSplitOptions.RemoveEmptyEntries);
+        if (words.Length <= 3) return true;
+        // Умляуты есть и в турецком (ö, ü) — считаем их признаком немецкого, только если нет турецких букв
+        var turkish = query.IndexOfAny(['ş', 'ğ', 'ı', 'ç', 'Ş', 'Ğ', 'İ', 'Ç']) >= 0;
+        if (!turkish && query.IndexOfAny(['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü']) >= 0) return true;
+        return words.Any(GermanFunctionWords.Contains);
     }
 
     // ---------- Фрагменты текста ----------

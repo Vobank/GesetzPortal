@@ -61,7 +61,7 @@ src/GesetzPortal.Core            доменная модель без внешн
   Localization/                  SupportedLanguages (12 языков)
 src/GesetzPortal.Infrastructure  БД и внешние источники
   Persistence/                   GesetzPortalDbContext, Configurations/, Migrations/
-  Search/                        SubsectionEmbedding (векторы, отдельно от Core)
+  Search/                        LawSearch (гибридный поиск), EmbeddingIndexer, OllamaEmbeddingClient, SubsectionEmbedding
   Gii/                           разбор XML gesetze-im-internet.de, разбор ссылок, справочник законов
   Import/                        LawImporter (запись в БД, редакции), ReferenceResolver
   Reading/                       LawReader (данные для страниц), ReferenceLinker (ссылки в HTML)
@@ -75,9 +75,11 @@ Web→Core,Infrastructure,Ai; Tests→Core,Infrastructure,Ai,Web.
 ## Команды (PowerShell, из корня репозитория)
 
 ```powershell
-docker compose up -d                                   # база: контейнер gesetzportal-db, порт 5432
+docker compose up -d                                   # база (gesetzportal-db, 5432) и Ollama (gesetzportal-ollama, 11434; на этой машине — на видеокарте через .env, S5)
+docker exec gesetzportal-ollama ollama pull bge-m3      # модель для поиска по смыслу (один раз, ~1,2 ГБ)
 dotnet build GesetzPortal.slnx
 dotnet test GesetzPortal.slnx
+$env:GESETZPORTAL_SEARCH_EVAL="1"; dotnet test GesetzPortal.slnx --filter Category=SearchQuality   # 30 вопросов, нужны база и Ollama
 powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1 -Name <ИмяМиграции>   # создать и применить
 powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1                       # только применить
 dotnet run --project src\GesetzPortal.Importer                                  # импорт ядра (17 законов)

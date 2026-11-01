@@ -133,3 +133,18 @@ public class ReadingImportTests
         Assert.DoesNotContain("<p>", html);
     }
 }
+
+public class SearchLanguageGateTests
+{
+    [Theory]
+    [InlineData("Mord", true)]
+    [InlineData("§ 573 BGB", true)]
+    [InlineData("Kündigung durch den Vermieter wegen Eigenbedarf", true)]
+    [InlineData("Wer ist Kaufmann im Sinne des Handelsgesetzbuchs?", true)]
+    [InlineData("What is the notice period for a tenant who wants to terminate a lease?", false)]
+    [InlineData("Kiracı kira sözleşmesini en geç ne zaman feshetmeli, fesih süresi nedir?", false)]
+    [InlineData("Какое наказание предусмотрено за мошенничество?", false)]
+    [InlineData("Hırsızlığın cezası nedir?", true)] // короткий запрос — по словам ищем всегда
+    public void Text_search_only_for_german_or_short_queries(string query, bool expected) =>
+        Assert.Equal(expected, GesetzPortal.Infrastructure.Search.LawSearch.UseTextSearch(query));
+}
