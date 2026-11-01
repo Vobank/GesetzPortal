@@ -72,7 +72,17 @@ public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch sear
         if (reply.StopReason == "refusal") status = ConsultationStatus.NoBasis;
 
         var directory = await NormDirectoryAsync(ct);
-        var citations = CitationChecker.Check(text, context.Norms, directory.Resolve);
+
+        // Нормы, на которые ссылается текст показанных норм: модель может повторить такую ссылку
+        var shownIds = context.Norms.Select(n => n.NormId).ToList();
+        var mentioned = (await db.CrossReferences.AsNoTracking()
+                .Where(r => shownIds.Contains(r.SourceSubsection.NormVersion.NormId)
+                    && r.SourceSubsection.NormVersion.ValidTo == null && r.TargetNormId != null)
+                .Select(r => r.TargetNormId!.Value)
+                .ToListAsync(ct))
+            .ToHashSet();
+
+        var citations = CitationChecker.Check(text, context.Norms, directory.LawKnown, directory.Resolve, mentioned);
         return new ConsultationResult(context, modelName, status, text, citations, reply.Duration, reply.InputTokens, reply.OutputTokens);
     }
 
@@ -111,6 +121,9 @@ public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch sear
         Dictionary<string, (int Id, string Slug)> lawByKey,
         Dictionary<(int LawId, NormKind Kind, string Number), int> normByKey)
     {
+        public bool LawKnown(string abbreviation) =>
+            lawByKey.ContainsKey(ReferenceExtractor.NormalizeAbbreviation(abbreviation));
+
         public (string LawSlug, string Segment, int NormId)? Resolve(string abbreviation, NormKind kind, string number)
         {
             if (!lawByKey.TryGetValue(ReferenceExtractor.NormalizeAbbreviation(abbreviation), out var law)) return null;

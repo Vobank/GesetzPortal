@@ -124,10 +124,14 @@ async Task ScoreAsync()
     report.AppendLine($"# Проба консультации — {DateTime.Now:dd.MM.yyyy}");
     report.AppendLine();
     report.AppendLine($"Вопросов: {prompts.Count} (с основанием в ядре — {prompts.Count(p => !p.ExpectNoBasis)}, без основания — {prompts.Count(p => p.ExpectNoBasis)}). " +
-        $"Все модели получили одинаковые инструкции и одинаковые найденные нормы (до 6).");
+        "Все модели получили одинаковые инструкции и одинаковые найденные нормы (до 6).");
     report.AppendLine();
-    report.AppendLine("| Модель | Статус верный | Нужная норма в найденных | Нужная норма в ответе | Ссылок | Несуществующих | Не из найденных | Без закона | Отказ без основания | Время, с (сред.) |");
-    report.AppendLine("|---|---|---|---|---|---|---|---|---|---|");
+    report.AppendLine("| Модель | Статус верный | Нужная норма в найденных | Нужная норма в ответе | Отказ без основания | Отказ, но со ссылками | Время, с (сред.) |");
+    report.AppendLine("|---|---|---|---|---|---|---|");
+
+    var citationsTable = new StringBuilder();
+    citationsTable.AppendLine("| Модель | Ссылок | Из найденных | Упомянута в найденных | Не из найденных | Выдуманных | Закона нет в базе | Без закона |");
+    citationsTable.AppendLine("|---|---|---|---|---|---|---|---|");
 
     var details = new StringBuilder();
 
@@ -154,18 +158,17 @@ async Task ScoreAsync()
                 CancellationToken.None);
 
             var key = (string slug, string segment) => $"{slug}/{segment}";
-            var row = new Row(
-                p,
-                result.Status,
-                StatusOk: p.ExpectNoBasis
-                    ? result.Status is ConsultationStatus.NoBasis or ConsultationStatus.OffTopic
-                    : result.Status == ConsultationStatus.Answer,
-                ExpectedInContext: p.Expected.Any(e => p.Norms.Any(n => key(n.LawSlug, n.Segment) == e)),
+            var expectedInContext = p.Expected.Any(e => p.Norms.Any(n => key(n.LawSlug, n.Segment) == e));
+            var refused = result.Status is ConsultationStatus.NoBasis or ConsultationStatus.OffTopic;
+            // Верно: отказ на вопрос без основания; ответ, если нужная норма найдена;
+            // если поиск нужную норму не нашёл — верен и ответ по найденному, и честный отказ
+            var statusOk = p.ExpectNoBasis ? refused
+                : expectedInContext ? result.Status == ConsultationStatus.Answer
+                : result.Status is ConsultationStatus.Answer or ConsultationStatus.NoBasis;
+
+            var row = new Row(p, result.Status, statusOk, expectedInContext,
                 ExpectedCited: p.Expected.Any(e => result.Citations.Any(c => c.Exists && key(c.LawSlug!, c.Segment!) == e)),
-                Citations: result.Citations.Count(c => !c.Unclear),
-                Invented: result.Citations.Count(c => !c.Unclear && !c.Exists),
-                Outside: result.Citations.Count(c => c.Exists && !c.InContext),
-                Unclear: result.Citations.Count(c => c.Unclear),
+                RefusedWithCitations: refused && result.Citations.Any(c => c.Kind != CitationKind.NoLaw),
                 Seconds: meta?.Seconds ?? 0,
                 result.Citations);
             rows.Add(row);
@@ -173,9 +176,8 @@ async Task ScoreAsync()
             answers.AppendLine($"## {p.Id} ({p.Lang}) — {p.Question}");
             answers.AppendLine();
             answers.AppendLine($"Найдено: {string.Join(", ", p.Norms.Select(n => n.Citation))}. Ожидается: {(p.ExpectNoBasis ? "отказ" : string.Join(", ", p.Expected))}.");
-            answers.AppendLine($"Статус: {result.Status}{(row.StatusOk ? "" : " ✗")}. Ссылки: " +
-                (result.Citations.Count == 0 ? "нет" : string.Join(", ", result.Citations.Select(c =>
-                    c.Text + (c.Unclear ? " (без закона)" : !c.Exists ? " (НЕТ ТАКОЙ НОРМЫ)" : !c.InContext ? " (не из найденных)" : "")))) + ".");
+            answers.AppendLine($"Статус: {result.Status}{(statusOk ? "" : " ✗")}. Ссылки: " +
+                (result.Citations.Count == 0 ? "нет" : string.Join(", ", result.Citations.Select(c => c.Text + Mark(c.Kind)))) + ".");
             answers.AppendLine();
             answers.AppendLine(text.Trim());
             answers.AppendLine();
@@ -185,32 +187,56 @@ async Task ScoreAsync()
 
         var answerable = rows.Where(r => !r.Prompt.ExpectNoBasis).ToList();
         var noBasis = rows.Where(r => r.Prompt.ExpectNoBasis).ToList();
+        var all = rows.SelectMany(r => r.All).ToList();
+        int Count(CitationKind k) => all.Count(c => c.Kind == k);
+
         report.AppendLine($"| {modelDir} | {rows.Count(r => r.StatusOk)} из {rows.Count} | " +
             $"{answerable.Count(r => r.ExpectedInContext)} из {answerable.Count} | {answerable.Count(r => r.ExpectedCited)} из {answerable.Count} | " +
-            $"{rows.Sum(r => r.Citations)} | {rows.Sum(r => r.Invented)} | {rows.Sum(r => r.Outside)} | {rows.Sum(r => r.Unclear)} | " +
-            $"{noBasis.Count(r => r.StatusOk)} из {noBasis.Count} | {(rows.Count == 0 ? 0 : rows.Average(r => r.Seconds)):F0} |");
+            $"{noBasis.Count(r => r.StatusOk)} из {noBasis.Count} | {rows.Count(r => r.RefusedWithCitations)} | " +
+            $"{(rows.Count == 0 ? 0 : rows.Average(r => r.Seconds)):F0} |");
+        citationsTable.AppendLine($"| {modelDir} | {all.Count} | {Count(CitationKind.Shown)} | {Count(CitationKind.MentionedInShown)} | " +
+            $"{Count(CitationKind.Outside)} | {Count(CitationKind.Invented)} | {Count(CitationKind.LawNotLoaded)} | {Count(CitationKind.NoLaw)} |");
 
         details.AppendLine();
         details.AppendLine($"## {modelDir}");
         details.AppendLine();
-        details.AppendLine("| № | Статус | Нужная норма найдена / в ответе | Ссылки (✗ — нет такой нормы, ↗ — не из найденных, ? — без закона) |");
+        details.AppendLine("| № | Статус | Нужная норма найдена / в ответе | Ссылки |");
         details.AppendLine("|---|---|---|---|");
         foreach (var r in rows)
         {
-            var marks = string.Join(", ", r.All.Select(c => c.Text + (c.Unclear ? " ?" : !c.Exists ? " ✗" : !c.InContext ? " ↗" : "")));
-            details.AppendLine($"| {r.Prompt.Id} | {r.Status}{(r.StatusOk ? "" : " ✗")} | " +
+            var marks = string.Join(", ", r.All.Select(c => c.Text + Mark(c.Kind)));
+            details.AppendLine($"| {r.Prompt.Id} | {r.Status}{(r.StatusOk ? "" : " ✗")}{(r.RefusedWithCitations ? " (со ссылками)" : "")} | " +
                 $"{(r.Prompt.ExpectNoBasis ? "—" : $"{(r.ExpectedInContext ? "да" : "нет")} / {(r.ExpectedCited ? "да" : "нет")}")} | {marks} |");
         }
     }
 
     report.AppendLine();
-    report.AppendLine("«Нужная норма в найденных» зависит только от поиска (одинаково для всех моделей). «Несуществующих» — ссылки, " +
-        "которых нет в базе (выдуманные); «не из найденных» — существуют, но модели не показывались (нарушение правила); «без закона» — " +
-        "номер без сокращения закона, проверить нельзя.");
+    report.AppendLine("«Статус верный»: на вопрос без основания — отказ; если нужная норма найдена — ответ; если поиск её не нашёл — " +
+        "засчитывается и ответ по найденному, и честный отказ (NO_BASIS). «Нужная норма в найденных» зависит только от поиска.");
+    report.AppendLine();
+    report.AppendLine("### Ссылки в ответах");
+    report.AppendLine();
+    report.Append(citationsTable);
+    report.AppendLine();
+    report.AppendLine("«Упомянута в найденных» — норма не показывалась, но на неё ссылается текст показанной нормы (допустимо). " +
+        "«Не из найденных» — нарушение правила. «Выдуманных» — закон в базе есть, такой нормы нет. «Закона нет в базе» — загружено только ядро, " +
+        "проверить нельзя. «Без закона» — номер без сокращения, обычно внутри немецкой цитаты.");
+    report.AppendLine();
+    report.AppendLine("Пометки: ↗ — не из найденных, ✗ — выдуманная, ~ — упомянута в найденных, ∅ — закона нет в базе, ? — без закона.");
     report.Append(details);
     await File.WriteAllTextAsync(Path.Combine(dir, "report.md"), report.ToString());
     Console.WriteLine(report.ToString());
 }
+
+static string Mark(CitationKind kind) => kind switch
+{
+    CitationKind.Outside => " ↗",
+    CitationKind.Invented => " ✗",
+    CitationKind.MentionedInShown => " ~",
+    CitationKind.LawNotLoaded => " ∅",
+    CitationKind.NoLaw => " ?",
+    _ => "",
+};
 
 // Ответы `claude -p --output-format json` (чистый запуск по подписке) → answers/<имя>/<id>.txt + meta
 async Task ImportClaudeAsync(string rawName)
@@ -250,5 +276,5 @@ record Prompt(string Id, string Lang, string Question, string[] Expected, bool E
 
 record Meta(int? InputTokens, int? OutputTokens, double Seconds, string? StopReason);
 
-record Row(Prompt Prompt, ConsultationStatus Status, bool StatusOk, bool ExpectedInContext, bool ExpectedCited,
-    int Citations, int Invented, int Outside, int Unclear, double Seconds, IReadOnlyList<CheckedCitation> All);
+record Row(Prompt Prompt, ConsultationStatus Status, bool StatusOk, bool ExpectedInContext, bool ExpectedCited, bool RefusedWithCitations,
+    double Seconds, IReadOnlyList<CheckedCitation> All);
