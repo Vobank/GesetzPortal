@@ -19,6 +19,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Фрагменты настоящих XML с gesetze-im-internet.de для тестов разбора -->
+    <None Update="Gii\Real\*.xml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\GesetzPortal.Core\GesetzPortal.Core.csproj" />
     <ProjectReference Include="..\..\src\GesetzPortal.Infrastructure\GesetzPortal.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\GesetzPortal.Ai\GesetzPortal.Ai.csproj" />

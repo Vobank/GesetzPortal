@@ -55,9 +55,9 @@ public static partial class ContentRenderer
             .ToList();
     }
 
-    /// <summary>Сжимает пробелы и переводы строк из разметки XML в один пробел.</summary>
+    /// <summary>Сжимает пробелы и переводы строк в один пробел и приводит буквы к NFC ("u" + U+0308 → "ü").</summary>
     public static string NormalizeWhitespace(string value) =>
-        WhitespaceRegex().Replace(value.Replace(' ', ' '), " ").Trim();
+        ReferenceExtractor.ToNfc(WhitespaceRegex().Replace(value.Replace(' ', ' '), " ").Trim());
 
     private static Draft Current(List<Draft> drafts)
     {
@@ -150,7 +150,7 @@ public static partial class ContentRenderer
         switch (node)
         {
             case XText t:
-                sb.Append(WebUtility.HtmlEncode(WhitespaceRegex().Replace(t.Value.Replace(' ', ' '), " ")));
+                sb.Append(WebUtility.HtmlEncode(ReferenceExtractor.ToNfc(WhitespaceRegex().Replace(t.Value.Replace(' ', ' '), " "))));
                 return;
 
             case XElement e when IsSkipped(e):

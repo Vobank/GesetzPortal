@@ -1,0 +1,251 @@
+using System.Xml.Linq;
+using GesetzPortal.Core.Laws;
+using GesetzPortal.Infrastructure.Gii;
+
+namespace GesetzPortal.Tests.Gii;
+
+/// <summary>
+/// Разбор ссылок на фрагментах настоящих файлов gesetze-im-internet.de (папка Gii/Real, элементы
+/// &lt;norm&gt; скачаны 01.11.2026). Случаи взяты из ложных связей, найденных после шага 3b.
+/// </summary>
+public class RealReferenceTests
+{
+    private static IReadOnlyList<GiiReference> RefsOf(string fixture)
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "Gii", "Real", fixture + ".xml");
+        var norm = XElement.Load(path, LoadOptions.PreserveWhitespace);
+        var content = norm.Descendants("Content").First();
+        return ContentRenderer.Render(content).SelectMany(s => s.References).ToList();
+    }
+
+    /// <summary>
+    /// Ссылки с этим номером, текст которых начинается с <paramref name="raw"/> (хотя бы одна).
+    /// Одна и та же норма может упоминаться в нескольких абзацах — проверяются все упоминания.
+    /// </summary>
+    private static IReadOnlyList<GiiReference> Find(IReadOnlyList<GiiReference> refs, string raw, string number)
+    {
+        var found = refs.Where(r => r.RawText.StartsWith(raw, StringComparison.Ordinal) && r.NormNumber == number).ToList();
+        Assert.NotEmpty(found);
+        return found;
+    }
+
+    private static void AssertName(IReadOnlyList<GiiReference> refs, string raw, string number, string lawName) =>
+        Assert.All(Find(refs, raw, number), r =>
+        {
+            Assert.Equal(lawName, r.LawName);
+            Assert.Null(r.LawAbbreviation);
+            Assert.False(r.IsExternal);
+        });
+
+    private static void AssertInternal(IReadOnlyList<GiiReference> refs, string raw, string number) =>
+        Assert.All(Find(refs, raw, number), r => Assert.True(r.IsInternal));
+
+    private static void AssertNotInternal(IReadOnlyList<GiiReference> refs, string raw, string number) =>
+        Assert.All(Find(refs, raw, number), r => Assert.False(r.IsInternal));
+
+    // ---------- Закон назван в конце цепочки ----------
+
+    [Fact]
+    public void Law_at_end_of_chain_applies_to_whole_chain_bgb_571()
+    {
+        // "… nach § 721 oder § 794a der Zivilprozessordnung …"
+        var refs = RefsOf("bgb-571");
+        AssertName(refs, "§ 721", "721", "Zivilprozessordnung");
+        AssertName(refs, "§ 794a", "794a", "Zivilprozessordnung");
+    }
+
+    [Fact]
+    public void Chain_with_articles_and_commas_bgb_2250()
+    {
+        // "… die Vorschriften des § 6 Abs. 1 Nr. 1 bis 3, der §§ 7, 26 Abs. 2 Nr. 2 bis 5 und des § 27 des Beurkundungsgesetzes"
+        var refs = RefsOf("bgb-2250");
+        AssertName(refs, "§ 6", "6", "Beurkundungsgesetzes");
+        AssertName(refs, "§§ 7", "7", "Beurkundungsgesetzes");
+        AssertName(refs, "§§ 7", "26", "Beurkundungsgesetzes");
+        AssertName(refs, "§ 27", "27", "Beurkundungsgesetzes");
+        // "§ 13 Abs. 1, 3 Satz 1, §§ 23, 28 des Beurkundungsgesetzes"
+        AssertName(refs, "§ 13", "13", "Beurkundungsgesetzes");
+    }
+
+    [Fact]
+    public void Chain_with_sowie_die_aufenthg_14a()
+    {
+        // "§ 69 Absatz 2 Satz 1 und 4 bis 6 sowie die §§ 70 und 70a des Asylgesetzes" — § 69 AsylG (Asylverfahrenshaft)
+        var refs = RefsOf("aufenthg_2004-14a");
+        AssertName(refs, "§ 69", "69", "Asylgesetzes");
+        AssertName(refs, "§§ 70", "70a", "Asylgesetzes");
+    }
+
+    [Fact]
+    public void Comma_chains_stpo_443()
+    {
+        var refs = RefsOf("stpo-443");
+        // "§ 330 Abs. 2, § 330a Abs. 1, 2 des Strafgesetzbuches"
+        AssertName(refs, "§ 330 ", "330", "Strafgesetzbuches");
+        // "den §§ 51, 52 Abs. 1 Nr. 1, 2 Buchstabe c und d, Abs. 5, 6 des Waffengesetzes"
+        AssertName(refs, "§§ 51", "51", "Waffengesetzes");
+        AssertName(refs, "§§ 51", "52", "Waffengesetzes");
+        // "§ 21, oder § 22a Abs. 1 bis 3 des Gesetzes über die Kontrolle von Kriegswaffen" — общее название, но не свой закон
+        AssertNotInternal(refs, "§ 21", "21");
+    }
+
+    [Fact]
+    public void Law_name_after_list_of_paragraph_groups_hgb_10a()
+    {
+        // "§§ 393 bis 395 und §§ 397 bis 399 des Gesetzes über das Verfahren in Familiensachen …"
+        var refs = RefsOf("hgb-10a");
+        AssertNotInternal(refs, "§§ 393", "393");
+        AssertNotInternal(refs, "§§ 393", "395");
+    }
+
+    // ---------- Уточнения, продолжающиеся после "und"/"oder"/"," ----------
+
+    [Fact]
+    public void Qualifier_continues_after_und_asylg_70b()
+    {
+        // "§ 62 Absatz 3 Satz 1 Nummer 4 und Absatz 3a des Aufenthaltsgesetzes"
+        var r = Assert.Single(Find(RefsOf("asylvfg_1992-70b"), "§ 62 Absatz 3 Satz", "62"));
+        Assert.Equal("Aufenthaltsgesetzes", r.LawName);
+        Assert.Equal("3", r.SubsectionNumber);
+    }
+
+    [Fact]
+    public void Qualifier_continues_after_oder_stpo_463a() =>
+        // "§ 68b Abs. 1 Satz 1 Nr. 7 oder Nr. 11 des Strafgesetzbuchs"
+        AssertName(RefsOf("stpo-463a"), "§ 68b Abs. 1 Satz 1 Nr. 7", "68b", "Strafgesetzbuchs");
+
+    [Fact]
+    public void Qualifier_continues_after_comma_zpo_729() =>
+        // "§ 25 Abs. 1 Satz 1, Abs. 2 des Handelsgesetzbuchs"
+        AssertName(RefsOf("zpo-729"), "§ 25", "25", "Handelsgesetzbuchs");
+
+    [Fact]
+    public void Catalog_items_of_stgb_127()
+    {
+        var refs = RefsOf("stgb-127");
+        // В файле "ü" записано как "u" + U+0308 — после нормализации название распознаётся
+        AssertName(refs, "§ 19", "19", "Grundstoffüberwachungsgesetzes");
+        // "§ 29 Absatz 1 Satz 1 Nummer 1, auch in Verbindung mit Absatz 6, sowie Absatz 2 und 3 des Betäubungsmittelgesetzes"
+        AssertName(refs, "§ 29", "29", "Betäubungsmittelgesetzes");
+        // "§ 52 Absatz 1 Nummer 1 und 2 Buchstabe b und c, Absatz 2 und 3 Nummer 1 und 7 sowie Absatz 5 und 6 des Waffengesetzes"
+        AssertName(refs, "§ 52", "52", "Waffengesetzes");
+        // Собственные нормы StGB остаются внутренними
+        AssertInternal(refs, "§§ 86", "86a");
+        AssertInternal(refs, "§§ 263", "303b");
+    }
+
+    [Fact]
+    public void Buchstaben_with_plural_burlg_12() =>
+        // "§ 1 Abs. 2 Buchstaben a bis c des Heimarbeitsgesetzes"
+        AssertName(RefsOf("burlg-12"), "§ 1 Abs. 2 Buchstaben", "1", "Heimarbeitsgesetzes");
+
+    [Fact]
+    public void Ff_after_number_estg_86() =>
+        // "nach den §§ 52 ff. des Bundesbesoldungsgesetzes"
+        AssertName(RefsOf("estg-86"), "§§ 52 ff.", "52", "Bundesbesoldungsgesetzes");
+
+    [Fact]
+    public void Law_name_starting_with_lowercase_zpo_130c() =>
+        // "§ 12 des eID-Karte-Gesetzes oder § 78 Absatz 5 des Aufenthaltsgesetzes"
+        AssertName(RefsOf("zpo-130c"), "§ 12", "12", "eID-Karte-Gesetzes");
+
+    // ---------- Каталоги "1. aus dem Strafgesetzbuch:" ----------
+
+    [Fact]
+    public void Catalog_headers_name_the_law_stpo_100a()
+    {
+        var refs = RefsOf("stpo-100a");
+        // "1. aus dem Strafgesetzbuch: a) … nach den §§ 80a bis 82 …"
+        AssertName(refs, "§§ 80a", "80a", "Strafgesetzbuch");
+        // "2. aus der Abgabenordnung: a) Steuerhinterziehung unter den in § 370 Absatz 3 Satz 2 Nummer 5 genannten …"
+        AssertName(refs, "§ 370", "370", "Abgabenordnung");
+        // Номер пункта "2." после "§§ 332 und 334," — не ссылка на § 2
+        Assert.DoesNotContain(refs, r => r.NormNumber == "2" && r.RawText.Contains("334"));
+        Assert.All(refs.Where(r => r.RawText.Contains("332 und 334")), r => Assert.Equal("Strafgesetzbuch", r.LawName));
+    }
+
+    [Fact]
+    public void Catalog_aus_diesem_Gesetz_stays_internal_stgb_76a()
+    {
+        var refs = RefsOf("stgb-76a");
+        // "1. aus diesem Gesetz: … § 261 Absatz 1 und 2," — собственный StGB; "2. aus der Abgabenordnung: … § 370"
+        Assert.Contains(refs, r => r.NormNumber == "261" && r.IsInternal);
+        Assert.Contains(refs, r => r.NormNumber == "370" && r.LawName == "Abgabenordnung");
+        Assert.DoesNotContain(refs, r => r.NormNumber == "2" && r.RawText.Contains('\n'));
+    }
+
+    // ---------- Книги SGB без слова "Sozialgesetzbuch" ----------
+
+    [Fact]
+    public void Book_without_sozialgesetzbuch_is_kept_as_name_sgb_2_16()
+    {
+        // "§ 47 des Dritten Buches" в SGB II — это SGB III; закон определяет ReferenceResolver
+        var r = Find(RefsOf("sgb_2-16"), "§ 47", "47")[0];
+        Assert.Equal("Dritten Buches", r.LawName);
+        Assert.Equal(3, ReferenceExtractor.SgbBookNumber(r.LawName!));
+    }
+
+    [Theory]
+    [InlineData("Dritten Buches", 3)]
+    [InlineData("Zehnten Buches", 10)]
+    [InlineData("Ersten Buchs", 1)]
+    public void Recognizes_sgb_book_names(string name, int book) =>
+        Assert.Equal(book, ReferenceExtractor.SgbBookNumber(name));
+
+    [Fact]
+    public void Ordinary_law_name_is_not_a_book() =>
+        Assert.Null(ReferenceExtractor.SgbBookNumber("Strafgesetzbuches"));
+
+    // ---------- Внутренние ссылки, которые должны остаться внутренними ----------
+
+    [Fact]
+    public void Chain_breaks_at_other_words_zpo_802d()
+    {
+        // "nach § 802c dieses Gesetzes oder nach § 284 der Abgabenordnung"
+        var refs = RefsOf("zpo-802d");
+        AssertInternal(refs, "§ 802c", "802c");
+        AssertName(refs, "§ 284", "284", "Abgabenordnung");
+    }
+
+    [Fact]
+    public void Chain_breaks_at_preposition_estg_39a()
+    {
+        // "§§ 10e, 10f, 10g, 10h, 10i, nach § 15b des Berlinförderungsgesetzes"
+        var refs = RefsOf("estg-39a");
+        AssertInternal(refs, "§§ 10e", "10e");
+        AssertInternal(refs, "§§ 10e", "10i");
+        AssertName(refs, "§ 15b", "15b", "Berlinförderungsgesetzes");
+    }
+
+    [Fact]
+    public void Gesetzliche_is_not_a_law_name_sgb_12_52()
+    {
+        // "§§ 47 bis 51 entsprechen den Leistungen der gesetzlichen Krankenversicherung"
+        var refs = RefsOf("sgb_12-52");
+        AssertInternal(refs, "§§ 47", "47");
+        AssertInternal(refs, "§§ 47", "51");
+    }
+
+    [Fact]
+    public void Eu_act_at_end_of_chain_does_not_make_section_external()
+    {
+        var refs = ReferenceExtractor.Extract("nach § 5 und Artikel 3 der Verordnung (EU) 2020/1784");
+        Assert.True(refs.Single(r => r.NormNumber == "5").IsInternal);
+        Assert.True(refs.Single(r => r.NormNumber == "3").IsExternal);
+    }
+
+    [Fact]
+    public void Abbreviation_at_end_of_chain_applies_to_whole_chain()
+    {
+        var refs = ReferenceExtractor.Extract("§ 280 Abs. 1 und § 241 Abs. 2 BGB");
+        Assert.All(refs, r => Assert.Equal("BGB", r.LawAbbreviation));
+        Assert.Equal(2, refs.Count);
+    }
+
+    [Fact]
+    public void Kind_of_reference_is_kept_in_catalog()
+    {
+        var refs = RefsOf("stpo-100a");
+        Assert.All(refs.Where(r => r.RawText.StartsWith('§')), r => Assert.Equal(NormKind.Section, r.Kind));
+    }
+}

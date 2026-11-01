@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.RegularExpressions;
 using GesetzPortal.Core.Laws;
 
@@ -9,33 +10,60 @@ namespace GesetzPortal.Infrastructure.Gii;
 /// <item>"§ 242 BGB", "§ 7 Abs. 2 SGB II" — по сокращению;</item>
 /// <item>"§ 129b Abs. 1, des Strafgesetzbuches", "§§ 52 bis 54 der Abgabenordnung" — по полному названию;</item>
 /// <item>"§ 20 des Zweiten Buches Sozialgesetzbuch" — книги SGB превращаются в сокращение "SGB 2";</item>
+/// <item>"§ 47 des Dritten Buches" — книга SGB без слова "Sozialgesetzbuch": название сохраняется,
+///   закон определяет <c>ReferenceResolver</c> (понятно только внутри SGB);</item>
 /// <item>"Artikel 4 der Verordnung (EU) 2020/1784" — внешний акт, не связывается;</item>
 /// <item>"§ 573 Abs. 2" без закона — тот же закон.</item>
 /// </list>
-/// В перечислениях ("§§ 176c, 176d, 211 des Strafgesetzbuches") закон относится ко всем номерам.
+/// Закон относится ко всем номерам перечисления ("§§ 176c, 176d, 211 des Strafgesetzbuches"),
+/// ко всей цепочке ссылок ("§ 721 oder § 794a der Zivilprozessordnung") и ко всем пунктам
+/// каталога под заголовком "1. aus dem Strafgesetzbuch:".
 /// </summary>
 public static partial class ReferenceExtractor
 {
     public static IReadOnlyList<GiiReference> Extract(string text)
     {
+        text = ToNfc(text);
+        var matches = ReferenceRegex().Matches(text);
+        var kinds = new NormKind[matches.Count];
+        var tails = new Tail[matches.Count];
+        for (var i = 0; i < matches.Count; i++)
+        {
+            kinds[i] = matches[i].Groups["head"].Value.StartsWith('§') ? NormKind.Section : NormKind.Article;
+            tails[i] = ResolveTail(matches[i]);
+        }
+
+        ApplyLawToChains(text, matches, kinds, tails);
+        ApplyCatalogHeaders(text, matches, tails);
+
         var result = new List<GiiReference>();
         var seen = new HashSet<string>();
-
-        foreach (Match m in ReferenceRegex().Matches(text))
+        for (var i = 0; i < matches.Count; i++)
         {
-            var kind = m.Groups["head"].Value.StartsWith('§') ? NormKind.Section : NormKind.Article;
-            var (abbreviation, name, isExternal) = ResolveTail(m);
+            var m = matches[i];
+            var tail = tails[i];
             var raw = m.Value.Trim().TrimEnd(',');
 
             foreach (var item in ParseItems(m.Groups["items"].Value))
             {
-                var reference = new GiiReference(raw, kind, item.Number, item.Subsection, abbreviation, name, isExternal);
-                var key = $"{kind}|{abbreviation}|{name}|{isExternal}|{item.Number}|{item.Subsection}";
+                var reference = new GiiReference(raw, kinds[i], item.Number, item.Subsection,
+                    tail.Abbreviation, tail.Name, tail.IsExternal);
+                var key = $"{kinds[i]}|{tail.Abbreviation}|{tail.Name}|{tail.IsExternal}|{item.Number}|{item.Subsection}";
                 if (seen.Add(key)) result.Add(reference);
             }
         }
 
         return result;
+    }
+
+    /// <summary>
+    /// Номер книги SGB из названия без слова "Sozialgesetzbuch": "Dritten Buches" → 3.
+    /// null — это не название книги.
+    /// </summary>
+    public static int? SgbBookNumber(string name)
+    {
+        var m = BookNameRegex().Match(name.Trim());
+        return m.Success && SgbOrdinals.TryGetValue(m.Groups["ord"].Value.ToLowerInvariant(), out var book) ? book : null;
     }
 
     /// <summary>
@@ -54,11 +82,18 @@ public static partial class ReferenceExtractor
     /// </summary>
     public static string LawNameKey(string name)
     {
-        var words = NonLetterRegex().Split(name.ToLowerInvariant())
+        var words = NonLetterRegex().Split(ToNfc(name).ToLowerInvariant())
             .Where(w => w.Length > 0)
             .Select(StripCaseEnding);
         return string.Join(" ", words);
     }
+
+    /// <summary>
+    /// Буквы с умляутом в некоторых файлах записаны двумя символами ("u" + U+0308).
+    /// Приводим к обычной записи, иначе названия и поиск не совпадают.
+    /// </summary>
+    internal static string ToNfc(string value) =>
+        value.IsNormalized(NormalizationForm.FormC) ? value : value.Normalize(NormalizationForm.FormC);
 
     // Окончания снимаются до двух раз: "abkommens" → "abkommen" → "abkomm" и "abkommen" → "abkomm"
     // сходятся к одной основе. Короткие слова ("für", "über") не трогаем.
@@ -81,22 +116,75 @@ public static partial class ReferenceExtractor
         return word;
     }
 
-    private static (string? Abbreviation, string? Name, bool IsExternal) ResolveTail(Match m)
+    /// <summary>Закон, на который указывает ссылка. Пустой — закон не назван (тот же закон).</summary>
+    private readonly record struct Tail(string? Abbreviation, string? Name, bool IsExternal)
     {
-        if (m.Groups["external"].Success) return (null, null, true);
+        public bool HasLaw => Abbreviation is not null || Name is not null || IsExternal;
+    }
 
-        if (m.Groups["law"].Success) return (m.Groups["law"].Value, null, false);
+    private static Tail ResolveTail(Match m)
+    {
+        if (m.Groups["external"].Success) return new(null, null, true);
+        if (m.Groups["law"].Success) return new(m.Groups["law"].Value, null, false);
+        if (m.Groups["book"].Success) return new(null, WhitespaceRegex().Replace(m.Groups["book"].Value, " "), false);
+        if (m.Groups["name"].Success) return FromName(m.Groups["name"].Value);
+        return default;
+    }
 
-        if (m.Groups["name"].Success)
+    private static Tail FromName(string rawName)
+    {
+        var name = WhitespaceRegex().Replace(rawName, " ").Trim();
+        var sgb = SgbBookRegex().Match(name);
+        if (sgb.Success && SgbOrdinals.TryGetValue(sgb.Groups["ord"].Value.ToLowerInvariant(), out var book))
+            return new($"SGB {book}", null, false);
+        return new(null, name, false);
+    }
+
+    /// <summary>
+    /// "§ 721 oder § 794a der Zivilprozessordnung", "§ 330 Abs. 2, § 330a Abs. 1 des Strafgesetzbuches",
+    /// "§ 69 Absatz 2 … sowie die §§ 70 und 70a des Asylgesetzes": закон, названный в конце цепочки,
+    /// относится ко всем её звеньям. Цепочка — ссылки, между которыми только запятая, союз
+    /// и, может быть, артикль; любое другое слово ("nach", "dieses Gesetzes") её обрывает.
+    /// </summary>
+    private static void ApplyLawToChains(string text, MatchCollection matches, NormKind[] kinds, Tail[] tails)
+    {
+        for (var i = matches.Count - 2; i >= 0; i--)
         {
-            var name = WhitespaceRegex().Replace(m.Groups["name"].Value, " ").Trim();
-            var sgb = SgbBookRegex().Match(name);
-            if (sgb.Success && SgbOrdinals.TryGetValue(sgb.Groups["ord"].Value.ToLowerInvariant(), out var book))
-                return ($"SGB {book}", null, false);
-            return (null, name, false);
-        }
+            if (tails[i].HasLaw || !tails[i + 1].HasLaw) continue;
 
-        return (null, null, false);
+            var gapStart = matches[i].Index + matches[i].Length;
+            var gap = text[gapStart..matches[i + 1].Index];
+            if (!ChainGapRegex().IsMatch(gap)) continue;
+
+            // Акт ЕС в конце цепочки не делает внешним параграф: "§ 5 und Artikel 3 der Verordnung (EU) …"
+            if (tails[i + 1].IsExternal && kinds[i] == NormKind.Section) continue;
+
+            tails[i] = tails[i + 1];
+        }
+    }
+
+    /// <summary>
+    /// Каталоги преступлений и т. п.: "1. aus dem Strafgesetzbuch:⏎a) … nach den §§ 80a bis 82 …⏎
+    /// 2. aus der Abgabenordnung: …". Закон из заголовка относится к ссылкам без закона до следующего
+    /// пункта верхнего уровня ("2. …"). "aus diesem Gesetz:" — собственный закон.
+    /// </summary>
+    private static void ApplyCatalogHeaders(string text, MatchCollection matches, Tail[] tails)
+    {
+        foreach (Match header in CatalogHeaderRegex().Matches(text))
+        {
+            if (header.Groups["own"].Success) continue;
+
+            var tail = FromName(header.Groups["name"].Value);
+            var start = header.Index;
+            var next = TopLevelItemRegex().Match(text, header.Index + header.Length);
+            var end = next.Success ? next.Index : text.Length;
+
+            for (var i = 0; i < matches.Count; i++)
+            {
+                if (matches[i].Index >= start && matches[i].Index < end && !tails[i].HasLaw)
+                    tails[i] = tail;
+            }
+        }
     }
 
     private static IEnumerable<(string Number, string? Subsection)> ParseItems(string items)
@@ -130,44 +218,87 @@ public static partial class ReferenceExtractor
 
     // ---------- Регулярные выражения ----------
 
-    // Номер с уточнениями: "129b Abs. 1 Satz 2 Nr. 3 Buchstabe a". Перечисления внутри уточнений
+    // Пробел без перевода строки: ссылка не продолжается на следующий пункт списка
+    // ("§§ 332 und 334,⏎2. aus der Abgabenordnung" — "2" не номер нормы).
+    private const string H = @"[^\S\n]";
+
+    private const string Num = @"\d+[a-z]?\b";
+    private const string NumList = Num + "(?:" + H + "*(?:,|und|oder|bis|sowie)" + H + "*" + Num + ")*";
+
+    // Уточнение: "Abs. 1", "Satz 2", "Nr. 3", "Buchstabe a" … Перечисления внутри уточнений
     // ("Satz 1 und 2", "Nr. 1 bis 3") относятся к уточнению, а не считаются новыми нормами.
-    private const string NumList = @"\d+[a-z]?\b(?:\s*(?:,|und|oder|bis|sowie)\s*\d+[a-z]?\b)*";
-    private const string Qualifier =
-        @"(?:\s*(?:Abs\.|Absatz|Absätze|Abs)\s*" + NumList +
-        @"|\s*(?:Unterabsatz|Unterabs\.|UAbs\.)\s*" + NumList +
-        @"|\s*(?:Satz|Sätze|S\.)\s*" + NumList +
-        @"|\s*(?:Halbsatz|Halbs\.)\s*\d+\b" +
-        @"|\s*(?:Nr\.|Nummer|Nummern)\s*" + NumList +
-        @"|\s*(?:Buchstabe|Buchstaben|Buchst\.)\s*[a-z]\b(?:\s*(?:,|und|oder|bis)\s*[a-z]\b)*" +
-        @"|\s*(?:Alternative|Alt\.|Variante|Var\.)\s*\d+\b)";
-    private const string Item = @"\d+[a-z]?\b" + Qualifier + "*";
+    private const string QualifierCore =
+        @"(?:(?:Abs\.|Absatz|Absätze|Abs)" + H + "*" + NumList +
+        @"|(?:Unterabsatz|Unterabs\.|UAbs\.)" + H + "*" + NumList +
+        @"|(?:Satz|Sätze|S\.)" + H + "*" + NumList +
+        @"|(?:Halbsatz|Halbs\.)" + H + @"*\d+\b" +
+        @"|(?:Nummern|Nummer|Nr\.)" + H + "*" + NumList +
+        @"|(?:Buchstaben|Buchstabe|Buchst\.)" + H + @"*[a-z]\b(?:" + H + "*(?:,|und|oder|bis)" + H + @"*[a-z]\b)*" +
+        @"|(?:Alternative|Alt\.|Variante|Var\.)" + H + @"*\d+\b)";
+
+    private const string Qualifier = H + "*" + QualifierCore;
+
+    // Уточнение той же нормы после союза или запятой: "Absatz 3 Satz 1 und Absatz 3a",
+    // "Nr. 7 oder Nr. 11", "Abs. 1 Satz 1, Abs. 2", "Nummer 1, sowie Absatz 2 und 3"
+    private const string ContinuedQualifier =
+        "(?:(?:" + H + "*,)?" + H + @"*(?:und|oder|sowie|bzw\.)|" + H + "*,)" + Qualifier;
+
+    // "Nummer 1, auch in Verbindung mit Absatz 6, sowie …" — та же норма
+    private const string InConnection =
+        ",?" + H + "*(?:auch" + H + "+|jeweils" + H + "+)?in" + H + "+Verbindung" + H + "+mit" + Qualifier + "(?:" + Qualifier + ")*";
+
+    // Номер нормы с уточнениями: "129b Abs. 1 Satz 2 Nr. 3 Buchstabe a", "52 ff."
+    private const string Item = Num + "(?:" + H + @"*ff?\.)?" + "(?:" + Qualifier + "|" + ContinuedQualifier + "|" + InConnection + ")*";
 
     // Окончание названия закона: Strafgesetzbuch(es), Aufenthaltsgesetz(es), Abgabenordnung, Abkommen(s) …
     private const string LawWord =
         @"(?:[Gg]esetzbuch(?:es|s|e)?|[Gg]esetz(?:es|s)?|[Oo]rdnung|[Aa]bkommens?|[Üü]bereinkommens?|[Vv]ertrag(?:es|s)?|[Kk]onvention)";
-    private const string CompoundLawWord = @"(?=[A-ZÄÖÜ])[A-Za-zÄÖÜäöüß\-]*?" + LawWord;
+
+    // Составное слово, оканчивающееся названием: "Grundstoffüberwachungsgesetzes",
+    // "Neue-psychoaktive-Stoffe-Gesetzes", "eID-Karte-Gesetzes" (со строчной буквы — только с дефисом)
+    private const string CompoundLawWord = @"(?:[a-zäöü][A-Za-z]*-)?(?=[A-ZÄÖÜ])[A-Za-zÄÖÜäöüß\-]*?" + LawWord;
+
+    private const string BookOrdinal =
+        "(?:Ersten|Zweiten|Dritten|Vierten|Fünften|Sechsten|Siebten|Achten|Neunten|Zehnten|Elften|Zwölften|Dreizehnten|Vierzehnten)";
 
     [GeneratedRegex(
-        @"(?<head>§§?|\bArt\.|\bArtikel[n]?\b)\s*" +
-        @"(?<items>" + Item + @"(?:\s*(?:,|und|oder|bis|sowie|bzw\.)\s*" + Item + @")*)" +
-        @"(?:" +
+        @"(?<head>§§?|\bArt\.|\bArtikel[n]?\b)" + H + "*" +
+        @"(?<items>" + Item + "(?:" + H + @"*(?:,|und|oder|bis|sowie|bzw\.)" + H + "*" + Item + ")*)" +
+        "(?:" +
             // Регламент, директива, решение ЕС: внешний акт
-            @"(?<external>,?\s+(?:der|des)\s+(?:Delegierten\s+)?(?:Durchführungsverordnung|Verordnung|Durchführungsrichtlinie|Richtlinie|Beschlusses|Beschluss|Rahmenbeschlusses)\s*(?:\((?:EU|EG|EWG|Euratom)\)|\d+/\d+/(?:EU|EG|EWG)|Nr\.))" +
+            "(?<external>,?" + H + "+(?:der|des)" + H + "+(?:Delegierten" + H + "+)?(?:Durchführungsverordnung|Verordnung|Durchführungsrichtlinie|Richtlinie|Beschlusses|Beschluss|Rahmenbeschlusses)" + H + @"*(?:\((?:EU|EG|EWG|Euratom)\)|\d+/\d+/(?:EU|EG|EWG)|Nr\.))" +
+            // Книга SGB без слова "Sozialgesetzbuch": "des Dritten Buches"
+            "|" + H + "+des" + H + "+(?<book>" + BookOrdinal + H + @"+Buch(?:es|s)?)(?!" + H + @"+Sozialgesetzbuch)(?![\wäöüß])" +
             // Полное название с артиклем: "des Bürgerlichen Gesetzbuchs", "der Abgabenordnung"
-            @"|,?\s+(?:des|der)\s+(?<name>(?:[A-ZÄÖÜ][a-zäöüß]+\s+){0,3}" + CompoundLawWord + @")(?![\wäöüß])" +
+            "|,?" + H + "+(?:des|der)" + H + "+(?<name>(?:[A-ZÄÖÜ][a-zäöüß]+" + H + "+){0,3}" + CompoundLawWord + @"(?:/EU)?)(?![\wäöüß])" +
             // Сокращение: "BGB", "SGB II", "FreizügG/EU" — целиком, без обрезки на дефисе
-            @"|\s+(?<law>[A-ZÄÖÜ][A-Za-zÄÖÜäöü\-]*[A-ZÄÖÜ](?:/[A-Z]+)?(?:\s(?:[IVXL]+|\d+)\b)?)(?![\wäöüß\-])" +
+            "|" + H + @"+(?<law>[A-ZÄÖÜ][A-Za-zÄÖÜäöü\-]*[A-ZÄÖÜ](?:/[A-Z]+)?(?:" + H + @"(?:[IVXL]+|\d+)\b)?)(?![\wäöüß\-])" +
             // Название без артикля, одним словом: "Altersvorsorgeverträge-Zertifizierungsgesetz"
-            @"|\s+(?<name>[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-]+" + LawWord + @")(?![\wäöüß])" +
-        @")?")]
+            "|" + H + @"+(?<name>[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-]+" + LawWord + @")(?![\wäöüß])" +
+        ")?")]
     private static partial Regex ReferenceRegex();
 
-    [GeneratedRegex(@"(?<num>\d+[a-z]?)\b(?:\s*(?:Abs\.|Absatz|Absätze|Abs)\s*(?<abs>\d+[a-z]?)\b(?:\s*(?:,|und|oder|bis|sowie)\s*\d+[a-z]?\b)*)?(?:" + Qualifier + ")*")]
+    [GeneratedRegex(@"(?<num>\d+[a-z]?)\b(?:" + H + @"*ff?\.)?(?:" + H + @"*(?:Abs\.|Absatz|Absätze|Abs)" + H + @"*(?<abs>\d+[a-z]?)\b(?:" + H + "*(?:,|und|oder|bis|sowie)" + H + @"*\d+[a-z]?\b)*)?(?:" + Qualifier + "|" + ContinuedQualifier + "|" + InConnection + ")*")]
     private static partial Regex ItemRegex();
+
+    // Между звеньями цепочки: только запятая, союз и артикль
+    [GeneratedRegex(@"^" + H + "*(?:," + H + "*)?(?:(?:und/oder|und|oder|sowie|bzw\\.|beziehungsweise)" + H + "+)?(?:(?:des|der|den|dem|die)" + H + "+)?$")]
+    private static partial Regex ChainGapRegex();
+
+    // Заголовок каталога: "1. aus dem Strafgesetzbuch:", "3. aus dem Gesetz über die Kontrolle von Kriegswaffen:",
+    // "9. aus dem Gesetz über Urheberrecht und verwandte Schutzrechte Straftaten nach …", "1. aus diesem Gesetz:"
+    [GeneratedRegex(@"(?m)^\d+[a-z]?\." + H + "+aus" + H + "+(?:(?<own>diese[mr])" + H + @"+\S+|(?:dem|der)" + H + @"+(?<name>[^\n:]*?(?:[Gg]esetz|[Gg]esetzbuch|[Oo]rdnung)[^\n:]*?)(?=:|" + H + @"+Straftaten\b|" + H + "*$))")]
+    private static partial Regex CatalogHeaderRegex();
+
+    // Пункт верхнего уровня каталога: "2. …" с начала строки
+    [GeneratedRegex(@"(?m)^\d+[a-z]?\." + H)]
+    private static partial Regex TopLevelItemRegex();
 
     [GeneratedRegex(@"^(?<ord>Erst|Zweit|Dritt|Viert|Fünft|Sechst|Siebt|Acht|Neunt|Zehnt|Elft|Zwölft|Dreizehnt|Vierzehnt)\w*\s+Buch\w*\s+Sozialgesetzbuch", RegexOptions.IgnoreCase)]
     private static partial Regex SgbBookRegex();
+
+    [GeneratedRegex(@"^(?<ord>Erst|Zweit|Dritt|Viert|Fünft|Sechst|Siebt|Acht|Neunt|Zehnt|Elft|Zwölft|Dreizehnt|Vierzehnt)\w*\s+Buch(?:es|s)?$", RegexOptions.IgnoreCase)]
+    private static partial Regex BookNameRegex();
 
     [GeneratedRegex(@"\s([IVXL]+)$")]
     private static partial Regex RomanSuffixRegex();

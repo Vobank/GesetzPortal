@@ -13,7 +13,9 @@ namespace GesetzPortal.Infrastructure.Import;
 /// <item>внешние ссылки (акты ЕС) не связываются никогда;</item>
 /// <item>закон ищется по сокращению или полному названию; если закона нет в базе, ссылка ждёт —
 ///   она никогда не «проваливается» в тот же закон;</item>
-/// <item>"Artikel N" ищется только среди статей, "§ N" — только среди параграфов.</item>
+/// <item>"Artikel N" ищется только среди статей, "§ N" — только среди параграфов;</item>
+/// <item>книга SGB без слова "Sozialgesetzbuch" ("§ 47 des Dritten Buches") понятна только
+///   внутри SGB: из SGB II это SGB III; из других законов такая ссылка не связывается.</item>
 /// </list>
 /// Запускается после импорта каждого закона и в конце всего прогона.
 /// </summary>
@@ -27,7 +29,7 @@ public sealed class ReferenceResolver(GesetzPortalDbContext db, ILogger<Referenc
     /// <param name="sourceLawId">Только ссылки из этого закона; null — все нераспознанные.</param>
     public async Task<int> ResolveAsync(int? sourceLawId, CancellationToken ct)
     {
-        var (byAbbreviation, byName) = await LoadLawIndexAsync(ct);
+        var (byAbbreviation, byName, sgbLaws) = await LoadLawIndexAsync(ct);
         var normsByLaw = new Dictionary<int, Dictionary<(NormKind, string), int>>();
         var resolved = 0;
         long lastId = 0;
@@ -66,7 +68,12 @@ public sealed class ReferenceResolver(GesetzPortalDbContext db, ILogger<Referenc
                 }
                 else if (r.TargetLawName is { } name)
                 {
-                    if (!byName.TryGetValue(ReferenceExtractor.LawNameKey(name), out targetLawId))
+                    if (ReferenceExtractor.SgbBookNumber(name) is { } book)
+                    {
+                        if (!sgbLaws.Contains(r.SourceLawId) || !byAbbreviation.TryGetValue($"SGB{book}", out targetLawId))
+                            continue;
+                    }
+                    else if (!byName.TryGetValue(ReferenceExtractor.LawNameKey(name), out targetLawId))
                         continue;
                 }
                 else
@@ -101,7 +108,7 @@ public sealed class ReferenceResolver(GesetzPortalDbContext db, ILogger<Referenc
         return resolved;
     }
 
-    private async Task<(Dictionary<string, int> ByAbbreviation, Dictionary<string, int> ByName)> LoadLawIndexAsync(CancellationToken ct)
+    private async Task<(Dictionary<string, int> ByAbbreviation, Dictionary<string, int> ByName, HashSet<int> SgbLaws)> LoadLawIndexAsync(CancellationToken ct)
     {
         var laws = await db.Laws
             .OrderBy(l => l.Id)
@@ -111,10 +118,14 @@ public sealed class ReferenceResolver(GesetzPortalDbContext db, ILogger<Referenc
         var byAbbreviation = new Dictionary<string, int>();
         var byName = new Dictionary<string, int>();
         var ambiguous = new HashSet<string>();
+        var sgbLaws = new HashSet<int>();
 
         foreach (var l in laws)
         {
-            byAbbreviation.TryAdd(ReferenceExtractor.NormalizeAbbreviation(l.Abbreviation), l.Id);
+            var abbreviation = ReferenceExtractor.NormalizeAbbreviation(l.Abbreviation);
+            byAbbreviation.TryAdd(abbreviation, l.Id);
+            if (abbreviation.Length > 3 && abbreviation.StartsWith("SGB", StringComparison.Ordinal) && char.IsDigit(abbreviation[3]))
+                sgbLaws.Add(l.Id);
             if (l.OfficialAbbreviation is { } official)
                 byAbbreviation.TryAdd(ReferenceExtractor.NormalizeAbbreviation(official), l.Id);
 
@@ -132,7 +143,7 @@ public sealed class ReferenceResolver(GesetzPortalDbContext db, ILogger<Referenc
             }
         }
 
-        return (byAbbreviation, byName);
+        return (byAbbreviation, byName, sgbLaws);
     }
 
     /// <summary>

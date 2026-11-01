@@ -74,7 +74,8 @@ public class GiiXmlParserTests
     {
         var refs = ParseSample().Norms[1].Subsections[2].References;
         Assert.Collection(refs,
-            r => { Assert.Equal("573a", r.NormNumber); Assert.Null(r.LawAbbreviation); },
+            // "§ 573a und § 242 BGB": закон в конце цепочки относится к обеим нормам
+            r => { Assert.Equal("573a", r.NormNumber); Assert.Equal("BGB", r.LawAbbreviation); },
             r => { Assert.Equal("242", r.NormNumber); Assert.Equal("BGB", r.LawAbbreviation); },
             r =>
             {
