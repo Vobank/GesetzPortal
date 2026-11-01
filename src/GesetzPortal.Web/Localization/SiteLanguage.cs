@@ -44,6 +44,12 @@ public static class SiteLanguage
         return string.IsNullOrEmpty(value) ? null : value;
     }
 
+    private static readonly TimeZoneInfo Berlin = TimeZoneInfo.FindSystemTimeZoneById("Europe/Berlin");
+
+    /// <summary>Дата по Берлину в формате языка страницы: "01.11.2026", "11/1/2026".</summary>
+    public static string BerlinDate(DateTimeOffset value) =>
+        TimeZoneInfo.ConvertTime(value, Berlin).ToString("d", CultureInfo.CurrentCulture);
+
     public static string AreaKey(LegalArea area) => $"Area_{area}";
 
     /// <summary>Отрасль в адресе: "?gebiet=zivilrecht".</summary>

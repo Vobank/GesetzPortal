@@ -52,4 +52,8 @@
   <data name="SearchNoResults" xml:space="preserve"><value>Keine passenden Vorschriften gefunden.</value></data>
   <data name="SearchHint" xml:space="preserve"><value>Gesucht wird nach Wörtern im Gesetzestext und nach dem Sinn der Frage – in jeder Sprache. Die Suche nach Sinn umfasst bisher die 17 Kerngesetze.</value></data>
   <data name="SearchMeaningOff" xml:space="preserve"><value>Die Suche nach Sinn ist gerade nicht verfügbar – Ergebnisse nur nach Wörtern im Gesetzestext.</value></data>
+  <data name="NormStatus" xml:space="preserve"><value>Stand des Gesetzes</value></data>
+  <data name="LastChecked" xml:space="preserve"><value>Zuletzt mit gesetze-im-internet.de abgeglichen</value></data>
+  <data name="StatusNote" xml:space="preserve"><value>Das Datum gibt an, wann wir den Text zuletzt mit der amtlichen Quelle verglichen haben – nicht, seit wann eine Vorschrift gilt.</value></data>
+  <data name="CloseHint" xml:space="preserve"><value>Hinweis schließen</value></data>
 </root>

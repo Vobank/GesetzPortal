@@ -36,6 +36,22 @@ public static partial class LawNames
     }
 
     /// <summary>
+    /// Части отметки «Stand» с gesetze-im-internet.de, которые говорят об изменениях текста:
+    /// "zuletzt geändert durch Art. 6 G v. 23.7.2026 I Nr. 226", "Änderung durch Art. 15 … textlich
+    /// nachgewiesen, dokumentarisch noch nicht abschließend bearbeitet". Части разделены " | ".
+    /// </summary>
+    public static IReadOnlyList<string> AmendmentNotes(string? statusNote) =>
+        statusNote is null
+            ? []
+            : statusNote.Split('|')
+                .Select(p => p.Trim().TrimEnd(';').Trim())
+                .Where(p => (p.Contains("geändert", StringComparison.OrdinalIgnoreCase)
+                        || p.Contains("Änderung", StringComparison.OrdinalIgnoreCase))
+                    // "Mittelbare Änderung … ist nicht ausführbar" — не о состоянии текста
+                    && !p.Contains("nicht ausführbar", StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+    /// <summary>
     /// Адрес закона на сайте из сокращения для показа: "AufenthG" → "aufenthg", "SGB XII" → "sgb-xii",
     /// "FreizügG/EU" → "freizuegg-eu". Только латинские буквы, цифры и дефис.
     /// </summary>

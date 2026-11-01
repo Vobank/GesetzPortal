@@ -120,3 +120,23 @@ public class LawUrlSlugTests
         Assert.Equal("sgb-xii", LawNames.UrlSlug(law.DisplayAbbreviation));
     }
 }
+
+public class AmendmentNotesTests
+{
+    [Fact]
+    public void Keeps_only_notes_about_amendments()
+    {
+        var notes = LawNames.AmendmentNotes(
+            "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738; | zuletzt geändert durch Art. 6 G v. 23.7.2026 I Nr. 226 " +
+            "| Änderung durch Art. 4 G v. 22.10.2026 I Nr. 320 textlich nachgewiesen, dokumentarisch noch nicht abschließend bearbeitet " +
+            "| Mittelbare Änderung durch Art. 154a Nr. 3 G v. 20.11.2019 I 1626 ist nicht ausführbar " +
+            "| Dieses G ersetzt das G 26-5 v. 16.7.1982 I 946 (AsylVfG)");
+        Assert.Equal(
+            ["zuletzt geändert durch Art. 6 G v. 23.7.2026 I Nr. 226",
+             "Änderung durch Art. 4 G v. 22.10.2026 I Nr. 320 textlich nachgewiesen, dokumentarisch noch nicht abschließend bearbeitet"],
+            notes);
+    }
+
+    [Fact]
+    public void No_status_no_notes() => Assert.Empty(LawNames.AmendmentNotes(null));
+}

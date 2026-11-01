@@ -65,7 +65,14 @@ public sealed class Law
     /// <summary>SHA-256 скачанного XML: если не изменился, импорт закон пропускает.</summary>
     public string? SourceHash { get; set; }
 
+    /// <summary>Когда закон последний раз разбирался импортом (файл изменился или повторный разбор).</summary>
     public DateTimeOffset? LastImportedAt { get; set; }
+
+    /// <summary>
+    /// Когда импорт последний раз сверял закон с gesetze-im-internet.de — даже если ничего не изменилось.
+    /// На сайте: «по состоянию на». Это не дата вступления изменений в силу (см. known-issues).
+    /// </summary>
+    public DateTimeOffset? LastCheckedAt { get; set; }
 
     public List<StructureNode> StructureNodes { get; } = [];
 

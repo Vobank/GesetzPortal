@@ -31,7 +31,7 @@ public sealed class LawReader(GesetzPortalDbContext db)
             .Where(l => l.Slug == slug)
             .Select(l => new LawHeader(l.Id, l.Slug, LawNames.DisplayAbbreviation(l.OfficialAbbreviation, l.Abbreviation),
                 LawNames.DisplayTitle(l.Title), l.ShortTitle,
-                l.Area, l.EnactedOn, l.PublicationReference, l.StatusNote, l.LastImportedAt))
+                l.Area, l.EnactedOn, l.PublicationReference, l.StatusNote, l.LastCheckedAt ?? l.LastImportedAt))
             .SingleOrDefaultAsync(ct);
 
     /// <summary>Оглавление закона: разделы и нормы в порядке закона. null — закона нет.</summary>

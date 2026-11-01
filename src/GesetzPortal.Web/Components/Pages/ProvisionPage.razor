@@ -33,6 +33,20 @@
                     }
                 </h1>
                 <p class="norm__law"><a href="@Citation.UrlFor(Lang, norm.Law.Slug)">@norm.Law.Title (@norm.Law.Abbreviation)</a></p>
+                @* По состоянию на: отметка «Stand» с gesetze-im-internet.de и дата нашей последней сверки.
+                   Дату начала редакции не показываем — это не дата вступления в силу (known-issues). *@
+                <dl class="norm__status" lang="@Lang">
+                    @if (LawNames.AmendmentNotes(norm.Law.StatusNote) is { Count: > 0 } notes)
+                    {
+                        <dt>@T["NormStatus"]</dt>
+                        <dd lang="de">@string.Join("; ", notes)</dd>
+                    }
+                    @if (norm.Law.CheckedAt is { } checkedAt)
+                    {
+                        <dt>@T["LastChecked"]</dt>
+                        <dd>@SiteLanguage.BerlinDate(checkedAt)</dd>
+                    }
+                </dl>
             </header>
 
             <div class="norm__body@(norm.IsRepealed ? " is-repealed" : null)">

@@ -440,6 +440,20 @@ h1:focus { outline: none; }
 .norm__law { margin: 0.5rem 0 0; font-size: 0.875rem; }
 .norm__law a { color: var(--ink-soft); }
 
+/* По состоянию на: «Stand» с gesetze-im-internet.de и дата нашей сверки */
+.norm__status {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.15rem 0.75rem;
+    margin: 0.5rem 0 0;
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+}
+.norm__status dt { color: var(--ink-faint); }
+.norm__status dd { margin: 0; color: var(--ink-soft); }
+
+.law-meta__hint { display: block; margin-block-start: 0.15rem; font-size: 0.8125rem; color: var(--ink-faint); }
+
 .norm__body {
     font-family: var(--font-text);
     font-size: 1.1875rem;
@@ -534,6 +548,7 @@ a.gp-ref:hover { text-decoration-color: currentColor; }
     .page-head h1, .law-head h1, .page-narrow h1 { font-size: 1.625rem; }
     .norm__head h1 { font-size: 1.5rem; }
     .norm__body { font-size: 1.0625rem; }
+    .norm__status { grid-template-columns: 1fr; }
     .law-list a { grid-template-columns: 5.5rem 1fr; gap: 0.75rem; }
     .outline__norm a { grid-template-columns: 5.25rem 1fr; }
     .wordmark__tagline { display: none; }

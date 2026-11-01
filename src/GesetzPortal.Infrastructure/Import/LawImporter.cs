@@ -51,7 +51,11 @@ public sealed class LawImporter(
         var sourceHash = Sha256Hex(xml);
         var law = await db.Laws.SingleOrDefaultAsync(l => l.SourceSlug == slug, ct);
         if (law is not null && law.SourceHash == sourceHash && !reparse)
+        {
+            law.LastCheckedAt = time.GetUtcNow();
+            await db.SaveChangesAsync(ct);
             return new(slug, LawImportStatus.Unchanged, law.Id);
+        }
 
         GiiLaw parsed;
         using (var stream = new MemoryStream(xml))
@@ -88,6 +92,7 @@ public sealed class LawImporter(
         if (law.Area == LegalArea.Unclassified) law.Area = LawCatalog.AreaFor(parsed.OfficialAbbreviation, parsed.Abbreviation);
         law.SourceHash = sourceHash;
         law.LastImportedAt = now;
+        law.LastCheckedAt = now;
         law.Slug = await SiteSlugAsync(law, ct);
         await db.SaveChangesAsync(ct);
 

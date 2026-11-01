@@ -17,7 +17,8 @@ public sealed record LawHeader(
     DateOnly? EnactedOn,
     string? PublicationReference,
     string? StatusNote,
-    DateTimeOffset? LastImportedAt);
+    /// <summary>Когда импорт последний раз сверял закон с gesetze-im-internet.de.</summary>
+    DateTimeOffset? CheckedAt);
 
 /// <summary>Строка оглавления: раздел (Buch, Abschnitt …) с вложенными строками или норма.</summary>
 /// <param name="Segment">Адрес нормы; null — это раздел, а не норма.</param>

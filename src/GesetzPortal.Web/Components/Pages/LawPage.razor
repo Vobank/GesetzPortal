@@ -46,10 +46,10 @@
                     <dt>@T["Status"]</dt>
                     <dd lang="de">@status</dd>
                 }
-                @if (law.LastImportedAt is { } retrieved)
+                @if (law.CheckedAt is { } checkedAt)
                 {
-                    <dt>@T["RetrievedOn"]</dt>
-                    <dd>@retrieved.ToOffset(TimeSpan.Zero).ToString("d", Culture), gesetze-im-internet.de</dd>
+                    <dt>@T["LastChecked"]</dt>
+                    <dd>@BerlinDate(checkedAt)<span class="law-meta__hint">@T["StatusNote"]</span></dd>
                 }
             </dl>
         </section>
@@ -74,6 +74,8 @@
 
     private LawOutline? _outline;
     private static System.Globalization.CultureInfo Culture => System.Globalization.CultureInfo.CurrentCulture;
+
+    private static string BerlinDate(DateTimeOffset value) => SiteLanguage.BerlinDate(value);
 
     protected override async Task OnInitializedAsync()
     {
