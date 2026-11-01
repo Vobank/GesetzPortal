@@ -51,11 +51,28 @@ app.UseAntiforgery();
 
 app.MapStaticAssets();
 
-// Корень сайта: переход на язык из настроек браузера (Accept-Language), иначе на немецкий
+// Корень сайта: язык, выбранный посетителем раньше; иначе язык браузера (Accept-Language); иначе немецкий
 app.MapGet("/", (HttpContext context) =>
 {
-    var language = SupportedLanguages.BestMatch(context.Request.Headers.AcceptLanguage.ToString()) ?? SupportedLanguages.German;
+    var language = SiteCookies.ChosenLanguage(context)
+        ?? SupportedLanguages.BestMatch(context.Request.Headers.AcceptLanguage.ToString())
+        ?? SupportedLanguages.German;
     return Results.Redirect($"/{language.Code}/gesetze");
+});
+
+// Выбор языка в переключателе: запомнить и открыть ту же страницу на этом языке
+app.MapGet("/sprache/{code}", (string code, string? zurueck, HttpContext context) =>
+{
+    if (!SupportedLanguages.TryGet(code, out var language)) return Results.NotFound();
+    SiteCookies.Remember(context, SiteCookies.Language, language.Code);
+    return Results.Redirect(SiteLanguage.SwitchTo(language, SiteCookies.LocalPath(zurueck)));
+});
+
+// Закрыть подсказку о языке и вернуться на ту же страницу
+app.MapGet("/sprache/hinweis-aus", (string? zurueck, HttpContext context) =>
+{
+    SiteCookies.Remember(context, SiteCookies.HintOff, "1");
+    return Results.Redirect("/" + SiteCookies.LocalPath(zurueck));
 });
 
 app.MapRazorComponents<App>()

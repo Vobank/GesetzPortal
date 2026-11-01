@@ -234,10 +234,21 @@ h1:focus { outline: none; }
 .lang-hint {
     background: var(--surface);
     border-block-end: 1px solid var(--rule);
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
     padding: 0.4rem var(--gutter);
     font-size: 0.875rem;
 }
+.lang-hint__close {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 1.25rem;
+    line-height: 1;
+    padding: 0 0.35rem;
+}
+.lang-hint__close:hover { color: var(--ink); }
 
 /* ---------- Основная область ---------- */
 

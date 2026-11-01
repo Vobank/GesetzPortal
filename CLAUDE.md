@@ -70,7 +70,7 @@ src/GesetzPortal.Importer        фоновый сервис импорта (Imp
 tests/GesetzPortal.Tests         Core/, Gii/ (синтетический GiiSample.cs и настоящие фрагменты Gii/Real/*.xml), Reading/
 ```
 Ссылки: Infrastructure→Core; Ai→Core,Infrastructure; Importer→Core,Infrastructure;
-Web→Core,Infrastructure,Ai; Tests→Core,Infrastructure,Ai.
+Web→Core,Infrastructure,Ai; Tests→Core,Infrastructure,Ai,Web.
 
 ## Команды (PowerShell, из корня репозитория)
 

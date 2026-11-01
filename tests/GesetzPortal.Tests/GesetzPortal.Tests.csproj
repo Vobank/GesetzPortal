@@ -29,6 +29,7 @@
     <ProjectReference Include="..\..\src\GesetzPortal.Core\GesetzPortal.Core.csproj" />
     <ProjectReference Include="..\..\src\GesetzPortal.Infrastructure\GesetzPortal.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\GesetzPortal.Ai\GesetzPortal.Ai.csproj" />
+    <ProjectReference Include="..\..\src\GesetzPortal.Web\GesetzPortal.Web.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,7 +1,8 @@
 @inject NavigationManager Nav
 @inject IStringLocalizer<SharedResource> T
 
-@* Без JavaScript: <details> раскрывается браузером *@
+@* Без JavaScript: <details> раскрывается браузером. Ссылка ведёт через /sprache/{код}:
+   выбор запоминается (cookie), подсказка о языке больше не показывается (решение W2). *@
 <details class="lang-switch">
     <summary aria-label="@T["Language"]">
         <span class="lang-switch__code">@Current.Code.ToUpperInvariant()</span>
@@ -11,8 +12,8 @@
         @foreach (var language in SupportedLanguages.All)
         {
             <li>
-                <a href="@SiteLanguage.SwitchTo(language, Nav.ToBaseRelativePath(Nav.Uri))"
-                   hreflang="@language.Code" lang="@language.Code"
+                <a href="@($"/sprache/{language.Code}?zurueck={Uri.EscapeDataString(CurrentPath)}")"
+                   hreflang="@language.Code" lang="@language.Code" rel="nofollow"
                    aria-current="@(language == Current ? "true" : null)">@language.NativeName</a>
             </li>
         }
@@ -21,4 +22,6 @@
 
 @code {
     private static Language Current => SiteLanguage.Current;
+
+    private string CurrentPath => "/" + Nav.ToBaseRelativePath(Nav.Uri).Split('#')[0];
 }

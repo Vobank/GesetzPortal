@@ -1,13 +1,17 @@
 @inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
 
-@* Предложение языка из настроек браузера. Показывается только при входе на сайт извне
-   (Referer не наш), чтобы не мешать при переходах внутри сайта. Cookie не используется. *@
+@* Предложение языка из настроек браузера. Не показывается, если посетитель уже выбрал язык
+   в переключателе или закрыл подсказку (cookie, решение W2), а также при переходах внутри сайта. *@
 @if (_suggested is { } language)
 {
-    <aside class="lang-hint" lang="@language.Code" dir="@(language.IsRightToLeft ? "rtl" : "ltr")">
-        <a href="@SiteLanguage.SwitchTo(language, Nav.ToBaseRelativePath(Nav.Uri))" hreflang="@language.Code">
+    <aside class="lang-hint">
+        <a class="lang-hint__link" href="@($"/sprache/{language.Code}?zurueck={Uri.EscapeDataString(CurrentPath)}")"
+           hreflang="@language.Code" lang="@language.Code" dir="@(language.IsRightToLeft ? "rtl" : "ltr")" rel="nofollow">
             @(SiteLanguage.ExactString("SuggestLanguage", language) ?? language.NativeName) →
         </a>
+        <a class="lang-hint__close" href="@($"/sprache/hinweis-aus?zurueck={Uri.EscapeDataString(CurrentPath)}")"
+           rel="nofollow" aria-label="@T["CloseHint"]" title="@T["CloseHint"]">×</a>
     </aside>
 }
 
@@ -16,9 +20,11 @@
 
     private Language? _suggested;
 
+    private string CurrentPath => "/" + Nav.ToBaseRelativePath(Nav.Uri).Split('#')[0];
+
     protected override void OnInitialized()
     {
-        if (HttpContext is null) return;
+        if (HttpContext is null || SiteCookies.HintSuppressed(HttpContext)) return;
 
         var referer = HttpContext.Request.Headers.Referer.ToString();
         if (Uri.TryCreate(referer, UriKind.Absolute, out var from)
