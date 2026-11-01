@@ -50,7 +50,7 @@
   <data name="SearchHeading" xml:space="preserve"><value>Search</value></data>
   <data name="SearchResultsFor" xml:space="preserve"><value>Results for “{0}”</value></data>
   <data name="SearchNoResults" xml:space="preserve"><value>No matching provisions found.</value></data>
-  <data name="SearchHint" xml:space="preserve"><value>The search looks for words in the legal texts and for the meaning of your question, in any language. Search by meaning currently covers the 22 core laws.</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>The search looks for words in the legal texts and for the meaning of your question, in any language. Search by meaning currently covers only the core laws (at present {0}).</value></data>
   <data name="SearchMeaningOff" xml:space="preserve"><value>Search by meaning is currently unavailable – results are based on words in the legal texts only.</value></data>
   <data name="NormStatus" xml:space="preserve"><value>Status of the law</value></data>
   <data name="LastChecked" xml:space="preserve"><value>Last checked against gesetze-im-internet.de</value></data>

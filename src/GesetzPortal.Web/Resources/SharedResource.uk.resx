@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Строки интерфейса: українська. Перевод составлен Claude Code 01.11.2026 и НЕ ПРОВЕРЕН носителем языка:
+     у каждой строки <comment>не проверено</comment>; после проверки пометку убирает человек (решение L1). -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="SkipToContent" xml:space="preserve"><value>Перейти до тексту</value><comment>не проверено</comment></data>
+  <data name="NavLaws" xml:space="preserve"><value>Закони</value><comment>не проверено</comment></data>
+  <data name="SiteTagline" xml:space="preserve"><value>Федеральне право Німеччини в офіційній редакції</value><comment>не проверено</comment></data>
+  <data name="LawsHeading" xml:space="preserve"><value>Закони та постанови</value><comment>не проверено</comment></data>
+  <data name="LawsIntro" xml:space="preserve"><value>Федеральне право Німеччини в офіційній редакції з gesetze-im-internet.de. Тексти законів наведено німецькою: юридичну силу має лише вона.</value><comment>не проверено</comment></data>
+  <data name="AreaFilter" xml:space="preserve"><value>Галузі права</value><comment>не проверено</comment></data>
+  <data name="AllAreas" xml:space="preserve"><value>Усі галузі</value><comment>не проверено</comment></data>
+  <data name="Area_Unclassified" xml:space="preserve"><value>Інше</value><comment>не проверено</comment></data>
+  <data name="Area_Constitutional" xml:space="preserve"><value>Конституційне право</value><comment>не проверено</comment></data>
+  <data name="Area_Civil" xml:space="preserve"><value>Цивільне право</value><comment>не проверено</comment></data>
+  <data name="Area_Commercial" xml:space="preserve"><value>Торговельне та корпоративне право</value><comment>не проверено</comment></data>
+  <data name="Area_Labour" xml:space="preserve"><value>Трудове право</value><comment>не проверено</comment></data>
+  <data name="Area_Criminal" xml:space="preserve"><value>Кримінальне право</value><comment>не проверено</comment></data>
+  <data name="Area_Administrative" xml:space="preserve"><value>Адміністративне право</value><comment>не проверено</comment></data>
+  <data name="Area_Migration" xml:space="preserve"><value>Право перебування та притулку</value><comment>не проверено</comment></data>
+  <data name="Area_Social" xml:space="preserve"><value>Соціальне право</value><comment>не проверено</comment></data>
+  <data name="Area_Tax" xml:space="preserve"><value>Податкове право</value><comment>не проверено</comment></data>
+  <data name="Area_Procedure" xml:space="preserve"><value>Процесуальне право</value><comment>не проверено</comment></data>
+  <data name="Contents" xml:space="preserve"><value>Зміст</value><comment>не проверено</comment></data>
+  <data name="ProvisionCount" xml:space="preserve"><value>Норм: {0}</value><comment>не проверено</comment></data>
+  <data name="LawMeta" xml:space="preserve"><value>Про закон</value><comment>не проверено</comment></data>
+  <data name="EnactedOn" xml:space="preserve"><value>Дата підписання</value><comment>не проверено</comment></data>
+  <data name="Publication" xml:space="preserve"><value>Опубліковано</value><comment>не проверено</comment></data>
+  <data name="Status" xml:space="preserve"><value>Зміни</value><comment>не проверено</comment></data>
+  <data name="RetrievedOn" xml:space="preserve"><value>Завантажено</value><comment>не проверено</comment></data>
+  <data name="Repealed" xml:space="preserve"><value>втратила чинність</value><comment>не проверено</comment></data>
+  <data name="Previous" xml:space="preserve"><value>Попередня норма</value><comment>не проверено</comment></data>
+  <data name="Next" xml:space="preserve"><value>Наступна норма</value><comment>не проверено</comment></data>
+  <data name="ToContents" xml:space="preserve"><value>Зміст</value><comment>не проверено</comment></data>
+  <data name="IncomingHeading" xml:space="preserve"><value>Норми, що посилаються на цю</value><comment>не проверено</comment></data>
+  <data name="IncomingMore" xml:space="preserve"><value>і ще норм: {0}</value><comment>не проверено</comment></data>
+  <data name="Subsection" xml:space="preserve"><value>абз.</value><comment>не проверено</comment></data>
+  <data name="GermanTextNote" xml:space="preserve"><value>Текст закону наведено мовою оригіналу — німецькою.</value><comment>не проверено</comment></data>
+  <data name="Language" xml:space="preserve"><value>Мова</value><comment>не проверено</comment></data>
+  <data name="SuggestLanguage" xml:space="preserve"><value>Ця сторінка є й українською</value><comment>не проверено</comment></data>
+  <data name="Disclaimer" xml:space="preserve"><value>Правова інформація, а не юридична консультація. Юридично обов’язковим є лише офіційний німецький текст.</value><comment>не проверено</comment></data>
+  <data name="SourceNote" xml:space="preserve"><value>Джерело текстів законів: gesetze-im-internet.de</value><comment>не проверено</comment></data>
+  <data name="NotFoundTitle" xml:space="preserve"><value>Сторінку не знайдено</value><comment>не проверено</comment></data>
+  <data name="NotFoundText" xml:space="preserve"><value>Такої сторінки немає. Можливо, в адресі помилка.</value><comment>не проверено</comment></data>
+  <data name="BackToLaws" xml:space="preserve"><value>До всіх законів</value><comment>не проверено</comment></data>
+  <data name="Breadcrumb" xml:space="preserve"><value>Навігація</value><comment>не проверено</comment></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Пошук у законах</value><comment>не проверено</comment></data>
+  <data name="SearchButton" xml:space="preserve"><value>Знайти</value><comment>не проверено</comment></data>
+  <data name="SearchHeading" xml:space="preserve"><value>Пошук</value><comment>не проверено</comment></data>
+  <data name="SearchResultsFor" xml:space="preserve"><value>Результати за запитом «{0}»</value><comment>не проверено</comment></data>
+  <data name="SearchNoResults" xml:space="preserve"><value>Відповідних норм не знайдено.</value><comment>не проверено</comment></data>
+  <data name="SearchHint" xml:space="preserve"><value>Пошук шукає слова в текстах законів і зміст запитання — будь-якою мовою. Пошук за змістом поки охоплює лише основні закони (зараз їх {0}).</value><comment>не проверено</comment></data>
+  <data name="SearchMeaningOff" xml:space="preserve"><value>Пошук за змістом зараз недоступний — показано результати лише за словами в текстах законів.</value><comment>не проверено</comment></data>
+  <data name="NormStatus" xml:space="preserve"><value>Редакція закону</value><comment>не проверено</comment></data>
+  <data name="LastChecked" xml:space="preserve"><value>Остання звірка з gesetze-im-internet.de</value><comment>не проверено</comment></data>
+  <data name="StatusNote" xml:space="preserve"><value>Дата показує, коли ми востаннє звіряли текст з офіційним джерелом, — а не з якого моменту діє норма.</value><comment>не проверено</comment></data>
+  <data name="CloseHint" xml:space="preserve"><value>Закрити</value><comment>не проверено</comment></data>
+  <data name="SearchSynonym" xml:space="preserve"><value>«{0}» у законі називається: {1}.</value><comment>не проверено</comment></data>
+  <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Підказка зі словника сайту, ще не перевірена юристом.</value><comment>не проверено</comment></data>
+  <data name="SearchFromDictionary" xml:space="preserve"><value>зі словника</value><comment>не проверено</comment></data>
+  <data name="SearchAlsoSearched" xml:space="preserve"><value>Шукали також за словами:</value><comment>не проверено</comment></data>
+</root>

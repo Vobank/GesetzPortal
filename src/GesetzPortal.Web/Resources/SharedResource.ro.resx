@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Строки интерфейса: română. Перевод составлен Claude Code 01.11.2026 и НЕ ПРОВЕРЕН носителем языка:
+     у каждой строки <comment>не проверено</comment>; после проверки пометку убирает человек (решение L1). -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="SkipToContent" xml:space="preserve"><value>Salt la conținut</value><comment>не проверено</comment></data>
+  <data name="NavLaws" xml:space="preserve"><value>Legi</value><comment>не проверено</comment></data>
+  <data name="SiteTagline" xml:space="preserve"><value>Dreptul federal german în forma oficială</value><comment>не проверено</comment></data>
+  <data name="LawsHeading" xml:space="preserve"><value>Legi și regulamente</value><comment>не проверено</comment></data>
+  <data name="LawsIntro" xml:space="preserve"><value>Dreptul federal german în forma oficială, de pe gesetze-im-internet.de. Textele legilor sunt redate în germană; doar textul german are forță juridică.</value><comment>не проверено</comment></data>
+  <data name="AreaFilter" xml:space="preserve"><value>Domenii de drept</value><comment>не проверено</comment></data>
+  <data name="AllAreas" xml:space="preserve"><value>Toate domeniile</value><comment>не проверено</comment></data>
+  <data name="Area_Unclassified" xml:space="preserve"><value>Altele</value><comment>не проверено</comment></data>
+  <data name="Area_Constitutional" xml:space="preserve"><value>Drept constituțional</value><comment>не проверено</comment></data>
+  <data name="Area_Civil" xml:space="preserve"><value>Drept civil</value><comment>не проверено</comment></data>
+  <data name="Area_Commercial" xml:space="preserve"><value>Drept comercial și al societăților</value><comment>не проверено</comment></data>
+  <data name="Area_Labour" xml:space="preserve"><value>Dreptul muncii</value><comment>не проверено</comment></data>
+  <data name="Area_Criminal" xml:space="preserve"><value>Drept penal</value><comment>не проверено</comment></data>
+  <data name="Area_Administrative" xml:space="preserve"><value>Drept administrativ</value><comment>не проверено</comment></data>
+  <data name="Area_Migration" xml:space="preserve"><value>Dreptul șederii și al azilului</value><comment>не проверено</comment></data>
+  <data name="Area_Social" xml:space="preserve"><value>Drept social</value><comment>не проверено</comment></data>
+  <data name="Area_Tax" xml:space="preserve"><value>Drept fiscal</value><comment>не проверено</comment></data>
+  <data name="Area_Procedure" xml:space="preserve"><value>Drept procesual</value><comment>не проверено</comment></data>
+  <data name="Contents" xml:space="preserve"><value>Cuprins</value><comment>не проверено</comment></data>
+  <data name="ProvisionCount" xml:space="preserve"><value>Prevederi: {0}</value><comment>не проверено</comment></data>
+  <data name="LawMeta" xml:space="preserve"><value>Despre lege</value><comment>не проверено</comment></data>
+  <data name="EnactedOn" xml:space="preserve"><value>Data semnării</value><comment>не проверено</comment></data>
+  <data name="Publication" xml:space="preserve"><value>Publicată în</value><comment>не проверено</comment></data>
+  <data name="Status" xml:space="preserve"><value>Modificări</value><comment>не проверено</comment></data>
+  <data name="RetrievedOn" xml:space="preserve"><value>Preluat</value><comment>не проверено</comment></data>
+  <data name="Repealed" xml:space="preserve"><value>abrogat</value><comment>не проверено</comment></data>
+  <data name="Previous" xml:space="preserve"><value>Prevederea anterioară</value><comment>не проверено</comment></data>
+  <data name="Next" xml:space="preserve"><value>Prevederea următoare</value><comment>не проверено</comment></data>
+  <data name="ToContents" xml:space="preserve"><value>Cuprins</value><comment>не проверено</comment></data>
+  <data name="IncomingHeading" xml:space="preserve"><value>Prevederi care trimit la aceasta</value><comment>не проверено</comment></data>
+  <data name="IncomingMore" xml:space="preserve"><value>și alte prevederi: {0}</value><comment>не проверено</comment></data>
+  <data name="Subsection" xml:space="preserve"><value>alin.</value><comment>не проверено</comment></data>
+  <data name="GermanTextNote" xml:space="preserve"><value>Textul legii este redat în limba originală – germana.</value><comment>не проверено</comment></data>
+  <data name="Language" xml:space="preserve"><value>Limbă</value><comment>не проверено</comment></data>
+  <data name="SuggestLanguage" xml:space="preserve"><value>Această pagină este disponibilă și în română</value><comment>не проверено</comment></data>
+  <data name="Disclaimer" xml:space="preserve"><value>Informații juridice, nu consultanță juridică. Doar textul oficial german are caracter obligatoriu.</value><comment>не проверено</comment></data>
+  <data name="SourceNote" xml:space="preserve"><value>Sursa textelor legilor: gesetze-im-internet.de</value><comment>не проверено</comment></data>
+  <data name="NotFoundTitle" xml:space="preserve"><value>Pagina nu a fost găsită</value><comment>не проверено</comment></data>
+  <data name="NotFoundText" xml:space="preserve"><value>Această pagină nu există. Poate adresa este scrisă greșit.</value><comment>не проверено</comment></data>
+  <data name="BackToLaws" xml:space="preserve"><value>Toate legile</value><comment>не проверено</comment></data>
+  <data name="Breadcrumb" xml:space="preserve"><value>Cale de navigare</value><comment>не проверено</comment></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Caută în legi</value><comment>не проверено</comment></data>
+  <data name="SearchButton" xml:space="preserve"><value>Caută</value><comment>не проверено</comment></data>
+  <data name="SearchHeading" xml:space="preserve"><value>Căutare</value><comment>не проверено</comment></data>
+  <data name="SearchResultsFor" xml:space="preserve"><value>Rezultate pentru „{0}”</value><comment>не проверено</comment></data>
+  <data name="SearchNoResults" xml:space="preserve"><value>Nu s-au găsit prevederi potrivite.</value><comment>не проверено</comment></data>
+  <data name="SearchHint" xml:space="preserve"><value>Căutarea caută cuvinte în textele legilor și sensul întrebării – în orice limbă. Căutarea după sens cuprinde deocamdată doar legile de bază (în prezent {0}).</value><comment>не проверено</comment></data>
+  <data name="SearchMeaningOff" xml:space="preserve"><value>Căutarea după sens nu este disponibilă acum – rezultatele se bazează doar pe cuvintele din textele legilor.</value><comment>не проверено</comment></data>
+  <data name="NormStatus" xml:space="preserve"><value>Versiunea legii</value><comment>не проверено</comment></data>
+  <data name="LastChecked" xml:space="preserve"><value>Ultima verificare cu gesetze-im-internet.de</value><comment>не проверено</comment></data>
+  <data name="StatusNote" xml:space="preserve"><value>Data arată când am comparat ultima dată textul cu sursa oficială – nu de când se aplică o prevedere.</value><comment>не проверено</comment></data>
+  <data name="CloseHint" xml:space="preserve"><value>Închide</value><comment>не проверено</comment></data>
+  <data name="SearchSynonym" xml:space="preserve"><value>„{0}” se numește în lege: {1}.</value><comment>не проверено</comment></data>
+  <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Indicație din glosarul site-ului, încă neverificată de un jurist.</value><comment>не проверено</comment></data>
+  <data name="SearchFromDictionary" xml:space="preserve"><value>din glosar</value><comment>не проверено</comment></data>
+  <data name="SearchAlsoSearched" xml:space="preserve"><value>S-a căutat și după cuvintele:</value><comment>не проверено</comment></data>
+</root>

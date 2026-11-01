@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Строки интерфейса: hrvatski. Перевод составлен Claude Code 01.11.2026 и НЕ ПРОВЕРЕН носителем языка:
+     у каждой строки <comment>не проверено</comment>; после проверки пометку убирает человек (решение L1). -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="SkipToContent" xml:space="preserve"><value>Prijeđi na sadržaj</value><comment>не проверено</comment></data>
+  <data name="NavLaws" xml:space="preserve"><value>Zakoni</value><comment>не проверено</comment></data>
+  <data name="SiteTagline" xml:space="preserve"><value>Njemačko savezno pravo u službenom tekstu</value><comment>не проверено</comment></data>
+  <data name="LawsHeading" xml:space="preserve"><value>Zakoni i uredbe</value><comment>не проверено</comment></data>
+  <data name="LawsIntro" xml:space="preserve"><value>Njemačko savezno pravo u službenom tekstu s gesetze-im-internet.de. Tekstovi zakona prikazani su na njemačkom: pravno je obvezujuća samo njemačka verzija.</value><comment>не проверено</comment></data>
+  <data name="AreaFilter" xml:space="preserve"><value>Pravna područja</value><comment>не проверено</comment></data>
+  <data name="AllAreas" xml:space="preserve"><value>Sva područja</value><comment>не проверено</comment></data>
+  <data name="Area_Unclassified" xml:space="preserve"><value>Ostalo</value><comment>не проверено</comment></data>
+  <data name="Area_Constitutional" xml:space="preserve"><value>Ustavno pravo</value><comment>не проверено</comment></data>
+  <data name="Area_Civil" xml:space="preserve"><value>Građansko pravo</value><comment>не проверено</comment></data>
+  <data name="Area_Commercial" xml:space="preserve"><value>Trgovačko pravo i pravo društava</value><comment>не проверено</comment></data>
+  <data name="Area_Labour" xml:space="preserve"><value>Radno pravo</value><comment>не проверено</comment></data>
+  <data name="Area_Criminal" xml:space="preserve"><value>Kazneno pravo</value><comment>не проверено</comment></data>
+  <data name="Area_Administrative" xml:space="preserve"><value>Upravno pravo</value><comment>не проверено</comment></data>
+  <data name="Area_Migration" xml:space="preserve"><value>Pravo boravka i azila</value><comment>не проверено</comment></data>
+  <data name="Area_Social" xml:space="preserve"><value>Socijalno pravo</value><comment>не проверено</comment></data>
+  <data name="Area_Tax" xml:space="preserve"><value>Porezno pravo</value><comment>не проверено</comment></data>
+  <data name="Area_Procedure" xml:space="preserve"><value>Postupovno pravo</value><comment>не проверено</comment></data>
+  <data name="Contents" xml:space="preserve"><value>Sadržaj</value><comment>не проверено</comment></data>
+  <data name="ProvisionCount" xml:space="preserve"><value>Odredbi: {0}</value><comment>не проверено</comment></data>
+  <data name="LawMeta" xml:space="preserve"><value>O zakonu</value><comment>не проверено</comment></data>
+  <data name="EnactedOn" xml:space="preserve"><value>Datum potpisivanja</value><comment>не проверено</comment></data>
+  <data name="Publication" xml:space="preserve"><value>Objavljeno</value><comment>не проверено</comment></data>
+  <data name="Status" xml:space="preserve"><value>Izmjene</value><comment>не проверено</comment></data>
+  <data name="RetrievedOn" xml:space="preserve"><value>Preuzeto</value><comment>не проверено</comment></data>
+  <data name="Repealed" xml:space="preserve"><value>prestala važiti</value><comment>не проверено</comment></data>
+  <data name="Previous" xml:space="preserve"><value>Prethodna odredba</value><comment>не проверено</comment></data>
+  <data name="Next" xml:space="preserve"><value>Sljedeća odredba</value><comment>не проверено</comment></data>
+  <data name="ToContents" xml:space="preserve"><value>Sadržaj</value><comment>не проверено</comment></data>
+  <data name="IncomingHeading" xml:space="preserve"><value>Odredbe koje upućuju na ovu</value><comment>не проверено</comment></data>
+  <data name="IncomingMore" xml:space="preserve"><value>i još odredbi: {0}</value><comment>не проверено</comment></data>
+  <data name="Subsection" xml:space="preserve"><value>st.</value><comment>не проверено</comment></data>
+  <data name="GermanTextNote" xml:space="preserve"><value>Tekst zakona prikazan je na izvornom jeziku – njemačkom.</value><comment>не проверено</comment></data>
+  <data name="Language" xml:space="preserve"><value>Jezik</value><comment>не проверено</comment></data>
+  <data name="SuggestLanguage" xml:space="preserve"><value>Ova stranica postoji i na hrvatskom</value><comment>не проверено</comment></data>
+  <data name="Disclaimer" xml:space="preserve"><value>Pravne informacije, a ne pravni savjet. Obvezujući je samo službeni njemački tekst.</value><comment>не проверено</comment></data>
+  <data name="SourceNote" xml:space="preserve"><value>Izvor tekstova zakona: gesetze-im-internet.de</value><comment>не проверено</comment></data>
+  <data name="NotFoundTitle" xml:space="preserve"><value>Stranica nije pronađena</value><comment>не проверено</comment></data>
+  <data name="NotFoundText" xml:space="preserve"><value>Tražena stranica ne postoji. Možda je adresa pogrešno napisana.</value><comment>не проверено</comment></data>
+  <data name="BackToLaws" xml:space="preserve"><value>Svi zakoni</value><comment>не проверено</comment></data>
+  <data name="Breadcrumb" xml:space="preserve"><value>Navigacijski put</value><comment>не проверено</comment></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Pretraži zakone</value><comment>не проверено</comment></data>
+  <data name="SearchButton" xml:space="preserve"><value>Traži</value><comment>не проверено</comment></data>
+  <data name="SearchHeading" xml:space="preserve"><value>Pretraživanje</value><comment>не проверено</comment></data>
+  <data name="SearchResultsFor" xml:space="preserve"><value>Rezultati za „{0}”</value><comment>не проверено</comment></data>
+  <data name="SearchNoResults" xml:space="preserve"><value>Nisu pronađene odgovarajuće odredbe.</value><comment>не проверено</comment></data>
+  <data name="SearchHint" xml:space="preserve"><value>Tražilica traži riječi u tekstovima zakona i smisao pitanja – na bilo kojem jeziku. Pretraživanje po smislu zasad obuhvaća samo temeljne zakone (trenutačno {0}).</value><comment>не проверено</comment></data>
+  <data name="SearchMeaningOff" xml:space="preserve"><value>Pretraživanje po smislu trenutačno nije dostupno – rezultati se temelje samo na riječima u tekstovima zakona.</value><comment>не проверено</comment></data>
+  <data name="NormStatus" xml:space="preserve"><value>Stanje zakona</value><comment>не проверено</comment></data>
+  <data name="LastChecked" xml:space="preserve"><value>Posljednja usporedba s gesetze-im-internet.de</value><comment>не проверено</comment></data>
+  <data name="StatusNote" xml:space="preserve"><value>Datum pokazuje kada smo posljednji put usporedili tekst sa službenim izvorom – a ne od kada se odredba primjenjuje.</value><comment>не проверено</comment></data>
+  <data name="CloseHint" xml:space="preserve"><value>Zatvori</value><comment>не проверено</comment></data>
+  <data name="SearchSynonym" xml:space="preserve"><value>„{0}” se u zakonu zove: {1}.</value><comment>не проверено</comment></data>
+  <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Napomena iz rječnika stranice, još je nije provjerio pravnik.</value><comment>не проверено</comment></data>
+  <data name="SearchFromDictionary" xml:space="preserve"><value>iz rječnika</value><comment>не проверено</comment></data>
+  <data name="SearchAlsoSearched" xml:space="preserve"><value>Traženo i po riječima:</value><comment>не проверено</comment></data>
+</root>

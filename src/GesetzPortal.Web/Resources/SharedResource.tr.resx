@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Строки интерфейса: Türkçe. Перевод составлен Claude Code 01.11.2026 и НЕ ПРОВЕРЕН носителем языка:
+     у каждой строки <comment>не проверено</comment>; после проверки пометку убирает человек (решение L1). -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="SkipToContent" xml:space="preserve"><value>İçeriğe geç</value><comment>не проверено</comment></data>
+  <data name="NavLaws" xml:space="preserve"><value>Kanunlar</value><comment>не проверено</comment></data>
+  <data name="SiteTagline" xml:space="preserve"><value>Resmî metniyle Alman federal hukuku</value><comment>не проверено</comment></data>
+  <data name="LawsHeading" xml:space="preserve"><value>Kanunlar ve yönetmelikler</value><comment>не проверено</comment></data>
+  <data name="LawsIntro" xml:space="preserve"><value>gesetze-im-internet.de kaynağından resmî metniyle Alman federal hukuku. Kanun metinleri Almanca gösterilir; yalnızca Almanca metin hukuken bağlayıcıdır.</value><comment>не проверено</comment></data>
+  <data name="AreaFilter" xml:space="preserve"><value>Hukuk alanları</value><comment>не проверено</comment></data>
+  <data name="AllAreas" xml:space="preserve"><value>Tüm alanlar</value><comment>не проверено</comment></data>
+  <data name="Area_Unclassified" xml:space="preserve"><value>Diğer</value><comment>не проверено</comment></data>
+  <data name="Area_Constitutional" xml:space="preserve"><value>Anayasa hukuku</value><comment>не проверено</comment></data>
+  <data name="Area_Civil" xml:space="preserve"><value>Medeni hukuk</value><comment>не проверено</comment></data>
+  <data name="Area_Commercial" xml:space="preserve"><value>Ticaret ve şirketler hukuku</value><comment>не проверено</comment></data>
+  <data name="Area_Labour" xml:space="preserve"><value>İş hukuku</value><comment>не проверено</comment></data>
+  <data name="Area_Criminal" xml:space="preserve"><value>Ceza hukuku</value><comment>не проверено</comment></data>
+  <data name="Area_Administrative" xml:space="preserve"><value>İdare hukuku</value><comment>не проверено</comment></data>
+  <data name="Area_Migration" xml:space="preserve"><value>İkamet ve iltica hukuku</value><comment>не проверено</comment></data>
+  <data name="Area_Social" xml:space="preserve"><value>Sosyal güvenlik hukuku</value><comment>не проверено</comment></data>
+  <data name="Area_Tax" xml:space="preserve"><value>Vergi hukuku</value><comment>не проверено</comment></data>
+  <data name="Area_Procedure" xml:space="preserve"><value>Usul hukuku</value><comment>не проверено</comment></data>
+  <data name="Contents" xml:space="preserve"><value>İçindekiler</value><comment>не проверено</comment></data>
+  <data name="ProvisionCount" xml:space="preserve"><value>{0} hüküm</value><comment>не проверено</comment></data>
+  <data name="LawMeta" xml:space="preserve"><value>Kanun hakkında</value><comment>не проверено</comment></data>
+  <data name="EnactedOn" xml:space="preserve"><value>İmza tarihi</value><comment>не проверено</comment></data>
+  <data name="Publication" xml:space="preserve"><value>Yayımlandığı yer</value><comment>не проверено</comment></data>
+  <data name="Status" xml:space="preserve"><value>Değişiklikler</value><comment>не проверено</comment></data>
+  <data name="RetrievedOn" xml:space="preserve"><value>Alındığı tarih</value><comment>не проверено</comment></data>
+  <data name="Repealed" xml:space="preserve"><value>yürürlükten kaldırıldı</value><comment>не проверено</comment></data>
+  <data name="Previous" xml:space="preserve"><value>Önceki hüküm</value><comment>не проверено</comment></data>
+  <data name="Next" xml:space="preserve"><value>Sonraki hüküm</value><comment>не проверено</comment></data>
+  <data name="ToContents" xml:space="preserve"><value>İçindekiler</value><comment>не проверено</comment></data>
+  <data name="IncomingHeading" xml:space="preserve"><value>Bu hükme atıf yapan hükümler</value><comment>не проверено</comment></data>
+  <data name="IncomingMore" xml:space="preserve"><value>ve {0} hüküm daha</value><comment>не проверено</comment></data>
+  <data name="Subsection" xml:space="preserve"><value>fıkra</value><comment>не проверено</comment></data>
+  <data name="GermanTextNote" xml:space="preserve"><value>Kanun metni orijinal dili olan Almanca ile gösterilmektedir.</value><comment>не проверено</comment></data>
+  <data name="Language" xml:space="preserve"><value>Dil</value><comment>не проверено</comment></data>
+  <data name="SuggestLanguage" xml:space="preserve"><value>Bu sayfa Türkçe olarak da mevcut</value><comment>не проверено</comment></data>
+  <data name="Disclaimer" xml:space="preserve"><value>Hukuki bilgidir, hukuki danışmanlık değildir. Yalnızca resmî Almanca metin bağlayıcıdır.</value><comment>не проверено</comment></data>
+  <data name="SourceNote" xml:space="preserve"><value>Kanun metinlerinin kaynağı: gesetze-im-internet.de</value><comment>не проверено</comment></data>
+  <data name="NotFoundTitle" xml:space="preserve"><value>Sayfa bulunamadı</value><comment>не проверено</comment></data>
+  <data name="NotFoundText" xml:space="preserve"><value>İstenen sayfa yok. Adres yanlış yazılmış olabilir.</value><comment>не проверено</comment></data>
+  <data name="BackToLaws" xml:space="preserve"><value>Tüm kanunlar</value><comment>не проверено</comment></data>
+  <data name="Breadcrumb" xml:space="preserve"><value>Gezinti yolu</value><comment>не проверено</comment></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Kanunlarda ara</value><comment>не проверено</comment></data>
+  <data name="SearchButton" xml:space="preserve"><value>Ara</value><comment>не проверено</comment></data>
+  <data name="SearchHeading" xml:space="preserve"><value>Arama</value><comment>не проверено</comment></data>
+  <data name="SearchResultsFor" xml:space="preserve"><value>“{0}” için sonuçlar</value><comment>не проверено</comment></data>
+  <data name="SearchNoResults" xml:space="preserve"><value>Uygun hüküm bulunamadı.</value><comment>не проверено</comment></data>
+  <data name="SearchHint" xml:space="preserve"><value>Arama, kanun metinlerindeki kelimeleri ve sorunuzun anlamını arar — her dilde. Anlama göre arama şimdilik yalnızca temel kanunları kapsıyor (şu anda {0}).</value><comment>не проверено</comment></data>
+  <data name="SearchMeaningOff" xml:space="preserve"><value>Anlama göre arama şu anda kullanılamıyor — sonuçlar yalnızca kanun metinlerindeki kelimelere dayanıyor.</value><comment>не проверено</comment></data>
+  <data name="NormStatus" xml:space="preserve"><value>Kanunun güncelliği</value><comment>не проверено</comment></data>
+  <data name="LastChecked" xml:space="preserve"><value>gesetze-im-internet.de ile son karşılaştırma</value><comment>не проверено</comment></data>
+  <data name="StatusNote" xml:space="preserve"><value>Tarih, metni resmî kaynakla en son ne zaman karşılaştırdığımızı gösterir — hükmün ne zamandan beri yürürlükte olduğunu değil.</value><comment>не проверено</comment></data>
+  <data name="CloseHint" xml:space="preserve"><value>Kapat</value><comment>не проверено</comment></data>
+  <data name="SearchSynonym" xml:space="preserve"><value>“{0}” kanunda şöyle geçer: {1}.</value><comment>не проверено</comment></data>
+  <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Sitenin sözlüğünden bir not; henüz bir hukukçu tarafından kontrol edilmedi.</value><comment>не проверено</comment></data>
+  <data name="SearchFromDictionary" xml:space="preserve"><value>sözlükten</value><comment>не проверено</comment></data>
+  <data name="SearchAlsoSearched" xml:space="preserve"><value>Ayrıca şu kelimelerle arandı:</value><comment>не проверено</comment></data>
+</root>

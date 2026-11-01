@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Строки интерфейса: polski. Перевод составлен Claude Code 01.11.2026 и НЕ ПРОВЕРЕН носителем языка:
+     у каждой строки <comment>не проверено</comment>; после проверки пометку убирает человек (решение L1). -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="SkipToContent" xml:space="preserve"><value>Przejdź do treści</value><comment>не проверено</comment></data>
+  <data name="NavLaws" xml:space="preserve"><value>Ustawy</value><comment>не проверено</comment></data>
+  <data name="SiteTagline" xml:space="preserve"><value>Niemieckie prawo federalne w brzmieniu urzędowym</value><comment>не проверено</comment></data>
+  <data name="LawsHeading" xml:space="preserve"><value>Ustawy i rozporządzenia</value><comment>не проверено</comment></data>
+  <data name="LawsIntro" xml:space="preserve"><value>Niemieckie prawo federalne w brzmieniu urzędowym z gesetze-im-internet.de. Teksty ustaw są podane po niemiecku – wiążąca prawnie jest wyłącznie wersja niemiecka.</value><comment>не проверено</comment></data>
+  <data name="AreaFilter" xml:space="preserve"><value>Dziedziny prawa</value><comment>не проверено</comment></data>
+  <data name="AllAreas" xml:space="preserve"><value>Wszystkie dziedziny</value><comment>не проверено</comment></data>
+  <data name="Area_Unclassified" xml:space="preserve"><value>Inne</value><comment>не проверено</comment></data>
+  <data name="Area_Constitutional" xml:space="preserve"><value>Prawo konstytucyjne</value><comment>не проверено</comment></data>
+  <data name="Area_Civil" xml:space="preserve"><value>Prawo cywilne</value><comment>не проверено</comment></data>
+  <data name="Area_Commercial" xml:space="preserve"><value>Prawo handlowe i spółek</value><comment>не проверено</comment></data>
+  <data name="Area_Labour" xml:space="preserve"><value>Prawo pracy</value><comment>не проверено</comment></data>
+  <data name="Area_Criminal" xml:space="preserve"><value>Prawo karne</value><comment>не проверено</comment></data>
+  <data name="Area_Administrative" xml:space="preserve"><value>Prawo administracyjne</value><comment>не проверено</comment></data>
+  <data name="Area_Migration" xml:space="preserve"><value>Prawo pobytowe i azylowe</value><comment>не проверено</comment></data>
+  <data name="Area_Social" xml:space="preserve"><value>Prawo socjalne</value><comment>не проверено</comment></data>
+  <data name="Area_Tax" xml:space="preserve"><value>Prawo podatkowe</value><comment>не проверено</comment></data>
+  <data name="Area_Procedure" xml:space="preserve"><value>Prawo procesowe</value><comment>не проверено</comment></data>
+  <data name="Contents" xml:space="preserve"><value>Spis treści</value><comment>не проверено</comment></data>
+  <data name="ProvisionCount" xml:space="preserve"><value>Przepisy: {0}</value><comment>не проверено</comment></data>
+  <data name="LawMeta" xml:space="preserve"><value>O ustawie</value><comment>не проверено</comment></data>
+  <data name="EnactedOn" xml:space="preserve"><value>Data podpisania</value><comment>не проверено</comment></data>
+  <data name="Publication" xml:space="preserve"><value>Publikacja</value><comment>не проверено</comment></data>
+  <data name="Status" xml:space="preserve"><value>Zmiany</value><comment>не проверено</comment></data>
+  <data name="RetrievedOn" xml:space="preserve"><value>Pobrano</value><comment>не проверено</comment></data>
+  <data name="Repealed" xml:space="preserve"><value>uchylony</value><comment>не проверено</comment></data>
+  <data name="Previous" xml:space="preserve"><value>Poprzedni przepis</value><comment>не проверено</comment></data>
+  <data name="Next" xml:space="preserve"><value>Następny przepis</value><comment>не проверено</comment></data>
+  <data name="ToContents" xml:space="preserve"><value>Spis treści</value><comment>не проверено</comment></data>
+  <data name="IncomingHeading" xml:space="preserve"><value>Przepisy odsyłające do tego przepisu</value><comment>не проверено</comment></data>
+  <data name="IncomingMore" xml:space="preserve"><value>i inne przepisy: {0}</value><comment>не проверено</comment></data>
+  <data name="Subsection" xml:space="preserve"><value>ust.</value><comment>не проверено</comment></data>
+  <data name="GermanTextNote" xml:space="preserve"><value>Tekst ustawy podano w języku oryginału – niemieckim.</value><comment>не проверено</comment></data>
+  <data name="Language" xml:space="preserve"><value>Język</value><comment>не проверено</comment></data>
+  <data name="SuggestLanguage" xml:space="preserve"><value>Ta strona jest dostępna także po polsku</value><comment>не проверено</comment></data>
+  <data name="Disclaimer" xml:space="preserve"><value>Informacja prawna, a nie porada prawna. Wiążący jest wyłącznie urzędowy tekst niemiecki.</value><comment>не проверено</comment></data>
+  <data name="SourceNote" xml:space="preserve"><value>Źródło tekstów ustaw: gesetze-im-internet.de</value><comment>не проверено</comment></data>
+  <data name="NotFoundTitle" xml:space="preserve"><value>Nie znaleziono strony</value><comment>не проверено</comment></data>
+  <data name="NotFoundText" xml:space="preserve"><value>Taka strona nie istnieje. Możliwe, że adres zawiera błąd.</value><comment>не проверено</comment></data>
+  <data name="BackToLaws" xml:space="preserve"><value>Wszystkie ustawy</value><comment>не проверено</comment></data>
+  <data name="Breadcrumb" xml:space="preserve"><value>Ścieżka nawigacji</value><comment>не проверено</comment></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Szukaj w ustawach</value><comment>не проверено</comment></data>
+  <data name="SearchButton" xml:space="preserve"><value>Szukaj</value><comment>не проверено</comment></data>
+  <data name="SearchHeading" xml:space="preserve"><value>Wyszukiwanie</value><comment>не проверено</comment></data>
+  <data name="SearchResultsFor" xml:space="preserve"><value>Wyniki dla „{0}”</value><comment>не проверено</comment></data>
+  <data name="SearchNoResults" xml:space="preserve"><value>Nie znaleziono pasujących przepisów.</value><comment>не проверено</comment></data>
+  <data name="SearchHint" xml:space="preserve"><value>Wyszukiwarka szuka słów w tekstach ustaw i sensu pytania – w każdym języku. Wyszukiwanie według sensu obejmuje na razie tylko podstawowe ustawy (obecnie {0}).</value><comment>не проверено</comment></data>
+  <data name="SearchMeaningOff" xml:space="preserve"><value>Wyszukiwanie według sensu jest teraz niedostępne – wyniki tylko według słów w tekstach ustaw.</value><comment>не проверено</comment></data>
+  <data name="NormStatus" xml:space="preserve"><value>Stan ustawy</value><comment>не проверено</comment></data>
+  <data name="LastChecked" xml:space="preserve"><value>Ostatnie porównanie z gesetze-im-internet.de</value><comment>не проверено</comment></data>
+  <data name="StatusNote" xml:space="preserve"><value>Data pokazuje, kiedy ostatnio porównaliśmy tekst z oficjalnym źródłem – a nie, od kiedy przepis obowiązuje.</value><comment>не проверено</comment></data>
+  <data name="CloseHint" xml:space="preserve"><value>Zamknij</value><comment>не проверено</comment></data>
+  <data name="SearchSynonym" xml:space="preserve"><value>„{0}” w ustawie nazywa się: {1}.</value><comment>не проверено</comment></data>
+  <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Wskazówka ze słownika serwisu, jeszcze niesprawdzona przez prawnika.</value><comment>не проверено</comment></data>
+  <data name="SearchFromDictionary" xml:space="preserve"><value>ze słownika</value><comment>не проверено</comment></data>
+  <data name="SearchAlsoSearched" xml:space="preserve"><value>Szukano też według słów:</value><comment>не проверено</comment></data>
+</root>

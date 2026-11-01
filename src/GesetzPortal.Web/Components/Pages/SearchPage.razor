@@ -1,4 +1,5 @@
 @page "/{Lang}/suche"
+@using GesetzPortal.Infrastructure.Gii
 @using GesetzPortal.Infrastructure.Search
 @inject LawSearch Search
 @inject EmbeddingOptions EmbeddingOptions
@@ -18,7 +19,8 @@
         <input type="search" name="q" value="@Q" placeholder="@T["SearchPlaceholder"]" aria-label="@T["SearchPlaceholder"]" maxlength="500" />
         <button type="submit">@T["SearchButton"]</button>
     </form>
-    <p class="note">@T["SearchHint"]</p>
+    @* Число законов с поиском по смыслу — из списка ядра, а не из текста строки *@
+    <p class="note">@T["SearchHint", LawCatalog.ConsultationCore.Count]</p>
 
     @if (_result is { } result)
     {
