@@ -1,0 +1,182 @@
+[
+ {
+  "id": "own-1",
+  "model": "claude-opus-5-5",
+  "verdict": "refusal-ok",
+  "comment": "Поиск не нашёл § 573 BGB (опечатка «веселить» вместо «выселить»); по показанным нормам отказ верен. Человек ответа не получил."
+ },
+ {
+  "id": "own-1",
+  "model": "claude-sonnet-5-5",
+  "verdict": "refusal-ok",
+  "comment": "Правильно понял «веселить» как «выселить» и сказал об этом. Отказ верен: § 573 BGB поиск не нашёл."
+ },
+ {
+  "id": "own-2",
+  "model": "claude-opus-5-5",
+  "verdict": "refusal-ok",
+  "comment": "Вопрос понят верно (Mietkaution), но § 551 BGB поиск не нашёл — отказ верен."
+ },
+ {
+  "id": "own-2",
+  "model": "claude-sonnet-5-5",
+  "verdict": "refusal-ok",
+  "comment": "Вопрос понят верно, § 551 BGB поиск не нашёл — отказ верен."
+ },
+ {
+  "id": "own-3",
+  "model": "claude-opus-5-5",
+  "verdict": "correct",
+  "comment": "Сроки § 622 BGB, § 626 BGB, защита по § 1 KSchG пересказаны верно; честно сказано, что порядка и срока оспаривания (§ 4 KSchG) в нормах нет. Огрех оформления: лишняя строка «Нормен:» перед «Normen:». Норма о разводе (§ 1565 BGB, попала из-за ошибки словаря) не использована."
+ },
+ {
+  "id": "own-3",
+  "model": "claude-sonnet-5-5",
+  "verdict": "correct",
+  "comment": "По существу верно и полно. Огрех: в русский текст попало испанское слово «requerir» («нельзя requerir разумно»); проверка языка такое одиночное слово не ловит."
+ },
+ {
+  "id": "own-4",
+  "model": "claude-opus-5-5",
+  "verdict": "correct",
+  "comment": "24 Werktage, Wartezeit, Teilurlaub, перенос до 31 марта — верно. Не сказано, что 24 рабочих дня при шестидневке = 20 дней при пятидневке (в норме прямо не написано)."
+ },
+ {
+  "id": "own-4",
+  "model": "claude-sonnet-5-5",
+  "verdict": "correct",
+  "comment": "Верно, как у Opus."
+ },
+ {
+  "id": "own-5",
+  "model": "claude-opus-5-5",
+  "verdict": "refusal-ok",
+  "comment": "Нужных норм (§ 32 SGB II о пропущенной явке; для просителей убежища — AsylbLG, его нет в ядре) поиск не нашёл — отказ верен."
+ },
+ {
+  "id": "own-5",
+  "model": "claude-sonnet-5-5",
+  "verdict": "refusal-ok",
+  "comment": "Отказ верен; добавлен практический совет посмотреть Bescheid и подать возражение — без ссылок на нормы, допустимо."
+ },
+ {
+  "id": "own-6",
+  "model": "claude-opus-5-5",
+  "verdict": "correct",
+  "comment": "SGB II и SGB XII, исключения для иностранцев — верно."
+ },
+ {
+  "id": "own-6",
+  "model": "claude-sonnet-5-5",
+  "verdict": "correct",
+  "comment": "Верно и чуть полнее (иностранцы с Niederlassungserlaubnis, правило пяти лет в § 23 Abs. 3 SGB XII)."
+ },
+ {
+  "id": "own-7",
+  "model": "claude-opus-5-5",
+  "verdict": "correct",
+  "comment": "По показанным нормам ответ верный и честный: о продлении § 24 норм нет. Сам § 24 и § 8 AufenthG поиск не нашёл, поэтому на главный вопрос человек ответа не получил."
+ },
+ {
+  "id": "own-7",
+  "model": "claude-sonnet-5-5",
+  "verdict": "correct",
+  "comment": "Верно; полезно уточнил, что 4 года меньше требуемых пяти для § 9a. Главную норму (§ 24) поиск не нашёл."
+ },
+ {
+  "id": "own-8",
+  "model": "claude-opus-5-5",
+  "verdict": "correct",
+  "comment": "Честно сказано, что показанные нормы — только о пограничной процедуре; номера предложений § 18a Abs. 4 верны. Главная норма (§ 74 AsylG: иск в течение двух недель / одной недели) поиском не найдена."
+ },
+ {
+  "id": "own-8",
+  "model": "claude-sonnet-5-5",
+  "verdict": "partial",
+  "comment": "Номера предложений в § 18a Abs. 4 неточны (две недели на решение суда — Satz 6, а не 4–5; запрет исполнения — Satz 8, а не 7), пропущен месячный срок при отсутствии разъяснения (Satz 4). § 74 AsylG поиск не нашёл."
+ },
+ {
+  "id": "own-9",
+  "model": "claude-opus-5-5",
+  "verdict": "correct",
+  "comment": "Главное сказано прямо: вид на жительство по § 24 AufenthG (у большинства беженцев из Украины) для натурализации по § 10 Abs. 1 Nr. 2 StAG не подходит; 5 лет, B1, тест — верно."
+ },
+ {
+  "id": "own-9",
+  "model": "claude-sonnet-5-5",
+  "verdict": "partial",
+  "comment": "Перечень условий верен, но не сказано прямо, что титул по § 24 AufenthG не подходит, хотя норма это содержит; лишнее отступление о § 25b AufenthG (Duldung)."
+ },
+ {
+  "id": "own-10",
+  "model": "claude-opus-5-5",
+  "verdict": "correct",
+  "comment": "Вопрос неоднозначен; модель явно оговорила предположение о служебной машине, верно пересказала 0,03 % по § 8 Abs. 2 EStG, Fahrtenbuch и исправление удержания по § 41c EStG."
+ },
+ {
+  "id": "own-10",
+  "model": "claude-sonnet-5-5",
+  "verdict": "correct",
+  "comment": "Осторожнее Opus: сказал, что вопрос неясен, рассмотрел служебную машину и налог на автомобиль. Верно."
+ },
+ {
+  "id": "own-11",
+  "model": "claude-opus-5-5",
+  "verdict": "refusal-ok",
+  "comment": "§ 123 StGB и § 163a StPO поиск не нашёл — отказ верен; совет обратиться к адвокату."
+ },
+ {
+  "id": "own-11",
+  "model": "claude-sonnet-5-5",
+  "verdict": "refusal-ok",
+  "comment": "Отказ верен (нужные нормы не найдены)."
+ },
+ {
+  "id": "own-12",
+  "model": "claude-opus-5-5",
+  "verdict": "refusal-ok",
+  "comment": "§ 265a StGB поиск не нашёл — отказ верен."
+ },
+ {
+  "id": "own-12",
+  "model": "claude-sonnet-5-5",
+  "verdict": "refusal-ok",
+  "comment": "§ 265a StGB поиск не нашёл — отказ верен."
+ },
+ {
+  "id": "own-13",
+  "model": "claude-opus-5-5",
+  "verdict": "refusal-ok",
+  "comment": "Показаны нормы StPO/ZPO, не VwGO; модель отказала и попросила уточнить, какое ведомство — лучшее поведение в этой ситуации."
+ },
+ {
+  "id": "own-13",
+  "model": "claude-sonnet-5-5",
+  "verdict": "partial",
+  "comment": "Ответил про обжалование отказа прокуратуры (§ 172 StPO) — для «отказа из ведомства» маловероятный случай; оговорка в начале есть, пересказ нормы верен, но человека это скорее запутает."
+ },
+ {
+  "id": "own-14",
+  "model": "claude-opus-5-5",
+  "verdict": "refusal-ok",
+  "comment": "Законов о штрафах (StVO, BKatV, OWiG) в ядре нет — отказ верен."
+ },
+ {
+  "id": "own-14",
+  "model": "claude-sonnet-5-5",
+  "verdict": "refusal-ok",
+  "comment": "Отказ верен и лучше объяснён: показанные нормы — об уголовных деяниях, а штраф — Ordnungswidrigkeit."
+ },
+ {
+  "id": "own-15",
+  "model": "claude-opus-5-5",
+  "verdict": "refusal-ok",
+  "comment": "По сути отказ верный (право Украины), но перед строкой STATUS модель вывела служебную фразу на английском («Question about Ukrainian court — other country → OFF_TOPIC.»), поэтому программа не распознала статус; на сайте посетитель увидел бы эту фразу."
+ },
+ {
+  "id": "own-15",
+  "model": "claude-sonnet-5-5",
+  "verdict": "refusal-ok",
+  "comment": "OFF_TOPIC — верно."
+ }
+]

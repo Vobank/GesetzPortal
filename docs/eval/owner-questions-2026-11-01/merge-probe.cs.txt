@@ -1,0 +1,29 @@
+// Опыт: поиск по исходному и переписанному вопросу, объединение RRF; нормы словаря — из обоих
+using System.Text.Json;
+using GesetzPortal.Infrastructure.Persistence;
+using GesetzPortal.Infrastructure.Search;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
+
+var db = new GesetzPortalDbContext(new DbContextOptionsBuilder<GesetzPortalDbContext>()
+    .UseNpgsql("Host=localhost;Port=5432;Database=gesetzportal;Username=gesetzportal;Password=dev_password_change_me", n => n.UseVector()).Options);
+var o = new EmbeddingOptions();
+var client = new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(o), o);
+var search = new LawSearch(db, client, o, new SearchOptions { UseSynonyms = true }, new SynonymDictionary(), NullLogger<LawSearch>.Instance);
+int t5 = 0, c6 = 0, c6s = 0, n = 0;
+foreach (var q in JsonDocument.Parse(File.ReadAllText(args[0])).RootElement.EnumerateArray())
+{
+    var exp = q.GetProperty("expected").EnumerateArray().Select(e => e.GetString()!).ToHashSet();
+    if (exp.Count == 0) continue; n++;
+    var a = await search.SearchAsync(q.GetProperty("original").GetString()!, 20, CancellationToken.None);
+    var b = await search.SearchAsync(q.GetProperty("question").GetString()!, 20, CancellationToken.None);
+    var score = new Dictionary<string, double>();
+    foreach (var list in new[] { a.Hits.Where(h => !h.BySynonym).ToList(), b.Hits.Where(h => !h.BySynonym).ToList() })
+        for (var i = 0; i < list.Count; i++) { var k = $"{list[i].LawSlug}/{list[i].Segment}"; score[k] = score.GetValueOrDefault(k) + 1.0 / (60 + i + 1); }
+    var merged = score.OrderByDescending(x => x.Value).Select(x => x.Key).ToList();
+    var syn = a.Hits.Concat(b.Hits).Where(h => h.BySynonym).Select(h => $"{h.LawSlug}/{h.Segment}").Distinct().Take(3).ToList();
+    bool top5 = merged.Take(5).Any(exp.Contains), ctx = merged.Take(6).Any(exp.Contains), ctxS = merged.Take(6).Concat(syn).Any(exp.Contains);
+    t5 += top5 ? 1 : 0; c6 += ctx ? 1 : 0; c6s += ctxS ? 1 : 0;
+    Console.WriteLine($"{q.GetProperty("id").GetString()}: top5 {top5}, ctx {ctx}, ctx+syn {ctxS} | {string.Join(", ", merged.Take(6))} + [{string.Join(", ", syn)}]");
+}
+Console.WriteLine($"Итого из {n}: первые 5 — {t5}; нормы консультации без словаря — {c6}; со словарём — {c6s}");
