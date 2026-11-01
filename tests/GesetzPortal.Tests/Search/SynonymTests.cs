@@ -115,6 +115,8 @@ public class SynonymFileMatchingTests
     [InlineData("Пришёл штраф за превышение скорости", "Einspruch gegen den Bußgeldbescheid")]
     [InlineData("Ich wurde geblitzt", "Geschwindigkeitsüberschreitung")]
     [InlineData("Друг ехал без билета", "Erschleichen von Leistungen")]
+    [InlineData("Сколько штраф за проезд без билета в трамвае?", "Erhöhtes Beförderungsentgelt")]
+    [InlineData("Bei der Fahrkartenkontrolle hatte ich keinen Fahrschein", "Erhöhtes Beförderungsentgelt")]
     [InlineData("Как подать возражение на решение?", "Widerspruch gegen einen Verwaltungsakt")]
     public void Finds(string question, string term) => Assert.Contains(term, Terms(question));
 

@@ -1,7 +1,7 @@
 // Словарь синонимов (решение Q14): разговорные, устаревшие и иноязычные слова → официальный термин и нормы.
 // Все записи составлены Claude Code 01.11.2026 и НЕ ПРОВЕРЕНЫ юристом ("reviewed": false). Дополнено 01.11.2026:
 // бытовые русские и украинские слова (выселить, залог, уволить, без билета, обжаловать…) и термины новых законов
-// (AsylbLG, OWiG, StVO, BKatV). «слово*» — явная основа: «увол*» совпадает с «уволили» и «увольнение».
+// (AsylbLG, OWiG, StVO, BKatV, BefBedV). «слово*» — явная основа: «увол*» совпадает с «уволили» и «увольнение».
 // Нормы — «закон/номер» по адресам сайта (bgb/536, sgb-ii/19, bkatv/anhang — приложение); поиск добавляет первые из них к найденному,
 // не вытесняя результаты. Пояснение (note) видит модель консультации и посетитель на странице поиска.
 // kind: Colloquial — разговорное; Outdated — прежнее название; Abbreviation — сокращение;
@@ -222,7 +222,7 @@
   },
   {
     "term": "Erschleichen von Leistungen",
-    "norms": ["stgb/265a"],
+    "norms": ["stgb/265a", "befbedv/9"],
     "aliases": [
       { "text": "Schwarzfahren", "lang": "de", "kind": "Colloquial" },
       { "text": "schwarzgefahren", "lang": "de", "kind": "Colloquial" },
@@ -756,6 +756,25 @@
     "norms": ["owig/55"],
     "aliases": [
       { "text": "Anhörungsbogen", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Erhöhtes Beförderungsentgelt",
+    "norms": ["befbedv/9", "befbedv/6"],
+    "aliases": [
+      { "text": "erhöhtes Beförderungsentgelt", "lang": "de", "kind": "Colloquial", "note": "Gilt für Straßenbahn, Obus und Linienbus, auch U-Bahn (§ 4 Abs. 2 PBefG); nicht für die Eisenbahn." },
+      { "text": "Fahrkartenkontrolle", "lang": "de", "kind": "Colloquial" },
+      { "text": "Fahrscheinkontrolle", "lang": "de", "kind": "Colloquial" },
+      { "text": "ohne Fahrschein", "lang": "de", "kind": "Colloquial" },
+      { "text": "ohne Fahrkarte", "lang": "de", "kind": "Colloquial" },
+      { "text": "штраф за проезд", "lang": "ru", "kind": "Translation", "note": "Gilt für Straßenbahn, Obus und Linienbus, auch U-Bahn (§ 4 Abs. 2 PBefG); nicht für die Eisenbahn." },
+      { "text": "проверка билетов", "lang": "ru", "kind": "Colloquial" },
+      { "text": "проездной", "lang": "ru", "kind": "Colloquial" },
+      { "text": "штраф за проїзд", "lang": "uk", "kind": "Translation", "note": "Gilt für Straßenbahn, Obus und Linienbus, auch U-Bahn (§ 4 Abs. 2 PBefG); nicht für die Eisenbahn." },
+      { "text": "перевірка квитків", "lang": "uk", "kind": "Colloquial" },
+      { "text": "bilet kontrolü", "lang": "tr", "kind": "Colloquial" },
+      { "text": "ticket inspection", "lang": "en", "kind": "Colloquial" },
+      { "text": "penalty fare", "lang": "en", "kind": "Translation", "note": "Gilt für Straßenbahn, Obus und Linienbus, auch U-Bahn (§ 4 Abs. 2 PBefG); nicht für die Eisenbahn." }
     ]
   }
 ]
