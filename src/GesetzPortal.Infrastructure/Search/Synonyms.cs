@@ -31,8 +31,11 @@ public sealed record SynonymMatch(string Alias, string Matched, string Term, str
 /// <list type="bullet">
 /// <item>слова короче 4 букв («ALG», «IV», «a») — только целиком;</item>
 /// <item>немецкий, английский и др.: слово вопроса начинается со слова словаря («Kaution» → «Kautionsrückzahlung»);</item>
-/// <item>русский, украинский, турецкий: совпадает основа без двух последних букв, если слово словаря от 6 букв
-///   («разрешение» → «разрешения», «vatandaşlık» → «vatandaşlığına»).</item>
+/// <item>русский, украинский, турецкий: совпадает основа без двух последних букв, если слово словаря от 8 букв
+///   («разрешение» → «разрешения», «vatandaşlık» → «vatandaşlığına»), без одной — если от 6 до 7 букв
+///   («развод» → «развода», но не «разве»);</item>
+/// <item>звёздочка в конце слова словаря — явная основа на любом языке: «увол*» → «уволили», «увольнение»
+///   (основа — не короче 4 букв).</item>
 /// </list>
 /// </summary>
 public static partial class SynonymMatcher
@@ -48,12 +51,15 @@ public static partial class SynonymMatcher
             var alias = Tokenize(e.Alias);
             if (alias.Count == 0 || alias.Count > tokens.Count) continue;
             var inflected = InflectedLanguages.Contains(e.LanguageCode);
+            var stem = e.Alias.TrimEnd().EndsWith('*') && alias[^1].Norm.Length >= 4;
 
             for (var start = 0; start + alias.Count <= tokens.Count; start++)
             {
                 var ok = true;
                 for (var i = 0; i < alias.Count && ok; i++)
-                    ok = WordMatches(tokens[start + i].Norm, alias[i].Norm, inflected);
+                    ok = stem && i == alias.Count - 1
+                        ? tokens[start + i].Norm.StartsWith(alias[i].Norm, StringComparison.Ordinal)
+                        : WordMatches(tokens[start + i].Norm, alias[i].Norm, inflected);
                 if (!ok) continue;
 
                 var matched = string.Join(" ", tokens.Skip(start).Take(alias.Count).Select(t => t.Original));
@@ -72,7 +78,9 @@ public static partial class SynonymMatcher
     private static bool WordMatches(string word, string alias, bool inflected)
     {
         if (alias.Length < 4) return word == alias;
-        if (inflected && alias.Length >= 6) return word.StartsWith(alias[..^2], StringComparison.Ordinal);
+        // «развод» без двух букв — «разв» — совпадал бы с «Разве»: короткие слова теряют одну букву
+        if (inflected && alias.Length >= 8) return word.StartsWith(alias[..^2], StringComparison.Ordinal);
+        if (inflected && alias.Length >= 6) return word.StartsWith(alias[..^1], StringComparison.Ordinal);
         return word.StartsWith(alias, StringComparison.Ordinal);
     }
 

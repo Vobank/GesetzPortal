@@ -10,11 +10,21 @@ public class ConsultationPromptTests
     [InlineData("**STATUS: NO_BASIS**\nНа основании норм ответить нельзя.", ConsultationStatus.NoBasis, "На основании норм ответить нельзя.")]
     [InlineData("  status: off_topic \nI cannot answer.", ConsultationStatus.OffTopic, "I cannot answer.")]
     [InlineData("Der Vermieter kann kündigen …", ConsultationStatus.Unknown, "Der Vermieter kann kündigen …")]
+    // Служебная заметка модели перед статусом (Opus, вопрос владельца own-15) — отбрасывается
+    [InlineData("Question about Ukrainian court — other country → OFF_TOPIC.\n\nSTATUS: OFF_TOPIC\nВаш вопрос касается Украины.",
+        ConsultationStatus.OffTopic, "Ваш вопрос касается Украины.")]
     public void Parses_status_line(string reply, ConsultationStatus status, string text)
     {
         var parsed = ConsultationPrompt.ParseReply(reply);
         Assert.Equal(status, parsed.Status);
         Assert.Equal(text, parsed.Text);
+    }
+
+    [Fact]
+    public void Status_far_from_start_is_not_a_status_line()
+    {
+        var reply = new string('x', ConsultationPrompt.StatusSearchChars) + "\nSTATUS: ANSWER\nText";
+        Assert.Equal(ConsultationStatus.Unknown, ConsultationPrompt.ParseReply(reply).Status);
     }
 
     [Fact]

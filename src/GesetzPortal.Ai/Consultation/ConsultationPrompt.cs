@@ -81,11 +81,15 @@ public static partial class ConsultationPrompt
         return sb.ToString();
     }
 
-    /// <summary>Статус из первой непустой строки ответа и текст без неё.</summary>
+    /// <summary>
+    /// Статус из строки «STATUS: …» и текст после неё. Обычно это первая строка; если модель написала что-то
+    /// перед ней (служебную заметку вроде «Question about Ukrainian court → OFF_TOPIC.»), это отбрасывается:
+    /// посетитель видит только ответ. Строка статуса ищется в начале ответа (первые <see cref="StatusSearchChars"/> знаков).
+    /// </summary>
     public static (ConsultationStatus Status, string Text) ParseReply(string reply)
     {
         var text = reply.Trim();
-        var m = StatusLineRegex().Match(text);
+        var m = StatusLineRegex().Match(text[..Math.Min(text.Length, StatusSearchChars)]);
         if (!m.Success) return (ConsultationStatus.Unknown, text);
 
         var status = m.Groups["s"].Value.ToUpperInvariant() switch
@@ -98,7 +102,10 @@ public static partial class ConsultationPrompt
         return (status, text[(m.Index + m.Length)..].Trim());
     }
 
-    // Строка статуса может быть в ** ** или ` ` — модели любят оформление
-    [GeneratedRegex(@"\A[\s*`_#>]*STATUS\s*:\s*(?<s>ANSWER|NO_BASIS|OFF_TOPIC)\b[*`_]*[^\n]*", RegexOptions.IgnoreCase)]
+    /// <summary>Где искать строку статуса: служебная заметка перед ней — одна-две фразы.</summary>
+    public const int StatusSearchChars = 600;
+
+    // Строка статуса может быть в ** ** или ` ` — модели любят оформление; начало строки, не обязательно первой
+    [GeneratedRegex(@"^[ \t*`_#>]*STATUS\s*:\s*(?<s>ANSWER|NO_BASIS|OFF_TOPIC)\b[*`_]*[^\n]*", RegexOptions.IgnoreCase | RegexOptions.Multiline)]
     private static partial Regex StatusLineRegex();
 }

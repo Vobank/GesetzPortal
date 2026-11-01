@@ -17,6 +17,9 @@ public class SynonymMatcherTests
         new("vatandaşlık", "tr", "Einbürgerung", null, false, [6]),
         new("recognised as a refugee", "en", "Zuerkennung der Flüchtlingseigenschaft", null, false, [7]),
         new("Bürgergeld", "de", "Grundsicherungsgeld", null, false, [1]),
+        new("развод", "ru", "Ehescheidung", null, false, [8]),
+        new("увол*", "ru", "Kündigung des Arbeitsverhältnisses", null, false, [9]),
+        new("без билета", "ru", "Erschleichen von Leistungen", null, false, [10]),
     ];
 
     private static string[] Terms(string text) => SynonymMatcher.Match(text, Entries).Select(m => m.Term).ToArray();
@@ -33,6 +36,11 @@ public class SynonymMatcherTests
     [InlineData("Who is recognised as a refugee in Germany?", "Zuerkennung der Flüchtlingseigenschaft")]
     [InlineData("Wer erhält BÜRGERGELD?", "Grundsicherungsgeld")]                  // регистр
     [InlineData("Wer erhaelt Buergergeld?", "Grundsicherungsgeld")]                // умляут как ue
+    [InlineData("Как оформить развод?", "Ehescheidung")]
+    [InlineData("Сколько стоит процедура развода?", "Ehescheidung")]               // 6 букв: основа без одной
+    [InlineData("Меня уволили без предупреждения", "Kündigung des Arbeitsverhältnisses")]   // явная основа «увол*»
+    [InlineData("Законно ли увольнение?", "Kündigung des Arbeitsverhältnisses")]
+    [InlineData("Он ехал без билетов", "Erschleichen von Leistungen")]
     public void Finds_alias(string question, string term) => Assert.Contains(term, Terms(question));
 
     [Theory]
@@ -40,6 +48,8 @@ public class SynonymMatcherTests
     [InlineData("Was kostet ein Hartz-Brötchen?")]             // «Hartz» без «IV»
     [InlineData("Wie hoch ist die Hundesteuer in München?")]
     [InlineData("ALG ist eine Abkürzung")]                     // «ALG» без «II»
+    [InlineData("Разве мне не должны были сообщить?")]          // «Разве» ≠ «развод» (вопрос владельца own-3)
+    [InlineData("Он увёл машину")]                              // «увёл» короче основы «увол»
     public void Ignores_unrelated(string question) => Assert.Empty(Terms(question));
 
     [Fact]
