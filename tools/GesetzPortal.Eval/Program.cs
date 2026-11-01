@@ -8,8 +8,9 @@
 //   dotnet run --project tools/GesetzPortal.Eval -- import-claude <папка> <имя>
 //       ответы чистого запуска `claude -p --output-format json` (answers-raw/<имя>/<id>.json) в общий вид
 //   dotnet run --project tools/GesetzPortal.Eval -- rewrite-eval <папка> <вопросы.json> <имя>=<источник> …
-//       поиск с переписыванием вопроса (S8) и без: источник none | ollama:<модель> | file:<rewrites.json>
-//   dotnet run --project tools/GesetzPortal.Eval -- rewrite-export <папка> <вопросы.json> …
+//       поиск с переписыванием вопроса (S8) и без: источник none | ollama:<модель> | ollama-short:<модель> | file:<rewrites.json>
+//       (вопросов может быть несколько файлов через запятую)
+//   dotnet run --project tools/GesetzPortal.Eval -- rewrite-export <папка> [--prompt=short] <вопросы.json> …
 //       инструкции и вопросы для переписывания чистым запуском `claude -p` (rewrite-system.txt, rewrite-prompts/)
 //   dotnet run --project tools/GesetzPortal.Eval -- rewrite-import <папка> <папка ответов claude> <rewrites.json>
 //   dotnet run --project tools/GesetzPortal.Eval -- score <папка>
@@ -516,6 +517,9 @@ async Task SynonymEvalAsync(IReadOnlyList<string> questionFiles)
 IQueryRewriter? CreateRewriter(string source)
 {
     if (source is "0" or "none" or "off" or "") return null;
+    if (source.StartsWith("ollama-short:", StringComparison.OrdinalIgnoreCase))
+        return new QueryRewriter(new QueryRewriteOptions { Provider = "Ollama", Model = source["ollama-short:".Length..], Prompt = "Short" },
+            NullLogger<QueryRewriter>.Instance);
     if (source.StartsWith("ollama:", StringComparison.OrdinalIgnoreCase))
         return new QueryRewriter(new QueryRewriteOptions { Provider = "Ollama", Model = source["ollama:".Length..] },
             NullLogger<QueryRewriter>.Instance);
@@ -528,7 +532,8 @@ IQueryRewriter? CreateRewriter(string source)
 // (6 найденных; 6 найденных + до 3 норм словаря). Отчёт — rewrite.md в папке.
 async Task RewriteEvalAsync(string questionFile, IReadOnlyList<string> sources)
 {
-    var questions = JsonSerializer.Deserialize<List<QuestionItem>>(File.ReadAllText(questionFile), json)!.Where(q => !q.ExpectNoBasis).ToList();
+    var questions = questionFile.Split(',').SelectMany(f => JsonSerializer.Deserialize<List<QuestionItem>>(File.ReadAllText(f), json)!)
+        .Where(q => !q.ExpectNoBasis).ToList();
     var client = new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions);
     var variants = sources.Select(x => x.Split('=', 2)).Select(x => (Name: x[0], Search: new LawSearch(db, client, embeddingOptions,
         new SearchOptions { UseSynonyms = true }, new SynonymDictionary(), NullLogger<LawSearch>.Instance, CreateRewriter(x[1])))).ToList();
@@ -570,9 +575,11 @@ async Task RewriteEvalAsync(string questionFile, IReadOnlyList<string> sources)
 // Для чистого запуска `claude -p` (подписка): инструкции переписывания и вопросы по одному в файле
 async Task RewriteExportAsync(IReadOnlyList<string> questionFiles)
 {
-    var questions = questionFiles.SelectMany(f => JsonSerializer.Deserialize<List<QuestionItem>>(File.ReadAllText(f), json)!).ToList();
+    var prompt = questionFiles.FirstOrDefault(f => f.StartsWith("--prompt=", StringComparison.Ordinal))?["--prompt=".Length..];
+    var questions = questionFiles.Where(f => !f.StartsWith("--", StringComparison.Ordinal))
+        .SelectMany(f => JsonSerializer.Deserialize<List<QuestionItem>>(File.ReadAllText(f), json)!).ToList();
     Directory.CreateDirectory(Path.Combine(dir, "rewrite-prompts"));
-    await File.WriteAllTextAsync(Path.Combine(dir, "rewrite-system.txt"), QueryRewritePrompt.System);
+    await File.WriteAllTextAsync(Path.Combine(dir, "rewrite-system.txt"), QueryRewritePrompt.For(prompt));
     foreach (var q in questions)
         await File.WriteAllTextAsync(Path.Combine(dir, "rewrite-prompts", $"{q.Id}.txt"), q.Question);
     await File.WriteAllTextAsync(Path.Combine(dir, "rewrite-questions.json"),

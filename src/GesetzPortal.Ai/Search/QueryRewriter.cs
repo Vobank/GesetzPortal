@@ -36,6 +36,12 @@ public sealed class QueryRewriteOptions
     /// <summary>Для Ollama: сколько держать модель в видеопамяти после запроса.</summary>
     public string KeepAlive { get; set; } = "30m";
 
+    /// <summary>
+    /// Инструкции: "Default" — 5–15 юридических слов; "Short" — 5–8 ключевых слов без общих (длинный запрос Haiku
+    /// размывал поиск, контрольный ctl-1).
+    /// </summary>
+    public string Prompt { get; set; } = "Default";
+
     public bool Enabled => !string.Equals(Provider.Trim(), "Off", StringComparison.OrdinalIgnoreCase)
         && !string.IsNullOrWhiteSpace(Provider);
 }
@@ -48,6 +54,19 @@ public static partial class QueryRewritePrompt
         "for a database of German federal statutes. Correct typos, identify what the person actually asks, and write 5-15 German " +
         "legal terms as they appear in statute texts (e.g. 'Kündigung Eigenbedarf Vermieter Familienangehörige'). " +
         "Do not name paragraph numbers. Output only the query, one line.";
+
+    /// <summary>Короткий вариант: 5–8 ключевых слов, без общих слов, подходящих к любому вопросу.</summary>
+    public const string Short =
+        "You turn a layperson's question about German law (any language, may contain typos) into a German search query " +
+        "for a database of German federal statutes. Correct typos and identify what the person actually asks. Write only 5-8 " +
+        "key German legal terms that are specific to this question, as they appear in statute texts (e.g. 'Mietminderung Mangel " +
+        "Mietsache'). Leave out general words that fit almost any legal question (Anspruch, Voraussetzungen, Gesetz, Frist, Antrag, " +
+        "Recht, Regelung, Person) unless they are the core of the question. Do not name paragraph numbers. " +
+        "Output only the query, one line.";
+
+    /// <summary>Инструкции по названию из настройки <see cref="QueryRewriteOptions.Prompt"/>.</summary>
+    public static string For(string? name) =>
+        string.Equals(name?.Trim(), "Short", StringComparison.OrdinalIgnoreCase) ? Short : System;
 
     /// <summary>Самый длинный допустимый запрос: дальше модель уже не перечисляет слова, а рассуждает.</summary>
     public const int MaxLength = 300;
@@ -133,7 +152,7 @@ public sealed class QueryRewriter(QueryRewriteOptions options, ILogger<QueryRewr
         timeout.CancelAfter(TimeSpan.FromSeconds(options.TimeoutSeconds));
         try
         {
-            var reply = await model.CompleteAsync(QueryRewritePrompt.System, query, timeout.Token);
+            var reply = await model.CompleteAsync(QueryRewritePrompt.For(options.Prompt), query, timeout.Token);
             return QueryRewritePrompt.Clean(reply.Text);
         }
         catch (Exception ex) when (!ct.IsCancellationRequested)

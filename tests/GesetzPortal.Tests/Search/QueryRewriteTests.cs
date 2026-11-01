@@ -86,6 +86,34 @@ public class QueryRewriteTests
         Assert.Null(await Rewriter(failing, empty).RewriteAsync("продлить вид на жительство", CancellationToken.None));
     }
 
+    [Theory]
+    [InlineData("Short", QueryRewritePrompt.Short)]
+    [InlineData("short", QueryRewritePrompt.Short)]
+    [InlineData("Default", QueryRewritePrompt.System)]
+    [InlineData(null, QueryRewritePrompt.System)]
+    public void Prompt_by_setting(string? name, string expected) => Assert.Equal(expected, QueryRewritePrompt.For(name));
+
+    [Fact]
+    public async Task Short_prompt_is_sent_to_model()
+    {
+        string? system = null;
+        var model = new RecordingModel(s => system = s);
+        var rewriter = new QueryRewriter(new QueryRewriteOptions { Provider = "Ollama", Prompt = "Short" }, NullLogger<QueryRewriter>.Instance, _ => model);
+        await rewriter.RewriteAsync("не вернули залог", CancellationToken.None);
+        Assert.Equal(QueryRewritePrompt.Short, system);
+    }
+
+    private sealed class RecordingModel(Action<string> onSystem) : IChatModel
+    {
+        public string Name => "recording";
+
+        public Task<ChatReply> CompleteAsync(string system, string user, CancellationToken ct)
+        {
+            onSystem(system);
+            return Task.FromResult(new ChatReply("Mietsicherheit Rückzahlung", null, null, TimeSpan.Zero, "stop"));
+        }
+    }
+
     [Fact]
     public async Task Off_does_not_call_model()
     {
