@@ -87,6 +87,8 @@ public static partial class GiiXmlParser
                 Subsections: subsections));
         }
 
+        UniqueNumbers(result);
+
         return new GiiLaw(
             Abbreviation: Clean(headMeta.Element("jurabk")) ?? Clean(headMeta.Element("amtabk"))
                 ?? throw new FormatException("У закона нет сокращения (jurabk)."),
@@ -99,6 +101,23 @@ public static partial class GiiXmlParser
             StatusNote: FormatStatus(headMeta),
             StructureNodes: structure,
             Norms: result);
+    }
+
+    /// <summary>
+    /// Повторные номера приложений и прочих частей внутри закона («Anhang» ×4 в BKatV, «Anlage» ×2 в SGB XII):
+    /// второе и следующие получают порядковый номер — «anhang», «anhang-2», «anhang-3». Иначе у них общий адрес
+    /// на сайте и общая ссылка. Параграфы и статьи не трогаются: их номера — часть ссылок.
+    /// </summary>
+    private static void UniqueNumbers(List<GiiNorm> norms)
+    {
+        var seen = new Dictionary<string, int>(StringComparer.Ordinal);
+        for (var i = 0; i < norms.Count; i++)
+        {
+            var n = norms[i];
+            if (n.Number is not { } number || n.Kind is NormKind.Section or NormKind.Article) continue;
+            var count = seen[number] = seen.GetValueOrDefault(number) + 1;
+            if (count > 1) norms[i] = n with { Number = $"{number}-{count}" };
+        }
     }
 
     /// <summary>"§ 535a" → (Section, "535a"); "Art 1" → (Article, "1"); "Anlage 2" → (Annex, "anlage-2").</summary>
@@ -167,9 +186,15 @@ public static partial class GiiXmlParser
     internal static string? Clean(XElement? element)
     {
         if (element is null) return null;
+        // <BR/> — пробел: «(zu Nummer 11 der Anlage)<BR/>Tabelle 1» → «… Anlage) Tabelle 1»
         var text = string.Concat(element.DescendantNodes()
-            .OfType<XText>()
-            .Where(t => !t.Ancestors().Any(a => a.Name.LocalName is "FnR" or "fussnoten" or "Footnotes")));
+            .Where(n => !n.Ancestors().Any(a => a.Name.LocalName is "FnR" or "fussnoten" or "Footnotes"))
+            .Select(n => n switch
+            {
+                XText t => t.Value,
+                XElement { Name.LocalName: "BR" } => " ",
+                _ => "",
+            }));
         text = ContentRenderer.NormalizeWhitespace(text);
         return text.Length == 0 ? null : text;
     }

@@ -245,4 +245,16 @@ public class GiiClientAndCatalogTests
         Assert.Equal(LegalArea.Social, LawCatalog.AreaFor("SGB 2"));
         Assert.Equal(LegalArea.Unclassified, LawCatalog.AreaFor("XYZ"));
     }
+
+    // Настоящий фрагмент BKatV (01.11.2026): четыре приложения «Anhang» без номера — Tabelle 1, Tabelle 2 …
+    [Fact]
+    public void Repeated_annex_designations_get_unique_numbers_and_readable_titles()
+    {
+        using var stream = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "Gii", "Real", "bkatv_2013-anhang.xml"));
+        var law = GiiXmlParser.Parse(stream);
+        var annexes = law.Norms.Where(n => n.Designation == "Anhang").ToList();
+        Assert.Equal(["anhang", "anhang-2"], annexes.Select(n => n.Number));
+        // <BR/> в заголовке — пробел, а не склейка «…Anlage)Tabelle 1»
+        Assert.Equal("(zu Nummer 11 der Anlage) Tabelle 1", annexes[0].Title);
+    }
 }
