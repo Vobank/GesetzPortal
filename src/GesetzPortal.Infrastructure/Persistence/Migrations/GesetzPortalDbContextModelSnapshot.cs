@@ -115,6 +115,13 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                     b.Property<bool>("IsExternal")
                         .HasColumnType("boolean");
 
+                    b.Property<bool>("IsRangeMember")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("RangeStartNumber")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
                     b.Property<string>("RawText")
                         .IsRequired()
                         .HasMaxLength(500)

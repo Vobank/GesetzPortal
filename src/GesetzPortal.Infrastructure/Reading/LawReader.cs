@@ -120,7 +120,8 @@ public sealed class LawReader(GesetzPortalDbContext db)
             .ToListAsync(ct);
 
         var links = await db.CrossReferences.AsNoTracking()
-            .Where(r => r.SourceSubsection.NormVersionId == version.Id && r.TargetNormId != null)
+            // Нормы из развёрнутых диапазонов в тексте не подсвечиваются: их номеров там нет
+            .Where(r => r.SourceSubsection.NormVersionId == version.Id && r.TargetNormId != null && !r.IsRangeMember)
             .OrderBy(r => r.Id)
             .Select(r => new
             {

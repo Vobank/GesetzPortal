@@ -249,3 +249,21 @@ public class RealReferenceTests
         Assert.All(refs.Where(r => r.RawText.StartsWith('§')), r => Assert.Equal(NormKind.Section, r.Kind));
     }
 }
+
+public class ReferenceRangeTests
+{
+    [Fact]
+    public void Marks_the_end_of_a_range_with_its_start()
+    {
+        var refs = ReferenceExtractor.Extract("die §§ 535 bis 548 sowie §§ 80a bis 82, 84");
+        Assert.Null(refs.Single(r => r.NormNumber == "535").RangeStart);
+        Assert.Equal("535", refs.Single(r => r.NormNumber == "548").RangeStart);
+        Assert.Equal("80a", refs.Single(r => r.NormNumber == "82").RangeStart);
+        Assert.Null(refs.Single(r => r.NormNumber == "84").RangeStart);
+    }
+
+    [Fact]
+    public void Range_of_subsections_is_not_a_range_of_norms() =>
+        Assert.Null(Assert.Single(ReferenceExtractor.Extract("§ 5 Abs. 1 bis 3")).RangeStart);
+
+}

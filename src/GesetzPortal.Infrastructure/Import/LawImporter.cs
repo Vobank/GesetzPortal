@@ -287,6 +287,7 @@ public sealed class LawImporter(
         IsExternal = r.IsExternal,
         TargetNormNumber = Truncate(r.NormNumber, 50),
         TargetSubsectionNumber = r.SubsectionNumber is { } sn ? Truncate(sn, 10) : null,
+        RangeStartNumber = r.RangeStart is { } rs ? Truncate(rs, 50) : null,
     };
 
     private static LawKind GuessKind(GiiLaw law)

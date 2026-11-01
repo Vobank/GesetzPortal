@@ -47,8 +47,8 @@ public static partial class ReferenceExtractor
             foreach (var item in ParseItems(m.Groups["items"].Value))
             {
                 var reference = new GiiReference(raw, kinds[i], item.Number, item.Subsection,
-                    tail.Abbreviation, tail.Name, tail.IsExternal);
-                var key = $"{kinds[i]}|{tail.Abbreviation}|{tail.Name}|{tail.IsExternal}|{item.Number}|{item.Subsection}";
+                    tail.Abbreviation, tail.Name, tail.IsExternal, item.RangeStart);
+                var key = $"{kinds[i]}|{tail.Abbreviation}|{tail.Name}|{tail.IsExternal}|{item.Number}|{item.Subsection}|{item.RangeStart}";
                 if (seen.Add(key)) result.Add(reference);
             }
         }
@@ -187,13 +187,28 @@ public static partial class ReferenceExtractor
         }
     }
 
-    private static IEnumerable<(string Number, string? Subsection)> ParseItems(string items)
+    /// <summary>
+    /// Номера из перечисления. Если между двумя номерами только "bis" ("§§ 535 bis 548"),
+    /// второй — конец диапазона: у него <c>RangeStart</c> = первый номер. Нормы между концами
+    /// добавляет <c>ReferenceResolver</c> по порядку норм в законе.
+    /// </summary>
+    private static IEnumerable<(string Number, string? Subsection, string? RangeStart)> ParseItems(string items)
     {
+        Match? previous = null;
         foreach (Match item in ItemRegex().Matches(items))
         {
             var number = item.Groups["num"].Value.ToLowerInvariant();
             var subsection = item.Groups["abs"].Success ? item.Groups["abs"].Value.ToLowerInvariant() : null;
-            yield return (number, subsection);
+
+            string? rangeStart = null;
+            if (previous is not null)
+            {
+                var between = items.AsSpan(previous.Index + previous.Length, item.Index - previous.Index - previous.Length).Trim();
+                if (between.SequenceEqual("bis")) rangeStart = previous.Groups["num"].Value.ToLowerInvariant();
+            }
+
+            yield return (number, subsection, rangeStart);
+            previous = item;
         }
     }
 

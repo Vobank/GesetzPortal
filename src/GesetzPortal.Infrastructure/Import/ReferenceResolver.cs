@@ -30,8 +30,9 @@ public sealed class ReferenceResolver(GesetzPortalDbContext db, ILogger<Referenc
     public async Task<int> ResolveAsync(int? sourceLawId, CancellationToken ct)
     {
         var (byAbbreviation, byName, sgbLaws) = await LoadLawIndexAsync(ct);
-        var normsByLaw = new Dictionary<int, Dictionary<(NormKind, string), int>>();
+        var normsByLaw = new Dictionary<int, LawNorms>();
         var resolved = 0;
+        var rangeMembers = 0;
         long lastId = 0;
 
         while (true)
@@ -50,6 +51,9 @@ public sealed class ReferenceResolver(GesetzPortalDbContext db, ILogger<Referenc
                     r.TargetLawAbbreviation,
                     r.TargetLawName,
                     r.TargetNormNumber,
+                    r.RangeStartNumber,
+                    r.SourceSubsectionId,
+                    r.RawText,
                     SourceLawId = r.SourceSubsection.NormVersion.Norm.LawId,
                 })
                 .ToListAsync(ct);
@@ -58,6 +62,7 @@ public sealed class ReferenceResolver(GesetzPortalDbContext db, ILogger<Referenc
             lastId = batch[^1].Id;
 
             var targets = new Dictionary<int, List<long>>(); // NormId → ссылки на неё
+            var members = new List<CrossReference>();        // нормы внутри диапазонов
             foreach (var r in batch)
             {
                 int targetLawId;
@@ -88,10 +93,35 @@ public sealed class ReferenceResolver(GesetzPortalDbContext db, ILogger<Referenc
                 }
 
                 var kind = r.TargetKind == NormKind.Article ? NormKind.Article : NormKind.Section;
-                if (norms.TryGetValue((kind, r.TargetNormNumber), out var normId))
+                if (!norms.ByNumber.TryGetValue((kind, r.TargetNormNumber), out var target)) continue;
+
+                if (!targets.TryGetValue(target.Id, out var list)) targets[target.Id] = list = [];
+                list.Add(r.Id);
+
+                // "§§ 535 bis 548": конец распознан — добавляем нормы между концами по порядку в законе
+                if (r.RangeStartNumber is { } startNumber
+                    && norms.ByNumber.TryGetValue((kind, startNumber), out var start)
+                    && start.Order < target.Order)
                 {
-                    if (!targets.TryGetValue(normId, out var list)) targets[normId] = list = [];
-                    list.Add(r.Id);
+                    var inside = norms.InOrder(kind)
+                        .Where(n => n.Order > start.Order && n.Order < target.Order)
+                        .ToList();
+                    if (inside.Count > MaxRangeMembers)
+                    {
+                        logger.LogWarning("Диапазон «{Raw}» слишком велик ({Count} норм) — не разворачивается", r.RawText, inside.Count);
+                        continue;
+                    }
+                    members.AddRange(inside.Select(n => new CrossReference
+                    {
+                        SourceSubsectionId = r.SourceSubsectionId,
+                        RawText = r.RawText,
+                        TargetKind = kind,
+                        TargetLawAbbreviation = r.TargetLawAbbreviation,
+                        TargetLawName = r.TargetLawName,
+                        TargetNormNumber = n.Number,
+                        TargetNormId = n.Id,
+                        IsRangeMember = true,
+                    }));
                 }
             }
 
@@ -101,10 +131,18 @@ public sealed class ReferenceResolver(GesetzPortalDbContext db, ILogger<Referenc
                     .Where(r => ids.Contains(r.Id))
                     .ExecuteUpdateAsync(s => s.SetProperty(r => r.TargetNormId, normId), ct);
             }
+
+            if (members.Count > 0)
+            {
+                db.CrossReferences.AddRange(members);
+                await db.SaveChangesAsync(ct);
+                db.ChangeTracker.Clear();
+                rangeMembers += members.Count;
+            }
         }
 
         if (resolved > 0)
-            logger.LogInformation("Распознано ссылок между нормами: {Count}", resolved);
+            logger.LogInformation("Распознано ссылок между нормами: {Count}, из диапазонов добавлено: {Members}", resolved, rangeMembers);
         return resolved;
     }
 
@@ -173,17 +211,29 @@ public sealed class ReferenceResolver(GesetzPortalDbContext db, ILogger<Referenc
         }
     }
 
-    private async Task<Dictionary<(NormKind, string), int>> LoadNormNumbersAsync(int lawId, CancellationToken ct)
+    private async Task<LawNorms> LoadNormNumbersAsync(int lawId, CancellationToken ct)
     {
         var norms = await db.Norms
             .Where(n => n.LawId == lawId && n.Number != null
                 && (n.Kind == NormKind.Section || n.Kind == NormKind.Article))
             .OrderBy(n => n.Order)
-            .Select(n => new { n.Id, n.Kind, n.Number })
+            .Select(n => new NormEntry(n.Id, n.Kind, n.Number!, n.Order))
             .ToListAsync(ct);
+        return new LawNorms(norms);
+    }
 
-        var map = new Dictionary<(NormKind, string), int>();
-        foreach (var n in norms) map.TryAdd((n.Kind, n.Number!), n.Id);
-        return map;
+    /// <summary>Самый большой диапазон, который разворачивается ("§§ 1 bis 2385" — нет).</summary>
+    private const int MaxRangeMembers = 300;
+
+    private sealed record NormEntry(int Id, NormKind Kind, string Number, int Order);
+
+    /// <summary>Параграфы и статьи закона: по номеру и по порядку в законе.</summary>
+    private sealed class LawNorms(List<NormEntry> ordered)
+    {
+        public Dictionary<(NormKind, string), NormEntry> ByNumber { get; } = ordered
+            .GroupBy(n => (n.Kind, n.Number))
+            .ToDictionary(g => g.Key, g => g.First());
+
+        public IEnumerable<NormEntry> InOrder(NormKind kind) => ordered.Where(n => n.Kind == kind);
     }
 }

@@ -37,6 +37,18 @@ public sealed class CrossReference
     /// <summary>Номер абзаца из ссылки, если указан: "2", "2a".</summary>
     public string? TargetSubsectionNumber { get; set; }
 
+    /// <summary>
+    /// Ссылка — конец диапазона ("§§ 535 bis 548" → эта ссылка на 548): номер начала ("535").
+    /// Нормы между концами распознавание добавляет отдельными ссылками (<see cref="IsRangeMember"/>).
+    /// </summary>
+    public string? RangeStartNumber { get; set; }
+
+    /// <summary>
+    /// Ссылка добавлена разворотом диапазона: норма между концами ("§ 536a" в "§§ 535 bis 548").
+    /// Её номера в тексте нет — в тексте нормы ссылкой не подсвечивается, но считается в обратных ссылках.
+    /// </summary>
+    public bool IsRangeMember { get; set; }
+
     /// <summary>Распознанная норма. null — пока не найдена (например, закон ещё не импортирован).</summary>
     public int? TargetNormId { get; set; }
     public Norm? TargetNorm { get; set; }

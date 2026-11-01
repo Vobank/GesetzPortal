@@ -40,6 +40,7 @@ public sealed record GiiSubsection(string? Number, string Text, string Html, IRe
 /// <param name="LawAbbreviation">Сокращение закона ("BGB", "SGB 2"); null — не указано.</param>
 /// <param name="LawName">Полное название из текста ("Strafgesetzbuches"); null — не указано.</param>
 /// <param name="IsExternal">Акт ЕС или другой внешний акт — не связывается с нормами в базе.</param>
+/// <param name="RangeStart">Ссылка — конец диапазона ("§§ 535 bis 548" → 548): номер начала ("535").</param>
 public sealed record GiiReference(
     string RawText,
     NormKind Kind,
@@ -47,7 +48,8 @@ public sealed record GiiReference(
     string? SubsectionNumber,
     string? LawAbbreviation = null,
     string? LawName = null,
-    bool IsExternal = false)
+    bool IsExternal = false,
+    string? RangeStart = null)
 {
     public bool IsInternal => LawAbbreviation is null && LawName is null && !IsExternal;
 }

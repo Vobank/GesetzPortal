@@ -16,6 +16,7 @@ internal sealed class CrossReferenceConfiguration : IEntityTypeConfiguration<Cro
         b.Property(x => x.TargetLawName).HasMaxLength(300);
         b.Property(x => x.TargetNormNumber).HasMaxLength(50);
         b.Property(x => x.TargetSubsectionNumber).HasMaxLength(10);
+        b.Property(x => x.RangeStartNumber).HasMaxLength(50);
         b.Ignore(x => x.IsResolved);
         b.Ignore(x => x.IsInternal);
 
