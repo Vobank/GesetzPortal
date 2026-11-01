@@ -77,6 +77,14 @@ public static class LawCatalog
 
     public static bool IsConsultationCore(string slug) => CoreSet.Contains(slug);
 
-    public static LegalArea AreaFor(string abbreviation) =>
-        AreaByAbbreviation.GetValueOrDefault(abbreviation.Trim(), LegalArea.Unclassified);
+    /// <summary>
+    /// Отрасль по первому известному сокращению. Передавать сначала официальное (amtabk: "AsylG"),
+    /// потом юридическое (jurabk: "AsylVfG 1992") — у юридического бывает год.
+    /// </summary>
+    public static LegalArea AreaFor(params string?[] abbreviations)
+    {
+        foreach (var a in abbreviations)
+            if (a is not null && AreaByAbbreviation.TryGetValue(a.Trim(), out var area)) return area;
+        return LegalArea.Unclassified;
+    }
 }

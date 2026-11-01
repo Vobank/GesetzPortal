@@ -50,8 +50,9 @@
 ## Структура решения
 
 ```
-src/GesetzPortal.Web             сайт (Blazor). Сейчас: пустой шаблон + подключение БД.
-                                 План: чтение законов, поиск, консультация, обучение, юр. страницы
+src/GesetzPortal.Web             сайт (Blazor, static SSR). Есть: чтение законов (Pages/LawListPage,
+                                 LawPage, ProvisionPage), локализация (Localization/, Resources/*.resx).
+                                 План: поиск, консультация, обучение, юр. страницы
 src/GesetzPortal.Core            доменная модель без внешних зависимостей
   Laws/                          Law, StructureNode, Norm, NormVersion, Subsection, CrossReference, Citation
   Glossary/                      LegalTerm, LegalTermTranslation
@@ -61,9 +62,10 @@ src/GesetzPortal.Infrastructure  БД и внешние источники
   Search/                        SubsectionEmbedding (векторы, отдельно от Core)
   Gii/                           разбор XML gesetze-im-internet.de, разбор ссылок, справочник законов
   Import/                        LawImporter (запись в БД, редакции), ReferenceResolver
+  Reading/                       LawReader (данные для страниц), ReferenceLinker (ссылки в HTML)
 src/GesetzPortal.Ai              пусто. План: гибридный поиск, фильтр темы, проверка ссылок, ответы
 src/GesetzPortal.Importer        фоновый сервис импорта (ImportWorker, ImportOptions)
-tests/GesetzPortal.Tests         Core/ и Gii/ (тестовый XML — GiiSample.cs)
+tests/GesetzPortal.Tests         Core/, Gii/ (синтетический GiiSample.cs и настоящие фрагменты Gii/Real/*.xml), Reading/
 ```
 Ссылки: Infrastructure→Core; Ai→Core,Infrastructure; Importer→Core,Infrastructure;
 Web→Core,Infrastructure,Ai; Tests→Core,Infrastructure,Ai.
@@ -78,7 +80,7 @@ powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1 -Name <ИмяМигр�
 powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1                       # только применить
 dotnet run --project src\GesetzPortal.Importer                                  # импорт ядра (17 законов)
 dotnet run --project src\GesetzPortal.Importer -- --Import:ForceReparse=true    # переразобрать всё
-dotnet run --project src\GesetzPortal.Web
+dotnet run --project src\GesetzPortal.Web                                       # сайт: http://localhost:5161
 ```
 Миграции: проект Infrastructure, стартовый Web, папка `Persistence/Migrations` (делает `db-migrate.ps1`).
 Строка подключения `ConnectionStrings:Default` — в `appsettings.Development.json` проектов Web
@@ -102,7 +104,6 @@ dotnet run --project src\GesetzPortal.Web
 
 ## Текущий шаг
 
-**Шаг 4 — страницы чтения законов** (шаг 3c закончен 01.11.2026: подозрительных связей 37,
-настоящая ошибка одна). Затем дальше по `docs/roadmap.md`
-до первого шага, зависящего от открытого вопроса. Ограничения владельца — там же, в начале файла.
-Затем **шаг 4 — страницы чтения законов**. Подробно — `docs/roadmap.md`.
+**Остановка перед шагом 5 (поиск): он зависит от открытого вопроса Q2 (модель эмбеддингов).**
+Шаги 3c и 4 сделаны 01.11.2026. Дальше — после решения владельца по Q2 (и Q1 для консультации);
+варианты — в `docs/decisions.md`, раздел 7. Подробно — `docs/roadmap.md`.

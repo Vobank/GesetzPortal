@@ -1,0 +1,58 @@
+@* Оглавление закона: разделы и нормы. Для больших законов верхние разделы свёрнуты (<details>). *@
+@inject IStringLocalizer<SharedResource> T
+
+@if (Items.Count > 0)
+{
+<ul class="outline outline--depth-@Depth">
+    @foreach (var item in Items)
+    {
+        if (item.IsNorm)
+        {
+            <li class="outline__norm@(item.IsRepealed ? " is-repealed" : null)">
+                <a href="@Citation.UrlFor(Lang, Slug, item.Segment)">
+                    <span class="outline__desig">@item.Designation</span>
+                    @if (item.IsRepealed)
+                    {
+                        <span class="outline__title">(@T["Repealed"])</span>
+                    }
+                    else if (item.Title is not null)
+                    {
+                        <span class="outline__title">@item.Title</span>
+                    }
+                </a>
+            </li>
+        }
+        else if (Collapse && Depth == 0)
+        {
+            <li class="outline__node">
+                <details>
+                    <summary>
+                        <span class="outline__node-desig">@item.Designation</span>
+                        <span class="outline__node-title">@item.Title</span>
+                        <span class="count">@item.NormCount</span>
+                    </summary>
+                    <OutlineList Items="item.Children" Lang="@Lang" Slug="@Slug" Depth="Depth + 1" Collapse="Collapse" />
+                </details>
+            </li>
+        }
+        else
+        {
+            <li class="outline__node">
+                <div class="outline__node-head">
+                    <span class="outline__node-desig">@item.Designation</span>
+                    <span class="outline__node-title">@item.Title</span>
+                </div>
+                <OutlineList Items="item.Children" Lang="@Lang" Slug="@Slug" Depth="Depth + 1" Collapse="Collapse" />
+            </li>
+        }
+    }
+</ul>
+}
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<OutlineItem> Items { get; set; } = [];
+    [Parameter, EditorRequired] public string Lang { get; set; } = "";
+    [Parameter, EditorRequired] public string Slug { get; set; } = "";
+    [Parameter] public int Depth { get; set; }
+    [Parameter] public bool Collapse { get; set; }
+}

@@ -1,11 +1,12 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="@Language.Code" dir="@(Language.IsRightToLeft ? "rtl" : "ltr")">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
     <ResourcePreloader />
+    <link rel="icon" href="@Assets["favicon.svg"]" type="image/svg+xml" />
     <link rel="stylesheet" href="@Assets["app.css"]" />
     <link rel="stylesheet" href="@Assets["GesetzPortal.Web.styles.css"]" />
     <ImportMap />
@@ -19,3 +20,8 @@
 </body>
 
 </html>
+
+@code {
+    // Язык уже выставлен по адресу (PathCultureProvider); у страниц ошибок — немецкий
+    private static Language Language => SiteLanguage.Current;
+}

@@ -1,0 +1,24 @@
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Без JavaScript: <details> раскрывается браузером *@
+<details class="lang-switch">
+    <summary aria-label="@T["Language"]">
+        <span class="lang-switch__code">@Current.Code.ToUpperInvariant()</span>
+        <span class="lang-switch__name">@Current.NativeName</span>
+    </summary>
+    <ul class="lang-switch__list">
+        @foreach (var language in SupportedLanguages.All)
+        {
+            <li>
+                <a href="@SiteLanguage.SwitchTo(language, Nav.ToBaseRelativePath(Nav.Uri))"
+                   hreflang="@language.Code" lang="@language.Code"
+                   aria-current="@(language == Current ? "true" : null)">@language.NativeName</a>
+            </li>
+        }
+    </ul>
+</details>
+
+@code {
+    private static Language Current => SiteLanguage.Current;
+}

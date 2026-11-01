@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="SkipToContent" xml:space="preserve"><value>Skip to content</value></data>
+  <data name="NavLaws" xml:space="preserve"><value>Laws</value></data>
+  <data name="SiteTagline" xml:space="preserve"><value>German federal law in the official wording</value></data>
+  <data name="LawsHeading" xml:space="preserve"><value>Laws and regulations</value></data>
+  <data name="LawsIntro" xml:space="preserve"><value>German federal law in the official wording from gesetze-im-internet.de. The legal texts are shown in German, the only legally binding version.</value></data>
+  <data name="AreaFilter" xml:space="preserve"><value>Areas of law</value></data>
+  <data name="AllAreas" xml:space="preserve"><value>All areas</value></data>
+  <data name="Area_Unclassified" xml:space="preserve"><value>Other</value></data>
+  <data name="Area_Constitutional" xml:space="preserve"><value>Constitutional law</value></data>
+  <data name="Area_Civil" xml:space="preserve"><value>Civil law</value></data>
+  <data name="Area_Commercial" xml:space="preserve"><value>Commercial and company law</value></data>
+  <data name="Area_Labour" xml:space="preserve"><value>Labour law</value></data>
+  <data name="Area_Criminal" xml:space="preserve"><value>Criminal law</value></data>
+  <data name="Area_Administrative" xml:space="preserve"><value>Administrative law</value></data>
+  <data name="Area_Migration" xml:space="preserve"><value>Residence and asylum law</value></data>
+  <data name="Area_Social" xml:space="preserve"><value>Social law</value></data>
+  <data name="Area_Tax" xml:space="preserve"><value>Tax law</value></data>
+  <data name="Area_Procedure" xml:space="preserve"><value>Procedural law</value></data>
+  <data name="Contents" xml:space="preserve"><value>Contents</value></data>
+  <data name="ProvisionCount" xml:space="preserve"><value>{0} provisions</value></data>
+  <data name="LawMeta" xml:space="preserve"><value>About this law</value></data>
+  <data name="EnactedOn" xml:space="preserve"><value>Date of enactment</value></data>
+  <data name="Publication" xml:space="preserve"><value>Published in</value></data>
+  <data name="Status" xml:space="preserve"><value>Amendments</value></data>
+  <data name="RetrievedOn" xml:space="preserve"><value>Retrieved</value></data>
+  <data name="Repealed" xml:space="preserve"><value>repealed</value></data>
+  <data name="Previous" xml:space="preserve"><value>Previous provision</value></data>
+  <data name="Next" xml:space="preserve"><value>Next provision</value></data>
+  <data name="ToContents" xml:space="preserve"><value>Contents</value></data>
+  <data name="IncomingHeading" xml:space="preserve"><value>Provisions referring to this one</value></data>
+  <data name="IncomingMore" xml:space="preserve"><value>and {0} more provisions</value></data>
+  <data name="Subsection" xml:space="preserve"><value>para.</value></data>
+  <data name="GermanTextNote" xml:space="preserve"><value>The legal text is shown in the original German.</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="SuggestLanguage" xml:space="preserve"><value>This page is also available in English</value></data>
+  <data name="Disclaimer" xml:space="preserve"><value>Legal information, not legal advice. Only the official German text is binding.</value></data>
+  <data name="SourceNote" xml:space="preserve"><value>Source of the legal texts: gesetze-im-internet.de</value></data>
+  <data name="NotFoundTitle" xml:space="preserve"><value>Page not found</value></data>
+  <data name="NotFoundText" xml:space="preserve"><value>The requested page does not exist. The address may be misspelt.</value></data>
+  <data name="BackToLaws" xml:space="preserve"><value>All laws</value></data>
+  <data name="Breadcrumb" xml:space="preserve"><value>Breadcrumb</value></data>
+</root>

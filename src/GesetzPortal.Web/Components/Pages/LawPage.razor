@@ -1,0 +1,84 @@
+@page "/{Lang}/gesetze/{Slug}"
+@inject LawReader Reader
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@if (_outline is { } outline)
+{
+    var law = outline.Law;
+    <PageTitle>@law.Abbreviation – @law.Title | GesetzPortal</PageTitle>
+    <HeadContent>
+        <meta name="description" content="@($"{law.Title} ({law.Abbreviation}): {T["Contents"]}")" />
+        <LanguageAlternates />
+    </HeadContent>
+
+    <div class="page-wide">
+        <nav class="breadcrumb" aria-label="@T["Breadcrumb"]">
+            <ol>
+                <li><a href="@($"/{Lang}/gesetze")">@T["NavLaws"]</a></li>
+                <li aria-current="page">@law.Abbreviation</li>
+            </ol>
+        </nav>
+
+        <header class="law-head" lang="de">
+            <p class="law-head__abbr">@law.Abbreviation</p>
+            <h1>@law.Title</h1>
+            @if (law.ShortTitle is { } shortTitle && shortTitle != law.Title)
+            {
+                <p class="law-head__short">@shortTitle</p>
+            }
+        </header>
+
+        <section class="law-meta" aria-label="@T["LawMeta"]">
+            <dl>
+                @if (law.EnactedOn is { } enacted)
+                {
+                    <dt>@T["EnactedOn"]</dt>
+                    <dd>@enacted.ToString("d", Culture)</dd>
+                }
+                @if (law.PublicationReference is { } publication)
+                {
+                    <dt>@T["Publication"]</dt>
+                    <dd lang="de">@publication</dd>
+                }
+                @if (law.StatusNote is { } status)
+                {
+                    <dt>@T["Status"]</dt>
+                    <dd lang="de">@status</dd>
+                }
+                @if (law.LastImportedAt is { } retrieved)
+                {
+                    <dt>@T["RetrievedOn"]</dt>
+                    <dd>@retrieved.ToOffset(TimeSpan.Zero).ToString("d", Culture), gesetze-im-internet.de</dd>
+                }
+            </dl>
+        </section>
+
+        @if (T["GermanTextNote"].Value is { Length: > 0 } note)
+        {
+            <p class="note">@note</p>
+        }
+
+        <section class="law-outline" aria-labelledby="contents">
+            <h2 id="contents">@T["Contents"] <span class="count">@T["ProvisionCount", outline.NormCount]</span></h2>
+            <div lang="de">
+                <OutlineList Items="outline.Items" Lang="@Lang" Slug="@law.Slug" Collapse="@(outline.NormCount > 300)" />
+            </div>
+        </section>
+    </div>
+}
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [Parameter] public string Slug { get; set; } = "";
+
+    private LawOutline? _outline;
+    private static System.Globalization.CultureInfo Culture => System.Globalization.CultureInfo.CurrentCulture;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        _outline = await Reader.GetOutlineAsync(Slug, CancellationToken.None);
+        if (_outline is null) Nav.NotFound();
+    }
+}

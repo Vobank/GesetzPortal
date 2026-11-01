@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="SkipToContent" xml:space="preserve"><value>Zum Inhalt springen</value></data>
+  <data name="NavLaws" xml:space="preserve"><value>Gesetze</value></data>
+  <data name="SiteTagline" xml:space="preserve"><value>Bundesrecht im amtlichen Wortlaut</value></data>
+  <data name="LawsHeading" xml:space="preserve"><value>Gesetze und Verordnungen</value></data>
+  <data name="LawsIntro" xml:space="preserve"><value>Bundesrecht im amtlichen Wortlaut nach gesetze-im-internet.de.</value></data>
+  <data name="AreaFilter" xml:space="preserve"><value>Rechtsgebiete</value></data>
+  <data name="AllAreas" xml:space="preserve"><value>Alle Rechtsgebiete</value></data>
+  <data name="Area_Unclassified" xml:space="preserve"><value>Sonstige</value></data>
+  <data name="Area_Constitutional" xml:space="preserve"><value>Verfassungsrecht</value></data>
+  <data name="Area_Civil" xml:space="preserve"><value>Zivilrecht</value></data>
+  <data name="Area_Commercial" xml:space="preserve"><value>Handels- und Gesellschaftsrecht</value></data>
+  <data name="Area_Labour" xml:space="preserve"><value>Arbeitsrecht</value></data>
+  <data name="Area_Criminal" xml:space="preserve"><value>Strafrecht</value></data>
+  <data name="Area_Administrative" xml:space="preserve"><value>Verwaltungsrecht</value></data>
+  <data name="Area_Migration" xml:space="preserve"><value>Aufenthalts- und Asylrecht</value></data>
+  <data name="Area_Social" xml:space="preserve"><value>Sozialrecht</value></data>
+  <data name="Area_Tax" xml:space="preserve"><value>Steuerrecht</value></data>
+  <data name="Area_Procedure" xml:space="preserve"><value>Verfahrensrecht</value></data>
+  <data name="Contents" xml:space="preserve"><value>Inhaltsübersicht</value></data>
+  <data name="ProvisionCount" xml:space="preserve"><value>{0} Vorschriften</value></data>
+  <data name="LawMeta" xml:space="preserve"><value>Angaben zum Gesetz</value></data>
+  <data name="EnactedOn" xml:space="preserve"><value>Ausfertigungsdatum</value></data>
+  <data name="Publication" xml:space="preserve"><value>Fundstelle</value></data>
+  <data name="Status" xml:space="preserve"><value>Stand</value></data>
+  <data name="RetrievedOn" xml:space="preserve"><value>Abgerufen</value></data>
+  <data name="Repealed" xml:space="preserve"><value>weggefallen</value></data>
+  <data name="Previous" xml:space="preserve"><value>Vorherige Vorschrift</value></data>
+  <data name="Next" xml:space="preserve"><value>Nächste Vorschrift</value></data>
+  <data name="ToContents" xml:space="preserve"><value>Inhaltsübersicht</value></data>
+  <data name="IncomingHeading" xml:space="preserve"><value>Verweise auf diese Vorschrift</value></data>
+  <data name="IncomingMore" xml:space="preserve"><value>und {0} weitere Vorschriften</value></data>
+  <data name="Subsection" xml:space="preserve"><value>Abs.</value></data>
+  <data name="GermanTextNote" xml:space="preserve"><value></value></data>
+  <data name="Language" xml:space="preserve"><value>Sprache</value></data>
+  <data name="SuggestLanguage" xml:space="preserve"><value>Diese Seite gibt es auch auf Deutsch</value></data>
+  <data name="Disclaimer" xml:space="preserve"><value>Rechtsinformation, keine Rechtsberatung. Verbindlich ist allein der amtliche Wortlaut.</value></data>
+  <data name="SourceNote" xml:space="preserve"><value>Quelle der Gesetzestexte: gesetze-im-internet.de</value></data>
+  <data name="NotFoundTitle" xml:space="preserve"><value>Seite nicht gefunden</value></data>
+  <data name="NotFoundText" xml:space="preserve"><value>Die angeforderte Seite gibt es nicht. Vielleicht ist die Adresse falsch geschrieben.</value></data>
+  <data name="BackToLaws" xml:space="preserve"><value>Zur Gesetzesübersicht</value></data>
+  <data name="Breadcrumb" xml:space="preserve"><value>Navigationspfad</value></data>
+</root>

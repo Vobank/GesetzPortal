@@ -1,0 +1,72 @@
+@page "/{Lang}"
+@page "/{Lang}/gesetze"
+@inject LawReader Reader
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@if (_laws is not null)
+{
+    <PageTitle>@T["LawsHeading"] – GesetzPortal</PageTitle>
+    <HeadContent>
+        <meta name="description" content="@T["LawsIntro"]" />
+        <LanguageAlternates />
+    </HeadContent>
+
+    <div class="page-wide">
+        <header class="page-head">
+            <h1>@T["LawsHeading"]</h1>
+            <p class="lede">@T["LawsIntro"]</p>
+        </header>
+
+        <nav class="area-filter" aria-label="@T["AreaFilter"]">
+            <a href="@($"/{Lang}/gesetze")" aria-current="@(_area is null ? "page" : null)">
+                @T["AllAreas"] <span class="count">@_laws.Count</span>
+            </a>
+            @foreach (var area in _areas)
+            {
+                <a href="@($"/{Lang}/gesetze?gebiet={SiteLanguage.AreaSlug(area)}")" aria-current="@(_area == area ? "page" : null)">
+                    @T[SiteLanguage.AreaKey(area)] <span class="count">@_laws.Count(l => l.Area == area)</span>
+                </a>
+            }
+        </nav>
+
+        @foreach (var area in _areas.Where(a => _area is null || a == _area))
+        {
+            <section class="law-group" aria-labelledby="area-@SiteLanguage.AreaSlug(area)">
+                <h2 id="area-@SiteLanguage.AreaSlug(area)">@T[SiteLanguage.AreaKey(area)]</h2>
+                <ul class="law-list">
+                    @foreach (var law in _laws.Where(l => l.Area == area))
+                    {
+                        <li>
+                            <a href="@Citation.UrlFor(Lang, law.Slug)">
+                                <span class="law-list__abbr">@law.Abbreviation</span>
+                                <span class="law-list__title" lang="de">@law.Title</span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+
+    [SupplyParameterFromQuery(Name = "gebiet")] public string? AreaSlug { get; set; }
+
+    private IReadOnlyList<LawListItem>? _laws;
+    private IReadOnlyList<LegalArea> _areas = [];
+    private LegalArea? _area;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+
+        _area = SiteLanguage.AreaFromSlug(AreaSlug);
+        if (AreaSlug is not null && _area is null) { Nav.NotFound(); return; }
+
+        _laws = await Reader.GetLawsAsync(CancellationToken.None);
+        _areas = SiteLanguage.AreaOrder.Where(a => _laws.Any(l => l.Area == a)).ToList();
+    }
+}

@@ -1,9 +1,40 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
+@inject IStringLocalizer<SharedResource> T
 
-@Body
+<a class="skip-link" href="#main">@T["SkipToContent"]</a>
+
+<header class="site-header">
+    <div class="site-header__inner">
+        <a class="wordmark" href="@($"/{Lang.Code}/gesetze")">
+            <span class="wordmark__name">GesetzPortal</span>
+            <span class="wordmark__tagline">@T["SiteTagline"]</span>
+        </a>
+        <nav class="site-nav" aria-label="@T["NavLaws"]">
+            <a href="@($"/{Lang.Code}/gesetze")">@T["NavLaws"]</a>
+        </nav>
+        <LanguageSwitcher />
+    </div>
+</header>
+
+<LanguageHint />
+
+<main id="main" class="site-main" tabindex="-1">
+    @Body
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer__inner">
+        <p>@T["Disclaimer"]</p>
+        <p>@T["SourceNote"]</p>
+    </div>
+</footer>
 
 <div id="blazor-error-ui" data-nosnippet>
     An unhandled error has occurred.
     <a href="." class="reload">Reload</a>
     <span class="dismiss">🗙</span>
 </div>
+
+@code {
+    private static Language Lang => SiteLanguage.Current;
+}

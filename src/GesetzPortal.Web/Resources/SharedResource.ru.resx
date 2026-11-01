@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="SkipToContent" xml:space="preserve"><value>Перейти к тексту</value></data>
+  <data name="NavLaws" xml:space="preserve"><value>Законы</value></data>
+  <data name="SiteTagline" xml:space="preserve"><value>Федеральное право Германии в официальной редакции</value></data>
+  <data name="LawsHeading" xml:space="preserve"><value>Законы и постановления</value></data>
+  <data name="LawsIntro" xml:space="preserve"><value>Федеральное право Германии в официальной редакции с gesetze-im-internet.de. Тексты законов приведены на немецком: юридическую силу имеет только он.</value></data>
+  <data name="AreaFilter" xml:space="preserve"><value>Отрасли права</value></data>
+  <data name="AllAreas" xml:space="preserve"><value>Все отрасли</value></data>
+  <data name="Area_Unclassified" xml:space="preserve"><value>Прочее</value></data>
+  <data name="Area_Constitutional" xml:space="preserve"><value>Конституционное право</value></data>
+  <data name="Area_Civil" xml:space="preserve"><value>Гражданское право</value></data>
+  <data name="Area_Commercial" xml:space="preserve"><value>Торговое и корпоративное право</value></data>
+  <data name="Area_Labour" xml:space="preserve"><value>Трудовое право</value></data>
+  <data name="Area_Criminal" xml:space="preserve"><value>Уголовное право</value></data>
+  <data name="Area_Administrative" xml:space="preserve"><value>Административное право</value></data>
+  <data name="Area_Migration" xml:space="preserve"><value>Право пребывания и убежища</value></data>
+  <data name="Area_Social" xml:space="preserve"><value>Социальное право</value></data>
+  <data name="Area_Tax" xml:space="preserve"><value>Налоговое право</value></data>
+  <data name="Area_Procedure" xml:space="preserve"><value>Процессуальное право</value></data>
+  <data name="Contents" xml:space="preserve"><value>Содержание</value></data>
+  <data name="ProvisionCount" xml:space="preserve"><value>Норм: {0}</value></data>
+  <data name="LawMeta" xml:space="preserve"><value>О законе</value></data>
+  <data name="EnactedOn" xml:space="preserve"><value>Дата подписания</value></data>
+  <data name="Publication" xml:space="preserve"><value>Опубликован</value></data>
+  <data name="Status" xml:space="preserve"><value>Изменения</value></data>
+  <data name="RetrievedOn" xml:space="preserve"><value>Загружено</value></data>
+  <data name="Repealed" xml:space="preserve"><value>утратила силу</value></data>
+  <data name="Previous" xml:space="preserve"><value>Предыдущая норма</value></data>
+  <data name="Next" xml:space="preserve"><value>Следующая норма</value></data>
+  <data name="ToContents" xml:space="preserve"><value>Содержание</value></data>
+  <data name="IncomingHeading" xml:space="preserve"><value>Нормы, которые ссылаются на эту</value></data>
+  <data name="IncomingMore" xml:space="preserve"><value>и ещё норм: {0}</value></data>
+  <data name="Subsection" xml:space="preserve"><value>абз.</value></data>
+  <data name="GermanTextNote" xml:space="preserve"><value>Текст закона приведён на языке оригинала — немецком.</value></data>
+  <data name="Language" xml:space="preserve"><value>Язык</value></data>
+  <data name="SuggestLanguage" xml:space="preserve"><value>Эта страница есть и на русском</value></data>
+  <data name="Disclaimer" xml:space="preserve"><value>Правовая информация, а не юридическая консультация. Юридически обязателен только официальный немецкий текст.</value></data>
+  <data name="SourceNote" xml:space="preserve"><value>Источник текстов законов: gesetze-im-internet.de</value></data>
+  <data name="NotFoundTitle" xml:space="preserve"><value>Страница не найдена</value></data>
+  <data name="NotFoundText" xml:space="preserve"><value>Такой страницы нет. Возможно, в адресе ошибка.</value></data>
+  <data name="BackToLaws" xml:space="preserve"><value>Ко всем законам</value></data>
+  <data name="Breadcrumb" xml:space="preserve"><value>Навигация</value></data>
+</root>

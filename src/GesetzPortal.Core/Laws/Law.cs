@@ -17,6 +17,12 @@ public sealed class Law
     /// <summary>Официальное сокращение (amtabk), если отличается от юридического.</summary>
     public string? OfficialAbbreviation { get; set; }
 
+    /// <summary>
+    /// Сокращение для показа и цитирования: официальное, если есть ("AufenthG", "AsylG", "StAG"),
+    /// иначе юридическое (у них бывает год: "AufenthG 2004", "AsylVfG 1992").
+    /// </summary>
+    public string DisplayAbbreviation => OfficialAbbreviation ?? Abbreviation;
+
     /// <summary>Полное название (langue): "Bürgerliches Gesetzbuch".</summary>
     public required string Title { get; set; }
 

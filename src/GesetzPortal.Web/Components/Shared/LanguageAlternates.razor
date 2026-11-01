@@ -1,0 +1,17 @@
+@inject NavigationManager Nav
+
+@* Для поисковиков: та же страница на всех языках сайта. Ставится внутри <HeadContent> страницы. *@
+<link rel="canonical" href="@Absolute(SiteLanguage.Current)" />
+@foreach (var language in SupportedLanguages.All)
+{
+    <link rel="alternate" hreflang="@language.Code" href="@Absolute(language)" />
+}
+<link rel="alternate" hreflang="x-default" href="@Nav.BaseUri" />
+
+@code {
+    private string Absolute(Language language)
+    {
+        var relative = SiteLanguage.SwitchTo(language, Nav.ToBaseRelativePath(Nav.Uri));
+        return Nav.BaseUri.TrimEnd('/') + relative;
+    }
+}

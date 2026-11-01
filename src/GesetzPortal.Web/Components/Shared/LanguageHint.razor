@@ -1,0 +1,30 @@
+@inject NavigationManager Nav
+
+@* Предложение языка из настроек браузера. Показывается только при входе на сайт извне
+   (Referer не наш), чтобы не мешать при переходах внутри сайта. Cookie не используется. *@
+@if (_suggested is { } language)
+{
+    <aside class="lang-hint" lang="@language.Code" dir="@(language.IsRightToLeft ? "rtl" : "ltr")">
+        <a href="@SiteLanguage.SwitchTo(language, Nav.ToBaseRelativePath(Nav.Uri))" hreflang="@language.Code">
+            @(SiteLanguage.ExactString("SuggestLanguage", language) ?? language.NativeName) →
+        </a>
+    </aside>
+}
+
+@code {
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
+    private Language? _suggested;
+
+    protected override void OnInitialized()
+    {
+        if (HttpContext is null) return;
+
+        var referer = HttpContext.Request.Headers.Referer.ToString();
+        if (Uri.TryCreate(referer, UriKind.Absolute, out var from)
+            && string.Equals(from.Host, HttpContext.Request.Host.Host, StringComparison.OrdinalIgnoreCase)) return;
+
+        var preferred = SupportedLanguages.BestMatch(HttpContext.Request.Headers.AcceptLanguage.ToString());
+        if (preferred is not null && preferred != SiteLanguage.Current) _suggested = preferred;
+    }
+}

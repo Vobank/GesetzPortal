@@ -83,7 +83,7 @@ public sealed class LawImporter(
         law.PublicationReference = parsed.PublicationReference;
         law.StatusNote = parsed.StatusNote;
         law.Kind = GuessKind(parsed);
-        if (law.Area == LegalArea.Unclassified) law.Area = LawCatalog.AreaFor(parsed.Abbreviation);
+        if (law.Area == LegalArea.Unclassified) law.Area = LawCatalog.AreaFor(parsed.OfficialAbbreviation, parsed.Abbreviation);
         law.SourceHash = sourceHash;
         law.LastImportedAt = now;
         await db.SaveChangesAsync(ct);
@@ -211,7 +211,8 @@ public sealed class LawImporter(
 
     /// <summary>
     /// Пересоздаёт ссылки в действующих редакциях закона: старые удаляются,
-    /// для неизменённых норм ссылки строятся заново из свежего разбора.
+    /// для неизменённых норм ссылки строятся заново из свежего разбора, а HTML абзацев
+    /// обновляется (это только оформление; текст и редакции не меняются).
     /// Нормы с новыми редакциями получат ссылки вместе с новыми абзацами.
     /// </summary>
     private async Task RebuildReferencesAsync(int lawId, List<(Norm Norm, GiiNorm Parsed)> unchanged, CancellationToken ct)
@@ -227,19 +228,22 @@ public sealed class LawImporter(
 
         var subsections = await db.Subsections
             .Where(s => normIds.Contains(s.NormVersion.NormId) && s.NormVersion.ValidTo == null)
-            .Select(s => new { s.Id, s.NormVersion.NormId, s.Order })
+            .Select(s => new { Entity = s, s.NormVersion.NormId })
             .ToListAsync(ct);
 
         // Текст не изменился, поэтому абзацы совпадают с разбором по порядку
         foreach (var s in subsections)
         {
             var parsedSubsections = parsedByNormId[s.NormId].Subsections;
-            if (s.Order < 1 || s.Order > parsedSubsections.Count) continue;
+            if (s.Entity.Order < 1 || s.Entity.Order > parsedSubsections.Count) continue;
 
-            foreach (var r in parsedSubsections[s.Order - 1].References)
+            var parsed = parsedSubsections[s.Entity.Order - 1];
+            if (s.Entity.Html != parsed.Html) s.Entity.Html = parsed.Html;
+
+            foreach (var r in parsed.References)
             {
                 var entity = ToEntity(r);
-                entity.SourceSubsectionId = s.Id;
+                entity.SourceSubsectionId = s.Entity.Id;
                 db.CrossReferences.Add(entity);
             }
         }

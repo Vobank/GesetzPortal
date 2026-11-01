@@ -44,4 +44,46 @@ public static class SupportedLanguages
     }
 
     public static bool IsSupported(string? code) => code is not null && ByCode.ContainsKey(code);
+
+    /// <summary>Язык из первого сегмента адреса: "/ru/gesetze/bgb" → ru. null — сегмент не язык.</summary>
+    public static Language? FromPath(string? path)
+    {
+        if (string.IsNullOrEmpty(path)) return null;
+        var trimmed = path.AsSpan().TrimStart('/');
+        var slash = trimmed.IndexOf('/');
+        var first = (slash < 0 ? trimmed : trimmed[..slash]).ToString();
+        return TryGet(first, out var language) ? language : null;
+    }
+
+    /// <summary>
+    /// Лучший поддерживаемый язык по заголовку Accept-Language ("ru-RU,ru;q=0.9,en;q=0.8"):
+    /// по убыванию веса q, региональный вариант сводится к языку ("pt-BR" → pt). null — ничего не подошло.
+    /// </summary>
+    public static Language? BestMatch(string? acceptLanguage)
+    {
+        if (string.IsNullOrWhiteSpace(acceptLanguage)) return null;
+
+        var candidates = new List<(string Code, double Q, int Index)>();
+        var parts = acceptLanguage.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        for (var i = 0; i < parts.Length; i++)
+        {
+            var pieces = parts[i].Split(';', StringSplitOptions.TrimEntries);
+            var tag = pieces[0];
+            var q = 1.0;
+            foreach (var p in pieces.Skip(1))
+            {
+                if (p.StartsWith("q=", StringComparison.OrdinalIgnoreCase)
+                    && double.TryParse(p[2..], System.Globalization.NumberStyles.Float,
+                        System.Globalization.CultureInfo.InvariantCulture, out var parsed))
+                    q = parsed;
+            }
+            if (q <= 0 || tag.Length == 0 || tag == "*") continue;
+            var dash = tag.IndexOf('-');
+            candidates.Add((dash > 0 ? tag[..dash] : tag, q, i));
+        }
+
+        foreach (var c in candidates.OrderByDescending(c => c.Q).ThenBy(c => c.Index))
+            if (TryGet(c.Code, out var language)) return language;
+        return null;
+    }
 }

@@ -1,0 +1,124 @@
+@page "/{Lang}/gesetze/{Slug}/{Segment}"
+@inject LawReader Reader
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@if (_page is { } norm)
+{
+    <PageTitle>@norm.Citation@(norm.Title is { } t ? $" – {t}" : "") | GesetzPortal</PageTitle>
+    <HeadContent>
+        <meta name="description" content="@Description(norm)" />
+        <LanguageAlternates />
+    </HeadContent>
+
+    <div class="page-reading">
+        <nav class="breadcrumb" aria-label="@T["Breadcrumb"]">
+            <ol>
+                <li><a href="@($"/{Lang}/gesetze")">@T["NavLaws"]</a></li>
+                <li><a href="@Citation.UrlFor(Lang, norm.Law.Slug)">@norm.Law.Abbreviation</a></li>
+                @foreach (var crumb in norm.Breadcrumb)
+                {
+                    <li lang="de" title="@crumb.Title">@crumb.Designation</li>
+                }
+            </ol>
+        </nav>
+
+        <article class="norm" lang="de" dir="ltr">
+            <header class="norm__head">
+                <h1>
+                    <span class="norm__desig">@norm.Designation</span>
+                    @if (norm.Title is { } title)
+                    {
+                        <span class="norm__title">@title</span>
+                    }
+                </h1>
+                <p class="norm__law"><a href="@Citation.UrlFor(Lang, norm.Law.Slug)">@norm.Law.Title (@norm.Law.Abbreviation)</a></p>
+            </header>
+
+            <div class="norm__body@(norm.IsRepealed ? " is-repealed" : null)">
+                @foreach (var s in norm.Subsections)
+                {
+                    <div class="absatz" id="@(s.Number is { } n ? $"abs-{n}" : null)">
+                        @((MarkupString)ReferenceLinker.Link(s.Html, s.Links, Href))
+                    </div>
+                }
+            </div>
+        </article>
+
+        @if (T["GermanTextNote"].Value is { Length: > 0 } note)
+        {
+            <p class="note">@note</p>
+        }
+
+        <nav class="pager" aria-label="@T["Previous"] / @T["Next"]">
+            @if (norm.Previous is { } previous)
+            {
+                <a class="pager__prev" rel="prev" href="@Citation.UrlFor(Lang, norm.Law.Slug, previous.Segment)">
+                    <span class="pager__label">@T["Previous"]</span>
+                    <span class="pager__target" lang="de">@previous.Designation</span>
+                </a>
+            }
+            <a class="pager__up" href="@Citation.UrlFor(Lang, norm.Law.Slug)">@T["ToContents"]</a>
+            @if (norm.Next is { } next)
+            {
+                <a class="pager__next" rel="next" href="@Citation.UrlFor(Lang, norm.Law.Slug, next.Segment)">
+                    <span class="pager__label">@T["Next"]</span>
+                    <span class="pager__target" lang="de">@next.Designation</span>
+                </a>
+            }
+        </nav>
+
+        @if (norm.Incoming.Count > 0)
+        {
+            <section class="incoming" aria-labelledby="incoming">
+                <h2 id="incoming">@T["IncomingHeading"] <span class="count">@norm.IncomingTotal</span></h2>
+                <ul class="incoming__list" lang="de">
+                    @foreach (var source in norm.Incoming)
+                    {
+                        <li>
+                            <a href="@Citation.UrlFor(Lang, source.LawSlug, source.Segment, source.SubsectionNumbers.Count == 1 ? source.SubsectionNumbers[0] : null)">@(new Citation(source.LawAbbreviation, source.Designation))</a>
+                            @if (source.SubsectionNumbers.Count > 0)
+                            {
+                                <span class="incoming__abs">@T["Subsection"] @string.Join(", ", source.SubsectionNumbers)</span>
+                            }
+                            @if (source.Title is { } sourceTitle)
+                            {
+                                <span class="incoming__title">@sourceTitle</span>
+                            }
+                        </li>
+                    }
+                </ul>
+                @if (norm.IncomingTotal > norm.Incoming.Count)
+                {
+                    <p class="incoming__more">@T["IncomingMore", norm.IncomingTotal - norm.Incoming.Count]</p>
+                }
+            </section>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [Parameter] public string Slug { get; set; } = "";
+    [Parameter] public string Segment { get; set; } = "";
+
+    private NormPage? _page;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        _page = await Reader.GetNormAsync(Slug, Segment, CancellationToken.None);
+        if (_page is null) Nav.NotFound();
+    }
+
+    private string Href(OutgoingLink link) =>
+        Citation.UrlFor(Lang, link.TargetLawSlug, link.TargetSegment, link.TargetSubsection);
+
+    private static string Description(NormPage norm)
+    {
+        var text = string.Join(" ", norm.Subsections.Select(s => s.Text)).ReplaceLineEndings(" ");
+        var head = $"{norm.Citation}{(norm.Title is { } t ? $" – {t}" : "")}: ";
+        var room = Math.Max(0, 160 - head.Length);
+        return head + (text.Length <= room ? text : text[..room].TrimEnd() + "…");
+    }
+}

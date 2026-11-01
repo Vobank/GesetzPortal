@@ -1,6 +1,7 @@
 using GesetzPortal.Infrastructure.Gii;
 using GesetzPortal.Infrastructure.Import;
 using GesetzPortal.Infrastructure.Persistence;
+using GesetzPortal.Infrastructure.Reading;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -25,6 +26,13 @@ public static class DependencyInjection
             }));
 
         services.TryAddSingleton(TimeProvider.System);
+        return services;
+    }
+
+    /// <summary>Чтение законов для сайта.</summary>
+    public static IServiceCollection AddLawReading(this IServiceCollection services)
+    {
+        services.AddScoped<LawReader>();
         return services;
     }
 

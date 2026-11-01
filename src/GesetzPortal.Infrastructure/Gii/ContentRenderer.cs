@@ -159,6 +159,9 @@ public static partial class ContentRenderer
             case XElement e:
                 switch (e.Name.LocalName)
                 {
+                    // Внутри <p> не может быть списка или таблицы — браузер разорвёт абзац
+                    case "P" when e.Descendants().Any(d => d.Name.LocalName is "DL" or "table" or "P"):
+                        Wrap(e, sb, "<div class=\"gp-p\">", "</div>"); return;
                     case "P": Wrap(e, sb, "<p>", "</p>"); return;
                     case "BR": sb.Append("<br>"); return;
                     case "B": Wrap(e, sb, "<strong>", "</strong>"); return;
