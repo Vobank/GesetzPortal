@@ -65,7 +65,7 @@
 
 ### D8. Объём: импортировать все законы, консультацию включать с ядра
 - **Решение:** читать и искать можно все ~6500 законов; консультация сначала тестируется
-  на ядре из 17 законов (с 01.11.2026 — 21: по вопросам владельца добавлены AsylbLG, OWiG, StVO, BKatV) (`LawCatalog.ConsultationCore`, флаг `Law.IsConsultationEnabled`):
+  на ядре из 17 законов (с 01.11.2026 — 22: по вопросам владельца добавлены AsylbLG, OWiG, StVO, BKatV и BefBedV — повышенный тариф за безбилетный проезд в трамвае, автобусе и метро, § 9 BefBedV; EVO на gesetze-im-internet.de нет) (`LawCatalog.ConsultationCore`, флаг `Law.IsConsultationEnabled`):
   gg, bgb, stgb, zpo, stpo, hgb, aufenthg_2004, asylvfg_1992 (AsylG), stag, sgb_2, sgb_12,
   kschg, burlg, tzbfg, estg, vwvfg, vwgo.
 - **Причина:** импорт дешёвый, а качество консультации должно расти контролируемо.

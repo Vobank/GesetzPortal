@@ -33,6 +33,7 @@ public static class LawCatalog
         "owig_1968",     // Gesetz über Ordnungswidrigkeiten
         "stvo_2013",     // Straßenverkehrs-Ordnung
         "bkatv_2013",    // Bußgeldkatalog-Verordnung
+        "befbedv",       // Beförderungsbedingungen Straßenbahn, Obus, Linienbus (erhöhtes Beförderungsentgelt)
     ];
 
     private static readonly HashSet<string> CoreSet = new(ConsultationCore, StringComparer.OrdinalIgnoreCase);
@@ -59,6 +60,7 @@ public static class LawCatalog
         ["VwVfG"] = LegalArea.Administrative,
         ["StVO"] = LegalArea.Administrative,
         ["BKatV"] = LegalArea.Administrative,
+        ["BefBedV"] = LegalArea.Administrative,
         ["AufenthG"] = LegalArea.Migration,
         ["AsylG"] = LegalArea.Migration,
         ["StAG"] = LegalArea.Migration,

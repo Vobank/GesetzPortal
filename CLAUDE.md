@@ -85,7 +85,7 @@ dotnet test GesetzPortal.slnx
 $env:GESETZPORTAL_SEARCH_EVAL="1"; dotnet test GesetzPortal.slnx --filter Category=SearchQuality   # 30 вопросов, нужны база и Ollama
 powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1 -Name <ИмяМиграции>   # создать и применить
 powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1                       # только применить
-dotnet run --project src\GesetzPortal.Importer                                  # импорт ядра (21 закон)
+dotnet run --project src\GesetzPortal.Importer                                  # импорт ядра (22 закона)
 dotnet run --project src\GesetzPortal.Importer -- --Import:ForceReparse=true    # переразобрать всё
 dotnet run --project src\GesetzPortal.Importer -- --Import:GlossaryOnly=true --Import:ExitAfterRun=true   # только словарь синонимов в базу
 dotnet run --project src\GesetzPortal.Web                                       # сайт: http://localhost:5161
@@ -120,6 +120,6 @@ Claude Code — раздельно, C4); нормы до 12 000 знаков (C6
 `docs/eval/consultation-2026-11-01-v2/`; локальные gemma4:12b и gpt-oss:20b не подходят (C7),
 Qwen 27b отложена до своего сервера. Словарь синонимов сделан (S7, все записи «не проверено»). 15 вопросов владельца прогнаны как есть
 (`docs/eval/owner-questions-2026-11-01/`); по ним сделаны правки: переписывание вопроса перед поиском (S8,
-настройка `QueryRewrite`), словарь, инструкции, законы AsylbLG/OWiG/StVO/BKatV (ядро — 21 закон). Ждём 5 контрольных
+настройка `QueryRewrite`), словарь, инструкции, законы AsylbLG/OWiG/StVO/BKatV и BefBedV (ядро — 22 закона). Ждём 5 контрольных
 вопросов владельца. К шагам 7–8 не переходить без
 указания владельца. Платный API — только с согласия (правило выше). Подробно — `docs/roadmap.md`.
