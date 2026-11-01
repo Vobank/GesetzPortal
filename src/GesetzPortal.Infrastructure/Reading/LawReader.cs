@@ -20,7 +20,8 @@ public sealed class LawReader(GesetzPortalDbContext db)
     public async Task<IReadOnlyList<LawListItem>> GetLawsAsync(CancellationToken ct)
     {
         var laws = await db.Laws.AsNoTracking()
-            .Select(l => new LawListItem(l.Slug, l.OfficialAbbreviation ?? l.Abbreviation, l.Title, l.ShortTitle, l.Area))
+            .Select(l => new LawListItem(l.Slug, LawNames.DisplayAbbreviation(l.OfficialAbbreviation, l.Abbreviation),
+                LawNames.DisplayTitle(l.Title), l.ShortTitle, l.Area))
             .ToListAsync(ct);
         return laws.OrderBy(l => l.Abbreviation, GermanOrder).ToList();
     }
@@ -28,7 +29,8 @@ public sealed class LawReader(GesetzPortalDbContext db)
     public Task<LawHeader?> GetLawAsync(string slug, CancellationToken ct) =>
         db.Laws.AsNoTracking()
             .Where(l => l.Slug == slug)
-            .Select(l => new LawHeader(l.Id, l.Slug, l.OfficialAbbreviation ?? l.Abbreviation, l.Title, l.ShortTitle,
+            .Select(l => new LawHeader(l.Id, l.Slug, LawNames.DisplayAbbreviation(l.OfficialAbbreviation, l.Abbreviation),
+                LawNames.DisplayTitle(l.Title), l.ShortTitle,
                 l.Area, l.EnactedOn, l.PublicationReference, l.StatusNote, l.LastImportedAt))
             .SingleOrDefaultAsync(ct);
 
@@ -208,7 +210,8 @@ public sealed class LawReader(GesetzPortalDbContext db)
                 SubsectionNumber = r.SourceSubsection.Number,
                 LawId = r.SourceSubsection.NormVersion.Norm.LawId,
                 r.SourceSubsection.NormVersion.Norm.Law.Slug,
-                Abbreviation = r.SourceSubsection.NormVersion.Norm.Law.OfficialAbbreviation ?? r.SourceSubsection.NormVersion.Norm.Law.Abbreviation,
+                Abbreviation = LawNames.DisplayAbbreviation(
+                    r.SourceSubsection.NormVersion.Norm.Law.OfficialAbbreviation, r.SourceSubsection.NormVersion.Norm.Law.Abbreviation),
                 r.SourceSubsection.NormVersion.Norm.Designation,
                 r.SourceSubsection.NormVersion.Norm.Title,
                 r.SourceSubsection.NormVersion.Norm.Number,

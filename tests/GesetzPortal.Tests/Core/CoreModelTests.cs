@@ -72,3 +72,29 @@ public class SupportedLanguagesTests
     public void Checks_language_codes(string? code, bool expected) =>
         Assert.Equal(expected, SupportedLanguages.IsSupported(code));
 }
+
+public class LawNamesTests
+{
+    [Theory]
+    [InlineData(null, "SGB 12", "SGB XII")]
+    [InlineData(null, "SGB 2", "SGB II")]
+    [InlineData(null, "SGB 9", "SGB IX")]
+    [InlineData(null, "SGB 14", "SGB XIV")]
+    [InlineData("AufenthG", "AufenthG 2004", "AufenthG")]
+    [InlineData(null, "BGB", "BGB")]
+    [InlineData(null, "SGBV", "SGBV")]
+    public void Display_abbreviation(string? official, string juristic, string expected) =>
+        Assert.Equal(expected, LawNames.DisplayAbbreviation(official, juristic));
+
+    [Theory]
+    [InlineData("Sozialgesetzbuch (SGB) Zwölftes Buch (XII) - Sozialhilfe - (Artikel 1 des Gesetzes vom 27. Dezember 2003, BGBl. I S. 3022)",
+        "Sozialgesetzbuch Zwölftes Buch – Sozialhilfe")]
+    [InlineData("Sozialgesetzbuch (SGB) Zweites Buch (II) - Grundsicherung für Arbeitsuchende",
+        "Sozialgesetzbuch Zweites Buch – Grundsicherung für Arbeitsuchende")]
+    [InlineData("Bürgerliches Gesetzbuch", "Bürgerliches Gesetzbuch")]
+    [InlineData("Gesetz über den Aufenthalt, die Erwerbstätigkeit und die Integration von Ausländern im Bundesgebiet",
+        "Gesetz über den Aufenthalt, die Erwerbstätigkeit und die Integration von Ausländern im Bundesgebiet")]
+    [InlineData("Verordnung (EU) Nr. 1", "Verordnung (EU) Nr. 1")]
+    public void Display_title(string title, string expected) =>
+        Assert.Equal(expected, LawNames.DisplayTitle(title));
+}

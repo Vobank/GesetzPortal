@@ -19,9 +19,13 @@ public sealed class Law
 
     /// <summary>
     /// Сокращение для показа и цитирования: официальное, если есть ("AufenthG", "AsylG", "StAG"),
-    /// иначе юридическое (у них бывает год: "AufenthG 2004", "AsylVfG 1992").
+    /// иначе юридическое (у них бывает год: "AufenthG 2004", "AsylVfG 1992");
+    /// книги SGB — римскими цифрами ("SGB XII").
     /// </summary>
-    public string DisplayAbbreviation => OfficialAbbreviation ?? Abbreviation;
+    public string DisplayAbbreviation => LawNames.DisplayAbbreviation(OfficialAbbreviation, Abbreviation);
+
+    /// <summary>Название для показа: без хвоста "(Artikel 1 des Gesetzes vom …)" (см. <see cref="LawNames"/>).</summary>
+    public string DisplayTitle => LawNames.DisplayTitle(Title);
 
     /// <summary>Полное название (langue): "Bürgerliches Gesetzbuch".</summary>
     public required string Title { get; set; }

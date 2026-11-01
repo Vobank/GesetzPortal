@@ -110,9 +110,10 @@
 
 ## ▶ Шаг 4a. Замечания владельца к шагу 4 (01.11.2026) — ТЕКУЩИЙ
 1. ⬜ Короткие адреса законов: `/gesetze/aufenthg`, `/gesetze/asylg`, `/gesetze/sgb-xii` (W8).
-2. ⬜ Книги SGB как у юристов («SGB II», «SGB XII»); названия без хвостов
-   «(Artikel 1 des Gesetzes vom …)».
-3. ✅ Предупреждение EF про `CrossReference.TargetKind` (DEFAULT в базе + sentinel): значение по
+2. ✅ Книги SGB как у юристов («SGB II», «SGB XII»), в том числе в цитатах («§ 27 SGB XII»);
+   названия без хвостов «(Artikel 1 des Gesetzes vom …)» и пометок «(SGB)», «(XII)» —
+   `LawNames` в Core (W9). В базе исходный вид остаётся: по нему распознаются ссылки.
+3. ✅ `06a35c7` Предупреждение EF про `CrossReference.TargetKind` (DEFAULT в базе + sentinel): значение по
    умолчанию убрано, миграция `CrossReferenceKindWithoutDefault`. Неверных видов ссылок не было:
    DEFAULT совпадал с пропускаемым значением (Section); одна старая ссылка «Artikel 116» (закрытая
    редакция sgb_12, ещё до столбца) исправлена той же миграцией. Убрано и предупреждение
