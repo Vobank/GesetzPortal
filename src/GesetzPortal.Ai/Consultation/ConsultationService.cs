@@ -9,6 +9,12 @@ namespace GesetzPortal.Ai.Consultation;
 /// <summary>Что показывается модели: вопрос, найденные нормы и готовые инструкции + сообщение.</summary>
 public sealed record ConsultationContext(string Question, IReadOnlyList<ContextNorm> Norms, string System, string User);
 
+/// <summary>Ответ модели после проверки языка; <paramref name="FirstAttempt"/> — первый ответ, если был повторный запрос.</summary>
+public sealed record LanguageCheckedReply(ChatReply Reply, ChatReply? FirstAttempt)
+{
+    public bool Retried => FirstAttempt is not null;
+}
+
 public sealed record ConsultationResult(
     ConsultationContext Context,
     string Model,
@@ -17,7 +23,14 @@ public sealed record ConsultationResult(
     IReadOnlyList<CheckedCitation> Citations,
     TimeSpan Duration,
     int? InputTokens,
-    int? OutputTokens);
+    int? OutputTokens,
+    string? ExpectedLanguage = null,
+    string? AnswerLanguage = null,
+    bool LanguageRetried = false)
+{
+    /// <summary>Ответ определённо не на языке вопроса (и после повторного запроса).</summary>
+    public bool WrongLanguage => ExpectedLanguage is not null && AnswerLanguage is not null && AnswerLanguage != ExpectedLanguage;
+}
 
 /// <summary>
 /// Консультация по схеме RAG (решение D2): поиск норм ядра → инструкции + найденные нормы → модель →
@@ -50,20 +63,50 @@ public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch sear
             .GroupBy(s => s.NormId)
             .ToDictionary(g => g.Key, g => string.Join("\n", g.Select(s => s.Text)));
 
+        var limits = CharLimits(hits.Select(h => texts.GetValueOrDefault(h.NormId, "").Length).ToList(),
+            options.MaxCharsPerNorm, options.MaxCharsTotal);
         var norms = hits
-            .Select(h => new ContextNorm(h.NormId, h.LawSlug, h.Segment, h.Citation.ToString(), h.NormTitle, h.LawTitle,
-                Truncate(texts.GetValueOrDefault(h.NormId, ""), options.MaxCharsPerNorm)))
+            .Select((h, i) => new ContextNorm(h.NormId, h.LawSlug, h.Segment, h.Citation.ToString(), h.NormTitle, h.LawTitle,
+                Truncate(texts.GetValueOrDefault(h.NormId, ""), limits[i])))
             .ToList();
 
         return new ConsultationContext(question, norms, ConsultationPrompt.System, ConsultationPrompt.BuildUser(question, norms));
     }
 
-    public async Task<ConsultationResult> AnswerAsync(string question, CancellationToken ct)
+    /// <param name="pageLanguage">Язык страницы: запасной вариант, если язык вопроса не определился.</param>
+    public async Task<ConsultationResult> AnswerAsync(string question, string? pageLanguage, CancellationToken ct)
     {
         var context = await PrepareAsync(question, ct);
-        var reply = await model.CompleteAsync(context.System, context.User, ct);
-        return await EvaluateAsync(context, model.Name, reply, ct);
+        var expected = AnswerLanguage.DetectQuestion(question) ?? pageLanguage;
+        var reply = await CompleteAsync(model, context, expected, options.RetryWrongLanguage, ct);
+
+        var result = await EvaluateAsync(context, model.Name, reply.Reply, ct);
+        var answerLanguage = AnswerLanguage.DetectAnswer(reply.Reply.Text);
+        return result with { ExpectedLanguage = expected, AnswerLanguage = answerLanguage, LanguageRetried = reply.Retried };
     }
+
+    /// <summary>
+    /// Запрос к модели; если ответ определённо не на языке вопроса — один повторный запрос с напоминанием (C5).
+    /// Время и токены двух запросов складываются. Второй ответ берётся в любом случае: хуже первого он не бывает
+    /// по языку, а проверка ссылок идёт по нему.
+    /// </summary>
+    public static async Task<LanguageCheckedReply> CompleteAsync(
+        IChatModel model, ConsultationContext context, string? expectedLanguage, bool retryWrongLanguage, CancellationToken ct)
+    {
+        var reply = await model.CompleteAsync(context.System, context.User, ct);
+        if (!retryWrongLanguage || !AnswerLanguage.IsWrong(reply.Text, expectedLanguage)) return new(reply, null);
+
+        var second = await model.CompleteAsync(context.System, context.User + AnswerLanguage.Reminder(expectedLanguage!), ct);
+        return new(Combine(reply, second), reply);
+    }
+
+    /// <summary>Итог двух запросов: текст второго, время и токены — сумма.</summary>
+    public static ChatReply Combine(ChatReply first, ChatReply second) => second with
+    {
+        Duration = first.Duration + second.Duration,
+        InputTokens = first.InputTokens + second.InputTokens,
+        OutputTokens = first.OutputTokens + second.OutputTokens,
+    };
 
     /// <summary>Разбор ответа любой модели (в том числе полученного вне сайта) и проверка ссылок.</summary>
     public async Task<ConsultationResult> EvaluateAsync(ConsultationContext context, string modelName, ChatReply reply, CancellationToken ct)
@@ -129,6 +172,29 @@ public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch sear
             if (!lawByKey.TryGetValue(ReferenceExtractor.NormalizeAbbreviation(abbreviation), out var law)) return null;
             return normByKey.TryGetValue((law.Id, kind, number), out var normId) ? (law.Slug, number, normId) : null;
         }
+    }
+
+    /// <summary>
+    /// Предел для каждой нормы: не больше <paramref name="perNorm"/>, а если вместе больше <paramref name="total"/>,
+    /// длинные нормы укорачиваются до общей планки так, чтобы сумма уложилась (короткие не трогаются).
+    /// </summary>
+    public static IReadOnlyList<int> CharLimits(IReadOnlyList<int> lengths, int perNorm, int total)
+    {
+        var capped = lengths.Select(l => Math.Min(l, perNorm)).ToList();
+        if (capped.Sum() <= total) return capped;
+
+        // Планка c: сумма min(l, c) = total; ищем по возрастанию длин
+        var sorted = capped.OrderBy(l => l).ToList();
+        var budget = total;
+        var cap = 0;
+        for (var i = 0; i < sorted.Count; i++)
+        {
+            var share = budget / (sorted.Count - i);
+            if (sorted[i] <= share) { budget -= sorted[i]; continue; }
+            cap = share;
+            break;
+        }
+        return capped.Select(l => cap == 0 ? l : Math.Min(l, cap)).ToList();
     }
 
     private static string Truncate(string text, int max) =>

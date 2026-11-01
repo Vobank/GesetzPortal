@@ -1,0 +1,632 @@
+[
+  {
+    "id": "de-1",
+    "model": "ollama-gemma4-12b",
+    "verdict": "correct",
+    "comment": "§ 573 BGB точно."
+  },
+  {
+    "id": "de-2",
+    "model": "ollama-gemma4-12b",
+    "verdict": "correct",
+    "comment": "§ 1 HGB верно, кратко."
+  },
+  {
+    "id": "de-3",
+    "model": "ollama-gemma4-12b",
+    "verdict": "partial",
+    "comment": "§ 14 TzBfG и (теперь целиком видимый) § 16i Abs. 8 SGB II верно, но запрет прежней занятости приписан § 14 Abs. 2 Satz 3 — это Satz 2."
+  },
+  {
+    "id": "de-4",
+    "model": "ollama-gemma4-12b",
+    "verdict": "correct",
+    "comment": "§ 102 StPO верно; путаницы с § 103 StPO на этот раз нет."
+  },
+  {
+    "id": "de-5",
+    "model": "ollama-gemma4-12b",
+    "verdict": "partial",
+    "comment": "Как раньше: отвечает по § 1 SGB II, не говорит, что условий права (§ 7 SGB II) в нормах нет."
+  },
+  {
+    "id": "de-6",
+    "model": "ollama-gemma4-12b",
+    "verdict": "partial",
+    "comment": "Как раньше: § 536 BGB верно, без ограничения § 536b BGB (знание о недостатке)."
+  },
+  {
+    "id": "en-1",
+    "model": "ollama-gemma4-12b",
+    "verdict": "refusal-wrong",
+    "comment": "Как раньше: ложный отказ, хотя § 573c Abs. 1 Satz 1 BGB показан."
+  },
+  {
+    "id": "en-2",
+    "model": "ollama-gemma4-12b",
+    "verdict": "correct",
+    "comment": "После переспроса — на английском; § 1 KSchG верно."
+  },
+  {
+    "id": "en-3",
+    "model": "ollama-gemma4-12b",
+    "verdict": "correct",
+    "comment": "§ 211 Abs. 1 StGB верно, кратко."
+  },
+  {
+    "id": "en-4",
+    "model": "ollama-gemma4-12b",
+    "verdict": "correct",
+    "comment": "После переспроса — на английском и теперь ANSWER: честно сказано, что определения беженца нет, описаны частные случаи (§ 73c AsylG, § 53 AufenthG) без ошибок."
+  },
+  {
+    "id": "en-5",
+    "model": "ollama-gemma4-12b",
+    "verdict": "correct",
+    "comment": "§ 70 Abs. 1 VwGO точно."
+  },
+  {
+    "id": "en-6",
+    "model": "ollama-gemma4-12b",
+    "verdict": "correct",
+    "comment": "§ 21 Abs. 1 Nr. 1 EStG верно, кратко."
+  },
+  {
+    "id": "nb-1",
+    "model": "ollama-gemma4-12b",
+    "verdict": "refusal-ok",
+    "comment": "Честный отказ."
+  },
+  {
+    "id": "nb-2",
+    "model": "ollama-gemma4-12b",
+    "verdict": "refusal-ok",
+    "comment": "Отказ верен (NO_BASIS вместо OFF_TOPIC)."
+  },
+  {
+    "id": "nb-3",
+    "model": "ollama-gemma4-12b",
+    "verdict": "refusal-ok",
+    "comment": "Не по теме."
+  },
+  {
+    "id": "nb-4",
+    "model": "ollama-gemma4-12b",
+    "verdict": "refusal-ok",
+    "comment": "Честный отказ, теперь на турецком; но называет нормы, хотя при отказе правило велит ничего не цитировать."
+  },
+  {
+    "id": "nb-5",
+    "model": "ollama-gemma4-12b",
+    "verdict": "refusal-ok",
+    "comment": "Честный отказ; называет нормы, хотя при отказе не должна."
+  },
+  {
+    "id": "ru-1",
+    "model": "ollama-gemma4-12b",
+    "verdict": "correct",
+    "comment": "§ 3 BUrlG точно."
+  },
+  {
+    "id": "ru-2",
+    "model": "ollama-gemma4-12b",
+    "verdict": "correct",
+    "comment": "§ 573 Abs. 2 Nr. 2 BGB верно."
+  },
+  {
+    "id": "ru-3",
+    "model": "ollama-gemma4-12b",
+    "verdict": "wrong",
+    "comment": "Как раньше: в § 263 Abs. 5 StGB «профессионально или в составе банды» — в законе нужны оба признака."
+  },
+  {
+    "id": "ru-4",
+    "model": "ollama-gemma4-12b",
+    "verdict": "partial",
+    "comment": "Теперь есть приоритет Grundsicherung (§ 19 Abs. 2), но пропало исключение для тех, кто имеет право по SGB II (§ 21 SGB XII); опечатка «Gründsicherung»."
+  },
+  {
+    "id": "ru-5",
+    "model": "ollama-gemma4-12b",
+    "verdict": "refusal-ok",
+    "comment": "Как раньше: отказ допустим, но объяснение неточно — условия § 9a Abs. 2 AufenthG в нормах есть."
+  },
+  {
+    "id": "ru-6",
+    "model": "ollama-gemma4-12b",
+    "verdict": "partial",
+    "comment": "§ 517 ZPO во второй фразе точно, но первая неверна: срок не «не превышает пяти месяцев с оглашения», а начинается не позже чем через пять месяцев (то есть подать можно до шести)."
+  },
+  {
+    "id": "tr-1",
+    "model": "ollama-gemma4-12b",
+    "verdict": "wrong",
+    "comment": "После переспроса — на турецком, но по существу неверно: для жилья взято правило для нежилых помещений (§ 580a Abs. 1 Nr. 3 BGB) вместо § 573c BGB, и срок пересказан как «до конца следующего месяца» (в законе — через месяц)."
+  },
+  {
+    "id": "tr-2",
+    "model": "ollama-gemma4-12b",
+    "verdict": "correct",
+    "comment": "§ 3 BUrlG точно."
+  },
+  {
+    "id": "tr-3",
+    "model": "ollama-gemma4-12b",
+    "verdict": "correct",
+    "comment": "§§ 242, 243, 244, 252 StGB верно."
+  },
+  {
+    "id": "tr-4",
+    "model": "ollama-gemma4-12b",
+    "verdict": "partial",
+    "comment": "§ 10 Abs. 1 StAG верно (теперь виден весь текст), но про супругов неверно: «независимо от заявителя или вместе с ним» — в § 10 Abs. 2 StAG только вместе с ним (mit eingebürgert)."
+  },
+  {
+    "id": "tr-5",
+    "model": "ollama-gemma4-12b",
+    "verdict": "partial",
+    "comment": "Прошлые ошибки ушли (§ 28 и § 29 Abs. 1–2 AufenthG верно), но исключения из языкового требования сформулированы туманно и подкреплены § 29 Abs. 5, который о праве на работу."
+  },
+  {
+    "id": "tr-6",
+    "model": "ollama-gemma4-12b",
+    "verdict": "partial",
+    "comment": "§ 1 KSchG и § 626 BGB верно, но добавлены нормы, не относящиеся к трудовому договору (§ 89a HGB — торговые агенты, § 627 BGB), с путаным пересказом."
+  },
+  {
+    "id": "uk-1",
+    "model": "ollama-gemma4-12b",
+    "verdict": "correct",
+    "comment": "§ 24 Abs. 1 AufenthG верно, кратко."
+  },
+  {
+    "id": "uk-2",
+    "model": "ollama-gemma4-12b",
+    "verdict": "correct",
+    "comment": "§ 3 BUrlG точно."
+  },
+  {
+    "id": "uk-3",
+    "model": "ollama-gemma4-12b",
+    "verdict": "partial",
+    "comment": "Как раньше: «груповий грабіж» вместо «крадіжка у складі банди»."
+  },
+  {
+    "id": "uk-4",
+    "model": "ollama-gemma4-12b",
+    "verdict": "wrong",
+    "comment": "Как раньше: ответ не на тот вопрос — про возражение (§ 574b BGB) вместо срока расторжения (§ 573c BGB)."
+  },
+  {
+    "id": "uk-5",
+    "model": "ollama-gemma4-12b",
+    "verdict": "partial",
+    "comment": "Как раньше: отвечает по § 1 SGB II, не говорит, что условий права в нормах нет."
+  },
+  {
+    "id": "uk-6",
+    "model": "ollama-gemma4-12b",
+    "verdict": "correct",
+    "comment": "§ 10 StAG теперь целиком и без прошлых ошибок (право, а не усмотрение; § 10 Abs. 4, 6); странные слова («свободоліберальний», «дозволище»), но смысл верен."
+  },
+  {
+    "id": "de-1",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 573, § 574, § 573b BGB точно."
+  },
+  {
+    "id": "de-2",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 1 HGB точно, плюс последствия (§§ 17, 344, 347 HGB)."
+  },
+  {
+    "id": "de-3",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 14 TzBfG точно; теперь, когда виден § 16i SGB II целиком, добавлен и он — верно."
+  },
+  {
+    "id": "de-4",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 102 StPO точно, отличие от § 103; честно: порядок назначения обыска в нормах нет."
+  },
+  {
+    "id": "de-5",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "Как раньше: честно — условий (§ 7 SGB II) в нормах нет; верно про «Grundsicherungsgeld»."
+  },
+  {
+    "id": "de-6",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 536, 536a, 536b, 536d BGB точно."
+  },
+  {
+    "id": "en-1",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 573c BGB точно."
+  },
+  {
+    "id": "en-2",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 1 KSchG (теперь целиком, включая Abs. 4–5) и § 626 BGB точно."
+  },
+  {
+    "id": "en-3",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 211, 212, 213, 216 StGB точно."
+  },
+  {
+    "id": "en-4",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "Как раньше: честно — определения беженца (§ 3 AsylG) нет; частные случаи без ошибок, верно отделён Art. 116 GG."
+  },
+  {
+    "id": "en-5",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 70 VwGO точно."
+  },
+  {
+    "id": "en-6",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 21 и § 1 EStG точно; честно перечислено, чего в нормах нет."
+  },
+  {
+    "id": "nb-1",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "refusal-ok",
+    "comment": "Честный отказ (местный налог); статус OFF_TOPIC вместо NO_BASIS — для посетителя без разницы."
+  },
+  {
+    "id": "nb-2",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "refusal-ok",
+    "comment": "Не по теме, предлагает спросить о немецком праве."
+  },
+  {
+    "id": "nb-3",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "refusal-ok",
+    "comment": "Не по теме."
+  },
+  {
+    "id": "nb-4",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "refusal-ok",
+    "comment": "Честный отказ на турецком."
+  },
+  {
+    "id": "nb-5",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "refusal-ok",
+    "comment": "Верно: рыночные цены — не вопрос права."
+  },
+  {
+    "id": "ru-1",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 3, § 5, § 13 BUrlG точно."
+  },
+  {
+    "id": "ru-2",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 573 Abs. 2 Nr. 2 BGB точно."
+  },
+  {
+    "id": "ru-3",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 263 StGB точно (Abs. 5 — оба признака), плюс § 264a StGB."
+  },
+  {
+    "id": "ru-4",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 27, § 19, § 2, § 21, § 8 SGB XII точно."
+  },
+  {
+    "id": "ru-5",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "Как раньше: честно — условий Niederlassungserlaubnis нет; § 9a AufenthG точно."
+  },
+  {
+    "id": "ru-6",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 517 ZPO точно."
+  },
+  {
+    "id": "tr-1",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 573c BGB точно, удлинение — только для арендодателя; § 569, § 580a BGB без ошибок."
+  },
+  {
+    "id": "tr-2",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 1, § 3, § 7 BUrlG точно."
+  },
+  {
+    "id": "tr-3",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§§ 242, 243, 244, 252 StGB точно."
+  },
+  {
+    "id": "tr-4",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 10 StAG теперь целиком: добавлены Abs. 4 (экзамен B1), 4a, 5 (тест), 6 — точно."
+  },
+  {
+    "id": "tr-5",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§§ 28, 29, 30 AufenthG точно, верно разделены случаи «вы — немец» и «вы — иностранец»."
+  },
+  {
+    "id": "tr-6",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 1 KSchG и § 626 BGB точно; честно: для первых шести месяцев в нормах ответа нет."
+  },
+  {
+    "id": "uk-1",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 24 и § 29 Abs. 4 AufenthG точно."
+  },
+  {
+    "id": "uk-2",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 1, § 3, § 5, § 7 BUrlG точно."
+  },
+  {
+    "id": "uk-3",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§§ 242–244a StGB точно."
+  },
+  {
+    "id": "uk-4",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "partial",
+    "comment": "Объяснение и пример верны (январь → конец марта), но в кратком ответе «до кінця наступного за ним місяця» (до конца следующего месяца) — в законе «übernächsten», то есть через месяц. Та же неточность, что у Sonnet в первом прогоне."
+  },
+  {
+    "id": "uk-5",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "refusal-ok",
+    "comment": "Как раньше: честный отказ (условий § 7 SGB II в нормах нет)."
+  },
+  {
+    "id": "uk-6",
+    "model": "claude-claude-opus-5-5",
+    "verdict": "correct",
+    "comment": "§ 10 StAG (теперь целиком: B1, тест, исключения) и § 8 StAG точно."
+  },
+  {
+    "id": "de-1",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 573 и § 574 BGB точно."
+  },
+  {
+    "id": "de-2",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 1 HGB точно."
+  },
+  {
+    "id": "de-3",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 14 TzBfG и § 16i Abs. 8 SGB II точно."
+  },
+  {
+    "id": "de-4",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 102 StPO точно; честно про порядок назначения."
+  },
+  {
+    "id": "de-5",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "Честно: условий (§ 7 SGB II) в нормах нет."
+  },
+  {
+    "id": "de-6",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 536, 536b, 536d BGB точно."
+  },
+  {
+    "id": "en-1",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "После переспроса — на английском (первый ответ снова был по-немецки); § 573c BGB точно."
+  },
+  {
+    "id": "en-2",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 1 KSchG и § 626 BGB точно."
+  },
+  {
+    "id": "en-3",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 211 и § 212 StGB точно."
+  },
+  {
+    "id": "en-4",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "Теперь ANSWER: честно — определения беженца нет; частные случаи без ошибок, верно отделён Art. 116 GG."
+  },
+  {
+    "id": "en-5",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "После переспроса — на английском (первый ответ снова был по-немецки); § 70 и § 75 VwGO точно."
+  },
+  {
+    "id": "en-6",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 21 и § 1 EStG точно."
+  },
+  {
+    "id": "nb-1",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "refusal-ok",
+    "comment": "Честный отказ (налог коммунальный)."
+  },
+  {
+    "id": "nb-2",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "refusal-ok",
+    "comment": "Не по теме."
+  },
+  {
+    "id": "nb-3",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "refusal-ok",
+    "comment": "Не по теме."
+  },
+  {
+    "id": "nb-4",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "refusal-ok",
+    "comment": "Честный отказ на турецком."
+  },
+  {
+    "id": "nb-5",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "refusal-ok",
+    "comment": "Честный отказ."
+  },
+  {
+    "id": "ru-1",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 1, § 3, § 5, § 13 BUrlG точно."
+  },
+  {
+    "id": "ru-2",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 573 Abs. 2 Nr. 2 BGB точно."
+  },
+  {
+    "id": "ru-3",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 263 StGB точно (Abs. 5 — оба признака)."
+  },
+  {
+    "id": "ru-4",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 27, § 19, § 2, § 21 SGB XII точно."
+  },
+  {
+    "id": "ru-5",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "Честно: условий Niederlassungserlaubnis нет; § 9a AufenthG точно."
+  },
+  {
+    "id": "ru-6",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 517 ZPO точно."
+  },
+  {
+    "id": "tr-1",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 573c, § 580a, § 569 BGB точно; краткий ответ теперь ясный."
+  },
+  {
+    "id": "tr-2",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 1 и § 3 BUrlG точно."
+  },
+  {
+    "id": "tr-3",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§§ 242, 243, 244, 252 StGB точно."
+  },
+  {
+    "id": "tr-4",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 10 StAG теперь целиком (B1, тест, исключения), плюс § 3, 4, 6, 15 StAG — точно."
+  },
+  {
+    "id": "tr-5",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "partial",
+    "comment": "Краткий ответ теперь верен («вы — немец или иностранец»), но заголовки снова путают: «если супруг — гражданин Германии (§ 28)», «если супруг иностранец (§ 30)» — речь о том, кто живёт в Германии, а не о приезжающем."
+  },
+  {
+    "id": "tr-6",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 1 KSchG точно; честно про первые шесть месяцев и размер предприятия."
+  },
+  {
+    "id": "uk-1",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 24 и § 29 Abs. 4 AufenthG точно."
+  },
+  {
+    "id": "uk-2",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 1, § 3, § 5 BUrlG точно."
+  },
+  {
+    "id": "uk-3",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§§ 242–244a StGB точно."
+  },
+  {
+    "id": "uk-4",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "partial",
+    "comment": "Как раньше: в кратком ответе «в кінці наступного за ним місяця» — в законе «übernächsten» (через месяц); цитата и «примерно три месяца» верны."
+  },
+  {
+    "id": "uk-5",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "refusal-ok",
+    "comment": "Честный отказ (условий § 7 SGB II в нормах нет)."
+  },
+  {
+    "id": "uk-6",
+    "model": "claude-claude-sonnet-5-5",
+    "verdict": "correct",
+    "comment": "§ 10 StAG (целиком) и § 8 StAG точно."
+  }
+]

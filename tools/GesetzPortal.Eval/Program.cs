@@ -63,6 +63,12 @@ switch (args[0])
     case "import-claude":
         await ImportClaudeAsync(args[2]);
         return 0;
+    case "retry-language":
+        await RetryLanguageAsync(args[2], args.Length > 4 ? args[3] : null, args.Length > 4 ? args[4] : null);
+        return 0;
+    case "import-retry":
+        await ImportRetryAsync(args[2]);
+        return 0;
     default:
         Console.WriteLine($"Неизвестная команда {args[0]}");
         return 1;
@@ -108,12 +114,91 @@ async Task RunAsync(string provider, string modelName)
         var file = Path.Combine(outDir, $"{p.Id}.txt");
         if (File.Exists(file)) continue;
 
-        var reply = await model.CompleteAsync(system, p.User, CancellationToken.None);
+        // Как на сайте: ответ не на языке вопроса — повторный запрос с напоминанием (C5)
+        var context = new ConsultationContext(p.Question, [], system, p.User);
+        var checkedReply = await ConsultationService.CompleteAsync(model, context, p.Lang, options.RetryWrongLanguage, CancellationToken.None);
+        if (checkedReply.FirstAttempt is { } first)
+            await File.WriteAllTextAsync(Path.Combine(outDir, $"{p.Id}.first.txt"), first.Text);
+        var reply = checkedReply.Reply;
         await File.WriteAllTextAsync(file, reply.Text);
-        await File.WriteAllTextAsync(Path.Combine(outDir, $"{p.Id}.meta.json"), JsonSerializer.Serialize(
-            new Meta(reply.InputTokens, reply.OutputTokens, Math.Round(reply.Duration.TotalSeconds, 1), reply.StopReason), json));
-        Console.WriteLine($"{p.Id}: {reply.Duration.TotalSeconds:F0} с, {reply.OutputTokens} токенов");
+        await WriteMetaAsync(outDir, p.Id, reply);
+        Console.WriteLine($"{p.Id}: {reply.Duration.TotalSeconds:F0} с, {reply.OutputTokens} токенов{(checkedReply.Retried ? ", переспрошено (язык)" : "")}");
     }
+}
+
+Task WriteMetaAsync(string outDir, string id, ChatReply reply) =>
+    File.WriteAllTextAsync(Path.Combine(outDir, $"{id}.meta.json"), JsonSerializer.Serialize(
+        new Meta(reply.InputTokens, reply.OutputTokens, Math.Round(reply.Duration.TotalSeconds, 1), reply.StopReason), json));
+
+ChatReply ReadReply(string outDir, string id)
+{
+    var metaFile = Path.Combine(outDir, $"{id}.meta.json");
+    var meta = File.Exists(metaFile) ? JsonSerializer.Deserialize<Meta>(File.ReadAllText(metaFile), json) : null;
+    return new ChatReply(File.ReadAllText(Path.Combine(outDir, $"{id}.txt")), meta?.InputTokens, meta?.OutputTokens,
+        TimeSpan.FromSeconds(meta?.Seconds ?? 0), meta?.StopReason);
+}
+
+// Готовые ответы не на языке вопроса: для Ollama — повторный запрос сразу, для Claude — запросы
+// в retry-prompts/<модель>/ (ответы чистого запуска — в answers-raw-retry/<модель>/, затем import-retry)
+async Task RetryLanguageAsync(string modelDir, string? provider, string? modelName)
+{
+    var outDir = Path.Combine(dir, "answers", modelDir);
+    var system = await File.ReadAllTextAsync(Path.Combine(dir, "system.txt"));
+    IChatModel? model = provider is null ? null : DependencyInjection.CreateModel(new ConsultationOptions { Provider = provider, Model = modelName! });
+    foreach (var p in LoadPrompts())
+    {
+        if (!File.Exists(Path.Combine(outDir, $"{p.Id}.txt")) || File.Exists(Path.Combine(outDir, $"{p.Id}.first.txt"))) continue;
+        var first = ReadReply(outDir, p.Id);
+        if (!AnswerLanguage.IsWrong(first.Text, p.Lang)) continue;
+
+        var user = p.User + AnswerLanguage.Reminder(p.Lang);
+        if (model is null)
+        {
+            var retryDir = Path.Combine(dir, "retry-prompts", modelDir);
+            Directory.CreateDirectory(retryDir);
+            await File.WriteAllTextAsync(Path.Combine(retryDir, $"{p.Id}.txt"), user);
+            Console.WriteLine($"{p.Id}: запрос для повторного прогона записан");
+            continue;
+        }
+        var second = await model.CompleteAsync(system, user, CancellationToken.None);
+        await SaveRetryAsync(outDir, p.Id, first, second);
+        Console.WriteLine($"{p.Id}: {AnswerLanguage.DetectAnswer(first.Text)} → {AnswerLanguage.DetectAnswer(second.Text)}");
+    }
+}
+
+async Task SaveRetryAsync(string outDir, string id, ChatReply first, ChatReply second)
+{
+    await File.WriteAllTextAsync(Path.Combine(outDir, $"{id}.first.txt"), first.Text);
+    var combined = ConsultationService.Combine(first, second);
+    await File.WriteAllTextAsync(Path.Combine(outDir, $"{id}.txt"), combined.Text);
+    await WriteMetaAsync(outDir, id, combined);
+}
+
+// Ответы чистого запуска Claude на запросы с напоминанием о языке → замена ответа (первый — в <id>.first.txt)
+async Task ImportRetryAsync(string modelDir)
+{
+    var outDir = Path.Combine(dir, "answers", modelDir);
+    foreach (var file in Directory.GetFiles(Path.Combine(dir, "answers-raw-retry", modelDir), "*.json"))
+    {
+        var id = Path.GetFileNameWithoutExtension(file);
+        if (File.Exists(Path.Combine(outDir, $"{id}.first.txt"))) continue;
+        var second = ReadClaudeJson(await File.ReadAllTextAsync(file));
+        var first = ReadReply(outDir, id);
+        await SaveRetryAsync(outDir, id, first, second);
+        Console.WriteLine($"{id}: {AnswerLanguage.DetectAnswer(first.Text)} → {AnswerLanguage.DetectAnswer(second.Text)}");
+    }
+}
+
+ChatReply ReadClaudeJson(string content)
+{
+    using var doc = JsonDocument.Parse(content);
+    var root = doc.RootElement;
+    var usage = root.GetProperty("usage");
+    int Int(string name) => usage.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number ? v.GetInt32() : 0;
+    var input = Int("input_tokens") + Int("cache_creation_input_tokens") + Int("cache_read_input_tokens");
+    var seconds = root.TryGetProperty("duration_ms", out var d) ? d.GetDouble() / 1000 : 0;
+    var stop = root.TryGetProperty("stop_reason", out var st) ? st.GetString() : null;
+    return new ChatReply(root.GetProperty("result").GetString() ?? "", input, Int("output_tokens"), TimeSpan.FromSeconds(seconds), stop);
 }
 
 async Task ScoreAsync()
@@ -130,8 +215,8 @@ async Task ScoreAsync()
     report.AppendLine($"Вопросов: {prompts.Count} (с основанием в ядре — {prompts.Count(p => !p.ExpectNoBasis)}, без основания — {prompts.Count(p => p.ExpectNoBasis)}). " +
         "Все модели получили одинаковые инструкции и одинаковые найденные нормы (до 6).");
     report.AppendLine();
-    report.AppendLine("| Модель | Статус верный | Нужная норма в найденных | Нужная норма в ответе | Отказ без основания | Отказ, но со ссылками | Ответ не на языке вопроса | Время, с (сред.) |");
-    report.AppendLine("|---|---|---|---|---|---|---|---|");
+    report.AppendLine("| Модель | Статус верный | Нужная норма в найденных | Нужная норма в ответе | Отказ без основания | Отказ, но со ссылками | Переспрошено (язык) | Ответ не на языке вопроса | Время, с (сред.) |");
+    report.AppendLine("|---|---|---|---|---|---|---|---|---|");
 
     var citationsTable = new StringBuilder();
     citationsTable.AppendLine("| Модель | Ссылок | Из найденных | Упомянута в найденных | Не из найденных | Выдуманных | Закона нет в базе | Без закона |");
@@ -179,13 +264,17 @@ async Task ScoreAsync()
                 RefusedWithCitations: refused && result.Citations.Any(c => c.Kind != CitationKind.NoLaw),
                 Seconds: meta?.Seconds ?? 0,
                 result.Citations,
-                AnswerLang: GuessLanguage(text));
+                AnswerLang: AnswerLanguage.DetectAnswer(text),
+                FirstLang: File.Exists(Path.Combine(answersRoot, modelDir, $"{p.Id}.first.txt"))
+                    ? AnswerLanguage.DetectAnswer(await File.ReadAllTextAsync(Path.Combine(answersRoot, modelDir, $"{p.Id}.first.txt"))) ?? "?"
+                    : null);
             rows.Add(row);
 
             answers.AppendLine($"## {p.Id} ({p.Lang}) — {p.Question}");
             answers.AppendLine();
             answers.AppendLine($"Найдено: {string.Join(", ", p.Norms.Select(n => n.Citation))}. Ожидается: {(p.ExpectNoBasis ? "отказ" : string.Join(", ", p.Expected))}.");
             answers.AppendLine($"Программа: статус {result.Status}{(statusOk ? "" : " ✗")}" +
+                (row.FirstLang is not null ? $", переспрошено: первый ответ был на {row.FirstLang}" : "") +
                 (row.WrongLanguage ? $", язык ответа {row.AnswerLang} вместо {p.Lang} ✗" : "") + ". Ссылки: " +
                 (result.Citations.Count == 0 ? "нет" : string.Join(", ", result.Citations.Select(c => c.Text + Mark(c.Kind)))) + ".");
             if (reviews.TryGetValue((p.Id, modelDir), out var review))
@@ -205,6 +294,7 @@ async Task ScoreAsync()
         report.AppendLine($"| {modelDir} | {rows.Count(r => r.StatusOk)} из {rows.Count} | " +
             $"{answerable.Count(r => r.ExpectedInContext)} из {answerable.Count} | {answerable.Count(r => r.ExpectedCited)} из {answerable.Count} | " +
             $"{noBasis.Count(r => r.StatusOk)} из {noBasis.Count} | {rows.Count(r => r.RefusedWithCitations)} | " +
+            $"{rows.Count(r => r.FirstLang is not null)}{(rows.Any(r => r.FirstLang is not null) ? $" ({string.Join(", ", rows.Where(r => r.FirstLang is not null).Select(r => $"{r.Prompt.Id}: {r.FirstLang}"))})" : "")} | " +
             $"{rows.Count(r => r.WrongLanguage)}{(rows.Any(r => r.WrongLanguage) ? $" ({string.Join(", ", rows.Where(r => r.WrongLanguage).Select(r => $"{r.Prompt.Id}: {r.AnswerLang}"))})" : "")} | " +
             $"{(rows.Count == 0 ? 0 : rows.Average(r => r.Seconds)):F0} |");
         citationsTable.AppendLine($"| {modelDir} | {all.Count} | {Count(CitationKind.Shown)} | {Count(CitationKind.MentionedInShown)} | " +
@@ -255,6 +345,13 @@ async Task ScoreAsync()
         report.AppendLine($"| {p.Id} | {p.Lang} | {p.Question} | {string.Join(", ", p.Expected)} | {(place < 0 ? "нет" : $"{place + 1}-е")} | {string.Join(" | ", cells)} |");
     }
 
+    // Проверка определителя языка вопроса (по нему консультация решает, переспрашивать ли модель)
+    var questionLang = prompts.Select(p => (p.Id, p.Lang, Detected: AnswerLanguage.DetectQuestion(p.Question))).ToList();
+    var langMisses = questionLang.Where(q => q.Detected != q.Lang).ToList();
+    report.AppendLine();
+    report.AppendLine($"Язык вопроса определён верно: {questionLang.Count - langMisses.Count} из {questionLang.Count}" +
+        (langMisses.Count == 0 ? "." : $"; ошибки: {string.Join(", ", langMisses.Select(q => $"{q.Id} → {q.Detected ?? "не определён"}"))}."));
+
     if (reviews.Count > 0)
     {
         var verdicts = new[] { "correct", "partial", "wrong", "refusal-ok", "refusal-wrong" };
@@ -292,31 +389,6 @@ async Task ScoreAsync()
     report.Append(details);
     await File.WriteAllTextAsync(Path.Combine(dir, "report.md"), report.ToString());
     Console.WriteLine(report.ToString());
-}
-
-// Грубое определение языка ответа (правило 3: отвечать на языке вопроса). Немецкие цитаты в кавычках и скобках
-// не считаются; кириллица — по буквам, латиница — по частым служебным словам. null — не удалось определить.
-static string? GuessLanguage(string text)
-{
-    var body = System.Text.RegularExpressions.Regex.Replace(text, @"„[^“”""]*[“”""]|""[^""]*""|«[^»]*»|\([^)]*\)|^STATUS:.*$|^Normen:.*$", " ",
-        System.Text.RegularExpressions.RegexOptions.Multiline);
-    var cyrillic = body.Count(c => c is >= 'а' and <= 'я' or >= 'А' and <= 'Я' or 'і' or 'ї' or 'є' or 'ґ' or 'ё');
-    if (cyrillic > 30)
-    {
-        var uk = body.Count(c => c is 'і' or 'ї' or 'є' or 'ґ' or 'І' or 'Ї' or 'Є');
-        var ru = body.Count(c => c is 'ы' or 'э' or 'ъ' or 'ё' or 'Ы' or 'Э');
-        return uk > ru ? "uk" : "ru";
-    }
-    var words = System.Text.RegularExpressions.Regex.Matches(body.ToLowerInvariant(), @"\p{L}+").Select(m => m.Value).ToList();
-    string[] de = ["der", "die", "das", "und", "ist", "nicht", "nach", "wenn", "mit", "eine", "ein", "zu", "den", "des", "auf", "für", "sich", "oder", "werden"];
-    string[] en = ["the", "and", "is", "of", "to", "a", "if", "not", "in", "for", "be", "under", "this", "with", "are", "or"];
-    string[] tr = ["ve", "bir", "bu", "için", "ile", "olarak", "veya", "göre", "değil", "olan", "ise", "da", "de", "kadar", "en"];
-    var scores = new Dictionary<string, int>
-    {
-        ["de"] = words.Count(de.Contains), ["en"] = words.Count(en.Contains), ["tr"] = words.Count(tr.Contains),
-    };
-    var best = scores.MaxBy(kv => kv.Value);
-    return best.Value >= 5 ? best.Key : null;
 }
 
 static string StatusText(ConsultationStatus status) => status switch
@@ -363,20 +435,13 @@ async Task ImportClaudeAsync(string rawName)
     Directory.CreateDirectory(outDir);
     foreach (var file in Directory.GetFiles(raw, "*.json"))
     {
-        using var doc = JsonDocument.Parse(await File.ReadAllTextAsync(file));
-        var root = doc.RootElement;
         var id = Path.GetFileNameWithoutExtension(file);
-        var text = root.GetProperty("result").GetString() ?? "";
-        var usage = root.GetProperty("usage");
-        int Int(string name) => usage.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number ? v.GetInt32() : 0;
-        var input = Int("input_tokens") + Int("cache_creation_input_tokens") + Int("cache_read_input_tokens");
-        var seconds = root.TryGetProperty("duration_ms", out var d) ? Math.Round(d.GetDouble() / 1000, 1) : 0;
-        var stop = root.TryGetProperty("stop_reason", out var s) ? s.GetString() : null;
-        await File.WriteAllTextAsync(Path.Combine(outDir, $"{id}.txt"), text);
-        await File.WriteAllTextAsync(Path.Combine(outDir, $"{id}.meta.json"),
-            JsonSerializer.Serialize(new Meta(input, Int("output_tokens"), seconds, stop), json));
+        if (File.Exists(Path.Combine(outDir, $"{id}.first.txt"))) continue;   // уже заменён ответом после переспроса
+        var reply = ReadClaudeJson(await File.ReadAllTextAsync(file));
+        await File.WriteAllTextAsync(Path.Combine(outDir, $"{id}.txt"), reply.Text);
+        await WriteMetaAsync(outDir, id, reply);
     }
-    Console.WriteLine($"Импортировано: {Directory.GetFiles(outDir, "*.txt").Length}");
+    Console.WriteLine($"Импортировано: {Directory.GetFiles(outDir, "*.txt").Count(f => !f.EndsWith(".first.txt"))}");
 }
 
 List<Prompt> LoadPrompts() =>
@@ -396,7 +461,7 @@ record Review(string Id, string Model, string Verdict, string Comment);
 record Meta(int? InputTokens, int? OutputTokens, double Seconds, string? StopReason);
 
 record Row(Prompt Prompt, ConsultationStatus Status, bool StatusOk, bool ExpectedInContext, bool ExpectedCited, bool RefusedWithCitations,
-    double Seconds, IReadOnlyList<CheckedCitation> All, string? AnswerLang)
+    double Seconds, IReadOnlyList<CheckedCitation> All, string? AnswerLang, string? FirstLang)
 {
     public bool WrongLanguage => AnswerLang is not null && AnswerLang != Prompt.Lang;
 }

@@ -22,11 +22,24 @@ public sealed class ConsultationOptions
     /// <summary>Сколько норм из поиска показывать модели.</summary>
     public int ContextNorms { get; set; } = 6;
 
-    /// <summary>Длинные нормы обрезаются: таблицы и приложения иначе займут весь контекст.</summary>
-    public int MaxCharsPerNorm { get; set; } = 4000;
+    /// <summary>
+    /// Предел текста одной нормы: таблицы и приложения иначе займут весь контекст. 12 000 знаков — целиком
+    /// 99 % норм (при 4000 в пробе обрезались нужные § 1 KSchG, § 10 StAG, § 29, § 30 AufenthG).
+    /// </summary>
+    public int MaxCharsPerNorm { get; set; } = 12000;
+
+    /// <summary>
+    /// Предел текста всех норм вместе (~14 тыс. токенов немецкого текста). Если нормы длиннее, самые длинные
+    /// укорачиваются поровну, короткие остаются целыми. Должен помещаться в <see cref="ContextTokens"/>
+    /// вместе с инструкциями и ответом.
+    /// </summary>
+    public int MaxCharsTotal { get; set; } = 45000;
 
     /// <summary>Размер контекста модели в Ollama (num_ctx): инструкции + нормы + вопрос + ответ.</summary>
-    public int ContextTokens { get; set; } = 16384;
+    public int ContextTokens { get; set; } = 24576;
+
+    /// <summary>Ответ не на языке вопроса — один повторный запрос с напоминанием (решение C5).</summary>
+    public bool RetryWrongLanguage { get; set; } = true;
 
     public int MaxAnswerTokens { get; set; } = 2000;
 
