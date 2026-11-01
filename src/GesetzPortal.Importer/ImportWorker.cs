@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using GesetzPortal.Infrastructure.Gii;
+using GesetzPortal.Infrastructure.Glossary;
 using GesetzPortal.Infrastructure.Import;
 using GesetzPortal.Infrastructure.Persistence;
 using GesetzPortal.Infrastructure.Search;
@@ -51,6 +52,10 @@ public sealed class ImportWorker(
 
     private async Task RunOnceAsync(ImportOptions o, CancellationToken ct)
     {
+        // Словарь синонимов (Q14) — из файла в базу при каждом прогоне: файл короткий, это секунды
+        await SyncGlossaryAsync(ct);
+        if (o.GlossaryOnly) return;
+
         var stopwatch = Stopwatch.StartNew();
         var slugs = await SelectLawsAsync(o, ct);
         logger.LogInformation("Импорт начат: режим {Mode}, законов {Count}{Reparse}", o.Mode, slugs.Count,
@@ -143,6 +148,24 @@ public sealed class ImportWorker(
             .Where(s => s.Length > 0)
             .Distinct()
             .ToList();
+    }
+
+    private async Task SyncGlossaryAsync(CancellationToken ct)
+    {
+        try
+        {
+            using var scope = scopes.CreateScope();
+            var result = await scope.ServiceProvider.GetRequiredService<GlossarySync>()
+                .SyncAsync(GlossarySync.LoadEmbedded(), ct);
+            logger.LogInformation("Словарь синонимов: терминов {Terms}, слов {Aliases}, норм-якорей {Norms}",
+                result.Terms, result.Aliases, result.Norms);
+            if (result.MissingNorms.Count > 0)
+                logger.LogWarning("Нормы словаря не найдены в базе: {Missing}", string.Join(", ", result.MissingNorms));
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogError(ex, "Ошибка переноса словаря синонимов в базу");
+        }
     }
 
     private async Task<bool> CanConnectAsync(CancellationToken ct)

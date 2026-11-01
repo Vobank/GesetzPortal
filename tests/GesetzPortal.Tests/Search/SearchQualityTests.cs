@@ -58,7 +58,11 @@ public class SearchQualityTests(ITestOutputHelper output)
             .Options);
         var options = new EmbeddingOptions();
         var client = new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(options), options);
-        return (db, new LawSearch(db, client, options, NullLogger<LawSearch>.Instance));
+        var searchOptions = new SearchOptions
+        {
+            UseSynonyms = Environment.GetEnvironmentVariable("GESETZPORTAL_SYNONYMS") is not ("0" or "false"),
+        };
+        return (db, new LawSearch(db, client, options, searchOptions, new SynonymDictionary(), NullLogger<LawSearch>.Instance));
     }
 
     [SearchQualityFact]

@@ -25,6 +25,12 @@ public sealed class LegalTerm
     public Norm? PrimaryNorm { get; set; }
 
     public List<LegalTermTranslation> Translations { get; } = [];
+
+    /// <summary>Разговорные, устаревшие и иноязычные слова для этого термина (словарь синонимов, Q14).</summary>
+    public List<LegalTermAlias> Aliases { get; } = [];
+
+    /// <summary>Нормы, которые поиск добавляет, когда в вопросе встретилось слово из <see cref="Aliases"/>.</summary>
+    public List<LegalTermNorm> Norms { get; } = [];
 }
 
 /// <summary>Перевод термина на один язык сайта.</summary>

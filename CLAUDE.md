@@ -57,11 +57,12 @@ src/GesetzPortal.Web             сайт (Blazor, static SSR). Есть: чте
                                  План: поиск, консультация, обучение, юр. страницы
 src/GesetzPortal.Core            доменная модель без внешних зависимостей
   Laws/                          Law, StructureNode, Norm, NormVersion, Subsection, CrossReference, Citation
-  Glossary/                      LegalTerm, LegalTermTranslation
+  Glossary/                      LegalTerm, LegalTermTranslation, LegalTermAlias, LegalTermNorm (словарь синонимов)
   Localization/                  SupportedLanguages (12 языков)
 src/GesetzPortal.Infrastructure  БД и внешние источники
   Persistence/                   GesetzPortalDbContext, Configurations/, Migrations/
-  Search/                        LawSearch (гибридный поиск), EmbeddingIndexer, OllamaEmbeddingClient, SubsectionEmbedding
+  Search/                        LawSearch (гибридный поиск), Synonyms (словарь синонимов, S7), EmbeddingIndexer, OllamaEmbeddingClient
+  Glossary/                      synonyms.json (словарь синонимов, переносится в базу импортёром), GlossarySync
   Gii/                           разбор XML gesetze-im-internet.de, разбор ссылок, справочник законов
   Import/                        LawImporter (запись в БД, редакции), ReferenceResolver
   Reading/                       LawReader (данные для страниц), ReferenceLinker (ссылки в HTML)
@@ -85,6 +86,7 @@ powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1 -Name <ИмяМигр�
 powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1                       # только применить
 dotnet run --project src\GesetzPortal.Importer                                  # импорт ядра (17 законов)
 dotnet run --project src\GesetzPortal.Importer -- --Import:ForceReparse=true    # переразобрать всё
+dotnet run --project src\GesetzPortal.Importer -- --Import:GlossaryOnly=true --Import:ExitAfterRun=true   # только словарь синонимов в базу
 dotnet run --project src\GesetzPortal.Web                                       # сайт: http://localhost:5161
 ```
 Миграции: проект Infrastructure, стартовый Web, папка `Persistence/Migrations` (делает `db-migrate.ps1`).
@@ -115,5 +117,5 @@ dotnet run --project src\GesetzPortal.Web                                       
 выбором модели и проба gemma4:12b / Claude Opus 5.5 / Claude Sonnet 5.5 — `docs/eval/` (оценки программы и
 Claude Code — раздельно, C4); нормы до 12 000 знаков (C6), переспрос при чужом языке (C5) — повтор пробы
 `docs/eval/consultation-2026-11-01-v2/`; локальные gemma4:12b и gpt-oss:20b не подходят (C7),
-Qwen 27b отложена до своего сервера. Сейчас — словарь синонимов (Q14). Ждём 15–20 вопросов владельца. К шагам 7–8 не переходить без
+Qwen 27b отложена до своего сервера. Словарь синонимов сделан (S7, все записи «не проверено»). Ждём 15–20 вопросов владельца. К шагам 7–8 не переходить без
 указания владельца. Платный API — только с согласия (правило выше). Подробно — `docs/roadmap.md`.

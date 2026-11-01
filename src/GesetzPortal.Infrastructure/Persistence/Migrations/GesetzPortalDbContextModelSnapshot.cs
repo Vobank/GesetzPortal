@@ -63,6 +63,70 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                     b.ToTable("LegalTerms");
                 });
 
+            modelBuilder.Entity("GesetzPortal.Core.Glossary.LegalTermAlias", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("IsReviewed")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("LanguageCode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<int>("LegalTermId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LegalTermId");
+
+                    b.HasIndex("Text", "LanguageCode")
+                        .IsUnique();
+
+                    b.ToTable("LegalTermAliases");
+                });
+
+            modelBuilder.Entity("GesetzPortal.Core.Glossary.LegalTermNorm", b =>
+                {
+                    b.Property<int>("LegalTermId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("NormId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("integer");
+
+                    b.HasKey("LegalTermId", "NormId");
+
+                    b.HasIndex("NormId");
+
+                    b.ToTable("LegalTermNorms");
+                });
+
             modelBuilder.Entity("GesetzPortal.Core.Glossary.LegalTermTranslation", b =>
                 {
                     b.Property<int>("Id")
@@ -466,6 +530,36 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                     b.Navigation("PrimaryNorm");
                 });
 
+            modelBuilder.Entity("GesetzPortal.Core.Glossary.LegalTermAlias", b =>
+                {
+                    b.HasOne("GesetzPortal.Core.Glossary.LegalTerm", "LegalTerm")
+                        .WithMany("Aliases")
+                        .HasForeignKey("LegalTermId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("LegalTerm");
+                });
+
+            modelBuilder.Entity("GesetzPortal.Core.Glossary.LegalTermNorm", b =>
+                {
+                    b.HasOne("GesetzPortal.Core.Glossary.LegalTerm", "LegalTerm")
+                        .WithMany("Norms")
+                        .HasForeignKey("LegalTermId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GesetzPortal.Core.Laws.Norm", "Norm")
+                        .WithMany()
+                        .HasForeignKey("NormId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("LegalTerm");
+
+                    b.Navigation("Norm");
+                });
+
             modelBuilder.Entity("GesetzPortal.Core.Glossary.LegalTermTranslation", b =>
                 {
                     b.HasOne("GesetzPortal.Core.Glossary.LegalTerm", "LegalTerm")
@@ -566,6 +660,10 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("GesetzPortal.Core.Glossary.LegalTerm", b =>
                 {
+                    b.Navigation("Aliases");
+
+                    b.Navigation("Norms");
+
                     b.Navigation("Translations");
                 });
 

@@ -46,8 +46,10 @@ await using var db = new GesetzPortalDbContext(new DbContextOptionsBuilder<Geset
     .Options);
 
 var embeddingOptions = new EmbeddingOptions();
+// Словарь синонимов: GESETZPORTAL_SYNONYMS=0 — выключен (замер «до и после», Q14)
+var searchOptions = new SearchOptions { UseSynonyms = Environment.GetEnvironmentVariable("GESETZPORTAL_SYNONYMS") is not ("0" or "false") };
 var search = new LawSearch(db, new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions),
-    embeddingOptions, NullLogger<LawSearch>.Instance);
+    embeddingOptions, searchOptions, new SynonymDictionary(), NullLogger<LawSearch>.Instance);
 
 switch (args[0])
 {
@@ -66,6 +68,9 @@ switch (args[0])
     case "retry-language":
         await RetryLanguageAsync(args[2], args.Length > 4 ? args[3] : null, args.Length > 4 ? args[4] : null,
             args.Length > 5 ? args[5] : "false", args.Length > 6 ? int.Parse(args[6]) : 2000);
+        return 0;
+    case "synonym-eval":
+        await SynonymEvalAsync(args.Skip(2).ToList());
         return 0;
     case "lang-audit":
         LangAudit();
@@ -448,6 +453,43 @@ async Task ImportClaudeAsync(string rawName)
         await WriteMetaAsync(outDir, id, reply);
     }
     Console.WriteLine($"Импортировано: {Directory.GetFiles(outDir, "*.txt").Count(f => !f.EndsWith(".first.txt"))}");
+}
+
+// Поиск со словарём синонимов и без (Q14): нужная норма в первых пяти и среди норм консультации
+// (первые 6 найденных + нормы словаря). Отчёт — synonyms.md в папке.
+async Task SynonymEvalAsync(IReadOnlyList<string> questionFiles)
+{
+    var questions = questionFiles.SelectMany(f => JsonSerializer.Deserialize<List<QuestionItem>>(File.ReadAllText(f), json)!)
+        .Where(q => !q.ExpectNoBasis).ToList();
+    var client = new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions);
+    var off = new LawSearch(db, client, embeddingOptions, new SearchOptions { UseSynonyms = false }, new SynonymDictionary(), NullLogger<LawSearch>.Instance);
+    var on = new LawSearch(db, client, embeddingOptions, new SearchOptions { UseSynonyms = true }, new SynonymDictionary(), NullLogger<LawSearch>.Instance);
+    const int contextNorms = 6;
+
+    var sb = new StringBuilder();
+    sb.AppendLine("| № | Язык | Вопрос | Нужная норма | Слова словаря | В первых 5: без / со словарём | Среди норм консультации: без / со словарём |");
+    sb.AppendLine("|---|---|---|---|---|---|---|");
+    int top5Off = 0, top5On = 0, ctxOff = 0, ctxOn = 0, matched = 0;
+    foreach (var q in questions)
+    {
+        var a = await off.SearchAsync(q.Question, contextNorms * 2, CancellationToken.None);
+        var b = await on.SearchAsync(q.Question, contextNorms * 2, CancellationToken.None);
+        bool Has(IEnumerable<SearchHit> hits) => hits.Any(h => q.Expected.Contains($"{h.LawSlug}/{h.Segment}"));
+        var t5a = Has(a.Hits.Where(h => !h.BySynonym).Take(5));
+        var t5b = Has(b.Hits.Where(h => !h.BySynonym).Take(5));
+        var ca = Has(a.Hits.Where(h => !h.BySynonym).Take(contextNorms));
+        var cb = Has(b.Hits.Where(h => !h.BySynonym).Take(contextNorms).Concat(b.Hits.Where(h => h.BySynonym)));
+        top5Off += t5a ? 1 : 0; top5On += t5b ? 1 : 0; ctxOff += ca ? 1 : 0; ctxOn += cb ? 1 : 0;
+        if (b.Terms.Count > 0) matched++;
+        var terms = b.Terms.Count == 0 ? "—" : string.Join("; ", b.Terms.Select(t => $"«{t.Matched}» → {t.Term}"));
+        string Mark(bool x) => x ? "да" : "нет";
+        sb.AppendLine($"| {q.Id} | {q.Lang} | {q.Question} | {string.Join(", ", q.Expected)} | {terms} | {Mark(t5a)} / {Mark(t5b)} | {Mark(ca)} / {Mark(cb)}{(cb && !ca ? " ✓" : "")} |");
+    }
+    var head = $"Вопросов: {questions.Count}; слова словаря найдены в {matched}. Нужная норма в первых 5: без словаря {top5Off}, со словарём {top5On}. " +
+        $"Среди норм консультации (первые {contextNorms} найденных + нормы словаря): без словаря {ctxOff}, со словарём {ctxOn}.";
+    await File.WriteAllTextAsync(Path.Combine(dir, "synonyms.md"), head + Environment.NewLine + Environment.NewLine + sb);
+    Console.WriteLine(head);
+    Console.WriteLine(sb.ToString());
 }
 
 // Все ответы папки (и первые попытки до переспроса), которые определитель считает не на языке вопроса

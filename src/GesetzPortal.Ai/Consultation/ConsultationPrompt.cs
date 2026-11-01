@@ -6,6 +6,9 @@ namespace GesetzPortal.Ai.Consultation;
 /// <summary>Норма, показанная модели: найдена поиском, текст действующей редакции.</summary>
 public sealed record ContextNorm(int NormId, string LawSlug, string Segment, string Citation, string? Title, string LawTitle, string Text);
 
+/// <summary>Слово вопроса из словаря синонимов (Q14): как его называет закон.</summary>
+public sealed record ContextTerm(string Word, string LegalTerm, string? Note);
+
 public enum ConsultationStatus
 {
     /// <summary>Модель не начала ответ строкой STATUS.</summary>
@@ -48,7 +51,7 @@ public static partial class ConsultationPrompt
            "Normen:" with the cited provisions. At most about 350 words.
         """;
 
-    public static string BuildUser(string question, IReadOnlyList<ContextNorm> norms)
+    public static string BuildUser(string question, IReadOnlyList<ContextNorm> norms, IReadOnlyList<ContextTerm>? terms = null)
     {
         var sb = new StringBuilder();
         sb.AppendLine("<norms>");
@@ -62,6 +65,16 @@ public static partial class ConsultationPrompt
         }
         sb.AppendLine("</norms>");
         sb.AppendLine();
+        if (terms is { Count: > 0 })
+        {
+            // Только когда в вопросе есть слово словаря: остальные запросы не меняются
+            sb.AppendLine("<terms>");
+            sb.AppendLine("Words in the question that the law names differently (website glossary, not a legal provision; do not cite it):");
+            foreach (var t in terms)
+                sb.AppendLine($"- \"{t.Word}\" → {t.LegalTerm}{(t.Note is null ? "" : $". {t.Note}")}");
+            sb.AppendLine("</terms>");
+            sb.AppendLine();
+        }
         sb.AppendLine("<question>");
         sb.AppendLine(question.Trim());
         sb.AppendLine("</question>");

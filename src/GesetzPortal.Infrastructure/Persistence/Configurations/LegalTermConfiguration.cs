@@ -40,3 +40,40 @@ internal sealed class LegalTermTranslationConfiguration : IEntityTypeConfigurati
         b.HasIndex(x => x.LanguageCode);
     }
 }
+
+internal sealed class LegalTermAliasConfiguration : IEntityTypeConfiguration<LegalTermAlias>
+{
+    public void Configure(EntityTypeBuilder<LegalTermAlias> b)
+    {
+        b.Property(x => x.Text).HasMaxLength(200);
+        b.Property(x => x.LanguageCode).HasMaxLength(10);
+        b.Property(x => x.Kind).HasConversion<string>().HasMaxLength(20);
+        b.Property(x => x.Note).HasMaxLength(1000);
+
+        b.HasOne(x => x.LegalTerm)
+            .WithMany(x => x.Aliases)
+            .HasForeignKey(x => x.LegalTermId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        // Одно и то же слово на одном языке — у одного термина
+        b.HasIndex(x => new { x.Text, x.LanguageCode }).IsUnique();
+    }
+}
+
+internal sealed class LegalTermNormConfiguration : IEntityTypeConfiguration<LegalTermNorm>
+{
+    public void Configure(EntityTypeBuilder<LegalTermNorm> b)
+    {
+        b.HasKey(x => new { x.LegalTermId, x.NormId });
+
+        b.HasOne(x => x.LegalTerm)
+            .WithMany(x => x.Norms)
+            .HasForeignKey(x => x.LegalTermId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        b.HasOne(x => x.Norm)
+            .WithMany()
+            .HasForeignKey(x => x.NormId)
+            .OnDelete(DeleteBehavior.Cascade);
+    }
+}

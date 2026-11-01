@@ -21,7 +21,8 @@ public sealed record SearchHit(
     bool ByText,
     bool ByMeaning,
     bool ByCitation,
-    int NormId)
+    int NormId,
+    bool BySynonym = false)
 {
     public Citation Citation => new(LawAbbreviation, Designation);
 }
@@ -37,7 +38,12 @@ public enum SearchSources
 }
 
 /// <param name="MeaningUsed">Смысловой поиск сработал (Ollama доступна).</param>
-public sealed record SearchResult(string Query, IReadOnlyList<SearchHit> Hits, bool MeaningUsed);
+/// <param name="Synonyms">Слова словаря синонимов, найденные в запросе (их нормы — в конце <paramref name="Hits"/>).</param>
+public sealed record SearchResult(string Query, IReadOnlyList<SearchHit> Hits, bool MeaningUsed,
+    IReadOnlyList<SynonymMatch>? Synonyms = null)
+{
+    public IReadOnlyList<SynonymMatch> Terms => Synonyms ?? [];
+}
 
 /// <summary>
 /// Гибридный поиск по действующим редакциям (решение S2):
@@ -47,11 +53,15 @@ public sealed record SearchResult(string Query, IReadOnlyList<SearchHit> Hits, b
 /// <item>прямая ссылка в запросе ("§ 573 BGB") — эта норма первой.</item>
 /// </list>
 /// Списки сводятся к нормам и объединяются методом RRF: 1 / (60 + место) из каждого списка.
+/// Если включён словарь синонимов (Q14), нормы найденных в запросе слов словаря добавляются
+/// после результатов поиска — не больше <see cref="SearchOptions.MaxSynonymNorms"/>, не вытесняя найденное.
 /// </summary>
 public sealed class LawSearch(
     GesetzPortalDbContext db,
     IEmbeddingClient embeddings,
     EmbeddingOptions options,
+    SearchOptions searchOptions,
+    SynonymDictionary synonyms,
     ILogger<LawSearch> logger)
 {
     /// <summary>Сколько абзацев брать из каждого списка до объединения.</summary>
@@ -136,6 +146,16 @@ public sealed class LawSearch(
         }
 
         var top = scores.OrderByDescending(s => s.Value.Score).Take(limit).ToList();
+
+        // Словарь синонимов: нормы терминов добавляются после найденного, найденное не вытесняется
+        var matches = searchOptions.UseSynonyms
+            ? SynonymMatcher.Match(query, await synonyms.GetAsync(db, ct))
+            : [];
+        var foundIds = top.Select(t => t.Key).ToHashSet();
+        var synonymIds = matches.SelectMany(m => m.NormIds).Distinct()
+            .Where(id => !foundIds.Contains(id)).Take(searchOptions.MaxSynonymNorms).ToList();
+        foreach (var id in synonymIds) top.Add(new(id, new Candidate { BySynonym = true }));
+
         var normIds = top.Select(t => t.Key).ToList();
         var norms = await db.Norms.AsNoTracking()
             .Where(n => normIds.Contains(n.Id))
@@ -176,10 +196,10 @@ public sealed class LawSearch(
                 n.Number ?? n.SourceId,
                 subsectionNumber,
                 snippet,
-                c.ByText, c.ByMeaning, c.ByCitation, normId));
+                c.ByText, c.ByMeaning, c.ByCitation, normId, c.BySynonym));
         }
 
-        return new SearchResult(query, hits, meaningUsed);
+        return new SearchResult(query, hits, meaningUsed, matches);
     }
 
     // ---------- По словам ----------
@@ -343,6 +363,7 @@ public sealed class LawSearch(
         public bool ByText;
         public bool ByMeaning;
         public bool ByCitation;
+        public bool BySynonym;
         public long? SubsectionId;
         public string? Headline;
     }

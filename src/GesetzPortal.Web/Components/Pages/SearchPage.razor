@@ -27,6 +27,31 @@
             <p class="note">@T["SearchMeaningOff"]</p>
         }
 
+        @if (result.Terms.Count > 0)
+        {
+            @* Словарь синонимов (Q14): как называет закон слово из запроса *@
+            <div class="search-terms">
+                @foreach (var term in result.Terms)
+                {
+                    <p>
+                        @T["SearchSynonym", term.Matched, term.Term]
+                        @foreach (var hit in result.Hits.Where(h => term.NormIds.Contains(h.NormId)))
+                        {
+                            @(" ")<a href="@Citation.UrlFor(Lang, hit.LawSlug, hit.Segment, null)" lang="de">@hit.Citation</a>
+                        }
+                        @if (term.Note is { } note)
+                        {
+                            <span lang="de">@(" " + note)</span>
+                        }
+                    </p>
+                }
+                @if (result.Terms.Any(t => !t.IsReviewed))
+                {
+                    <p class="note">@T["SearchSynonymUnreviewed"]</p>
+                }
+            </div>
+        }
+
         @if (result.Hits.Count == 0)
         {
             <p>@T["SearchNoResults"]</p>
@@ -45,7 +70,10 @@
                                 <span class="search-results__title">@title</span>
                             }
                         </a>
-                        <p class="search-results__law" lang="de">@hit.LawTitle</p>
+                        <p class="search-results__law"><span lang="de">@hit.LawTitle</span>@if (hit.BySynonym)
+                            {
+                                <span class="search-results__source"> · @T["SearchFromDictionary"]</span>
+                            }</p>
                         <p class="search-results__snippet" lang="de">@((MarkupString)hit.SnippetHtml)</p>
                     </li>
                 }

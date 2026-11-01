@@ -9,6 +9,11 @@
     <PackageReference Include="Pgvector.EntityFrameworkCore" Version="0.3.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Словарь синонимов (Q14): переносится в базу импортёром -->
+    <EmbeddedResource Include="Glossary\synonyms.json" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>

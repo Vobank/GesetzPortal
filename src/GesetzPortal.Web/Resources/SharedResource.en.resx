@@ -56,4 +56,7 @@
   <data name="LastChecked" xml:space="preserve"><value>Last checked against gesetze-im-internet.de</value></data>
   <data name="StatusNote" xml:space="preserve"><value>The date shows when we last compared the text with the official source – not since when a provision applies.</value></data>
   <data name="CloseHint" xml:space="preserve"><value>Close</value></data>
+  <data name="SearchSynonym" xml:space="preserve"><value>“{0}” is called in the law: {1}.</value></data>
+  <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Note from the site glossary, not yet checked by a lawyer.</value></data>
+  <data name="SearchFromDictionary" xml:space="preserve"><value>from the glossary</value></data>
 </root>

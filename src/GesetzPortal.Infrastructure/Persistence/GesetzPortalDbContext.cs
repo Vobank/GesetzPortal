@@ -16,6 +16,8 @@ public sealed class GesetzPortalDbContext(DbContextOptions<GesetzPortalDbContext
 
     public DbSet<LegalTerm> LegalTerms => Set<LegalTerm>();
     public DbSet<LegalTermTranslation> LegalTermTranslations => Set<LegalTermTranslation>();
+    public DbSet<LegalTermAlias> LegalTermAliases => Set<LegalTermAlias>();
+    public DbSet<LegalTermNorm> LegalTermNorms => Set<LegalTermNorm>();
 
     public DbSet<SubsectionEmbedding> SubsectionEmbeddings => Set<SubsectionEmbedding>();
 

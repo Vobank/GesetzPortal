@@ -56,4 +56,7 @@
   <data name="LastChecked" xml:space="preserve"><value>Последняя сверка с gesetze-im-internet.de</value></data>
   <data name="StatusNote" xml:space="preserve"><value>Дата показывает, когда мы последний раз сверяли текст с официальным источником, — а не с какого момента действует норма.</value></data>
   <data name="CloseHint" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="SearchSynonym" xml:space="preserve"><value>«{0}» в законе называется: {1}.</value></data>
+  <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Подсказка из словаря сайта, ещё не проверена юристом.</value></data>
+  <data name="SearchFromDictionary" xml:space="preserve"><value>из словаря</value></data>
 </root>

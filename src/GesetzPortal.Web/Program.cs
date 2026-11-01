@@ -16,7 +16,8 @@ builder.Services.AddRazorComponents()
 // База данных (PostgreSQL + pgvector) и чтение законов
 builder.Services.AddInfrastructure(builder.Configuration.GetConnectionString("Default"));
 builder.Services.AddLawReading();
-builder.Services.AddLawSearch(builder.Configuration.GetSection(EmbeddingOptions.Section).Get<EmbeddingOptions>());
+builder.Services.AddLawSearch(builder.Configuration.GetSection(EmbeddingOptions.Section).Get<EmbeddingOptions>(),
+    builder.Configuration.GetSection(SearchOptions.Section).Get<SearchOptions>());
 
 // HTML без лишних сущностей: кириллица и умляуты выводятся как есть (страницы на ~30 % меньше)
 builder.Services.AddWebEncoders(options => options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));

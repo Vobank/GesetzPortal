@@ -32,6 +32,12 @@ public sealed class ImportOptions
     /// </summary>
     public bool ForceReparse { get; set; }
 
+    /// <summary>
+    /// Только перенести словарь синонимов (Glossary/synonyms.json) в базу, законы не загружать:
+    /// dotnet run --project src\GesetzPortal.Importer -- --Import:GlossaryOnly=true
+    /// </summary>
+    public bool GlossaryOnly { get; set; }
+
     /// <summary>Время ежедневного обновления по Берлину.</summary>
     public TimeSpan DailyAt { get; set; } = new(4, 0, 0);
 

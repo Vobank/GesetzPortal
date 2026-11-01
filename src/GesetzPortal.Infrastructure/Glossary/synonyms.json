@@ -1,0 +1,608 @@
+// Словарь синонимов (решение Q14): разговорные, устаревшие и иноязычные слова → официальный термин и нормы.
+// Все записи составлены Claude Code 01.11.2026 и НЕ ПРОВЕРЕНЫ юристом ("reviewed": false).
+// Нормы — «закон/номер» по адресам сайта (bgb/536, sgb-ii/19); поиск добавляет первые из них к найденному,
+// не вытесняя результаты. Пояснение (note) видит модель консультации и посетитель на странице поиска.
+// kind: Colloquial — разговорное; Outdated — прежнее название; Abbreviation — сокращение;
+//       Translation — как пишут на другом языке; Broader — официальное слово, которым называют больше, чем оно значит.
+[
+  // ---------- Грундзихерунг (SGB II) ----------
+  {
+    "term": "Grundsicherungsgeld",
+    "norms": ["sgb-ii/19", "sgb-ii/7", "sgb-ii/9"],
+    "aliases": [
+      { "text": "Bürgergeld", "lang": "de", "kind": "Outdated", "note": "Frühere Bezeichnung. Im geltenden SGB II heißt die Leistung „Grundsicherungsgeld“ (§ 19 SGB II); wer sie erhält, regelt § 7 SGB II." },
+      { "text": "Hartz IV", "lang": "de", "kind": "Outdated", "note": "Umgangssprachlich für die frühere Grundsicherung für Arbeitsuchende. Heute: Grundsicherungsgeld nach dem SGB II (§§ 7, 19 SGB II)." },
+      { "text": "Hartz 4", "lang": "de", "kind": "Outdated", "note": "Umgangssprachlich für die frühere Grundsicherung für Arbeitsuchende. Heute: Grundsicherungsgeld nach dem SGB II (§§ 7, 19 SGB II)." },
+      { "text": "Arbeitslosengeld II", "lang": "de", "kind": "Outdated", "note": "Frühere Bezeichnung. Heute: Grundsicherungsgeld nach dem SGB II (§ 19 SGB II)." },
+      { "text": "ALG II", "lang": "de", "kind": "Abbreviation", "note": "Arbeitslosengeld II, frühere Bezeichnung. Heute: Grundsicherungsgeld nach dem SGB II (§ 19 SGB II)." },
+      { "text": "ALG 2", "lang": "de", "kind": "Abbreviation", "note": "Arbeitslosengeld II, frühere Bezeichnung. Heute: Grundsicherungsgeld nach dem SGB II (§ 19 SGB II)." },
+      { "text": "бюргергельд", "lang": "ru", "kind": "Translation", "note": "Bürgergeld, frühere Bezeichnung. Im geltenden SGB II: Grundsicherungsgeld (§ 19 SGB II)." }
+    ]
+  },
+  {
+    "term": "Jobcenter",
+    "norms": ["sgb-ii/6d"],
+    "aliases": [
+      { "text": "джобцентр", "lang": "ru", "kind": "Translation" },
+      { "text": "Arbeitsamt", "lang": "de", "kind": "Colloquial", "note": "Umgangssprachlich. Für die Grundsicherung für Arbeitsuchende ist das Jobcenter zuständig (§ 6d SGB II); für das Arbeitslosengeld die Agentur für Arbeit (nicht im Kern des Portals)." }
+    ]
+  },
+  {
+    "term": "Regelbedarf",
+    "norms": ["sgb-ii/20"],
+    "aliases": [
+      { "text": "Regelsatz", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Bedarfe für Unterkunft und Heizung",
+    "norms": ["sgb-ii/22"],
+    "aliases": [
+      { "text": "Kosten der Unterkunft", "lang": "de", "kind": "Colloquial" },
+      { "text": "KdU", "lang": "de", "kind": "Abbreviation" }
+    ]
+  },
+  {
+    "term": "Leistungsminderung bei Pflichtverletzungen",
+    "norms": ["sgb-ii/31a", "sgb-ii/31"],
+    "aliases": [
+      { "text": "Sanktion", "lang": "de", "kind": "Colloquial", "note": "Umgangssprachlich für die Minderung des Grundsicherungsgeldes bei Pflichtverletzungen (§§ 31, 31a SGB II)." },
+      { "text": "Leistungskürzung", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+
+  // ---------- Социальная помощь (SGB XII) ----------
+  {
+    "term": "Sozialhilfe",
+    "norms": ["sgb-xii/27", "sgb-xii/41", "sgb-xii/19"],
+    "aliases": [
+      { "text": "Sozialhilfe", "lang": "de", "kind": "Broader", "note": "Oberbegriff. Hilfe zum Lebensunterhalt: § 27 SGB XII; Grundsicherung im Alter und bei Erwerbsminderung: § 41 SGB XII." },
+      { "text": "Sozialamt", "lang": "de", "kind": "Colloquial" },
+      { "text": "социальная помощь", "lang": "ru", "kind": "Translation" },
+      { "text": "соціальна допомога", "lang": "uk", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Grundsicherung im Alter und bei Erwerbsminderung",
+    "norms": ["sgb-xii/41", "sgb-xii/42"],
+    "aliases": [
+      { "text": "Altersgrundsicherung", "lang": "de", "kind": "Colloquial", "note": "Nicht zu verwechseln mit der „Grundrente“ der Rentenversicherung (nicht im Kern des Portals)." }
+    ]
+  },
+
+  // ---------- Аренда жилья (BGB) ----------
+  {
+    "term": "Mietminderung",
+    "norms": ["bgb/536"],
+    "aliases": [
+      { "text": "Miete mindern", "lang": "de", "kind": "Colloquial" },
+      { "text": "Miete kürzen", "lang": "de", "kind": "Colloquial" },
+      { "text": "Mietkürzung", "lang": "de", "kind": "Colloquial" },
+      { "text": "снижение арендной платы", "lang": "ru", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Mietsicherheit",
+    "norms": ["bgb/551"],
+    "aliases": [
+      { "text": "Kaution", "lang": "de", "kind": "Colloquial" },
+      { "text": "Mietkaution", "lang": "de", "kind": "Colloquial" },
+      { "text": "залог за квартиру", "lang": "ru", "kind": "Translation" },
+      { "text": "застава за квартиру", "lang": "uk", "kind": "Translation" },
+      { "text": "depozito", "lang": "tr", "kind": "Translation" },
+      { "text": "security deposit", "lang": "en", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Betriebskosten",
+    "norms": ["bgb/556"],
+    "aliases": [
+      { "text": "Nebenkosten", "lang": "de", "kind": "Colloquial" },
+      { "text": "коммунальные платежи", "lang": "ru", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Zulässige Miethöhe bei Mietbeginn",
+    "norms": ["bgb/556d"],
+    "aliases": [
+      { "text": "Mietpreisbremse", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Ortsübliche Vergleichsmiete",
+    "norms": ["bgb/558"],
+    "aliases": [
+      { "text": "Mietspiegel", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Kündigung wegen Eigenbedarfs",
+    "norms": ["bgb/573"],
+    "aliases": [
+      { "text": "Eigenbedarf", "lang": "de", "kind": "Colloquial", "note": "Berechtigtes Interesse des Vermieters nach § 573 Abs. 2 Nr. 2 BGB." }
+    ]
+  },
+  {
+    "term": "Außerordentliche fristlose Kündigung aus wichtigem Grund",
+    "norms": ["bgb/626", "bgb/543", "bgb/569"],
+    "aliases": [
+      { "text": "fristlos", "lang": "de", "kind": "Colloquial", "note": "Arbeitsverhältnis/Dienstvertrag: § 626 BGB; Mietverhältnis: §§ 543, 569 BGB." }
+    ]
+  },
+
+  // ---------- Трудовое право ----------
+  {
+    "term": "Kündigungsschutzklage",
+    "norms": ["kschg/4", "kschg/1"],
+    "aliases": [
+      { "text": "Kündigungsschutzklage", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Kleinbetrieb",
+    "norms": ["kschg/23", "kschg/1"],
+    "aliases": [
+      { "text": "Kleinbetrieb", "lang": "de", "kind": "Colloquial", "note": "Geltungsbereich des Kündigungsschutzgesetzes: § 23 KSchG." }
+    ]
+  },
+  {
+    "term": "Abfindung",
+    "norms": ["kschg/1a", "kschg/10"],
+    "aliases": [
+      { "text": "выходное пособие", "lang": "ru", "kind": "Translation" },
+      { "text": "вихідна допомога", "lang": "uk", "kind": "Translation" },
+      { "text": "kıdem tazminatı", "lang": "tr", "kind": "Translation" },
+      { "text": "severance pay", "lang": "en", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Urlaubsanspruch",
+    "norms": ["burlg/3", "burlg/1"],
+    "aliases": [
+      { "text": "Mindesturlaub", "lang": "de", "kind": "Colloquial" },
+      { "text": "Urlaubstage", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Übertragung und Abgeltung des Urlaubs",
+    "norms": ["burlg/7"],
+    "aliases": [
+      { "text": "Resturlaub", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Erkrankung während des Urlaubs",
+    "norms": ["burlg/9"],
+    "aliases": [
+      { "text": "krank im Urlaub", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Befristeter Arbeitsvertrag",
+    "norms": ["tzbfg/14"],
+    "aliases": [
+      { "text": "Zeitvertrag", "lang": "de", "kind": "Colloquial" },
+      { "text": "Kettenbefristung", "lang": "de", "kind": "Colloquial" },
+      { "text": "Kettenvertrag", "lang": "de", "kind": "Colloquial" },
+      { "text": "срочный трудовой договор", "lang": "ru", "kind": "Translation" },
+      { "text": "fixed-term contract", "lang": "en", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Geringfügige Beschäftigung",
+    "norms": ["tzbfg/2"],
+    "aliases": [
+      { "text": "Minijob", "lang": "de", "kind": "Colloquial", "note": "Geringfügig Beschäftigte sind Teilzeitbeschäftigte (§ 2 Abs. 2 TzBfG)." },
+      { "text": "минижоб", "lang": "ru", "kind": "Translation" }
+    ]
+  },
+
+  // ---------- Уголовное право (StGB) ----------
+  {
+    "term": "Diebstahl geringwertiger Sachen",
+    "norms": ["stgb/242", "stgb/248a"],
+    "aliases": [
+      { "text": "Ladendiebstahl", "lang": "de", "kind": "Colloquial" },
+      { "text": "klauen", "lang": "de", "kind": "Colloquial" },
+      { "text": "geklaut", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Erschleichen von Leistungen",
+    "norms": ["stgb/265a"],
+    "aliases": [
+      { "text": "Schwarzfahren", "lang": "de", "kind": "Colloquial" },
+      { "text": "schwarzgefahren", "lang": "de", "kind": "Colloquial" },
+      { "text": "безбилетный проезд", "lang": "ru", "kind": "Translation" },
+      { "text": "безквитковий проїзд", "lang": "uk", "kind": "Translation" },
+      { "text": "fare dodging", "lang": "en", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Unerlaubtes Entfernen vom Unfallort",
+    "norms": ["stgb/142"],
+    "aliases": [
+      { "text": "Fahrerflucht", "lang": "de", "kind": "Colloquial" },
+      { "text": "Unfallflucht", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Trunkenheit im Verkehr",
+    "norms": ["stgb/316", "stgb/69"],
+    "aliases": [
+      { "text": "Alkohol am Steuer", "lang": "de", "kind": "Colloquial" },
+      { "text": "Promille", "lang": "de", "kind": "Colloquial" },
+      { "text": "вождение в нетрезвом виде", "lang": "ru", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Entziehung der Fahrerlaubnis",
+    "norms": ["stgb/69", "stgb/44"],
+    "aliases": [
+      { "text": "Führerscheinentzug", "lang": "de", "kind": "Colloquial", "note": "Entziehung der Fahrerlaubnis (§ 69 StGB); Fahrverbot (§ 44 StGB)." }
+    ]
+  },
+  {
+    "term": "Nachstellung",
+    "norms": ["stgb/238"],
+    "aliases": [
+      { "text": "Stalking", "lang": "de", "kind": "Colloquial" },
+      { "text": "сталкинг", "lang": "ru", "kind": "Translation" }
+    ]
+  },
+
+  // ---------- Уголовный процесс (StPO) ----------
+  {
+    "term": "Untersuchungshaft",
+    "norms": ["stpo/112"],
+    "aliases": [
+      { "text": "U-Haft", "lang": "de", "kind": "Abbreviation" }
+    ]
+  },
+  {
+    "term": "Durchsuchung",
+    "norms": ["stpo/102", "stpo/105"],
+    "aliases": [
+      { "text": "Hausdurchsuchung", "lang": "de", "kind": "Colloquial" },
+      { "text": "Razzia", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Aussageverweigerung",
+    "norms": ["stpo/55", "stpo/52", "stpo/136"],
+    "aliases": [
+      { "text": "Aussageverweigerungsrecht", "lang": "de", "kind": "Colloquial", "note": "Zeugen: Zeugnisverweigerungsrecht (§ 52 StPO), Auskunftsverweigerungsrecht (§ 55 StPO); Beschuldigte: Belehrung bei der Vernehmung (§ 136 StPO)." },
+      { "text": "Aussage verweigern", "lang": "de", "kind": "Colloquial" },
+      { "text": "Schweigerecht", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Strafbefehl",
+    "norms": ["stpo/407", "stpo/410"],
+    "aliases": [
+      { "text": "штрафной приказ", "lang": "ru", "kind": "Translation" }
+    ]
+  },
+
+  // ---------- Гражданский процесс (ZPO) ----------
+  {
+    "term": "Pfändungsschutzkonto",
+    "norms": ["zpo/850k", "zpo/850c"],
+    "aliases": [
+      { "text": "P-Konto", "lang": "de", "kind": "Abbreviation" },
+      { "text": "Pfändungsfreigrenze", "lang": "de", "kind": "Colloquial", "note": "Pfändungsgrenzen für Arbeitseinkommen: § 850c ZPO." },
+      { "text": "Pfändungsfreibetrag", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Prozesskostenhilfe",
+    "norms": ["zpo/114"],
+    "aliases": [
+      { "text": "PKH", "lang": "de", "kind": "Abbreviation" }
+    ]
+  },
+
+  // ---------- Пребывание (AufenthG) ----------
+  {
+    "term": "Aufenthaltstitel",
+    "norms": ["aufenthg/4", "aufenthg/7"],
+    "aliases": [
+      { "text": "Aufenthaltsgenehmigung", "lang": "de", "kind": "Outdated", "note": "Frühere Bezeichnung. Heute: Aufenthaltstitel (§ 4 AufenthG), z. B. Aufenthaltserlaubnis (§ 7 AufenthG)." },
+      { "text": "Aufenthaltserlaubnis", "lang": "de", "kind": "Broader", "note": "Die Aufenthaltserlaubnis (§ 7 AufenthG) ist eine Art des Aufenthaltstitels (§ 4 AufenthG); daneben z. B. Niederlassungserlaubnis (§ 9) und Blaue Karte EU (§ 18g)." },
+      { "text": "вид на жительство", "lang": "ru", "kind": "Translation" },
+      { "text": "ВНЖ", "lang": "ru", "kind": "Abbreviation" },
+      { "text": "посвідка на проживання", "lang": "uk", "kind": "Translation" },
+      { "text": "oturma izni", "lang": "tr", "kind": "Translation" },
+      { "text": "residence permit", "lang": "en", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Niederlassungserlaubnis",
+    "norms": ["aufenthg/9", "aufenthg/9a"],
+    "aliases": [
+      { "text": "unbefristete Aufenthaltserlaubnis", "lang": "de", "kind": "Colloquial", "note": "Unbefristet sind die Niederlassungserlaubnis (§ 9 AufenthG) und die Erlaubnis zum Daueraufenthalt – EU (§ 9a AufenthG)." },
+      { "text": "ПМЖ", "lang": "ru", "kind": "Abbreviation" },
+      { "text": "бессрочный вид на жительство", "lang": "ru", "kind": "Translation" },
+      { "text": "постоянный вид на жительство", "lang": "ru", "kind": "Translation" },
+      { "text": "разрешение на поселение", "lang": "ru", "kind": "Translation" },
+      { "text": "посвідка на постійне проживання", "lang": "uk", "kind": "Translation" },
+      { "text": "süresiz oturum", "lang": "tr", "kind": "Translation" },
+      { "text": "permanent residence", "lang": "en", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Blaue Karte EU",
+    "norms": ["aufenthg/18g"],
+    "aliases": [
+      { "text": "Blue Card", "lang": "en", "kind": "Translation" },
+      { "text": "голубая карта", "lang": "ru", "kind": "Translation" },
+      { "text": "блакитна карта", "lang": "uk", "kind": "Translation" },
+      { "text": "mavi kart", "lang": "tr", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Vorübergehender Schutz",
+    "norms": ["aufenthg/24"],
+    "aliases": [
+      { "text": "временная защита", "lang": "ru", "kind": "Translation" },
+      { "text": "тимчасовий захист", "lang": "uk", "kind": "Translation" },
+      { "text": "temporary protection", "lang": "en", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Duldung",
+    "norms": ["aufenthg/60a"],
+    "aliases": [
+      { "text": "дульдунг", "lang": "ru", "kind": "Translation" },
+      { "text": "Kettenduldung", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Familiennachzug",
+    "norms": ["aufenthg/27", "aufenthg/28", "aufenthg/30", "aufenthg/32"],
+    "aliases": [
+      { "text": "Familienzusammenführung", "lang": "de", "kind": "Colloquial" },
+      { "text": "воссоединение семьи", "lang": "ru", "kind": "Translation" },
+      { "text": "возз'єднання сім'ї", "lang": "uk", "kind": "Translation" },
+      { "text": "aile birleşimi", "lang": "tr", "kind": "Translation" },
+      { "text": "family reunification", "lang": "en", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Abschiebung",
+    "norms": ["aufenthg/58", "aufenthg/60a"],
+    "aliases": [
+      { "text": "депортация", "lang": "ru", "kind": "Translation" },
+      { "text": "депортація", "lang": "uk", "kind": "Translation" },
+      { "text": "sınır dışı", "lang": "tr", "kind": "Translation" },
+      { "text": "deportation", "lang": "en", "kind": "Translation" }
+    ]
+  },
+
+  // ---------- Убежище (AsylG) ----------
+  {
+    "term": "Zuerkennung der Flüchtlingseigenschaft",
+    "norms": ["asylg/3"],
+    "aliases": [
+      { "text": "Flüchtlingsstatus", "lang": "de", "kind": "Colloquial" },
+      { "text": "als Flüchtling anerkannt", "lang": "de", "kind": "Colloquial" },
+      { "text": "статус беженца", "lang": "ru", "kind": "Translation" },
+      { "text": "статус біженця", "lang": "uk", "kind": "Translation" },
+      { "text": "mülteci statüsü", "lang": "tr", "kind": "Translation" },
+      { "text": "refugee status", "lang": "en", "kind": "Translation" },
+      { "text": "recognised as a refugee", "lang": "en", "kind": "Translation" },
+      { "text": "recognized as a refugee", "lang": "en", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Asylantrag",
+    "norms": ["asylg/13", "asylg/55"],
+    "aliases": [
+      { "text": "Asyl beantragen", "lang": "de", "kind": "Colloquial" },
+      { "text": "убежище", "lang": "ru", "kind": "Translation" },
+      { "text": "притулок", "lang": "uk", "kind": "Translation" },
+      { "text": "sığınma", "lang": "tr", "kind": "Translation" },
+      { "text": "asylum", "lang": "en", "kind": "Translation" }
+    ]
+  },
+
+  // ---------- Гражданство (StAG) ----------
+  {
+    "term": "Einbürgerung",
+    "norms": ["stag/10", "stag/8", "stag/9"],
+    "aliases": [
+      { "text": "Staatsbürgerschaft", "lang": "de", "kind": "Colloquial", "note": "Im Gesetz: Staatsangehörigkeit; Erwerb durch Einbürgerung (§§ 8–16 StAG)." },
+      { "text": "deutscher Pass", "lang": "de", "kind": "Colloquial" },
+      { "text": "гражданство", "lang": "ru", "kind": "Translation" },
+      { "text": "громадянство", "lang": "uk", "kind": "Translation" },
+      { "text": "vatandaşlık", "lang": "tr", "kind": "Translation" },
+      { "text": "citizenship", "lang": "en", "kind": "Translation" },
+      { "text": "naturalisation", "lang": "en", "kind": "Translation" },
+      { "text": "naturalization", "lang": "en", "kind": "Translation" }
+    ]
+  },
+
+  // ---------- Налоги (EStG) ----------
+  {
+    "term": "Kindergeld",
+    "norms": ["estg/62", "estg/66"],
+    "aliases": [
+      { "text": "киндергельд", "lang": "ru", "kind": "Translation" },
+      { "text": "кіндергельд", "lang": "uk", "kind": "Translation" },
+      { "text": "çocuk parası", "lang": "tr", "kind": "Translation" },
+      { "text": "child benefit", "lang": "en", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Entfernungspauschale",
+    "norms": ["estg/9"],
+    "aliases": [
+      { "text": "Pendlerpauschale", "lang": "de", "kind": "Colloquial", "note": "Im Gesetz: Entfernungspauschale bei den Werbungskosten (§ 9 Abs. 1 Satz 3 Nr. 4 EStG)." }
+    ]
+  },
+  {
+    "term": "Einkommensteuertarif",
+    "norms": ["estg/32a"],
+    "aliases": [
+      { "text": "Steuersatz", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Haushaltsnahe Dienstleistungen und Handwerkerleistungen",
+    "norms": ["estg/35a"],
+    "aliases": [
+      { "text": "Handwerkerkosten", "lang": "de", "kind": "Colloquial" },
+      { "text": "Haushaltshilfe", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Private Veräußerungsgeschäfte",
+    "norms": ["estg/23"],
+    "aliases": [
+      { "text": "Spekulationsfrist", "lang": "de", "kind": "Colloquial" },
+      { "text": "Spekulationssteuer", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Einkünfte aus Vermietung und Verpachtung",
+    "norms": ["estg/21"],
+    "aliases": [
+      { "text": "Mieteinnahmen", "lang": "de", "kind": "Colloquial" },
+      { "text": "доход от аренды", "lang": "ru", "kind": "Translation" },
+      { "text": "kira geliri", "lang": "tr", "kind": "Translation" },
+      { "text": "rental income", "lang": "en", "kind": "Translation" }
+    ]
+  },
+
+  // ---------- Административное право ----------
+  {
+    "term": "Verwaltungsakt",
+    "norms": ["vwvfg/35", "vwvfg/41"],
+    "aliases": [
+      { "text": "Bescheid", "lang": "de", "kind": "Colloquial", "note": "Ein Bescheid ist in der Regel ein Verwaltungsakt (§ 35 VwVfG)." }
+    ]
+  },
+  {
+    "term": "Widerspruchsfrist",
+    "norms": ["vwgo/70"],
+    "aliases": [
+      { "text": "Widerspruchsfrist", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Vorläufiger Rechtsschutz",
+    "norms": ["vwgo/80", "vwgo/123"],
+    "aliases": [
+      { "text": "Eilantrag", "lang": "de", "kind": "Colloquial" },
+      { "text": "Eilverfahren", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+
+  // ---------- Покупки, ущерб (BGB) ----------
+  {
+    "term": "Widerrufsrecht",
+    "norms": ["bgb/355", "bgb/312g"],
+    "aliases": [
+      { "text": "Rückgaberecht", "lang": "de", "kind": "Colloquial", "note": "Ein gesetzliches Widerrufsrecht besteht bei Verbraucherverträgen, z. B. im Fernabsatz (§§ 312g, 355 BGB); ein allgemeines Rückgaberecht im Laden gibt es nicht." }
+    ]
+  },
+  {
+    "term": "Rechte des Käufers bei Mängeln",
+    "norms": ["bgb/437", "bgb/438"],
+    "aliases": [
+      { "text": "Gewährleistung", "lang": "de", "kind": "Colloquial", "note": "Gesetzliche Mängelrechte des Käufers (§ 437 BGB); nicht dasselbe wie eine Garantie." },
+      { "text": "Reklamation", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Schmerzensgeld",
+    "norms": ["bgb/253", "bgb/823"],
+    "aliases": [
+      { "text": "Schmerzensgeld", "lang": "de", "kind": "Colloquial", "note": "Im Gesetz: Entschädigung für immateriellen Schaden (§ 253 Abs. 2 BGB)." }
+    ]
+  },
+
+  // ---------- Семья и наследство (BGB) ----------
+  {
+    "term": "Ehescheidung",
+    "norms": ["bgb/1565"],
+    "aliases": [
+      { "text": "Scheidung", "lang": "de", "kind": "Colloquial" },
+      { "text": "развод", "lang": "ru", "kind": "Translation" },
+      { "text": "розлучення", "lang": "uk", "kind": "Translation" },
+      { "text": "boşanma", "lang": "tr", "kind": "Translation" },
+      { "text": "divorce", "lang": "en", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Kindesunterhalt",
+    "norms": ["bgb/1601", "bgb/1612a"],
+    "aliases": [
+      { "text": "Kindesunterhalt", "lang": "de", "kind": "Colloquial" },
+      { "text": "Düsseldorfer Tabelle", "lang": "de", "kind": "Colloquial", "note": "Die Düsseldorfer Tabelle ist eine Leitlinie der Gerichte, kein Gesetz; gesetzlich geregelt ist der Mindestunterhalt (§ 1612a BGB)." }
+    ]
+  },
+  {
+    "term": "Unterhalt bei Getrenntleben",
+    "norms": ["bgb/1361"],
+    "aliases": [
+      { "text": "Trennungsunterhalt", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Elterliche Sorge",
+    "norms": ["bgb/1626"],
+    "aliases": [
+      { "text": "Sorgerecht", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Umgang des Kindes mit den Eltern",
+    "norms": ["bgb/1684"],
+    "aliases": [
+      { "text": "Umgangsrecht", "lang": "de", "kind": "Colloquial" },
+      { "text": "Besuchsrecht", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Erbfolge",
+    "norms": ["bgb/1922"],
+    "aliases": [
+      { "text": "Erbschaft", "lang": "de", "kind": "Colloquial" },
+      { "text": "наследство", "lang": "ru", "kind": "Translation" },
+      { "text": "спадщина", "lang": "uk", "kind": "Translation" },
+      { "text": "miras", "lang": "tr", "kind": "Translation" },
+      { "text": "inheritance", "lang": "en", "kind": "Translation" }
+    ]
+  },
+
+  // ---------- Основные права (GG) ----------
+  {
+    "term": "Freiheit der Meinungsäußerung",
+    "norms": ["gg/5"],
+    "aliases": [
+      { "text": "Meinungsfreiheit", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Glaubens- und Gewissensfreiheit",
+    "norms": ["gg/4"],
+    "aliases": [
+      { "text": "Religionsfreiheit", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Versammlungsfreiheit",
+    "norms": ["gg/8"],
+    "aliases": [
+      { "text": "Demonstrationsrecht", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Gleichheit vor dem Gesetz",
+    "norms": ["gg/3"],
+    "aliases": [
+      { "text": "Diskriminierung", "lang": "de", "kind": "Colloquial" }
+    ]
+  }
+]

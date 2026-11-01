@@ -1,4 +1,5 @@
 using GesetzPortal.Infrastructure.Gii;
+using GesetzPortal.Infrastructure.Glossary;
 using GesetzPortal.Infrastructure.Import;
 using GesetzPortal.Infrastructure.Persistence;
 using GesetzPortal.Infrastructure.Reading;
@@ -40,12 +41,16 @@ public static class DependencyInjection
     /// <summary>
     /// Поиск (по словам и по смыслу) и расчёт векторов. <paramref name="options"/> — секция "Embeddings"
     /// из настроек; null — значения по умолчанию (Ollama на 127.0.0.1:11434, bge-m3).
+    /// <paramref name="searchOptions"/> — секция "Search" (словарь синонимов); null — по умолчанию.
     /// </summary>
-    public static IServiceCollection AddLawSearch(this IServiceCollection services, EmbeddingOptions? options)
+    public static IServiceCollection AddLawSearch(this IServiceCollection services, EmbeddingOptions? options,
+        SearchOptions? searchOptions = null)
     {
         options ??= new EmbeddingOptions();
         services.TryAddSingleton(TimeProvider.System);
         services.AddSingleton(options);
+        services.AddSingleton(searchOptions ?? new SearchOptions());
+        services.AddSingleton<SynonymDictionary>();
         services.AddSingleton<IEmbeddingClient>(_ => new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(options), options));
         services.AddScoped<LawSearch>();
         services.AddScoped<EmbeddingIndexer>();
@@ -59,6 +64,7 @@ public static class DependencyInjection
         services.AddSingleton(_ => new GiiClient(GiiClient.CreateHttpClient()));
         services.AddScoped<LawImporter>();
         services.AddScoped<ReferenceResolver>();
+        services.AddScoped<GlossarySync>();
         return services;
     }
 }

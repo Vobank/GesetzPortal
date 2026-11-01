@@ -52,7 +52,10 @@ public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch sear
             .Select(n => n.Id)
             .ToListAsync(ct);
 
-        var hits = found.Hits.Where(h => allowed.Contains(h.NormId)).Take(options.ContextNorms).ToList();
+        // Нормы словаря синонимов (Q14) — сверх найденных, не вытесняя их
+        var hits = found.Hits.Where(h => !h.BySynonym && allowed.Contains(h.NormId)).Take(options.ContextNorms)
+            .Concat(found.Hits.Where(h => h.BySynonym && allowed.Contains(h.NormId)))
+            .ToList();
         var ids = hits.Select(h => h.NormId).ToList();
 
         var texts = (await db.Subsections.AsNoTracking()
@@ -70,7 +73,8 @@ public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch sear
                 Truncate(texts.GetValueOrDefault(h.NormId, ""), limits[i])))
             .ToList();
 
-        return new ConsultationContext(question, norms, ConsultationPrompt.System, ConsultationPrompt.BuildUser(question, norms));
+        var terms = found.Terms.Select(t => new ContextTerm(t.Matched, t.Term, t.Note)).ToList();
+        return new ConsultationContext(question, norms, ConsultationPrompt.System, ConsultationPrompt.BuildUser(question, norms, terms));
     }
 
     /// <param name="pageLanguage">Язык страницы: запасной вариант, если язык вопроса не определился.</param>

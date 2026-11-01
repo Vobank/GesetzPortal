@@ -56,4 +56,7 @@
   <data name="LastChecked" xml:space="preserve"><value>Zuletzt mit gesetze-im-internet.de abgeglichen</value></data>
   <data name="StatusNote" xml:space="preserve"><value>Das Datum gibt an, wann wir den Text zuletzt mit der amtlichen Quelle verglichen haben – nicht, seit wann eine Vorschrift gilt.</value></data>
   <data name="CloseHint" xml:space="preserve"><value>Hinweis schließen</value></data>
+  <data name="SearchSynonym" xml:space="preserve"><value>„{0}“ heißt im Gesetz: {1}.</value></data>
+  <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Hinweis aus dem Wörterbuch des Portals, noch nicht juristisch geprüft.</value></data>
+  <data name="SearchFromDictionary" xml:space="preserve"><value>aus dem Wörterbuch</value></data>
 </root>

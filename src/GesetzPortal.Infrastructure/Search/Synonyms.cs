@@ -1,0 +1,145 @@
+using System.Text;
+using System.Text.RegularExpressions;
+using GesetzPortal.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+
+namespace GesetzPortal.Infrastructure.Search;
+
+/// <summary>Настройки поиска, секция "Search".</summary>
+public sealed class SearchOptions
+{
+    public const string Section = "Search";
+
+    /// <summary>
+    /// Словарь синонимов (решение Q14): слово из вопроса («Hartz IV», «Kaution») добавляет нормы термина
+    /// к найденным, не вытесняя их. Выключается для замера поиска «до и после».
+    /// </summary>
+    public bool UseSynonyms { get; set; } = true;
+
+    /// <summary>Сколько норм словаря добавлять к результатам поиска (в консультации — к показанным нормам).</summary>
+    public int MaxSynonymNorms { get; set; } = 3;
+}
+
+/// <summary>Запись словаря для поиска: слово → термин, пояснение, нормы-якоря.</summary>
+public sealed record SynonymEntry(string Alias, string LanguageCode, string Term, string? Note, bool IsReviewed, IReadOnlyList<int> NormIds);
+
+/// <summary>Слово словаря, найденное в вопросе.</summary>
+public sealed record SynonymMatch(string Alias, string Matched, string Term, string? Note, bool IsReviewed, IReadOnlyList<int> NormIds);
+
+/// <summary>
+/// Поиск слов словаря в вопросе. Сравнение без регистра и умляутов (ä = ae, ß = ss), по словам подряд:
+/// <list type="bullet">
+/// <item>слова короче 4 букв («ALG», «IV», «a») — только целиком;</item>
+/// <item>немецкий, английский и др.: слово вопроса начинается со слова словаря («Kaution» → «Kautionsrückzahlung»);</item>
+/// <item>русский, украинский, турецкий: совпадает основа без двух последних букв, если слово словаря от 6 букв
+///   («разрешение» → «разрешения», «vatandaşlık» → «vatandaşlığına»).</item>
+/// </list>
+/// </summary>
+public static partial class SynonymMatcher
+{
+    private static readonly HashSet<string> InflectedLanguages = ["ru", "uk", "tr", "pl", "hr"];
+
+    public static IReadOnlyList<SynonymMatch> Match(string text, IReadOnlyList<SynonymEntry> entries)
+    {
+        var tokens = Tokenize(text);
+        var matches = new List<SynonymMatch>();
+        foreach (var e in entries)
+        {
+            var alias = Tokenize(e.Alias);
+            if (alias.Count == 0 || alias.Count > tokens.Count) continue;
+            var inflected = InflectedLanguages.Contains(e.LanguageCode);
+
+            for (var start = 0; start + alias.Count <= tokens.Count; start++)
+            {
+                var ok = true;
+                for (var i = 0; i < alias.Count && ok; i++)
+                    ok = WordMatches(tokens[start + i].Norm, alias[i].Norm, inflected);
+                if (!ok) continue;
+
+                var matched = string.Join(" ", tokens.Skip(start).Take(alias.Count).Select(t => t.Original));
+                matches.Add(new SynonymMatch(e.Alias, matched, e.Term, e.Note, e.IsReviewed, e.NormIds));
+                break;
+            }
+        }
+
+        // Один термин — одна запись (самое длинное из совпавших слов)
+        return matches
+            .GroupBy(m => m.Term)
+            .Select(g => g.OrderByDescending(m => m.Matched.Length).First())
+            .ToList();
+    }
+
+    private static bool WordMatches(string word, string alias, bool inflected)
+    {
+        if (alias.Length < 4) return word == alias;
+        if (inflected && alias.Length >= 6) return word.StartsWith(alias[..^2], StringComparison.Ordinal);
+        return word.StartsWith(alias, StringComparison.Ordinal);
+    }
+
+    private sealed record Token(string Original, string Norm);
+
+    private static List<Token> Tokenize(string text) =>
+        WordRegex().Matches(text).Select(m => new Token(m.Value, Normalize(m.Value))).ToList();
+
+    /// <summary>Нижний регистр, умляуты как ae/oe/ue, ß как ss, апострофы внутри слова убраны.</summary>
+    public static string Normalize(string word)
+    {
+        var sb = new StringBuilder(word.Length + 4);
+        foreach (var c in word.ToLowerInvariant())
+        {
+            switch (c)
+            {
+                case 'ä': sb.Append("ae"); break;
+                case 'ö': sb.Append("oe"); break;
+                case 'ü': sb.Append("ue"); break;
+                case 'ß': sb.Append("ss"); break;
+                case '\'' or '’' or 'ʼ': break;
+                default: sb.Append(c); break;
+            }
+        }
+        return sb.ToString();
+    }
+
+    // Слово: буквы и цифры, апостроф внутри слова (украинское «возз'єднання»)
+    [GeneratedRegex(@"[\p{L}\p{N}]+(?:['’ʼ][\p{L}\p{N}]+)*")]
+    private static partial Regex WordRegex();
+}
+
+/// <summary>
+/// Словарь синонимов из базы (таблицы LegalTermAliases и LegalTermNorms), с кэшем на 10 минут:
+/// словарь меняется только при синхронизации из файла (импортёр).
+/// </summary>
+public sealed class SynonymDictionary
+{
+    private static readonly TimeSpan CacheFor = TimeSpan.FromMinutes(10);
+    private IReadOnlyList<SynonymEntry>? _entries;
+    private DateTimeOffset _loadedAt;
+    private readonly SemaphoreSlim _lock = new(1, 1);
+
+    public async Task<IReadOnlyList<SynonymEntry>> GetAsync(GesetzPortalDbContext db, CancellationToken ct)
+    {
+        if (_entries is not null && DateTimeOffset.UtcNow - _loadedAt < CacheFor) return _entries;
+        await _lock.WaitAsync(ct);
+        try
+        {
+            if (_entries is not null && DateTimeOffset.UtcNow - _loadedAt < CacheFor) return _entries;
+            var rows = await db.LegalTermAliases.AsNoTracking()
+                .Select(a => new
+                {
+                    a.Text, a.LanguageCode, a.Note, a.IsReviewed, a.LegalTerm.Term,
+                    Norms = a.LegalTerm.Norms.OrderBy(n => n.Order).Select(n => n.NormId).ToList(),
+                })
+                .ToListAsync(ct);
+            _entries = rows.Select(r => new SynonymEntry(r.Text, r.LanguageCode, r.Term, r.Note, r.IsReviewed, r.Norms)).ToList();
+            _loadedAt = DateTimeOffset.UtcNow;
+            return _entries;
+        }
+        finally
+        {
+            _lock.Release();
+        }
+    }
+
+    /// <summary>Сбросить кэш (после синхронизации словаря).</summary>
+    public void Invalidate() => _entries = null;
+}
