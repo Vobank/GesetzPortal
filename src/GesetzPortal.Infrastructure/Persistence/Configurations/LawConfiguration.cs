@@ -9,6 +9,7 @@ internal sealed class LawConfiguration : IEntityTypeConfiguration<Law>
     public void Configure(EntityTypeBuilder<Law> b)
     {
         b.Property(x => x.Slug).HasMaxLength(100);
+        b.Property(x => x.SourceSlug).HasMaxLength(100);
         b.Property(x => x.Abbreviation).HasMaxLength(100);
         b.Property(x => x.OfficialAbbreviation).HasMaxLength(100);
         b.Property(x => x.Title).HasMaxLength(2000);
@@ -22,6 +23,7 @@ internal sealed class LawConfiguration : IEntityTypeConfiguration<Law>
         b.Property(x => x.Area).HasConversion<string>().HasMaxLength(30);
 
         b.HasIndex(x => x.Slug).IsUnique();
+        b.HasIndex(x => x.SourceSlug).IsUnique();
         b.HasIndex(x => x.Abbreviation);
         b.HasIndex(x => x.Area);
 

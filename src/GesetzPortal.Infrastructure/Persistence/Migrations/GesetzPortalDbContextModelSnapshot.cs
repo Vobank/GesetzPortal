@@ -214,6 +214,11 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                         .HasColumnType("character(64)")
                         .IsFixedLength();
 
+                    b.Property<string>("SourceSlug")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
                     b.Property<string>("StatusNote")
                         .HasMaxLength(4000)
                         .HasColumnType("character varying(4000)");
@@ -230,6 +235,9 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                     b.HasIndex("Area");
 
                     b.HasIndex("Slug")
+                        .IsUnique();
+
+                    b.HasIndex("SourceSlug")
                         .IsUnique();
 
                     b.ToTable("Laws");

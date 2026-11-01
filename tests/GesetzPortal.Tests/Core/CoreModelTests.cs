@@ -5,7 +5,7 @@ namespace GesetzPortal.Tests.Core;
 
 public class CitationTests
 {
-    private static readonly Law Bgb = new() { Slug = "bgb", Abbreviation = "BGB", Title = "Bürgerliches Gesetzbuch" };
+    private static readonly Law Bgb = new() { Slug = "bgb", SourceSlug = "bgb", Abbreviation = "BGB", Title = "Bürgerliches Gesetzbuch" };
     private static readonly Norm P535 = new() { SourceId = "BJNR001950896BJNE053402377", Designation = "§ 535", Number = "535" };
 
     [Fact]
@@ -97,4 +97,26 @@ public class LawNamesTests
     [InlineData("Verordnung (EU) Nr. 1", "Verordnung (EU) Nr. 1")]
     public void Display_title(string title, string expected) =>
         Assert.Equal(expected, LawNames.DisplayTitle(title));
+}
+
+public class LawUrlSlugTests
+{
+    [Theory]
+    [InlineData("AufenthG", "aufenthg")]
+    [InlineData("AsylG", "asylg")]
+    [InlineData("SGB XII", "sgb-xii")]
+    [InlineData("SGB II", "sgb-ii")]
+    [InlineData("StAG", "stag")]
+    [InlineData("FreizügG/EU", "freizuegg-eu")]
+    [InlineData("BGB", "bgb")]
+    [InlineData("  ", "")]
+    public void Builds_short_readable_slug(string abbreviation, string expected) =>
+        Assert.Equal(expected, LawNames.UrlSlug(abbreviation));
+
+    [Fact]
+    public void Slug_comes_from_display_abbreviation()
+    {
+        var law = new Law { Slug = "", SourceSlug = "sgb_12", Abbreviation = "SGB 12", Title = "Sozialgesetzbuch" };
+        Assert.Equal("sgb-xii", LawNames.UrlSlug(law.DisplayAbbreviation));
+    }
 }

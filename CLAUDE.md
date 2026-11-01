@@ -86,7 +86,8 @@ dotnet run --project src\GesetzPortal.Web                                       
 ```
 Миграции: проект Infrastructure, стартовый Web, папка `Persistence/Migrations` (делает `db-migrate.ps1`).
 Строка подключения `ConnectionStrings:Default` — в `appsettings.Development.json` проектов Web
-и Importer, только для разработки. Режимы импорта `Import:Mode`: `Core`, `All` (~6500 законов), `List`.
+и Importer, только для разработки. Режимы импорта `Import:Mode`: `Core`, `All` (~6500 законов), `List`. В `Import:Laws` и `LawCatalog` —
+папки gesetze-im-internet.de (`Law.SourceSlug`: "aufenthg_2004"), на сайте — короткие адреса (`Law.Slug`: "aufenthg").
 
 ## Договорённости по коду
 

@@ -108,7 +108,7 @@ public class CitationUrlTests
     [Fact]
     public void Cites_with_official_abbreviation()
     {
-        var law = new Law { Slug = "aufenthg_2004", Abbreviation = "AufenthG 2004", OfficialAbbreviation = "AufenthG", Title = "Aufenthaltsgesetz" };
+        var law = new Law { Slug = "aufenthg", SourceSlug = "aufenthg_2004", Abbreviation = "AufenthG 2004", OfficialAbbreviation = "AufenthG", Title = "Aufenthaltsgesetz" };
         var norm = new Norm { SourceId = "X", Designation = "§ 60a", Number = "60a" };
         Assert.Equal("§ 60a AufenthG", Citation.For(law, norm).ToString());
     }

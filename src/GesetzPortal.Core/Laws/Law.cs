@@ -8,8 +8,18 @@ public sealed class Law
 {
     public int Id { get; set; }
 
-    /// <summary>Короткое имя в URL, совпадает с папкой на gesetze-im-internet.de: "bgb", "stgb", "aufenthg_2004".</summary>
+    /// <summary>
+    /// Короткий адрес закона на сайте — из сокращения, как пишут юристы: "bgb", "aufenthg", "asylg",
+    /// "sgb-xii" (<see cref="LawNames.UrlSlug"/>). Если такой адрес уже занят другим законом —
+    /// папка на gesetze-im-internet.de.
+    /// </summary>
     public required string Slug { get; set; }
+
+    /// <summary>
+    /// Папка закона на gesetze-im-internet.de: "aufenthg_2004", "asylvfg_1992", "sgb_12".
+    /// По ней закон скачивается и находится при импорте; на сайте не показывается.
+    /// </summary>
+    public required string SourceSlug { get; set; }
 
     /// <summary>Юридическое сокращение (jurabk): "BGB", "StGB", "AufenthG".</summary>
     public required string Abbreviation { get; set; }

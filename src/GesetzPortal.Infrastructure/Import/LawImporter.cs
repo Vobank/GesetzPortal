@@ -42,13 +42,14 @@ public sealed class LawImporter(
     /// Разобрать закон заново, даже если файл не изменился. Нужно после улучшения парсера:
     /// тексты и редакции остаются прежними, а ссылки между нормами пересоздаются.
     /// </param>
+    /// <param name="slug">Папка закона на gesetze-im-internet.de (<see cref="Law.SourceSlug"/>).</param>
     public async Task<LawImportResult> ImportAsync(string slug, bool reparse, CancellationToken ct)
     {
         var xml = await gii.DownloadLawXmlAsync(slug, ct);
         if (xml is null) return new(slug, LawImportStatus.NotFound);
 
         var sourceHash = Sha256Hex(xml);
-        var law = await db.Laws.SingleOrDefaultAsync(l => l.Slug == slug, ct);
+        var law = await db.Laws.SingleOrDefaultAsync(l => l.SourceSlug == slug, ct);
         if (law is not null && law.SourceHash == sourceHash && !reparse)
             return new(slug, LawImportStatus.Unchanged, law.Id);
 
@@ -68,6 +69,7 @@ public sealed class LawImporter(
             law = new Law
             {
                 Slug = slug,
+                SourceSlug = slug,
                 Abbreviation = parsed.Abbreviation,
                 Title = parsed.Title,
                 IsConsultationEnabled = LawCatalog.IsConsultationCore(slug),
@@ -86,6 +88,7 @@ public sealed class LawImporter(
         if (law.Area == LegalArea.Unclassified) law.Area = LawCatalog.AreaFor(parsed.OfficialAbbreviation, parsed.Abbreviation);
         law.SourceHash = sourceHash;
         law.LastImportedAt = now;
+        law.Slug = await SiteSlugAsync(law, ct);
         await db.SaveChangesAsync(ct);
 
         // ---- Оглавление: пересоздаём целиком, это только навигация ----
@@ -247,6 +250,27 @@ public sealed class LawImporter(
                 db.CrossReferences.Add(entity);
             }
         }
+    }
+
+    /// <summary>
+    /// Адрес на сайте: из сокращения ("aufenthg", "sgb-xii"). Если он занят другим законом
+    /// (одинаковое сокращение) — папка на gesetze-im-internet.de, затем она же с номером.
+    /// Пересчитывается при каждом разборе закона.
+    /// </summary>
+    private async Task<string> SiteSlugAsync(Law law, CancellationToken ct)
+    {
+        var wanted = LawNames.UrlSlug(law.DisplayAbbreviation);
+        var candidates = new List<string>();
+        if (wanted.Length > 0) candidates.Add(wanted);
+        candidates.Add(law.SourceSlug);
+        for (var i = 2; i < 10; i++) candidates.Add($"{law.SourceSlug}-{i}");
+
+        foreach (var candidate in candidates)
+        {
+            var taken = await db.Laws.AnyAsync(l => l.Slug == candidate && l.SourceSlug != law.SourceSlug, ct);
+            if (!taken) return candidate;
+        }
+        throw new InvalidOperationException($"Не удалось подобрать адрес на сайте для закона {law.SourceSlug}.");
     }
 
     private static CrossReference ToEntity(GiiReference r) => new()

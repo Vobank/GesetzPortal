@@ -35,6 +35,18 @@ public static partial class LawNames
         return t.Length > 0 ? t : title;
     }
 
+    /// <summary>
+    /// Адрес закона на сайте из сокращения для показа: "AufenthG" → "aufenthg", "SGB XII" → "sgb-xii",
+    /// "FreizügG/EU" → "freizuegg-eu". Только латинские буквы, цифры и дефис.
+    /// </summary>
+    public static string UrlSlug(string displayAbbreviation)
+    {
+        var s = displayAbbreviation.Trim().ToLowerInvariant()
+            .Replace("ä", "ae").Replace("ö", "oe").Replace("ü", "ue").Replace("ß", "ss");
+        s = NonSlugRegex().Replace(s, "-").Trim('-');
+        return s;
+    }
+
     private static string ToRoman(int number)
     {
         if (number is <= 0 or >= 40) return number.ToString();
@@ -57,4 +69,7 @@ public static partial class LawNames
 
     [GeneratedRegex(@"\s{2,}")]
     private static partial Regex SpacesRegex();
+
+    [GeneratedRegex(@"[^a-z0-9]+")]
+    private static partial Regex NonSlugRegex();
 }
