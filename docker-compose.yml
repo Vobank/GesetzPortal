@@ -1,6 +1,9 @@
-# База данных для GesetzPortal: PostgreSQL 17 с расширением pgvector
-# Запуск:   docker compose up -d
-# Остановка: docker compose down   (данные сохраняются в томе pgdata)
+# База данных и модель эмбеддингов для GesetzPortal
+# Запуск:    docker compose up -d
+# Остановка: docker compose down   (данные сохраняются в томах pgdata и ollama)
+#
+# Модель bge-m3 скачивается один раз (~1,2 ГБ):
+#   docker exec gesetzportal-ollama ollama pull bge-m3
 
 services:
   db:
@@ -16,5 +19,16 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
 
+  # Ollama — запускает открытую модель bge-m3 для смыслового поиска (решение Q2), только процессор
+  ollama:
+    image: ollama/ollama:0.40.13
+    container_name: gesetzportal-ollama
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
 volumes:
   pgdata:
+  ollama:
