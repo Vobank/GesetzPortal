@@ -3,6 +3,7 @@ using System.Text.Encodings.Web;
 using System.Text.Unicode;
 using GesetzPortal.Core.Localization;
 using GesetzPortal.Infrastructure;
+using GesetzPortal.Infrastructure.Search;
 using GesetzPortal.Web.Components;
 using GesetzPortal.Web.Localization;
 using Microsoft.AspNetCore.Localization;
@@ -15,6 +16,7 @@ builder.Services.AddRazorComponents()
 // База данных (PostgreSQL + pgvector) и чтение законов
 builder.Services.AddInfrastructure(builder.Configuration.GetConnectionString("Default"));
 builder.Services.AddLawReading();
+builder.Services.AddLawSearch(builder.Configuration.GetSection(EmbeddingOptions.Section).Get<EmbeddingOptions>());
 
 // HTML без лишних сущностей: кириллица и умляуты выводятся как есть (страницы на ~30 % меньше)
 builder.Services.AddWebEncoders(options => options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));

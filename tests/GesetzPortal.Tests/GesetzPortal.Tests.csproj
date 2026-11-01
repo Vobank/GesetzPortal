@@ -21,6 +21,8 @@
   <ItemGroup>
     <!-- Фрагменты настоящих XML с gesetze-im-internet.de для тестов разбора -->
     <None Update="Gii\Real\*.xml" CopyToOutputDirectory="PreserveNewest" />
+    <!-- 30 тестовых вопросов для проверки качества поиска -->
+    <None Update="Search\*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

@@ -45,4 +45,11 @@
   <data name="NotFoundText" xml:space="preserve"><value>Такой страницы нет. Возможно, в адресе ошибка.</value></data>
   <data name="BackToLaws" xml:space="preserve"><value>Ко всем законам</value></data>
   <data name="Breadcrumb" xml:space="preserve"><value>Навигация</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Поиск по законам</value></data>
+  <data name="SearchButton" xml:space="preserve"><value>Найти</value></data>
+  <data name="SearchHeading" xml:space="preserve"><value>Поиск</value></data>
+  <data name="SearchResultsFor" xml:space="preserve"><value>Результаты по запросу «{0}»</value></data>
+  <data name="SearchNoResults" xml:space="preserve"><value>Подходящих норм не найдено.</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Поиск ищет слова в текстах законов и смысл вопроса — на любом языке. Поиск по смыслу пока охватывает 17 основных законов.</value></data>
+  <data name="SearchMeaningOff" xml:space="preserve"><value>Поиск по смыслу сейчас недоступен — показаны результаты только по словам в тексте законов.</value></data>
 </root>

@@ -2,6 +2,7 @@ using GesetzPortal.Infrastructure.Gii;
 using GesetzPortal.Infrastructure.Import;
 using GesetzPortal.Infrastructure.Persistence;
 using GesetzPortal.Infrastructure.Reading;
+using GesetzPortal.Infrastructure.Search;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -33,6 +34,21 @@ public static class DependencyInjection
     public static IServiceCollection AddLawReading(this IServiceCollection services)
     {
         services.AddScoped<LawReader>();
+        return services;
+    }
+
+    /// <summary>
+    /// Поиск (по словам и по смыслу) и расчёт векторов. <paramref name="options"/> — секция "Embeddings"
+    /// из настроек; null — значения по умолчанию (Ollama на 127.0.0.1:11434, bge-m3).
+    /// </summary>
+    public static IServiceCollection AddLawSearch(this IServiceCollection services, EmbeddingOptions? options)
+    {
+        options ??= new EmbeddingOptions();
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddSingleton(options);
+        services.AddSingleton<IEmbeddingClient>(_ => new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(options), options));
+        services.AddScoped<LawSearch>();
+        services.AddScoped<EmbeddingIndexer>();
         return services;
     }
 

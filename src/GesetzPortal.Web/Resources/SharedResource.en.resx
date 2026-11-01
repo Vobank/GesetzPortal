@@ -45,4 +45,11 @@
   <data name="NotFoundText" xml:space="preserve"><value>The requested page does not exist. The address may be misspelt.</value></data>
   <data name="BackToLaws" xml:space="preserve"><value>All laws</value></data>
   <data name="Breadcrumb" xml:space="preserve"><value>Breadcrumb</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Search the laws</value></data>
+  <data name="SearchButton" xml:space="preserve"><value>Search</value></data>
+  <data name="SearchHeading" xml:space="preserve"><value>Search</value></data>
+  <data name="SearchResultsFor" xml:space="preserve"><value>Results for “{0}”</value></data>
+  <data name="SearchNoResults" xml:space="preserve"><value>No matching provisions found.</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>The search looks for words in the legal texts and for the meaning of your question, in any language. Search by meaning currently covers the 17 core laws.</value></data>
+  <data name="SearchMeaningOff" xml:space="preserve"><value>Search by meaning is currently unavailable – results are based on words in the legal texts only.</value></data>
 </root>

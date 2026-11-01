@@ -1,0 +1,36 @@
+[
+  { "id": "de-1", "lang": "de", "question": "Unter welchen Voraussetzungen darf der Vermieter einem Mieter ordentlich kündigen?", "expected": ["bgb/573"] },
+  { "id": "de-2", "lang": "de", "question": "Wer ist Kaufmann im Sinne des Handelsgesetzbuchs?", "expected": ["hgb/1"] },
+  { "id": "de-3", "lang": "de", "question": "Wann ist die Befristung eines Arbeitsvertrags ohne sachlichen Grund zulässig?", "expected": ["tzbfg/14"] },
+  { "id": "de-4", "lang": "de", "question": "Wann darf die Wohnung eines Beschuldigten durchsucht werden?", "expected": ["stpo/102", "stpo/105"] },
+  { "id": "de-5", "lang": "de", "question": "Wer erhält Bürgergeld als Grundsicherung für Arbeitsuchende?", "expected": ["sgb-ii/7"] },
+  { "id": "de-6", "lang": "de", "question": "Darf ich die Miete mindern, wenn die Wohnung einen Mangel hat?", "expected": ["bgb/536"] },
+
+  { "id": "ru-1", "lang": "ru", "question": "Какая минимальная продолжительность ежегодного отпуска у работника?", "expected": ["burlg/3"] },
+  { "id": "ru-2", "lang": "ru", "question": "Может ли арендодатель расторгнуть договор аренды квартиры, если она нужна ему самому?", "expected": ["bgb/573"] },
+  { "id": "ru-3", "lang": "ru", "question": "Какое наказание предусмотрено за мошенничество?", "expected": ["stgb/263"] },
+  { "id": "ru-4", "lang": "ru", "question": "Кто имеет право на социальную помощь на жизнь?", "expected": ["sgb-xii/19", "sgb-xii/27"] },
+  { "id": "ru-5", "lang": "ru", "question": "Какие условия нужны для получения бессрочного разрешения на поселение?", "expected": ["aufenthg/9"] },
+  { "id": "ru-6", "lang": "ru", "question": "Какой срок подачи апелляционной жалобы на решение суда по гражданскому делу?", "expected": ["zpo/517"] },
+
+  { "id": "uk-1", "lang": "uk", "question": "Хто отримує дозвіл на проживання для тимчасового захисту?", "expected": ["aufenthg/24"] },
+  { "id": "uk-2", "lang": "uk", "question": "Скільки днів відпустки щонайменше має працівник?", "expected": ["burlg/3"] },
+  { "id": "uk-3", "lang": "uk", "question": "Яке покарання за крадіжку?", "expected": ["stgb/242"] },
+  { "id": "uk-4", "lang": "uk", "question": "Який строк попередження має орендар при розірванні договору оренди квартири?", "expected": ["bgb/573c"] },
+  { "id": "uk-5", "lang": "uk", "question": "Хто має право на базове забезпечення для шукачів роботи?", "expected": ["sgb-ii/7"] },
+  { "id": "uk-6", "lang": "uk", "question": "Які умови натуралізації для отримання німецького громадянства?", "expected": ["stag/10"] },
+
+  { "id": "tr-1", "lang": "tr", "question": "Kiracı kira sözleşmesini en geç ne zaman feshetmeli, fesih süresi nedir?", "expected": ["bgb/573c"] },
+  { "id": "tr-2", "lang": "tr", "question": "Bir işçinin yıllık izni en az kaç gündür?", "expected": ["burlg/3"] },
+  { "id": "tr-3", "lang": "tr", "question": "Hırsızlığın cezası nedir?", "expected": ["stgb/242"] },
+  { "id": "tr-4", "lang": "tr", "question": "Alman vatandaşlığına geçmenin şartları nelerdir?", "expected": ["stag/10"] },
+  { "id": "tr-5", "lang": "tr", "question": "Eşimin Almanya'ya gelmesi için aile birleşimi oturma izni nasıl alınır?", "expected": ["aufenthg/27", "aufenthg/28", "aufenthg/29", "aufenthg/30"] },
+  { "id": "tr-6", "lang": "tr", "question": "İşveren beni geçerli bir sebep olmadan işten çıkarabilir mi?", "expected": ["kschg/1"] },
+
+  { "id": "en-1", "lang": "en", "question": "What is the notice period for a tenant who wants to terminate a residential lease?", "expected": ["bgb/573c"] },
+  { "id": "en-2", "lang": "en", "question": "Can my employer dismiss me without a socially justified reason?", "expected": ["kschg/1"] },
+  { "id": "en-3", "lang": "en", "question": "What is the punishment for murder?", "expected": ["stgb/211"] },
+  { "id": "en-4", "lang": "en", "question": "Who is recognised as a refugee in Germany?", "expected": ["asylg/3"] },
+  { "id": "en-5", "lang": "en", "question": "What is the deadline for filing an objection against an administrative act?", "expected": ["vwgo/70"] },
+  { "id": "en-6", "lang": "en", "question": "Is income from renting out an apartment taxable?", "expected": ["estg/21"] }
+]

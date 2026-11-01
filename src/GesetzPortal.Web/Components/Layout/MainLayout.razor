@@ -12,6 +12,10 @@
         <nav class="site-nav" aria-label="@T["NavLaws"]">
             <a href="@($"/{Lang.Code}/gesetze")">@T["NavLaws"]</a>
         </nav>
+        <form class="site-search" action="@($"/{Lang.Code}/suche")" method="get" role="search">
+            <input type="search" name="q" placeholder="@T["SearchPlaceholder"]" aria-label="@T["SearchPlaceholder"]" maxlength="500" />
+            <button type="submit">@T["SearchButton"]</button>
+        </form>
         <LanguageSwitcher />
     </div>
 </header>

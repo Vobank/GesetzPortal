@@ -1,0 +1,70 @@
+@page "/{Lang}/suche"
+@using GesetzPortal.Infrastructure.Search
+@inject LawSearch Search
+@inject EmbeddingOptions EmbeddingOptions
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+<PageTitle>@(string.IsNullOrWhiteSpace(Q) ? T["SearchHeading"] : T["SearchResultsFor", Q]) – GesetzPortal</PageTitle>
+<HeadContent>
+    @* Страницы результатов не индексируются *@
+    <meta name="robots" content="noindex, follow" />
+</HeadContent>
+
+<div class="page-reading">
+    <h1>@T["SearchHeading"]</h1>
+
+    <form class="search-form" action="@($"/{Lang}/suche")" method="get" role="search">
+        <input type="search" name="q" value="@Q" placeholder="@T["SearchPlaceholder"]" aria-label="@T["SearchPlaceholder"]" maxlength="500" />
+        <button type="submit">@T["SearchButton"]</button>
+    </form>
+    <p class="note">@T["SearchHint"]</p>
+
+    @if (_result is { } result)
+    {
+        @if (!result.MeaningUsed && EmbeddingOptions.Enabled)
+        {
+            <p class="note">@T["SearchMeaningOff"]</p>
+        }
+
+        @if (result.Hits.Count == 0)
+        {
+            <p>@T["SearchNoResults"]</p>
+        }
+        else
+        {
+            <h2 class="search-results__heading">@T["SearchResultsFor", result.Query]</h2>
+            <ol class="search-results">
+                @foreach (var hit in result.Hits)
+                {
+                    <li>
+                        <a class="search-results__link" href="@Citation.UrlFor(Lang, hit.LawSlug, hit.Segment, hit.SubsectionNumber)" lang="de">
+                            <span class="search-results__citation">@hit.Citation</span>
+                            @if (hit.NormTitle is { } title)
+                            {
+                                <span class="search-results__title">@title</span>
+                            }
+                        </a>
+                        <p class="search-results__law" lang="de">@hit.LawTitle</p>
+                        <p class="search-results__snippet" lang="de">@((MarkupString)hit.SnippetHtml)</p>
+                    </li>
+                }
+            </ol>
+        }
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+
+    [SupplyParameterFromQuery(Name = "q")] public string? Q { get; set; }
+
+    private SearchResult? _result;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        if (!string.IsNullOrWhiteSpace(Q))
+            _result = await Search.SearchAsync(Q, limit: 20, CancellationToken.None);
+    }
+}

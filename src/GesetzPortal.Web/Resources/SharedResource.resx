@@ -45,4 +45,11 @@
   <data name="NotFoundText" xml:space="preserve"><value>Die angeforderte Seite gibt es nicht. Vielleicht ist die Adresse falsch geschrieben.</value></data>
   <data name="BackToLaws" xml:space="preserve"><value>Zur Gesetzesübersicht</value></data>
   <data name="Breadcrumb" xml:space="preserve"><value>Navigationspfad</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>In Gesetzen suchen</value></data>
+  <data name="SearchButton" xml:space="preserve"><value>Suchen</value></data>
+  <data name="SearchHeading" xml:space="preserve"><value>Suche</value></data>
+  <data name="SearchResultsFor" xml:space="preserve"><value>Ergebnisse für „{0}“</value></data>
+  <data name="SearchNoResults" xml:space="preserve"><value>Keine passenden Vorschriften gefunden.</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Gesucht wird nach Wörtern im Gesetzestext und nach dem Sinn der Frage – in jeder Sprache. Die Suche nach Sinn umfasst bisher die 17 Kerngesetze.</value></data>
+  <data name="SearchMeaningOff" xml:space="preserve"><value>Die Suche nach Sinn ist gerade nicht verfügbar – Ergebnisse nur nach Wörtern im Gesetzestext.</value></data>
 </root>

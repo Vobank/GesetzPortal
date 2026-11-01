@@ -1,0 +1,79 @@
+using System.Net.Http.Json;
+using System.Text.Json.Serialization;
+
+namespace GesetzPortal.Infrastructure.Search;
+
+/// <summary>Настройки из секции "Embeddings" (решение S1: bge-m3 через Ollama).</summary>
+public sealed class EmbeddingOptions
+{
+    public const string Section = "Embeddings";
+
+    /// <summary>false — смысловой поиск и расчёт векторов выключены (остаётся поиск по словам).</summary>
+    public bool Enabled { get; set; } = true;
+
+    /// <summary>Адрес Ollama (контейнер gesetzportal-ollama из docker-compose.yml).</summary>
+    public string Endpoint { get; set; } = "http://127.0.0.1:11434";
+
+    public string Model { get; set; } = "bge-m3";
+
+    /// <summary>Сколько абзацев отправлять за один запрос при расчёте векторов.</summary>
+    public int BatchSize { get; set; } = 16;
+
+    /// <summary>Длинные абзацы (таблицы, приложения) обрезаются: смысл задаёт начало, а расчёт быстрее.</summary>
+    public int MaxChars { get; set; } = 4000;
+}
+
+/// <summary>Превращает тексты в векторы (эмбеддинги) для смыслового поиска.</summary>
+public interface IEmbeddingClient
+{
+    string Model { get; }
+
+    Task<IReadOnlyList<float[]>> EmbedAsync(IReadOnlyList<string> texts, CancellationToken ct);
+}
+
+/// <summary>
+/// Эмбеддинги через Ollama: POST /api/embed. HttpClient создаётся вручную, как для GII (решение T7).
+/// </summary>
+public sealed class OllamaEmbeddingClient(HttpClient http, EmbeddingOptions options) : IEmbeddingClient
+{
+    public string Model => options.Model;
+
+    public static HttpClient CreateHttpClient(EmbeddingOptions options) =>
+        // Короткое ожидание подключения: Ollama работает рядом; если она выключена, Windows иначе
+        // ждёт ~2 с на каждый отказ в соединении
+        new(new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(10), ConnectTimeout = TimeSpan.FromSeconds(1) })
+        {
+            BaseAddress = new Uri(options.Endpoint.TrimEnd('/') + "/"),
+            // Первый запрос загружает модель в память — это может занять до минуты
+            Timeout = TimeSpan.FromMinutes(5),
+        };
+
+    public async Task<IReadOnlyList<float[]>> EmbedAsync(IReadOnlyList<string> texts, CancellationToken ct)
+    {
+        if (texts.Count == 0) return [];
+
+        using var response = await http.PostAsJsonAsync("api/embed", new EmbedRequest(options.Model, texts, Truncate: true), ct);
+        if (!response.IsSuccessStatusCode)
+        {
+            var body = await response.Content.ReadAsStringAsync(ct);
+            throw new HttpRequestException(
+                $"Ollama ответила {(int)response.StatusCode}: {body}. Запущен ли контейнер и скачана ли модель {options.Model}?");
+        }
+
+        var result = await response.Content.ReadFromJsonAsync<EmbedResponse>(ct)
+            ?? throw new InvalidOperationException("Пустой ответ Ollama.");
+        if (result.Embeddings.Count != texts.Count)
+            throw new InvalidOperationException($"Ollama вернула {result.Embeddings.Count} векторов вместо {texts.Count}.");
+        if (result.Embeddings.Any(e => e.Length != SubsectionEmbedding.Dimensions))
+            throw new InvalidOperationException(
+                $"Размер вектора модели {options.Model} не {SubsectionEmbedding.Dimensions} — нужна другая колонка в базе.");
+        return result.Embeddings;
+    }
+
+    private sealed record EmbedRequest(
+        [property: JsonPropertyName("model")] string Model,
+        [property: JsonPropertyName("input")] IReadOnlyList<string> Input,
+        [property: JsonPropertyName("truncate")] bool Truncate);
+
+    private sealed record EmbedResponse([property: JsonPropertyName("embeddings")] List<float[]> Embeddings);
+}

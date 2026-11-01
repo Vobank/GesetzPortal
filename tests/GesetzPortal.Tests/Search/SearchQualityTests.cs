@@ -1,0 +1,113 @@
+using System.Text;
+using System.Text.Json;
+using GesetzPortal.Infrastructure.Persistence;
+using GesetzPortal.Infrastructure.Search;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
+using Xunit.Abstractions;
+
+namespace GesetzPortal.Tests.Search;
+
+/// <summary>
+/// Запускается только по требованию: нужны база с законами ядра и Ollama с bge-m3.
+/// <code>
+/// $env:GESETZPORTAL_SEARCH_EVAL = "1"
+/// dotnet test GesetzPortal.slnx --filter Category=SearchQuality
+/// </code>
+/// Отчёт (Markdown) — в файл из GESETZPORTAL_SEARCH_REPORT, если переменная задана.
+/// </summary>
+public sealed class SearchQualityFactAttribute : FactAttribute
+{
+    public SearchQualityFactAttribute()
+    {
+        if (Environment.GetEnvironmentVariable("GESETZPORTAL_SEARCH_EVAL") != "1")
+            Skip = "Проверка качества поиска: нужны база и Ollama (GESETZPORTAL_SEARCH_EVAL=1).";
+    }
+}
+
+[Trait("Category", "SearchQuality")]
+public class SearchQualityTests(ITestOutputHelper output)
+{
+    /// <summary>
+    /// Нижняя граница доли вопросов, у которых ожидаемая норма в первых пяти результатах (гибридный поиск).
+    /// Выставлена по замеру 01.11.2026 с небольшим запасом — тест ловит ухудшение.
+    /// </summary>
+    public const double MinimumTop5 = 0.70;
+
+    private sealed record Question(string Id, string Lang, string Question_, string[] Expected);
+
+    private static IReadOnlyList<Question> LoadQuestions()
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "Search", "search-questions.json");
+        using var doc = JsonDocument.Parse(File.ReadAllText(path));
+        return doc.RootElement.EnumerateArray()
+            .Select(e => new Question(
+                e.GetProperty("id").GetString()!,
+                e.GetProperty("lang").GetString()!,
+                e.GetProperty("question").GetString()!,
+                e.GetProperty("expected").EnumerateArray().Select(x => x.GetString()!).ToArray()))
+            .ToList();
+    }
+
+    private static (GesetzPortalDbContext Db, LawSearch Search) CreateSearch()
+    {
+        var connection = Environment.GetEnvironmentVariable("GESETZPORTAL_DB")
+            ?? "Host=localhost;Port=5432;Database=gesetzportal;Username=gesetzportal;Password=dev_password_change_me";
+        var db = new GesetzPortalDbContext(new DbContextOptionsBuilder<GesetzPortalDbContext>()
+            .UseNpgsql(connection, npgsql => npgsql.UseVector())
+            .Options);
+        var options = new EmbeddingOptions();
+        var client = new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(options), options);
+        return (db, new LawSearch(db, client, options, NullLogger<LawSearch>.Instance));
+    }
+
+    [SearchQualityFact]
+    public async Task Expected_norm_is_in_top_five_for_most_questions()
+    {
+        var questions = LoadQuestions();
+        var (db, search) = CreateSearch();
+        await using var _ = db;
+
+        var report = new StringBuilder();
+        report.AppendLine("| № | Язык | Вопрос | Ожидается | Слова | Смысл | Вместе | Первые 5 (вместе) |");
+        report.AppendLine("|---|---|---|---|---|---|---|---|");
+
+        var totals = new Dictionary<SearchSources, int> { [SearchSources.Text] = 0, [SearchSources.Meaning] = 0, [SearchSources.All] = 0 };
+        var byLanguage = new Dictionary<string, (int Hits, int Count)>();
+
+        foreach (var q in questions)
+        {
+            var ranks = new Dictionary<SearchSources, int?>();
+            IReadOnlyList<string> topAll = [];
+            foreach (var sources in new[] { SearchSources.Text, SearchSources.Meaning, SearchSources.All })
+            {
+                var result = await search.SearchAsync(q.Question_, 5, CancellationToken.None, sources);
+                var keys = result.Hits.Select(h => $"{h.LawSlug}/{h.Segment}").ToList();
+                var index = keys.FindIndex(k => q.Expected.Contains(k));
+                ranks[sources] = index >= 0 ? index + 1 : null;
+                if (index >= 0) totals[sources]++;
+                if (sources == SearchSources.All) topAll = result.Hits.Select(h => h.Citation.ToString()).ToList();
+            }
+
+            var (h, c) = byLanguage.GetValueOrDefault(q.Lang);
+            byLanguage[q.Lang] = (h + (ranks[SearchSources.All] is null ? 0 : 1), c + 1);
+
+            static string Mark(int? rank) => rank is { } r ? $"✓ {r}" : "✗";
+            report.AppendLine($"| {q.Id} | {q.Lang} | {q.Question_} | {string.Join(", ", q.Expected)} | " +
+                $"{Mark(ranks[SearchSources.Text])} | {Mark(ranks[SearchSources.Meaning])} | {Mark(ranks[SearchSources.All])} | " +
+                $"{string.Join("; ", topAll)} |");
+        }
+
+        report.AppendLine();
+        report.AppendLine($"В первых пяти: слова — {totals[SearchSources.Text]} из {questions.Count}, " +
+            $"смысл — {totals[SearchSources.Meaning]} из {questions.Count}, вместе — {totals[SearchSources.All]} из {questions.Count}.");
+        report.AppendLine("По языкам (вместе): " + string.Join(", ", byLanguage.Select(kv => $"{kv.Key} {kv.Value.Hits}/{kv.Value.Count}")));
+
+        output.WriteLine(report.ToString());
+        if (Environment.GetEnvironmentVariable("GESETZPORTAL_SEARCH_REPORT") is { Length: > 0 } reportPath)
+            await File.WriteAllTextAsync(reportPath, report.ToString());
+
+        var rate = (double)totals[SearchSources.All] / questions.Count;
+        Assert.True(rate >= MinimumTop5, $"Ожидаемая норма в первых пяти: {rate:P0} (нужно не меньше {MinimumTop5:P0}).");
+    }
+}

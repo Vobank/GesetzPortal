@@ -2,6 +2,7 @@ using System.Diagnostics;
 using GesetzPortal.Infrastructure.Gii;
 using GesetzPortal.Infrastructure.Import;
 using GesetzPortal.Infrastructure.Persistence;
+using GesetzPortal.Infrastructure.Search;
 using Microsoft.Extensions.Options;
 
 namespace GesetzPortal.Importer;
@@ -104,6 +105,24 @@ public sealed class ImportWorker(
 
         if (failed.Count > 0)
             logger.LogWarning("Законы с ошибками: {Slugs}", string.Join(", ", failed));
+
+        await IndexEmbeddingsAsync(ct);
+    }
+
+    /// <summary>Векторы для смыслового поиска (законы ядра). Без Ollama импорт не прерывается.</summary>
+    private async Task IndexEmbeddingsAsync(CancellationToken ct)
+    {
+        using var scope = scopes.CreateScope();
+        if (!scope.ServiceProvider.GetRequiredService<EmbeddingOptions>().Enabled) return;
+        try
+        {
+            var count = await scope.ServiceProvider.GetRequiredService<EmbeddingIndexer>().IndexAsync(ct);
+            if (count > 0) logger.LogInformation("Посчитано векторов: {Count}", count);
+        }
+        catch (HttpRequestException ex)
+        {
+            logger.LogWarning("Векторы не посчитаны: {Message} Запустите: docker compose up -d", ex.Message);
+        }
     }
 
     private async Task<IReadOnlyList<string>> SelectLawsAsync(ImportOptions o, CancellationToken ct)
