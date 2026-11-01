@@ -52,10 +52,19 @@ public static partial class AnswerLanguage
     {
         if (expected is null) return false;
         var detected = DetectAnswer(answer);
-        return detected is not null && !string.Equals(detected, expected, StringComparison.OrdinalIgnoreCase);
+        if (detected is not null && !string.Equals(detected, expected, StringComparison.OrdinalIgnoreCase)) return true;
+
+        // Смешанный ответ: первая фраза на языке вопроса, объяснение — на другом. Проверяется каждый
+        // заметный абзац (от 12 слов без цитат) отдельно.
+        return ParagraphRegex().Split(StripQuoted(answer))
+            .Where(p => WordRegex().Count(p) >= 12)
+            .Select(p => Detect(p, minScore: 4, cyrillicWithoutMarksIsRussian: false))
+            .Any(lang => lang is not null && !string.Equals(lang, expected, StringComparison.OrdinalIgnoreCase));
     }
 
-    public static string? Detect(string text, int minScore)
+    /// <param name="cyrillicWithoutMarksIsRussian">Кириллица без і/ї/є/ґ и без ы/э/ъ/ё — русский (для вопросов)
+    /// или «не определён» (для отдельных абзацев ответа, где короткий украинский абзац может обойтись без «і»).</param>
+    public static string? Detect(string text, int minScore, bool cyrillicWithoutMarksIsRussian = true)
     {
         var lower = text.ToLowerInvariant();
 
@@ -64,7 +73,9 @@ public static partial class AnswerLanguage
         var cyrillic = lower.Count(c => c is >= 'а' and <= 'я') + ukLetters + ruLetters;
         var latin = lower.Count(char.IsAsciiLetterLower);
         // В украинском почти в каждой фразе есть «і», в русском этой буквы нет
-        if (cyrillic > latin) return ukLetters == 0 ? "ru" : ruLetters == 0 ? "uk" : ukLetters > ruLetters ? "uk" : "ru";
+        if (cyrillic > latin)
+            return ukLetters == 0 && ruLetters == 0 ? (cyrillicWithoutMarksIsRussian ? "ru" : null)
+                : ukLetters == 0 ? "ru" : ruLetters == 0 ? "uk" : ukLetters > ruLetters ? "uk" : "ru";
 
         var words = WordRegex().Matches(lower).Select(m => m.Value).ToList();
         var scores = Words.ToDictionary(kv => kv.Key, kv => words.Count(w => kv.Value.Contains(w)));
@@ -93,6 +104,10 @@ public static partial class AnswerLanguage
 
     [GeneratedRegex(@"\p{L}+")]
     private static partial Regex WordRegex();
+
+    // Абзац: пустая строка или новый пункт списка / заголовок
+    [GeneratedRegex(@"\r?\n\s*\r?\n|\r?\n(?=\s*(?:[-*•]|\d+\.|\*\*))")]
+    private static partial Regex ParagraphRegex();
 
     [GeneratedRegex(@"„[^“”""]*[“”""]|""[^""\n]*""|«[^»]*»|‚[^‘’]*[‘’]|\([^)]*\)|^\W*STATUS:.*$|^\W*Norm(en)?:.*$|^\W*Норми?:.*$",
         RegexOptions.Multiline)]

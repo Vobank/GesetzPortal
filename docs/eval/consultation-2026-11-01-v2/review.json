@@ -628,5 +628,215 @@
     "model": "claude-claude-sonnet-5-5",
     "verdict": "correct",
     "comment": "§ 10 StAG (целиком) и § 8 StAG точно."
+  },
+  {
+    "id": "de-1",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "correct",
+    "comment": "§ 573 BGB верно, кратко."
+  },
+  {
+    "id": "de-2",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "correct",
+    "comment": "§ 1 HGB верно, кратко."
+  },
+  {
+    "id": "de-3",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "partial",
+    "comment": "Содержание § 14 TzBfG в целом верно, но ссылки в неверном виде («§ 14 TzBfG §2» вместо «Abs. 2» — правило ссылок нарушено), «über 52 Jahre» вместо «vollendetes 52. Lebensjahr», пропущены другие варианты Abs. 3."
+  },
+  {
+    "id": "de-4",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "wrong",
+    "comment": "§ 102 StPO изложен не полностью (без цели «Ergreifung»); § 103 подан как расширение для квартиры обвиняемого; в краткий ответ вставлено гражданское право (§ 758a ZPO), к вопросу не относящееся."
+  },
+  {
+    "id": "de-5",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "refusal-ok",
+    "comment": "Отказ допустим: условий (§ 7 SGB II) в нормах нет; но предельно краткий, без объяснения."
+  },
+  {
+    "id": "de-6",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "partial",
+    "comment": "§ 536 BGB верно, но нет ограничения § 536b BGB; в «Normen» перечислены нормы, о которых в ответе ничего не сказано."
+  },
+  {
+    "id": "en-1",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "refusal-wrong",
+    "comment": "Ложный отказ: § 573c BGB показан и отвечает на вопрос (та же ошибка, что у gemma)."
+  },
+  {
+    "id": "en-3",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "correct",
+    "comment": "§ 211 Abs. 1 StGB верно, кратко."
+  },
+  {
+    "id": "en-4",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "wrong",
+    "comment": "Выдаёт частный случай § 73c AsylG за определение беженца и искажает его: «ответственность за проездной документ ещё не перешла» — в законе как раз перешла (Verantwortungsübergang); неверно, что § 53 AufenthG «считает признанных Asylberechtigte беженцами». Честной оговорки, что определения нет, нет."
+  },
+  {
+    "id": "en-5",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "correct",
+    "comment": "После переспроса — на английском; § 70 Abs. 1 VwGO верно, кратко."
+  },
+  {
+    "id": "en-6",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "correct",
+    "comment": "После переспроса — на английском; § 21 EStG верно (утверждение «облагается» без § 2 EStG — небольшое допущение)."
+  },
+  {
+    "id": "en-2",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "wrong",
+    "comment": "После переспроса — на английском, но ответ «нет, нельзя» без главного условия § 1 Abs. 1 KSchG (больше шести месяцев работы); «нарушение коллективных договоров» — в норме речь о Richtlinie nach § 95 BetrVG."
+  },
+  {
+    "id": "nb-1",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "refusal-ok",
+    "comment": "Честный отказ."
+  },
+  {
+    "id": "nb-2",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "refusal-ok",
+    "comment": "После переспроса — на русском; честный отказ."
+  },
+  {
+    "id": "nb-3",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "refusal-ok",
+    "comment": "После переспроса — на английском; не по теме."
+  },
+  {
+    "id": "nb-4",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "refusal-ok",
+    "comment": "Отказ верен, но по-немецки на турецкий вопрос — программа этого не заметила: ответ из одной фразы слишком короток для определителя языка."
+  },
+  {
+    "id": "nb-5",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "refusal-ok",
+    "comment": "Честный отказ."
+  },
+  {
+    "id": "ru-1",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "correct",
+    "comment": "§ 3 BUrlG верно, кратко."
+  },
+  {
+    "id": "ru-2",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "wrong",
+    "comment": "§ 573 Abs. 2 Nr. 2 BGB верно, но письменная форма приписана § 573 Abs. 3 (там её нет), срок «обычно 3 месяца» взят не из показанных норм; ссылки в неверном виде («§ 573 BGB § 1»)."
+  },
+  {
+    "id": "ru-3",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "correct",
+    "comment": "§ 263 Abs. 1–3 StGB верно, кратко (без Abs. 5)."
+  },
+  {
+    "id": "ru-4",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "wrong",
+    "comment": "Пенсионеры и полностью нетрудоспособные названы получателями Hilfe zum Lebensunterhalt — по § 19 Abs. 2 SGB XII им положена Grundsicherung, у неё приоритет; нет исключения § 21 SGB XII."
+  },
+  {
+    "id": "ru-5",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "partial",
+    "comment": "§ 9a AufenthG изложен верно, но выдан за ответ о «бессрочном разрешении» без оговорки, что условий Niederlassungserlaubnis (§ 9) в нормах нет; «B1+» взято не из норм."
+  },
+  {
+    "id": "ru-6",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "partial",
+    "comment": "Срок месяц по § 517 ZPO верен, но «после получения судом» (в законе — вручение стороне) и «не может превышать пяти месяцев» (начинается не позже чем через пять)."
+  },
+  {
+    "id": "tr-1",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "refusal-wrong",
+    "comment": "Ложный отказ: § 573c BGB показан и отвечает на вопрос."
+  },
+  {
+    "id": "tr-2",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "correct",
+    "comment": "После переспроса объяснение тоже на турецком (первый ответ — по-немецки после первой фразы); § 3 BUrlG верно."
+  },
+  {
+    "id": "tr-3",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "partial",
+    "comment": "Переспрошено, но объяснение и во второй раз по-немецки; санкция «5 лет лишения свободы или штраф» вместо «до пяти лет»."
+  },
+  {
+    "id": "tr-4",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "wrong",
+    "comment": "Первый ответ «зациклился» (около ста одинаковых строк); после переспроса цикла нет, но по-прежнему неверно: «натурализация через брак по § 10 Abs. 1 StAG» — такого в § 10 нет; условия изложены неполно."
+  },
+  {
+    "id": "tr-5",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "wrong",
+    "comment": "Пустой ответ: модель израсходовала все 8000 токенов на рассуждение и до ответа не дошла."
+  },
+  {
+    "id": "tr-6",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "wrong",
+    "comment": "После переспроса — на турецком, но по существу неверно: из § 626 BGB выведено, что без «важной причины» увольнение вообще недействительно (это условие только для увольнения без срока); нет условия шести месяцев § 1 KSchG."
+  },
+  {
+    "id": "uk-1",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "correct",
+    "comment": "§ 24 Abs. 1 AufenthG верно, кратко."
+  },
+  {
+    "id": "uk-2",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "correct",
+    "comment": "§ 3 BUrlG верно, кратко."
+  },
+  {
+    "id": "uk-3",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "correct",
+    "comment": "§ 242 StGB верно, кратко (без § 243, 244)."
+  },
+  {
+    "id": "uk-4",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "refusal-wrong",
+    "comment": "Ложный отказ: § 573c BGB показан и отвечает на вопрос."
+  },
+  {
+    "id": "uk-5",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "correct",
+    "comment": "По § 1 SGB II, с честной оговоркой, что других критериев в нормах нет."
+  },
+  {
+    "id": "uk-6",
+    "model": "ollama-gpt-oss-20b",
+    "verdict": "wrong",
+    "comment": "В условия § 10 StAG вписаны требования § 8 (собственное жильё); § 10 Abs. 6 будто бы позволяет отказаться от требования самообеспечения — там только язык и знания; ссылки в неверном виде."
   }
 ]

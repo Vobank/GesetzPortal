@@ -3,7 +3,7 @@
 //   dotnet run --project tools/GesetzPortal.Eval -- prepare <папка> <вопросы.json> [<вопросы.json> …]
 //       (повторный запуск добавляет только новые вопросы, готовые запросы не меняются)
 //       поиск норм и одинаковые запросы для всех моделей: prompts.json, system.txt, prompts/<id>.txt
-//   dotnet run --project tools/GesetzPortal.Eval -- run <папка> <Ollama|Anthropic> <модель>
+//   dotnet run --project tools/GesetzPortal.Eval -- run <папка> <Ollama|Anthropic> <модель> [<think: false|true|low|medium|high>] [<токенов>]
 //       ответы модели в answers/<модель>/<id>.txt (уже готовые пропускаются)
 //   dotnet run --project tools/GesetzPortal.Eval -- import-claude <папка> <имя>
 //       ответы чистого запуска `claude -p --output-format json` (answers-raw/<имя>/<id>.json) в общий вид
@@ -55,7 +55,7 @@ switch (args[0])
         await PrepareAsync(args.Skip(2).ToList());
         return 0;
     case "run":
-        await RunAsync(args[2], args[3]);
+        await RunAsync(args[2], args[3], args.Length > 4 ? args[4] : "false", args.Length > 5 ? int.Parse(args[5]) : 2000);
         return 0;
     case "score":
         await ScoreAsync();
@@ -64,7 +64,11 @@ switch (args[0])
         await ImportClaudeAsync(args[2]);
         return 0;
     case "retry-language":
-        await RetryLanguageAsync(args[2], args.Length > 4 ? args[3] : null, args.Length > 4 ? args[4] : null);
+        await RetryLanguageAsync(args[2], args.Length > 4 ? args[3] : null, args.Length > 4 ? args[4] : null,
+            args.Length > 5 ? args[5] : "false", args.Length > 6 ? int.Parse(args[6]) : 2000);
+        return 0;
+    case "lang-audit":
+        LangAudit();
         return 0;
     case "import-retry":
         await ImportRetryAsync(args[2]);
@@ -100,9 +104,9 @@ async Task PrepareAsync(IReadOnlyList<string> questionFiles)
     Console.WriteLine($"Запросов: {prompts.Count} → {dir}");
 }
 
-async Task RunAsync(string provider, string modelName)
+async Task RunAsync(string provider, string modelName, string think, int maxTokens)
 {
-    var options = new ConsultationOptions { Provider = provider, Model = modelName };
+    var options = new ConsultationOptions { Provider = provider, Model = modelName, Think = think, MaxAnswerTokens = maxTokens };
     var model = DependencyInjection.CreateModel(options);
     var prompts = LoadPrompts();
     var outDir = Path.Combine(dir, "answers", SafeName(model.Name));
@@ -140,11 +144,12 @@ ChatReply ReadReply(string outDir, string id)
 
 // Готовые ответы не на языке вопроса: для Ollama — повторный запрос сразу, для Claude — запросы
 // в retry-prompts/<модель>/ (ответы чистого запуска — в answers-raw-retry/<модель>/, затем import-retry)
-async Task RetryLanguageAsync(string modelDir, string? provider, string? modelName)
+async Task RetryLanguageAsync(string modelDir, string? provider, string? modelName, string think, int maxTokens)
 {
     var outDir = Path.Combine(dir, "answers", modelDir);
     var system = await File.ReadAllTextAsync(Path.Combine(dir, "system.txt"));
-    IChatModel? model = provider is null ? null : DependencyInjection.CreateModel(new ConsultationOptions { Provider = provider, Model = modelName! });
+    IChatModel? model = provider is null ? null : DependencyInjection.CreateModel(
+        new ConsultationOptions { Provider = provider, Model = modelName!, Think = think, MaxAnswerTokens = maxTokens });
     foreach (var p in LoadPrompts())
     {
         if (!File.Exists(Path.Combine(outDir, $"{p.Id}.txt")) || File.Exists(Path.Combine(outDir, $"{p.Id}.first.txt"))) continue;
@@ -265,6 +270,7 @@ async Task ScoreAsync()
                 Seconds: meta?.Seconds ?? 0,
                 result.Citations,
                 AnswerLang: AnswerLanguage.DetectAnswer(text),
+                WrongLanguage: AnswerLanguage.IsWrong(text, p.Lang),
                 FirstLang: File.Exists(Path.Combine(answersRoot, modelDir, $"{p.Id}.first.txt"))
                     ? AnswerLanguage.DetectAnswer(await File.ReadAllTextAsync(Path.Combine(answersRoot, modelDir, $"{p.Id}.first.txt"))) ?? "?"
                     : null);
@@ -275,7 +281,7 @@ async Task ScoreAsync()
             answers.AppendLine($"Найдено: {string.Join(", ", p.Norms.Select(n => n.Citation))}. Ожидается: {(p.ExpectNoBasis ? "отказ" : string.Join(", ", p.Expected))}.");
             answers.AppendLine($"Программа: статус {result.Status}{(statusOk ? "" : " ✗")}" +
                 (row.FirstLang is not null ? $", переспрошено: первый ответ был на {row.FirstLang}" : "") +
-                (row.WrongLanguage ? $", язык ответа {row.AnswerLang} вместо {p.Lang} ✗" : "") + ". Ссылки: " +
+                (row.WrongLanguage ? $", ответ (целиком или абзацами) не на {p.Lang} ✗" : "") + ". Ссылки: " +
                 (result.Citations.Count == 0 ? "нет" : string.Join(", ", result.Citations.Select(c => c.Text + Mark(c.Kind)))) + ".");
             if (reviews.TryGetValue((p.Id, modelDir), out var review))
                 answers.AppendLine($"Оценка Claude Code (не проверена юристом): **{VerdictText(review.Verdict)}** — {review.Comment}");
@@ -295,7 +301,7 @@ async Task ScoreAsync()
             $"{answerable.Count(r => r.ExpectedInContext)} из {answerable.Count} | {answerable.Count(r => r.ExpectedCited)} из {answerable.Count} | " +
             $"{noBasis.Count(r => r.StatusOk)} из {noBasis.Count} | {rows.Count(r => r.RefusedWithCitations)} | " +
             $"{rows.Count(r => r.FirstLang is not null)}{(rows.Any(r => r.FirstLang is not null) ? $" ({string.Join(", ", rows.Where(r => r.FirstLang is not null).Select(r => $"{r.Prompt.Id}: {r.FirstLang}"))})" : "")} | " +
-            $"{rows.Count(r => r.WrongLanguage)}{(rows.Any(r => r.WrongLanguage) ? $" ({string.Join(", ", rows.Where(r => r.WrongLanguage).Select(r => $"{r.Prompt.Id}: {r.AnswerLang}"))})" : "")} | " +
+            $"{rows.Count(r => r.WrongLanguage)}{(rows.Any(r => r.WrongLanguage) ? $" ({string.Join(", ", rows.Where(r => r.WrongLanguage).Select(r => r.Prompt.Id))})" : "")} | " +
             $"{(rows.Count == 0 ? 0 : rows.Average(r => r.Seconds)):F0} |");
         citationsTable.AppendLine($"| {modelDir} | {all.Count} | {Count(CitationKind.Shown)} | {Count(CitationKind.MentionedInShown)} | " +
             $"{Count(CitationKind.Outside)} | {Count(CitationKind.Invented)} | {Count(CitationKind.LawNotLoaded)} | {Count(CitationKind.NoLaw)} |");
@@ -444,6 +450,23 @@ async Task ImportClaudeAsync(string rawName)
     Console.WriteLine($"Импортировано: {Directory.GetFiles(outDir, "*.txt").Count(f => !f.EndsWith(".first.txt"))}");
 }
 
+// Все ответы папки (и первые попытки до переспроса), которые определитель считает не на языке вопроса
+void LangAudit()
+{
+    var prompts = LoadPrompts().ToDictionary(p => p.Id);
+    var total = 0;
+    foreach (var file in Directory.GetFiles(Path.Combine(dir, "answers"), "*.txt", SearchOption.AllDirectories).Order())
+    {
+        var name = Path.GetFileName(file);
+        var id = name.Replace(".first.txt", "").Replace(".txt", "");
+        if (!prompts.TryGetValue(id, out var p)) continue;
+        total++;
+        if (AnswerLanguage.IsWrong(File.ReadAllText(file), p.Lang))
+            Console.WriteLine($"{Path.GetFileName(Path.GetDirectoryName(file))}/{name}: ожидается {p.Lang}, целиком {AnswerLanguage.DetectAnswer(File.ReadAllText(file)) ?? "?"}");
+    }
+    Console.WriteLine($"Проверено ответов: {total}");
+}
+
 List<Prompt> LoadPrompts() =>
     JsonSerializer.Deserialize<List<Prompt>>(File.ReadAllText(Path.Combine(dir, "prompts.json")), json)!;
 
@@ -461,7 +484,4 @@ record Review(string Id, string Model, string Verdict, string Comment);
 record Meta(int? InputTokens, int? OutputTokens, double Seconds, string? StopReason);
 
 record Row(Prompt Prompt, ConsultationStatus Status, bool StatusOk, bool ExpectedInContext, bool ExpectedCited, bool RefusedWithCitations,
-    double Seconds, IReadOnlyList<CheckedCitation> All, string? AnswerLang, string? FirstLang)
-{
-    public bool WrongLanguage => AnswerLang is not null && AnswerLang != Prompt.Lang;
-}
+    double Seconds, IReadOnlyList<CheckedCitation> All, string? AnswerLang, bool WrongLanguage, string? FirstLang);

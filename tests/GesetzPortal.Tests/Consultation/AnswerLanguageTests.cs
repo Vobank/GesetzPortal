@@ -150,3 +150,48 @@ public class LanguageRetryTests
         Assert.False(result.Retried);
     }
 }
+
+public class OllamaThinkTests
+{
+    [Theory]
+    [InlineData("false", false)]
+    [InlineData("", false)]
+    [InlineData("true", true)]
+    public void Boolean_think_values(string think, bool expected) =>
+        Assert.Equal(expected, OllamaChatModel.ThinkValue(think));
+
+    // gpt-oss: рассуждение не отключается, передаётся уровень
+    [Fact]
+    public void Gpt_oss_levels_stay_strings() => Assert.Equal("medium", OllamaChatModel.ThinkValue(" Medium "));
+}
+
+public class MixedLanguageTests
+{
+    // gpt-oss, tr-2: первая фраза на турецком, объяснение по-немецки
+    [Fact]
+    public void Turkish_start_with_german_explanation_is_wrong()
+    {
+        const string answer = """
+            STATUS: ANSWER
+            Bir işçinin yıllık izni en az 24 iş günüdür.
+
+            **Begründung**
+            Nach § 3 BUrlG beträgt der Urlaub jährlich mindestens 24 Werktage. Werktage sind laut § 3 BUrlG alle Kalendertage,
+            die weder Sonn- noch gesetzliche Feiertage sind. Damit ist die Mindestanzahl der Urlaubstage für einen Arbeitnehmer festgelegt.
+            """;
+        Assert.True(AnswerLanguage.IsWrong(answer, "tr"));
+    }
+
+    // Короткий украинский абзац без «і/ї/є» не должен считаться русским
+    [Fact]
+    public void Short_ukrainian_paragraph_without_marks_is_not_russian()
+    {
+        const string answer = """
+            STATUS: ANSWER
+            Орендар може розірвати договір не пізніше третього робочого дня місяця; це приблизно три місяці.
+
+            - Подовження строку лише для орендодавця: „Die Kündigungsfrist für den Vermieter verlängert sich…“ Тому для орендаря строк залишається таким самим, як завжди, без змін.
+            """;
+        Assert.False(AnswerLanguage.IsWrong(answer, "uk"));
+    }
+}

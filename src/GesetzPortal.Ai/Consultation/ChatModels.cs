@@ -37,7 +37,7 @@ public sealed class OllamaChatModel(HttpClient http, ConsultationOptions options
             options.Model,
             [new Message("system", system), new Message("user", user)],
             Stream: false,
-            Think: false,
+            ThinkValue(options.Think),
             new ChatOptions(options.ContextTokens, options.Temperature, options.MaxAnswerTokens));
 
         using var response = await http.PostAsJsonAsync("api/chat", request, ct);
@@ -53,6 +53,17 @@ public sealed class OllamaChatModel(HttpClient http, ConsultationOptions options
             stopwatch.Elapsed, result.DoneReason);
     }
 
+    /// <summary>
+    /// Режим рассуждения для Ollama: "false"/"true" — обычные модели (Qwen, gemma);
+    /// "low"/"medium"/"high" — gpt-oss, у которой рассуждение не отключается, а только регулируется.
+    /// </summary>
+    public static object ThinkValue(string think) => think.Trim().ToLowerInvariant() switch
+    {
+        "false" or "" => false,
+        "true" => true,
+        var level => level,
+    };
+
     private sealed record Message([property: JsonPropertyName("role")] string Role, [property: JsonPropertyName("content")] string Content);
 
     private sealed record ChatOptions(
@@ -64,7 +75,7 @@ public sealed class OllamaChatModel(HttpClient http, ConsultationOptions options
         [property: JsonPropertyName("model")] string Model,
         [property: JsonPropertyName("messages")] IReadOnlyList<Message> Messages,
         [property: JsonPropertyName("stream")] bool Stream,
-        [property: JsonPropertyName("think")] bool Think,
+        [property: JsonPropertyName("think")] object Think,
         [property: JsonPropertyName("options")] ChatOptions Options);
 
     private sealed record ChatResponse(

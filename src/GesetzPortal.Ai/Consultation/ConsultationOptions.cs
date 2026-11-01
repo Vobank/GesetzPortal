@@ -41,7 +41,14 @@ public sealed class ConsultationOptions
     /// <summary>Ответ не на языке вопроса — один повторный запрос с напоминанием (решение C5).</summary>
     public bool RetryWrongLanguage { get; set; } = true;
 
+    /// <summary>
+    /// Предел токенов ответа. У рассуждающих моделей (gpt-oss) сюда входит и рассуждение, поэтому для них
+    /// предел нужен больше (например, 8000), иначе ответ обрывается.
+    /// </summary>
     public int MaxAnswerTokens { get; set; } = 2000;
+
+    /// <summary>Для Ollama: рассуждение модели — "false" (по умолчанию), "true" или для gpt-oss "low"/"medium"/"high".</summary>
+    public string Think { get; set; } = "false";
 
     /// <summary>Для Ollama: низкая — меньше «фантазии».</summary>
     public double Temperature { get; set; } = 0.2;
