@@ -1,0 +1,103 @@
+# GesetzPortal
+
+Рабочее название. Профессиональный сайт о федеральном законодательстве Германии с тремя режимами:
+**чтение законов**, **консультация** (ответ на вопрос со ссылками на конкретные нормы)
+и **обучение**. Аудитория — весь мир, первая волна — 12 языков.
+
+Документы проекта: `docs/roadmap.md` (шаги и текущий статус), `docs/decisions.md`
+(решения, причины, отвергнутые варианты, открытые вопросы), `docs/known-issues.md`
+(ограничения и долги; если файла нет — создать при первой найденной проблеме).
+
+## Как мы работаем
+
+- **Claude Code сам пишет код, собирает, запускает тесты и коммитит каждый законченный шаг.**
+  Владелец ставит задачи, проверяет результат и принимает решения по открытым вопросам.
+- Шаг = законченный кусок работы + отдельный коммит с сообщением на русском
+  (пример: «Импортёр законов»). Исправления — отдельными коммитами.
+- Перед коммитом: `dotnet build` без ошибок **и без предупреждений**, все тесты зелёные.
+  Если что-то не удалось проверить — прямо сказать владельцу, не выдавать за проверенное.
+- **В конце каждого шага обязательно обновить `docs/roadmap.md` (статус, хеш коммита, текущий шаг)
+  и `docs/decisions.md` (новые решения с причинами и отвергнутыми вариантами).**
+  Новые ограничения — в `docs/known-issues.md`. Документы коммитятся вместе с шагом.
+- **Общение с владельцем — на русском, объяснения простые.** Владелец не профессиональный
+  разработчик: без лишнего жаргона, с точными командами, если ему нужно что-то сделать самому.
+- Открытый вопрос из `docs/decisions.md` не решать молча: предложить вариант с причинами
+  и дождаться ответа владельца.
+- Перед необратимыми действиями (удаление данных, `git push --force`, массовый переразбор
+  в продакшене) — спросить владельца.
+
+## Главные требования владельца
+
+- **Не похоже на продукт ИИ**: ориентир — юридические издания (beck-online), не чат-боты.
+  Без пузырей чата, градиентов, «искр».
+- **Консультация не отходит от темы**: только право Германии, только по найденным в базе нормам,
+  каждая ссылка в ответе проверяется кодом. Нет основания — честно сказать, не выдумывать.
+- Качество важнее скорости («можем писать хоть месяц»).
+- Позиционирование — правовая **информация**, не Rechtsberatung (RDG).
+
+## Стек
+
+- .NET 10, C#, Visual Studio Community 2026; решение `GesetzPortal.slnx` в `C:\Projects\GesetzPortal`.
+- ASP.NET Core + Blazor (серверный рендеринг ради SEO, интерактивность — Interactive Server).
+- PostgreSQL 17 + pgvector в Docker (`docker-compose.yml`, образ `pgvector/pgvector:pg17`).
+- EF Core + Npgsql.EntityFrameworkCore.PostgreSQL + Pgvector.EntityFrameworkCore (версии — в `.csproj`).
+- xUnit. Языковая модель, модель эмбеддингов и хостинг — **открытые вопросы**.
+
+## Структура решения
+
+```
+src/GesetzPortal.Web             сайт (Blazor). Сейчас: пустой шаблон + подключение БД.
+                                 План: чтение законов, поиск, консультация, обучение, юр. страницы
+src/GesetzPortal.Core            доменная модель без внешних зависимостей
+  Laws/                          Law, StructureNode, Norm, NormVersion, Subsection, CrossReference, Citation
+  Glossary/                      LegalTerm, LegalTermTranslation
+  Localization/                  SupportedLanguages (12 языков)
+src/GesetzPortal.Infrastructure  БД и внешние источники
+  Persistence/                   GesetzPortalDbContext, Configurations/, Migrations/
+  Search/                        SubsectionEmbedding (векторы, отдельно от Core)
+  Gii/                           разбор XML gesetze-im-internet.de, разбор ссылок, справочник законов
+  Import/                        LawImporter (запись в БД, редакции), ReferenceResolver
+src/GesetzPortal.Ai              пусто. План: гибридный поиск, фильтр темы, проверка ссылок, ответы
+src/GesetzPortal.Importer        фоновый сервис импорта (ImportWorker, ImportOptions)
+tests/GesetzPortal.Tests         Core/ и Gii/ (тестовый XML — GiiSample.cs)
+```
+Ссылки: Infrastructure→Core; Ai→Core,Infrastructure; Importer→Core,Infrastructure;
+Web→Core,Infrastructure,Ai; Tests→Core,Infrastructure,Ai.
+
+## Команды (PowerShell, из корня репозитория)
+
+```powershell
+docker compose up -d                                   # база: контейнер gesetzportal-db, порт 5432
+dotnet build GesetzPortal.slnx
+dotnet test GesetzPortal.slnx
+powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1 -Name <ИмяМиграции>   # создать и применить
+powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1                       # только применить
+dotnet run --project src\GesetzPortal.Importer                                  # импорт ядра (17 законов)
+dotnet run --project src\GesetzPortal.Importer -- --Import:ForceReparse=true    # переразобрать всё
+dotnet run --project src\GesetzPortal.Web
+```
+Миграции: проект Infrastructure, стартовый Web, папка `Persistence/Migrations` (делает `db-migrate.ps1`).
+Строка подключения `ConnectionStrings:Default` — в `appsettings.Development.json` проектов Web
+и Importer, только для разработки. Режимы импорта `Import:Mode`: `Core`, `All` (~6500 законов), `List`.
+
+## Договорённости по коду
+
+- **Скрипты `.ps1` сохранять в UTF-8 с BOM** — без BOM Windows PowerShell 5.1 ломает кириллицу.
+- Идентификаторы — на английском; комментарии и XML-doc — на русском; немецкие юридические
+  термины — в оригинале (Absatz, Gliederung, Rechtsberatung).
+- Core не зависит от PostgreSQL/Npgsql/Pgvector: tsvector — shadow-свойство,
+  эмбеддинги — отдельная сущность в Infrastructure.
+- Каждая сущность настраивается своим `IEntityTypeConfiguration` в `Persistence/Configurations`.
+- Перечисления хранятся строками. Номера норм и абзацев — строки («535a», «1a»).
+- `DateTimeOffset` — в UTC; «сегодня» для редакций — дата по Europe/Berlin.
+- Тексты законов всегда на немецком; переводятся интерфейс и ответы.
+  Ссылки на нормы формирует только `Citation` («§ 535 Abs. 1 BGB»).
+- HTML норм — только белый список тегов с экранированием (`ContentRenderer`).
+- Новая логика разбора — сначала тест, по возможности на реальном фрагменте закона.
+- После изменения парсера или разбора ссылок — прогон с `ForceReparse=true` и сверка цифр.
+
+## Текущий шаг
+
+**Шаг 3b — проверка исправления ссылок между законами** (код передан архивом; применение не подтверждено — сначала `git status`):
+миграция `ReferenceTargets`, сборка, тесты (ожидается 66), переразбор, сверка цифр, коммит.
+Затем **шаг 4 — страницы чтения законов**. Подробно — `docs/roadmap.md`.
