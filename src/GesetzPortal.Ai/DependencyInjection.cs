@@ -1,5 +1,6 @@
 using GesetzPortal.Ai.Consultation;
 using GesetzPortal.Ai.Search;
+using GesetzPortal.Infrastructure.Glossary;
 using GesetzPortal.Infrastructure.Search;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -18,6 +19,7 @@ public static class DependencyInjection
         options ??= new ConsultationOptions();
         services.AddSingleton(options);
         services.AddSingleton<IChatModel>(_ => CreateModel(options));
+        services.AddSingleton<TermGlossary>();
         services.AddScoped<ConsultationService>();
         return services;
     }

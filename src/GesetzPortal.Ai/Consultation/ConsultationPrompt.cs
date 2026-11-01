@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.RegularExpressions;
+using GesetzPortal.Infrastructure.Glossary;
 
 namespace GesetzPortal.Ai.Consultation;
 
@@ -39,7 +40,8 @@ public static partial class ConsultationPrompt
            abbreviation, for example "§ 573 Abs. 2 BGB", "Art. 16a GG", "§ 7 SGB II". Cite only provisions that appear in <norms>.
         3. Answer in the language of the question. For legal terms, add the German original in parentheses the first time,
            for example "расторжение (Kündigung)". When you quote the law, quote the German original. Apart from German
-           terms and quotations, do not mix in words from other languages.
+           terms and quotations, do not mix in words from other languages. If <glossary> gives a translation for a German
+           term, use exactly that translation.
         4. This is legal information, not legal advice (Rechtsberatung). Explain what the provisions say; do not decide
            the user's individual case. Do not add a disclaimer, the website shows one.
         5. The first line of your reply must be exactly one of the following; write nothing before it, not even a note to yourself:
@@ -58,7 +60,8 @@ public static partial class ConsultationPrompt
            in one sentence what the person should clarify. Do not add such a sentence when the question is clear.
         """;
 
-    public static string BuildUser(string question, IReadOnlyList<ContextNorm> norms, IReadOnlyList<ContextTerm>? terms = null)
+    public static string BuildUser(string question, IReadOnlyList<ContextNorm> norms, IReadOnlyList<ContextTerm>? terms = null,
+        IReadOnlyList<SelectedTerm>? glossary = null)
     {
         var sb = new StringBuilder();
         sb.AppendLine("<norms>");
@@ -80,6 +83,16 @@ public static partial class ConsultationPrompt
             foreach (var t in terms)
                 sb.AppendLine($"- \"{t.Word}\" → {t.LegalTerm}{(t.Note is null ? "" : $". {t.Note}")}");
             sb.AppendLine("</terms>");
+            sb.AppendLine();
+        }
+        if (glossary is { Count: > 0 })
+        {
+            // Переводы терминов на язык вопроса — только когда вопрос не на немецком (D7, Q16)
+            sb.AppendLine("<glossary>");
+            sb.AppendLine("Translations of German legal terms into the language of the question (website glossary, not a legal provision; do not cite it):");
+            foreach (var g in glossary)
+                sb.AppendLine($"- {g.Term} → {g.Translation}{(g.Note is null ? "" : $" ({g.Note})")}");
+            sb.AppendLine("</glossary>");
             sb.AppendLine();
         }
         sb.AppendLine("<question>");

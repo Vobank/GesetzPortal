@@ -104,7 +104,8 @@ switch (args[0])
 
 async Task PrepareAsync(IReadOnlyList<string> questionFiles)
 {
-    var options = new ConsultationOptions();
+    // Глоссарий: GESETZPORTAL_GLOSSARY=0 — без переводов терминов (замер «до и после», Q16)
+    var options = new ConsultationOptions { UseGlossary = Environment.GetEnvironmentVariable("GESETZPORTAL_GLOSSARY") is not ("0" or "false") };
     var service = new ConsultationService(db, search, DependencyInjection.CreateModel(options), options);
 
     var questions = questionFiles.SelectMany(f => JsonSerializer.Deserialize<List<QuestionItem>>(File.ReadAllText(f), json)!).ToList();

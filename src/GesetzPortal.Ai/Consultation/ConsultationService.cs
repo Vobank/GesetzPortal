@@ -1,5 +1,6 @@
 using GesetzPortal.Core.Laws;
 using GesetzPortal.Infrastructure.Gii;
+using GesetzPortal.Infrastructure.Glossary;
 using GesetzPortal.Infrastructure.Persistence;
 using GesetzPortal.Infrastructure.Search;
 using Microsoft.EntityFrameworkCore;
@@ -38,8 +39,11 @@ public sealed record ConsultationResult(
 /// Консультация по схеме RAG (решение D2): поиск норм ядра → инструкции + найденные нормы → модель →
 /// статус ответа и проверка каждой ссылки по базе. Поиск может дополнительно искать по переписанному вопросу (S8).
 /// </summary>
-public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch search, IChatModel model, ConsultationOptions options)
+public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch search, IChatModel model, ConsultationOptions options,
+    TermGlossary? glossary = null)
 {
+    private readonly TermGlossary _glossary = glossary ?? new TermGlossary();
+
     public string ModelName => model.Name;
 
     /// <summary>Поиск норм и подготовка запроса к модели (без вызова модели).</summary>
@@ -74,8 +78,15 @@ public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch sear
             .ToList();
 
         var terms = found.Terms.Select(t => new ContextTerm(t.Matched, t.Term, t.Note)).ToList();
-        return new ConsultationContext(question, norms, ConsultationPrompt.System, ConsultationPrompt.BuildUser(question, norms, terms),
-            found.Rewritten);
+
+        // Переводы юридических терминов на язык вопроса (глоссарий, D7): термины показанных норм
+        var glossaryTerms = options.UseGlossary
+            ? TermGlossary.Select(await _glossary.GetAsync(db, ct), norms.Select(n => (n.NormId, n.Text)).ToList(),
+                AnswerLanguage.DetectQuestion(question), options.MaxGlossaryTerms)
+            : [];
+
+        return new ConsultationContext(question, norms, ConsultationPrompt.System,
+            ConsultationPrompt.BuildUser(question, norms, terms, glossaryTerms), found.Rewritten);
     }
 
     /// <param name="pageLanguage">Язык страницы: запасной вариант, если язык вопроса не определился.</param>

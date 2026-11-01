@@ -22,6 +22,12 @@ public sealed class ConsultationOptions
     /// <summary>Сколько норм из поиска показывать модели.</summary>
     public int ContextNorms { get; set; } = 6;
 
+    /// <summary>Переводы терминов из юридического глоссария в запросе к модели (D7, Q16).</summary>
+    public bool UseGlossary { get; set; } = true;
+
+    /// <summary>Сколько терминов глоссария передавать модели.</summary>
+    public int MaxGlossaryTerms { get; set; } = 10;
+
     /// <summary>Сколько норм словаря синонимов показывать сверх найденных (S7).</summary>
     public int MaxDictionaryNorms { get; set; } = 3;
 

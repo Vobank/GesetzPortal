@@ -63,7 +63,7 @@ src/GesetzPortal.Core            доменная модель без внешн
 src/GesetzPortal.Infrastructure  БД и внешние источники
   Persistence/                   GesetzPortalDbContext, Configurations/, Migrations/
   Search/                        LawSearch (гибридный поиск), Synonyms (словарь синонимов, S7), IQueryRewriter (S8), EmbeddingIndexer, OllamaEmbeddingClient
-  Glossary/                      synonyms.json (словарь синонимов, переносится в базу импортёром), GlossarySync
+  Glossary/                      synonyms.json (словарь синонимов), glossary.json (глоссарий, G1), GlossarySync, TermGlossarySync
   Gii/                           разбор XML gesetze-im-internet.de, разбор ссылок, справочник законов
   Import/                        LawImporter (запись в БД, редакции), ReferenceResolver
   Reading/                       LawReader (данные для страниц), ReferenceLinker (ссылки в HTML)
@@ -124,5 +124,6 @@ Qwen 27b отложена до своего сервера. Словарь си�
 настройка `QueryRewrite`), словарь, инструкции, законы AsylbLG/OWiG/StVO/BKatV и BefBedV (ядро — 22 закона). Контрольные 5
 вопросов владельца прогнаны (`docs/eval/owner-control-2026-11-01/`): ответ по существу в 4 из 4. Ждём решения
 владельца по Q3 и модели переписывания; Q1 — предварительно Opus (C9). **Шаг 7:** интерфейс на 12 языках сделан
-(L1, переводы «не проверено»); глоссарий не наполняется до решения владельца (Q16, предложение в roadmap). К наполнению глоссария и шагу 8 не переходить без
+(L1, переводы «не проверено»), видимые языки — настройкой (L2); пилот глоссария — 30 терминов (G1), расширение — после
+просмотра владельцем. Сравнение хостинга — `docs/hosting-2026-11.md`. К расширению глоссария и шагу 8 не переходить без
 указания владельца. Платный API — только с согласия (правило выше). Подробно — `docs/roadmap.md`.

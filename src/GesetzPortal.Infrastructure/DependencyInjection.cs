@@ -65,6 +65,7 @@ public static class DependencyInjection
         services.AddScoped<LawImporter>();
         services.AddScoped<ReferenceResolver>();
         services.AddScoped<GlossarySync>();
+        services.AddScoped<TermGlossarySync>();
         return services;
     }
 }

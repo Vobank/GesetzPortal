@@ -1,0 +1,1588 @@
+// Юридический глоссарий (решение Q16, пилот 01.11.2026): немецкий термин, определение по-немецки, основная норма
+// и переводы на 11 языков сайта. Все записи составлены Claude Code и НЕ ПРОВЕРЕНЫ ("reviewed": false) — проверку
+// ставит человек (юрист, носитель языка). source: "BMJ" — английский перевод сверен с официальным переводом закона
+// на gesetze-im-internet.de; "draft" — черновик Claude Code (база терминов ЕС IATE в пилоте не сверялась).
+// Нормы — «закон/номер» по адресам сайта. Импортёр переносит файл в таблицы LegalTerms / LegalTermTranslations.
+[
+  {
+    "term": "Kündigung",
+    "definition": "Einseitige Erklärung, mit der ein Vertragsverhältnis (z. B. Miet- oder Arbeitsverhältnis) für die Zukunft beendet wird.",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "notice of termination",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "расторжение договора (уведомление о расторжении)",
+        "note": "в трудовых отношениях со стороны работодателя — увольнение",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "розірвання договору (повідомлення про розірвання)",
+        "note": "у трудових відносинах з боку роботодавця — звільнення",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "fesih (fesih bildirimi)",
+        "note": "iş ilişkisinde işveren tarafından: işten çıkarma",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "wypowiedzenie umowy",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "denunțarea unilaterală a contractului",
+        "note": "în raportul de muncă, de către angajator: concediere",
+        "source": "draft"
+      },
+      "it": {
+        "text": "recesso (disdetta)",
+        "note": "nel rapporto di lavoro, da parte del datore: licenziamento",
+        "source": "draft"
+      },
+      "es": {
+        "text": "resolución del contrato con preaviso",
+        "note": "en el contrato de trabajo, por el empleador: despido",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "résiliation (congé)",
+        "note": "dans le contrat de travail, par l’employeur : licenciement",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "denúncia do contrato",
+        "note": "no contrato de trabalho, pelo empregador: despedimento",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "otkaz ugovora",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Kündigungsfrist",
+    "norm": "bgb/622",
+    "definition": "Zeitraum zwischen dem Zugang der Kündigung und der Beendigung des Vertragsverhältnisses.",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "notice period",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "срок уведомления о расторжении",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "строк попередження про розірвання",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "fesih bildirim süresi",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "okres wypowiedzenia",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "termen de preaviz",
+        "source": "draft"
+      },
+      "it": {
+        "text": "termine di preavviso",
+        "source": "draft"
+      },
+      "es": {
+        "text": "plazo de preaviso",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "délai de préavis",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "prazo de aviso prévio",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "otkazni rok",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Außerordentliche Kündigung",
+    "norm": "bgb/626",
+    "definition": "Kündigung aus wichtigem Grund ohne Einhaltung einer Kündigungsfrist (§ 626 BGB; für Mietverhältnisse § 543 BGB).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "termination without notice for a compelling reason",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "расторжение без соблюдения срока по важной причине",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "розірвання без дотримання строку з поважної причини",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "haklı nedenle bildirimsiz fesih",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "wypowiedzenie bez zachowania okresu wypowiedzenia z ważnej przyczyny",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "denunțare fără preaviz pentru motiv temeinic",
+        "source": "draft"
+      },
+      "it": {
+        "text": "recesso senza preavviso per giusta causa",
+        "source": "draft"
+      },
+      "es": {
+        "text": "resolución sin preaviso por causa grave",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "résiliation sans préavis pour motif grave",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "resolução sem aviso prévio por justa causa",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "izvanredni otkaz",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Eigenbedarf",
+    "norm": "bgb/573",
+    "definition": "Berechtigtes Interesse des Vermieters an der Kündigung, weil er die Räume als Wohnung für sich, seine Familienangehörigen oder Angehörige seines Haushalts benötigt (§ 573 Abs. 2 Nr. 2 BGB).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "the lessor’s own use (personal need)",
+        "note": "the lessor needs the premises as a dwelling for themselves, their relatives or members of their household",
+        "source": "draft"
+      },
+      "ru": {
+        "text": "собственные нужды арендодателя",
+        "note": "жильё нужно самому арендодателю, членам его семьи или его домохозяйства",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "власні потреби орендодавця",
+        "note": "житло потрібне самому орендодавцю, членам його сім’ї або домогосподарства",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "ev sahibinin kendi ihtiyacı",
+        "note": "konut ev sahibinin kendisi, aile üyeleri veya hane halkı için gereklidir",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "potrzeby własne wynajmującego",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "nevoia proprie a proprietarului",
+        "source": "draft"
+      },
+      "it": {
+        "text": "necessità del locatore di adibire l’immobile ad abitazione propria",
+        "source": "draft"
+      },
+      "es": {
+        "text": "necesidad propia del arrendador",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "reprise pour habiter (besoin personnel du bailleur)",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "necessidade própria do senhorio",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "vlastite potrebe najmodavca",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Mietminderung",
+    "norm": "bgb/536",
+    "definition": "Herabsetzung der Miete für die Zeit, in der ein Mangel die Tauglichkeit der Mietsache zum vertragsgemäßen Gebrauch aufhebt oder mindert.",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "abatement of the rent",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "снижение арендной платы",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "зменшення орендної плати",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "kira indirimi",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "obniżenie czynszu",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "reducerea chiriei",
+        "source": "draft"
+      },
+      "it": {
+        "text": "riduzione del canone",
+        "source": "draft"
+      },
+      "es": {
+        "text": "reducción de la renta",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "réduction du loyer",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "redução da renda",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "smanjenje najamnine",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Mangel der Mietsache",
+    "norm": "bgb/536",
+    "definition": "Zustand der Mietsache, der ihre Tauglichkeit zum vertragsgemäßen Gebrauch aufhebt oder mindert.",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "defect of the leased property",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "недостаток арендуемого жилья (имущества)",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "недолік орендованого житла (майна)",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "kiralananın ayıbı",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "wada rzeczy najętej",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "viciu al bunului închiriat",
+        "source": "draft"
+      },
+      "it": {
+        "text": "vizio della cosa locata",
+        "source": "draft"
+      },
+      "es": {
+        "text": "defecto de la cosa arrendada",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "défaut de la chose louée",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "defeito do locado",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "nedostatak stvari u najmu",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Mietsicherheit",
+    "norm": "bgb/551",
+    "definition": "Sicherheit, die der Mieter dem Vermieter für die Erfüllung seiner Pflichten leistet (Kaution); bei Wohnraum höchstens das Dreifache der Monatsmiete ohne Betriebskosten (§ 551 BGB).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "rent security deposit",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "залог за жильё (Kaution)",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "застава за житло (Kaution)",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "kira depozitosu",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "kaucja za najem",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "garanția pentru chirie",
+        "source": "draft"
+      },
+      "it": {
+        "text": "deposito cauzionale",
+        "source": "draft"
+      },
+      "es": {
+        "text": "fianza",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "dépôt de garantie",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "caução",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "jamčevina za najam",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Widerspruch",
+    "norm": "vwgo/68",
+    "definition": "Rechtsbehelf gegen einen Verwaltungsakt, mit dem die Behörde ihre Entscheidung vor einer Klage überprüft (Vorverfahren, §§ 68 ff. VwGO); Frist in der Regel ein Monat nach Bekanntgabe (§ 70 VwGO).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "objection",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "возражение (обжалование решения ведомства)",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "заперечення (оскарження рішення органу)",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "itiraz (idari karara)",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "sprzeciw od decyzji administracyjnej",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "contestație administrativă prealabilă",
+        "source": "draft"
+      },
+      "it": {
+        "text": "opposizione (ricorso amministrativo)",
+        "source": "draft"
+      },
+      "es": {
+        "text": "recurso administrativo",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "recours administratif préalable",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "reclamação administrativa",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "prigovor (žalba upravnom tijelu)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Verwaltungsakt",
+    "norm": "vwvfg/35",
+    "definition": "Hoheitliche Maßnahme einer Behörde zur Regelung eines Einzelfalls mit unmittelbarer Rechtswirkung nach außen (§ 35 VwVfG); im Alltag meist «Bescheid».",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "administrative act",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "административный акт (решение ведомства, Bescheid)",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "адміністративний акт (рішення органу, Bescheid)",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "idari işlem",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "akt administracyjny (decyzja)",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "act administrativ",
+        "source": "draft"
+      },
+      "it": {
+        "text": "atto amministrativo (provvedimento)",
+        "source": "draft"
+      },
+      "es": {
+        "text": "acto administrativo",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "acte administratif (décision)",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "ato administrativo",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "upravni akt (rješenje)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Rechtsbehelfsbelehrung",
+    "norm": "vwgo/58",
+    "definition": "Belehrung über den Rechtsbehelf, die Stelle, bei der er einzulegen ist, und die Frist; fehlt sie oder ist sie unrichtig, gilt in der Regel eine Frist von einem Jahr (§ 58 VwGO).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "notice on appeals",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "разъяснение о порядке обжалования",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "роз’яснення про порядок оскарження",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "kanun yolu bildirimi",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "pouczenie o środkach zaskarżenia",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "informarea privind căile de atac",
+        "source": "draft"
+      },
+      "it": {
+        "text": "indicazione dei mezzi di impugnazione",
+        "source": "draft"
+      },
+      "es": {
+        "text": "información sobre los recursos",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "indication des voies de recours",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "indicação dos meios de impugnação",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "uputa o pravnom lijeku",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Aufenthaltstitel",
+    "norm": "aufenthg/4",
+    "definition": "Erlaubnis zum Aufenthalt im Bundesgebiet; Oberbegriff u. a. für Visum, Aufenthaltserlaubnis, Blaue Karte EU, Niederlassungserlaubnis und Erlaubnis zum Daueraufenthalt – EU (§ 4 AufenthG).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "residence title",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "разрешение на пребывание (Aufenthaltstitel)",
+        "note": "общее понятие: виза, вид на жительство, бессрочный вид на жительство и др.",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "дозвіл на перебування (Aufenthaltstitel)",
+        "note": "загальне поняття: віза, посвідка на проживання, посвідка на постійне проживання тощо",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "oturum hakkı belgesi (Aufenthaltstitel)",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "tytuł pobytowy",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "titlu de ședere",
+        "source": "draft"
+      },
+      "it": {
+        "text": "titolo di soggiorno",
+        "source": "draft"
+      },
+      "es": {
+        "text": "título de residencia",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "titre de séjour",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "título de residência",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "boravišna dozvola (Aufenthaltstitel)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Aufenthaltserlaubnis",
+    "norm": "aufenthg/7",
+    "definition": "Befristeter Aufenthaltstitel, der zu bestimmten Aufenthaltszwecken erteilt wird (§ 7 AufenthG).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "temporary residence permit",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "временный вид на жительство",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "посвідка на тимчасове проживання",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "süreli oturma izni",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "zezwolenie na pobyt czasowy",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "permis de ședere temporară",
+        "source": "draft"
+      },
+      "it": {
+        "text": "permesso di soggiorno",
+        "source": "draft"
+      },
+      "es": {
+        "text": "permiso de residencia temporal",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "carte de séjour temporaire",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "autorização de residência temporária",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "dozvola privremenog boravka",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Niederlassungserlaubnis",
+    "norm": "aufenthg/9",
+    "definition": "Unbefristeter Aufenthaltstitel (§ 9 AufenthG).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "permanent settlement permit",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "бессрочный вид на жительство",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "посвідка на постійне проживання",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "süresiz oturma izni",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "zezwolenie na osiedlenie się",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "permis de stabilire",
+        "source": "draft"
+      },
+      "it": {
+        "text": "permesso di soggiorno a tempo indeterminato",
+        "source": "draft"
+      },
+      "es": {
+        "text": "permiso de residencia permanente",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "titre de séjour permanent (autorisation d’établissement)",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "autorização de residência permanente",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "dozvola za stalni boravak",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Vorübergehender Schutz",
+    "norm": "aufenthg/24",
+    "definition": "Aufenthaltserlaubnis für Vertriebene auf Grund eines Beschlusses des Rates der EU nach der Richtlinie 2001/55/EG (§ 24 AufenthG), z. B. für Geflüchtete aus der Ukraine.",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "temporary protection",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "временная защита",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "тимчасовий захист",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "geçici koruma",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "ochrona czasowa",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "protecție temporară",
+        "source": "draft"
+      },
+      "it": {
+        "text": "protezione temporanea",
+        "source": "draft"
+      },
+      "es": {
+        "text": "protección temporal",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "protection temporaire",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "proteção temporária",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "privremena zaštita",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Einbürgerung",
+    "norm": "stag/10",
+    "definition": "Erwerb der deutschen Staatsangehörigkeit auf Antrag (§§ 8 bis 10 StAG).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "naturalisation",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "натурализация (приём в гражданство)",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "натуралізація (набуття громадянства)",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "vatandaşlığa alınma",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "naturalizacja",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "naturalizare",
+        "source": "draft"
+      },
+      "it": {
+        "text": "naturalizzazione",
+        "source": "draft"
+      },
+      "es": {
+        "text": "naturalización",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "naturalisation",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "naturalização",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "prirođenje",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Asylantrag",
+    "norm": "asylg/13",
+    "definition": "Antrag auf Asyl und internationalen Schutz; er kann auf die Zuerkennung internationalen Schutzes beschränkt werden (§ 13 AsylG).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "application for asylum",
+        "source": "draft"
+      },
+      "ru": {
+        "text": "ходатайство о предоставлении убежища",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "заява про надання притулку",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "sığınma başvurusu",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "wniosek o udzielenie ochrony międzynarodowej (azylu)",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "cerere de azil",
+        "source": "draft"
+      },
+      "it": {
+        "text": "domanda di asilo",
+        "source": "draft"
+      },
+      "es": {
+        "text": "solicitud de asilo",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "demande d’asile",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "pedido de asilo",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "zahtjev za azil",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Abschiebung",
+    "norm": "aufenthg/58",
+    "definition": "Zwangsweise Durchsetzung der Ausreisepflicht (§ 58 AufenthG).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "deportation",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "депортация (принудительная высылка)",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "депортація (примусове видворення)",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "sınır dışı etme",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "deportacja (przymusowe wydalenie)",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "îndepărtare forțată (expulzare)",
+        "source": "draft"
+      },
+      "it": {
+        "text": "espulsione coattiva",
+        "source": "draft"
+      },
+      "es": {
+        "text": "expulsión forzosa (deportación)",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "éloignement forcé",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "afastamento coercivo",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "prisilno udaljenje",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Duldung",
+    "norm": "aufenthg/60a",
+    "definition": "Vorübergehende Aussetzung der Abschiebung; kein Aufenthaltstitel, die Ausreisepflicht bleibt bestehen (§ 60a AufenthG).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "temporary suspension of deportation (Duldung)",
+        "note": "not a residence title: the obligation to leave the country remains",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "временное приостановление депортации (Duldung)",
+        "note": "это не вид на жительство: обязанность выехать сохраняется",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "тимчасове зупинення депортації (Duldung)",
+        "note": "це не посвідка на проживання: обов’язок виїхати зберігається",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "sınır dışı etmenin geçici olarak durdurulması (Duldung)",
+        "note": "oturum izni değildir: ülkeyi terk etme yükümlülüğü devam eder",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "tymczasowe zawieszenie wydalenia (Duldung)",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "suspendarea temporară a îndepărtării (Duldung)",
+        "source": "draft"
+      },
+      "it": {
+        "text": "sospensione temporanea dell’espulsione (Duldung)",
+        "source": "draft"
+      },
+      "es": {
+        "text": "suspensión temporal de la expulsión (Duldung)",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "suspension temporaire de l’éloignement (Duldung)",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "suspensão temporária do afastamento (Duldung)",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "privremena odgoda udaljenja (Duldung)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Grundsicherungsgeld",
+    "norm": "sgb-ii/19",
+    "definition": "Leistung der Grundsicherung für Arbeitsuchende nach dem SGB II für erwerbsfähige Leistungsberechtigte (§ 19 SGB II); früher Bürgergeld, davor Arbeitslosengeld II («Hartz IV»).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "basic income support for jobseekers (Grundsicherungsgeld)",
+        "note": "formerly Bürgergeld, before that unemployment benefit II (“Hartz IV”)",
+        "source": "draft"
+      },
+      "ru": {
+        "text": "базовое пособие для ищущих работу (Grundsicherungsgeld)",
+        "note": "раньше называлось Bürgergeld, ещё раньше — Arbeitslosengeld II («Hartz IV»)",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "базова допомога для шукачів роботи (Grundsicherungsgeld)",
+        "note": "раніше називалася Bürgergeld, ще раніше — Arbeitslosengeld II («Hartz IV»)",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "iş arayanlar için temel güvence ödeneği (Grundsicherungsgeld)",
+        "note": "eski adı Bürgergeld, daha önce Arbeitslosengeld II («Hartz IV»)",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "świadczenie podstawowe dla poszukujących pracy (Grundsicherungsgeld, dawniej Bürgergeld)",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "prestație de bază pentru persoanele în căutarea unui loc de muncă (Grundsicherungsgeld, fost Bürgergeld)",
+        "source": "draft"
+      },
+      "it": {
+        "text": "sussidio di base per chi cerca lavoro (Grundsicherungsgeld, già Bürgergeld)",
+        "source": "draft"
+      },
+      "es": {
+        "text": "prestación básica para demandantes de empleo (Grundsicherungsgeld, antes Bürgergeld)",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "allocation de base pour demandeurs d’emploi (Grundsicherungsgeld, anciennement Bürgergeld)",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "prestação de base para quem procura emprego (Grundsicherungsgeld, antes Bürgergeld)",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "osnovna potpora za tražitelje zaposlenja (Grundsicherungsgeld, ranije Bürgergeld)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Bedarfe für Unterkunft und Heizung",
+    "norm": "sgb-ii/22",
+    "definition": "Kosten für Wohnung und Heizung, die in Höhe der tatsächlichen Aufwendungen anerkannt werden, soweit sie angemessen sind (§ 22 SGB II).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "needs for accommodation and heating",
+        "source": "draft"
+      },
+      "ru": {
+        "text": "расходы на жильё и отопление",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "витрати на житло та опалення",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "konut ve ısınma giderleri",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "koszty zakwaterowania i ogrzewania",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "cheltuieli pentru locuință și încălzire",
+        "source": "draft"
+      },
+      "it": {
+        "text": "spese per alloggio e riscaldamento",
+        "source": "draft"
+      },
+      "es": {
+        "text": "gastos de vivienda y calefacción",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "frais de logement et de chauffage",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "despesas de alojamento e aquecimento",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "troškovi stanovanja i grijanja",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Leistungsminderung",
+    "norm": "sgb-ii/31a",
+    "definition": "Minderung des Grundsicherungsgeldes bei Pflichtverletzungen (§§ 31, 31a SGB II) oder Meldeversäumnissen (§ 32 SGB II).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "reduction of benefits (sanction)",
+        "source": "draft"
+      },
+      "ru": {
+        "text": "сокращение пособия (санкция)",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "зменшення допомоги (санкція)",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "yardım kesintisi (yaptırım)",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "obniżenie świadczenia (sankcja)",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "reducerea prestației (sancțiune)",
+        "source": "draft"
+      },
+      "it": {
+        "text": "riduzione della prestazione (sanzione)",
+        "source": "draft"
+      },
+      "es": {
+        "text": "reducción de la prestación (sanción)",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "réduction de la prestation (sanction)",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "redução da prestação (sanção)",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "smanjenje naknade (sankcija)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Erholungsurlaub",
+    "norm": "burlg/1",
+    "definition": "Bezahlter Urlaub, auf den jeder Arbeitnehmer in jedem Kalenderjahr Anspruch hat; mindestens 24 Werktage (§§ 1, 3 BUrlG).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "paid annual leave",
+        "source": "draft"
+      },
+      "ru": {
+        "text": "ежегодный оплачиваемый отпуск",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "щорічна оплачувана відпустка",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "ücretli yıllık izin",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "urlop wypoczynkowy",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "concediu de odihnă plătit",
+        "source": "draft"
+      },
+      "it": {
+        "text": "ferie retribuite",
+        "source": "draft"
+      },
+      "es": {
+        "text": "vacaciones anuales retribuidas",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "congé annuel payé",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "férias anuais remuneradas",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "plaćeni godišnji odmor",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Befristeter Arbeitsvertrag",
+    "norm": "tzbfg/14",
+    "definition": "Arbeitsvertrag auf bestimmte Zeit; ohne sachlichen Grund in der Regel bis zur Dauer von zwei Jahren zulässig (§ 14 TzBfG).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "fixed-term employment contract",
+        "source": "draft"
+      },
+      "ru": {
+        "text": "срочный трудовой договор",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "строковий трудовий договір",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "belirli süreli iş sözleşmesi",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "umowa o pracę na czas określony",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "contract de muncă pe durată determinată",
+        "source": "draft"
+      },
+      "it": {
+        "text": "contratto di lavoro a tempo determinato",
+        "source": "draft"
+      },
+      "es": {
+        "text": "contrato de trabajo de duración determinada",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "contrat de travail à durée déterminée",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "contrato de trabalho a termo",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "ugovor o radu na određeno vrijeme",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Kindergeld",
+    "norm": "estg/62",
+    "definition": "Monatliche Leistung für Kinder; im Einkommensteuerrecht eine Steuervergütung (§§ 31, 62, 66 EStG).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "child benefit (Kindergeld)",
+        "source": "draft"
+      },
+      "ru": {
+        "text": "детское пособие (Kindergeld)",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "допомога на дітей (Kindergeld)",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "çocuk parası (Kindergeld)",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "zasiłek na dziecko (Kindergeld)",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "alocația pentru copii (Kindergeld)",
+        "source": "draft"
+      },
+      "it": {
+        "text": "assegno per i figli (Kindergeld)",
+        "source": "draft"
+      },
+      "es": {
+        "text": "prestación por hijos (Kindergeld)",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "allocations familiales (Kindergeld)",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "abono de família (Kindergeld)",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "dječji doplatak (Kindergeld)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Freibeträge für Kinder",
+    "norm": "estg/32",
+    "definition": "Kinderfreibetrag und Freibetrag für den Betreuungs- und Erziehungs- oder Ausbildungsbedarf; sie werden statt des Kindergeldes berücksichtigt, wenn dies für den Steuerpflichtigen günstiger ist (§ 31, § 32 Abs. 6 EStG).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "tax allowances for children",
+        "source": "draft"
+      },
+      "ru": {
+        "text": "налоговые вычеты на детей",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "податкові пільги на дітей",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "çocuklar için vergi muafiyetleri",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "kwoty wolne od podatku na dzieci",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "deduceri fiscale pentru copii",
+        "source": "draft"
+      },
+      "it": {
+        "text": "deduzioni fiscali per i figli",
+        "source": "draft"
+      },
+      "es": {
+        "text": "mínimos exentos por hijos",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "abattements fiscaux pour enfants",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "deduções fiscais por filhos",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "porezne olakšice za djecu",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Ordnungswidrigkeit",
+    "norm": "owig/1",
+    "definition": "Rechtswidrige und vorwerfbare Handlung, die ein Gesetz mit Geldbuße ahndet (§ 1 OWiG); keine Straftat.",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "regulatory offence",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "административное правонарушение",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "адміністративне правопорушення",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "kabahat",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "wykroczenie",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "contravenție",
+        "source": "draft"
+      },
+      "it": {
+        "text": "illecito amministrativo",
+        "source": "draft"
+      },
+      "es": {
+        "text": "infracción administrativa",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "infraction administrative",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "contraordenação",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "prekršaj",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Bußgeldbescheid",
+    "norm": "owig/65",
+    "definition": "Bescheid der Verwaltungsbehörde, mit dem eine Ordnungswidrigkeit mit einer Geldbuße geahndet wird (§§ 65, 66 OWiG).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "regulatory fining notice",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "постановление о штрафе (Bußgeldbescheid)",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "постанова про штраф (Bußgeldbescheid)",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "idari para cezası kararı",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "decyzja o nałożeniu grzywny",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "proces-verbal de contravenție",
+        "source": "draft"
+      },
+      "it": {
+        "text": "ordinanza-ingiunzione di pagamento",
+        "source": "draft"
+      },
+      "es": {
+        "text": "resolución sancionadora (multa)",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "avis d’amende administrative",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "decisão de aplicação de coima",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "prekršajni nalog",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Einspruch gegen den Bußgeldbescheid",
+    "norm": "owig/67",
+    "definition": "Rechtsbehelf gegen den Bußgeldbescheid; innerhalb von zwei Wochen nach Zustellung schriftlich oder zur Niederschrift bei der Verwaltungsbehörde (§ 67 OWiG).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "objection to the regulatory fining notice",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "возражение против постановления о штрафе (Einspruch)",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "заперечення проти постанови про штраф (Einspruch)",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "idari para cezası kararına itiraz",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "sprzeciw od decyzji o grzywnie",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "plângere împotriva procesului-verbal de contravenție",
+        "source": "draft"
+      },
+      "it": {
+        "text": "opposizione all’ordinanza-ingiunzione",
+        "source": "draft"
+      },
+      "es": {
+        "text": "recurso contra la multa",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "opposition à l’amende administrative",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "impugnação da decisão de coima",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "prigovor na prekršajni nalog",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Beschuldigter",
+    "norm": "stpo/136",
+    "definition": "Person, gegen die sich ein Strafverfahren richtet; sie darf sich zur Beschuldigung äußern oder schweigen (§ 136 StPO).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "accused",
+        "source": "BMJ"
+      },
+      "ru": {
+        "text": "подозреваемый (обвиняемый, Beschuldigter)",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "підозрюваний (обвинувачений, Beschuldigter)",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "şüpheli",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "podejrzany",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "suspect (inculpat)",
+        "source": "draft"
+      },
+      "it": {
+        "text": "indagato (imputato)",
+        "source": "draft"
+      },
+      "es": {
+        "text": "investigado",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "personne mise en cause",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "arguido",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "osumnjičenik (okrivljenik)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Erhöhtes Beförderungsentgelt",
+    "norm": "befbedv/9",
+    "definition": "Zusätzliches Entgelt bei Fahrt ohne gültigen Fahrausweis in Straßenbahn, Obus und Linienbus, bis zu 60 Euro (§ 9 BefBedV).",
+    "reviewed": false,
+    "translations": {
+      "en": {
+        "text": "increased fare (penalty fare)",
+        "source": "draft"
+      },
+      "ru": {
+        "text": "повышенный тариф за проезд без билета",
+        "source": "draft"
+      },
+      "uk": {
+        "text": "підвищений тариф за проїзд без квитка",
+        "source": "draft"
+      },
+      "tr": {
+        "text": "biletsiz yolculuk için yüksek ücret",
+        "source": "draft"
+      },
+      "pl": {
+        "text": "opłata dodatkowa za przejazd bez biletu",
+        "source": "draft"
+      },
+      "ro": {
+        "text": "tarif majorat pentru călătoria fără bilet",
+        "source": "draft"
+      },
+      "it": {
+        "text": "sovrapprezzo per viaggio senza biglietto",
+        "source": "draft"
+      },
+      "es": {
+        "text": "recargo por viajar sin billete",
+        "source": "draft"
+      },
+      "fr": {
+        "text": "indemnité forfaitaire pour voyage sans titre",
+        "source": "draft"
+      },
+      "pt": {
+        "text": "sobretaxa por viajar sem bilhete",
+        "source": "draft"
+      },
+      "hr": {
+        "text": "povećana cijena prijevoza bez karte",
+        "source": "draft"
+      }
+    }
+  }
+]

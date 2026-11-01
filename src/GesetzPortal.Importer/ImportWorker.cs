@@ -166,6 +166,13 @@ public sealed class ImportWorker(
                 result.Terms, result.Aliases, result.Norms);
             if (result.MissingNorms.Count > 0)
                 logger.LogWarning("Нормы словаря не найдены в базе: {Missing}", string.Join(", ", result.MissingNorms));
+
+            // Юридический глоссарий (Q16) — после словаря: его основная норма главнее первой нормы словаря
+            var glossary = await scope.ServiceProvider.GetRequiredService<TermGlossarySync>()
+                .SyncAsync(TermGlossarySync.LoadEmbedded(), ct);
+            logger.LogInformation("Глоссарий: терминов {Terms}, переводов {Translations}", glossary.Terms, glossary.Translations);
+            if (glossary.MissingNorms.Count > 0)
+                logger.LogWarning("Нормы глоссария не найдены в базе: {Missing}", string.Join(", ", glossary.MissingNorms));
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
