@@ -50,7 +50,7 @@
   <data name="SearchHeading" xml:space="preserve"><value>Поиск</value></data>
   <data name="SearchResultsFor" xml:space="preserve"><value>Результаты по запросу «{0}»</value></data>
   <data name="SearchNoResults" xml:space="preserve"><value>Подходящих норм не найдено.</value></data>
-  <data name="SearchHint" xml:space="preserve"><value>Поиск ищет слова в текстах законов и смысл вопроса — на любом языке. Поиск по смыслу пока охватывает 17 основных законов.</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Поиск ищет слова в текстах законов и смысл вопроса — на любом языке. Поиск по смыслу пока охватывает 21 основной закон.</value></data>
   <data name="SearchMeaningOff" xml:space="preserve"><value>Поиск по смыслу сейчас недоступен — показаны результаты только по словам в тексте законов.</value></data>
   <data name="NormStatus" xml:space="preserve"><value>Редакция закона</value></data>
   <data name="LastChecked" xml:space="preserve"><value>Последняя сверка с gesetze-im-internet.de</value></data>
@@ -59,4 +59,5 @@
   <data name="SearchSynonym" xml:space="preserve"><value>«{0}» в законе называется: {1}.</value></data>
   <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Подсказка из словаря сайта, ещё не проверена юристом.</value></data>
   <data name="SearchFromDictionary" xml:space="preserve"><value>из словаря</value></data>
+  <data name="SearchAlsoSearched" xml:space="preserve"><value>Искали также по словам:</value></data>
 </root>

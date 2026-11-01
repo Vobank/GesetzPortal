@@ -1,0 +1,159 @@
+using System.Collections.Concurrent;
+using System.Text.RegularExpressions;
+using GesetzPortal.Ai.Consultation;
+using GesetzPortal.Infrastructure.Search;
+using Microsoft.Extensions.Logging;
+
+namespace GesetzPortal.Ai.Search;
+
+/// <summary>
+/// Настройки переписывания вопроса перед поиском (решение S8, Q15), секция "QueryRewrite". Модель меняется
+/// настройкой, как модель консультации (C1):
+/// <list type="bullet">
+/// <item><c>Provider = "Off"</c> — не переписывать (поиск только по исходному вопросу);</item>
+/// <item><c>Provider = "Ollama"</c> — локальная модель (для разработки — gemma4:12b, бесплатно);</item>
+/// <item><c>Provider = "Anthropic"</c> — Claude через платный API (например, Haiku) — только с согласия владельца.</item>
+/// </list>
+/// Какую модель взять для сайта, владелец решит вместе с хостингом (Q3).
+/// </summary>
+public sealed class QueryRewriteOptions
+{
+    public const string Section = "QueryRewrite";
+
+    public string Provider { get; set; } = "Off";
+
+    public string Model { get; set; } = "gemma4:12b";
+
+    /// <summary>Адрес Ollama (для Provider = "Ollama").</summary>
+    public string Endpoint { get; set; } = "http://127.0.0.1:11434";
+
+    /// <summary>
+    /// Сколько ждать ответа модели. Первый запрос загружает gemma в видеопамять (~8 с), дальше — 0,3–0,5 с.
+    /// Не дождались — поиск идёт по исходному вопросу.
+    /// </summary>
+    public int TimeoutSeconds { get; set; } = 20;
+
+    /// <summary>Для Ollama: сколько держать модель в видеопамяти после запроса.</summary>
+    public string KeepAlive { get; set; } = "30m";
+
+    public bool Enabled => !string.Equals(Provider.Trim(), "Off", StringComparison.OrdinalIgnoreCase)
+        && !string.IsNullOrWhiteSpace(Provider);
+}
+
+/// <summary>Инструкции для модели и очистка её ответа.</summary>
+public static partial class QueryRewritePrompt
+{
+    public const string System =
+        "You turn a layperson's question about German law (any language, may contain typos) into a short German search query " +
+        "for a database of German federal statutes. Correct typos, identify what the person actually asks, and write 5-15 German " +
+        "legal terms as they appear in statute texts (e.g. 'Kündigung Eigenbedarf Vermieter Familienangehörige'). " +
+        "Do not name paragraph numbers. Output only the query, one line.";
+
+    /// <summary>Самый длинный допустимый запрос: дальше модель уже не перечисляет слова, а рассуждает.</summary>
+    public const int MaxLength = 300;
+
+    /// <summary>
+    /// Запрос из ответа модели — без оформления и без номеров норм. Номера убираются: иначе выдуманная моделью
+    /// ссылка («§ 573 BGB») сработала бы в поиске как прямая и встала первой. Модели не всегда пишут одну строку
+    /// (Claude Haiku: сначала повторяет вопрос или пишет вступление «Hier ist der Suchbegriff:», запрос — ниже), поэтому:
+    /// строка с подписью («Suchanfrage: …», «Пошуковий запит: …») — она; иначе последняя строка, которая не вопрос,
+    /// не фраза с точкой и не вступление с двоеточием в конце. null — ответ непригоден.
+    /// </summary>
+    public static string? Clean(string reply)
+    {
+        var lines = reply.Split('\n').Select(l => l.Trim().Replace("**", "").Trim())
+            .Where(l => l.Length > 0 && !l.StartsWith('<') && !l.EndsWith(':'))
+            .ToList();
+        if (lines.Count == 0) return null;
+
+        var labelled = lines.FirstOrDefault(l => LabelRegex().IsMatch(l));
+        var line = labelled is not null
+            ? LabelRegex().Replace(labelled, "")
+            : lines.LastOrDefault(l => !l.EndsWith('?') && !l.EndsWith('.')) ?? lines[^1];
+
+        line = CitationRegex().Replace(line, " ");
+        line = line.Trim(' ', '"', '\'', '„', '“', '”', '«', '»', '`', '*', '.');
+        line = SpacesRegex().Replace(line, " ").Trim();
+        if (line.Length > MaxLength)
+        {
+            var cut = line.LastIndexOf(' ', MaxLength);
+            line = line[..(cut > MaxLength / 2 ? cut : MaxLength)];
+        }
+        return line.Count(char.IsLetter) >= 3 ? line : null;
+    }
+
+    // «Suchanfrage:», «Query:», «Hier ist der Suchbegriff:», «Пошуковий запит:», «Запрос:»
+    [GeneratedRegex(@"^(?:[\p{L} ]{0,25}\s)?(?:query|suchanfrage|suchbegriff|suche|search query|anfrage|запрос|пошуковий запит|sorgu)\s*:\s*", RegexOptions.IgnoreCase)]
+    private static partial Regex LabelRegex();
+
+    [GeneratedRegex(@"(?:§§?|Art\.|Artikel)\s*\d+\s*[a-z]?\b(?:\s*(?:Abs\.|Absatz)\s*\d+)?", RegexOptions.IgnoreCase)]
+    private static partial Regex CitationRegex();
+
+    [GeneratedRegex(@"\s+")]
+    private static partial Regex SpacesRegex();
+}
+
+/// <summary>
+/// Переписывание вопроса языковой моделью. Запасной путь: сбой или пустой ответ — второй запрос с небольшой
+/// случайностью (gemma при нулевой температуре иногда зацикливается, и Ollama обрывает ответ), снова сбой —
+/// null, и поиск идёт только по исходному вопросу. Удачные ответы кэшируются: тот же вопрос на странице поиска
+/// и в консультации не переписывается дважды.
+/// </summary>
+/// <param name="createModel">Модель по температуре; null — по настройкам (для тестов — подставная).</param>
+public sealed class QueryRewriter(QueryRewriteOptions options, ILogger<QueryRewriter> logger,
+    Func<double, IChatModel>? createModel = null) : IQueryRewriter
+{
+    private const int CacheSize = 2000;
+    private readonly ConcurrentDictionary<string, string> _cache = new(StringComparer.Ordinal);
+    private readonly Lazy<IChatModel> _model = new(() => (createModel ?? (t => CreateModel(options, t)))(0));
+    private readonly Lazy<IChatModel> _retryModel = new(() => (createModel ?? (t => CreateModel(options, t)))(0.4));
+
+    public string ModelName => _model.Value.Name;
+
+    public async Task<string?> RewriteAsync(string query, CancellationToken ct)
+    {
+        if (!options.Enabled) return null;
+        if (_cache.TryGetValue(query, out var cached)) return cached;
+
+        var result = await TryAsync(_model.Value, query, ct) ?? await TryAsync(_retryModel.Value, query, ct);
+        if (result is null)
+        {
+            logger.LogWarning("Переписать вопрос не удалось — поиск только по исходному: {Query}", query);
+            return null;
+        }
+
+        if (_cache.Count >= CacheSize) _cache.Clear();
+        _cache[query] = result;
+        return result;
+    }
+
+    private async Task<string?> TryAsync(IChatModel model, string query, CancellationToken ct)
+    {
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        timeout.CancelAfter(TimeSpan.FromSeconds(options.TimeoutSeconds));
+        try
+        {
+            var reply = await model.CompleteAsync(QueryRewritePrompt.System, query, timeout.Token);
+            return QueryRewritePrompt.Clean(reply.Text);
+        }
+        catch (Exception ex) when (!ct.IsCancellationRequested)
+        {
+            logger.LogWarning("Модель переписывания ({Model}) не ответила: {Message}", model.Name, ex.Message);
+            return null;
+        }
+    }
+
+    private static IChatModel CreateModel(QueryRewriteOptions options, double temperature) =>
+        DependencyInjection.CreateModel(new ConsultationOptions
+        {
+            Provider = options.Provider,
+            Model = options.Model,
+            Endpoint = options.Endpoint,
+            ContextTokens = 2048,
+            MaxAnswerTokens = 120,
+            Temperature = temperature,
+            Think = "false",
+            Effort = "low",
+            KeepAlive = options.KeepAlive,
+        });
+}

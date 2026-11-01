@@ -38,7 +38,8 @@ public sealed class OllamaChatModel(HttpClient http, ConsultationOptions options
             [new Message("system", system), new Message("user", user)],
             Stream: false,
             ThinkValue(options.Think),
-            new ChatOptions(options.ContextTokens, options.Temperature, options.MaxAnswerTokens));
+            new ChatOptions(options.ContextTokens, options.Temperature, options.MaxAnswerTokens),
+            options.KeepAlive);
 
         using var response = await http.PostAsJsonAsync("api/chat", request, ct);
         if (!response.IsSuccessStatusCode)
@@ -76,7 +77,8 @@ public sealed class OllamaChatModel(HttpClient http, ConsultationOptions options
         [property: JsonPropertyName("messages")] IReadOnlyList<Message> Messages,
         [property: JsonPropertyName("stream")] bool Stream,
         [property: JsonPropertyName("think")] object Think,
-        [property: JsonPropertyName("options")] ChatOptions Options);
+        [property: JsonPropertyName("options")] ChatOptions Options,
+        [property: JsonPropertyName("keep_alive"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? KeepAlive);
 
     private sealed record ChatResponse(
         [property: JsonPropertyName("message")] Message? Message,

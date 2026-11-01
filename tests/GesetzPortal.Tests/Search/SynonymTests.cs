@@ -79,7 +79,7 @@ public class SynonymFileTests
         {
             Assert.NotEmpty(e.Norms);
             Assert.NotEmpty(e.Aliases);
-            Assert.All(e.Norms, n => Assert.Matches(@"^[a-z0-9-]+/[0-9]+[a-z]*$", n));
+            Assert.All(e.Norms, n => Assert.Matches(@"^[a-z0-9-]+/(?:[0-9]+[a-z]*|anhang(?:-[0-9]+)?|anlage(?:-[0-9a-z]+)?)$", n));
         });
 
     [Fact]
@@ -95,6 +95,57 @@ public class SynonymFileTests
     [InlineData("Übertragung und Abgeltung des Urlaubs", "uebertragung-und-abgeltung-des-urlaubs")]
     [InlineData("Glaubens- und Gewissensfreiheit", "glaubens-und-gewissensfreiheit")]
     public void Slugs(string term, string slug) => Assert.Equal(slug, GlossarySync.Slugify(term));
+}
+
+/// <summary>Настоящий файл словаря: нужные слова находятся, частые ложные совпадения — нет.</summary>
+public class SynonymFileMatchingTests
+{
+    private static readonly IReadOnlyList<SynonymEntry> Entries = GlossarySync.LoadEmbedded()
+        .SelectMany(e => e.Aliases.Select(a => new SynonymEntry(a.Text, a.Lang, e.Term, a.Note, false, [1])))
+        .ToList();
+
+    private static string[] Terms(string text) => SynonymMatcher.Match(text, Entries).Select(m => m.Term).ToArray();
+
+    [Theory]
+    [InlineData("Меня уволили, а срок не сообщили", "Kündigung des Arbeitsverhältnisses")]
+    [InlineData("Хозяин хочет меня выселить", "Ordentliche Kündigung des Vermieters")]
+    [InlineData("Мне не вернули залог", "Mietsicherheit")]
+    [InlineData("Сколько у меня дней отпуска?", "Urlaubsanspruch")]
+    [InlineData("Пришёл штраф за превышение скорости", "Geschwindigkeitsüberschreitung")]
+    [InlineData("Пришёл штраф за превышение скорости", "Einspruch gegen den Bußgeldbescheid")]
+    [InlineData("Ich wurde geblitzt", "Geschwindigkeitsüberschreitung")]
+    [InlineData("Друг ехал без билета", "Erschleichen von Leistungen")]
+    [InlineData("Как подать возражение на решение?", "Widerspruch gegen einen Verwaltungsakt")]
+    public void Finds(string question, string term) => Assert.Contains(term, Terms(question));
+
+    [Theory]
+    [InlineData("Меня отпустили из полиции", "Urlaubsanspruch")]
+    [InlineData("Разве так можно?", "Ehescheidung")]
+    [InlineData("Я пришёл на работу", "Kündigung des Arbeitsverhältnisses")]
+    public void Does_not_find(string question, string term) => Assert.DoesNotContain(term, Terms(question));
+}
+
+public class ContextHitsTests
+{
+    private static SearchHit Hit(int id, bool bySynonym = false) =>
+        new("bgb", "BGB", "Bürgerliches Gesetzbuch", $"§ {id}", null, id.ToString(), null, "", false, true, false, id, bySynonym);
+
+    [Fact]
+    public void Dictionary_norm_found_below_the_cut_is_added()
+    {
+        // Поиск нашёл норму словаря (551) на 8-м месте — консультация берёт 6 найденных, норма словаря добавляется
+        var hits = Enumerable.Range(1, 7).Select(i => Hit(i)).Append(Hit(551)).Append(Hit(573, bySynonym: true)).ToList();
+        var result = new SearchResult("q", hits, true, DictionaryNormIds: [551, 573]);
+        Assert.Equal([1, 2, 3, 4, 5, 6, 551, 573], result.ContextHits(6, 3).Select(h => h.NormId));
+    }
+
+    [Fact]
+    public void Dictionary_norm_among_found_is_not_repeated_and_found_are_not_displaced()
+    {
+        var hits = Enumerable.Range(1, 8).Select(i => Hit(i)).ToList();
+        var result = new SearchResult("q", hits, true, DictionaryNormIds: [2]);
+        Assert.Equal([1, 2, 3, 4, 5, 6], result.ContextHits(6, 3).Select(h => h.NormId));
+    }
 }
 
 public class ConsultationTermsTests

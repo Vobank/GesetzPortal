@@ -22,6 +22,9 @@ public sealed class ConsultationOptions
     /// <summary>Сколько норм из поиска показывать модели.</summary>
     public int ContextNorms { get; set; } = 6;
 
+    /// <summary>Сколько норм словаря синонимов показывать сверх найденных (S7).</summary>
+    public int MaxDictionaryNorms { get; set; } = 3;
+
     /// <summary>
     /// Предел текста одной нормы: таблицы и приложения иначе займут весь контекст. 12 000 знаков — целиком
     /// 99 % норм (при 4000 в пробе обрезались нужные § 1 KSchG, § 10 StAG, § 29, § 30 AufenthG).
@@ -52,6 +55,9 @@ public sealed class ConsultationOptions
 
     /// <summary>Для Ollama: низкая — меньше «фантазии».</summary>
     public double Temperature { get; set; } = 0.2;
+
+    /// <summary>Для Ollama: сколько держать модель в памяти после запроса ("30m"); null — как настроено в Ollama (5 минут).</summary>
+    public string? KeepAlive { get; set; }
 
     /// <summary>Для Anthropic: глубина рассуждения (low, medium, high).</summary>
     public string Effort { get; set; } = "medium";

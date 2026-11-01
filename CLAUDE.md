@@ -61,13 +61,14 @@ src/GesetzPortal.Core            доменная модель без внешн
   Localization/                  SupportedLanguages (12 языков)
 src/GesetzPortal.Infrastructure  БД и внешние источники
   Persistence/                   GesetzPortalDbContext, Configurations/, Migrations/
-  Search/                        LawSearch (гибридный поиск), Synonyms (словарь синонимов, S7), EmbeddingIndexer, OllamaEmbeddingClient
+  Search/                        LawSearch (гибридный поиск), Synonyms (словарь синонимов, S7), IQueryRewriter (S8), EmbeddingIndexer, OllamaEmbeddingClient
   Glossary/                      synonyms.json (словарь синонимов, переносится в базу импортёром), GlossarySync
   Gii/                           разбор XML gesetze-im-internet.de, разбор ссылок, справочник законов
   Import/                        LawImporter (запись в БД, редакции), ReferenceResolver
   Reading/                       LawReader (данные для страниц), ReferenceLinker (ссылки в HTML)
-src/GesetzPortal.Ai              консультация: ConsultationService, модели Ollama/Anthropic (C1), CitationChecker
-tools/GesetzPortal.Eval          проба консультации: prepare / run / import-claude / score (C3, C4)
+src/GesetzPortal.Ai              консультация: ConsultationService, модели Ollama/Anthropic (C1), CitationChecker;
+                                 Search/QueryRewriter — переписывание вопроса перед поиском (S8)
+tools/GesetzPortal.Eval          проба консультации: prepare / run / import-claude / score (C3, C4), rewrite-eval (S8)
 src/GesetzPortal.Importer        фоновый сервис импорта (ImportWorker, ImportOptions)
 tests/GesetzPortal.Tests         Core/, Gii/ (синтетический GiiSample.cs и настоящие фрагменты Gii/Real/*.xml), Reading/
 ```
@@ -84,7 +85,7 @@ dotnet test GesetzPortal.slnx
 $env:GESETZPORTAL_SEARCH_EVAL="1"; dotnet test GesetzPortal.slnx --filter Category=SearchQuality   # 30 вопросов, нужны база и Ollama
 powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1 -Name <ИмяМиграции>   # создать и применить
 powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1                       # только применить
-dotnet run --project src\GesetzPortal.Importer                                  # импорт ядра (17 законов)
+dotnet run --project src\GesetzPortal.Importer                                  # импорт ядра (21 закон)
 dotnet run --project src\GesetzPortal.Importer -- --Import:ForceReparse=true    # переразобрать всё
 dotnet run --project src\GesetzPortal.Importer -- --Import:GlossaryOnly=true --Import:ExitAfterRun=true   # только словарь синонимов в базу
 dotnet run --project src\GesetzPortal.Web                                       # сайт: http://localhost:5161
@@ -118,6 +119,7 @@ dotnet run --project src\GesetzPortal.Web                                       
 Claude Code — раздельно, C4); нормы до 12 000 знаков (C6), переспрос при чужом языке (C5) — повтор пробы
 `docs/eval/consultation-2026-11-01-v2/`; локальные gemma4:12b и gpt-oss:20b не подходят (C7),
 Qwen 27b отложена до своего сервера. Словарь синонимов сделан (S7, все записи «не проверено»). 15 вопросов владельца прогнаны как есть
-(`docs/eval/owner-questions-2026-11-01/`): узкое место — поиск; ждём решения владельца по правкам (Q15 и др.),
-потом контрольные 5 вопросов. К шагам 7–8 не переходить без
+(`docs/eval/owner-questions-2026-11-01/`); по ним сделаны правки: переписывание вопроса перед поиском (S8,
+настройка `QueryRewrite`), словарь, инструкции, законы AsylbLG/OWiG/StVO/BKatV (ядро — 21 закон). Ждём 5 контрольных
+вопросов владельца. К шагам 7–8 не переходить без
 указания владельца. Платный API — только с согласия (правило выше). Подробно — `docs/roadmap.md`.

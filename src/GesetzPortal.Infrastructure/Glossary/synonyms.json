@@ -1,6 +1,8 @@
 // Словарь синонимов (решение Q14): разговорные, устаревшие и иноязычные слова → официальный термин и нормы.
-// Все записи составлены Claude Code 01.11.2026 и НЕ ПРОВЕРЕНЫ юристом ("reviewed": false).
-// Нормы — «закон/номер» по адресам сайта (bgb/536, sgb-ii/19); поиск добавляет первые из них к найденному,
+// Все записи составлены Claude Code 01.11.2026 и НЕ ПРОВЕРЕНЫ юристом ("reviewed": false). Дополнено 01.11.2026:
+// бытовые русские и украинские слова (выселить, залог, уволить, без билета, обжаловать…) и термины новых законов
+// (AsylbLG, OWiG, StVO, BKatV). «слово*» — явная основа: «увол*» совпадает с «уволили» и «увольнение».
+// Нормы — «закон/номер» по адресам сайта (bgb/536, sgb-ii/19, bkatv/anhang — приложение); поиск добавляет первые из них к найденному,
 // не вытесняя результаты. Пояснение (note) видит модель консультации и посетитель на странице поиска.
 // kind: Colloquial — разговорное; Outdated — прежнее название; Abbreviation — сокращение;
 //       Translation — как пишут на другом языке; Broader — официальное слово, которым называют больше, чем оно значит.
@@ -47,7 +49,10 @@
     "norms": ["sgb-ii/31a", "sgb-ii/31"],
     "aliases": [
       { "text": "Sanktion", "lang": "de", "kind": "Colloquial", "note": "Umgangssprachlich für die Minderung des Grundsicherungsgeldes bei Pflichtverletzungen (§§ 31, 31a SGB II)." },
-      { "text": "Leistungskürzung", "lang": "de", "kind": "Colloquial" }
+      { "text": "Leistungskürzung", "lang": "de", "kind": "Colloquial" },
+      { "text": "урезал*", "lang": "ru", "kind": "Colloquial" },
+      { "text": "сократили пособие", "lang": "ru", "kind": "Colloquial" },
+      { "text": "урізал*", "lang": "uk", "kind": "Colloquial" }
     ]
   },
 
@@ -90,7 +95,9 @@
       { "text": "залог за квартиру", "lang": "ru", "kind": "Translation" },
       { "text": "застава за квартиру", "lang": "uk", "kind": "Translation" },
       { "text": "depozito", "lang": "tr", "kind": "Translation" },
-      { "text": "security deposit", "lang": "en", "kind": "Translation" }
+      { "text": "security deposit", "lang": "en", "kind": "Translation" },
+      { "text": "залог*", "lang": "ru", "kind": "Translation" },
+      { "text": "кауцион*", "lang": "ru", "kind": "Colloquial" }
     ]
   },
   {
@@ -160,7 +167,13 @@
     "norms": ["burlg/3", "burlg/1"],
     "aliases": [
       { "text": "Mindesturlaub", "lang": "de", "kind": "Colloquial" },
-      { "text": "Urlaubstage", "lang": "de", "kind": "Colloquial" }
+      { "text": "Urlaubstage", "lang": "de", "kind": "Colloquial" },
+      { "text": "отпуска", "lang": "ru", "kind": "Translation" },
+      { "text": "відпустк*", "lang": "uk", "kind": "Translation" },
+      { "text": "yıllık izin", "lang": "tr", "kind": "Translation" },
+      { "text": "annual leave", "lang": "en", "kind": "Translation" },
+      { "text": "vacation days", "lang": "en", "kind": "Translation" },
+      { "text": "holiday entitlement", "lang": "en", "kind": "Translation" }
     ]
   },
   {
@@ -215,7 +228,15 @@
       { "text": "schwarzgefahren", "lang": "de", "kind": "Colloquial" },
       { "text": "безбилетный проезд", "lang": "ru", "kind": "Translation" },
       { "text": "безквитковий проїзд", "lang": "uk", "kind": "Translation" },
-      { "text": "fare dodging", "lang": "en", "kind": "Translation" }
+      { "text": "fare dodging", "lang": "en", "kind": "Translation" },
+      { "text": "без билета", "lang": "ru", "kind": "Colloquial" },
+      { "text": "зайцем", "lang": "ru", "kind": "Colloquial" },
+      { "text": "контролёр*", "lang": "ru", "kind": "Colloquial" },
+      { "text": "контролер*", "lang": "ru", "kind": "Colloquial" },
+      { "text": "без квитка", "lang": "uk", "kind": "Colloquial" },
+      { "text": "контролер*", "lang": "uk", "kind": "Colloquial" },
+      { "text": "biletsiz", "lang": "tr", "kind": "Colloquial" },
+      { "text": "without a ticket", "lang": "en", "kind": "Colloquial" }
     ]
   },
   {
@@ -603,6 +624,138 @@
     "norms": ["gg/3"],
     "aliases": [
       { "text": "Diskriminierung", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Ordentliche Kündigung des Vermieters",
+    "norms": ["bgb/573", "bgb/573c", "bgb/574"],
+    "aliases": [
+      { "text": "высел*", "lang": "ru", "kind": "Colloquial" },
+      { "text": "виселен*", "lang": "uk", "kind": "Colloquial" },
+      { "text": "висел*", "lang": "uk", "kind": "Colloquial" },
+      { "text": "tahliye", "lang": "tr", "kind": "Colloquial" },
+      { "text": "evict*", "lang": "en", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Kündigung des Arbeitsverhältnisses",
+    "norms": ["bgb/622", "kschg/1", "kschg/4"],
+    "aliases": [
+      { "text": "увол*", "lang": "ru", "kind": "Colloquial" },
+      { "text": "увольн*", "lang": "ru", "kind": "Colloquial" },
+      { "text": "звільн*", "lang": "uk", "kind": "Colloquial" },
+      { "text": "işten çıkar*", "lang": "tr", "kind": "Colloquial" },
+      { "text": "fired", "lang": "en", "kind": "Colloquial" },
+      { "text": "dismissal", "lang": "en", "kind": "Translation" },
+      { "text": "rausgeworfen", "lang": "de", "kind": "Colloquial" },
+      { "text": "gefeuert", "lang": "de", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Meldeversäumnis",
+    "norms": ["sgb-ii/32", "sgb-ii/59"],
+    "aliases": [
+      { "text": "Termin verpasst", "lang": "de", "kind": "Colloquial" },
+      { "text": "Termin versäumt", "lang": "de", "kind": "Colloquial" },
+      { "text": "пропустил термин", "lang": "ru", "kind": "Colloquial" },
+      { "text": "пропустил встречу в джобцентре", "lang": "ru", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Leistungen nach dem Asylbewerberleistungsgesetz",
+    "norms": ["asylblg/1", "asylblg/3", "asylblg/1a"],
+    "aliases": [
+      { "text": "Asylbewerberleistungen", "lang": "de", "kind": "Colloquial" },
+      { "text": "Taschengeld für Asylbewerber", "lang": "de", "kind": "Colloquial" },
+      { "text": "пособие для беженцев", "lang": "ru", "kind": "Translation" },
+      { "text": "пособие беженцу", "lang": "ru", "kind": "Translation" },
+      { "text": "допомога для біженців", "lang": "uk", "kind": "Translation" },
+      { "text": "sığınmacı yardımı", "lang": "tr", "kind": "Translation" },
+      { "text": "asylum seeker benefits", "lang": "en", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Widerspruch gegen einen Verwaltungsakt",
+    "norms": ["vwgo/68", "vwgo/70", "vwgo/69"],
+    "aliases": [
+      { "text": "Widerspruch einlegen", "lang": "de", "kind": "Colloquial" },
+      { "text": "возражени*", "lang": "ru", "kind": "Translation" },
+      { "text": "обжал*", "lang": "ru", "kind": "Broader", "note": "Gegen Bescheide einer Behörde: Widerspruch; gegen einen Bußgeldbescheid: Einspruch (OWiG)." },
+      { "text": "заперечен*", "lang": "uk", "kind": "Translation" },
+      { "text": "оскарж*", "lang": "uk", "kind": "Broader", "note": "Gegen Bescheide einer Behörde: Widerspruch; gegen einen Bußgeldbescheid: Einspruch (OWiG)." },
+      { "text": "objection to a decision", "lang": "en", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Vernehmung des Beschuldigten",
+    "norms": ["stpo/163a", "stpo/136"],
+    "aliases": [
+      { "text": "Vorladung", "lang": "de", "kind": "Colloquial" },
+      { "text": "вызов в полицию", "lang": "ru", "kind": "Colloquial" },
+      { "text": "повестк*", "lang": "ru", "kind": "Broader" },
+      { "text": "письмо из полиции", "lang": "ru", "kind": "Colloquial" },
+      { "text": "виклик до поліції", "lang": "uk", "kind": "Colloquial" },
+      { "text": "лист з поліції", "lang": "uk", "kind": "Colloquial" },
+      { "text": "police summons", "lang": "en", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Hausfriedensbruch",
+    "norms": ["stgb/123"],
+    "aliases": [
+      { "text": "Lost Place", "lang": "de", "kind": "Colloquial" },
+      { "text": "заброшенн*", "lang": "ru", "kind": "Colloquial" },
+      { "text": "незаконное проникновение", "lang": "ru", "kind": "Translation" },
+      { "text": "закинут*", "lang": "uk", "kind": "Colloquial" },
+      { "text": "urbex", "lang": "en", "kind": "Colloquial" },
+      { "text": "trespassing", "lang": "en", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Geschwindigkeitsüberschreitung",
+    "norms": ["bkatv/anhang", "stvo/3", "bkatv/4"],
+    "aliases": [
+      { "text": "Blitzer", "lang": "de", "kind": "Colloquial" },
+      { "text": "geblitzt", "lang": "de", "kind": "Colloquial" },
+      { "text": "zu schnell gefahren", "lang": "de", "kind": "Colloquial" },
+      { "text": "превышение скорости", "lang": "ru", "kind": "Translation" },
+      { "text": "превысил скорость", "lang": "ru", "kind": "Translation" },
+      { "text": "блитцер", "lang": "ru", "kind": "Colloquial" },
+      { "text": "перевищення швидкості", "lang": "uk", "kind": "Translation" },
+      { "text": "hız sınırı aşımı", "lang": "tr", "kind": "Translation" },
+      { "text": "hız cezası", "lang": "tr", "kind": "Colloquial" },
+      { "text": "speeding", "lang": "en", "kind": "Translation" },
+      { "text": "speed camera", "lang": "en", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Einspruch gegen den Bußgeldbescheid",
+    "norms": ["owig/67", "owig/66", "owig/65"],
+    "aliases": [
+      { "text": "Bußgeldbescheid", "lang": "de", "kind": "Colloquial" },
+      { "text": "Bußgeld", "lang": "de", "kind": "Colloquial" },
+      { "text": "штраф*", "lang": "ru", "kind": "Broader", "note": "Geldbuße bei einer Ordnungswidrigkeit (z. B. im Straßenverkehr); eine Geldstrafe bei einer Straftat ist etwas anderes (§ 40 StGB)." },
+      { "text": "штраф*", "lang": "uk", "kind": "Broader", "note": "Geldbuße bei einer Ordnungswidrigkeit (z. B. im Straßenverkehr); eine Geldstrafe bei einer Straftat ist etwas anderes (§ 40 StGB)." },
+      { "text": "trafik cezası", "lang": "tr", "kind": "Translation" },
+      { "text": "traffic fine", "lang": "en", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Verwarnung",
+    "norms": ["owig/56", "bkatv/2"],
+    "aliases": [
+      { "text": "Knöllchen", "lang": "de", "kind": "Colloquial" },
+      { "text": "Strafzettel", "lang": "de", "kind": "Colloquial" },
+      { "text": "Verwarnungsgeld", "lang": "de", "kind": "Colloquial" },
+      { "text": "штраф за парковку", "lang": "ru", "kind": "Translation" },
+      { "text": "parking ticket", "lang": "en", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Anhörung des Betroffenen",
+    "norms": ["owig/55"],
+    "aliases": [
+      { "text": "Anhörungsbogen", "lang": "de", "kind": "Colloquial" }
     ]
   }
 ]

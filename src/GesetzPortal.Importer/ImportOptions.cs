@@ -2,7 +2,7 @@ namespace GesetzPortal.Importer;
 
 public enum ImportMode
 {
-    /// <summary>Только ядро для консультаций (~17 законов, несколько минут). Для разработки.</summary>
+    /// <summary>Только ядро для консультаций (21 закон, несколько минут). Для разработки.</summary>
     Core,
     /// <summary>Все законы с gesetze-im-internet.de (~6500, несколько часов при первом запуске).</summary>
     All,

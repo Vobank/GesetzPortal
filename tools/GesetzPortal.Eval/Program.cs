@@ -7,17 +7,25 @@
 //       ответы модели в answers/<модель>/<id>.txt (уже готовые пропускаются)
 //   dotnet run --project tools/GesetzPortal.Eval -- import-claude <папка> <имя>
 //       ответы чистого запуска `claude -p --output-format json` (answers-raw/<имя>/<id>.json) в общий вид
+//   dotnet run --project tools/GesetzPortal.Eval -- rewrite-eval <папка> <вопросы.json> <имя>=<источник> …
+//       поиск с переписыванием вопроса (S8) и без: источник none | ollama:<модель> | file:<rewrites.json>
+//   dotnet run --project tools/GesetzPortal.Eval -- rewrite-export <папка> <вопросы.json> …
+//       инструкции и вопросы для переписывания чистым запуском `claude -p` (rewrite-system.txt, rewrite-prompts/)
+//   dotnet run --project tools/GesetzPortal.Eval -- rewrite-import <папка> <папка ответов claude> <rewrites.json>
 //   dotnet run --project tools/GesetzPortal.Eval -- score <папка>
 //       статус ответа, проверка ссылок по базе, сравнение моделей: report.md, answers-<модель>.md;
 //       если в папке есть review.json — отдельный раздел «Оценка Claude Code» (не программа, проверит юрист)
 //
 // База: GESETZPORTAL_DB или строка разработки по умолчанию; Ollama: http://127.0.0.1:11434.
+// Переписывание вопроса (S8): GESETZPORTAL_REWRITE = ollama:<модель> (по умолчанию ollama:gemma4:12b, как на сайте
+// при разработке) | file:<rewrites.json> | 0 (выключено).
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Unicode;
 using GesetzPortal.Ai;
 using GesetzPortal.Ai.Consultation;
+using GesetzPortal.Ai.Search;
 using GesetzPortal.Infrastructure.Persistence;
 using GesetzPortal.Infrastructure.Search;
 using Microsoft.EntityFrameworkCore;
@@ -49,7 +57,8 @@ var embeddingOptions = new EmbeddingOptions();
 // Словарь синонимов: GESETZPORTAL_SYNONYMS=0 — выключен (замер «до и после», Q14)
 var searchOptions = new SearchOptions { UseSynonyms = Environment.GetEnvironmentVariable("GESETZPORTAL_SYNONYMS") is not ("0" or "false") };
 var search = new LawSearch(db, new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions),
-    embeddingOptions, searchOptions, new SynonymDictionary(), NullLogger<LawSearch>.Instance);
+    embeddingOptions, searchOptions, new SynonymDictionary(), NullLogger<LawSearch>.Instance,
+    CreateRewriter(Environment.GetEnvironmentVariable("GESETZPORTAL_REWRITE") ?? "ollama:gemma4:12b"));
 
 switch (args[0])
 {
@@ -71,6 +80,15 @@ switch (args[0])
         return 0;
     case "synonym-eval":
         await SynonymEvalAsync(args.Skip(2).ToList());
+        return 0;
+    case "rewrite-eval":
+        await RewriteEvalAsync(args[2], args.Skip(3).ToList());
+        return 0;
+    case "rewrite-export":
+        await RewriteExportAsync(args.Skip(2).ToList());
+        return 0;
+    case "rewrite-import":
+        await RewriteImportAsync(args[2], args[3]);
         return 0;
     case "lang-audit":
         LangAudit();
@@ -99,9 +117,10 @@ async Task PrepareAsync(IReadOnlyList<string> questionFiles)
         var context = await service.PrepareAsync(q.Question, CancellationToken.None);
         prompts.Add(new Prompt(q.Id, q.Lang, q.Question, q.Expected, q.ExpectNoBasis,
             context.Norms.Select(n => new PromptNorm(n.NormId, n.LawSlug, n.Segment, n.Citation, n.Title, n.LawTitle)).ToList(),
-            context.User));
+            context.User, context.SearchQuery));
         await File.WriteAllTextAsync(Path.Combine(dir, "prompts", $"{q.Id}.txt"), context.User);
-        Console.WriteLine($"{q.Id}: {string.Join(", ", context.Norms.Select(n => n.Citation))}");
+        Console.WriteLine($"{q.Id}: {string.Join(", ", context.Norms.Select(n => n.Citation))}" +
+            (context.SearchQuery is { } sq ? $"  [искали также: {sq}]" : ""));
     }
 
     await File.WriteAllTextAsync(Path.Combine(dir, "system.txt"), ConsultationPrompt.System);
@@ -478,7 +497,7 @@ async Task SynonymEvalAsync(IReadOnlyList<string> questionFiles)
         var t5a = Has(a.Hits.Where(h => !h.BySynonym).Take(5));
         var t5b = Has(b.Hits.Where(h => !h.BySynonym).Take(5));
         var ca = Has(a.Hits.Where(h => !h.BySynonym).Take(contextNorms));
-        var cb = Has(b.Hits.Where(h => !h.BySynonym).Take(contextNorms).Concat(b.Hits.Where(h => h.BySynonym)));
+        var cb = Has(b.ContextHits(contextNorms, 3));
         top5Off += t5a ? 1 : 0; top5On += t5b ? 1 : 0; ctxOff += ca ? 1 : 0; ctxOn += cb ? 1 : 0;
         if (b.Terms.Count > 0) matched++;
         var terms = b.Terms.Count == 0 ? "—" : string.Join("; ", b.Terms.Select(t => $"«{t.Matched}» → {t.Term}"));
@@ -490,6 +509,91 @@ async Task SynonymEvalAsync(IReadOnlyList<string> questionFiles)
     await File.WriteAllTextAsync(Path.Combine(dir, "synonyms.md"), head + Environment.NewLine + Environment.NewLine + sb);
     Console.WriteLine(head);
     Console.WriteLine(sb.ToString());
+}
+
+// Переписывание вопроса: none — выключено; ollama:<модель> — как на сайте; file:<путь> — готовые ответы
+// (вопрос → запрос), например переписанные Claude Haiku чистым запуском по подписке
+IQueryRewriter? CreateRewriter(string source)
+{
+    if (source is "0" or "none" or "off" or "") return null;
+    if (source.StartsWith("ollama:", StringComparison.OrdinalIgnoreCase))
+        return new QueryRewriter(new QueryRewriteOptions { Provider = "Ollama", Model = source["ollama:".Length..] },
+            NullLogger<QueryRewriter>.Instance);
+    if (source.StartsWith("file:", StringComparison.OrdinalIgnoreCase))
+        return new FixedRewriter(JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(source["file:".Length..]), json)!);
+    throw new ArgumentException($"Источник переписывания: none | ollama:<модель> | file:<путь>, а не «{source}»");
+}
+
+// Поиск с разными источниками переписывания: нужная норма в первых 5 и среди норм консультации
+// (6 найденных; 6 найденных + до 3 норм словаря). Отчёт — rewrite.md в папке.
+async Task RewriteEvalAsync(string questionFile, IReadOnlyList<string> sources)
+{
+    var questions = JsonSerializer.Deserialize<List<QuestionItem>>(File.ReadAllText(questionFile), json)!.Where(q => !q.ExpectNoBasis).ToList();
+    var client = new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions);
+    var variants = sources.Select(x => x.Split('=', 2)).Select(x => (Name: x[0], Search: new LawSearch(db, client, embeddingOptions,
+        new SearchOptions { UseSynonyms = true }, new SynonymDictionary(), NullLogger<LawSearch>.Instance, CreateRewriter(x[1])))).ToList();
+    const int contextNorms = 6;
+
+    var table = new StringBuilder();
+    table.AppendLine("| № | Вопрос | Нужная норма | " + string.Join(" | ", variants.Select(v => $"{v.Name}: 5 / 6 / 6+словарь")) + " |");
+    table.AppendLine("|---|---|---|" + string.Concat(variants.Select(_ => "---|")));
+    var queries = new StringBuilder();
+    var totals = variants.ToDictionary(v => v.Name, _ => new int[3]);
+    foreach (var q in questions)
+    {
+        var cells = new List<string>();
+        foreach (var (name, s) in variants)
+        {
+            var r = await s.SearchAsync(q.Question, contextNorms * 2, CancellationToken.None);
+            bool Has(IEnumerable<SearchHit> hits) => hits.Any(h => q.Expected.Contains($"{h.LawSlug}/{h.Segment}"));
+            var found = r.Hits.Where(h => !h.BySynonym).ToList();
+            bool[] marks = [Has(found.Take(5)), Has(found.Take(contextNorms)), Has(r.ContextHits(contextNorms, 3))];
+            for (var i = 0; i < 3; i++) totals[name][i] += marks[i] ? 1 : 0;
+            cells.Add(string.Join(" / ", marks.Select(m => m ? "да" : "нет")));
+            if (r.Rewritten is { } rw) queries.AppendLine($"- {q.Id} {name}: {rw}");
+        }
+        table.AppendLine($"| {q.Id} | {q.Question} | {string.Join(", ", q.Expected)} | {string.Join(" | ", cells)} |");
+    }
+
+    var head = new StringBuilder();
+    head.AppendLine($"Вопросов с основанием: {questions.Count}. Словарь синонимов включён.");
+    head.AppendLine();
+    head.AppendLine("| Вариант | Нужная норма в первых 5 | Среди 6 найденных | Среди 6 найденных + нормы словаря |");
+    head.AppendLine("|---|---|---|---|");
+    foreach (var (name, _) in variants)
+        head.AppendLine($"| {name} | {totals[name][0]} | {totals[name][1]} | {totals[name][2]} |");
+    var report = head + Environment.NewLine + table + Environment.NewLine + "Переписанные запросы:" + Environment.NewLine + Environment.NewLine + queries;
+    await File.WriteAllTextAsync(Path.Combine(dir, "rewrite.md"), report);
+    Console.WriteLine(report);
+}
+
+// Для чистого запуска `claude -p` (подписка): инструкции переписывания и вопросы по одному в файле
+async Task RewriteExportAsync(IReadOnlyList<string> questionFiles)
+{
+    var questions = questionFiles.SelectMany(f => JsonSerializer.Deserialize<List<QuestionItem>>(File.ReadAllText(f), json)!).ToList();
+    Directory.CreateDirectory(Path.Combine(dir, "rewrite-prompts"));
+    await File.WriteAllTextAsync(Path.Combine(dir, "rewrite-system.txt"), QueryRewritePrompt.System);
+    foreach (var q in questions)
+        await File.WriteAllTextAsync(Path.Combine(dir, "rewrite-prompts", $"{q.Id}.txt"), q.Question);
+    await File.WriteAllTextAsync(Path.Combine(dir, "rewrite-questions.json"),
+        JsonSerializer.Serialize(questions.ToDictionary(q => q.Id, q => q.Question), json));
+    Console.WriteLine($"Вопросов: {questions.Count} → {Path.Combine(dir, "rewrite-prompts")}");
+}
+
+// Ответы `claude -p --output-format json` → {вопрос: очищенный запрос} (та же очистка, что на сайте)
+async Task RewriteImportAsync(string rawDir, string outFile)
+{
+    var questions = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(Path.Combine(dir, "rewrite-questions.json")), json)!;
+    var result = new Dictionary<string, string>();
+    foreach (var file in Directory.GetFiles(rawDir, "*.json").Order())
+    {
+        var id = Path.GetFileNameWithoutExtension(file);
+        var reply = ReadClaudeJson(await File.ReadAllTextAsync(file));
+        var clean = QueryRewritePrompt.Clean(reply.Text);
+        Console.WriteLine($"{id} ({reply.Duration.TotalSeconds:F1} с): {clean ?? "— непригоден"}");
+        if (clean is not null && questions.TryGetValue(id, out var question)) result[question] = clean;
+    }
+    await File.WriteAllTextAsync(outFile, JsonSerializer.Serialize(result, json));
 }
 
 // Все ответы папки (и первые попытки до переспроса), которые определитель считает не на языке вопроса
@@ -519,7 +623,15 @@ record QuestionItem(string Id, string Lang, string Question, string[] Expected, 
 
 record PromptNorm(int NormId, string LawSlug, string Segment, string Citation, string? Title, string LawTitle);
 
-record Prompt(string Id, string Lang, string Question, string[] Expected, bool ExpectNoBasis, List<PromptNorm> Norms, string User);
+record Prompt(string Id, string Lang, string Question, string[] Expected, bool ExpectNoBasis, List<PromptNorm> Norms, string User,
+    string? SearchQuery = null);
+
+// Готовые переписанные запросы (вопрос → запрос)
+sealed class FixedRewriter(Dictionary<string, string> rewrites) : IQueryRewriter
+{
+    public Task<string?> RewriteAsync(string query, CancellationToken ct) =>
+        Task.FromResult(rewrites.TryGetValue(query, out var r) ? r : null);
+}
 
 record Review(string Id, string Model, string Verdict, string Comment);
 

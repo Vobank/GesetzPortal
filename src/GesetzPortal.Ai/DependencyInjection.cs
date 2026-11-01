@@ -1,5 +1,8 @@
 using GesetzPortal.Ai.Consultation;
+using GesetzPortal.Ai.Search;
+using GesetzPortal.Infrastructure.Search;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace GesetzPortal.Ai;
 
@@ -16,6 +19,20 @@ public static class DependencyInjection
         services.AddSingleton(options);
         services.AddSingleton<IChatModel>(_ => CreateModel(options));
         services.AddScoped<ConsultationService>();
+        return services;
+    }
+
+    /// <summary>
+    /// Переписывание вопроса перед поиском (S8). Provider = "Off" — не подключается, поиск только по исходному
+    /// вопросу. Подключать после AddLawSearch: поиск получает <see cref="IQueryRewriter"/> из контейнера.
+    /// </summary>
+    public static IServiceCollection AddQueryRewrite(this IServiceCollection services, QueryRewriteOptions? options)
+    {
+        options ??= new QueryRewriteOptions();
+        services.AddSingleton(options);
+        // Фабрикой: чтобы контейнер не подставил модель консультации (IChatModel) вместо своей модели
+        if (options.Enabled)
+            services.AddSingleton<IQueryRewriter>(sp => new QueryRewriter(options, sp.GetRequiredService<ILogger<QueryRewriter>>()));
         return services;
     }
 

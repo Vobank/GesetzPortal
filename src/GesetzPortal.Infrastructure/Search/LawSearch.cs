@@ -39,10 +39,31 @@ public enum SearchSources
 
 /// <param name="MeaningUsed">Смысловой поиск сработал (Ollama доступна).</param>
 /// <param name="Synonyms">Слова словаря синонимов, найденные в запросе (их нормы — в конце <paramref name="Hits"/>).</param>
+/// <param name="Rewritten">Переписанный моделью запрос, по которому искали дополнительно (S8); null — не переписывался.</param>
+/// <param name="DictionaryNormIds">Все нормы словаря для слов запроса (и переписанного запроса) по порядку — и те, что
+/// поиск нашёл сам: они в <paramref name="Hits"/> без пометки <see cref="SearchHit.BySynonym"/>.</param>
 public sealed record SearchResult(string Query, IReadOnlyList<SearchHit> Hits, bool MeaningUsed,
-    IReadOnlyList<SynonymMatch>? Synonyms = null)
+    IReadOnlyList<SynonymMatch>? Synonyms = null, string? Rewritten = null, IReadOnlyList<int>? DictionaryNormIds = null)
 {
     public IReadOnlyList<SynonymMatch> Terms => Synonyms ?? [];
+
+    /// <summary>
+    /// Нормы для консультации: первые <paramref name="count"/> найденных поиском и сверх них до
+    /// <paramref name="maxDictionary"/> норм словаря, которых среди этих первых нет (норма словаря, найденная поиском
+    /// на 7–12-м месте, иначе потерялась бы). Найденное нормами словаря не вытесняется (S7).
+    /// </summary>
+    public IReadOnlyList<SearchHit> ContextHits(int count, int maxDictionary, Func<SearchHit, bool>? allowed = null)
+    {
+        var usable = Hits.Where(h => allowed?.Invoke(h) ?? true).ToList();
+        var found = usable.Where(h => !h.BySynonym).Take(count).ToList();
+        var foundIds = found.Select(h => h.NormId).ToHashSet();
+        var extra = (DictionaryNormIds ?? [])
+            .Where(id => !foundIds.Contains(id))
+            .Select(id => usable.FirstOrDefault(h => h.NormId == id))
+            .OfType<SearchHit>()
+            .Take(maxDictionary);
+        return [.. found, .. extra];
+    }
 }
 
 /// <summary>
@@ -55,6 +76,8 @@ public sealed record SearchResult(string Query, IReadOnlyList<SearchHit> Hits, b
 /// Списки сводятся к нормам и объединяются методом RRF: 1 / (60 + место) из каждого списка.
 /// Если включён словарь синонимов (Q14), нормы найденных в запросе слов словаря добавляются
 /// после результатов поиска — не больше <see cref="SearchOptions.MaxSynonymNorms"/>, не вытесняя найденное.
+/// Если подключено переписывание вопроса (S8, <see cref="IQueryRewriter"/>), поиск идёт и по исходному,
+/// и по переписанному запросу; два списка норм объединяются тем же RRF.
 /// </summary>
 public sealed class LawSearch(
     GesetzPortalDbContext db,
@@ -62,7 +85,8 @@ public sealed class LawSearch(
     EmbeddingOptions options,
     SearchOptions searchOptions,
     SynonymDictionary synonyms,
-    ILogger<LawSearch> logger)
+    ILogger<LawSearch> logger,
+    IQueryRewriter? rewriter = null)
 {
     /// <summary>Сколько абзацев брать из каждого списка до объединения.</summary>
     public const int CandidateLimit = 60;
@@ -88,6 +112,73 @@ public sealed class LawSearch(
         if (query.Length > 500) query = query[..500];
         if (query.Length == 0) return new(query, [], false);
 
+        var main = await RankAsync(query, sources, ct);
+
+        // Переписанный вопрос (S8): второй список норм, объединение RRF. Прямые ссылки («§ 573 BGB») и запрос
+        // из одного слова не переписываются — там человек уже назвал, что ищет.
+        var rewritten = rewriter is not null && sources == SearchSources.All && ShouldRewrite(query)
+            ? await rewriter.RewriteAsync(query, ct)
+            : null;
+        if (rewritten is not null && string.Equals(rewritten, query, StringComparison.OrdinalIgnoreCase)) rewritten = null;
+        var ranking = rewritten is null ? main : Merge(main, await RankAsync(rewritten, sources, ct));
+
+        var top = ranking.Ordered.Take(limit).ToList();
+
+        // Словарь синонимов: нормы терминов добавляются после найденного, найденное не вытесняется.
+        // Слова ищутся и в переписанном запросе («Mietkaution», «Schwarzfahren»), но подсказка на странице
+        // и пояснение для модели — только по словам, которые написал сам человек.
+        var dictionary = searchOptions.UseSynonyms ? await synonyms.GetAsync(db, ct) : [];
+        var matches = searchOptions.UseSynonyms ? SynonymMatcher.Match(query, dictionary) : [];
+        var rewriteMatches = searchOptions.UseSynonyms && rewritten is not null ? SynonymMatcher.Match(rewritten, dictionary) : [];
+        var dictionaryIds = matches.Concat(rewriteMatches).SelectMany(m => m.NormIds).Distinct().ToList();
+        var foundIds = top.Select(t => t.NormId).ToHashSet();
+        var synonymIds = dictionaryIds.Where(id => !foundIds.Contains(id)).Take(searchOptions.MaxSynonymNorms).ToList();
+        foreach (var id in synonymIds) top.Add((id, new Candidate { BySynonym = true }));
+
+        var hits = await BuildHitsAsync(top, ranking.Subsections, ct);
+        return new SearchResult(query, hits, ranking.MeaningUsed, matches, rewritten, dictionaryIds);
+    }
+
+    /// <summary>Переписывать ли запрос: не прямая ссылка на норму и не одно слово.</summary>
+    public static bool ShouldRewrite(string query)
+    {
+        if (ReferenceExtractor.Extract(query).Any(r => r.LawAbbreviation is not null)) return false;
+        return query.Split((char[])[' ', '\t', '\n', ',', '.', '?', '!'], StringSplitOptions.RemoveEmptyEntries).Length >= 2;
+    }
+
+    private sealed record SubsectionRow(long Id, string? Number, string Text, int NormId);
+
+    private sealed record Ranking(List<(int NormId, Candidate Candidate)> Ordered, Dictionary<long, SubsectionRow> Subsections, bool MeaningUsed);
+
+    /// <summary>
+    /// Объединение двух списков (исходный и переписанный запрос): 1 / (60 + место) из каждого. Фрагмент текста —
+    /// из исходного запроса, если норма нашлась по нему.
+    /// </summary>
+    private static Ranking Merge(Ranking a, Ranking b)
+    {
+        var merged = new Dictionary<int, Candidate>();
+        foreach (var list in new[] { a.Ordered, b.Ordered })
+        {
+            var rank = 0;
+            foreach (var (normId, c) in list)
+            {
+                if (!merged.TryGetValue(normId, out var m))
+                    merged[normId] = m = new Candidate { SubsectionId = c.SubsectionId, Headline = c.Headline };
+                m.Score += 1.0 / (RrfK + ++rank) + (c.ByCitation ? 1.0 : 0);
+                m.ByText |= c.ByText;
+                m.ByMeaning |= c.ByMeaning;
+                m.ByCitation |= c.ByCitation;
+            }
+        }
+        var subsections = new Dictionary<long, SubsectionRow>(a.Subsections);
+        foreach (var (id, row) in b.Subsections) subsections.TryAdd(id, row);
+        var ordered = merged.OrderByDescending(x => x.Value.Score).Select(x => (x.Key, x.Value)).ToList();
+        return new Ranking(ordered, subsections, a.MeaningUsed || b.MeaningUsed);
+    }
+
+    /// <summary>Нормы по одному запросу, по убыванию оценки (RRF списков по словам, по смыслу, заголовков, ссылок).</summary>
+    private async Task<Ranking> RankAsync(string query, SearchSources sources, CancellationToken ct)
+    {
         // По словам — только немецкий запрос или короткий (номер, термин): иначе английские и турецкие
         // слова ("the", "is") совпадают с огромными абзацами и вытесняют найденное по смыслу
         var useText = sources.HasFlag(SearchSources.Text) && UseTextSearch(query);
@@ -100,7 +191,7 @@ public sealed class LawSearch(
         var subsectionIds = text.Select(t => t.SubsectionId).Concat(meaning).Distinct().ToList();
         var subsections = await db.Subsections.AsNoTracking()
             .Where(s => subsectionIds.Contains(s.Id))
-            .Select(s => new { s.Id, s.Number, s.Text, s.NormVersion.NormId })
+            .Select(s => new SubsectionRow(s.Id, s.Number, s.Text, s.NormVersion.NormId))
             .ToDictionaryAsync(s => s.Id, ct);
 
         var scores = new Dictionary<int, Candidate>();
@@ -145,18 +236,14 @@ public sealed class LawSearch(
             c.Score += 1.0; // прямая ссылка важнее любого совпадения
         }
 
-        var top = scores.OrderByDescending(s => s.Value.Score).Take(limit).ToList();
+        var ordered = scores.OrderByDescending(s => s.Value.Score).Select(s => (s.Key, s.Value)).ToList();
+        return new Ranking(ordered, subsections, meaningUsed);
+    }
 
-        // Словарь синонимов: нормы терминов добавляются после найденного, найденное не вытесняется
-        var matches = searchOptions.UseSynonyms
-            ? SynonymMatcher.Match(query, await synonyms.GetAsync(db, ct))
-            : [];
-        var foundIds = top.Select(t => t.Key).ToHashSet();
-        var synonymIds = matches.SelectMany(m => m.NormIds).Distinct()
-            .Where(id => !foundIds.Contains(id)).Take(searchOptions.MaxSynonymNorms).ToList();
-        foreach (var id in synonymIds) top.Add(new(id, new Candidate { BySynonym = true }));
-
-        var normIds = top.Select(t => t.Key).ToList();
+    private async Task<List<SearchHit>> BuildHitsAsync(List<(int NormId, Candidate Candidate)> top,
+        Dictionary<long, SubsectionRow> subsections, CancellationToken ct)
+    {
+        var normIds = top.Select(t => t.NormId).ToList();
         var norms = await db.Norms.AsNoTracking()
             .Where(n => normIds.Contains(n.Id))
             .Select(n => new
@@ -198,8 +285,7 @@ public sealed class LawSearch(
                 snippet,
                 c.ByText, c.ByMeaning, c.ByCitation, normId, c.BySynonym));
         }
-
-        return new SearchResult(query, hits, meaningUsed, matches);
+        return hits;
     }
 
     // ---------- По словам ----------

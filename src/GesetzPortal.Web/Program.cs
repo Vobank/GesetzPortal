@@ -1,6 +1,8 @@
 using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
+using GesetzPortal.Ai;
+using GesetzPortal.Ai.Search;
 using GesetzPortal.Core.Localization;
 using GesetzPortal.Infrastructure;
 using GesetzPortal.Infrastructure.Search;
@@ -18,6 +20,8 @@ builder.Services.AddInfrastructure(builder.Configuration.GetConnectionString("De
 builder.Services.AddLawReading();
 builder.Services.AddLawSearch(builder.Configuration.GetSection(EmbeddingOptions.Section).Get<EmbeddingOptions>(),
     builder.Configuration.GetSection(SearchOptions.Section).Get<SearchOptions>());
+// Переписывание вопроса перед поиском (S8): модель — секция "QueryRewrite", "Off" — выключено
+builder.Services.AddQueryRewrite(builder.Configuration.GetSection(QueryRewriteOptions.Section).Get<QueryRewriteOptions>());
 
 // HTML без лишних сущностей: кириллица и умляуты выводятся как есть (страницы на ~30 % меньше)
 builder.Services.AddWebEncoders(options => options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));

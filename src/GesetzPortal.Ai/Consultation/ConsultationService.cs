@@ -7,7 +7,9 @@ using Microsoft.EntityFrameworkCore;
 namespace GesetzPortal.Ai.Consultation;
 
 /// <summary>Что показывается модели: вопрос, найденные нормы и готовые инструкции + сообщение.</summary>
-public sealed record ConsultationContext(string Question, IReadOnlyList<ContextNorm> Norms, string System, string User);
+/// <param name="SearchQuery">Переписанный вопрос, по которому дополнительно искали нормы (S8); модели не показывается.</param>
+public sealed record ConsultationContext(string Question, IReadOnlyList<ContextNorm> Norms, string System, string User,
+    string? SearchQuery = null);
 
 /// <summary>Ответ модели после проверки языка; <paramref name="FirstAttempt"/> — первый ответ, если был повторный запрос.</summary>
 public sealed record LanguageCheckedReply(ChatReply Reply, ChatReply? FirstAttempt)
@@ -34,7 +36,7 @@ public sealed record ConsultationResult(
 
 /// <summary>
 /// Консультация по схеме RAG (решение D2): поиск норм ядра → инструкции + найденные нормы → модель →
-/// статус ответа и проверка каждой ссылки по базе. Переформулировки вопроса нет (Q1, пока не решён).
+/// статус ответа и проверка каждой ссылки по базе. Поиск может дополнительно искать по переписанному вопросу (S8).
 /// </summary>
 public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch search, IChatModel model, ConsultationOptions options)
 {
@@ -52,10 +54,8 @@ public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch sear
             .Select(n => n.Id)
             .ToListAsync(ct);
 
-        // Нормы словаря синонимов (Q14) — сверх найденных, не вытесняя их
-        var hits = found.Hits.Where(h => !h.BySynonym && allowed.Contains(h.NormId)).Take(options.ContextNorms)
-            .Concat(found.Hits.Where(h => h.BySynonym && allowed.Contains(h.NormId)))
-            .ToList();
+        // Нормы словаря синонимов (Q14) — сверх найденных, не вытесняя их (и те, что поиск нашёл ниже шестого места)
+        var hits = found.ContextHits(options.ContextNorms, options.MaxDictionaryNorms, h => allowed.Contains(h.NormId)).ToList();
         var ids = hits.Select(h => h.NormId).ToList();
 
         var texts = (await db.Subsections.AsNoTracking()
@@ -74,7 +74,8 @@ public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch sear
             .ToList();
 
         var terms = found.Terms.Select(t => new ContextTerm(t.Matched, t.Term, t.Note)).ToList();
-        return new ConsultationContext(question, norms, ConsultationPrompt.System, ConsultationPrompt.BuildUser(question, norms, terms));
+        return new ConsultationContext(question, norms, ConsultationPrompt.System, ConsultationPrompt.BuildUser(question, norms, terms),
+            found.Rewritten);
     }
 
     /// <param name="pageLanguage">Язык страницы: запасной вариант, если язык вопроса не определился.</param>

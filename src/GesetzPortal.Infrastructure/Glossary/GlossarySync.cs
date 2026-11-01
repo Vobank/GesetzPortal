@@ -60,8 +60,9 @@ public sealed class GlossarySync(GesetzPortalDbContext db, TimeProvider time)
         {
             var (slug, number) = SplitKey(key);
             var id = await db.Norms.AsNoTracking()
+                // Не только параграфы: таблица штрафов за скорость — приложение BKatV («bkatv/anhang»)
                 .Where(n => n.Law.Slug == slug && n.Number == number
-                    && (n.Kind == NormKind.Section || n.Kind == NormKind.Article)
+                    && n.Kind != NormKind.Preamble
                     && n.Versions.Any(v => v.ValidTo == null && !v.IsRepealed))
                 .Select(n => (int?)n.Id)
                 .FirstOrDefaultAsync(ct);

@@ -52,9 +52,13 @@ public sealed class ImportWorker(
 
     private async Task RunOnceAsync(ImportOptions o, CancellationToken ct)
     {
-        // Словарь синонимов (Q14) — из файла в базу при каждом прогоне: файл короткий, это секунды
-        await SyncGlossaryAsync(ct);
-        if (o.GlossaryOnly) return;
+        // Словарь синонимов (Q14) — из файла в базу при каждом прогоне: файл короткий, это секунды.
+        // Обычно — после законов: нормы словаря из только что загруженных законов уже есть в базе
+        if (o.GlossaryOnly)
+        {
+            await SyncGlossaryAsync(ct);
+            return;
+        }
 
         var stopwatch = Stopwatch.StartNew();
         var slugs = await SelectLawsAsync(o, ct);
@@ -111,6 +115,7 @@ public sealed class ImportWorker(
         if (failed.Count > 0)
             logger.LogWarning("Законы с ошибками: {Slugs}", string.Join(", ", failed));
 
+        await SyncGlossaryAsync(ct);
         await IndexEmbeddingsAsync(ct);
     }
 

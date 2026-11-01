@@ -28,6 +28,11 @@ public static class LawCatalog
         "estg",          // Einkommensteuergesetz
         "vwvfg",         // Verwaltungsverfahrensgesetz
         "vwgo",          // Verwaltungsgerichtsordnung
+        // Добавлены по вопросам владельца (01.11.2026): штрафы, пособия просителей убежища
+        "asylblg",       // Asylbewerberleistungsgesetz
+        "owig_1968",     // Gesetz über Ordnungswidrigkeiten
+        "stvo_2013",     // Straßenverkehrs-Ordnung
+        "bkatv_2013",    // Bußgeldkatalog-Verordnung
     ];
 
     private static readonly HashSet<string> CoreSet = new(ConsultationCore, StringComparer.OrdinalIgnoreCase);
@@ -50,7 +55,10 @@ public static class LawCatalog
         ["MiLoG"] = LegalArea.Labour,
         ["StGB"] = LegalArea.Criminal,
         ["BtMG"] = LegalArea.Criminal,
+        ["OWiG"] = LegalArea.Criminal,
         ["VwVfG"] = LegalArea.Administrative,
+        ["StVO"] = LegalArea.Administrative,
+        ["BKatV"] = LegalArea.Administrative,
         ["AufenthG"] = LegalArea.Migration,
         ["AsylG"] = LegalArea.Migration,
         ["StAG"] = LegalArea.Migration,
@@ -63,6 +71,7 @@ public static class LawCatalog
         ["SGB 10"] = LegalArea.Social,
         ["SGB 12"] = LegalArea.Social,
         ["BEEG"] = LegalArea.Social,
+        ["AsylbLG"] = LegalArea.Social,
         ["BKGG"] = LegalArea.Social,
         ["EStG"] = LegalArea.Tax,
         ["AO"] = LegalArea.Tax,

@@ -59,6 +59,11 @@
         else
         {
             <h2 class="search-results__heading">@T["SearchResultsFor", result.Query]</h2>
+            @if (result.Rewritten is { } rewritten)
+            {
+                @* Переписанный вопрос (S8): по каким немецким словам искали дополнительно *@
+                <p class="note">@T["SearchAlsoSearched"] <span lang="de">@rewritten</span></p>
+            }
             <ol class="search-results">
                 @foreach (var hit in result.Hits)
                 {
