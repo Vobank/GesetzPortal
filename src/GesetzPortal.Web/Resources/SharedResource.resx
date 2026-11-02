@@ -123,4 +123,66 @@
   <data name="Help_Tax" xml:space="preserve"><value>Bei der Steuererklärung helfen Lohnsteuerhilfevereine (für Arbeitnehmerinnen und Arbeitnehmer) sowie Steuerberaterinnen und Steuerberater.</value></data>
   <data name="Help_Criminal" xml:space="preserve"><value>Wer beschuldigt wird, sollte eine Strafverteidigerin oder einen Strafverteidiger einschalten; in bestimmten Fällen bestellt das Gericht eine Pflichtverteidigung. Opfern von Straftaten helfen Opferberatungsstellen.</value></data>
   <data name="Help_Transport" xml:space="preserve"><value>Bei Bußgeldbescheiden beraten Fachanwälte für Verkehrsrecht; Automobilclubs bieten ihren Mitgliedern oft eine Erstberatung.</value></data>
+  <data name="NavMain" xml:space="preserve"><value>Hauptnavigation</value></data>
+  <data name="NavHome" xml:space="preserve"><value>Startseite</value></data>
+  <data name="NavTopics" xml:space="preserve"><value>Themen</value></data>
+  <data name="NavMenu" xml:space="preserve"><value>Menü</value></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Deutsche Gesetze – verständlich, in Ihrer Sprache, mit genauen Verweisen auf den amtlichen Text</value></data>
+  <data name="HomeLede" xml:space="preserve"><value>Beschreiben Sie Ihre Frage. Wir zeigen die passenden Vorschriften des Bundesrechts.</value></data>
+  <data name="HomeQuestionLabel" xml:space="preserve"><value>Ihre Frage</value></data>
+  <data name="HomePlaceholder" xml:space="preserve"><value>Beschreiben Sie die Situation mit eigenen Worten – in jeder Sprache</value></data>
+  <data name="HomeButton" xml:space="preserve"><value>Vorschriften finden</value></data>
+  <data name="HomeHow" xml:space="preserve"><value>Zuerst zeigen wir die passenden Vorschriften.</value></data>
+  <data name="HomeExamples" xml:space="preserve"><value>Zum Beispiel:</value></data>
+  <data name="HomeAllMainLaws" xml:space="preserve"><value>Alle wichtigen Gesetze</value></data>
+  <data name="HomeAllLaws" xml:space="preserve"><value>Alle Gesetze ({0})</value></data>
+  <data name="TrustHeading" xml:space="preserve"><value>Warum Sie sich darauf verlassen können</value></data>
+  <data name="TrustSource" xml:space="preserve"><value>Die Texte stammen aus der amtlichen Quelle gesetze-im-internet.de (Stand: {0}).</value></data>
+  <data name="TrustChecked" xml:space="preserve"><value>Verweise auf Vorschriften prüft ein Programm: Jeder Verweis führt zum geltenden Text.</value></data>
+  <data name="TrustInfo" xml:space="preserve"><value>Das ist Rechtsinformation, keine Rechtsberatung durch eine Anwältin oder einen Anwalt.</value></data>
+  <data name="FooterUpdated" xml:space="preserve"><value>Stand der Texte: {0}</value></data>
+  <data name="Topic_Housing_Title" xml:space="preserve"><value>Wohnen und Miete</value></data>
+  <data name="Topic_Housing_Q1" xml:space="preserve"><value>Mein Vermieter hat die Miete erhöht – ist das erlaubt?</value></data>
+  <data name="Topic_Housing_Q2" xml:space="preserve"><value>Der Vermieter will mir wegen Eigenbedarf kündigen</value></data>
+  <data name="Topic_Housing_Q3" xml:space="preserve"><value>Wann bekomme ich meine Kaution zurück?</value></data>
+  <data name="Topic_Work_Title" xml:space="preserve"><value>Arbeit</value></data>
+  <data name="Topic_Work_Q1" xml:space="preserve"><value>Mir wurde ohne Grund gekündigt – was kann ich tun?</value></data>
+  <data name="Topic_Work_Q2" xml:space="preserve"><value>Wie viele Urlaubstage stehen mir zu?</value></data>
+  <data name="Topic_Work_Q3" xml:space="preserve"><value>Kann ich von Teilzeit in Vollzeit wechseln?</value></data>
+  <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter und Sozialleistungen</value></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Wer bekommt Bürgergeld?</value></data>
+  <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Zahlt das Jobcenter meine Miete?</value></data>
+  <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Das Jobcenter hat mein Geld gekürzt – kann ich mich wehren?</value></data>
+  <data name="Topic_Residence_Title" xml:space="preserve"><value>Aufenthalt und Einbürgerung</value></data>
+  <data name="Topic_Residence_Q1" xml:space="preserve"><value>Wie verlängere ich meinen Aufenthaltstitel?</value></data>
+  <data name="Topic_Residence_Q2" xml:space="preserve"><value>Wann kann ich mich einbürgern lassen?</value></data>
+  <data name="Topic_Residence_Q3" xml:space="preserve"><value>Darf ich mit meinem Aufenthaltstitel arbeiten?</value></data>
+  <data name="Topic_Asylum_Title" xml:space="preserve"><value>Asyl</value></data>
+  <data name="Topic_Asylum_Q1" xml:space="preserve"><value>Wie läuft ein Asylverfahren ab?</value></data>
+  <data name="Topic_Asylum_Q2" xml:space="preserve"><value>Welche Leistungen bekommen Asylbewerber?</value></data>
+  <data name="Topic_Asylum_Q3" xml:space="preserve"><value>Mein Asylantrag wurde abgelehnt – was jetzt?</value></data>
+  <data name="Topic_Letter_Title" xml:space="preserve"><value>Post vom Amt</value></data>
+  <data name="Topic_Letter_Q1" xml:space="preserve"><value>Ich habe einen Bescheid bekommen – wie lange kann ich widersprechen?</value></data>
+  <data name="Topic_Letter_Q2" xml:space="preserve"><value>Wie lege ich Widerspruch ein?</value></data>
+  <data name="Topic_Letter_Q3" xml:space="preserve"><value>Ich verstehe den Brief vom Amt nicht – was tun?</value></data>
+  <data name="Topic_Fines_Title" xml:space="preserve"><value>Bußgeld, Polizei, Gericht</value></data>
+  <data name="Topic_Fines_Q1" xml:space="preserve"><value>Ich wurde geblitzt – was passiert jetzt?</value></data>
+  <data name="Topic_Fines_Q2" xml:space="preserve"><value>Muss ich als Zeuge zur Polizei gehen?</value></data>
+  <data name="Topic_Fines_Q3" xml:space="preserve"><value>Was droht beim Schwarzfahren?</value></data>
+  <data name="Topic_Tax_Title" xml:space="preserve"><value>Steuern und Kindergeld</value></data>
+  <data name="Topic_Tax_Q1" xml:space="preserve"><value>Wer bekommt Kindergeld?</value></data>
+  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Muss ich Mieteinnahmen versteuern?</value></data>
+  <data name="Topic_Tax_Q3" xml:space="preserve"><value>Muss ich eine Steuererklärung abgeben?</value></data>
+  <data name="LawName_bgb" xml:space="preserve"><value></value></data>
+  <data name="LawName_stgb" xml:space="preserve"><value></value></data>
+  <data name="LawName_gg" xml:space="preserve"><value></value></data>
+  <data name="LawName_sgb_ii" xml:space="preserve"><value></value></data>
+  <data name="LawName_aufenthg" xml:space="preserve"><value></value></data>
+  <data name="LawName_kschg" xml:space="preserve"><value></value></data>
+  <data name="LawName_zpo" xml:space="preserve"><value></value></data>
+  <data name="LawName_estg" xml:space="preserve"><value></value></data>
+  <data name="LawName_asylg" xml:space="preserve"><value></value></data>
+  <data name="LawName_stvo" xml:space="preserve"><value></value></data>
+  <data name="LawName_vwvfg" xml:space="preserve"><value></value></data>
+  <data name="LawName_sgb_xii" xml:space="preserve"><value></value></data>
 </root>

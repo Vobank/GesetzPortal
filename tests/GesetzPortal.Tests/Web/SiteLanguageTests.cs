@@ -25,7 +25,8 @@ public class SiteLanguageSwitchTests
     [Theory]
     [InlineData("ru", "de/gesetze/bgb/573", "/ru/gesetze/bgb/573")]
     [InlineData("en", "de/gesetze?gebiet=strafrecht", "/en/gesetze?gebiet=strafrecht")]
-    [InlineData("uk", "", "/uk/gesetze")]
+    [InlineData("uk", "", "/uk")]           // главная — главная (D12)
+    [InlineData("en", "ru", "/en")]
     [InlineData("tr", "not-found", "/tr/not-found")]
     public void Switches_language_in_path(string code, string relative, string expected) =>
         Assert.Equal(expected, SiteLanguage.SwitchTo(L(code), relative));

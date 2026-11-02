@@ -1,0 +1,121 @@
+@page "/{Lang}"
+@inject LawReader Reader
+@inject SiteFacts Facts
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Главная — вход для человека с вопросом, а не каталог (D4a, D12, docs/design-brief.md, раздел 5):
+   поле вопроса → темы → основные законы → почему можно доверять → где получить помощь.
+   Вопрос ведёт в бесплатный поиск норм (D13); о платном ответе здесь ни слова. Числа и дата — из базы. *@
+
+<PageTitle>GesetzPortal – @T["HomeTitle"]</PageTitle>
+<HeadContent>
+    <meta name="description" content="@T["HomeLede"]" />
+    <LanguageAlternates />
+</HeadContent>
+
+<div class="home">
+    <section class="hero" aria-labelledby="home-title">
+        <h1 id="home-title">@T["HomeTitle"]</h1>
+        <p class="hero__lede">@T["HomeLede"]</p>
+        <form class="hero__form" action="@($"/{Lang}/suche")" method="get" role="search">
+            <label class="visually-hidden" for="home-q">@T["HomeQuestionLabel"]</label>
+            <textarea id="home-q" name="q" rows="3" maxlength="500" placeholder="@T["HomePlaceholder"]" required></textarea>
+            <div class="hero__actions">
+                <button class="button" type="submit">@T["HomeButton"]</button>
+                <span class="hero__how">@T["HomeHow"]</span>
+            </div>
+        </form>
+        <div class="hero__examples">
+            <p>@T["HomeExamples"]</p>
+            <ul>
+                @foreach (var key in Examples)
+                {
+                    <li><a href="@SearchUrl(T[key])">@T[key]</a></li>
+                }
+            </ul>
+        </div>
+    </section>
+
+    <section id="themen" class="topics" aria-labelledby="topics-title">
+        <h2 id="topics-title">@T["NavTopics"]</h2>
+        @* Название темы — пока не ссылка: страницы тем появятся в пункте 4 задания (решение владельца — только работающее) *@
+        <div class="topics__grid">
+            @foreach (var topic in Topics)
+            {
+                <article class="topic">
+                    <h3>@T[$"Topic_{topic}_Title"]</h3>
+                    <ul>
+                        @foreach (var q in new[] { "Q1", "Q2", "Q3" })
+                        {
+                            var question = T[$"Topic_{topic}_{q}"].Value;
+                            <li><a href="@SearchUrl(question)">@question</a></li>
+                        }
+                    </ul>
+                </article>
+            }
+        </div>
+    </section>
+
+    <section class="home-laws" aria-labelledby="laws-title">
+        <h2 id="laws-title">@T["MainLaws"]</h2>
+        <ul class="home-laws__grid">
+            @foreach (var law in _laws)
+            {
+                var translated = T[$"LawName_{law.Slug.Replace('-', '_')}"].Value;
+                <li>
+                    <a href="@Citation.UrlFor(Lang, law.Slug)">
+                        <span class="home-laws__abbr" lang="de">@law.Abbreviation</span>
+                        <span class="home-laws__title" lang="de">@law.Title</span>
+                        @if (translated.Length > 0)
+                        {
+                            <span class="home-laws__translation">@translated</span>
+                        }
+                    </a>
+                </li>
+            }
+        </ul>
+        <p class="home-laws__more">
+            <a href="@($"/{Lang}/gesetze#main-laws-heading")">@T["HomeAllMainLaws"]</a>
+            <a href="@($"/{Lang}/gesetze")">@T["HomeAllLaws", _lawCount]</a>
+        </p>
+    </section>
+
+    <section class="trust" aria-labelledby="trust-title">
+        <h2 id="trust-title">@T["TrustHeading"]</h2>
+        <ul>
+            <li>@T["TrustSource", _updated is { } u ? SiteLanguage.BerlinDate(u) : "—"]</li>
+            <li>@T["TrustChecked"]</li>
+            <li>@T["TrustInfo"]</li>
+        </ul>
+    </section>
+
+    <HelpBlock />
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+
+    /// <summary>Восемь тем в порядке задания (D12).</summary>
+    public static readonly IReadOnlyList<string> Topics = ["Housing", "Work", "Jobcenter", "Residence", "Asylum", "Letter", "Fines", "Tax"];
+
+    /// <summary>Примеры под полем — первые вопросы четырёх тем.</summary>
+    private static readonly string[] Examples = ["Topic_Housing_Q1", "Topic_Work_Q1", "Topic_Letter_Q1", "Topic_Residence_Q1"];
+
+    /// <summary>Основные законы на главной: 12 самых нужных (D12).</summary>
+    public static readonly IReadOnlyList<string> HomeLaws =
+        ["bgb", "stgb", "gg", "sgb-ii", "aufenthg", "kschg", "zpo", "estg", "asylg", "stvo", "vwvfg", "sgb-xii"];
+
+    private IReadOnlyList<LawDirectoryEntry> _laws = [];
+    private int _lawCount;
+    private DateTimeOffset? _updated;
+
+    private string SearchUrl(string question) => $"/{Lang}/suche?q={Uri.EscapeDataString(question)}";
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        (_lawCount, _laws) = await Reader.GetHomeLawsAsync(HomeLaws, CancellationToken.None);
+        _updated = await Facts.LastUpdateAsync(CancellationToken.None);
+    }
+}

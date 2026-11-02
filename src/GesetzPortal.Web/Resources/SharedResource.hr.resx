@@ -125,4 +125,66 @@
   <data name="Help_Tax" xml:space="preserve"><value>Pri poreznoj prijavi pomažu udruge za pomoć pri porezu na plaću (Lohnsteuerhilfeverein, za zaposlenike) i porezni savjetnici.</value><comment>не проверено</comment></data>
   <data name="Help_Criminal" xml:space="preserve"><value>Okrivljeni bi se trebao obratiti branitelju; u nekim slučajevima sud sam imenuje branitelja (Pflichtverteidigung). Žrtvama kaznenih djela pomažu službe za podršku žrtvama.</value><comment>не проверено</comment></data>
   <data name="Help_Transport" xml:space="preserve"><value>O novčanim kaznama savjetuju odvjetnici za prometno pravo; autoklubovi svojim članovima često nude prvo savjetovanje.</value><comment>не проверено</comment></data>
+  <data name="NavMain" xml:space="preserve"><value>Glavni izbornik</value><comment>не проверено</comment></data>
+  <data name="NavHome" xml:space="preserve"><value>Početna</value><comment>не проверено</comment></data>
+  <data name="NavTopics" xml:space="preserve"><value>Teme</value><comment>не проверено</comment></data>
+  <data name="NavMenu" xml:space="preserve"><value>Izbornik</value><comment>не проверено</comment></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Zakoni Njemačke – razumljivo, na vašem jeziku, s točnim upućivanjem na službeni tekst</value><comment>не проверено</comment></data>
+  <data name="HomeLede" xml:space="preserve"><value>Opišite svoje pitanje. Pokazat ćemo odgovarajuće propise saveznog prava.</value><comment>не проверено</comment></data>
+  <data name="HomeQuestionLabel" xml:space="preserve"><value>Vaše pitanje</value><comment>не проверено</comment></data>
+  <data name="HomePlaceholder" xml:space="preserve"><value>Opišite situaciju svojim riječima – na bilo kojem jeziku</value><comment>не проверено</comment></data>
+  <data name="HomeButton" xml:space="preserve"><value>Pronađi propise</value><comment>не проверено</comment></data>
+  <data name="HomeHow" xml:space="preserve"><value>Najprije pokazujemo odgovarajuće propise.</value><comment>не проверено</comment></data>
+  <data name="HomeExamples" xml:space="preserve"><value>Na primjer:</value><comment>не проверено</comment></data>
+  <data name="HomeAllMainLaws" xml:space="preserve"><value>Svi glavni zakoni</value><comment>не проверено</comment></data>
+  <data name="HomeAllLaws" xml:space="preserve"><value>Svi zakoni ({0})</value><comment>не проверено</comment></data>
+  <data name="TrustHeading" xml:space="preserve"><value>Zašto se možete osloniti na ovo</value><comment>не проверено</comment></data>
+  <data name="TrustSource" xml:space="preserve"><value>Tekstovi su iz službenog izvora gesetze-im-internet.de (stanje na {0}).</value><comment>не проверено</comment></data>
+  <data name="TrustChecked" xml:space="preserve"><value>Upućivanja na propise provjerava program: svako vodi do važećeg teksta.</value><comment>не проверено</comment></data>
+  <data name="TrustInfo" xml:space="preserve"><value>Ovo je pravna informacija, a ne savjet odvjetnika (Rechtsberatung).</value><comment>не проверено</comment></data>
+  <data name="FooterUpdated" xml:space="preserve"><value>Stanje tekstova: {0}</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Title" xml:space="preserve"><value>Stanovanje i najam</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q1" xml:space="preserve"><value>Najmodavac je povisio najamninu – je li to zakonito?</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q2" xml:space="preserve"><value>Vlasnik me želi iseliti jer će sam stanovati</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q3" xml:space="preserve"><value>Kada ću dobiti natrag polog?</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Title" xml:space="preserve"><value>Rad</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Q1" xml:space="preserve"><value>Otpustili su me bez razloga – što mogu učiniti?</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Q2" xml:space="preserve"><value>Koliko dana godišnjeg odmora imam?</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Q3" xml:space="preserve"><value>Mogu li prijeći s nepunog na puno radno vrijeme?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter i naknade</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Tko može dobiti Bürgergeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Plaća li Jobcenter moj najam?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Jobcenter mi je smanjio naknadu – mogu li se žaliti?</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Title" xml:space="preserve"><value>Boravak i državljanstvo</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Q1" xml:space="preserve"><value>Kako produljiti dozvolu boravka?</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Q2" xml:space="preserve"><value>Kada mogu dobiti njemačko državljanstvo?</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Q3" xml:space="preserve"><value>Smijem li raditi s mojom dozvolom boravka?</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Title" xml:space="preserve"><value>Azil</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Q1" xml:space="preserve"><value>Kako teče postupak azila?</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Q2" xml:space="preserve"><value>Koje naknade dobivaju tražitelji azila?</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Q3" xml:space="preserve"><value>Zahtjev za azil mi je odbijen – što sada?</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Title" xml:space="preserve"><value>„Dobio sam pismo od ureda”</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Q1" xml:space="preserve"><value>Dobio sam Bescheid – koliko imam vremena za prigovor?</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Q2" xml:space="preserve"><value>Kako podnijeti prigovor (Widerspruch)?</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Q3" xml:space="preserve"><value>Ne razumijem pismo od ureda – što učiniti?</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Title" xml:space="preserve"><value>Kazne, policija, sud</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Q1" xml:space="preserve"><value>Snimio me radar – što sada?</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Q2" xml:space="preserve"><value>Moram li ići u policiju kao svjedok?</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Q3" xml:space="preserve"><value>Što mi prijeti za vožnju bez karte?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Title" xml:space="preserve"><value>Porezi i Kindergeld</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q1" xml:space="preserve"><value>Tko dobiva Kindergeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Moram li plaćati porez na prihod od najma?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q3" xml:space="preserve"><value>Moram li predati poreznu prijavu?</value><comment>не проверено</comment></data>
+  <data name="LawName_bgb" xml:space="preserve"><value>Građanski zakonik</value><comment>не проверено</comment></data>
+  <data name="LawName_stgb" xml:space="preserve"><value>Kazneni zakon</value><comment>не проверено</comment></data>
+  <data name="LawName_gg" xml:space="preserve"><value>Temeljni zakon (ustav)</value><comment>не проверено</comment></data>
+  <data name="LawName_sgb_ii" xml:space="preserve"><value>Socijalni zakonik, knjiga II – Bürgergeld</value><comment>не проверено</comment></data>
+  <data name="LawName_aufenthg" xml:space="preserve"><value>Zakon o boravku</value><comment>не проверено</comment></data>
+  <data name="LawName_kschg" xml:space="preserve"><value>Zakon o zaštiti od otkaza</value><comment>не проверено</comment></data>
+  <data name="LawName_zpo" xml:space="preserve"><value>Zakon o parničnom postupku</value><comment>не проверено</comment></data>
+  <data name="LawName_estg" xml:space="preserve"><value>Zakon o porezu na dohodak</value><comment>не проверено</comment></data>
+  <data name="LawName_asylg" xml:space="preserve"><value>Zakon o azilu</value><comment>не проверено</comment></data>
+  <data name="LawName_stvo" xml:space="preserve"><value>Pravilnik o cestovnom prometu</value><comment>не проверено</comment></data>
+  <data name="LawName_vwvfg" xml:space="preserve"><value>Zakon o upravnom postupku</value><comment>не проверено</comment></data>
+  <data name="LawName_sgb_xii" xml:space="preserve"><value>Socijalni zakonik, knjiga XII – socijalna pomoć</value><comment>не проверено</comment></data>
 </root>

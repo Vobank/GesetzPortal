@@ -123,4 +123,66 @@
   <data name="Help_Tax" xml:space="preserve"><value>Wage tax assistance associations (Lohnsteuerhilfevereine, for employees) and tax advisers help with tax returns.</value></data>
   <data name="Help_Criminal" xml:space="preserve"><value>Anyone accused of an offence should contact a defence lawyer; in certain cases the court appoints one (Pflichtverteidigung). Victim support services help victims of crime.</value></data>
   <data name="Help_Transport" xml:space="preserve"><value>Specialist traffic lawyers advise on fines; automobile clubs often offer their members initial advice.</value></data>
+  <data name="NavMain" xml:space="preserve"><value>Main navigation</value></data>
+  <data name="NavHome" xml:space="preserve"><value>Home</value></data>
+  <data name="NavTopics" xml:space="preserve"><value>Topics</value></data>
+  <data name="NavMenu" xml:space="preserve"><value>Menu</value></data>
+  <data name="HomeTitle" xml:space="preserve"><value>German law – clear, in your language, with exact references to the official text</value></data>
+  <data name="HomeLede" xml:space="preserve"><value>Describe your question. We show the matching provisions of federal law.</value></data>
+  <data name="HomeQuestionLabel" xml:space="preserve"><value>Your question</value></data>
+  <data name="HomePlaceholder" xml:space="preserve"><value>Describe the situation in your own words – in any language</value></data>
+  <data name="HomeButton" xml:space="preserve"><value>Find provisions</value></data>
+  <data name="HomeHow" xml:space="preserve"><value>First we show the matching provisions.</value></data>
+  <data name="HomeExamples" xml:space="preserve"><value>For example:</value></data>
+  <data name="HomeAllMainLaws" xml:space="preserve"><value>All main laws</value></data>
+  <data name="HomeAllLaws" xml:space="preserve"><value>All laws ({0})</value></data>
+  <data name="TrustHeading" xml:space="preserve"><value>Why you can rely on this</value></data>
+  <data name="TrustSource" xml:space="preserve"><value>The texts come from the official source gesetze-im-internet.de (as of {0}).</value></data>
+  <data name="TrustChecked" xml:space="preserve"><value>References to provisions are checked by a program: every reference leads to the text in force.</value></data>
+  <data name="TrustInfo" xml:space="preserve"><value>This is legal information, not legal advice from a lawyer (Rechtsberatung).</value></data>
+  <data name="FooterUpdated" xml:space="preserve"><value>Texts as of {0}</value></data>
+  <data name="Topic_Housing_Title" xml:space="preserve"><value>Housing and rent</value></data>
+  <data name="Topic_Housing_Q1" xml:space="preserve"><value>My landlord raised the rent – is that allowed?</value></data>
+  <data name="Topic_Housing_Q2" xml:space="preserve"><value>The landlord wants to evict me to move in himself</value></data>
+  <data name="Topic_Housing_Q3" xml:space="preserve"><value>When do I get my deposit back?</value></data>
+  <data name="Topic_Work_Title" xml:space="preserve"><value>Work</value></data>
+  <data name="Topic_Work_Q1" xml:space="preserve"><value>I was dismissed without a reason – what can I do?</value></data>
+  <data name="Topic_Work_Q2" xml:space="preserve"><value>How many days of holiday am I entitled to?</value></data>
+  <data name="Topic_Work_Q3" xml:space="preserve"><value>Can I switch from part-time to full-time?</value></data>
+  <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter and benefits</value></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Who can get Bürgergeld?</value></data>
+  <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Will the Jobcenter pay my rent?</value></data>
+  <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>The Jobcenter cut my money – can I object?</value></data>
+  <data name="Topic_Residence_Title" xml:space="preserve"><value>Residence and citizenship</value></data>
+  <data name="Topic_Residence_Q1" xml:space="preserve"><value>How do I extend my residence permit?</value></data>
+  <data name="Topic_Residence_Q2" xml:space="preserve"><value>When can I become a German citizen?</value></data>
+  <data name="Topic_Residence_Q3" xml:space="preserve"><value>Am I allowed to work with my residence permit?</value></data>
+  <data name="Topic_Asylum_Title" xml:space="preserve"><value>Asylum</value></data>
+  <data name="Topic_Asylum_Q1" xml:space="preserve"><value>How does the asylum procedure work?</value></data>
+  <data name="Topic_Asylum_Q2" xml:space="preserve"><value>What benefits do asylum seekers get?</value></data>
+  <data name="Topic_Asylum_Q3" xml:space="preserve"><value>My asylum application was rejected – what now?</value></data>
+  <data name="Topic_Letter_Title" xml:space="preserve"><value>“I got a letter from an authority”</value></data>
+  <data name="Topic_Letter_Q1" xml:space="preserve"><value>I received a Bescheid – how long do I have to object?</value></data>
+  <data name="Topic_Letter_Q2" xml:space="preserve"><value>How do I file an objection (Widerspruch)?</value></data>
+  <data name="Topic_Letter_Q3" xml:space="preserve"><value>I don't understand the letter from the authority – what should I do?</value></data>
+  <data name="Topic_Fines_Title" xml:space="preserve"><value>Fines, police, court</value></data>
+  <data name="Topic_Fines_Q1" xml:space="preserve"><value>I was caught speeding – what happens now?</value></data>
+  <data name="Topic_Fines_Q2" xml:space="preserve"><value>Do I have to go to the police as a witness?</value></data>
+  <data name="Topic_Fines_Q3" xml:space="preserve"><value>What happens if I ride without a ticket?</value></data>
+  <data name="Topic_Tax_Title" xml:space="preserve"><value>Taxes and Kindergeld</value></data>
+  <data name="Topic_Tax_Q1" xml:space="preserve"><value>Who gets Kindergeld?</value></data>
+  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Do I have to pay tax on rental income?</value></data>
+  <data name="Topic_Tax_Q3" xml:space="preserve"><value>Do I have to file a tax return?</value></data>
+  <data name="LawName_bgb" xml:space="preserve"><value>Civil Code</value></data>
+  <data name="LawName_stgb" xml:space="preserve"><value>Criminal Code</value></data>
+  <data name="LawName_gg" xml:space="preserve"><value>Basic Law (constitution)</value></data>
+  <data name="LawName_sgb_ii" xml:space="preserve"><value>Social Code II – Bürgergeld</value></data>
+  <data name="LawName_aufenthg" xml:space="preserve"><value>Residence Act</value></data>
+  <data name="LawName_kschg" xml:space="preserve"><value>Protection Against Dismissal Act</value></data>
+  <data name="LawName_zpo" xml:space="preserve"><value>Code of Civil Procedure</value></data>
+  <data name="LawName_estg" xml:space="preserve"><value>Income Tax Act</value></data>
+  <data name="LawName_asylg" xml:space="preserve"><value>Asylum Act</value></data>
+  <data name="LawName_stvo" xml:space="preserve"><value>Road Traffic Regulations</value></data>
+  <data name="LawName_vwvfg" xml:space="preserve"><value>Administrative Procedure Act</value></data>
+  <data name="LawName_sgb_xii" xml:space="preserve"><value>Social Code XII – social assistance</value></data>
 </root>

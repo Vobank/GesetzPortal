@@ -125,4 +125,66 @@
   <data name="Help_Tax" xml:space="preserve"><value>З податковою декларацією допомагають об’єднання допомоги з податку на заробітну плату (Lohnsteuerhilfeverein, для працівників) і податкові консультанти.</value><comment>не проверено</comment></data>
   <data name="Help_Criminal" xml:space="preserve"><value>Обвинуваченому варто звернутися до захисника; у деяких випадках суд призначає захисника сам (Pflichtverteidigung). Жертвам злочинів допомагають служби підтримки потерпілих.</value><comment>не проверено</comment></data>
   <data name="Help_Transport" xml:space="preserve"><value>Щодо штрафів консультують адвокати з транспортного права; автоклуби часто надають своїм членам первинну консультацію.</value><comment>не проверено</comment></data>
+  <data name="NavMain" xml:space="preserve"><value>Головне меню</value><comment>не проверено</comment></data>
+  <data name="NavHome" xml:space="preserve"><value>Головна</value><comment>не проверено</comment></data>
+  <data name="NavTopics" xml:space="preserve"><value>Теми</value><comment>не проверено</comment></data>
+  <data name="NavMenu" xml:space="preserve"><value>Меню</value><comment>не проверено</comment></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Закони Німеччини — зрозуміло, вашою мовою, з точними посиланнями на офіційний текст</value><comment>не проверено</comment></data>
+  <data name="HomeLede" xml:space="preserve"><value>Опишіть своє запитання. Ми покажемо відповідні норми федерального права.</value><comment>не проверено</comment></data>
+  <data name="HomeQuestionLabel" xml:space="preserve"><value>Ваше запитання</value><comment>не проверено</comment></data>
+  <data name="HomePlaceholder" xml:space="preserve"><value>Опишіть ситуацію своїми словами — будь-якою мовою</value><comment>не проверено</comment></data>
+  <data name="HomeButton" xml:space="preserve"><value>Знайти норми</value><comment>не проверено</comment></data>
+  <data name="HomeHow" xml:space="preserve"><value>Спершу покажемо відповідні норми.</value><comment>не проверено</comment></data>
+  <data name="HomeExamples" xml:space="preserve"><value>Наприклад:</value><comment>не проверено</comment></data>
+  <data name="HomeAllMainLaws" xml:space="preserve"><value>Усі основні закони</value><comment>не проверено</comment></data>
+  <data name="HomeAllLaws" xml:space="preserve"><value>Усі закони ({0})</value><comment>не проверено</comment></data>
+  <data name="TrustHeading" xml:space="preserve"><value>Чому цьому можна довіряти</value><comment>не проверено</comment></data>
+  <data name="TrustSource" xml:space="preserve"><value>Тексти — з офіційного джерела gesetze-im-internet.de, стан на {0}.</value><comment>не проверено</comment></data>
+  <data name="TrustChecked" xml:space="preserve"><value>Посилання на норми перевіряє програма: кожне веде на чинний текст.</value><comment>не проверено</comment></data>
+  <data name="TrustInfo" xml:space="preserve"><value>Це правова інформація, а не консультація адвоката (Rechtsberatung).</value><comment>не проверено</comment></data>
+  <data name="FooterUpdated" xml:space="preserve"><value>Стан текстів: {0}</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Title" xml:space="preserve"><value>Житло та оренда</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q1" xml:space="preserve"><value>Орендодавець підняв плату — це законно?</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q2" xml:space="preserve"><value>Власник хоче мене виселити, щоб жити самому</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q3" xml:space="preserve"><value>Коли мені повернуть заставу за квартиру?</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Title" xml:space="preserve"><value>Робота</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Q1" xml:space="preserve"><value>Мене звільнили без причини — що робити?</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Q2" xml:space="preserve"><value>Скільки днів відпустки мені належить?</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Q3" xml:space="preserve"><value>Чи можна перейти з неповного дня на повний?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter і виплати</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Хто може отримувати Bürgergeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Чи оплатить Jobcenter мою квартиру?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Jobcenter урізав виплату — чи можна оскаржити?</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Title" xml:space="preserve"><value>Посвідка на проживання та громадянство</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Q1" xml:space="preserve"><value>Як продовжити посвідку на проживання?</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Q2" xml:space="preserve"><value>Коли можна отримати німецьке громадянство?</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Q3" xml:space="preserve"><value>Чи можна працювати з моєю посвідкою?</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Title" xml:space="preserve"><value>Притулок</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Q1" xml:space="preserve"><value>Як проходить процедура надання притулку?</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Q2" xml:space="preserve"><value>Які виплати належать шукачам притулку?</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Q3" xml:space="preserve"><value>У притулку відмовили — що тепер?</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Title" xml:space="preserve"><value>«Мені прийшов лист від установи»</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Q1" xml:space="preserve"><value>Прийшов Bescheid — скільки часу на оскарження?</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Q2" xml:space="preserve"><value>Як подати заперечення (Widerspruch)?</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Q3" xml:space="preserve"><value>Не розумію лист від установи — що робити?</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Title" xml:space="preserve"><value>Штрафи, поліція, суд</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Q1" xml:space="preserve"><value>Мене сфотографували за перевищення швидкості — що тепер?</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Q2" xml:space="preserve"><value>Чи мушу я йти до поліції як свідок?</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Q3" xml:space="preserve"><value>Що загрожує за проїзд без квитка?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Title" xml:space="preserve"><value>Податки та Kindergeld</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q1" xml:space="preserve"><value>Хто отримує Kindergeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Чи треба платити податок з оренди квартири?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q3" xml:space="preserve"><value>Чи мушу я подавати податкову декларацію?</value><comment>не проверено</comment></data>
+  <data name="LawName_bgb" xml:space="preserve"><value>Цивільний кодекс</value><comment>не проверено</comment></data>
+  <data name="LawName_stgb" xml:space="preserve"><value>Кримінальний кодекс</value><comment>не проверено</comment></data>
+  <data name="LawName_gg" xml:space="preserve"><value>Основний закон (конституція)</value><comment>не проверено</comment></data>
+  <data name="LawName_sgb_ii" xml:space="preserve"><value>Соціальний кодекс, книга II — Bürgergeld</value><comment>не проверено</comment></data>
+  <data name="LawName_aufenthg" xml:space="preserve"><value>Закон про перебування іноземців</value><comment>не проверено</comment></data>
+  <data name="LawName_kschg" xml:space="preserve"><value>Закон про захист від звільнення</value><comment>не проверено</comment></data>
+  <data name="LawName_zpo" xml:space="preserve"><value>Цивільний процесуальний кодекс</value><comment>не проверено</comment></data>
+  <data name="LawName_estg" xml:space="preserve"><value>Закон про податок на доходи</value><comment>не проверено</comment></data>
+  <data name="LawName_asylg" xml:space="preserve"><value>Закон про притулок</value><comment>не проверено</comment></data>
+  <data name="LawName_stvo" xml:space="preserve"><value>Правила дорожнього руху</value><comment>не проверено</comment></data>
+  <data name="LawName_vwvfg" xml:space="preserve"><value>Закон про адміністративну процедуру</value><comment>не проверено</comment></data>
+  <data name="LawName_sgb_xii" xml:space="preserve"><value>Соціальний кодекс, книга XII — соціальна допомога</value><comment>не проверено</comment></data>
 </root>

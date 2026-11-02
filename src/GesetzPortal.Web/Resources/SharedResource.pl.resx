@@ -125,4 +125,66 @@
   <data name="Help_Tax" xml:space="preserve"><value>Przy zeznaniu podatkowym pomagają stowarzyszenia pomocy w podatku od wynagrodzeń (Lohnsteuerhilfeverein, dla pracowników) oraz doradcy podatkowi.</value><comment>не проверено</comment></data>
   <data name="Help_Criminal" xml:space="preserve"><value>Osoba oskarżona powinna skontaktować się z obrońcą; w niektórych przypadkach sąd wyznacza obrońcę z urzędu (Pflichtverteidigung). Ofiarom przestępstw pomagają poradnie dla pokrzywdzonych.</value><comment>не проверено</comment></data>
   <data name="Help_Transport" xml:space="preserve"><value>W sprawie mandatów doradzają adwokaci prawa drogowego; kluby automobilowe często oferują członkom wstępną poradę.</value><comment>не проверено</comment></data>
+  <data name="NavMain" xml:space="preserve"><value>Menu główne</value><comment>не проверено</comment></data>
+  <data name="NavHome" xml:space="preserve"><value>Strona główna</value><comment>не проверено</comment></data>
+  <data name="NavTopics" xml:space="preserve"><value>Tematy</value><comment>не проверено</comment></data>
+  <data name="NavMenu" xml:space="preserve"><value>Menu</value><comment>не проверено</comment></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Prawo niemieckie – zrozumiale, w Twoim języku, z dokładnymi odesłaniami do tekstu urzędowego</value><comment>не проверено</comment></data>
+  <data name="HomeLede" xml:space="preserve"><value>Opisz swoje pytanie. Pokażemy pasujące przepisy prawa federalnego.</value><comment>не проверено</comment></data>
+  <data name="HomeQuestionLabel" xml:space="preserve"><value>Twoje pytanie</value><comment>не проверено</comment></data>
+  <data name="HomePlaceholder" xml:space="preserve"><value>Opisz sytuację własnymi słowami – w dowolnym języku</value><comment>не проверено</comment></data>
+  <data name="HomeButton" xml:space="preserve"><value>Znajdź przepisy</value><comment>не проверено</comment></data>
+  <data name="HomeHow" xml:space="preserve"><value>Najpierw pokażemy pasujące przepisy.</value><comment>не проверено</comment></data>
+  <data name="HomeExamples" xml:space="preserve"><value>Na przykład:</value><comment>не проверено</comment></data>
+  <data name="HomeAllMainLaws" xml:space="preserve"><value>Wszystkie najważniejsze ustawy</value><comment>не проверено</comment></data>
+  <data name="HomeAllLaws" xml:space="preserve"><value>Wszystkie ustawy ({0})</value><comment>не проверено</comment></data>
+  <data name="TrustHeading" xml:space="preserve"><value>Dlaczego można temu ufać</value><comment>не проверено</comment></data>
+  <data name="TrustSource" xml:space="preserve"><value>Teksty pochodzą z urzędowego źródła gesetze-im-internet.de (stan na {0}).</value><comment>не проверено</comment></data>
+  <data name="TrustChecked" xml:space="preserve"><value>Odesłania do przepisów sprawdza program: każde prowadzi do obowiązującego tekstu.</value><comment>не проверено</comment></data>
+  <data name="TrustInfo" xml:space="preserve"><value>To informacja prawna, a nie porada adwokata (Rechtsberatung).</value><comment>не проверено</comment></data>
+  <data name="FooterUpdated" xml:space="preserve"><value>Stan tekstów: {0}</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Title" xml:space="preserve"><value>Mieszkanie i najem</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q1" xml:space="preserve"><value>Wynajmujący podniósł czynsz – czy to zgodne z prawem?</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q2" xml:space="preserve"><value>Właściciel chce mnie wypowiedzieć, bo sam chce tu mieszkać</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q3" xml:space="preserve"><value>Kiedy dostanę zwrot kaucji?</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Title" xml:space="preserve"><value>Praca</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Q1" xml:space="preserve"><value>Zwolniono mnie bez powodu – co mogę zrobić?</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Q2" xml:space="preserve"><value>Ile dni urlopu mi przysługuje?</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Q3" xml:space="preserve"><value>Czy mogę przejść z niepełnego etatu na pełny?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter i świadczenia</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Kto może dostać Bürgergeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Czy Jobcenter zapłaci za moje mieszkanie?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Jobcenter obciął mi świadczenie – czy mogę się odwołać?</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Title" xml:space="preserve"><value>Pobyt i obywatelstwo</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Q1" xml:space="preserve"><value>Jak przedłużyć zezwolenie na pobyt?</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Q2" xml:space="preserve"><value>Kiedy mogę dostać niemieckie obywatelstwo?</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Q3" xml:space="preserve"><value>Czy mogę pracować z moim zezwoleniem na pobyt?</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Title" xml:space="preserve"><value>Azyl</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Q1" xml:space="preserve"><value>Jak przebiega procedura azylowa?</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Q2" xml:space="preserve"><value>Jakie świadczenia przysługują osobom ubiegającym się o azyl?</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Q3" xml:space="preserve"><value>Odmówiono mi azylu – co teraz?</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Title" xml:space="preserve"><value>„Dostałem pismo z urzędu”</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Q1" xml:space="preserve"><value>Dostałem Bescheid – ile mam czasu na odwołanie?</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Q2" xml:space="preserve"><value>Jak złożyć sprzeciw (Widerspruch)?</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Q3" xml:space="preserve"><value>Nie rozumiem pisma z urzędu – co robić?</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Title" xml:space="preserve"><value>Mandaty, policja, sąd</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Q1" xml:space="preserve"><value>Fotoradar zrobił mi zdjęcie – co teraz?</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Q2" xml:space="preserve"><value>Czy muszę iść na policję jako świadek?</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Q3" xml:space="preserve"><value>Co grozi za jazdę bez biletu?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Title" xml:space="preserve"><value>Podatki i Kindergeld</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q1" xml:space="preserve"><value>Kto dostaje Kindergeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Czy muszę płacić podatek od wynajmu mieszkania?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q3" xml:space="preserve"><value>Czy muszę złożyć zeznanie podatkowe?</value><comment>не проверено</comment></data>
+  <data name="LawName_bgb" xml:space="preserve"><value>Kodeks cywilny</value><comment>не проверено</comment></data>
+  <data name="LawName_stgb" xml:space="preserve"><value>Kodeks karny</value><comment>не проверено</comment></data>
+  <data name="LawName_gg" xml:space="preserve"><value>Ustawa Zasadnicza (konstytucja)</value><comment>не проверено</comment></data>
+  <data name="LawName_sgb_ii" xml:space="preserve"><value>Kodeks socjalny, księga II – Bürgergeld</value><comment>не проверено</comment></data>
+  <data name="LawName_aufenthg" xml:space="preserve"><value>Ustawa o pobycie</value><comment>не проверено</comment></data>
+  <data name="LawName_kschg" xml:space="preserve"><value>Ustawa o ochronie przed wypowiedzeniem</value><comment>не проверено</comment></data>
+  <data name="LawName_zpo" xml:space="preserve"><value>Kodeks postępowania cywilnego</value><comment>не проверено</comment></data>
+  <data name="LawName_estg" xml:space="preserve"><value>Ustawa o podatku dochodowym</value><comment>не проверено</comment></data>
+  <data name="LawName_asylg" xml:space="preserve"><value>Ustawa o azylu</value><comment>не проверено</comment></data>
+  <data name="LawName_stvo" xml:space="preserve"><value>Przepisy ruchu drogowego</value><comment>не проверено</comment></data>
+  <data name="LawName_vwvfg" xml:space="preserve"><value>Ustawa o postępowaniu administracyjnym</value><comment>не проверено</comment></data>
+  <data name="LawName_sgb_xii" xml:space="preserve"><value>Kodeks socjalny, księga XII – pomoc społeczna</value><comment>не проверено</comment></data>
 </root>

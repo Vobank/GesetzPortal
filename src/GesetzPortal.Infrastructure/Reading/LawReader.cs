@@ -137,6 +137,26 @@ public sealed class LawReader(GesetzPortalDbContext db)
         return matches.ToDictionary(m => m.Id);
     }
 
+    /// <summary>Когда импорт последний раз сверял законы с gesetze-im-internet.de (для подвала и главной).</summary>
+    public async Task<DateTimeOffset?> GetLastUpdateAsync(CancellationToken ct) =>
+        await db.Laws.AsNoTracking().MaxAsync(l => (DateTimeOffset?)(l.LastCheckedAt ?? l.LastImportedAt), ct);
+
+    /// <summary>Число законов и записи для главной: законы по адресам в заданном порядке (несуществующие пропускаются).</summary>
+    public async Task<(int LawCount, IReadOnlyList<LawDirectoryEntry> Laws)> GetHomeLawsAsync(IReadOnlyList<string> slugs, CancellationToken ct)
+    {
+        var count = await db.Laws.CountAsync(ct);
+        var rows = await db.Laws.AsNoTracking()
+            .Where(l => slugs.Contains(l.Slug))
+            .Select(l => new { l.Slug, l.Abbreviation, l.OfficialAbbreviation, l.Title, l.ShortTitle, l.Kind, l.Area })
+            .ToListAsync(ct);
+        var bySlug = rows.ToDictionary(r => r.Slug);
+        var laws = slugs.Where(bySlug.ContainsKey).Select(s => bySlug[s])
+            .Select(l => new LawDirectoryEntry(l.Slug, LawNames.DisplayAbbreviation(l.OfficialAbbreviation, l.Abbreviation),
+                LawNames.DisplayTitle(l.ShortTitle ?? l.Title), l.Kind, l.Area))
+            .ToList();
+        return (count, laws);
+    }
+
     public Task<LawHeader?> GetLawAsync(string slug, CancellationToken ct) =>
         db.Laws.AsNoTracking()
             .Where(l => l.Slug == slug)

@@ -17,7 +17,8 @@ public static class SiteLanguage
         SupportedLanguages.TryGet(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName, out var l) ? l : SupportedLanguages.German;
 
     /// <summary>
-    /// Тот же адрес на другом языке: "ru/gesetze/bgb" → "en/gesetze/bgb".
+    /// Тот же адрес на другом языке: "ru/gesetze/bgb" → "en/gesetze/bgb"; главная "ru" → "en" (D12: смена языка
+    /// оставляет человека на той же странице).
     /// <paramref name="relativePath"/> — путь без ведущей косой черты (как у NavigationManager.ToBaseRelativePath).
     /// </summary>
     public static string SwitchTo(Language language, string relativePath)
@@ -30,7 +31,6 @@ public static class SiteLanguage
         var segments = path.Split('/', StringSplitOptions.RemoveEmptyEntries).ToList();
         if (segments.Count > 0 && SupportedLanguages.IsSupported(segments[0])) segments[0] = language.Code;
         else segments.Insert(0, language.Code);
-        if (segments.Count == 1) segments.Add("gesetze");
 
         return "/" + string.Join('/', segments) + query;
     }

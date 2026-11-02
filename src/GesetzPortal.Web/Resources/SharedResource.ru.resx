@@ -123,4 +123,66 @@
   <data name="Help_Tax" xml:space="preserve"><value>С налоговой декларацией помогают объединения помощи по подоходному налогу (Lohnsteuerhilfeverein, для работников) и налоговые консультанты.</value></data>
   <data name="Help_Criminal" xml:space="preserve"><value>Обвиняемому стоит обратиться к защитнику; в некоторых случаях суд назначает защитника сам (Pflichtverteidigung). Жертвам преступлений помогают службы поддержки потерпевших.</value></data>
   <data name="Help_Transport" xml:space="preserve"><value>По штрафам консультируют адвокаты по транспортному праву; автоклубы часто дают своим членам первичную консультацию.</value></data>
+  <data name="NavMain" xml:space="preserve"><value>Основное меню</value></data>
+  <data name="NavHome" xml:space="preserve"><value>Главная</value></data>
+  <data name="NavTopics" xml:space="preserve"><value>Темы</value></data>
+  <data name="NavMenu" xml:space="preserve"><value>Меню</value></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Законы Германии — понятно, на вашем языке, с точными ссылками на официальный текст</value></data>
+  <data name="HomeLede" xml:space="preserve"><value>Опишите свой вопрос. Мы покажем подходящие нормы федерального права.</value></data>
+  <data name="HomeQuestionLabel" xml:space="preserve"><value>Ваш вопрос</value></data>
+  <data name="HomePlaceholder" xml:space="preserve"><value>Опишите ситуацию своими словами — на любом языке</value></data>
+  <data name="HomeButton" xml:space="preserve"><value>Найти нормы</value></data>
+  <data name="HomeHow" xml:space="preserve"><value>Сначала покажем подходящие нормы.</value></data>
+  <data name="HomeExamples" xml:space="preserve"><value>Например:</value></data>
+  <data name="HomeAllMainLaws" xml:space="preserve"><value>Все основные законы</value></data>
+  <data name="HomeAllLaws" xml:space="preserve"><value>Все законы ({0})</value></data>
+  <data name="TrustHeading" xml:space="preserve"><value>Почему этому можно доверять</value></data>
+  <data name="TrustSource" xml:space="preserve"><value>Тексты — с официального источника gesetze-im-internet.de, состояние на {0}.</value></data>
+  <data name="TrustChecked" xml:space="preserve"><value>Ссылки на нормы проверяет программа: каждая ведёт на действующий текст.</value></data>
+  <data name="TrustInfo" xml:space="preserve"><value>Это правовая информация, а не консультация адвоката (Rechtsberatung).</value></data>
+  <data name="FooterUpdated" xml:space="preserve"><value>Состояние текстов: {0}</value></data>
+  <data name="Topic_Housing_Title" xml:space="preserve"><value>Жильё и аренда</value></data>
+  <data name="Topic_Housing_Q1" xml:space="preserve"><value>Арендодатель поднял плату — это законно?</value></data>
+  <data name="Topic_Housing_Q2" xml:space="preserve"><value>Хозяин хочет меня выселить, чтобы жить самому</value></data>
+  <data name="Topic_Housing_Q3" xml:space="preserve"><value>Когда мне вернут залог за квартиру?</value></data>
+  <data name="Topic_Work_Title" xml:space="preserve"><value>Работа</value></data>
+  <data name="Topic_Work_Q1" xml:space="preserve"><value>Меня уволили без причины — что делать?</value></data>
+  <data name="Topic_Work_Q2" xml:space="preserve"><value>Сколько дней отпуска мне положено?</value></data>
+  <data name="Topic_Work_Q3" xml:space="preserve"><value>Можно ли перейти с неполного дня на полный?</value></data>
+  <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter и пособия</value></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Кто может получать Bürgergeld?</value></data>
+  <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Оплатит ли Jobcenter мою квартиру?</value></data>
+  <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Jobcenter урезал пособие — можно обжаловать?</value></data>
+  <data name="Topic_Residence_Title" xml:space="preserve"><value>Вид на жительство и гражданство</value></data>
+  <data name="Topic_Residence_Q1" xml:space="preserve"><value>Как продлить вид на жительство?</value></data>
+  <data name="Topic_Residence_Q2" xml:space="preserve"><value>Когда можно получить немецкое гражданство?</value></data>
+  <data name="Topic_Residence_Q3" xml:space="preserve"><value>Можно ли работать с моим видом на жительство?</value></data>
+  <data name="Topic_Asylum_Title" xml:space="preserve"><value>Убежище</value></data>
+  <data name="Topic_Asylum_Q1" xml:space="preserve"><value>Как проходит процедура убежища?</value></data>
+  <data name="Topic_Asylum_Q2" xml:space="preserve"><value>Какие пособия положены просителям убежища?</value></data>
+  <data name="Topic_Asylum_Q3" xml:space="preserve"><value>В убежище отказали — что теперь?</value></data>
+  <data name="Topic_Letter_Title" xml:space="preserve"><value>«Мне пришло письмо от ведомства»</value></data>
+  <data name="Topic_Letter_Q1" xml:space="preserve"><value>Пришёл Bescheid — сколько времени на обжалование?</value></data>
+  <data name="Topic_Letter_Q2" xml:space="preserve"><value>Как подать возражение (Widerspruch)?</value></data>
+  <data name="Topic_Letter_Q3" xml:space="preserve"><value>Не понимаю письмо от ведомства — что делать?</value></data>
+  <data name="Topic_Fines_Title" xml:space="preserve"><value>Штрафы, полиция, суд</value></data>
+  <data name="Topic_Fines_Q1" xml:space="preserve"><value>Меня сфотографировали за превышение скорости — что теперь?</value></data>
+  <data name="Topic_Fines_Q2" xml:space="preserve"><value>Обязан ли я идти в полицию как свидетель?</value></data>
+  <data name="Topic_Fines_Q3" xml:space="preserve"><value>Что грозит за проезд без билета?</value></data>
+  <data name="Topic_Tax_Title" xml:space="preserve"><value>Налоги и Kindergeld</value></data>
+  <data name="Topic_Tax_Q1" xml:space="preserve"><value>Кто получает Kindergeld?</value></data>
+  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Нужно ли платить налог с аренды квартиры?</value></data>
+  <data name="Topic_Tax_Q3" xml:space="preserve"><value>Обязан ли я подавать налоговую декларацию?</value></data>
+  <data name="LawName_bgb" xml:space="preserve"><value>Гражданский кодекс</value></data>
+  <data name="LawName_stgb" xml:space="preserve"><value>Уголовный кодекс</value></data>
+  <data name="LawName_gg" xml:space="preserve"><value>Основной закон (конституция)</value></data>
+  <data name="LawName_sgb_ii" xml:space="preserve"><value>Социальный кодекс, книга II — Bürgergeld</value></data>
+  <data name="LawName_aufenthg" xml:space="preserve"><value>Закон о пребывании иностранцев</value></data>
+  <data name="LawName_kschg" xml:space="preserve"><value>Закон о защите от увольнения</value></data>
+  <data name="LawName_zpo" xml:space="preserve"><value>Гражданский процессуальный кодекс</value></data>
+  <data name="LawName_estg" xml:space="preserve"><value>Закон о подоходном налоге</value></data>
+  <data name="LawName_asylg" xml:space="preserve"><value>Закон об убежище</value></data>
+  <data name="LawName_stvo" xml:space="preserve"><value>Правила дорожного движения</value></data>
+  <data name="LawName_vwvfg" xml:space="preserve"><value>Закон об административной процедуре</value></data>
+  <data name="LawName_sgb_xii" xml:space="preserve"><value>Социальный кодекс, книга XII — социальная помощь</value></data>
 </root>

@@ -125,4 +125,66 @@
   <data name="Help_Tax" xml:space="preserve"><value>Vergi beyannamesinde ücret vergisi yardım dernekleri (Lohnsteuerhilfeverein, çalışanlar için) ve vergi danışmanları yardımcı olur.</value><comment>не проверено</comment></data>
   <data name="Help_Criminal" xml:space="preserve"><value>Suçlanan kişi bir ceza avukatına başvurmalıdır; bazı durumlarda mahkeme zorunlu müdafi (Pflichtverteidigung) atar. Suç mağdurlarına mağdur destek merkezleri yardım eder.</value><comment>не проверено</comment></data>
   <data name="Help_Transport" xml:space="preserve"><value>Para cezalarında trafik hukuku avukatları danışmanlık verir; otomobil kulüpleri üyelerine çoğu zaman ilk danışmanlık sunar.</value><comment>не проверено</comment></data>
+  <data name="NavMain" xml:space="preserve"><value>Ana menü</value><comment>не проверено</comment></data>
+  <data name="NavHome" xml:space="preserve"><value>Ana sayfa</value><comment>не проверено</comment></data>
+  <data name="NavTopics" xml:space="preserve"><value>Konular</value><comment>не проверено</comment></data>
+  <data name="NavMenu" xml:space="preserve"><value>Menü</value><comment>не проверено</comment></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Alman kanunları — anlaşılır, kendi dilinizde, resmî metne tam atıflarla</value><comment>не проверено</comment></data>
+  <data name="HomeLede" xml:space="preserve"><value>Sorunuzu anlatın. Federal hukukun ilgili hükümlerini gösterelim.</value><comment>не проверено</comment></data>
+  <data name="HomeQuestionLabel" xml:space="preserve"><value>Sorunuz</value><comment>не проверено</comment></data>
+  <data name="HomePlaceholder" xml:space="preserve"><value>Durumu kendi sözlerinizle anlatın — her dilde</value><comment>не проверено</comment></data>
+  <data name="HomeButton" xml:space="preserve"><value>Hükümleri bul</value><comment>не проверено</comment></data>
+  <data name="HomeHow" xml:space="preserve"><value>Önce ilgili hükümleri gösteriyoruz.</value><comment>не проверено</comment></data>
+  <data name="HomeExamples" xml:space="preserve"><value>Örneğin:</value><comment>не проверено</comment></data>
+  <data name="HomeAllMainLaws" xml:space="preserve"><value>Tüm temel kanunlar</value><comment>не проверено</comment></data>
+  <data name="HomeAllLaws" xml:space="preserve"><value>Tüm kanunlar ({0})</value><comment>не проверено</comment></data>
+  <data name="TrustHeading" xml:space="preserve"><value>Neden güvenebilirsiniz</value><comment>не проверено</comment></data>
+  <data name="TrustSource" xml:space="preserve"><value>Metinler resmî kaynak gesetze-im-internet.de'den alınmıştır (durum: {0}).</value><comment>не проверено</comment></data>
+  <data name="TrustChecked" xml:space="preserve"><value>Hükümlere yapılan atıfları bir program kontrol eder: her atıf yürürlükteki metne götürür.</value><comment>не проверено</comment></data>
+  <data name="TrustInfo" xml:space="preserve"><value>Bu hukuki bilgidir, avukat danışmanlığı (Rechtsberatung) değildir.</value><comment>не проверено</comment></data>
+  <data name="FooterUpdated" xml:space="preserve"><value>Metinlerin durumu: {0}</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Title" xml:space="preserve"><value>Konut ve kira</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q1" xml:space="preserve"><value>Ev sahibi kirayı artırdı — bu yasal mı?</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q2" xml:space="preserve"><value>Ev sahibi kendisi oturmak için beni çıkarmak istiyor</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q3" xml:space="preserve"><value>Depozitomu ne zaman geri alırım?</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Title" xml:space="preserve"><value>İş</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Q1" xml:space="preserve"><value>Sebepsiz yere işten çıkarıldım — ne yapabilirim?</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Q2" xml:space="preserve"><value>Kaç gün izin hakkım var?</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Q3" xml:space="preserve"><value>Yarı zamanlıdan tam zamanlıya geçebilir miyim?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter ve yardımlar</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Bürgergeld kimlere verilir?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Jobcenter kiramı öder mi?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Jobcenter yardımımı kesti — itiraz edebilir miyim?</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Title" xml:space="preserve"><value>Oturum ve vatandaşlık</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Q1" xml:space="preserve"><value>Oturum iznimi nasıl uzatırım?</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Q2" xml:space="preserve"><value>Ne zaman Alman vatandaşı olabilirim?</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Q3" xml:space="preserve"><value>Oturum iznimle çalışabilir miyim?</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Title" xml:space="preserve"><value>İltica</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Q1" xml:space="preserve"><value>İltica süreci nasıl işler?</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Q2" xml:space="preserve"><value>Sığınmacılar hangi yardımları alır?</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Q3" xml:space="preserve"><value>İltica başvurum reddedildi — şimdi ne olacak?</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Title" xml:space="preserve"><value>“Resmî bir kurumdan mektup aldım”</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Q1" xml:space="preserve"><value>Bir Bescheid aldım — itiraz için ne kadar sürem var?</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Q2" xml:space="preserve"><value>İtiraz (Widerspruch) nasıl yapılır?</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Q3" xml:space="preserve"><value>Kurumdan gelen mektubu anlamıyorum — ne yapmalıyım?</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Title" xml:space="preserve"><value>Para cezaları, polis, mahkeme</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Q1" xml:space="preserve"><value>Hız kamerasına yakalandım — şimdi ne olacak?</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Q2" xml:space="preserve"><value>Tanık olarak polise gitmek zorunda mıyım?</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Q3" xml:space="preserve"><value>Biletsiz yolculuğun cezası nedir?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Title" xml:space="preserve"><value>Vergiler ve Kindergeld</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q1" xml:space="preserve"><value>Kindergeld kimlere verilir?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Kira gelirine vergi ödemem gerekir mi?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q3" xml:space="preserve"><value>Vergi beyannamesi vermek zorunda mıyım?</value><comment>не проверено</comment></data>
+  <data name="LawName_bgb" xml:space="preserve"><value>Medeni Kanun</value><comment>не проверено</comment></data>
+  <data name="LawName_stgb" xml:space="preserve"><value>Ceza Kanunu</value><comment>не проверено</comment></data>
+  <data name="LawName_gg" xml:space="preserve"><value>Anayasa (Grundgesetz)</value><comment>не проверено</comment></data>
+  <data name="LawName_sgb_ii" xml:space="preserve"><value>Sosyal Kanun II – Bürgergeld</value><comment>не проверено</comment></data>
+  <data name="LawName_aufenthg" xml:space="preserve"><value>İkamet Kanunu</value><comment>не проверено</comment></data>
+  <data name="LawName_kschg" xml:space="preserve"><value>İşten Çıkarılmaya Karşı Koruma Kanunu</value><comment>не проверено</comment></data>
+  <data name="LawName_zpo" xml:space="preserve"><value>Hukuk Muhakemeleri Kanunu</value><comment>не проверено</comment></data>
+  <data name="LawName_estg" xml:space="preserve"><value>Gelir Vergisi Kanunu</value><comment>не проверено</comment></data>
+  <data name="LawName_asylg" xml:space="preserve"><value>İltica Kanunu</value><comment>не проверено</comment></data>
+  <data name="LawName_stvo" xml:space="preserve"><value>Karayolu Trafik Yönetmeliği</value><comment>не проверено</comment></data>
+  <data name="LawName_vwvfg" xml:space="preserve"><value>İdari Usul Kanunu</value><comment>не проверено</comment></data>
+  <data name="LawName_sgb_xii" xml:space="preserve"><value>Sosyal Kanun XII – sosyal yardım</value><comment>не проверено</comment></data>
 </root>

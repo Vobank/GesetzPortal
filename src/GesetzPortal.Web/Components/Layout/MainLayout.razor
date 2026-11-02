@@ -1,27 +1,71 @@
 @inherits LayoutComponentBase
 @inject IStringLocalizer<SharedResource> T
-@inject GesetzPortal.Web.Consultation.QuestionPageOptions QuestionPage
+@inject NavigationManager Nav
+@inject VisibleLanguages Visible
+@inject SiteFacts Facts
 
 <a class="skip-link" href="#main">@T["SkipToContent"]</a>
 
+@* Шапка (D12, docs/design-brief.md, раздел 3): тонкая полоса, всегда видна. Слева название — на главную.
+   Телефон: «Поиск» и «Меню» с подписью (<details>, без JavaScript). Компьютер: разделы, поле поиска и язык прямо в шапке.
+   В меню — только существующие страницы: Главная, Темы (блок на главной), Законы, язык. *@
 <header class="site-header">
     <div class="site-header__inner">
-        <a class="wordmark" href="@($"/{Lang.Code}/gesetze")">
-            <span class="wordmark__name">GesetzPortal</span>
-            <span class="wordmark__tagline">@T["SiteTagline"]</span>
-        </a>
-        <nav class="site-nav" aria-label="@T["NavLaws"]">
-            <a href="@($"/{Lang.Code}/gesetze")">@T["NavLaws"]</a>
-            @if (QuestionPage.Enabled)
-            {
-                <a href="@($"/{Lang.Code}/frage")">@T["NavQuestion"]</a>
-            }
+        <a class="brand" href="@($"/{Lang.Code}")">GesetzPortal</a>
+
+        <nav class="site-nav" aria-label="@T["NavMain"]">
+            <a href="@($"/{Lang.Code}#themen")">@T["NavTopics"]</a>
+            <a href="@($"/{Lang.Code}/gesetze")" aria-current="@(Section == "laws" ? "page" : null)">@T["NavLaws"]</a>
         </nav>
-        <form class="site-search" action="@($"/{Lang.Code}/suche")" method="get" role="search">
-            <input type="search" name="q" placeholder="@T["SearchPlaceholder"]" aria-label="@T["SearchPlaceholder"]" maxlength="500" />
-            <button type="submit">@T["SearchButton"]</button>
-        </form>
-        <LanguageSwitcher />
+
+        <div class="header-search" role="search">
+            <form action="@($"/{Lang.Code}/suche")" method="get">
+                <label class="visually-hidden" for="header-q">@T["HomeQuestionLabel"]</label>
+                <input id="header-q" type="search" name="q" placeholder="@T["SearchPlaceholder"]" maxlength="500" />
+                <button type="submit">@T["SearchButton"]</button>
+            </form>
+        </div>
+
+        <div class="header-lang"><LanguageSwitcher /></div>
+
+        <details class="header-toggle header-toggle--search">
+            <summary aria-label="@T["SearchHeading"]">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
+            </summary>
+            <div class="header-panel search-panel" role="search">
+                @* То же поле, что на главной: вопрос своими словами → найденные нормы (D13) *@
+                <form action="@($"/{Lang.Code}/suche")" method="get">
+                    <label class="visually-hidden" for="panel-q">@T["HomeQuestionLabel"]</label>
+                    <textarea id="panel-q" name="q" rows="3" maxlength="500" placeholder="@T["HomePlaceholder"]"></textarea>
+                    <button class="button" type="submit">@T["HomeButton"]</button>
+                </form>
+            </div>
+        </details>
+
+        <details class="header-toggle header-toggle--menu">
+            <summary>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                <span>@T["NavMenu"]</span>
+            </summary>
+            <nav class="header-panel menu-panel" aria-label="@T["NavMain"]">
+                <ul>
+                    <li><a href="@($"/{Lang.Code}")" aria-current="@(Section == "home" ? "page" : null)">@T["NavHome"]</a></li>
+                    <li><a href="@($"/{Lang.Code}#themen")">@T["NavTopics"]</a></li>
+                    <li><a href="@($"/{Lang.Code}/gesetze")" aria-current="@(Section == "laws" ? "page" : null)">@T["NavLaws"]</a></li>
+                </ul>
+                <p class="menu-panel__label">@T["Language"]</p>
+                <ul class="menu-languages">
+                    @foreach (var language in Visible.All)
+                    {
+                        <li>
+                            <a href="@($"/sprache/{language.Code}?zurueck={Uri.EscapeDataString(CurrentPath)}")"
+                               hreflang="@language.Code" lang="@language.Code" rel="nofollow"
+                               aria-current="@(language == Lang ? "true" : null)">@language.NativeName</a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        </details>
     </div>
 </header>
 
@@ -34,7 +78,23 @@
 <footer class="site-footer">
     <div class="site-footer__inner">
         <p>@T["Disclaimer"]</p>
-        <p>@T["SourceNote"]</p>
+        <p>
+            @T["SourceNote"]
+            @if (_updated is { } updated)
+            {
+                @(" · ")@T["FooterUpdated", SiteLanguage.BerlinDate(updated)]
+            }
+        </p>
+        <ul class="site-footer__languages" aria-label="@T["Language"]">
+            @foreach (var language in Visible.All)
+            {
+                <li>
+                    <a href="@($"/sprache/{language.Code}?zurueck={Uri.EscapeDataString(CurrentPath)}")"
+                       hreflang="@language.Code" lang="@language.Code" rel="nofollow"
+                       aria-current="@(language == Lang ? "true" : null)">@language.NativeName</a>
+                </li>
+            }
+        </ul>
     </div>
 </footer>
 
@@ -46,4 +106,22 @@
 
 @code {
     private static Language Lang => SiteLanguage.Current;
+
+    private DateTimeOffset? _updated;
+
+    private string CurrentPath => "/" + Nav.ToBaseRelativePath(Nav.Uri).Split('#')[0];
+
+    /// <summary>Раздел для выделения в меню: "home", "laws" или null.</summary>
+    private string? Section
+    {
+        get
+        {
+            var segments = Nav.ToBaseRelativePath(Nav.Uri).Split('?', '#')[0].Split('/', StringSplitOptions.RemoveEmptyEntries);
+            if (segments.Length <= 1) return "home";
+            return segments[1] == "gesetze" ? "laws" : null;
+        }
+    }
+
+    protected override async Task OnInitializedAsync() =>
+        _updated = await Facts.LastUpdateAsync(CancellationToken.None);
 }

@@ -31,6 +31,7 @@ builder.Services.AddConsultation(builder.Configuration.GetSection(ConsultationOp
 var questionPage = builder.Configuration.GetSection(QuestionPageOptions.Section).Get<QuestionPageOptions>() ?? new QuestionPageOptions();
 builder.Services.AddSingleton(questionPage);
 builder.Services.AddSingleton<QuestionRateLimiter>();
+builder.Services.AddSingleton<SiteFacts>();
 
 // Видимые языки (L2): на запущенном сайте — только проверенные переводы интерфейса
 builder.Services.AddSingleton(new VisibleLanguages(
@@ -81,14 +82,30 @@ app.UseAntiforgery();
 
 app.MapStaticAssets();
 
-// Корень сайта: язык, выбранный посетителем раньше; иначе язык браузера (Accept-Language); иначе немецкий
+// ВРЕМЕННО (D12, до выбора цвета владельцем): в разработке акцент можно сменить адресом ?akzent=petrol|bordeaux —
+// выбор запоминается в cookie на время сеанса. После выбора цвета убрать вместе с настройкой Design:Accent.
+if (app.Environment.IsDevelopment())
+{
+    app.Use(async (context, next) =>
+    {
+        var accent = context.Request.Query["akzent"].ToString();
+        if (accent is "petrol" or "bordeaux")
+        {
+            context.Response.Cookies.Append("gp-akzent", accent, new CookieOptions { HttpOnly = true, SameSite = SameSiteMode.Lax });
+            context.Items["gp-akzent"] = accent;
+        }
+        await next();
+    });
+}
+
+// Корень сайта (главная): язык, выбранный посетителем раньше; иначе язык браузера (Accept-Language); иначе немецкий
 app.MapGet("/", (HttpContext context) =>
 {
     var chosen = SiteCookies.ChosenLanguage(context);
     var language = (chosen is not null && visible.IsVisible(chosen) ? chosen : null)
         ?? visible.BestMatch(context.Request.Headers.AcceptLanguage.ToString())
         ?? SupportedLanguages.German;
-    return Results.Redirect($"/{language.Code}/gesetze");
+    return Results.Redirect($"/{language.Code}");
 });
 
 // Выбор языка в переключателе: запомнить и открыть ту же страницу на этом языке

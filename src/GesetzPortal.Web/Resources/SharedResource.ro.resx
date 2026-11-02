@@ -125,4 +125,66 @@
   <data name="Help_Tax" xml:space="preserve"><value>La declarația fiscală ajută asociațiile de asistență fiscală pentru salariați (Lohnsteuerhilfeverein) și consultanții fiscali.</value><comment>не проверено</comment></data>
   <data name="Help_Criminal" xml:space="preserve"><value>Persoana acuzată ar trebui să apeleze la un avocat apărător; în anumite cazuri instanța numește un apărător din oficiu (Pflichtverteidigung). Victimelor infracțiunilor le ajută centrele de sprijin pentru victime.</value><comment>не проверено</comment></data>
   <data name="Help_Transport" xml:space="preserve"><value>În privința amenzilor consiliază avocații specializați în dreptul circulației; cluburile auto oferă adesea membrilor o primă consultanță.</value><comment>не проверено</comment></data>
+  <data name="NavMain" xml:space="preserve"><value>Meniul principal</value><comment>не проверено</comment></data>
+  <data name="NavHome" xml:space="preserve"><value>Pagina principală</value><comment>не проверено</comment></data>
+  <data name="NavTopics" xml:space="preserve"><value>Teme</value><comment>не проверено</comment></data>
+  <data name="NavMenu" xml:space="preserve"><value>Meniu</value><comment>не проверено</comment></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Legile Germaniei – clar, în limba dvs., cu trimiteri exacte la textul oficial</value><comment>не проверено</comment></data>
+  <data name="HomeLede" xml:space="preserve"><value>Descrieți întrebarea. Vă arătăm dispozițiile potrivite din dreptul federal.</value><comment>не проверено</comment></data>
+  <data name="HomeQuestionLabel" xml:space="preserve"><value>Întrebarea dvs.</value><comment>не проверено</comment></data>
+  <data name="HomePlaceholder" xml:space="preserve"><value>Descrieți situația cu propriile cuvinte – în orice limbă</value><comment>не проверено</comment></data>
+  <data name="HomeButton" xml:space="preserve"><value>Găsiți dispozițiile</value><comment>не проверено</comment></data>
+  <data name="HomeHow" xml:space="preserve"><value>Mai întâi vă arătăm dispozițiile potrivite.</value><comment>не проверено</comment></data>
+  <data name="HomeExamples" xml:space="preserve"><value>De exemplu:</value><comment>не проверено</comment></data>
+  <data name="HomeAllMainLaws" xml:space="preserve"><value>Toate legile principale</value><comment>не проверено</comment></data>
+  <data name="HomeAllLaws" xml:space="preserve"><value>Toate legile ({0})</value><comment>не проверено</comment></data>
+  <data name="TrustHeading" xml:space="preserve"><value>De ce vă puteți baza pe asta</value><comment>не проверено</comment></data>
+  <data name="TrustSource" xml:space="preserve"><value>Textele provin din sursa oficială gesetze-im-internet.de (situația la {0}).</value><comment>не проверено</comment></data>
+  <data name="TrustChecked" xml:space="preserve"><value>Trimiterile la dispoziții sunt verificate de un program: fiecare duce la textul în vigoare.</value><comment>не проверено</comment></data>
+  <data name="TrustInfo" xml:space="preserve"><value>Aceasta este informație juridică, nu consultanță din partea unui avocat (Rechtsberatung).</value><comment>не проверено</comment></data>
+  <data name="FooterUpdated" xml:space="preserve"><value>Situația textelor: {0}</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Title" xml:space="preserve"><value>Locuință și chirie</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q1" xml:space="preserve"><value>Proprietarul a mărit chiria – este legal?</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q2" xml:space="preserve"><value>Proprietarul vrea să mă evacueze ca să locuiască el</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q3" xml:space="preserve"><value>Când îmi primesc garanția înapoi?</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Title" xml:space="preserve"><value>Muncă</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Q1" xml:space="preserve"><value>Am fost concediat fără motiv – ce pot face?</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Q2" xml:space="preserve"><value>Câte zile de concediu mi se cuvin?</value><comment>не проверено</comment></data>
+  <data name="Topic_Work_Q3" xml:space="preserve"><value>Pot trece de la normă parțială la normă întreagă?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter și prestații</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Cine poate primi Bürgergeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Îmi plătește Jobcenter chiria?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Jobcenter mi-a redus banii – pot contesta?</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Title" xml:space="preserve"><value>Ședere și cetățenie</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Q1" xml:space="preserve"><value>Cum îmi prelungesc permisul de ședere?</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Q2" xml:space="preserve"><value>Când pot obține cetățenia germană?</value><comment>не проверено</comment></data>
+  <data name="Topic_Residence_Q3" xml:space="preserve"><value>Am voie să lucrez cu permisul meu de ședere?</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Title" xml:space="preserve"><value>Azil</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Q1" xml:space="preserve"><value>Cum decurge procedura de azil?</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Q2" xml:space="preserve"><value>Ce prestații primesc solicitanții de azil?</value><comment>не проверено</comment></data>
+  <data name="Topic_Asylum_Q3" xml:space="preserve"><value>Cererea mea de azil a fost respinsă – ce fac acum?</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Title" xml:space="preserve"><value>„Am primit o scrisoare de la o autoritate”</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Q1" xml:space="preserve"><value>Am primit un Bescheid – cât timp am pentru contestație?</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Q2" xml:space="preserve"><value>Cum depun o contestație (Widerspruch)?</value><comment>не проверено</comment></data>
+  <data name="Topic_Letter_Q3" xml:space="preserve"><value>Nu înțeleg scrisoarea de la autoritate – ce să fac?</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Title" xml:space="preserve"><value>Amenzi, poliție, instanță</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Q1" xml:space="preserve"><value>Am fost prins de radar – ce urmează?</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Q2" xml:space="preserve"><value>Trebuie să merg la poliție ca martor?</value><comment>не проверено</comment></data>
+  <data name="Topic_Fines_Q3" xml:space="preserve"><value>Ce risc dacă circul fără bilet?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Title" xml:space="preserve"><value>Impozite și Kindergeld</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q1" xml:space="preserve"><value>Cine primește Kindergeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Trebuie să plătesc impozit pe chiria încasată?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q3" xml:space="preserve"><value>Trebuie să depun declarație fiscală?</value><comment>не проверено</comment></data>
+  <data name="LawName_bgb" xml:space="preserve"><value>Codul civil</value><comment>не проверено</comment></data>
+  <data name="LawName_stgb" xml:space="preserve"><value>Codul penal</value><comment>не проверено</comment></data>
+  <data name="LawName_gg" xml:space="preserve"><value>Legea fundamentală (constituția)</value><comment>не проверено</comment></data>
+  <data name="LawName_sgb_ii" xml:space="preserve"><value>Codul social, cartea II – Bürgergeld</value><comment>не проверено</comment></data>
+  <data name="LawName_aufenthg" xml:space="preserve"><value>Legea privind șederea</value><comment>не проверено</comment></data>
+  <data name="LawName_kschg" xml:space="preserve"><value>Legea privind protecția împotriva concedierii</value><comment>не проверено</comment></data>
+  <data name="LawName_zpo" xml:space="preserve"><value>Codul de procedură civilă</value><comment>не проверено</comment></data>
+  <data name="LawName_estg" xml:space="preserve"><value>Legea impozitului pe venit</value><comment>не проверено</comment></data>
+  <data name="LawName_asylg" xml:space="preserve"><value>Legea azilului</value><comment>не проверено</comment></data>
+  <data name="LawName_stvo" xml:space="preserve"><value>Regulamentul circulației rutiere</value><comment>не проверено</comment></data>
+  <data name="LawName_vwvfg" xml:space="preserve"><value>Legea procedurii administrative</value><comment>не проверено</comment></data>
+  <data name="LawName_sgb_xii" xml:space="preserve"><value>Codul social, cartea XII – asistență socială</value><comment>не проверено</comment></data>
 </root>
