@@ -49,10 +49,12 @@ public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch sear
     /// <summary>Поиск норм и подготовка запроса к модели (без вызова модели).</summary>
     public async Task<ConsultationContext> PrepareAsync(string question, CancellationToken ct)
     {
-        // Берём с запасом: нормы законов вне ядра консультации отбрасываются
-        var found = await search.SearchAsync(question, options.ContextNorms * 2, ct);
+        // Поиск только по законам ядра (S3a): иначе нормы остальных ~6100 законов занимали бы места среди найденного
+        // и вытесняли нормы ядра. С запасом — для норм словаря и на случай, если проверка ниже что-то отбросит
+        var found = await search.SearchAsync(question, options.ContextNorms * 2, ct, scope: SearchScope.ConsultationCore);
         var normIds = found.Hits.Select(h => h.NormId).Where(id => id > 0).ToList();
 
+        // Вторая проверка: прямая ссылка в вопросе («§ 1 PatG») и нормы словаря могут быть вне ядра
         var allowed = await db.Norms.AsNoTracking()
             .Where(n => normIds.Contains(n.Id) && n.Law.IsConsultationEnabled)
             .Select(n => n.Id)

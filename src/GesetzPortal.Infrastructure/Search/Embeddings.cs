@@ -28,6 +28,13 @@ public sealed class EmbeddingOptions
     /// dotnet run --project src\GesetzPortal.Importer -- --Embeddings:AllLaws=true
     /// </summary>
     public bool AllLaws { get; set; }
+
+    /// <summary>
+    /// Точность индекса HNSW при поиске по всем законам (<c>hnsw.ef_search</c>, 1–1000): сколько кандидатов
+    /// просматривать. Замер 02.11.2026 (280 тыс. векторов, 45 вопросов, первые 60 против точного перебора):
+    /// 40 — 73 %, 400 — 96 %, 1000 — 98 % при ~25 мс на запрос (точный перебор — 1,6 с). Решение S3a.
+    /// </summary>
+    public int EfSearch { get; set; } = 1000;
 }
 
 /// <summary>Превращает тексты в векторы (эмбеддинги) для смыслового поиска.</summary>

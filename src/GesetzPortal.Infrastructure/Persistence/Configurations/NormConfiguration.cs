@@ -21,6 +21,9 @@ internal sealed class NormConfiguration : IEntityTypeConfiguration<Norm>
         b.HasIndex(x => new { x.LawId, x.Order });
         // Быстрый переход по адресу /gesetze/bgb/535
         b.HasIndex(x => new { x.LawId, x.Number });
+        // Поиск по заголовкам норм (LawSearch.TitleSearchAsync): индекс по to_tsvector('german', "Title").
+        // Без него каждый запрос заново разбирал все ~108 тыс. заголовков (~0,16 с при всех законах)
+        b.HasIndex(x => x.Title).HasMethod("GIN").IsTsVectorExpressionIndex("german");
 
         b.HasMany(x => x.Versions).WithOne(x => x.Norm).HasForeignKey(x => x.NormId).OnDelete(DeleteBehavior.Cascade);
     }

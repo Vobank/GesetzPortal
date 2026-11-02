@@ -55,6 +55,10 @@ await using var db = new GesetzPortalDbContext(new DbContextOptionsBuilder<Geset
     .Options);
 
 var embeddingOptions = new EmbeddingOptions();
+// Где искать в synonym-eval и rewrite-eval: GESETZPORTAL_SEARCH_SCOPE=core — только ядро, как консультация (S3a);
+// иначе — все законы, как страница поиска. prepare (консультация) всегда ищет по ядру.
+var scope = Environment.GetEnvironmentVariable("GESETZPORTAL_SEARCH_SCOPE") is "core" ? SearchScope.ConsultationCore : SearchScope.AllLaws;
+
 // Словарь синонимов: GESETZPORTAL_SYNONYMS=0 — выключен (замер «до и после», Q14)
 var searchOptions = new SearchOptions { UseSynonyms = Environment.GetEnvironmentVariable("GESETZPORTAL_SYNONYMS") is not ("0" or "false") };
 var search = new LawSearch(db, new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions),
@@ -493,8 +497,8 @@ async Task SynonymEvalAsync(IReadOnlyList<string> questionFiles)
     int top5Off = 0, top5On = 0, ctxOff = 0, ctxOn = 0, matched = 0;
     foreach (var q in questions)
     {
-        var a = await off.SearchAsync(q.Question, contextNorms * 2, CancellationToken.None);
-        var b = await on.SearchAsync(q.Question, contextNorms * 2, CancellationToken.None);
+        var a = await off.SearchAsync(q.Question, contextNorms * 2, CancellationToken.None, scope: scope);
+        var b = await on.SearchAsync(q.Question, contextNorms * 2, CancellationToken.None, scope: scope);
         bool Has(IEnumerable<SearchHit> hits) => hits.Any(h => q.Expected.Contains($"{h.LawSlug}/{h.Segment}"));
         var t5a = Has(a.Hits.Where(h => !h.BySynonym).Take(5));
         var t5b = Has(b.Hits.Where(h => !h.BySynonym).Take(5));
@@ -550,7 +554,7 @@ async Task RewriteEvalAsync(string questionFile, IReadOnlyList<string> sources)
         var cells = new List<string>();
         foreach (var (name, s) in variants)
         {
-            var r = await s.SearchAsync(q.Question, contextNorms * 2, CancellationToken.None);
+            var r = await s.SearchAsync(q.Question, contextNorms * 2, CancellationToken.None, scope: scope);
             bool Has(IEnumerable<SearchHit> hits) => hits.Any(h => q.Expected.Contains($"{h.LawSlug}/{h.Segment}"));
             var found = r.Hits.Where(h => !h.BySynonym).ToList();
             bool[] marks = [Has(found.Take(5)), Has(found.Take(contextNorms)), Has(r.ContextHits(contextNorms, 3))];

@@ -66,7 +66,7 @@ src/GesetzPortal.Core            доменная модель без внешн
   Localization/                  SupportedLanguages (12 языков)
 src/GesetzPortal.Infrastructure  БД и внешние источники
   Persistence/                   GesetzPortalDbContext, Configurations/, Migrations/
-  Search/                        LawSearch (гибридный поиск), Synonyms (словарь синонимов, S7), IQueryRewriter (S8), EmbeddingIndexer, OllamaEmbeddingClient
+  Search/                        LawSearch (гибридный поиск; SearchScope: все законы — HNSW, S3a / ядро консультации, S10), Synonyms (словарь синонимов, S7), IQueryRewriter (S8), EmbeddingIndexer, OllamaEmbeddingClient
   Glossary/                      synonyms.json (словарь синонимов), glossary.json (глоссарий, G1), GlossarySync, TermGlossarySync
   Gii/                           разбор XML gesetze-im-internet.de, разбор ссылок, справочник законов
   Import/                        LawImporter (запись в БД, редакции), ReferenceResolver
@@ -87,7 +87,7 @@ docker compose up -d                                   # база (gesetzportal-
 docker exec gesetzportal-ollama ollama pull bge-m3      # модель для поиска по смыслу (один раз, ~1,2 ГБ)
 dotnet build GesetzPortal.slnx
 dotnet test GesetzPortal.slnx
-$env:GESETZPORTAL_SEARCH_EVAL="1"; dotnet test GesetzPortal.slnx --filter Category=SearchQuality   # 30 вопросов, нужны база и Ollama
+$env:GESETZPORTAL_SEARCH_EVAL="1"; dotnet test GesetzPortal.slnx --filter Category=SearchQuality   # 30 вопросов, нужны база и Ollama ($env:GESETZPORTAL_SEARCH_SCOPE="core" — как консультация, только ядро)
 powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1 -Name <ИмяМиграции>   # создать и применить
 powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1                       # только применить
 dotnet run --project src\GesetzPortal.Importer                                  # импорт ядра (22 закона)
@@ -131,6 +131,8 @@ Qwen 27b отложена до своего сервера. Словарь си�
 (L1, переводы «не проверено»), видимые языки — настройкой (L2); пилот глоссария — 30 терминов (G1), расширение — после
 просмотра владельцем. Сравнение хостинга — `docs/hosting-2026-11.md` (Q3 отложен), варианты монетизации — `docs/monetization-2026-11.md`
 (Q4; отложен до юриста, рабочий вариант B). Ночью 01.11.2026 в локальную базу загружены все 6 143 закона и векторы для
-всех (`docs/night-2026-11-01.md`): поиск ~1 с — нужен индекс векторов (S3), ждёт решения владельца.
+всех (`docs/night-2026-11-01.md`). 02.11.2026: индекс векторов (S3a, поиск 0,04–0,07 с), консультация ищет только
+по ядру (S10) — `docs/eval/search-all-laws-2026-11-02/`. Навигация по законам и отрасли — предложение
+`docs/law-navigation-2026-11.md` (Q17, Q18), без кода до решения владельца.
 **Первоочередной открытый вопрос — Q8 (юрист).** К расширению глоссария и шагу 8 не переходить без
 указания владельца. Платный API — только с согласия (правило выше). Подробно — `docs/roadmap.md`.

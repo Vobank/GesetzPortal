@@ -37,6 +37,19 @@ public enum SearchSources
     All = Text | Meaning | Citation,
 }
 
+/// <summary>По каким законам искать.</summary>
+public enum SearchScope
+{
+    /// <summary>Все загруженные законы (страница поиска).</summary>
+    AllLaws,
+
+    /// <summary>
+    /// Только законы ядра консультации (<see cref="Law.IsConsultationEnabled"/>): нормы остальных ~6100 законов
+    /// не занимают места среди найденного и не вытесняют нормы ядра.
+    /// </summary>
+    ConsultationCore,
+}
+
 /// <param name="MeaningUsed">Смысловой поиск сработал (Ollama доступна).</param>
 /// <param name="Synonyms">Слова словаря синонимов, найденные в запросе (их нормы — в конце <paramref name="Hits"/>).</param>
 /// <param name="Rewritten">Переписанный моделью запрос, по которому искали дополнительно (S8); null — не переписывался.</param>
@@ -70,7 +83,8 @@ public sealed record SearchResult(string Query, IReadOnlyList<SearchHit> Hits, b
 /// Гибридный поиск по действующим редакциям (решение S2):
 /// <list type="number">
 /// <item>по словам — немецкий полнотекстовый индекс, слова вопроса через «ИЛИ», ранжирование ts_rank_cd;</item>
-/// <item>по смыслу — вектор вопроса (bge-m3) против векторов абзацев (пока только ядро);</item>
+/// <item>по смыслу — вектор вопроса (bge-m3) против векторов абзацев: по всем законам — индекс HNSW (S3a),
+///   по ядру консультации — точный перебор;</item>
 /// <item>прямая ссылка в запросе ("§ 573 BGB") — эта норма первой.</item>
 /// </list>
 /// Списки сводятся к нормам и объединяются методом RRF: 1 / (60 + место) из каждого списка.
@@ -106,13 +120,13 @@ public sealed class LawSearch(
     private const char MarkEnd = '⟧';
 
     public async Task<SearchResult> SearchAsync(string query, int limit, CancellationToken ct,
-        SearchSources sources = SearchSources.All)
+        SearchSources sources = SearchSources.All, SearchScope scope = SearchScope.AllLaws)
     {
         query = query.Trim();
         if (query.Length > 500) query = query[..500];
         if (query.Length == 0) return new(query, [], false);
 
-        var main = await RankAsync(query, sources, ct);
+        var main = await RankAsync(query, sources, scope, ct);
 
         // Переписанный вопрос (S8): второй список норм, объединение RRF. Прямые ссылки («§ 573 BGB») и запрос
         // из одного слова не переписываются — там человек уже назвал, что ищет.
@@ -120,7 +134,7 @@ public sealed class LawSearch(
             ? await rewriter.RewriteAsync(query, ct)
             : null;
         if (rewritten is not null && string.Equals(rewritten, query, StringComparison.OrdinalIgnoreCase)) rewritten = null;
-        var ranking = rewritten is null ? main : Merge(main, await RankAsync(rewritten, sources, ct));
+        var ranking = rewritten is null ? main : Merge(main, await RankAsync(rewritten, sources, scope, ct));
 
         var top = ranking.Ordered.Take(limit).ToList();
 
@@ -177,14 +191,15 @@ public sealed class LawSearch(
     }
 
     /// <summary>Нормы по одному запросу, по убыванию оценки (RRF списков по словам, по смыслу, заголовков, ссылок).</summary>
-    private async Task<Ranking> RankAsync(string query, SearchSources sources, CancellationToken ct)
+    private async Task<Ranking> RankAsync(string query, SearchSources sources, SearchScope scope, CancellationToken ct)
     {
+        var coreOnly = scope == SearchScope.ConsultationCore;
         // По словам — только немецкий запрос или короткий (номер, термин): иначе английские и турецкие
         // слова ("the", "is") совпадают с огромными абзацами и вытесняют найденное по смыслу
         var useText = sources.HasFlag(SearchSources.Text) && UseTextSearch(query);
-        var text = useText ? await TextSearchAsync(query, ct) : [];
-        var titles = useText ? await TitleSearchAsync(query, ct) : [];
-        var (meaning, meaningUsed) = sources.HasFlag(SearchSources.Meaning) ? await MeaningSearchAsync(query, ct) : ([], false);
+        var text = useText ? await TextSearchAsync(query, coreOnly, ct) : [];
+        var titles = useText ? await TitleSearchAsync(query, coreOnly, ct) : [];
+        var (meaning, meaningUsed) = sources.HasFlag(SearchSources.Meaning) ? await MeaningSearchAsync(query, coreOnly, ct) : ([], false);
         var cited = sources.HasFlag(SearchSources.Citation) ? await CitedNormsAsync(query, ct) : [];
 
         // Абзац → норма
@@ -250,11 +265,16 @@ public sealed class LawSearch(
             {
                 n.Id, n.Designation, n.Title, n.Number, n.SourceId,
                 n.Law.Slug, n.Law.Abbreviation, n.Law.OfficialAbbreviation, LawTitle = n.Law.Title,
-                FirstSubsection = n.Versions.Where(v => v.ValidTo == null)
-                    .SelectMany(v => v.Subsections).OrderBy(s => s.Order)
-                    .Select(s => new { s.Id, s.Number, s.Text }).FirstOrDefault(),
             })
             .ToDictionaryAsync(n => n.Id, ct);
+
+        // Первый абзац действующей редакции — отдельным запросом: внутри запроса норм EF нумеровал все
+        // 280 тыс. абзацев базы и лишь потом брал нужные (~90 мс на каждый поиск); здесь отбор — до нумерации
+        var firstSubsections = await db.Subsections.AsNoTracking()
+            .Where(s => normIds.Contains(s.NormVersion.NormId) && s.NormVersion.ValidTo == null)
+            .GroupBy(s => s.NormVersion.NormId)
+            .Select(g => g.OrderBy(s => s.Order).Select(s => new { NormId = g.Key, s.Id, s.Number, s.Text }).First())
+            .ToDictionaryAsync(s => s.NormId, ct);
 
         var hits = new List<SearchHit>();
         foreach (var (normId, c) in top)
@@ -270,8 +290,9 @@ public sealed class LawSearch(
             }
             else
             {
-                subsectionNumber = n.FirstSubsection?.Number;
-                snippet = PlainSnippetHtml(n.FirstSubsection?.Text ?? "");
+                var first = firstSubsections.GetValueOrDefault(normId);
+                subsectionNumber = first?.Number;
+                snippet = PlainSnippetHtml(first?.Text ?? "");
             }
 
             hits.Add(new SearchHit(
@@ -301,41 +322,56 @@ public sealed class LawSearch(
     /// почти никогда не содержит всех своих слов в одном абзаце). Чем больше слов совпало и чем ближе
     /// они друг к другу, тем выше ts_rank_cd.
     /// </summary>
-    private async Task<List<TextRow>> TextSearchAsync(string query, CancellationToken ct)
+    /// <param name="coreOnly">Только законы ядра консультации. Параметр, а не другой текст запроса: PostgreSQL
+    /// планирует запрос с его значением и при false убирает условие целиком.</param>
+    /// <remarks>Фрагмент с подсветкой (ts_headline, дорогой на длинных абзацах) — только для отобранных
+    /// <see cref="CandidateLimit"/>, а не для всех совпадений. Остаётся дорогим, если среди отобранных огромные
+    /// приложения: «§ 573 BGB» — ~0,13 с из-за абзацев до 210 тыс. знаков (known-issues).</remarks>
+    private async Task<List<TextRow>> TextSearchAsync(string query, bool coreOnly, CancellationToken ct)
     {
         var headlineOptions = $"StartSel={MarkStart}, StopSel={MarkEnd}, MaxWords=35, MinWords=12, MaxFragments=2, FragmentDelimiter=\" … \"";
         return await db.Database.SqlQuery<TextRow>($"""
-            WITH q AS (SELECT replace(plainto_tsquery('german', {query})::text, '&', '|')::tsquery AS query)
-            SELECT s."Id" AS "SubsectionId",
-                   ts_headline('german', s."Text", q.query, {headlineOptions}) AS "Headline"
-            FROM "Subsections" s
-            JOIN "NormVersions" v ON v."Id" = s."NormVersionId" AND v."ValidTo" IS NULL
-            CROSS JOIN q
-            WHERE s."SearchVector" @@ q.query
-            -- 1: поправка на длину абзаца (огромные таблицы иначе совпадают со всем)
-            ORDER BY ts_rank_cd(s."SearchVector", q.query, 1) DESC, s."Id"
-            LIMIT {CandidateLimit}
+            WITH q AS (SELECT replace(plainto_tsquery('german', {query})::text, '&', '|')::tsquery AS query),
+            top AS (
+                SELECT s."Id", s."Text", ts_rank_cd(s."SearchVector", q.query, 1) AS rank
+                FROM "Subsections" s
+                JOIN "NormVersions" v ON v."Id" = s."NormVersionId" AND v."ValidTo" IS NULL
+                CROSS JOIN q
+                WHERE s."SearchVector" @@ q.query
+                  AND (NOT {coreOnly} OR EXISTS (SELECT 1 FROM "Norms" n JOIN "Laws" l ON l."Id" = n."LawId"
+                                                 WHERE n."Id" = v."NormId" AND l."IsConsultationEnabled"))
+                -- 1: поправка на длину абзаца (огромные таблицы иначе совпадают со всем)
+                ORDER BY rank DESC, s."Id"
+                LIMIT {CandidateLimit})
+            SELECT top."Id" AS "SubsectionId",
+                   ts_headline('german', top."Text", q.query, {headlineOptions}) AS "Headline"
+            FROM top CROSS JOIN q
+            ORDER BY top.rank DESC, top."Id"
             """).ToListAsync(ct);
     }
 
-    /// <summary>Нормы, в заголовке которых есть слова вопроса (по-немецки, через «ИЛИ»).</summary>
-    private async Task<List<int>> TitleSearchAsync(string query, CancellationToken ct) =>
+    /// <summary>
+    /// Нормы, в заголовке которых есть слова вопроса (по-немецки, через «ИЛИ»). Выражение
+    /// <c>to_tsvector('german', coalesce("Title", ''))</c> — то же, что в индексе IX_Norms_Title, иначе он не используется.
+    /// </summary>
+    private async Task<List<int>> TitleSearchAsync(string query, bool coreOnly, CancellationToken ct) =>
         await db.Database.SqlQuery<int>($"""
             WITH q AS (SELECT replace(plainto_tsquery('german', {query})::text, '&', '|')::tsquery AS query)
             SELECT n."Id" AS "Value"
             FROM "Norms" n
             CROSS JOIN q
             WHERE n."Title" IS NOT NULL
-              AND to_tsvector('german', n."Title") @@ q.query
+              AND to_tsvector('german', coalesce(n."Title", '')) @@ q.query
               AND EXISTS (SELECT 1 FROM "NormVersions" v WHERE v."NormId" = n."Id" AND v."ValidTo" IS NULL AND NOT v."IsRepealed")
+              AND (NOT {coreOnly} OR EXISTS (SELECT 1 FROM "Laws" l WHERE l."Id" = n."LawId" AND l."IsConsultationEnabled"))
             -- 2: делить на длину заголовка — "Diebstahl" выше, чем "Diebstahl mit Waffen; Bandendiebstahl; …"
-            ORDER BY ts_rank(to_tsvector('german', n."Title"), q.query, 2) DESC, n."Id"
+            ORDER BY ts_rank(to_tsvector('german', coalesce(n."Title", '')), q.query, 2) DESC, n."Id"
             LIMIT {CandidateLimit}
             """).ToListAsync(ct);
 
     // ---------- По смыслу ----------
 
-    private async Task<(List<long> Ids, bool Used)> MeaningSearchAsync(string query, CancellationToken ct)
+    private async Task<(List<long> Ids, bool Used)> MeaningSearchAsync(string query, bool coreOnly, CancellationToken ct)
     {
         if (!options.Enabled || DateTimeOffset.UtcNow < _meaningUnavailableUntil) return ([], false);
 
@@ -355,19 +391,52 @@ public sealed class LawSearch(
         }
 
         var queryVector = new Vector(vector);
-        var model = embeddings.Model;
+        var ids = coreOnly ? await NearestInCoreAsync(queryVector, ct) : await NearestInAllLawsAsync(queryVector, ct);
+        return (ids, true);
+    }
+
+    /// <summary>
+    /// Ядро консультации (~18 тыс. векторов) — точный перебор: база сначала отбирает абзацы законов ядра,
+    /// затем считает расстояния только для них (~0,1 с). "+ 0" не даёт взять индекс HNSW: он шёл бы по всем
+    /// 280 тыс. векторам и отбрасывал 94 % найденного.
+    /// </summary>
+    private async Task<List<long>> NearestInCoreAsync(Vector queryVector, CancellationToken ct) =>
+        await db.Database.SqlQuery<long>($"""
+            SELECT e."SubsectionId" AS "Value"
+            FROM "SubsectionEmbeddings" e
+            JOIN "Subsections" s ON s."Id" = e."SubsectionId"
+            JOIN "NormVersions" v ON v."Id" = s."NormVersionId" AND v."ValidTo" IS NULL
+            JOIN "Norms" n ON n."Id" = v."NormId"
+            JOIN "Laws" l ON l."Id" = n."LawId" AND l."IsConsultationEnabled"
+            WHERE e."Model" = {embeddings.Model}
+            ORDER BY (e."Embedding" <=> {queryVector}) + 0
+            LIMIT {CandidateLimit}
+            """).ToListAsync(ct);
+
+    /// <summary>
+    /// Все законы (~280 тыс. векторов) — индекс HNSW (решение S3a): точный перебор занимал ~1 с.
+    /// <c>hnsw.ef_search</c> — точность (<see cref="EmbeddingOptions.EfSearch"/>); <c>iterative_scan = strict_order</c> —
+    /// индекс продолжает поиск, пока не наберётся <see cref="CandidateLimit"/> абзацев действующих редакций
+    /// (без него он отдаёт не больше ef_search строк до фильтра), порядок — строго по расстоянию.
+    /// Настройки — <c>set_config(…, true)</c>: только до конца своей транзакции.
+    /// </summary>
+    private async Task<List<long>> NearestInAllLawsAsync(Vector queryVector, CancellationToken ct)
+    {
+        await using var transaction = db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(ct) : null;
+        var efSearch = Math.Clamp(options.EfSearch, 1, 1000).ToString(System.Globalization.CultureInfo.InvariantCulture);
+        await db.Database.ExecuteSqlAsync(
+            $"SELECT set_config('hnsw.ef_search', {efSearch}, true), set_config('hnsw.iterative_scan', 'strict_order', true)", ct);
         var ids = await db.Database.SqlQuery<long>($"""
             SELECT e."SubsectionId" AS "Value"
             FROM "SubsectionEmbeddings" e
             JOIN "Subsections" s ON s."Id" = e."SubsectionId"
             JOIN "NormVersions" v ON v."Id" = s."NormVersionId" AND v."ValidTo" IS NULL
-            WHERE e."Model" = {model}
-            -- "+ 0": точный перебор, а не индекс HNSW (он отдаёт не больше hnsw.ef_search = 40 строк,
-            -- а с фильтром по редакциям — ещё меньше). Для ~17 тыс. векторов ядра это быстро.
-            ORDER BY (e."Embedding" <=> {queryVector}) + 0
+            WHERE e."Model" = {embeddings.Model}
+            ORDER BY e."Embedding" <=> {queryVector}
             LIMIT {CandidateLimit}
             """).ToListAsync(ct);
-        return (ids, true);
+        if (transaction is not null) await transaction.CommitAsync(ct);
+        return ids;
     }
 
     // ---------- Прямая ссылка ----------

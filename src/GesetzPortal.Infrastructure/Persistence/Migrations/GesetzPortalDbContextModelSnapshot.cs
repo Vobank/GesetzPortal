@@ -364,6 +364,11 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("StructureNodeId");
 
+                    b.HasIndex("Title")
+                        .HasAnnotation("Npgsql:TsVectorConfig", "german");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("Title"), "GIN");
+
                     b.HasIndex("LawId", "Number");
 
                     b.HasIndex("LawId", "Order");

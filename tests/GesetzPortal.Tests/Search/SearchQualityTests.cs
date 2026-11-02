@@ -79,13 +79,17 @@ public class SearchQualityTests(ITestOutputHelper output)
         var totals = new Dictionary<SearchSources, int> { [SearchSources.Text] = 0, [SearchSources.Meaning] = 0, [SearchSources.All] = 0 };
         var byLanguage = new Dictionary<string, (int Hits, int Count)>();
 
+        // GESETZPORTAL_SEARCH_SCOPE=core — только законы ядра, как в консультации (S3a); иначе — все законы, как на сайте
+        var scope = Environment.GetEnvironmentVariable("GESETZPORTAL_SEARCH_SCOPE") is "core" ? SearchScope.ConsultationCore : SearchScope.AllLaws;
+        report.Insert(0, $"Поиск: {(scope == SearchScope.ConsultationCore ? "только ядро консультации" : "все законы")}.{Environment.NewLine}{Environment.NewLine}");
+
         foreach (var q in questions)
         {
             var ranks = new Dictionary<SearchSources, int?>();
             IReadOnlyList<string> topAll = [];
             foreach (var sources in new[] { SearchSources.Text, SearchSources.Meaning, SearchSources.All })
             {
-                var result = await search.SearchAsync(q.Question_, 5, CancellationToken.None, sources);
+                var result = await search.SearchAsync(q.Question_, 5, CancellationToken.None, sources, scope);
                 var keys = result.Hits.Select(h => $"{h.LawSlug}/{h.Segment}").ToList();
                 var index = keys.FindIndex(k => q.Expected.Contains(k));
                 ranks[sources] = index >= 0 ? index + 1 : null;
@@ -113,5 +117,27 @@ public class SearchQualityTests(ITestOutputHelper output)
 
         var rate = (double)totals[SearchSources.All] / questions.Count;
         Assert.True(rate >= MinimumTop5, $"Ожидаемая норма в первых пяти: {rate:P0} (нужно не меньше {MinimumTop5:P0}).");
+    }
+
+    /// <summary>
+    /// Поиск для консультации (S3a) находит только нормы законов ядра — и по словам, и по смыслу, и по заголовкам;
+    /// нормы остальных законов не занимают места среди найденного. Исключение — нормы словаря синонимов
+    /// (<see cref="SearchHit.BySynonym"/>): их консультация проверяет отдельно.
+    /// </summary>
+    [SearchQualityFact]
+    public async Task Consultation_scope_finds_only_core_laws()
+    {
+        var (db, search) = CreateSearch();
+        await using var _ = db;
+        var core = (await db.Laws.Where(l => l.IsConsultationEnabled).Select(l => l.Slug).ToListAsync()).ToHashSet();
+        Assert.NotEmpty(core);
+
+        foreach (var q in LoadQuestions())
+        {
+            var result = await search.SearchAsync(q.Question_, 12, CancellationToken.None, SearchSources.All, SearchScope.ConsultationCore);
+            Assert.NotEmpty(result.Hits);
+            var outside = result.Hits.Where(h => !h.BySynonym && !core.Contains(h.LawSlug)).Select(h => h.Citation.ToString()).ToList();
+            Assert.True(outside.Count == 0, $"{q.Id}: нормы вне ядра — {string.Join("; ", outside)}");
+        }
     }
 }
