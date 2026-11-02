@@ -129,7 +129,7 @@
   <data name="NavHome" xml:space="preserve"><value>Inicio</value><comment>не проверено</comment></data>
   <data name="NavTopics" xml:space="preserve"><value>Temas</value><comment>не проверено</comment></data>
   <data name="NavMenu" xml:space="preserve"><value>Menú</value><comment>не проверено</comment></data>
-  <data name="HomeTitle" xml:space="preserve"><value>Las leyes de Alemania: claras, en su idioma, con referencias exactas al texto oficial</value><comment>не проверено</comment></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Las leyes de Alemania: claras y en su idioma</value><comment>не проверено</comment></data>
   <data name="HomeLede" xml:space="preserve"><value>Describa su pregunta. Le mostramos las normas pertinentes del derecho federal.</value><comment>не проверено</comment></data>
   <data name="HomeQuestionLabel" xml:space="preserve"><value>Su pregunta</value><comment>не проверено</comment></data>
   <data name="HomePlaceholder" xml:space="preserve"><value>Describa la situación con sus propias palabras, en cualquier idioma</value><comment>не проверено</comment></data>
@@ -140,7 +140,7 @@
   <data name="HomeAllLaws" xml:space="preserve"><value>Todas las leyes ({0})</value><comment>не проверено</comment></data>
   <data name="TrustHeading" xml:space="preserve"><value>Por qué puede confiar en esto</value><comment>не проверено</comment></data>
   <data name="TrustSource" xml:space="preserve"><value>Los textos proceden de la fuente oficial gesetze-im-internet.de (a fecha de {0}).</value><comment>не проверено</comment></data>
-  <data name="TrustChecked" xml:space="preserve"><value>Un programa comprueba las referencias a normas: cada una lleva al texto vigente.</value><comment>не проверено</comment></data>
+  <data name="TrustChecked" xml:space="preserve"><value>Referencias exactas al texto oficial: un programa comprueba cada referencia a una norma.</value><comment>не проверено</comment></data>
   <data name="TrustInfo" xml:space="preserve"><value>Es información jurídica, no asesoramiento de un abogado (Rechtsberatung).</value><comment>не проверено</comment></data>
   <data name="FooterUpdated" xml:space="preserve"><value>Textos a fecha de {0}</value><comment>не проверено</comment></data>
   <data name="Topic_Housing_Title" xml:space="preserve"><value>Vivienda y alquiler</value><comment>не проверено</comment></data>

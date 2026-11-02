@@ -129,7 +129,7 @@
   <data name="NavHome" xml:space="preserve"><value>Início</value><comment>не проверено</comment></data>
   <data name="NavTopics" xml:space="preserve"><value>Temas</value><comment>не проверено</comment></data>
   <data name="NavMenu" xml:space="preserve"><value>Menu</value><comment>не проверено</comment></data>
-  <data name="HomeTitle" xml:space="preserve"><value>As leis da Alemanha – claras, na sua língua, com remissões exatas para o texto oficial</value><comment>не проверено</comment></data>
+  <data name="HomeTitle" xml:space="preserve"><value>As leis da Alemanha – claras e na sua língua</value><comment>не проверено</comment></data>
   <data name="HomeLede" xml:space="preserve"><value>Descreva a sua pergunta. Mostramos as normas pertinentes do direito federal.</value><comment>не проверено</comment></data>
   <data name="HomeQuestionLabel" xml:space="preserve"><value>A sua pergunta</value><comment>не проверено</comment></data>
   <data name="HomePlaceholder" xml:space="preserve"><value>Descreva a situação por palavras suas – em qualquer língua</value><comment>не проверено</comment></data>
@@ -140,7 +140,7 @@
   <data name="HomeAllLaws" xml:space="preserve"><value>Todas as leis ({0})</value><comment>не проверено</comment></data>
   <data name="TrustHeading" xml:space="preserve"><value>Porque pode confiar</value><comment>не проверено</comment></data>
   <data name="TrustSource" xml:space="preserve"><value>Os textos provêm da fonte oficial gesetze-im-internet.de (situação em {0}).</value><comment>не проверено</comment></data>
-  <data name="TrustChecked" xml:space="preserve"><value>Um programa verifica as remissões para normas: cada uma leva ao texto em vigor.</value><comment>не проверено</comment></data>
+  <data name="TrustChecked" xml:space="preserve"><value>Remissões exatas para o texto oficial: cada remissão para uma norma é verificada por um programa.</value><comment>не проверено</comment></data>
   <data name="TrustInfo" xml:space="preserve"><value>Isto é informação jurídica, não aconselhamento de um advogado (Rechtsberatung).</value><comment>не проверено</comment></data>
   <data name="FooterUpdated" xml:space="preserve"><value>Situação dos textos: {0}</value><comment>не проверено</comment></data>
   <data name="Topic_Housing_Title" xml:space="preserve"><value>Habitação e renda</value><comment>не проверено</comment></data>

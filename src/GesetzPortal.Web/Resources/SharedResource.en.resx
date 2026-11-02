@@ -127,7 +127,7 @@
   <data name="NavHome" xml:space="preserve"><value>Home</value></data>
   <data name="NavTopics" xml:space="preserve"><value>Topics</value></data>
   <data name="NavMenu" xml:space="preserve"><value>Menu</value></data>
-  <data name="HomeTitle" xml:space="preserve"><value>German law – clear, in your language, with exact references to the official text</value></data>
+  <data name="HomeTitle" xml:space="preserve"><value>German law – clear and in your language</value></data>
   <data name="HomeLede" xml:space="preserve"><value>Describe your question. We show the matching provisions of federal law.</value></data>
   <data name="HomeQuestionLabel" xml:space="preserve"><value>Your question</value></data>
   <data name="HomePlaceholder" xml:space="preserve"><value>Describe the situation in your own words – in any language</value></data>
@@ -138,7 +138,7 @@
   <data name="HomeAllLaws" xml:space="preserve"><value>All laws ({0})</value></data>
   <data name="TrustHeading" xml:space="preserve"><value>Why you can rely on this</value></data>
   <data name="TrustSource" xml:space="preserve"><value>The texts come from the official source gesetze-im-internet.de (as of {0}).</value></data>
-  <data name="TrustChecked" xml:space="preserve"><value>References to provisions are checked by a program: every reference leads to the text in force.</value></data>
+  <data name="TrustChecked" xml:space="preserve"><value>Exact references to the official text: every reference to a provision is checked by a program.</value></data>
   <data name="TrustInfo" xml:space="preserve"><value>This is legal information, not legal advice from a lawyer (Rechtsberatung).</value></data>
   <data name="FooterUpdated" xml:space="preserve"><value>Texts as of {0}</value></data>
   <data name="Topic_Housing_Title" xml:space="preserve"><value>Housing and rent</value></data>

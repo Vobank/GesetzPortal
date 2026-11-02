@@ -129,7 +129,7 @@
   <data name="NavHome" xml:space="preserve"><value>Strona główna</value><comment>не проверено</comment></data>
   <data name="NavTopics" xml:space="preserve"><value>Tematy</value><comment>не проверено</comment></data>
   <data name="NavMenu" xml:space="preserve"><value>Menu</value><comment>не проверено</comment></data>
-  <data name="HomeTitle" xml:space="preserve"><value>Prawo niemieckie – zrozumiale, w Twoim języku, z dokładnymi odesłaniami do tekstu urzędowego</value><comment>не проверено</comment></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Prawo niemieckie – zrozumiale i w Twoim języku</value><comment>не проверено</comment></data>
   <data name="HomeLede" xml:space="preserve"><value>Opisz swoje pytanie. Pokażemy pasujące przepisy prawa federalnego.</value><comment>не проверено</comment></data>
   <data name="HomeQuestionLabel" xml:space="preserve"><value>Twoje pytanie</value><comment>не проверено</comment></data>
   <data name="HomePlaceholder" xml:space="preserve"><value>Opisz sytuację własnymi słowami – w dowolnym języku</value><comment>не проверено</comment></data>
@@ -140,7 +140,7 @@
   <data name="HomeAllLaws" xml:space="preserve"><value>Wszystkie ustawy ({0})</value><comment>не проверено</comment></data>
   <data name="TrustHeading" xml:space="preserve"><value>Dlaczego można temu ufać</value><comment>не проверено</comment></data>
   <data name="TrustSource" xml:space="preserve"><value>Teksty pochodzą z urzędowego źródła gesetze-im-internet.de (stan na {0}).</value><comment>не проверено</comment></data>
-  <data name="TrustChecked" xml:space="preserve"><value>Odesłania do przepisów sprawdza program: każde prowadzi do obowiązującego tekstu.</value><comment>не проверено</comment></data>
+  <data name="TrustChecked" xml:space="preserve"><value>Dokładne odesłania do tekstu urzędowego: każde odesłanie do przepisu sprawdza program.</value><comment>не проверено</comment></data>
   <data name="TrustInfo" xml:space="preserve"><value>To informacja prawna, a nie porada adwokata (Rechtsberatung).</value><comment>не проверено</comment></data>
   <data name="FooterUpdated" xml:space="preserve"><value>Stan tekstów: {0}</value><comment>не проверено</comment></data>
   <data name="Topic_Housing_Title" xml:space="preserve"><value>Mieszkanie i najem</value><comment>не проверено</comment></data>

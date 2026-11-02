@@ -4,17 +4,17 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="SkipToContent" xml:space="preserve"><value>Перейти к тексту</value></data>
+  <data name="SkipToContent" xml:space="preserve"><value>Перейти к тексту</value></data>
   <data name="NavLaws" xml:space="preserve"><value>Законы</value></data>
-  <data name="SiteTagline" xml:space="preserve"><value>Федеральное право Германии в официальной редакции</value></data>
-  <data name="LawsHeading" xml:space="preserve"><value>Законы и постановления</value></data>
-  <data name="LawsIntro" xml:space="preserve"><value>Федеральное право Германии в официальной редакции с gesetze-im-internet.de. Тексты законов приведены на немецком: юридическую силу имеет только он.</value></data>
+  <data name="SiteTagline" xml:space="preserve"><value>Федеральное право Германии в официальной редакции</value></data>
+  <data name="LawsHeading" xml:space="preserve"><value>Законы и постановления</value></data>
+  <data name="LawsIntro" xml:space="preserve"><value>Федеральное право Германии в официальной редакции с gesetze-im-internet.de. Тексты законов приведены на немецком: юридическую силу имеет только он.</value></data>
   <data name="AreaFilter" xml:space="preserve"><value>Отрасли права</value></data>
   <data name="AllAreas" xml:space="preserve"><value>Все отрасли</value></data>
   <data name="Area_Unclassified" xml:space="preserve"><value>Прочее</value></data>
   <data name="Area_Constitutional" xml:space="preserve"><value>Конституционное право</value></data>
   <data name="Area_Civil" xml:space="preserve"><value>Гражданское право</value></data>
-  <data name="Area_Commercial" xml:space="preserve"><value>Торговое и корпоративное право</value></data>
+  <data name="Area_Commercial" xml:space="preserve"><value>Торговое и корпоративное право</value></data>
   <data name="Area_Labour" xml:space="preserve"><value>Трудовое право</value></data>
   <data name="Area_Criminal" xml:space="preserve"><value>Уголовное право</value></data>
   <data name="Area_Administrative" xml:space="preserve"><value>Административное право</value></data>
@@ -24,42 +24,42 @@
   <data name="Area_Procedure" xml:space="preserve"><value>Процессуальное право</value></data>
   <data name="Contents" xml:space="preserve"><value>Содержание</value></data>
   <data name="ProvisionCount" xml:space="preserve"><value>Норм: {0}</value></data>
-  <data name="LawMeta" xml:space="preserve"><value>О законе</value></data>
+  <data name="LawMeta" xml:space="preserve"><value>О законе</value></data>
   <data name="EnactedOn" xml:space="preserve"><value>Дата подписания</value></data>
   <data name="Publication" xml:space="preserve"><value>Опубликован</value></data>
   <data name="Status" xml:space="preserve"><value>Изменения</value></data>
-  <data name="RetrievedOn" xml:space="preserve"><value>Загружено на сайт</value></data>
+  <data name="RetrievedOn" xml:space="preserve"><value>Загружено на сайт</value></data>
   <data name="Repealed" xml:space="preserve"><value>утратила силу</value></data>
   <data name="Previous" xml:space="preserve"><value>Предыдущая норма</value></data>
   <data name="Next" xml:space="preserve"><value>Следующая норма</value></data>
   <data name="ToContents" xml:space="preserve"><value>Содержание</value></data>
-  <data name="IncomingHeading" xml:space="preserve"><value>Нормы, которые ссылаются на эту</value></data>
-  <data name="IncomingMore" xml:space="preserve"><value>и ещё норм: {0}</value></data>
+  <data name="IncomingHeading" xml:space="preserve"><value>Нормы, которые ссылаются на эту</value></data>
+  <data name="IncomingMore" xml:space="preserve"><value>и ещё норм: {0}</value></data>
   <data name="Subsection" xml:space="preserve"><value>абз.</value></data>
-  <data name="GermanTextNote" xml:space="preserve"><value>Текст закона приведён на языке оригинала — немецком.</value></data>
+  <data name="GermanTextNote" xml:space="preserve"><value>Текст закона приведён на языке оригинала — немецком.</value></data>
   <data name="Language" xml:space="preserve"><value>Язык</value></data>
-  <data name="SuggestLanguage" xml:space="preserve"><value>Эта страница есть и на русском</value></data>
-  <data name="Disclaimer" xml:space="preserve"><value>Правовая информация, а не юридическая консультация. Юридическую силу имеет только официальный немецкий текст.</value></data>
+  <data name="SuggestLanguage" xml:space="preserve"><value>Эта страница есть и на русском</value></data>
+  <data name="Disclaimer" xml:space="preserve"><value>Правовая информация, а не юридическая консультация. Юридическую силу имеет только официальный немецкий текст.</value></data>
   <data name="SourceNote" xml:space="preserve"><value>Источник текстов законов: gesetze-im-internet.de</value></data>
-  <data name="NotFoundTitle" xml:space="preserve"><value>Страница не найдена</value></data>
-  <data name="NotFoundText" xml:space="preserve"><value>Такой страницы нет. Возможно, в адресе ошибка.</value></data>
-  <data name="BackToLaws" xml:space="preserve"><value>Ко всем законам</value></data>
+  <data name="NotFoundTitle" xml:space="preserve"><value>Страница не найдена</value></data>
+  <data name="NotFoundText" xml:space="preserve"><value>Такой страницы нет. Возможно, в адресе ошибка.</value></data>
+  <data name="BackToLaws" xml:space="preserve"><value>Ко всем законам</value></data>
   <data name="Breadcrumb" xml:space="preserve"><value>Навигация</value></data>
-  <data name="SearchPlaceholder" xml:space="preserve"><value>Поиск по законам</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Поиск по законам</value></data>
   <data name="SearchButton" xml:space="preserve"><value>Найти</value></data>
   <data name="SearchHeading" xml:space="preserve"><value>Поиск</value></data>
-  <data name="SearchResultsFor" xml:space="preserve"><value>Результаты по запросу «{0}»</value></data>
-  <data name="SearchNoResults" xml:space="preserve"><value>Подходящих норм не найдено.</value></data>
-  <data name="SearchHint" xml:space="preserve"><value>Мы ищем по словам в текстах законов и по смыслу вопроса — на любом языке и по всем федеральным законам и постановлениям.</value></data>
-  <data name="SearchMeaningOff" xml:space="preserve"><value>Поиск по смыслу сейчас недоступен — показаны результаты только по словам в тексте законов.</value></data>
+  <data name="SearchResultsFor" xml:space="preserve"><value>Результаты по запросу «{0}»</value></data>
+  <data name="SearchNoResults" xml:space="preserve"><value>Подходящих норм не найдено.</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Мы ищем по словам в текстах законов и по смыслу вопроса — на любом языке и по всем федеральным законам и постановлениям.</value></data>
+  <data name="SearchMeaningOff" xml:space="preserve"><value>Поиск по смыслу сейчас недоступен — показаны результаты только по словам в тексте законов.</value></data>
   <data name="NormStatus" xml:space="preserve"><value>Редакция закона</value></data>
-  <data name="LastChecked" xml:space="preserve"><value>Последняя сверка с gesetze-im-internet.de</value></data>
-  <data name="StatusNote" xml:space="preserve"><value>Дата показывает, когда мы последний раз сверяли текст с официальным источником, — а не с какого момента действует норма.</value></data>
+  <data name="LastChecked" xml:space="preserve"><value>Последняя сверка с gesetze-im-internet.de</value></data>
+  <data name="StatusNote" xml:space="preserve"><value>Дата показывает, когда мы последний раз сверяли текст с официальным источником, — а не с какого момента действует норма.</value></data>
   <data name="CloseHint" xml:space="preserve"><value>Закрыть</value></data>
-  <data name="SearchSynonym" xml:space="preserve"><value>«{0}» в законе называется: {1}.</value></data>
-  <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Подсказка из словаря сайта, ещё не проверена юристом.</value></data>
-  <data name="SearchFromDictionary" xml:space="preserve"><value>из словаря</value></data>
-  <data name="SearchAlsoSearched" xml:space="preserve"><value>Искали также по словам:</value></data>
+  <data name="SearchSynonym" xml:space="preserve"><value>«{0}» в законе называется: {1}.</value></data>
+  <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Подсказка из словаря сайта, ещё не проверена юристом.</value></data>
+  <data name="SearchFromDictionary" xml:space="preserve"><value>из словаря</value></data>
+  <data name="SearchAlsoSearched" xml:space="preserve"><value>Искали также по словам:</value></data>
   <data name="LawFinderLabel" xml:space="preserve"><value>Найти закон — название или сокращение</value></data>
   <data name="LawFinderButton" xml:space="preserve"><value>Найти</value></data>
   <data name="MainLaws" xml:space="preserve"><value>Главные законы</value></data>
@@ -68,121 +68,121 @@
   <data name="Kind_Law" xml:space="preserve"><value>Законы</value></data>
   <data name="Kind_Ordinance" xml:space="preserve"><value>Постановления</value></data>
   <data name="Kind_Other" xml:space="preserve"><value>Прочие</value></data>
-  <data name="Alphabet" xml:space="preserve"><value>По сокращению</value></data>
+  <data name="Alphabet" xml:space="preserve"><value>По сокращению</value></data>
   <data name="LawsFound" xml:space="preserve"><value>Актов: {0}</value></data>
-  <data name="LawsFoundFor" xml:space="preserve"><value>Найдено по запросу «{1}»: {0}</value></data>
-  <data name="LawsNone" xml:space="preserve"><value>Ничего не найдено.</value></data>
+  <data name="LawsFoundFor" xml:space="preserve"><value>Найдено по запросу «{1}»: {0}</value></data>
+  <data name="LawsNone" xml:space="preserve"><value>Ничего не найдено.</value></data>
   <data name="Pages" xml:space="preserve"><value>Страницы</value></data>
   <data name="PreviousPage" xml:space="preserve"><value>Назад</value></data>
   <data name="NextPage" xml:space="preserve"><value>Дальше</value></data>
-  <data name="PageOf" xml:space="preserve"><value>Страница {0} из {1}</value></data>
-  <data name="SearchLawsByName" xml:space="preserve"><value>Законы с подходящим названием:</value></data>
-  <data name="SearchLawsByNameAll" xml:space="preserve"><value>все совпадения в списке законов: {0}</value></data>
+  <data name="PageOf" xml:space="preserve"><value>Страница {0} из {1}</value></data>
+  <data name="SearchLawsByName" xml:space="preserve"><value>Законы с подходящим названием:</value></data>
+  <data name="SearchLawsByNameAll" xml:space="preserve"><value>все совпадения в списке законов: {0}</value></data>
   <data name="Area_Finance" xml:space="preserve"><value>Банки, рынок капитала, страхование</value></data>
-  <data name="Area_Economy" xml:space="preserve"><value>Экономика и энергетика</value></data>
+  <data name="Area_Economy" xml:space="preserve"><value>Экономика и энергетика</value></data>
   <data name="Area_Transport" xml:space="preserve"><value>Транспорт</value></data>
-  <data name="Area_Environment" xml:space="preserve"><value>Экология и сельское хозяйство</value></data>
+  <data name="Area_Environment" xml:space="preserve"><value>Экология и сельское хозяйство</value></data>
   <data name="Area_Health" xml:space="preserve"><value>Здравоохранение</value></data>
-  <data name="Area_Education" xml:space="preserve"><value>Образование, наука и культура</value></data>
+  <data name="Area_Education" xml:space="preserve"><value>Образование, наука и культура</value></data>
   <data name="Area_Defence" xml:space="preserve"><value>Оборона</value></data>
-  <data name="AreasUnreviewed" xml:space="preserve"><value>Отрасли права в основном расставлены автоматически и ещё не проверены.</value></data>
+  <data name="AreasUnreviewed" xml:space="preserve"><value>Отрасли права в основном расставлены автоматически и ещё не проверены.</value></data>
   <data name="AreaLabel" xml:space="preserve"><value>Отрасль права</value></data>
-  <data name="AreaAuto" xml:space="preserve"><value>расставлено автоматически, не проверено</value></data>
-  <data name="OrdinancesHeading" xml:space="preserve"><value>Постановления, изданные на основании этого закона</value></data>
+  <data name="AreaAuto" xml:space="preserve"><value>расставлено автоматически, не проверено</value></data>
+  <data name="OrdinancesHeading" xml:space="preserve"><value>Постановления, изданные на основании этого закона</value></data>
   <data name="SearchMainLaws" xml:space="preserve"><value>Главные законы</value></data>
-  <data name="SearchOtherLaws" xml:space="preserve"><value>Другие законы и постановления</value></data>
+  <data name="SearchOtherLaws" xml:space="preserve"><value>Другие законы и постановления</value></data>
   <data name="NavQuestion" xml:space="preserve"><value>Задать вопрос</value></data>
-  <data name="QuestionHeading" xml:space="preserve"><value>Вопрос о федеральном праве</value></data>
-  <data name="QuestionIntro" xml:space="preserve"><value>Ответ строится только на основных законах (например, BGB, StGB, SGB II, AufenthG) и к каждому утверждению указывает норму. Спрашивать можно на любом языке.</value></data>
+  <data name="QuestionHeading" xml:space="preserve"><value>Вопрос о федеральном праве</value></data>
+  <data name="QuestionIntro" xml:space="preserve"><value>Ответ строится только на основных законах (например, BGB, StGB, SGB II, AufenthG) и к каждому утверждению указывает норму. Спрашивать можно на любом языке.</value></data>
   <data name="QuestionLabel" xml:space="preserve"><value>Ваш вопрос</value></data>
   <data name="QuestionButton" xml:space="preserve"><value>Получить ответ</value></data>
   <data name="QuestionWorking" xml:space="preserve"><value>Ответ готовится …</value></data>
-  <data name="AnswerUnderstood" xml:space="preserve"><value>Как понят вопрос</value></data>
+  <data name="AnswerUnderstood" xml:space="preserve"><value>Как понят вопрос</value></data>
   <data name="AnswerResult" xml:space="preserve"><value>Вывод</value></data>
   <data name="AnswerFrist" xml:space="preserve"><value>Срок</value></data>
   <data name="AnswerReasoning" xml:space="preserve"><value>Обоснование</value></data>
   <data name="AnswerNorms" xml:space="preserve"><value>Нормы</value></data>
   <data name="AnswerMoreNorms" xml:space="preserve"><value>Другие использованные нормы</value></data>
-  <data name="AnswerToNorm" xml:space="preserve"><value>к норме</value></data>
-  <data name="AnswerUnchecked" xml:space="preserve"><value>не проверено</value></data>
-  <data name="AnswerNoBasis" xml:space="preserve"><value>В законах, с которыми работает сервис, ответа на этот вопрос нет.</value></data>
-  <data name="AnswerHints" xml:space="preserve"><value>Возможно, это регулирует другой закон. Сервис с ним пока не работает, но текст можно прочитать здесь:</value></data>
-  <data name="AnswerHintsNote" xml:space="preserve"><value>Это результат поиска, а не ответ на ваш вопрос.</value></data>
-  <data name="AnswerSearchAll" xml:space="preserve"><value>Искать во всём федеральном праве</value></data>
-  <data name="AnswerOffTopic" xml:space="preserve"><value>Сервис отвечает только на вопросы о федеральном праве Германии.</value></data>
-  <data name="AnswerUnreliable" xml:space="preserve"><value>Надёжный ответ подготовить не удалось. По вашему вопросу найдены эти нормы:</value></data>
+  <data name="AnswerToNorm" xml:space="preserve"><value>к норме</value></data>
+  <data name="AnswerUnchecked" xml:space="preserve"><value>не проверено</value></data>
+  <data name="AnswerNoBasis" xml:space="preserve"><value>В законах, с которыми работает сервис, ответа на этот вопрос нет.</value></data>
+  <data name="AnswerHints" xml:space="preserve"><value>Возможно, это регулирует другой закон. Сервис с ним пока не работает, но текст можно прочитать здесь:</value></data>
+  <data name="AnswerHintsNote" xml:space="preserve"><value>Это результат поиска, а не ответ на ваш вопрос.</value></data>
+  <data name="AnswerSearchAll" xml:space="preserve"><value>Искать во всём федеральном праве</value></data>
+  <data name="AnswerOffTopic" xml:space="preserve"><value>Сервис отвечает только на вопросы о федеральном праве Германии.</value></data>
+  <data name="AnswerUnreliable" xml:space="preserve"><value>Надёжный ответ подготовить не удалось. По вашему вопросу найдены эти нормы:</value></data>
   <data name="AnswerUnavailable" xml:space="preserve"><value>Сервис сейчас недоступен. Попробуйте позже или воспользуйтесь поиском.</value></data>
-  <data name="AnswerRateLimited" xml:space="preserve"><value>Слишком много вопросов за короткое время. Попробуйте через несколько минут.</value></data>
-  <data name="AnswerDisclaimer" xml:space="preserve"><value>Этот ответ создан автоматически языковой моделью ИИ — только на основе показанных норм. Это правовая информация, а не юридическая консультация, и в ней возможны ошибки. Юридическую силу имеет только официальный немецкий текст.</value></data>
+  <data name="AnswerRateLimited" xml:space="preserve"><value>Слишком много вопросов за короткое время. Попробуйте через несколько минут.</value></data>
+  <data name="AnswerDisclaimer" xml:space="preserve"><value>Этот ответ создан автоматически языковой моделью ИИ — только на основе показанных норм. Это правовая информация, а не юридическая консультация, и в ней возможны ошибки. Юридическую силу имеет только официальный немецкий текст.</value></data>
   <data name="HelpHeading" xml:space="preserve"><value>Где получить помощь</value></data>
-  <data name="Help_General" xml:space="preserve"><value>Личную юридическую консультацию даёт адвокат (Rechtsanwalt). При низком доходе можно получить помощь на консультацию (Beratungshilfe) — направление выдаёт участковый суд (Amtsgericht) по месту жительства.</value></data>
-  <data name="Help_Civil" xml:space="preserve"><value>По вопросам аренды консультируют союзы квартиросъёмщиков (Mieterverein), по договорам и покупкам — центры защиты прав потребителей (Verbraucherzentrale).</value></data>
-  <data name="Help_Labour" xml:space="preserve"><value>Члены профсоюза получают юридическую консультацию в своём профсоюзе, остальные — у адвоката по трудовому праву (Fachanwalt für Arbeitsrecht). Иск можно подать и через приёмную трудового суда (Rechtsantragstelle).</value></data>
-  <data name="Help_Social" xml:space="preserve"><value>По Bürgergeld, пенсиям и другим пособиям консультируют социальные союзы (например, VdK, SoVD), консультации для безработных и адвокаты по социальному праву. Срок для возражения (Widerspruch) короткий.</value></data>
-  <data name="Help_Migration" xml:space="preserve"><value>Бесплатно консультируют миграционная служба для взрослых (MBE), молодёжные миграционные службы (Jugendmigrationsdienste) и консультации для беженцев.</value></data>
-  <data name="Help_Tax" xml:space="preserve"><value>С налоговой декларацией помогают объединения помощи по подоходному налогу (Lohnsteuerhilfeverein, для работников) и налоговые консультанты.</value></data>
-  <data name="Help_Criminal" xml:space="preserve"><value>Обвиняемому стоит обратиться к защитнику; в некоторых случаях суд назначает защитника сам (Pflichtverteidigung). Жертвам преступлений помогают службы поддержки потерпевших.</value></data>
-  <data name="Help_Transport" xml:space="preserve"><value>По штрафам консультируют адвокаты по транспортному праву; автоклубы часто дают своим членам первичную консультацию.</value></data>
+  <data name="Help_General" xml:space="preserve"><value>Личную юридическую консультацию даёт адвокат (Rechtsanwalt). При низком доходе можно получить помощь на консультацию (Beratungshilfe) — направление выдаёт участковый суд (Amtsgericht) по месту жительства.</value></data>
+  <data name="Help_Civil" xml:space="preserve"><value>По вопросам аренды консультируют союзы квартиросъёмщиков (Mieterverein), по договорам и покупкам — центры защиты прав потребителей (Verbraucherzentrale).</value></data>
+  <data name="Help_Labour" xml:space="preserve"><value>Члены профсоюза получают юридическую консультацию в своём профсоюзе, остальные — у адвоката по трудовому праву (Fachanwalt für Arbeitsrecht). Иск можно подать и через приёмную трудового суда (Rechtsantragstelle).</value></data>
+  <data name="Help_Social" xml:space="preserve"><value>По Bürgergeld, пенсиям и другим пособиям консультируют социальные союзы (например, VdK, SoVD), консультации для безработных и адвокаты по социальному праву. Срок для возражения (Widerspruch) короткий.</value></data>
+  <data name="Help_Migration" xml:space="preserve"><value>Бесплатно консультируют миграционная служба для взрослых (MBE), молодёжные миграционные службы (Jugendmigrationsdienste) и консультации для беженцев.</value></data>
+  <data name="Help_Tax" xml:space="preserve"><value>С налоговой декларацией помогают объединения помощи по подоходному налогу (Lohnsteuerhilfeverein, для работников) и налоговые консультанты.</value></data>
+  <data name="Help_Criminal" xml:space="preserve"><value>Обвиняемому стоит обратиться к защитнику; в некоторых случаях суд назначает защитника сам (Pflichtverteidigung). Жертвам преступлений помогают службы поддержки потерпевших.</value></data>
+  <data name="Help_Transport" xml:space="preserve"><value>По штрафам консультируют адвокаты по транспортному праву; автоклубы часто дают своим членам первичную консультацию.</value></data>
   <data name="NavMain" xml:space="preserve"><value>Основное меню</value></data>
   <data name="NavHome" xml:space="preserve"><value>Главная</value></data>
   <data name="NavTopics" xml:space="preserve"><value>Темы</value></data>
   <data name="NavMenu" xml:space="preserve"><value>Меню</value></data>
-  <data name="HomeTitle" xml:space="preserve"><value>Законы Германии — понятно, на вашем языке, с точными ссылками на официальный текст</value></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Законы Германии — понятно и на вашем языке</value></data>
   <data name="HomeLede" xml:space="preserve"><value>Опишите свой вопрос. Мы покажем подходящие нормы федерального права.</value></data>
   <data name="HomeQuestionLabel" xml:space="preserve"><value>Ваш вопрос</value></data>
-  <data name="HomePlaceholder" xml:space="preserve"><value>Опишите ситуацию своими словами — на любом языке</value></data>
+  <data name="HomePlaceholder" xml:space="preserve"><value>Опишите ситуацию своими словами — на любом языке</value></data>
   <data name="HomeButton" xml:space="preserve"><value>Найти нормы</value></data>
   <data name="HomeHow" xml:space="preserve"><value>Сначала покажем подходящие нормы.</value></data>
   <data name="HomeExamples" xml:space="preserve"><value>Например:</value></data>
   <data name="HomeAllMainLaws" xml:space="preserve"><value>Все основные законы</value></data>
   <data name="HomeAllLaws" xml:space="preserve"><value>Все законы ({0})</value></data>
   <data name="TrustHeading" xml:space="preserve"><value>Почему этому можно доверять</value></data>
-  <data name="TrustSource" xml:space="preserve"><value>Тексты — с официального источника gesetze-im-internet.de, состояние на {0}.</value></data>
-  <data name="TrustChecked" xml:space="preserve"><value>Ссылки на нормы проверяет программа: каждая ведёт на действующий текст.</value></data>
-  <data name="TrustInfo" xml:space="preserve"><value>Это правовая информация, а не консультация адвоката (Rechtsberatung).</value></data>
+  <data name="TrustSource" xml:space="preserve"><value>Тексты — с официального источника gesetze-im-internet.de, состояние на {0}.</value></data>
+  <data name="TrustChecked" xml:space="preserve"><value>Точные ссылки на официальный текст: каждую ссылку на норму проверяет программа.</value></data>
+  <data name="TrustInfo" xml:space="preserve"><value>Это правовая информация, а не консультация адвоката (Rechtsberatung).</value></data>
   <data name="FooterUpdated" xml:space="preserve"><value>Состояние текстов: {0}</value></data>
-  <data name="Topic_Housing_Title" xml:space="preserve"><value>Жильё и аренда</value></data>
+  <data name="Topic_Housing_Title" xml:space="preserve"><value>Жильё и аренда</value></data>
   <data name="Topic_Housing_Q1" xml:space="preserve"><value>Арендодатель поднял плату — это законно?</value></data>
   <data name="Topic_Housing_Q2" xml:space="preserve"><value>Хозяин хочет меня выселить, чтобы жить самому</value></data>
-  <data name="Topic_Housing_Q3" xml:space="preserve"><value>Когда мне вернут залог за квартиру?</value></data>
+  <data name="Topic_Housing_Q3" xml:space="preserve"><value>Когда мне вернут залог за квартиру?</value></data>
   <data name="Topic_Work_Title" xml:space="preserve"><value>Работа</value></data>
-  <data name="Topic_Work_Q1" xml:space="preserve"><value>Меня уволили без причины — что делать?</value></data>
+  <data name="Topic_Work_Q1" xml:space="preserve"><value>Меня уволили без причины — что делать?</value></data>
   <data name="Topic_Work_Q2" xml:space="preserve"><value>Сколько дней отпуска мне положено?</value></data>
-  <data name="Topic_Work_Q3" xml:space="preserve"><value>Можно ли перейти с неполного дня на полный?</value></data>
-  <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter и пособия</value></data>
+  <data name="Topic_Work_Q3" xml:space="preserve"><value>Можно ли перейти с неполного дня на полный?</value></data>
+  <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter и пособия</value></data>
   <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Кто может получать Bürgergeld?</value></data>
-  <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Оплатит ли Jobcenter мою квартиру?</value></data>
+  <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Оплатит ли Jobcenter мою квартиру?</value></data>
   <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Jobcenter урезал пособие — можно обжаловать?</value></data>
-  <data name="Topic_Residence_Title" xml:space="preserve"><value>Вид на жительство и гражданство</value></data>
-  <data name="Topic_Residence_Q1" xml:space="preserve"><value>Как продлить вид на жительство?</value></data>
+  <data name="Topic_Residence_Title" xml:space="preserve"><value>Вид на жительство и гражданство</value></data>
+  <data name="Topic_Residence_Q1" xml:space="preserve"><value>Как продлить вид на жительство?</value></data>
   <data name="Topic_Residence_Q2" xml:space="preserve"><value>Когда можно получить немецкое гражданство?</value></data>
-  <data name="Topic_Residence_Q3" xml:space="preserve"><value>Можно ли работать с моим видом на жительство?</value></data>
+  <data name="Topic_Residence_Q3" xml:space="preserve"><value>Можно ли работать с моим видом на жительство?</value></data>
   <data name="Topic_Asylum_Title" xml:space="preserve"><value>Убежище</value></data>
-  <data name="Topic_Asylum_Q1" xml:space="preserve"><value>Как проходит процедура убежища?</value></data>
+  <data name="Topic_Asylum_Q1" xml:space="preserve"><value>Как проходит процедура убежища?</value></data>
   <data name="Topic_Asylum_Q2" xml:space="preserve"><value>Какие пособия положены просителям убежища?</value></data>
-  <data name="Topic_Asylum_Q3" xml:space="preserve"><value>В убежище отказали — что теперь?</value></data>
-  <data name="Topic_Letter_Title" xml:space="preserve"><value>«Мне пришло письмо от ведомства»</value></data>
-  <data name="Topic_Letter_Q1" xml:space="preserve"><value>Пришёл Bescheid — сколько времени на обжалование?</value></data>
-  <data name="Topic_Letter_Q2" xml:space="preserve"><value>Как подать возражение (Widerspruch)?</value></data>
-  <data name="Topic_Letter_Q3" xml:space="preserve"><value>Не понимаю письмо от ведомства — что делать?</value></data>
+  <data name="Topic_Asylum_Q3" xml:space="preserve"><value>В убежище отказали — что теперь?</value></data>
+  <data name="Topic_Letter_Title" xml:space="preserve"><value>«Мне пришло письмо от ведомства»</value></data>
+  <data name="Topic_Letter_Q1" xml:space="preserve"><value>Пришёл Bescheid — сколько времени на обжалование?</value></data>
+  <data name="Topic_Letter_Q2" xml:space="preserve"><value>Как подать возражение (Widerspruch)?</value></data>
+  <data name="Topic_Letter_Q3" xml:space="preserve"><value>Не понимаю письмо от ведомства — что делать?</value></data>
   <data name="Topic_Fines_Title" xml:space="preserve"><value>Штрафы, полиция, суд</value></data>
-  <data name="Topic_Fines_Q1" xml:space="preserve"><value>Меня сфотографировали за превышение скорости — что теперь?</value></data>
-  <data name="Topic_Fines_Q2" xml:space="preserve"><value>Обязан ли я идти в полицию как свидетель?</value></data>
-  <data name="Topic_Fines_Q3" xml:space="preserve"><value>Что грозит за проезд без билета?</value></data>
-  <data name="Topic_Tax_Title" xml:space="preserve"><value>Налоги и Kindergeld</value></data>
+  <data name="Topic_Fines_Q1" xml:space="preserve"><value>Меня сфотографировали за превышение скорости — что теперь?</value></data>
+  <data name="Topic_Fines_Q2" xml:space="preserve"><value>Обязан ли я идти в полицию как свидетель?</value></data>
+  <data name="Topic_Fines_Q3" xml:space="preserve"><value>Что грозит за проезд без билета?</value></data>
+  <data name="Topic_Tax_Title" xml:space="preserve"><value>Налоги и Kindergeld</value></data>
   <data name="Topic_Tax_Q1" xml:space="preserve"><value>Кто получает Kindergeld?</value></data>
-  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Нужно ли платить налог с аренды квартиры?</value></data>
-  <data name="Topic_Tax_Q3" xml:space="preserve"><value>Обязан ли я подавать налоговую декларацию?</value></data>
+  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Нужно ли платить налог с аренды квартиры?</value></data>
+  <data name="Topic_Tax_Q3" xml:space="preserve"><value>Обязан ли я подавать налоговую декларацию?</value></data>
   <data name="LawName_bgb" xml:space="preserve"><value>Гражданский кодекс</value></data>
   <data name="LawName_stgb" xml:space="preserve"><value>Уголовный кодекс</value></data>
   <data name="LawName_gg" xml:space="preserve"><value>Основной закон (конституция)</value></data>
   <data name="LawName_sgb_ii" xml:space="preserve"><value>Социальный кодекс, книга II — Bürgergeld</value></data>
-  <data name="LawName_aufenthg" xml:space="preserve"><value>Закон о пребывании иностранцев</value></data>
-  <data name="LawName_kschg" xml:space="preserve"><value>Закон о защите от увольнения</value></data>
+  <data name="LawName_aufenthg" xml:space="preserve"><value>Закон о пребывании иностранцев</value></data>
+  <data name="LawName_kschg" xml:space="preserve"><value>Закон о защите от увольнения</value></data>
   <data name="LawName_zpo" xml:space="preserve"><value>Гражданский процессуальный кодекс</value></data>
-  <data name="LawName_estg" xml:space="preserve"><value>Закон о подоходном налоге</value></data>
-  <data name="LawName_asylg" xml:space="preserve"><value>Закон об убежище</value></data>
+  <data name="LawName_estg" xml:space="preserve"><value>Закон о подоходном налоге</value></data>
+  <data name="LawName_asylg" xml:space="preserve"><value>Закон об убежище</value></data>
   <data name="LawName_stvo" xml:space="preserve"><value>Правила дорожного движения</value></data>
-  <data name="LawName_vwvfg" xml:space="preserve"><value>Закон об административной процедуре</value></data>
+  <data name="LawName_vwvfg" xml:space="preserve"><value>Закон об административной процедуре</value></data>
   <data name="LawName_sgb_xii" xml:space="preserve"><value>Социальный кодекс, книга XII — социальная помощь</value></data>
 </root>

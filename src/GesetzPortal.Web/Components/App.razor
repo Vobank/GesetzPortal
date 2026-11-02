@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="@Language.Code" dir="@(Language.IsRightToLeft ? "rtl" : "ltr")" data-accent="@Accent">
+<html lang="@Language.Code" dir="@(Language.IsRightToLeft ? "rtl" : "ltr")">
 
 <head>
     <meta charset="utf-8" />
@@ -25,26 +25,4 @@
 @code {
     // Язык уже выставлен по адресу (PathCultureProvider); у страниц ошибок — немецкий
     private static Language Language => SiteLanguage.Current;
-
-    [CascadingParameter] private HttpContext? HttpContext { get; set; }
-    [Inject] private IConfiguration Configuration { get; set; } = default!;
-    [Inject] private IWebHostEnvironment Environment { get; set; } = default!;
-
-    /// <summary>
-    /// ВРЕМЕННО (D12): акцентный цвет до выбора владельцем — настройка Design:Accent (petrol | bordeaux);
-    /// в разработке — ещё ?akzent=… (cookie). После выбора — убрать, цвет останется в app.css.
-    /// </summary>
-    private string Accent
-    {
-        get
-        {
-            if (Environment.IsDevelopment() && HttpContext is { } context)
-            {
-                if (context.Items["gp-akzent"] is string chosen) return chosen;
-                var cookie = context.Request.Cookies["gp-akzent"];
-                if (cookie is "petrol" or "bordeaux") return cookie;
-            }
-            return Configuration["Design:Accent"] is "bordeaux" ? "bordeaux" : "petrol";
-        }
-    }
 }

@@ -82,22 +82,6 @@ app.UseAntiforgery();
 
 app.MapStaticAssets();
 
-// ВРЕМЕННО (D12, до выбора цвета владельцем): в разработке акцент можно сменить адресом ?akzent=petrol|bordeaux —
-// выбор запоминается в cookie на время сеанса. После выбора цвета убрать вместе с настройкой Design:Accent.
-if (app.Environment.IsDevelopment())
-{
-    app.Use(async (context, next) =>
-    {
-        var accent = context.Request.Query["akzent"].ToString();
-        if (accent is "petrol" or "bordeaux")
-        {
-            context.Response.Cookies.Append("gp-akzent", accent, new CookieOptions { HttpOnly = true, SameSite = SameSiteMode.Lax });
-            context.Items["gp-akzent"] = accent;
-        }
-        await next();
-    });
-}
-
 // Корень сайта (главная): язык, выбранный посетителем раньше; иначе язык браузера (Accept-Language); иначе немецкий
 app.MapGet("/", (HttpContext context) =>
 {

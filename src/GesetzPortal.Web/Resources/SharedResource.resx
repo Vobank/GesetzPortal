@@ -127,7 +127,7 @@
   <data name="NavHome" xml:space="preserve"><value>Startseite</value></data>
   <data name="NavTopics" xml:space="preserve"><value>Themen</value></data>
   <data name="NavMenu" xml:space="preserve"><value>Menü</value></data>
-  <data name="HomeTitle" xml:space="preserve"><value>Deutsche Gesetze – verständlich, in Ihrer Sprache, mit genauen Verweisen auf den amtlichen Text</value></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Deutsche Gesetze – verständlich und in Ihrer Sprache</value></data>
   <data name="HomeLede" xml:space="preserve"><value>Beschreiben Sie Ihre Frage. Wir zeigen die passenden Vorschriften des Bundesrechts.</value></data>
   <data name="HomeQuestionLabel" xml:space="preserve"><value>Ihre Frage</value></data>
   <data name="HomePlaceholder" xml:space="preserve"><value>Beschreiben Sie die Situation mit eigenen Worten – in jeder Sprache</value></data>
@@ -138,7 +138,7 @@
   <data name="HomeAllLaws" xml:space="preserve"><value>Alle Gesetze ({0})</value></data>
   <data name="TrustHeading" xml:space="preserve"><value>Warum Sie sich darauf verlassen können</value></data>
   <data name="TrustSource" xml:space="preserve"><value>Die Texte stammen aus der amtlichen Quelle gesetze-im-internet.de (Stand: {0}).</value></data>
-  <data name="TrustChecked" xml:space="preserve"><value>Verweise auf Vorschriften prüft ein Programm: Jeder Verweis führt zum geltenden Text.</value></data>
+  <data name="TrustChecked" xml:space="preserve"><value>Genaue Verweise auf den amtlichen Text: Jeden Verweis auf eine Vorschrift prüft ein Programm.</value></data>
   <data name="TrustInfo" xml:space="preserve"><value>Das ist Rechtsinformation, keine Rechtsberatung durch eine Anwältin oder einen Anwalt.</value></data>
   <data name="FooterUpdated" xml:space="preserve"><value>Stand der Texte: {0}</value></data>
   <data name="Topic_Housing_Title" xml:space="preserve"><value>Wohnen und Miete</value></data>

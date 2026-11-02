@@ -129,7 +129,7 @@
   <data name="NavHome" xml:space="preserve"><value>Ana sayfa</value><comment>не проверено</comment></data>
   <data name="NavTopics" xml:space="preserve"><value>Konular</value><comment>не проверено</comment></data>
   <data name="NavMenu" xml:space="preserve"><value>Menü</value><comment>не проверено</comment></data>
-  <data name="HomeTitle" xml:space="preserve"><value>Alman kanunları — anlaşılır, kendi dilinizde, resmî metne tam atıflarla</value><comment>не проверено</comment></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Alman kanunları — anlaşılır ve kendi dilinizde</value><comment>не проверено</comment></data>
   <data name="HomeLede" xml:space="preserve"><value>Sorunuzu anlatın. Federal hukukun ilgili hükümlerini gösterelim.</value><comment>не проверено</comment></data>
   <data name="HomeQuestionLabel" xml:space="preserve"><value>Sorunuz</value><comment>не проверено</comment></data>
   <data name="HomePlaceholder" xml:space="preserve"><value>Durumu kendi sözlerinizle anlatın — her dilde</value><comment>не проверено</comment></data>
@@ -140,7 +140,7 @@
   <data name="HomeAllLaws" xml:space="preserve"><value>Tüm kanunlar ({0})</value><comment>не проверено</comment></data>
   <data name="TrustHeading" xml:space="preserve"><value>Neden güvenebilirsiniz</value><comment>не проверено</comment></data>
   <data name="TrustSource" xml:space="preserve"><value>Metinler resmî kaynak gesetze-im-internet.de'den alınmıştır (durum: {0}).</value><comment>не проверено</comment></data>
-  <data name="TrustChecked" xml:space="preserve"><value>Hükümlere yapılan atıfları bir program kontrol eder: her atıf yürürlükteki metne götürür.</value><comment>не проверено</comment></data>
+  <data name="TrustChecked" xml:space="preserve"><value>Resmî metne tam atıflar: hükümlere yapılan her atıfı bir program kontrol eder.</value><comment>не проверено</comment></data>
   <data name="TrustInfo" xml:space="preserve"><value>Bu hukuki bilgidir, avukat danışmanlığı (Rechtsberatung) değildir.</value><comment>не проверено</comment></data>
   <data name="FooterUpdated" xml:space="preserve"><value>Metinlerin durumu: {0}</value><comment>не проверено</comment></data>
   <data name="Topic_Housing_Title" xml:space="preserve"><value>Konut ve kira</value><comment>не проверено</comment></data>

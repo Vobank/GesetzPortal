@@ -129,7 +129,7 @@
   <data name="NavHome" xml:space="preserve"><value>Головна</value><comment>не проверено</comment></data>
   <data name="NavTopics" xml:space="preserve"><value>Теми</value><comment>не проверено</comment></data>
   <data name="NavMenu" xml:space="preserve"><value>Меню</value><comment>не проверено</comment></data>
-  <data name="HomeTitle" xml:space="preserve"><value>Закони Німеччини — зрозуміло, вашою мовою, з точними посиланнями на офіційний текст</value><comment>не проверено</comment></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Закони Німеччини — зрозуміло й вашою мовою</value><comment>не проверено</comment></data>
   <data name="HomeLede" xml:space="preserve"><value>Опишіть своє запитання. Ми покажемо відповідні норми федерального права.</value><comment>не проверено</comment></data>
   <data name="HomeQuestionLabel" xml:space="preserve"><value>Ваше запитання</value><comment>не проверено</comment></data>
   <data name="HomePlaceholder" xml:space="preserve"><value>Опишіть ситуацію своїми словами — будь-якою мовою</value><comment>не проверено</comment></data>
@@ -140,7 +140,7 @@
   <data name="HomeAllLaws" xml:space="preserve"><value>Усі закони ({0})</value><comment>не проверено</comment></data>
   <data name="TrustHeading" xml:space="preserve"><value>Чому цьому можна довіряти</value><comment>не проверено</comment></data>
   <data name="TrustSource" xml:space="preserve"><value>Тексти — з офіційного джерела gesetze-im-internet.de, стан на {0}.</value><comment>не проверено</comment></data>
-  <data name="TrustChecked" xml:space="preserve"><value>Посилання на норми перевіряє програма: кожне веде на чинний текст.</value><comment>не проверено</comment></data>
+  <data name="TrustChecked" xml:space="preserve"><value>Точні посилання на офіційний текст: кожне посилання на норму перевіряє програма.</value><comment>не проверено</comment></data>
   <data name="TrustInfo" xml:space="preserve"><value>Це правова інформація, а не консультація адвоката (Rechtsberatung).</value><comment>не проверено</comment></data>
   <data name="FooterUpdated" xml:space="preserve"><value>Стан текстів: {0}</value><comment>не проверено</comment></data>
   <data name="Topic_Housing_Title" xml:space="preserve"><value>Житло та оренда</value><comment>не проверено</comment></data>

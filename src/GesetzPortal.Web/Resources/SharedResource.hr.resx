@@ -129,7 +129,7 @@
   <data name="NavHome" xml:space="preserve"><value>Početna</value><comment>не проверено</comment></data>
   <data name="NavTopics" xml:space="preserve"><value>Teme</value><comment>не проверено</comment></data>
   <data name="NavMenu" xml:space="preserve"><value>Izbornik</value><comment>не проверено</comment></data>
-  <data name="HomeTitle" xml:space="preserve"><value>Zakoni Njemačke – razumljivo, na vašem jeziku, s točnim upućivanjem na službeni tekst</value><comment>не проверено</comment></data>
+  <data name="HomeTitle" xml:space="preserve"><value>Zakoni Njemačke – razumljivo i na vašem jeziku</value><comment>не проверено</comment></data>
   <data name="HomeLede" xml:space="preserve"><value>Opišite svoje pitanje. Pokazat ćemo odgovarajuće propise saveznog prava.</value><comment>не проверено</comment></data>
   <data name="HomeQuestionLabel" xml:space="preserve"><value>Vaše pitanje</value><comment>не проверено</comment></data>
   <data name="HomePlaceholder" xml:space="preserve"><value>Opišite situaciju svojim riječima – na bilo kojem jeziku</value><comment>не проверено</comment></data>
@@ -140,7 +140,7 @@
   <data name="HomeAllLaws" xml:space="preserve"><value>Svi zakoni ({0})</value><comment>не проверено</comment></data>
   <data name="TrustHeading" xml:space="preserve"><value>Zašto se možete osloniti na ovo</value><comment>не проверено</comment></data>
   <data name="TrustSource" xml:space="preserve"><value>Tekstovi su iz službenog izvora gesetze-im-internet.de (stanje na {0}).</value><comment>не проверено</comment></data>
-  <data name="TrustChecked" xml:space="preserve"><value>Upućivanja na propise provjerava program: svako vodi do važećeg teksta.</value><comment>не проверено</comment></data>
+  <data name="TrustChecked" xml:space="preserve"><value>Točna upućivanja na službeni tekst: svako upućivanje na propis provjerava program.</value><comment>не проверено</comment></data>
   <data name="TrustInfo" xml:space="preserve"><value>Ovo je pravna informacija, a ne savjet odvjetnika (Rechtsberatung).</value><comment>не проверено</comment></data>
   <data name="FooterUpdated" xml:space="preserve"><value>Stanje tekstova: {0}</value><comment>не проверено</comment></data>
   <data name="Topic_Housing_Title" xml:space="preserve"><value>Stanovanje i najam</value><comment>не проверено</comment></data>

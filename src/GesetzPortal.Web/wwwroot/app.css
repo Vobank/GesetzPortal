@@ -27,6 +27,9 @@
     --accent-soft: #e3eeef;
     --on-accent: #ffffff;
 
+    --field-bg: #ffffff;
+    --field-border: #7d838e;
+
     --danger: #a1342a;
     --deadline: #8a5600;
     --deadline-soft: #fbf0db;
@@ -55,12 +58,6 @@
     color-scheme: light;
 }
 
-:root[data-accent="bordeaux"] {
-    --accent: #7d1f2d;
-    --accent-hover: #5f1621;
-    --accent-soft: #f3e4e5;
-}
-
 @media (prefers-color-scheme: dark) {
     :root {
         --paper: #16191e;
@@ -76,16 +73,14 @@
         --accent-soft: #1d3236;
         --on-accent: #16191e;
 
+        --field-bg: #20252c;
+        --field-border: #737b87;
+
         --danger: #ec8d82;
         --deadline: #e6b863;
         --deadline-soft: #2e2618;
 
         color-scheme: dark;
-    }
-    :root[data-accent="bordeaux"] {
-        --accent: #e3909c;
-        --accent-hover: #f0b4bc;
-        --accent-soft: #3a2328;
     }
 }
 
@@ -232,12 +227,13 @@ h1:focus { outline: none; }
     font: inherit;
     font-size: 1rem;
     color: var(--ink);
-    background: var(--paper);
-    border: 1px solid var(--rule-strong);
+    background: var(--field-bg);
+    border: 1px solid var(--field-border);
     border-radius: var(--radius) 0 0 var(--radius);
     padding: 0 var(--space-3);
     min-height: var(--tap);
-    width: 17rem;
+    width: 22rem;
+    text-overflow: ellipsis;
     min-width: 0;
 }
 .header-search button {
@@ -389,8 +385,8 @@ h1:focus { outline: none; }
 .search-form input {
     font: inherit;
     color: var(--ink);
-    background: var(--paper);
-    border: 1px solid var(--rule-strong);
+    background: var(--field-bg);
+    border: 1px solid var(--field-border);
     border-inline-end: 0;
     border-radius: var(--radius) 0 0 var(--radius);
     min-width: 0;
@@ -501,8 +497,7 @@ h1:focus { outline: none; }
 .home h2 { font-size: 1.375rem; margin-block-end: var(--space-4); }
 
 .hero { max-width: 46rem; padding-block-start: var(--space-2); }
-.hero h1 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.01em; }
-.hero__lede { margin-block: var(--space-3) var(--space-5); color: var(--ink-soft); font-size: 1.0625rem; }
+.hero h1 { font-size: 1.875rem; line-height: 1.2; letter-spacing: -0.01em; margin-block-end: var(--space-5); }
 
 .hero__form textarea {
     display: block;
@@ -511,14 +506,14 @@ h1:focus { outline: none; }
     font-size: 1.0625rem;
     line-height: 1.45;
     color: var(--ink);
-    background: var(--paper);
-    border: 1.5px solid var(--rule-strong);
+    background: var(--field-bg);
+    border: 1.5px solid var(--field-border);
     border-radius: var(--radius);
     padding: var(--space-3) var(--space-4);
     min-height: 6.5rem;
     resize: vertical;
 }
-.hero__form textarea:hover { border-color: var(--ink-faint); }
+.hero__form textarea:hover { border-color: var(--ink-soft); }
 .hero__form textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-block-start: var(--space-3); }
 .hero__actions .button { min-height: 3rem; font-size: 1.0625rem; }
@@ -599,8 +594,7 @@ h1:focus { outline: none; }
 @media (min-width: 64rem) {
     .home > section { margin-block-end: 5.5rem; }
     .hero { padding-block-start: var(--space-6); }
-    .hero h1 { font-size: 2.5rem; }
-    .hero__lede { font-size: 1.1875rem; }
+    .hero h1 { font-size: 2.75rem; }
     .topics__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .home-laws__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
@@ -657,8 +651,8 @@ h1:focus { outline: none; }
     font: inherit;
     font-size: 1rem;
     color: var(--ink);
-    background: var(--paper);
-    border: 1px solid var(--rule-strong);
+    background: var(--field-bg);
+    border: 1px solid var(--field-border);
     border-inline-end: 0;
     padding: 0.5rem 0.75rem;
     min-width: 0;
@@ -720,8 +714,8 @@ h1:focus { outline: none; }
     font-size: 1rem;
     line-height: 1.5;
     color: var(--ink);
-    background: var(--paper);
-    border: 1px solid var(--rule-strong);
+    background: var(--field-bg);
+    border: 1px solid var(--field-border);
     padding: 0.625rem 0.75rem;
     resize: vertical;
 }
