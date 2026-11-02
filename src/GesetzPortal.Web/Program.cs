@@ -2,11 +2,13 @@ using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
 using GesetzPortal.Ai;
+using GesetzPortal.Ai.Consultation;
 using GesetzPortal.Ai.Search;
 using GesetzPortal.Core.Localization;
 using GesetzPortal.Infrastructure;
 using GesetzPortal.Infrastructure.Search;
 using GesetzPortal.Web.Components;
+using GesetzPortal.Web.Consultation;
 using GesetzPortal.Web.Localization;
 using Microsoft.AspNetCore.Localization;
 
@@ -22,6 +24,13 @@ builder.Services.AddLawSearch(builder.Configuration.GetSection(EmbeddingOptions.
     builder.Configuration.GetSection(SearchOptions.Section).Get<SearchOptions>());
 // Переписывание вопроса перед поиском (S8): модель — секция "QueryRewrite", "Off" — выключено
 builder.Services.AddQueryRewrite(builder.Configuration.GetSection(QueryRewriteOptions.Section).Get<QueryRewriteOptions>());
+
+// Консультация «Frage zum Bundesrecht» (C11): модель — секция "Consultation" (для разработки — gemma локально),
+// страница и ограничение числа вопросов — секция "QuestionPage"
+builder.Services.AddConsultation(builder.Configuration.GetSection(ConsultationOptions.Section).Get<ConsultationOptions>());
+var questionPage = builder.Configuration.GetSection(QuestionPageOptions.Section).Get<QuestionPageOptions>() ?? new QuestionPageOptions();
+builder.Services.AddSingleton(questionPage);
+builder.Services.AddSingleton<QuestionRateLimiter>();
 
 // Видимые языки (L2): на запущенном сайте — только проверенные переводы интерфейса
 builder.Services.AddSingleton(new VisibleLanguages(

@@ -93,4 +93,36 @@
   <data name="OrdinancesHeading" xml:space="preserve"><value>Regulamente emise în temeiul acestei legi</value><comment>не проверено</comment></data>
   <data name="SearchMainLaws" xml:space="preserve"><value>Legi principale</value><comment>не проверено</comment></data>
   <data name="SearchOtherLaws" xml:space="preserve"><value>Alte legi și regulamente</value><comment>не проверено</comment></data>
+  <data name="NavQuestion" xml:space="preserve"><value>Puneți o întrebare</value><comment>не проверено</comment></data>
+  <data name="QuestionHeading" xml:space="preserve"><value>Întrebare despre dreptul federal</value><comment>не проверено</comment></data>
+  <data name="QuestionIntro" xml:space="preserve"><value>Răspunsul se bazează exclusiv pe legile de bază (de ex. BGB, StGB, SGB II, AufenthG) și indică pentru fiecare afirmație dispoziția. Puteți întreba în orice limbă.</value><comment>не проверено</comment></data>
+  <data name="QuestionLabel" xml:space="preserve"><value>Întrebarea dvs.</value><comment>не проверено</comment></data>
+  <data name="QuestionButton" xml:space="preserve"><value>Obțineți răspunsul</value><comment>не проверено</comment></data>
+  <data name="QuestionWorking" xml:space="preserve"><value>Răspunsul se pregătește …</value><comment>не проверено</comment></data>
+  <data name="AnswerUnderstood" xml:space="preserve"><value>Cum a fost înțeleasă întrebarea</value><comment>не проверено</comment></data>
+  <data name="AnswerResult" xml:space="preserve"><value>Rezultat</value><comment>не проверено</comment></data>
+  <data name="AnswerFrist" xml:space="preserve"><value>Termen</value><comment>не проверено</comment></data>
+  <data name="AnswerReasoning" xml:space="preserve"><value>Motivare</value><comment>не проверено</comment></data>
+  <data name="AnswerNorms" xml:space="preserve"><value>Dispoziții</value><comment>не проверено</comment></data>
+  <data name="AnswerMoreNorms" xml:space="preserve"><value>Alte dispoziții consultate</value><comment>не проверено</comment></data>
+  <data name="AnswerToNorm" xml:space="preserve"><value>la dispoziție</value><comment>не проверено</comment></data>
+  <data name="AnswerUnchecked" xml:space="preserve"><value>neverificat</value><comment>не проверено</comment></data>
+  <data name="AnswerNoBasis" xml:space="preserve"><value>Legile cu care lucrează serviciul nu conțin un răspuns la această întrebare.</value><comment>не проверено</comment></data>
+  <data name="AnswerHints" xml:space="preserve"><value>Poate că o altă lege reglementează acest lucru. Serviciul nu lucrează încă cu ea, dar textul îl puteți citi aici:</value><comment>не проверено</comment></data>
+  <data name="AnswerHintsNote" xml:space="preserve"><value>Acesta este un rezultat al căutării, nu un răspuns la întrebarea dvs.</value><comment>не проверено</comment></data>
+  <data name="AnswerSearchAll" xml:space="preserve"><value>Căutați în tot dreptul federal</value><comment>не проверено</comment></data>
+  <data name="AnswerOffTopic" xml:space="preserve"><value>Serviciul răspunde doar la întrebări despre dreptul federal german.</value><comment>не проверено</comment></data>
+  <data name="AnswerUnreliable" xml:space="preserve"><value>Nu s-a putut pregăti un răspuns de încredere. Pentru întrebarea dvs. au fost găsite aceste dispoziții:</value><comment>не проверено</comment></data>
+  <data name="AnswerUnavailable" xml:space="preserve"><value>Serviciul nu este disponibil momentan. Încercați mai târziu sau folosiți căutarea.</value><comment>не проверено</comment></data>
+  <data name="AnswerRateLimited" xml:space="preserve"><value>Prea multe întrebări într-un timp scurt. Încercați din nou peste câteva minute.</value><comment>не проверено</comment></data>
+  <data name="AnswerDisclaimer" xml:space="preserve"><value>Acest răspuns a fost generat automat de un model lingvistic de IA – exclusiv pe baza dispozițiilor afișate. Este informație juridică, nu consultanță juridică, și poate conține erori. Are putere juridică doar textul oficial german.</value><comment>не проверено</comment></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Unde primiți ajutor</value><comment>не проверено</comment></data>
+  <data name="Help_General" xml:space="preserve"><value>Consultanță juridică personală oferă un avocat (Rechtsanwalt). Cu venituri mici puteți primi ajutor pentru consultanță (Beratungshilfe) – documentul îl eliberează judecătoria (Amtsgericht) de la domiciliu.</value><comment>не проверено</comment></data>
+  <data name="Help_Civil" xml:space="preserve"><value>În probleme de chirie consiliază asociațiile chiriașilor (Mieterverein), în privința contractelor și cumpărăturilor – centrele pentru consumatori (Verbraucherzentrale).</value><comment>не проверено</comment></data>
+  <data name="Help_Labour" xml:space="preserve"><value>Membrii unui sindicat primesc consultanță juridică la sindicat, ceilalți la un avocat specializat în dreptul muncii (Fachanwalt für Arbeitsrecht). Acțiunile pot fi depuse și la biroul de cereri al instanței de muncă (Rechtsantragstelle).</value><comment>не проверено</comment></data>
+  <data name="Help_Social" xml:space="preserve"><value>Pentru Bürgergeld, pensii și alte prestații consiliază asociațiile sociale (de ex. VdK, SoVD), centrele de consiliere pentru șomeri și avocații de drept social. Termenul pentru contestație (Widerspruch) este scurt.</value><comment>не проверено</comment></data>
+  <data name="Help_Migration" xml:space="preserve"><value>Consiliere gratuită oferă serviciul de consiliere pentru migranți adulți (MBE), serviciile de migrație pentru tineri (Jugendmigrationsdienste) și centrele de consiliere pentru refugiați.</value><comment>не проверено</comment></data>
+  <data name="Help_Tax" xml:space="preserve"><value>La declarația fiscală ajută asociațiile de asistență fiscală pentru salariați (Lohnsteuerhilfeverein) și consultanții fiscali.</value><comment>не проверено</comment></data>
+  <data name="Help_Criminal" xml:space="preserve"><value>Persoana acuzată ar trebui să apeleze la un avocat apărător; în anumite cazuri instanța numește un apărător din oficiu (Pflichtverteidigung). Victimelor infracțiunilor le ajută centrele de sprijin pentru victime.</value><comment>не проверено</comment></data>
+  <data name="Help_Transport" xml:space="preserve"><value>În privința amenzilor consiliază avocații specializați în dreptul circulației; cluburile auto oferă adesea membrilor o primă consultanță.</value><comment>не проверено</comment></data>
 </root>

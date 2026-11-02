@@ -91,4 +91,36 @@
   <data name="OrdinancesHeading" xml:space="preserve"><value>Постановления, изданные на основании этого закона</value></data>
   <data name="SearchMainLaws" xml:space="preserve"><value>Главные законы</value></data>
   <data name="SearchOtherLaws" xml:space="preserve"><value>Другие законы и постановления</value></data>
+  <data name="NavQuestion" xml:space="preserve"><value>Задать вопрос</value></data>
+  <data name="QuestionHeading" xml:space="preserve"><value>Вопрос о федеральном праве</value></data>
+  <data name="QuestionIntro" xml:space="preserve"><value>Ответ строится только на основных законах (например, BGB, StGB, SGB II, AufenthG) и к каждому утверждению указывает норму. Спрашивать можно на любом языке.</value></data>
+  <data name="QuestionLabel" xml:space="preserve"><value>Ваш вопрос</value></data>
+  <data name="QuestionButton" xml:space="preserve"><value>Получить ответ</value></data>
+  <data name="QuestionWorking" xml:space="preserve"><value>Ответ готовится …</value></data>
+  <data name="AnswerUnderstood" xml:space="preserve"><value>Как понят вопрос</value></data>
+  <data name="AnswerResult" xml:space="preserve"><value>Вывод</value></data>
+  <data name="AnswerFrist" xml:space="preserve"><value>Срок</value></data>
+  <data name="AnswerReasoning" xml:space="preserve"><value>Обоснование</value></data>
+  <data name="AnswerNorms" xml:space="preserve"><value>Нормы</value></data>
+  <data name="AnswerMoreNorms" xml:space="preserve"><value>Другие использованные нормы</value></data>
+  <data name="AnswerToNorm" xml:space="preserve"><value>к норме</value></data>
+  <data name="AnswerUnchecked" xml:space="preserve"><value>не проверено</value></data>
+  <data name="AnswerNoBasis" xml:space="preserve"><value>В законах, с которыми работает сервис, ответа на этот вопрос нет.</value></data>
+  <data name="AnswerHints" xml:space="preserve"><value>Возможно, это регулирует другой закон. Сервис с ним пока не работает, но текст можно прочитать здесь:</value></data>
+  <data name="AnswerHintsNote" xml:space="preserve"><value>Это результат поиска, а не ответ на ваш вопрос.</value></data>
+  <data name="AnswerSearchAll" xml:space="preserve"><value>Искать во всём федеральном праве</value></data>
+  <data name="AnswerOffTopic" xml:space="preserve"><value>Сервис отвечает только на вопросы о федеральном праве Германии.</value></data>
+  <data name="AnswerUnreliable" xml:space="preserve"><value>Надёжный ответ подготовить не удалось. По вашему вопросу найдены эти нормы:</value></data>
+  <data name="AnswerUnavailable" xml:space="preserve"><value>Сервис сейчас недоступен. Попробуйте позже или воспользуйтесь поиском.</value></data>
+  <data name="AnswerRateLimited" xml:space="preserve"><value>Слишком много вопросов за короткое время. Попробуйте через несколько минут.</value></data>
+  <data name="AnswerDisclaimer" xml:space="preserve"><value>Этот ответ создан автоматически языковой моделью ИИ — только на основе показанных норм. Это правовая информация, а не юридическая консультация, и в ней возможны ошибки. Юридическую силу имеет только официальный немецкий текст.</value></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Где получить помощь</value></data>
+  <data name="Help_General" xml:space="preserve"><value>Личную юридическую консультацию даёт адвокат (Rechtsanwalt). При низком доходе можно получить помощь на консультацию (Beratungshilfe) — направление выдаёт участковый суд (Amtsgericht) по месту жительства.</value></data>
+  <data name="Help_Civil" xml:space="preserve"><value>По вопросам аренды консультируют союзы квартиросъёмщиков (Mieterverein), по договорам и покупкам — центры защиты прав потребителей (Verbraucherzentrale).</value></data>
+  <data name="Help_Labour" xml:space="preserve"><value>Члены профсоюза получают юридическую консультацию в своём профсоюзе, остальные — у адвоката по трудовому праву (Fachanwalt für Arbeitsrecht). Иск можно подать и через приёмную трудового суда (Rechtsantragstelle).</value></data>
+  <data name="Help_Social" xml:space="preserve"><value>По Bürgergeld, пенсиям и другим пособиям консультируют социальные союзы (например, VdK, SoVD), консультации для безработных и адвокаты по социальному праву. Срок для возражения (Widerspruch) короткий.</value></data>
+  <data name="Help_Migration" xml:space="preserve"><value>Бесплатно консультируют миграционная служба для взрослых (MBE), молодёжные миграционные службы (Jugendmigrationsdienste) и консультации для беженцев.</value></data>
+  <data name="Help_Tax" xml:space="preserve"><value>С налоговой декларацией помогают объединения помощи по подоходному налогу (Lohnsteuerhilfeverein, для работников) и налоговые консультанты.</value></data>
+  <data name="Help_Criminal" xml:space="preserve"><value>Обвиняемому стоит обратиться к защитнику; в некоторых случаях суд назначает защитника сам (Pflichtverteidigung). Жертвам преступлений помогают службы поддержки потерпевших.</value></data>
+  <data name="Help_Transport" xml:space="preserve"><value>По штрафам консультируют адвокаты по транспортному праву; автоклубы часто дают своим членам первичную консультацию.</value></data>
 </root>

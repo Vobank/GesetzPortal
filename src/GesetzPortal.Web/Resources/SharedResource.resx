@@ -91,4 +91,36 @@
   <data name="OrdinancesHeading" xml:space="preserve"><value>Verordnungen auf Grund dieses Gesetzes</value></data>
   <data name="SearchMainLaws" xml:space="preserve"><value>Hauptgesetze</value></data>
   <data name="SearchOtherLaws" xml:space="preserve"><value>Weitere Gesetze und Verordnungen</value></data>
+  <data name="NavQuestion" xml:space="preserve"><value>Frage stellen</value></data>
+  <data name="QuestionHeading" xml:space="preserve"><value>Frage zum Bundesrecht</value></data>
+  <data name="QuestionIntro" xml:space="preserve"><value>Die Auskunft stützt sich ausschließlich auf die Kerngesetze (z. B. BGB, StGB, SGB II, AufenthG) und nennt zu jeder Aussage die Vorschrift. Fragen können Sie in jeder Sprache stellen.</value></data>
+  <data name="QuestionLabel" xml:space="preserve"><value>Ihre Frage</value></data>
+  <data name="QuestionButton" xml:space="preserve"><value>Auskunft erstellen</value></data>
+  <data name="QuestionWorking" xml:space="preserve"><value>Auskunft wird erstellt …</value></data>
+  <data name="AnswerUnderstood" xml:space="preserve"><value>So wurde die Frage verstanden</value></data>
+  <data name="AnswerResult" xml:space="preserve"><value>Ergebnis</value></data>
+  <data name="AnswerFrist" xml:space="preserve"><value>Frist</value></data>
+  <data name="AnswerReasoning" xml:space="preserve"><value>Begründung</value></data>
+  <data name="AnswerNorms" xml:space="preserve"><value>Normen</value></data>
+  <data name="AnswerMoreNorms" xml:space="preserve"><value>Weitere herangezogene Normen</value></data>
+  <data name="AnswerToNorm" xml:space="preserve"><value>zur Vorschrift</value></data>
+  <data name="AnswerUnchecked" xml:space="preserve"><value>nicht geprüft</value></data>
+  <data name="AnswerNoBasis" xml:space="preserve"><value>In den Gesetzen, mit denen die Auskunft arbeitet, findet sich dazu keine Antwort.</value></data>
+  <data name="AnswerHints" xml:space="preserve"><value>Möglicherweise regelt das ein anderes Gesetz. Die Auskunft arbeitet damit noch nicht, den Text können Sie aber hier lesen:</value></data>
+  <data name="AnswerHintsNote" xml:space="preserve"><value>Das ist ein Suchergebnis, keine Antwort auf Ihre Frage.</value></data>
+  <data name="AnswerSearchAll" xml:space="preserve"><value>Im gesamten Bundesrecht suchen</value></data>
+  <data name="AnswerOffTopic" xml:space="preserve"><value>Die Auskunft beantwortet nur Fragen zum Bundesrecht Deutschlands.</value></data>
+  <data name="AnswerUnreliable" xml:space="preserve"><value>Die Auskunft konnte nicht zuverlässig erstellt werden. Zu Ihrer Frage wurden diese Vorschriften gefunden:</value></data>
+  <data name="AnswerUnavailable" xml:space="preserve"><value>Die Auskunft ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut oder nutzen Sie die Suche.</value></data>
+  <data name="AnswerRateLimited" xml:space="preserve"><value>Zu viele Fragen in kurzer Zeit. Bitte versuchen Sie es in einigen Minuten erneut.</value></data>
+  <data name="AnswerDisclaimer" xml:space="preserve"><value>Diese Auskunft wurde automatisch mit einem KI-Sprachmodell erstellt – ausschließlich auf Grundlage der angezeigten Vorschriften. Sie ist Rechtsinformation, keine Rechtsberatung, und kann Fehler enthalten. Verbindlich ist allein der amtliche Wortlaut.</value></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Wo Sie Hilfe bekommen</value></data>
+  <data name="Help_General" xml:space="preserve"><value>Persönliche Rechtsberatung erhalten Sie bei einer Rechtsanwältin oder einem Rechtsanwalt. Bei geringem Einkommen gibt es Beratungshilfe – den Beratungsschein stellt das Amtsgericht Ihres Wohnorts aus.</value></data>
+  <data name="Help_Civil" xml:space="preserve"><value>Bei Fragen zur Miete beraten Mietervereine, bei Verträgen und Einkäufen die Verbraucherzentralen.</value></data>
+  <data name="Help_Labour" xml:space="preserve"><value>Gewerkschaftsmitglieder erhalten Rechtsberatung bei ihrer Gewerkschaft, sonst bei einer Fachanwältin oder einem Fachanwalt für Arbeitsrecht. Klagen nimmt auch die Rechtsantragstelle des Arbeitsgerichts auf.</value></data>
+  <data name="Help_Social" xml:space="preserve"><value>Zu Bürgergeld, Rente und anderen Sozialleistungen beraten Sozialverbände (z. B. VdK, SoVD), Erwerbslosenberatungsstellen und Fachanwälte für Sozialrecht. Die Frist für einen Widerspruch ist kurz.</value></data>
+  <data name="Help_Migration" xml:space="preserve"><value>Kostenlos beraten die Migrationsberatung für Erwachsene (MBE), die Jugendmigrationsdienste und Flüchtlingsberatungsstellen.</value></data>
+  <data name="Help_Tax" xml:space="preserve"><value>Bei der Steuererklärung helfen Lohnsteuerhilfevereine (für Arbeitnehmerinnen und Arbeitnehmer) sowie Steuerberaterinnen und Steuerberater.</value></data>
+  <data name="Help_Criminal" xml:space="preserve"><value>Wer beschuldigt wird, sollte eine Strafverteidigerin oder einen Strafverteidiger einschalten; in bestimmten Fällen bestellt das Gericht eine Pflichtverteidigung. Opfern von Straftaten helfen Opferberatungsstellen.</value></data>
+  <data name="Help_Transport" xml:space="preserve"><value>Bei Bußgeldbescheiden beraten Fachanwälte für Verkehrsrecht; Automobilclubs bieten ihren Mitgliedern oft eine Erstberatung.</value></data>
 </root>

@@ -91,4 +91,36 @@
   <data name="OrdinancesHeading" xml:space="preserve"><value>Ordinances issued under this act</value></data>
   <data name="SearchMainLaws" xml:space="preserve"><value>Main laws</value></data>
   <data name="SearchOtherLaws" xml:space="preserve"><value>Other acts and ordinances</value></data>
+  <data name="NavQuestion" xml:space="preserve"><value>Ask a question</value></data>
+  <data name="QuestionHeading" xml:space="preserve"><value>Question on federal law</value></data>
+  <data name="QuestionIntro" xml:space="preserve"><value>The answer is based exclusively on the core laws (e.g. BGB, StGB, SGB II, AufenthG) and names the provision for every statement. You can ask in any language.</value></data>
+  <data name="QuestionLabel" xml:space="preserve"><value>Your question</value></data>
+  <data name="QuestionButton" xml:space="preserve"><value>Get answer</value></data>
+  <data name="QuestionWorking" xml:space="preserve"><value>Preparing the answer …</value></data>
+  <data name="AnswerUnderstood" xml:space="preserve"><value>How the question was understood</value></data>
+  <data name="AnswerResult" xml:space="preserve"><value>Result</value></data>
+  <data name="AnswerFrist" xml:space="preserve"><value>Deadline</value></data>
+  <data name="AnswerReasoning" xml:space="preserve"><value>Reasoning</value></data>
+  <data name="AnswerNorms" xml:space="preserve"><value>Provisions</value></data>
+  <data name="AnswerMoreNorms" xml:space="preserve"><value>Other provisions consulted</value></data>
+  <data name="AnswerToNorm" xml:space="preserve"><value>to the provision</value></data>
+  <data name="AnswerUnchecked" xml:space="preserve"><value>not verified</value></data>
+  <data name="AnswerNoBasis" xml:space="preserve"><value>The laws the service works with contain no answer to this.</value></data>
+  <data name="AnswerHints" xml:space="preserve"><value>Another law may govern this. The service does not work with it yet, but you can read the text here:</value></data>
+  <data name="AnswerHintsNote" xml:space="preserve"><value>This is a search result, not an answer to your question.</value></data>
+  <data name="AnswerSearchAll" xml:space="preserve"><value>Search all federal law</value></data>
+  <data name="AnswerOffTopic" xml:space="preserve"><value>The service only answers questions about German federal law.</value></data>
+  <data name="AnswerUnreliable" xml:space="preserve"><value>A reliable answer could not be prepared. These provisions were found for your question:</value></data>
+  <data name="AnswerUnavailable" xml:space="preserve"><value>The service is currently unavailable. Please try again later or use the search.</value></data>
+  <data name="AnswerRateLimited" xml:space="preserve"><value>Too many questions in a short time. Please try again in a few minutes.</value></data>
+  <data name="AnswerDisclaimer" xml:space="preserve"><value>This answer was generated automatically by an AI language model, based solely on the provisions shown. It is legal information, not legal advice, and may contain errors. Only the official German text is legally binding.</value></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Where to get help</value></data>
+  <data name="Help_General" xml:space="preserve"><value>For personal legal advice, contact a lawyer (Rechtsanwalt). On a low income you can get legal advice assistance (Beratungshilfe) – the voucher is issued by the local court (Amtsgericht) where you live.</value></data>
+  <data name="Help_Civil" xml:space="preserve"><value>Tenants' associations (Mietervereine) advise on rent; consumer advice centres (Verbraucherzentralen) on contracts and purchases.</value></data>
+  <data name="Help_Labour" xml:space="preserve"><value>Trade union members get legal advice from their union; otherwise from a specialist employment lawyer (Fachanwalt für Arbeitsrecht). The labour court's legal application office (Rechtsantragstelle) also records claims.</value></data>
+  <data name="Help_Social" xml:space="preserve"><value>Social associations (e.g. VdK, SoVD), counselling centres for the unemployed and specialist social law lawyers advise on Bürgergeld, pensions and other benefits. The deadline for an objection (Widerspruch) is short.</value></data>
+  <data name="Help_Migration" xml:space="preserve"><value>Free advice is offered by the migration advice service for adults (MBE), the youth migration services (Jugendmigrationsdienste) and refugee counselling centres.</value></data>
+  <data name="Help_Tax" xml:space="preserve"><value>Wage tax assistance associations (Lohnsteuerhilfevereine, for employees) and tax advisers help with tax returns.</value></data>
+  <data name="Help_Criminal" xml:space="preserve"><value>Anyone accused of an offence should contact a defence lawyer; in certain cases the court appoints one (Pflichtverteidigung). Victim support services help victims of crime.</value></data>
+  <data name="Help_Transport" xml:space="preserve"><value>Specialist traffic lawyers advise on fines; automobile clubs often offer their members initial advice.</value></data>
 </root>

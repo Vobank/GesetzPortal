@@ -54,10 +54,16 @@ public static partial class ConsultationPrompt
         6. For ANSWER: first a short answer (one to three sentences), then the reasoning with citations, then a last line
            "Normen:" with the cited provisions. At most about 350 words.
         7. People write the way they speak, often with typos. If the question is unclear, misspelled or can be read in
-           different ways, begin (right after the status line) with one sentence saying how you understood it, for example
-           "Я понял ваш вопрос так: арендодатель хочет расторгнуть договор, чтобы поселить в квартире своего друга."
+           different ways, begin (right after the status line) with a line "UNDERSTOOD: " and one sentence saying how you
+           understood it, for example
+           "UNDERSTOOD: Я понял ваш вопрос так: арендодатель хочет расторгнуть договор, чтобы поселить в квартире своего друга."
            If the question can mean several things and the provisions cover only one of them, answer that one and say
            in one sentence what the person should clarify. Do not add such a sentence when the question is clear.
+        8. If the provisions in <norms> set a deadline that matters for the question (for an objection, an appeal, a notice
+           of termination, an application and so on), write right after the short answer one line "FRIST: " with the
+           deadline and the provision, in the language of the question, for example
+           "FRIST: Возражение (Widerspruch) — в течение одного месяца (§ 70 Abs. 1 VwGO)."
+           Only a deadline that the provisions state; otherwise no such line.
         """;
 
     public static string BuildUser(string question, IReadOnlyList<ContextNorm> norms, IReadOnlyList<ContextTerm>? terms = null,

@@ -93,4 +93,36 @@
   <data name="OrdinancesHeading" xml:space="preserve"><value>Bu kanuna dayanılarak çıkarılan yönetmelikler</value><comment>не проверено</comment></data>
   <data name="SearchMainLaws" xml:space="preserve"><value>Temel kanunlar</value><comment>не проверено</comment></data>
   <data name="SearchOtherLaws" xml:space="preserve"><value>Diğer kanunlar ve yönetmelikler</value><comment>не проверено</comment></data>
+  <data name="NavQuestion" xml:space="preserve"><value>Soru sor</value><comment>не проверено</comment></data>
+  <data name="QuestionHeading" xml:space="preserve"><value>Federal hukuk hakkında soru</value><comment>не проверено</comment></data>
+  <data name="QuestionIntro" xml:space="preserve"><value>Yanıt yalnızca temel kanunlara (ör. BGB, StGB, SGB II, AufenthG) dayanır ve her ifade için ilgili hükmü belirtir. Her dilde soru sorabilirsiniz.</value><comment>не проверено</comment></data>
+  <data name="QuestionLabel" xml:space="preserve"><value>Sorunuz</value><comment>не проверено</comment></data>
+  <data name="QuestionButton" xml:space="preserve"><value>Yanıt al</value><comment>не проверено</comment></data>
+  <data name="QuestionWorking" xml:space="preserve"><value>Yanıt hazırlanıyor …</value><comment>не проверено</comment></data>
+  <data name="AnswerUnderstood" xml:space="preserve"><value>Soru nasıl anlaşıldı</value><comment>не проверено</comment></data>
+  <data name="AnswerResult" xml:space="preserve"><value>Sonuç</value><comment>не проверено</comment></data>
+  <data name="AnswerFrist" xml:space="preserve"><value>Süre</value><comment>не проверено</comment></data>
+  <data name="AnswerReasoning" xml:space="preserve"><value>Gerekçe</value><comment>не проверено</comment></data>
+  <data name="AnswerNorms" xml:space="preserve"><value>Hükümler</value><comment>не проверено</comment></data>
+  <data name="AnswerMoreNorms" xml:space="preserve"><value>Kullanılan diğer hükümler</value><comment>не проверено</comment></data>
+  <data name="AnswerToNorm" xml:space="preserve"><value>hükme git</value><comment>не проверено</comment></data>
+  <data name="AnswerUnchecked" xml:space="preserve"><value>kontrol edilmedi</value><comment>не проверено</comment></data>
+  <data name="AnswerNoBasis" xml:space="preserve"><value>Hizmetin çalıştığı kanunlarda bu soruya bir yanıt yok.</value><comment>не проверено</comment></data>
+  <data name="AnswerHints" xml:space="preserve"><value>Bunu başka bir kanun düzenliyor olabilir. Hizmet henüz bu kanunla çalışmıyor, ancak metni burada okuyabilirsiniz:</value><comment>не проверено</comment></data>
+  <data name="AnswerHintsNote" xml:space="preserve"><value>Bu bir arama sonucudur, sorunuzun yanıtı değildir.</value><comment>не проверено</comment></data>
+  <data name="AnswerSearchAll" xml:space="preserve"><value>Tüm federal hukukta ara</value><comment>не проверено</comment></data>
+  <data name="AnswerOffTopic" xml:space="preserve"><value>Hizmet yalnızca Almanya federal hukukuyla ilgili soruları yanıtlar.</value><comment>не проверено</comment></data>
+  <data name="AnswerUnreliable" xml:space="preserve"><value>Güvenilir bir yanıt hazırlanamadı. Sorunuz için şu hükümler bulundu:</value><comment>не проверено</comment></data>
+  <data name="AnswerUnavailable" xml:space="preserve"><value>Hizmet şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin veya aramayı kullanın.</value><comment>не проверено</comment></data>
+  <data name="AnswerRateLimited" xml:space="preserve"><value>Kısa sürede çok fazla soru. Lütfen birkaç dakika sonra tekrar deneyin.</value><comment>не проверено</comment></data>
+  <data name="AnswerDisclaimer" xml:space="preserve"><value>Bu yanıt, yalnızca gösterilen hükümlere dayanarak bir yapay zekâ dil modeli tarafından otomatik olarak oluşturuldu. Hukuki bilgidir, hukuki danışmanlık değildir ve hata içerebilir. Yalnızca resmî Almanca metin bağlayıcıdır.</value><comment>не проверено</comment></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Nereden yardım alabilirsiniz</value><comment>не проверено</comment></data>
+  <data name="Help_General" xml:space="preserve"><value>Kişisel hukuki danışmanlık için bir avukata (Rechtsanwalt) başvurun. Geliri düşük olanlar danışmanlık yardımı (Beratungshilfe) alabilir — belgeyi oturduğunuz yerin sulh mahkemesi (Amtsgericht) verir.</value><comment>не проверено</comment></data>
+  <data name="Help_Civil" xml:space="preserve"><value>Kira konularında kiracı dernekleri (Mieterverein), sözleşme ve alışverişlerde tüketici danışma merkezleri (Verbraucherzentrale) danışmanlık verir.</value><comment>не проверено</comment></data>
+  <data name="Help_Labour" xml:space="preserve"><value>Sendika üyeleri sendikalarından hukuki danışmanlık alır; diğerleri iş hukuku uzmanı bir avukattan (Fachanwalt für Arbeitsrecht). Davalar iş mahkemesinin başvuru bürosunda (Rechtsantragstelle) da kayda alınır.</value><comment>не проверено</comment></data>
+  <data name="Help_Social" xml:space="preserve"><value>Bürgergeld, emeklilik ve diğer sosyal yardımlar konusunda sosyal dernekler (ör. VdK, SoVD), işsizlere danışma merkezleri ve sosyal hukuk avukatları danışmanlık verir. İtiraz (Widerspruch) süresi kısadır.</value><comment>не проверено</comment></data>
+  <data name="Help_Migration" xml:space="preserve"><value>Yetişkinler için göç danışmanlığı (MBE), gençlik göç hizmetleri (Jugendmigrationsdienste) ve mülteci danışma merkezleri ücretsiz danışmanlık verir.</value><comment>не проверено</comment></data>
+  <data name="Help_Tax" xml:space="preserve"><value>Vergi beyannamesinde ücret vergisi yardım dernekleri (Lohnsteuerhilfeverein, çalışanlar için) ve vergi danışmanları yardımcı olur.</value><comment>не проверено</comment></data>
+  <data name="Help_Criminal" xml:space="preserve"><value>Suçlanan kişi bir ceza avukatına başvurmalıdır; bazı durumlarda mahkeme zorunlu müdafi (Pflichtverteidigung) atar. Suç mağdurlarına mağdur destek merkezleri yardım eder.</value><comment>не проверено</comment></data>
+  <data name="Help_Transport" xml:space="preserve"><value>Para cezalarında trafik hukuku avukatları danışmanlık verir; otomobil kulüpleri üyelerine çoğu zaman ilk danışmanlık sunar.</value><comment>не проверено</comment></data>
 </root>

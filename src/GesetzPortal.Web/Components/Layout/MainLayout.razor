@@ -1,5 +1,6 @@
 @inherits LayoutComponentBase
 @inject IStringLocalizer<SharedResource> T
+@inject GesetzPortal.Web.Consultation.QuestionPageOptions QuestionPage
 
 <a class="skip-link" href="#main">@T["SkipToContent"]</a>
 
@@ -11,6 +12,10 @@
         </a>
         <nav class="site-nav" aria-label="@T["NavLaws"]">
             <a href="@($"/{Lang.Code}/gesetze")">@T["NavLaws"]</a>
+            @if (QuestionPage.Enabled)
+            {
+                <a href="@($"/{Lang.Code}/frage")">@T["NavQuestion"]</a>
+            }
         </nav>
         <form class="site-search" action="@($"/{Lang.Code}/suche")" method="get" role="search">
             <input type="search" name="q" placeholder="@T["SearchPlaceholder"]" aria-label="@T["SearchPlaceholder"]" maxlength="500" />

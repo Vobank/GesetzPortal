@@ -93,4 +93,36 @@
   <data name="OrdinancesHeading" xml:space="preserve"><value>Uredbe donesene na temelju ovog zakona</value><comment>не проверено</comment></data>
   <data name="SearchMainLaws" xml:space="preserve"><value>Glavni zakoni</value><comment>не проверено</comment></data>
   <data name="SearchOtherLaws" xml:space="preserve"><value>Ostali zakoni i uredbe</value><comment>не проверено</comment></data>
+  <data name="NavQuestion" xml:space="preserve"><value>Postavite pitanje</value><comment>не проверено</comment></data>
+  <data name="QuestionHeading" xml:space="preserve"><value>Pitanje o saveznom pravu</value><comment>не проверено</comment></data>
+  <data name="QuestionIntro" xml:space="preserve"><value>Odgovor se temelji isključivo na temeljnim zakonima (npr. BGB, StGB, SGB II, AufenthG) i za svaku tvrdnju navodi propis. Pitati možete na bilo kojem jeziku.</value><comment>не проверено</comment></data>
+  <data name="QuestionLabel" xml:space="preserve"><value>Vaše pitanje</value><comment>не проверено</comment></data>
+  <data name="QuestionButton" xml:space="preserve"><value>Dobiti odgovor</value><comment>не проверено</comment></data>
+  <data name="QuestionWorking" xml:space="preserve"><value>Odgovor se priprema …</value><comment>не проверено</comment></data>
+  <data name="AnswerUnderstood" xml:space="preserve"><value>Kako je pitanje shvaćeno</value><comment>не проверено</comment></data>
+  <data name="AnswerResult" xml:space="preserve"><value>Zaključak</value><comment>не проверено</comment></data>
+  <data name="AnswerFrist" xml:space="preserve"><value>Rok</value><comment>не проверено</comment></data>
+  <data name="AnswerReasoning" xml:space="preserve"><value>Obrazloženje</value><comment>не проверено</comment></data>
+  <data name="AnswerNorms" xml:space="preserve"><value>Propisi</value><comment>не проверено</comment></data>
+  <data name="AnswerMoreNorms" xml:space="preserve"><value>Ostali korišteni propisi</value><comment>не проверено</comment></data>
+  <data name="AnswerToNorm" xml:space="preserve"><value>na propis</value><comment>не проверено</comment></data>
+  <data name="AnswerUnchecked" xml:space="preserve"><value>nije provjereno</value><comment>не проверено</comment></data>
+  <data name="AnswerNoBasis" xml:space="preserve"><value>U zakonima s kojima služba radi nema odgovora na ovo pitanje.</value><comment>не проверено</comment></data>
+  <data name="AnswerHints" xml:space="preserve"><value>Možda to uređuje neki drugi zakon. Služba s njim još ne radi, ali tekst možete pročitati ovdje:</value><comment>не проверено</comment></data>
+  <data name="AnswerHintsNote" xml:space="preserve"><value>Ovo je rezultat pretraživanja, a ne odgovor na vaše pitanje.</value><comment>не проверено</comment></data>
+  <data name="AnswerSearchAll" xml:space="preserve"><value>Pretraži cijelo savezno pravo</value><comment>не проверено</comment></data>
+  <data name="AnswerOffTopic" xml:space="preserve"><value>Služba odgovara samo na pitanja o njemačkom saveznom pravu.</value><comment>не проверено</comment></data>
+  <data name="AnswerUnreliable" xml:space="preserve"><value>Pouzdan odgovor nije se mogao pripremiti. Za vaše pitanje pronađeni su ovi propisi:</value><comment>не проверено</comment></data>
+  <data name="AnswerUnavailable" xml:space="preserve"><value>Služba trenutačno nije dostupna. Pokušajte kasnije ili upotrijebite pretraživanje.</value><comment>не проверено</comment></data>
+  <data name="AnswerRateLimited" xml:space="preserve"><value>Previše pitanja u kratkom vremenu. Pokušajte ponovno za nekoliko minuta.</value><comment>не проверено</comment></data>
+  <data name="AnswerDisclaimer" xml:space="preserve"><value>Ovaj je odgovor automatski izradio jezični model umjetne inteligencije, isključivo na temelju prikazanih propisa. To je pravna informacija, a ne pravni savjet, i može sadržavati pogreške. Pravno je obvezujući samo službeni njemački tekst.</value><comment>не проверено</comment></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Gdje dobiti pomoć</value><comment>не проверено</comment></data>
+  <data name="Help_General" xml:space="preserve"><value>Osobni pravni savjet daje odvjetnik (Rechtsanwalt). Uz niske prihode možete dobiti pomoć za savjetovanje (Beratungshilfe) – uputnicu izdaje općinski sud (Amtsgericht) prema mjestu stanovanja.</value><comment>не проверено</comment></data>
+  <data name="Help_Civil" xml:space="preserve"><value>O najmu savjetuju udruge najmoprimaca (Mieterverein), o ugovorima i kupnji centri za zaštitu potrošača (Verbraucherzentrale).</value><comment>не проверено</comment></data>
+  <data name="Help_Labour" xml:space="preserve"><value>Članovi sindikata dobivaju pravni savjet u svom sindikatu, ostali kod odvjetnika specijaliziranog za radno pravo (Fachanwalt für Arbeitsrecht). Tužbe zaprima i ured za zahtjeve radnog suda (Rechtsantragstelle).</value><comment>не проверено</comment></data>
+  <data name="Help_Social" xml:space="preserve"><value>O Bürgergeldu, mirovinama i drugim davanjima savjetuju socijalne udruge (npr. VdK, SoVD), savjetovališta za nezaposlene i odvjetnici za socijalno pravo. Rok za prigovor (Widerspruch) je kratak.</value><comment>не проверено</comment></data>
+  <data name="Help_Migration" xml:space="preserve"><value>Besplatno savjetuju savjetovalište za odrasle migrante (MBE), službe za mlade migrante (Jugendmigrationsdienste) i savjetovališta za izbjeglice.</value><comment>не проверено</comment></data>
+  <data name="Help_Tax" xml:space="preserve"><value>Pri poreznoj prijavi pomažu udruge za pomoć pri porezu na plaću (Lohnsteuerhilfeverein, za zaposlenike) i porezni savjetnici.</value><comment>не проверено</comment></data>
+  <data name="Help_Criminal" xml:space="preserve"><value>Okrivljeni bi se trebao obratiti branitelju; u nekim slučajevima sud sam imenuje branitelja (Pflichtverteidigung). Žrtvama kaznenih djela pomažu službe za podršku žrtvama.</value><comment>не проверено</comment></data>
+  <data name="Help_Transport" xml:space="preserve"><value>O novčanim kaznama savjetuju odvjetnici za prometno pravo; autoklubovi svojim članovima često nude prvo savjetovanje.</value><comment>не проверено</comment></data>
 </root>

@@ -1,0 +1,263 @@
+@page "/{Lang}/frage"
+@attribute [StreamRendering]
+@using GesetzPortal.Ai.Consultation
+@using GesetzPortal.Infrastructure.Gii
+@using GesetzPortal.Infrastructure.Search
+@using GesetzPortal.Web.Consultation
+@inject ConsultationService Consultation
+@inject LawReader Reader
+@inject QuestionPageOptions PageOptions
+@inject QuestionRateLimiter Limiter
+@inject NavigationManager Nav
+@inject ILogger<QuestionPage> Logger
+@inject IStringLocalizer<SharedResource> T
+
+<PageTitle>@T["QuestionHeading"] – GesetzPortal</PageTitle>
+<HeadContent>
+    @* Ответы не индексируются: они для одного человека *@
+    <meta name="robots" content="noindex, follow" />
+</HeadContent>
+
+<div class="page-wide question-page">
+    <header class="page-head">
+        <h1>@T["QuestionHeading"]</h1>
+        <p class="lede">@T["QuestionIntro"]</p>
+    </header>
+
+    @* POST, а не GET: вопрос не попадает в адрес, историю браузера и журналы (C11) *@
+    <form class="question-form" method="post" @formname="frage" @onsubmit="SubmitAsync">
+        <AntiforgeryToken />
+        <label for="question">@T["QuestionLabel"]</label>
+        <textarea id="question" name="Question" rows="4" maxlength="@PageOptions.MaxQuestionLength" required>@Question</textarea>
+        <button type="submit">@T["QuestionButton"]</button>
+    </form>
+
+    @switch (_state)
+    {
+        case State.Working:
+            <p class="answer-working" role="status">@T["QuestionWorking"]</p>
+            break;
+
+        case State.RateLimited:
+            <p class="answer-message">@T["AnswerRateLimited"]</p>
+            break;
+
+        case State.Unavailable:
+            <p class="answer-message">@T["AnswerUnavailable"]</p>
+            <p><a href="@SearchUrl">@T["AnswerSearchAll"]</a></p>
+            break;
+
+        case State.OffTopic:
+            <p class="answer-message">@T["AnswerOffTopic"]</p>
+            <p><a href="@SearchUrl">@T["AnswerSearchAll"]</a></p>
+            break;
+
+        case State.Unreliable when _result is { } r:
+            @* Выдуманная норма в ответе (C2): ответ не показывается — только найденные нормы *@
+            <section class="answer-message">
+                <p>@T["AnswerUnreliable"]</p>
+                <ul class="answer-hints">
+                    @foreach (var n in r.Context.Norms)
+                    {
+                        <li><a href="@Citation.UrlFor(Lang, n.LawSlug, n.Segment)" lang="de">@n.Citation</a>@if (n.Title is { } t) { <span lang="de"> — @t</span> }</li>
+                    }
+                </ul>
+            </section>
+            <Disclaimer />
+            break;
+
+        case State.NoBasis when _result is { } r:
+            <section class="answer-message">
+                <p>@T["AnswerNoBasis"]</p>
+                @if (r.Hints.Count > 0)
+                {
+                    @* Подсказка при отказе (Q19, C10): результаты поиска по всем законам, модель их не видела *@
+                    <p>@T["AnswerHints"]</p>
+                    <ul class="answer-hints">
+                        @foreach (var h in r.Hints)
+                        {
+                            <li>
+                                <a href="@Citation.UrlFor(Lang, h.LawSlug, h.Segment, h.SubsectionNumber)" lang="de">@h.Citation</a>
+                                @if (h.NormTitle is { } t) { <span lang="de"> — @t</span> }
+                                <span class="answer-hints__law" lang="de">@h.LawTitle</span>
+                            </li>
+                        }
+                    </ul>
+                    <p class="note">@T["AnswerHintsNote"]</p>
+                }
+                <p><a href="@SearchUrl">@T["AnswerSearchAll"]</a></p>
+            </section>
+            <HelpBlock Area="_area" />
+            <Disclaimer />
+            break;
+
+        case State.Answer when _result is { } r && _sections is { } s && _html is { } html:
+            <article class="answer" aria-label="@T["QuestionHeading"]">
+                <div class="answer__main">
+                    <section class="answer__question">
+                        <h2>@T["QuestionLabel"]</h2>
+                        <blockquote>@r.Context.Question</blockquote>
+                    </section>
+
+                    @if (s.Understood is { } understood)
+                    {
+                        <section class="answer__understood">
+                            <h2>@T["AnswerUnderstood"]</h2>
+                            @((MarkupString)html.Paragraph(understood))
+                        </section>
+                    }
+
+                    <section class="answer__result">
+                        <h2>@T["AnswerResult"]</h2>
+                        @((MarkupString)html.Paragraph(s.Result))
+                    </section>
+
+                    @if (s.Frist is { } frist)
+                    {
+                        @* Срок — отдельной заметной строкой (решение владельца) *@
+                        <p class="answer__frist"><strong>@T["AnswerFrist"]</strong> @((MarkupString)html.Line(frist))</p>
+                    }
+
+                    @if (s.Reasoning.Count > 0)
+                    {
+                        <section class="answer__reasoning">
+                            <h2>@T["AnswerReasoning"]</h2>
+                            @foreach (var p in s.Reasoning)
+                            {
+                                @((MarkupString)html.Paragraph(p))
+                            }
+                        </section>
+                    }
+                </div>
+
+                <aside class="answer__norms" aria-labelledby="answer-norms">
+                    <h2 id="answer-norms">@T["AnswerNorms"]</h2>
+                    @foreach (var n in _cited)
+                    {
+                        @NormItem(n, html)
+                    }
+                    @if (_other.Count > 0)
+                    {
+                        <details class="answer__more">
+                            <summary>@T["AnswerMoreNorms"] <span class="count">@_other.Count</span></summary>
+                            @foreach (var n in _other)
+                            {
+                                @NormItem(n, html)
+                            }
+                        </details>
+                    }
+                </aside>
+            </article>
+            <HelpBlock Area="_area" />
+            <Disclaimer />
+            break;
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+
+    [SupplyParameterFromForm(FormName = "frage")] public string? Question { get; set; }
+
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+
+    private enum State { None, Working, RateLimited, Unavailable, OffTopic, Unreliable, NoBasis, Answer }
+
+    private State _state;
+    private ConsultationResult? _result;
+    private AnswerSections? _sections;
+    private AnswerHtml? _html;
+    private LegalArea? _area;
+    private List<ContextNorm> _cited = [];
+    private List<ContextNorm> _other = [];
+
+    private string PagePath => $"/{Lang}/frage";
+    private string SearchUrl => $"/{Lang}/suche?q={Uri.EscapeDataString(Question?.Trim() ?? "")}";
+
+    protected override void OnInitialized()
+    {
+        if (!SupportedLanguages.IsSupported(Lang) || !PageOptions.Enabled) Nav.NotFound();
+    }
+
+    private async Task SubmitAsync()
+    {
+        var question = Question?.Trim() ?? "";
+        if (question.Length == 0) return;
+        if (question.Length > PageOptions.MaxQuestionLength) question = question[..PageOptions.MaxQuestionLength];
+
+        var client = HttpContext?.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        if (!Limiter.TryAcquire(client))
+        {
+            _state = State.RateLimited;
+            return;
+        }
+
+        // Страница уходит сразу со строкой «Auskunft wird erstellt …», ответ дописывается (StreamRendering)
+        _state = State.Working;
+        await Task.Yield();
+
+        try
+        {
+            var result = await Consultation.AnswerAsync(question, Lang, HttpContext?.RequestAborted ?? default);
+            _result = result;
+            // В журнал — без текста вопроса и ответа (C11)
+            Logger.LogInformation("Консультация: статус {Status}, язык {Language}, ссылок {Citations}, {Seconds:F1} с, модель {Model}",
+                result.Status, result.AnswerLanguage ?? result.ExpectedLanguage, result.Citations.Count,
+                result.Duration.TotalSeconds, result.Model);
+
+            if (result.Citations.FirstOrDefault(c => c.Kind == CitationKind.Invented) is { } invented)
+            {
+                // Выдуманная норма — ответ не показывается; случаи считаются по журналу (решение владельца)
+                Logger.LogWarning(new EventId(4101, "InventedCitation"),
+                    "Консультация: выдуманная норма {Citation} — ответ не показан (модель {Model})", invented.Text, result.Model);
+                _state = State.Unreliable;
+                return;
+            }
+
+            switch (result.Status)
+            {
+                case ConsultationStatus.Answer:
+                    _sections = AnswerParser.Split(result.Text);
+                    _html = new AnswerHtml(result.Citations, Lang, PagePath, T["AnswerUnchecked"]);
+                    var cited = result.Citations.Where(c => c.Kind == CitationKind.Shown)
+                        .Select(c => (c.LawSlug, c.Segment)).Distinct().ToList();
+                    _cited = cited.Select(c => result.Context.Norms.FirstOrDefault(n => n.LawSlug == c.LawSlug && n.Segment == c.Segment))
+                        .OfType<ContextNorm>().ToList();
+                    _other = result.Context.Norms.Except(_cited).ToList();
+                    _area = await AreaOfAsync(_cited.Select(n => n.LawSlug).FirstOrDefault());
+                    _state = State.Answer;
+                    break;
+                case ConsultationStatus.OffTopic:
+                    _state = State.OffTopic;
+                    break;
+                default:
+                    _area = await AreaOfAsync(result.Hints.Select(h => h.LawSlug).FirstOrDefault());
+                    _state = State.NoBasis;
+                    break;
+            }
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or InvalidOperationException)
+        {
+            Logger.LogWarning("Консультация недоступна: {Error}", ex.GetType().Name);
+            _state = State.Unavailable;
+        }
+    }
+
+    private async Task<LegalArea?> AreaOfAsync(string? lawSlug) =>
+        lawSlug is null ? null : (await Reader.GetLawAsync(lawSlug, CancellationToken.None))?.Area;
+
+    private RenderFragment NormItem(ContextNorm n, AnswerHtml html) =>
+        @<div class="answer-norm" id="@AnswerHtml.NormAnchor(n.LawSlug, n.Segment)">
+            <a class="answer-norm__head" href="@html.SidebarHref(n.LawSlug, n.Segment)" lang="de">
+                <span class="answer-norm__citation">@n.Citation</span>
+                @if (n.Title is { } title)
+                {
+                    <span class="answer-norm__title">@title</span>
+                }
+            </a>
+            <div class="answer-norm__text" lang="de">
+                @((MarkupString)AnswerHtml.NormText(n.Text))
+                <p class="answer-norm__link"><a href="@Citation.UrlFor(Lang, n.LawSlug, n.Segment)">@T["AnswerToNorm"] →</a></p>
+            </div>
+        </div>;
+}

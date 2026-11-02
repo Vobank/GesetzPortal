@@ -137,7 +137,8 @@ public sealed class QueryRewriter(QueryRewriteOptions options, ILogger<QueryRewr
         var result = await TryAsync(_model.Value, query, ct) ?? await TryAsync(_retryModel.Value, query, ct);
         if (result is null)
         {
-            logger.LogWarning("Переписать вопрос не удалось — поиск только по исходному: {Query}", query);
+            // Текст вопроса в журнал не пишется: вопросы консультации — личные (C11)
+            logger.LogWarning("Переписать вопрос не удалось — поиск только по исходному (знаков в вопросе: {Length})", query.Length);
             return null;
         }
 

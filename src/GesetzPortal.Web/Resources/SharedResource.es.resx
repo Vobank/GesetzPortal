@@ -93,4 +93,36 @@
   <data name="OrdinancesHeading" xml:space="preserve"><value>Reglamentos dictados en virtud de esta ley</value><comment>не проверено</comment></data>
   <data name="SearchMainLaws" xml:space="preserve"><value>Leyes principales</value><comment>не проверено</comment></data>
   <data name="SearchOtherLaws" xml:space="preserve"><value>Otras leyes y reglamentos</value><comment>не проверено</comment></data>
+  <data name="NavQuestion" xml:space="preserve"><value>Hacer una pregunta</value><comment>не проверено</comment></data>
+  <data name="QuestionHeading" xml:space="preserve"><value>Pregunta sobre derecho federal</value><comment>не проверено</comment></data>
+  <data name="QuestionIntro" xml:space="preserve"><value>La respuesta se basa exclusivamente en las leyes principales (p. ej., BGB, StGB, SGB II, AufenthG) e indica la norma de cada afirmación. Puede preguntar en cualquier idioma.</value><comment>не проверено</comment></data>
+  <data name="QuestionLabel" xml:space="preserve"><value>Su pregunta</value><comment>не проверено</comment></data>
+  <data name="QuestionButton" xml:space="preserve"><value>Obtener respuesta</value><comment>не проверено</comment></data>
+  <data name="QuestionWorking" xml:space="preserve"><value>Preparando la respuesta …</value><comment>не проверено</comment></data>
+  <data name="AnswerUnderstood" xml:space="preserve"><value>Cómo se entendió la pregunta</value><comment>не проверено</comment></data>
+  <data name="AnswerResult" xml:space="preserve"><value>Resultado</value><comment>не проверено</comment></data>
+  <data name="AnswerFrist" xml:space="preserve"><value>Plazo</value><comment>не проверено</comment></data>
+  <data name="AnswerReasoning" xml:space="preserve"><value>Fundamentación</value><comment>не проверено</comment></data>
+  <data name="AnswerNorms" xml:space="preserve"><value>Normas</value><comment>не проверено</comment></data>
+  <data name="AnswerMoreNorms" xml:space="preserve"><value>Otras normas consultadas</value><comment>не проверено</comment></data>
+  <data name="AnswerToNorm" xml:space="preserve"><value>a la norma</value><comment>не проверено</comment></data>
+  <data name="AnswerUnchecked" xml:space="preserve"><value>sin verificar</value><comment>не проверено</comment></data>
+  <data name="AnswerNoBasis" xml:space="preserve"><value>Las leyes con las que trabaja el servicio no contienen respuesta a esta pregunta.</value><comment>не проверено</comment></data>
+  <data name="AnswerHints" xml:space="preserve"><value>Quizá lo regule otra ley. El servicio aún no trabaja con ella, pero puede leer el texto aquí:</value><comment>не проверено</comment></data>
+  <data name="AnswerHintsNote" xml:space="preserve"><value>Esto es un resultado de búsqueda, no una respuesta a su pregunta.</value><comment>не проверено</comment></data>
+  <data name="AnswerSearchAll" xml:space="preserve"><value>Buscar en todo el derecho federal</value><comment>не проверено</comment></data>
+  <data name="AnswerOffTopic" xml:space="preserve"><value>El servicio solo responde preguntas sobre el derecho federal alemán.</value><comment>не проверено</comment></data>
+  <data name="AnswerUnreliable" xml:space="preserve"><value>No se pudo preparar una respuesta fiable. Para su pregunta se encontraron estas normas:</value><comment>не проверено</comment></data>
+  <data name="AnswerUnavailable" xml:space="preserve"><value>El servicio no está disponible en este momento. Inténtelo más tarde o use la búsqueda.</value><comment>не проверено</comment></data>
+  <data name="AnswerRateLimited" xml:space="preserve"><value>Demasiadas preguntas en poco tiempo. Inténtelo de nuevo en unos minutos.</value><comment>не проверено</comment></data>
+  <data name="AnswerDisclaimer" xml:space="preserve"><value>Esta respuesta la generó automáticamente un modelo de lenguaje de IA, exclusivamente a partir de las normas mostradas. Es información jurídica, no asesoramiento jurídico, y puede contener errores. Solo el texto oficial alemán es vinculante.</value><comment>не проверено</comment></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Dónde obtener ayuda</value><comment>не проверено</comment></data>
+  <data name="Help_General" xml:space="preserve"><value>El asesoramiento jurídico personal lo presta un abogado (Rechtsanwalt). Con ingresos bajos se puede obtener ayuda para el asesoramiento (Beratungshilfe): el vale lo expide el juzgado local (Amtsgericht) de su domicilio.</value><comment>не проверено</comment></data>
+  <data name="Help_Civil" xml:space="preserve"><value>Sobre alquileres asesoran las asociaciones de inquilinos (Mieterverein); sobre contratos y compras, los centros de consumidores (Verbraucherzentrale).</value><comment>не проверено</comment></data>
+  <data name="Help_Labour" xml:space="preserve"><value>Los afiliados a un sindicato reciben asesoramiento jurídico de su sindicato; los demás, de un abogado especialista en derecho laboral (Fachanwalt für Arbeitsrecht). La oficina de demandas del tribunal laboral (Rechtsantragstelle) también registra demandas.</value><comment>не проверено</comment></data>
+  <data name="Help_Social" xml:space="preserve"><value>Sobre Bürgergeld, pensiones y otras prestaciones asesoran las asociaciones sociales (p. ej., VdK, SoVD), los centros de orientación para desempleados y los abogados de derecho social. El plazo para la oposición (Widerspruch) es breve.</value><comment>не проверено</comment></data>
+  <data name="Help_Migration" xml:space="preserve"><value>Asesoran gratuitamente el servicio de orientación para migrantes adultos (MBE), los servicios de migración juvenil (Jugendmigrationsdienste) y los centros de asesoramiento para refugiados.</value><comment>не проверено</comment></data>
+  <data name="Help_Tax" xml:space="preserve"><value>Con la declaración de la renta ayudan las asociaciones de asistencia fiscal para asalariados (Lohnsteuerhilfeverein) y los asesores fiscales.</value><comment>не проверено</comment></data>
+  <data name="Help_Criminal" xml:space="preserve"><value>Quien sea acusado debería acudir a un abogado defensor; en ciertos casos el tribunal designa uno de oficio (Pflichtverteidigung). A las víctimas de delitos las ayudan los servicios de atención a víctimas.</value><comment>не проверено</comment></data>
+  <data name="Help_Transport" xml:space="preserve"><value>Sobre multas asesoran los abogados especialistas en derecho de tráfico; los clubes automovilísticos suelen ofrecer a sus socios una primera consulta.</value><comment>не проверено</comment></data>
 </root>

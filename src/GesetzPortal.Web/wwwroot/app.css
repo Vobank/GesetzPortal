@@ -137,6 +137,7 @@ h1:focus { outline: none; }
     text-decoration: none;
     font-weight: 500;
 }
+.site-nav { display: flex; gap: 1.25rem; }
 .site-nav a:hover { text-decoration: underline; }
 
 /* Поиск: в шапке и на странице поиска */
@@ -414,6 +415,113 @@ h1:focus { outline: none; }
 }
 .list-pager a[rel="next"] { justify-self: end; }
 .list-pager__position { color: var(--ink-faint); font-size: 0.875rem; }
+
+/* ---------- Консультация «Frage zum Bundesrecht» (C11): справка, не чат ---------- */
+
+.question-form { max-width: 44rem; margin-block: 0 2rem; }
+.question-form label { display: block; font-size: 0.875rem; color: var(--ink-soft); margin-block-end: 0.375rem; }
+.question-form textarea {
+    display: block;
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule-strong);
+    padding: 0.625rem 0.75rem;
+    resize: vertical;
+}
+.question-form button {
+    margin-block-start: 0.75rem;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--paper);
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.5rem 1.25rem;
+    cursor: pointer;
+}
+.question-form button:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+.answer-working { color: var(--ink-soft); font-style: italic; }
+.answer-message { max-width: 44rem; }
+.answer-message p { margin-block: 0 0.75rem; }
+
+.answer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    border-block-start: 1px solid var(--rule-strong);
+    padding-block-start: 1.5rem;
+}
+@media (min-width: 60rem) {
+    .answer { grid-template-columns: minmax(0, 1fr) 22rem; gap: 3rem; }
+}
+
+.answer h2, .answer-help h2 {
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    margin-block: 0 0.5rem;
+}
+.answer__main section { margin-block-end: 1.5rem; }
+.answer__main p, .answer__main li { font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.6; }
+.answer__main p { margin-block: 0 0.75rem; }
+.answer__question blockquote {
+    margin: 0;
+    padding-inline-start: 0.75rem;
+    border-inline-start: 2px solid var(--rule-strong);
+    color: var(--ink-soft);
+    white-space: pre-line;
+}
+.answer__understood { background: color-mix(in srgb, var(--rule) 35%, transparent); padding: 0.75rem 1rem; }
+.answer__understood p { margin: 0; }
+.answer__result p { font-size: 1.1875rem; }
+.answer__frist {
+    border: 1px solid var(--accent);
+    border-inline-start-width: 4px;
+    padding: 0.625rem 1rem;
+    margin-block: 0 1.5rem;
+}
+.answer__frist strong { font-family: var(--font-ui); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-inline-end: 0.5rem; }
+.answer-unchecked { font-family: var(--font-ui); font-size: 0.8125rem; color: var(--ink-faint); }
+
+.answer__norms { border-block-start: 1px solid var(--rule); padding-block-start: 1rem; }
+@media (min-width: 60rem) {
+    .answer__norms { border-block-start: 0; border-inline-start: 1px solid var(--rule); padding-block-start: 0; padding-inline-start: 1.5rem; }
+}
+.answer-norm { border-block-end: 1px solid var(--rule); }
+.answer-norm__head { display: block; padding-block: 0.5rem; text-decoration: none; color: var(--ink); }
+.answer-norm__head:hover .answer-norm__title { color: var(--accent); text-decoration: underline; }
+.answer-norm__citation { display: block; font-weight: 600; }
+.answer-norm__title { display: block; font-family: var(--font-text); font-size: 0.9375rem; color: var(--ink-soft); }
+/* Текст нормы открывается одним щелчком: по ссылке в ответе или по заголовку (:target, без JavaScript) */
+.answer-norm__text { display: none; font-family: var(--font-text); font-size: 0.9375rem; line-height: 1.55; padding-block-end: 0.75rem; }
+.answer-norm:target .answer-norm__text { display: block; }
+.answer-norm:target .answer-norm__head { color: var(--accent); }
+.answer-norm__text p { margin-block: 0 0.5rem; }
+.answer-norm__link { font-family: var(--font-ui); font-size: 0.875rem; }
+.answer__more { margin-block-start: 1rem; }
+.answer__more summary { cursor: pointer; font-size: 0.875rem; color: var(--ink-soft); padding-block: 0.25rem; }
+
+.answer-hints { padding-inline-start: 1.25rem; }
+.answer-hints li { margin-block-end: 0.5rem; }
+.answer-hints__law { display: block; font-size: 0.875rem; color: var(--ink-faint); }
+
+.answer-help { max-width: 44rem; margin-block: 2rem 1rem; padding-block-start: 1rem; border-block-start: 1px solid var(--rule); }
+.answer-help p { margin-block: 0 0.5rem; }
+.answer-disclaimer {
+    max-width: 44rem;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+    background: color-mix(in srgb, var(--rule) 25%, transparent);
+    padding: 0.75rem 1rem;
+    margin-block: 1rem 2rem;
+}
 
 /* ---------- Страница закона ---------- */
 

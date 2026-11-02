@@ -93,4 +93,36 @@
   <data name="OrdinancesHeading" xml:space="preserve"><value>Règlements pris en application de cette loi</value><comment>не проверено</comment></data>
   <data name="SearchMainLaws" xml:space="preserve"><value>Lois principales</value><comment>не проверено</comment></data>
   <data name="SearchOtherLaws" xml:space="preserve"><value>Autres lois et règlements</value><comment>не проверено</comment></data>
+  <data name="NavQuestion" xml:space="preserve"><value>Poser une question</value><comment>не проверено</comment></data>
+  <data name="QuestionHeading" xml:space="preserve"><value>Question sur le droit fédéral</value><comment>не проверено</comment></data>
+  <data name="QuestionIntro" xml:space="preserve"><value>La réponse repose exclusivement sur les lois principales (p. ex. BGB, StGB, SGB II, AufenthG) et indique la disposition pour chaque affirmation. Vous pouvez poser votre question dans toutes les langues.</value><comment>не проверено</comment></data>
+  <data name="QuestionLabel" xml:space="preserve"><value>Votre question</value><comment>не проверено</comment></data>
+  <data name="QuestionButton" xml:space="preserve"><value>Obtenir la réponse</value><comment>не проверено</comment></data>
+  <data name="QuestionWorking" xml:space="preserve"><value>Réponse en préparation …</value><comment>не проверено</comment></data>
+  <data name="AnswerUnderstood" xml:space="preserve"><value>Comment la question a été comprise</value><comment>не проверено</comment></data>
+  <data name="AnswerResult" xml:space="preserve"><value>Résultat</value><comment>не проверено</comment></data>
+  <data name="AnswerFrist" xml:space="preserve"><value>Délai</value><comment>не проверено</comment></data>
+  <data name="AnswerReasoning" xml:space="preserve"><value>Motivation</value><comment>не проверено</comment></data>
+  <data name="AnswerNorms" xml:space="preserve"><value>Dispositions</value><comment>не проверено</comment></data>
+  <data name="AnswerMoreNorms" xml:space="preserve"><value>Autres dispositions consultées</value><comment>не проверено</comment></data>
+  <data name="AnswerToNorm" xml:space="preserve"><value>vers la disposition</value><comment>не проверено</comment></data>
+  <data name="AnswerUnchecked" xml:space="preserve"><value>non vérifié</value><comment>не проверено</comment></data>
+  <data name="AnswerNoBasis" xml:space="preserve"><value>Les lois avec lesquelles le service travaille ne contiennent pas de réponse à cette question.</value><comment>не проверено</comment></data>
+  <data name="AnswerHints" xml:space="preserve"><value>Une autre loi régit peut-être cette question. Le service ne travaille pas encore avec elle, mais vous pouvez en lire le texte ici :</value><comment>не проверено</comment></data>
+  <data name="AnswerHintsNote" xml:space="preserve"><value>Ceci est un résultat de recherche, pas une réponse à votre question.</value><comment>не проверено</comment></data>
+  <data name="AnswerSearchAll" xml:space="preserve"><value>Rechercher dans tout le droit fédéral</value><comment>не проверено</comment></data>
+  <data name="AnswerOffTopic" xml:space="preserve"><value>Le service répond uniquement aux questions sur le droit fédéral allemand.</value><comment>не проверено</comment></data>
+  <data name="AnswerUnreliable" xml:space="preserve"><value>Aucune réponse fiable n’a pu être préparée. Pour votre question, ces dispositions ont été trouvées :</value><comment>не проверено</comment></data>
+  <data name="AnswerUnavailable" xml:space="preserve"><value>Le service est actuellement indisponible. Veuillez réessayer plus tard ou utiliser la recherche.</value><comment>не проверено</comment></data>
+  <data name="AnswerRateLimited" xml:space="preserve"><value>Trop de questions en peu de temps. Veuillez réessayer dans quelques minutes.</value><comment>не проверено</comment></data>
+  <data name="AnswerDisclaimer" xml:space="preserve"><value>Cette réponse a été générée automatiquement par un modèle de langage d’IA, uniquement sur la base des dispositions affichées. Il s’agit d’une information juridique, non d’un conseil juridique, et elle peut contenir des erreurs. Seul le texte officiel allemand fait foi.</value><comment>не проверено</comment></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Où obtenir de l’aide</value><comment>не проверено</comment></data>
+  <data name="Help_General" xml:space="preserve"><value>Un conseil juridique personnel est donné par un avocat (Rechtsanwalt). En cas de faibles revenus, une aide au conseil (Beratungshilfe) est possible – le bon est délivré par le tribunal d’instance (Amtsgericht) de votre domicile.</value><comment>не проверено</comment></data>
+  <data name="Help_Civil" xml:space="preserve"><value>Pour le loyer, les associations de locataires (Mieterverein) conseillent ; pour les contrats et achats, les centres de consommateurs (Verbraucherzentrale).</value><comment>не проверено</comment></data>
+  <data name="Help_Labour" xml:space="preserve"><value>Les membres d’un syndicat obtiennent un conseil juridique auprès de leur syndicat, les autres auprès d’un avocat spécialisé en droit du travail (Fachanwalt für Arbeitsrecht). Le bureau des requêtes du tribunal du travail (Rechtsantragstelle) enregistre aussi les demandes.</value><comment>не проверено</comment></data>
+  <data name="Help_Social" xml:space="preserve"><value>Pour le Bürgergeld, les retraites et les autres prestations, conseillent les associations sociales (p. ex. VdK, SoVD), les centres d’aide aux chômeurs et les avocats en droit social. Le délai d’opposition (Widerspruch) est court.</value><comment>не проверено</comment></data>
+  <data name="Help_Migration" xml:space="preserve"><value>Conseillent gratuitement le service de conseil aux migrants adultes (MBE), les services pour jeunes migrants (Jugendmigrationsdienste) et les centres de conseil aux réfugiés.</value><comment>не проверено</comment></data>
+  <data name="Help_Tax" xml:space="preserve"><value>Pour la déclaration d’impôts, les associations d’aide fiscale aux salariés (Lohnsteuerhilfeverein) et les conseillers fiscaux vous aident.</value><comment>не проверено</comment></data>
+  <data name="Help_Criminal" xml:space="preserve"><value>Une personne mise en cause devrait faire appel à un avocat de la défense ; dans certains cas, le tribunal en désigne un d’office (Pflichtverteidigung). Les services d’aide aux victimes aident les victimes d’infractions.</value><comment>не проверено</comment></data>
+  <data name="Help_Transport" xml:space="preserve"><value>Pour les amendes, conseillent les avocats spécialisés en droit routier ; les clubs automobiles offrent souvent un premier conseil à leurs membres.</value><comment>не проверено</comment></data>
 </root>

@@ -93,4 +93,36 @@
   <data name="OrdinancesHeading" xml:space="preserve"><value>Постанови, видані на підставі цього закону</value><comment>не проверено</comment></data>
   <data name="SearchMainLaws" xml:space="preserve"><value>Головні закони</value><comment>не проверено</comment></data>
   <data name="SearchOtherLaws" xml:space="preserve"><value>Інші закони та постанови</value><comment>не проверено</comment></data>
+  <data name="NavQuestion" xml:space="preserve"><value>Поставити запитання</value><comment>не проверено</comment></data>
+  <data name="QuestionHeading" xml:space="preserve"><value>Запитання про федеральне право</value><comment>не проверено</comment></data>
+  <data name="QuestionIntro" xml:space="preserve"><value>Відповідь ґрунтується лише на основних законах (наприклад, BGB, StGB, SGB II, AufenthG) і до кожного твердження вказує норму. Запитувати можна будь-якою мовою.</value><comment>не проверено</comment></data>
+  <data name="QuestionLabel" xml:space="preserve"><value>Ваше запитання</value><comment>не проверено</comment></data>
+  <data name="QuestionButton" xml:space="preserve"><value>Отримати відповідь</value><comment>не проверено</comment></data>
+  <data name="QuestionWorking" xml:space="preserve"><value>Відповідь готується …</value><comment>не проверено</comment></data>
+  <data name="AnswerUnderstood" xml:space="preserve"><value>Як зрозуміли запитання</value><comment>не проверено</comment></data>
+  <data name="AnswerResult" xml:space="preserve"><value>Висновок</value><comment>не проверено</comment></data>
+  <data name="AnswerFrist" xml:space="preserve"><value>Строк</value><comment>не проверено</comment></data>
+  <data name="AnswerReasoning" xml:space="preserve"><value>Обґрунтування</value><comment>не проверено</comment></data>
+  <data name="AnswerNorms" xml:space="preserve"><value>Норми</value><comment>не проверено</comment></data>
+  <data name="AnswerMoreNorms" xml:space="preserve"><value>Інші використані норми</value><comment>не проверено</comment></data>
+  <data name="AnswerToNorm" xml:space="preserve"><value>до норми</value><comment>не проверено</comment></data>
+  <data name="AnswerUnchecked" xml:space="preserve"><value>не перевірено</value><comment>не проверено</comment></data>
+  <data name="AnswerNoBasis" xml:space="preserve"><value>У законах, з якими працює сервіс, відповіді на це запитання немає.</value><comment>не проверено</comment></data>
+  <data name="AnswerHints" xml:space="preserve"><value>Можливо, це регулює інший закон. Сервіс із ним поки не працює, але текст можна прочитати тут:</value><comment>не проверено</comment></data>
+  <data name="AnswerHintsNote" xml:space="preserve"><value>Це результат пошуку, а не відповідь на ваше запитання.</value><comment>не проверено</comment></data>
+  <data name="AnswerSearchAll" xml:space="preserve"><value>Шукати в усьому федеральному праві</value><comment>не проверено</comment></data>
+  <data name="AnswerOffTopic" xml:space="preserve"><value>Сервіс відповідає лише на запитання про федеральне право Німеччини.</value><comment>не проверено</comment></data>
+  <data name="AnswerUnreliable" xml:space="preserve"><value>Надійну відповідь підготувати не вдалося. За вашим запитанням знайдено ці норми:</value><comment>не проверено</comment></data>
+  <data name="AnswerUnavailable" xml:space="preserve"><value>Сервіс зараз недоступний. Спробуйте пізніше або скористайтеся пошуком.</value><comment>не проверено</comment></data>
+  <data name="AnswerRateLimited" xml:space="preserve"><value>Забагато запитань за короткий час. Спробуйте за кілька хвилин.</value><comment>не проверено</comment></data>
+  <data name="AnswerDisclaimer" xml:space="preserve"><value>Цю відповідь автоматично створила мовна модель ШІ — лише на основі показаних норм. Це правова інформація, а не юридична консультація, і в ній можливі помилки. Юридичну силу має лише офіційний німецький текст.</value><comment>не проверено</comment></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Де отримати допомогу</value><comment>не проверено</comment></data>
+  <data name="Help_General" xml:space="preserve"><value>Особисту юридичну консультацію надає адвокат (Rechtsanwalt). За низького доходу можна отримати допомогу на консультацію (Beratungshilfe) — направлення видає дільничний суд (Amtsgericht) за місцем проживання.</value><comment>не проверено</comment></data>
+  <data name="Help_Civil" xml:space="preserve"><value>З питань оренди консультують спілки орендарів (Mieterverein), з договорів і покупок — центри захисту прав споживачів (Verbraucherzentrale).</value><comment>не проверено</comment></data>
+  <data name="Help_Labour" xml:space="preserve"><value>Члени профспілки отримують юридичну консультацію у своїй профспілці, інші — в адвоката з трудового права (Fachanwalt für Arbeitsrecht). Позов можна подати й через приймальню трудового суду (Rechtsantragstelle).</value><comment>не проверено</comment></data>
+  <data name="Help_Social" xml:space="preserve"><value>Щодо Bürgergeld, пенсій та інших виплат консультують соціальні спілки (наприклад, VdK, SoVD), консультації для безробітних і адвокати із соціального права. Строк для заперечення (Widerspruch) короткий.</value><comment>не проверено</comment></data>
+  <data name="Help_Migration" xml:space="preserve"><value>Безкоштовно консультують міграційна служба для дорослих (MBE), молодіжні міграційні служби (Jugendmigrationsdienste) та консультації для біженців.</value><comment>не проверено</comment></data>
+  <data name="Help_Tax" xml:space="preserve"><value>З податковою декларацією допомагають об’єднання допомоги з податку на заробітну плату (Lohnsteuerhilfeverein, для працівників) і податкові консультанти.</value><comment>не проверено</comment></data>
+  <data name="Help_Criminal" xml:space="preserve"><value>Обвинуваченому варто звернутися до захисника; у деяких випадках суд призначає захисника сам (Pflichtverteidigung). Жертвам злочинів допомагають служби підтримки потерпілих.</value><comment>не проверено</comment></data>
+  <data name="Help_Transport" xml:space="preserve"><value>Щодо штрафів консультують адвокати з транспортного права; автоклуби часто надають своїм членам первинну консультацію.</value><comment>не проверено</comment></data>
 </root>

@@ -93,4 +93,36 @@
   <data name="OrdinancesHeading" xml:space="preserve"><value>Rozporządzenia wydane na podstawie tej ustawy</value><comment>не проверено</comment></data>
   <data name="SearchMainLaws" xml:space="preserve"><value>Najważniejsze ustawy</value><comment>не проверено</comment></data>
   <data name="SearchOtherLaws" xml:space="preserve"><value>Inne ustawy i rozporządzenia</value><comment>не проверено</comment></data>
+  <data name="NavQuestion" xml:space="preserve"><value>Zadaj pytanie</value><comment>не проверено</comment></data>
+  <data name="QuestionHeading" xml:space="preserve"><value>Pytanie o prawo federalne</value><comment>не проверено</comment></data>
+  <data name="QuestionIntro" xml:space="preserve"><value>Odpowiedź opiera się wyłącznie na podstawowych ustawach (np. BGB, StGB, SGB II, AufenthG) i przy każdym stwierdzeniu podaje przepis. Pytać można w każdym języku.</value><comment>не проверено</comment></data>
+  <data name="QuestionLabel" xml:space="preserve"><value>Twoje pytanie</value><comment>не проверено</comment></data>
+  <data name="QuestionButton" xml:space="preserve"><value>Uzyskaj odpowiedź</value><comment>не проверено</comment></data>
+  <data name="QuestionWorking" xml:space="preserve"><value>Odpowiedź jest przygotowywana …</value><comment>не проверено</comment></data>
+  <data name="AnswerUnderstood" xml:space="preserve"><value>Jak zrozumiano pytanie</value><comment>не проверено</comment></data>
+  <data name="AnswerResult" xml:space="preserve"><value>Wynik</value><comment>не проверено</comment></data>
+  <data name="AnswerFrist" xml:space="preserve"><value>Termin</value><comment>не проверено</comment></data>
+  <data name="AnswerReasoning" xml:space="preserve"><value>Uzasadnienie</value><comment>не проверено</comment></data>
+  <data name="AnswerNorms" xml:space="preserve"><value>Przepisy</value><comment>не проверено</comment></data>
+  <data name="AnswerMoreNorms" xml:space="preserve"><value>Inne wykorzystane przepisy</value><comment>не проверено</comment></data>
+  <data name="AnswerToNorm" xml:space="preserve"><value>do przepisu</value><comment>не проверено</comment></data>
+  <data name="AnswerUnchecked" xml:space="preserve"><value>niesprawdzone</value><comment>не проверено</comment></data>
+  <data name="AnswerNoBasis" xml:space="preserve"><value>W ustawach, z którymi pracuje serwis, nie ma odpowiedzi na to pytanie.</value><comment>не проверено</comment></data>
+  <data name="AnswerHints" xml:space="preserve"><value>Być może reguluje to inna ustawa. Serwis jeszcze z nią nie pracuje, ale tekst można przeczytać tutaj:</value><comment>не проверено</comment></data>
+  <data name="AnswerHintsNote" xml:space="preserve"><value>To wynik wyszukiwania, a nie odpowiedź na Twoje pytanie.</value><comment>не проверено</comment></data>
+  <data name="AnswerSearchAll" xml:space="preserve"><value>Szukaj w całym prawie federalnym</value><comment>не проверено</comment></data>
+  <data name="AnswerOffTopic" xml:space="preserve"><value>Serwis odpowiada tylko na pytania o niemieckie prawo federalne.</value><comment>не проверено</comment></data>
+  <data name="AnswerUnreliable" xml:space="preserve"><value>Nie udało się przygotować wiarygodnej odpowiedzi. Do Twojego pytania znaleziono te przepisy:</value><comment>не проверено</comment></data>
+  <data name="AnswerUnavailable" xml:space="preserve"><value>Serwis jest obecnie niedostępny. Spróbuj później lub skorzystaj z wyszukiwarki.</value><comment>не проверено</comment></data>
+  <data name="AnswerRateLimited" xml:space="preserve"><value>Zbyt wiele pytań w krótkim czasie. Spróbuj ponownie za kilka minut.</value><comment>не проверено</comment></data>
+  <data name="AnswerDisclaimer" xml:space="preserve"><value>Ta odpowiedź została wygenerowana automatycznie przez model językowy AI – wyłącznie na podstawie pokazanych przepisów. Jest informacją prawną, a nie poradą prawną, i może zawierać błędy. Moc prawną ma wyłącznie urzędowy tekst niemiecki.</value><comment>не проверено</comment></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Gdzie uzyskać pomoc</value><comment>не проверено</comment></data>
+  <data name="Help_General" xml:space="preserve"><value>Osobistej porady prawnej udziela adwokat (Rechtsanwalt). Przy niskich dochodach przysługuje pomoc w uzyskaniu porady (Beratungshilfe) – zaświadczenie wydaje sąd rejonowy (Amtsgericht) właściwy dla miejsca zamieszkania.</value><comment>не проверено</comment></data>
+  <data name="Help_Civil" xml:space="preserve"><value>W sprawach najmu doradzają związki lokatorów (Mieterverein), w sprawach umów i zakupów – centra konsumenckie (Verbraucherzentrale).</value><comment>не проверено</comment></data>
+  <data name="Help_Labour" xml:space="preserve"><value>Członkowie związków zawodowych otrzymują poradę prawną w swoim związku, pozostali – u adwokata specjalisty prawa pracy (Fachanwalt für Arbeitsrecht). Pozew przyjmuje też biuro wniosków sądu pracy (Rechtsantragstelle).</value><comment>не проверено</comment></data>
+  <data name="Help_Social" xml:space="preserve"><value>W sprawach Bürgergeld, emerytur i innych świadczeń doradzają związki socjalne (np. VdK, SoVD), poradnie dla bezrobotnych i adwokaci prawa socjalnego. Termin na sprzeciw (Widerspruch) jest krótki.</value><comment>не проверено</comment></data>
+  <data name="Help_Migration" xml:space="preserve"><value>Bezpłatnie doradzają poradnie migracyjne dla dorosłych (MBE), młodzieżowe służby migracyjne (Jugendmigrationsdienste) i poradnie dla uchodźców.</value><comment>не проверено</comment></data>
+  <data name="Help_Tax" xml:space="preserve"><value>Przy zeznaniu podatkowym pomagają stowarzyszenia pomocy w podatku od wynagrodzeń (Lohnsteuerhilfeverein, dla pracowników) oraz doradcy podatkowi.</value><comment>не проверено</comment></data>
+  <data name="Help_Criminal" xml:space="preserve"><value>Osoba oskarżona powinna skontaktować się z obrońcą; w niektórych przypadkach sąd wyznacza obrońcę z urzędu (Pflichtverteidigung). Ofiarom przestępstw pomagają poradnie dla pokrzywdzonych.</value><comment>не проверено</comment></data>
+  <data name="Help_Transport" xml:space="preserve"><value>W sprawie mandatów doradzają adwokaci prawa drogowego; kluby automobilowe często oferują członkom wstępną poradę.</value><comment>не проверено</comment></data>
 </root>

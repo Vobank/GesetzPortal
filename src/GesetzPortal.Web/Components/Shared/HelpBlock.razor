@@ -1,0 +1,29 @@
+@inject IStringLocalizer<SharedResource> T
+
+@* «Wo Sie Hilfe bekommen» (решение владельца, C11): заранее написанный текст по отрасли вопроса, не от модели.
+   Отрасль — закон первой процитированной нормы (при отказе — первой подсказки). Тексты — вопрос к юристу (Q8). *@
+<section class="answer-help" aria-labelledby="answer-help">
+    <h2 id="answer-help">@T["HelpHeading"]</h2>
+    @if (HelpKey(Area) is { } key)
+    {
+        <p>@T[key]</p>
+    }
+    <p>@T["Help_General"]</p>
+</section>
+
+@code {
+    [Parameter] public LegalArea? Area { get; set; }
+
+    /// <summary>Отрасль → строка с подсказкой; null — только общий текст.</summary>
+    public static string? HelpKey(LegalArea? area) => area switch
+    {
+        LegalArea.Civil => "Help_Civil",
+        LegalArea.Labour => "Help_Labour",
+        LegalArea.Social => "Help_Social",
+        LegalArea.Migration => "Help_Migration",
+        LegalArea.Tax => "Help_Tax",
+        LegalArea.Criminal => "Help_Criminal",
+        LegalArea.Transport => "Help_Transport",
+        _ => null,
+    };
+}
