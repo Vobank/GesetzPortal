@@ -183,6 +183,21 @@ public sealed class ImportWorker(
         {
             logger.LogError(ex, "Ошибка переноса словаря синонимов в базу");
         }
+
+        // Отрасли законов (Q18) — из law-areas.json; справочник LawCatalog важнее файла
+        try
+        {
+            using var scope = scopes.CreateScope();
+            var areas = await scope.ServiceProvider.GetRequiredService<GesetzPortal.Infrastructure.Areas.LawAreaSync>()
+                .SyncAsync(GesetzPortal.Infrastructure.Areas.LawAreaSync.LoadEmbedded(), ct);
+            logger.LogInformation("Отрасли законов: изменено {Applied}, без изменений {Unchanged}", areas.Applied, areas.Unchanged);
+            if (areas.MissingLaws.Count > 0)
+                logger.LogWarning("Законы файла отраслей не найдены в базе: {Missing}", string.Join(", ", areas.MissingLaws.Take(50)));
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogError(ex, "Ошибка переноса отраслей законов в базу");
+        }
     }
 
     private async Task<bool> CanConnectAsync(CancellationToken ct)

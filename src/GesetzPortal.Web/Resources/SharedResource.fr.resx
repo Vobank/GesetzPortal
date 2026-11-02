@@ -80,4 +80,15 @@
   <data name="PageOf" xml:space="preserve"><value>Page {0} sur {1}</value><comment>не проверено</comment></data>
   <data name="SearchLawsByName" xml:space="preserve"><value>Lois dont le nom correspond :</value><comment>не проверено</comment></data>
   <data name="SearchLawsByNameAll" xml:space="preserve"><value>toutes les correspondances dans la liste des lois : {0}</value><comment>не проверено</comment></data>
+  <data name="Area_Finance" xml:space="preserve"><value>Banques, marchés financiers, assurances</value><comment>не проверено</comment></data>
+  <data name="Area_Economy" xml:space="preserve"><value>Économie et énergie</value><comment>не проверено</comment></data>
+  <data name="Area_Transport" xml:space="preserve"><value>Transports</value><comment>не проверено</comment></data>
+  <data name="Area_Environment" xml:space="preserve"><value>Environnement et agriculture</value><comment>не проверено</comment></data>
+  <data name="Area_Health" xml:space="preserve"><value>Santé</value><comment>не проверено</comment></data>
+  <data name="Area_Education" xml:space="preserve"><value>Éducation, science et culture</value><comment>не проверено</comment></data>
+  <data name="Area_Defence" xml:space="preserve"><value>Défense</value><comment>не проверено</comment></data>
+  <data name="AreasUnreviewed" xml:space="preserve"><value>Les domaines du droit ont été attribués pour la plupart automatiquement et n’ont pas encore été vérifiés.</value><comment>не проверено</comment></data>
+  <data name="AreaLabel" xml:space="preserve"><value>Domaine du droit</value><comment>не проверено</comment></data>
+  <data name="AreaAuto" xml:space="preserve"><value>attribué automatiquement, non vérifié</value><comment>не проверено</comment></data>
+  <data name="OrdinancesHeading" xml:space="preserve"><value>Règlements pris en application de cette loi</value><comment>не проверено</comment></data>
 </root>

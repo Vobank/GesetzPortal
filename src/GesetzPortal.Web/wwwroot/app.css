@@ -416,6 +416,13 @@ h1:focus { outline: none; }
 
 /* ---------- Страница закона ---------- */
 
+/* Постановления на основании закона (страница закона) */
+.law-ordinances { margin-block: 1.5rem; }
+.law-ordinances summary { cursor: pointer; list-style-position: outside; }
+.law-ordinances summary h2 { display: inline; font-size: 1.125rem; }
+.law-ordinances .law-list { margin-block-start: 0.75rem; }
+
+
 .law-head { margin-block-end: 1.5rem; }
 
 .law-head__abbr {

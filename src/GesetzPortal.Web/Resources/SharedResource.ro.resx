@@ -80,4 +80,15 @@
   <data name="PageOf" xml:space="preserve"><value>Pagina {0} din {1}</value><comment>не проверено</comment></data>
   <data name="SearchLawsByName" xml:space="preserve"><value>Legi cu denumire potrivită:</value><comment>не проверено</comment></data>
   <data name="SearchLawsByNameAll" xml:space="preserve"><value>toate rezultatele din lista legilor: {0}</value><comment>не проверено</comment></data>
+  <data name="Area_Finance" xml:space="preserve"><value>Bănci, piața de capital, asigurări</value><comment>не проверено</comment></data>
+  <data name="Area_Economy" xml:space="preserve"><value>Economie și energie</value><comment>не проверено</comment></data>
+  <data name="Area_Transport" xml:space="preserve"><value>Transporturi</value><comment>не проверено</comment></data>
+  <data name="Area_Environment" xml:space="preserve"><value>Mediu și agricultură</value><comment>не проверено</comment></data>
+  <data name="Area_Health" xml:space="preserve"><value>Sănătate</value><comment>не проверено</comment></data>
+  <data name="Area_Education" xml:space="preserve"><value>Educație, știință și cultură</value><comment>не проверено</comment></data>
+  <data name="Area_Defence" xml:space="preserve"><value>Apărare</value><comment>не проверено</comment></data>
+  <data name="AreasUnreviewed" xml:space="preserve"><value>Domeniile de drept au fost atribuite în mare parte automat și nu au fost încă verificate.</value><comment>не проверено</comment></data>
+  <data name="AreaLabel" xml:space="preserve"><value>Domeniu de drept</value><comment>не проверено</comment></data>
+  <data name="AreaAuto" xml:space="preserve"><value>atribuit automat, neverificat</value><comment>не проверено</comment></data>
+  <data name="OrdinancesHeading" xml:space="preserve"><value>Regulamente emise în temeiul acestei legi</value><comment>не проверено</comment></data>
 </root>

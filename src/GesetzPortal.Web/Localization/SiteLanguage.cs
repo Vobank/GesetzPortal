@@ -66,6 +66,13 @@ public static class SiteLanguage
         LegalArea.Social => "sozialrecht",
         LegalArea.Tax => "steuerrecht",
         LegalArea.Procedure => "verfahrensrecht",
+        LegalArea.Finance => "finanzen",
+        LegalArea.Economy => "wirtschaft",
+        LegalArea.Transport => "verkehr",
+        LegalArea.Environment => "umwelt",
+        LegalArea.Health => "gesundheit",
+        LegalArea.Education => "bildung",
+        LegalArea.Defence => "verteidigung",
         _ => "sonstige",
     };
 
@@ -115,11 +122,12 @@ public static class SiteLanguage
         return $"/{lang}/gesetze" + (parts.Count > 0 ? "?" + string.Join('&', parts) : "");
     }
 
-    /// <summary>Порядок отраслей в списке: сначала основные.</summary>
+    /// <summary>Порядок отраслей в списке (Q18): от государства и общих отраслей к специальным, «прочее» — в конце.</summary>
     public static readonly IReadOnlyList<LegalArea> AreaOrder =
     [
-        LegalArea.Constitutional, LegalArea.Civil, LegalArea.Commercial, LegalArea.Labour,
-        LegalArea.Criminal, LegalArea.Administrative, LegalArea.Migration, LegalArea.Social,
-        LegalArea.Tax, LegalArea.Procedure, LegalArea.Unclassified,
+        LegalArea.Constitutional, LegalArea.Administrative, LegalArea.Procedure, LegalArea.Civil, LegalArea.Commercial,
+        LegalArea.Labour, LegalArea.Social, LegalArea.Tax, LegalArea.Finance, LegalArea.Criminal, LegalArea.Migration,
+        LegalArea.Economy, LegalArea.Transport, LegalArea.Environment, LegalArea.Health, LegalArea.Education,
+        LegalArea.Defence, LegalArea.Unclassified,
     ];
 }

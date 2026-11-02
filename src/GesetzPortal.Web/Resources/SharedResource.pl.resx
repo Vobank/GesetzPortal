@@ -80,4 +80,15 @@
   <data name="PageOf" xml:space="preserve"><value>Strona {0} z {1}</value><comment>не проверено</comment></data>
   <data name="SearchLawsByName" xml:space="preserve"><value>Ustawy o pasującej nazwie:</value><comment>не проверено</comment></data>
   <data name="SearchLawsByNameAll" xml:space="preserve"><value>wszystkie wyniki w wykazie ustaw: {0}</value><comment>не проверено</comment></data>
+  <data name="Area_Finance" xml:space="preserve"><value>Bankowość, rynek kapitałowy, ubezpieczenia</value><comment>не проверено</comment></data>
+  <data name="Area_Economy" xml:space="preserve"><value>Gospodarka i energetyka</value><comment>не проверено</comment></data>
+  <data name="Area_Transport" xml:space="preserve"><value>Transport</value><comment>не проверено</comment></data>
+  <data name="Area_Environment" xml:space="preserve"><value>Środowisko i rolnictwo</value><comment>не проверено</comment></data>
+  <data name="Area_Health" xml:space="preserve"><value>Zdrowie</value><comment>не проверено</comment></data>
+  <data name="Area_Education" xml:space="preserve"><value>Edukacja, nauka i kultura</value><comment>не проверено</comment></data>
+  <data name="Area_Defence" xml:space="preserve"><value>Obronność</value><comment>не проверено</comment></data>
+  <data name="AreasUnreviewed" xml:space="preserve"><value>Dziedziny prawa przypisano w większości automatycznie i nie zostały jeszcze sprawdzone.</value><comment>не проверено</comment></data>
+  <data name="AreaLabel" xml:space="preserve"><value>Dziedzina prawa</value><comment>не проверено</comment></data>
+  <data name="AreaAuto" xml:space="preserve"><value>przypisano automatycznie, niesprawdzone</value><comment>не проверено</comment></data>
+  <data name="OrdinancesHeading" xml:space="preserve"><value>Rozporządzenia wydane na podstawie tej ustawy</value><comment>не проверено</comment></data>
 </root>

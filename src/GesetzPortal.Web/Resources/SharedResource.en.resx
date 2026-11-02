@@ -78,4 +78,15 @@
   <data name="PageOf" xml:space="preserve"><value>Page {0} of {1}</value></data>
   <data name="SearchLawsByName" xml:space="preserve"><value>Laws with a matching name:</value></data>
   <data name="SearchLawsByNameAll" xml:space="preserve"><value>all matches in the list of laws: {0}</value></data>
+  <data name="Area_Finance" xml:space="preserve"><value>Banking, capital markets, insurance</value></data>
+  <data name="Area_Economy" xml:space="preserve"><value>Economy and energy</value></data>
+  <data name="Area_Transport" xml:space="preserve"><value>Transport</value></data>
+  <data name="Area_Environment" xml:space="preserve"><value>Environment and agriculture</value></data>
+  <data name="Area_Health" xml:space="preserve"><value>Health</value></data>
+  <data name="Area_Education" xml:space="preserve"><value>Education, science and culture</value></data>
+  <data name="Area_Defence" xml:space="preserve"><value>Defence</value></data>
+  <data name="AreasUnreviewed" xml:space="preserve"><value>Most areas of law were assigned automatically and have not yet been checked.</value></data>
+  <data name="AreaLabel" xml:space="preserve"><value>Area of law</value></data>
+  <data name="AreaAuto" xml:space="preserve"><value>assigned automatically, not checked</value></data>
+  <data name="OrdinancesHeading" xml:space="preserve"><value>Ordinances issued under this act</value></data>
 </root>

@@ -17,6 +17,9 @@
 //       статус ответа, проверка ссылок по базе, сравнение моделей: report.md, answers-<модель>.md;
 //       если в папке есть review.json — отдельный раздел «Оценка Claude Code» (не программа, проверит юрист)
 //
+//   dotnet run --project tools/GesetzPortal.Eval -- classify-areas <law-areas.json> [catalog | <сколько законов спросить модель>]
+//       отрасли законов (Q18): правила, затем gemma4:12b; catalog — только сверка модели с ручной разметкой LawCatalog
+//
 // База: GESETZPORTAL_DB или строка разработки по умолчанию; Ollama: http://127.0.0.1:11434.
 // Переписывание вопроса (S8): GESETZPORTAL_REWRITE = ollama:<модель> (по умолчанию ollama:gemma4:12b, как на сайте
 // при разработке) | file:<rewrites.json> | 0 (выключено).
@@ -46,7 +49,7 @@ if (args.Length < 2)
 }
 
 var dir = Path.GetFullPath(args[1]);
-Directory.CreateDirectory(dir);
+if (args[0] != "classify-areas") Directory.CreateDirectory(dir); // у classify-areas args[1] — файл
 
 var connection = Environment.GetEnvironmentVariable("GESETZPORTAL_DB")
     ?? "Host=localhost;Port=5432;Database=gesetzportal;Username=gesetzportal;Password=dev_password_change_me";
@@ -94,6 +97,20 @@ switch (args[0])
     case "synonym-eval":
         await SynonymEvalAsync(args.Skip(2).ToList());
         return 0;
+    case "classify-areas":
+    {
+        var areaOptions = new ConsultationOptions
+        {
+            Model = Environment.GetEnvironmentVariable("GESETZPORTAL_AREA_MODEL") ?? "gemma4:12b",
+            Temperature = 0, MaxAnswerTokens = 20, ContextTokens = 4096, KeepAlive = "30m",
+        };
+        var classifier = new GesetzPortal.Eval.AreaClassifier(db,
+            new OllamaChatModel(OllamaChatModel.CreateHttpClient(areaOptions), areaOptions));
+        // args[1] — файл (как папка у остальных команд), args[2] — режим
+        var mode = args.Length > 2 ? args[2] : "";
+        await classifier.RunAsync(args[1], mode == "catalog", int.TryParse(mode, out var areaLimit) ? areaLimit : 0, CancellationToken.None);
+        return 0;
+    }
     case "rewrite-eval":
         await RewriteEvalAsync(args[2], args.Skip(3).ToList());
         return 0;

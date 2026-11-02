@@ -47,6 +47,9 @@ public sealed class Law
 
     public LegalArea Area { get; set; } = LegalArea.Unclassified;
 
+    /// <summary>Откуда отрасль (Q18): справочник, правило, модель (не проверено) или проверено человеком.</summary>
+    public LegalAreaSource AreaSource { get; set; } = LegalAreaSource.None;
+
     /// <summary>Дата подписания (Ausfertigungsdatum).</summary>
     public DateOnly? EnactedOn { get; set; }
 
@@ -96,7 +99,10 @@ public enum LawKind
     Other
 }
 
-/// <summary>Отрасль права. Используется для навигации, фильтров и режима обучения.</summary>
+/// <summary>
+/// Отрасль права (решение Q18: 17 отраслей, близко к делению FNA). Используется для навигации, фильтров и режима обучения.
+/// Значения хранятся строками — новые добавляются в конец.
+/// </summary>
 public enum LegalArea
 {
     Unclassified,
@@ -119,5 +125,36 @@ public enum LegalArea
     /// <summary>Steuerrecht</summary>
     Tax,
     /// <summary>Prozessrecht (ZPO, StPO, VwGO …)</summary>
-    Procedure
+    Procedure,
+    /// <summary>Banken, Kapitalmarkt, Versicherung, Geld (KWG, WpHG, VVG, MünzG)</summary>
+    Finance,
+    /// <summary>Wirtschaft, Gewerbe, Energie, Telekommunikation (GewO, GWB, EnWG, HwO)</summary>
+    Economy,
+    /// <summary>Verkehr (StVG, StVO, LuftVG, Eisenbahn, Schifffahrt)</summary>
+    Transport,
+    /// <summary>Umwelt, Landwirtschaft, Tierschutz (BImSchG, KrWG, TierSchG)</summary>
+    Environment,
+    /// <summary>Gesundheit, Arzneimittel, Lebensmittel (IfSG, AMG, LFGB)</summary>
+    Health,
+    /// <summary>Bildung, Wissenschaft, Kultur, Medien (BBiG, BAföG, UrhG)</summary>
+    Education,
+    /// <summary>Verteidigung und Bundeswehr (SG, WPflG)</summary>
+    Defence
+}
+
+/// <summary>Откуда у закона отрасль (Q18).</summary>
+public enum LegalAreaSource
+{
+    /// <summary>Не определена.</summary>
+    None,
+    /// <summary>Справочник <c>LawCatalog</c> — разметка вручную.</summary>
+    Catalog,
+    /// <summary>Постановление — отрасль закона, на основании которого издано (Eingangsformel).</summary>
+    ParentLaw,
+    /// <summary>Явный признак в названии («Sozialgesetzbuch», «Ausbildungsverordnung» …).</summary>
+    TitleRule,
+    /// <summary>Локальная модель (gemma), не проверено.</summary>
+    Model,
+    /// <summary>Проверено человеком.</summary>
+    Reviewed
 }

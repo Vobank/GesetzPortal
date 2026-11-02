@@ -67,13 +67,14 @@ src/GesetzPortal.Core            доменная модель без внешн
 src/GesetzPortal.Infrastructure  БД и внешние источники
   Persistence/                   GesetzPortalDbContext, Configurations/, Migrations/
   Search/                        LawSearch (гибридный поиск; SearchScope: все законы — HNSW, S3a, «вес» законов S11 / ядро консультации, S10), LawImportance (вес закона по ссылкам), Synonyms (словарь синонимов, S7), IQueryRewriter (S8), EmbeddingIndexer, OllamaEmbeddingClient
+  Areas/                         law-areas.json (отрасли всех законов, W11), LawAreaRules, LawAreaSync
   Glossary/                      synonyms.json (словарь синонимов), glossary.json (глоссарий, G1), GlossarySync, TermGlossarySync
   Gii/                           разбор XML gesetze-im-internet.de, разбор ссылок, справочник законов
   Import/                        LawImporter (запись в БД, редакции), ReferenceResolver
   Reading/                       LawReader (данные для страниц; список законов с фильтрами — W10), LawDirectory (поиск по названию, алфавит), ReferenceLinker (ссылки в HTML)
 src/GesetzPortal.Ai              консультация: ConsultationService, модели Ollama/Anthropic (C1), CitationChecker;
                                  Search/QueryRewriter — переписывание вопроса перед поиском (S8)
-tools/GesetzPortal.Eval          проба консультации: prepare / run / import-claude / score (C3, C4), rewrite-eval (S8)
+tools/GesetzPortal.Eval          проба консультации: prepare / run / import-claude / score (C3, C4), rewrite-eval (S8), classify-areas (W11)
 src/GesetzPortal.Importer        фоновый сервис импорта (ImportWorker, ImportOptions)
 tests/GesetzPortal.Tests         Core/, Gii/ (синтетический GiiSample.cs и настоящие фрагменты Gii/Real/*.xml), Reading/
 ```
@@ -92,7 +93,7 @@ powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1 -Name <ИмяМигр�
 powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1                       # только применить
 dotnet run --project src\GesetzPortal.Importer                                  # импорт ядра (22 закона)
 dotnet run --project src\GesetzPortal.Importer -- --Import:ForceReparse=true    # переразобрать всё
-dotnet run --project src\GesetzPortal.Importer -- --Import:GlossaryOnly=true --Import:ExitAfterRun=true   # только словарь синонимов в базу
+dotnet run --project src\GesetzPortal.Importer -- --Import:GlossaryOnly=true --Import:ExitAfterRun=true   # только словарь синонимов, глоссарий и отрасли (law-areas.json) в базу
 dotnet run --project src\GesetzPortal.Web                                       # сайт: http://localhost:5161
 ```
 Миграции: проект Infrastructure, стартовый Web, папка `Persistence/Migrations` (делает `db-migrate.ps1`).
@@ -133,7 +134,7 @@ Qwen 27b отложена до своего сервера. Словарь си�
 (Q4; отложен до юриста, рабочий вариант B). Ночью 01.11.2026 в локальную базу загружены все 6 143 закона и векторы для
 всех (`docs/night-2026-11-01.md`). 02.11.2026: индекс векторов (S3a, поиск 0,04–0,07 с), консультация ищет только
 по ядру (S10) — `docs/eval/search-all-laws-2026-11-02/`. Навигация по законам и отрасли — предложение
-`docs/law-navigation-2026-11.md` (Q17, Q18) — решения владельца 02.11.2026: поиск («вес» законов, S11) и навигация (W10) сделаны, дальше — отрасли (Q18);
+`docs/law-navigation-2026-11.md` (Q17, Q18) — решения владельца 02.11.2026: поиск («вес» законов, S11), навигация (W10) и отрасли всех законов (W11, 30 законов — владельцу на проверку) сделаны;
 ссылки на нормы вне ядра при отказе консультации — предложение `docs/consultation-outside-core-2026-11.md` (Q19).
 **Первоочередной открытый вопрос — Q8 (юрист).** К расширению глоссария и шагу 8 не переходить без
 указания владельца. Платный API — только с согласия (правило выше). Подробно — `docs/roadmap.md`.

@@ -31,6 +31,18 @@
 
         <section class="law-meta" aria-label="@T["LawMeta"]">
             <dl>
+                @if (law.Area != LegalArea.Unclassified)
+                {
+                    @* Отрасль (Q18): ссылка на список законов отрасли; кроме ручной разметки — пометка «не проверено» *@
+                    <dt>@T["AreaLabel"]</dt>
+                    <dd>
+                        <a href="@SiteLanguage.LawListUrl(Lang, area: law.Area)">@T[SiteLanguage.AreaKey(law.Area)]</a>
+                        @if (law.AreaSource is not (LegalAreaSource.Catalog or LegalAreaSource.Reviewed))
+                        {
+                            <span class="law-meta__hint">@T["AreaAuto"]</span>
+                        }
+                    </dd>
+                }
                 @if (law.EnactedOn is { } enacted)
                 {
                     <dt>@T["EnactedOn"]</dt>
@@ -59,6 +71,27 @@
             <p class="note">@note</p>
         }
 
+        @if (_ordinances.Count > 0)
+        {
+            @* Постановления на основании закона (Q17, раздел 2 предложения): по ссылкам в их Eingangsformel *@
+            <section class="law-ordinances" aria-labelledby="ordinances">
+                <details open="@(_ordinances.Count <= 10)">
+                    <summary><h2 id="ordinances">@T["OrdinancesHeading"] <span class="count">@_ordinances.Count</span></h2></summary>
+                    <ul class="law-list">
+                        @foreach (var o in _ordinances)
+                        {
+                            <li>
+                                <a href="@Citation.UrlFor(Lang, o.Slug)">
+                                    <span class="law-list__abbr" lang="de">@o.Abbreviation</span>
+                                    <span class="law-list__title" lang="de">@o.Title</span>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </details>
+            </section>
+        }
+
         <section class="law-outline" aria-labelledby="contents">
             <h2 id="contents">@T["Contents"] <span class="count">@T["ProvisionCount", outline.NormCount]</span></h2>
             <div lang="de">
@@ -73,6 +106,7 @@
     [Parameter] public string Slug { get; set; } = "";
 
     private LawOutline? _outline;
+    private IReadOnlyList<LawDirectoryEntry> _ordinances = [];
     private static System.Globalization.CultureInfo Culture => System.Globalization.CultureInfo.CurrentCulture;
 
     private static string BerlinDate(DateTimeOffset value) => SiteLanguage.BerlinDate(value);
@@ -81,6 +115,7 @@
     {
         if (!SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
         _outline = await Reader.GetOutlineAsync(Slug, CancellationToken.None);
-        if (_outline is null) Nav.NotFound();
+        if (_outline is null) { Nav.NotFound(); return; }
+        _ordinances = await Reader.GetOrdinancesBasedOnAsync(_outline.Law.Id, CancellationToken.None);
     }
 }

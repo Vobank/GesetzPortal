@@ -142,8 +142,35 @@ public sealed class LawReader(GesetzPortalDbContext db)
             .Where(l => l.Slug == slug)
             .Select(l => new LawHeader(l.Id, l.Slug, LawNames.DisplayAbbreviation(l.OfficialAbbreviation, l.Abbreviation),
                 LawNames.DisplayTitle(l.Title), l.ShortTitle,
-                l.Area, l.EnactedOn, l.PublicationReference, l.StatusNote, l.LastCheckedAt ?? l.LastImportedAt))
+                l.Area, l.AreaSource, l.EnactedOn, l.PublicationReference, l.StatusNote, l.LastCheckedAt ?? l.LastImportedAt))
             .SingleOrDefaultAsync(ct);
+
+    /// <summary>
+    /// Постановления, изданные на основании закона: в их Eingangsformel есть ссылка на норму этого закона
+    /// («Auf Grund des § 13 des Mindestlohngesetzes verordnet …»). По алфавиту сокращений.
+    /// </summary>
+    public async Task<IReadOnlyList<LawDirectoryEntry>> GetOrdinancesBasedOnAsync(int lawId, CancellationToken ct)
+    {
+        var ids = await db.Database.SqlQuery<int>($"""
+            SELECT DISTINCT ol."Id" AS "Value"
+            FROM "Norms" tn
+            JOIN "CrossReferences" r ON r."TargetNormId" = tn."Id"
+            JOIN "Subsections" s ON s."Id" = r."SourceSubsectionId"
+            JOIN "NormVersions" v ON v."Id" = s."NormVersionId" AND v."ValidTo" IS NULL
+            JOIN "Norms" n ON n."Id" = v."NormId" AND n."Number" = 'eingangsformel'
+            JOIN "Laws" ol ON ol."Id" = n."LawId" AND ol."Kind" = 'Ordinance'
+            WHERE tn."LawId" = {lawId} AND ol."Id" <> {lawId}
+            """).ToListAsync(ct);
+        var laws = await db.Laws.AsNoTracking()
+            .Where(l => ids.Contains(l.Id))
+            .Select(l => new { l.Slug, l.Abbreviation, l.OfficialAbbreviation, l.Title, l.Kind, l.Area })
+            .ToListAsync(ct);
+        return laws
+            .Select(l => new LawDirectoryEntry(l.Slug, LawNames.DisplayAbbreviation(l.OfficialAbbreviation, l.Abbreviation),
+                LawNames.DisplayTitle(l.Title), l.Kind, l.Area))
+            .OrderBy(l => l.Abbreviation, GermanOrder)
+            .ToList();
+    }
 
     /// <summary>Оглавление закона: разделы и нормы в порядке закона. null — закона нет.</summary>
     public async Task<LawOutline?> GetOutlineAsync(string slug, CancellationToken ct)

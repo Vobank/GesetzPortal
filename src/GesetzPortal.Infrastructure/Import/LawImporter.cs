@@ -89,7 +89,13 @@ public sealed class LawImporter(
         law.PublicationReference = parsed.PublicationReference;
         law.StatusNote = parsed.StatusNote;
         law.Kind = GuessKind(parsed);
-        if (law.Area == LegalArea.Unclassified) law.Area = LawCatalog.AreaFor(parsed.OfficialAbbreviation, parsed.Abbreviation);
+        // Отрасль из справочника — всегда (ручная разметка); остальные — из law-areas.json после импорта (LawAreaSync, Q18)
+        var catalogArea = LawCatalog.AreaFor(parsed.OfficialAbbreviation, parsed.Abbreviation);
+        if (catalogArea != LegalArea.Unclassified)
+        {
+            law.Area = catalogArea;
+            law.AreaSource = LegalAreaSource.Catalog;
+        }
         law.SourceHash = sourceHash;
         law.LastImportedAt = now;
         law.LastCheckedAt = now;

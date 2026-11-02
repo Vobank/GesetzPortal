@@ -80,4 +80,15 @@
   <data name="PageOf" xml:space="preserve"><value>Sayfa {0} / {1}</value><comment>не проверено</comment></data>
   <data name="SearchLawsByName" xml:space="preserve"><value>Adı eşleşen kanunlar:</value><comment>не проверено</comment></data>
   <data name="SearchLawsByNameAll" xml:space="preserve"><value>kanun listesindeki tüm eşleşmeler: {0}</value><comment>не проверено</comment></data>
+  <data name="Area_Finance" xml:space="preserve"><value>Bankacılık, sermaye piyasası, sigorta</value><comment>не проверено</comment></data>
+  <data name="Area_Economy" xml:space="preserve"><value>Ekonomi ve enerji</value><comment>не проверено</comment></data>
+  <data name="Area_Transport" xml:space="preserve"><value>Ulaşım</value><comment>не проверено</comment></data>
+  <data name="Area_Environment" xml:space="preserve"><value>Çevre ve tarım</value><comment>не проверено</comment></data>
+  <data name="Area_Health" xml:space="preserve"><value>Sağlık</value><comment>не проверено</comment></data>
+  <data name="Area_Education" xml:space="preserve"><value>Eğitim, bilim ve kültür</value><comment>не проверено</comment></data>
+  <data name="Area_Defence" xml:space="preserve"><value>Savunma</value><comment>не проверено</comment></data>
+  <data name="AreasUnreviewed" xml:space="preserve"><value>Hukuk dalları çoğunlukla otomatik olarak atanmıştır ve henüz kontrol edilmemiştir.</value><comment>не проверено</comment></data>
+  <data name="AreaLabel" xml:space="preserve"><value>Hukuk dalı</value><comment>не проверено</comment></data>
+  <data name="AreaAuto" xml:space="preserve"><value>otomatik atandı, kontrol edilmedi</value><comment>не проверено</comment></data>
+  <data name="OrdinancesHeading" xml:space="preserve"><value>Bu kanuna dayanılarak çıkarılan yönetmelikler</value><comment>не проверено</comment></data>
 </root>

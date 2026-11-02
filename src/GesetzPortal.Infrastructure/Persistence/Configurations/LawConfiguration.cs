@@ -21,6 +21,7 @@ internal sealed class LawConfiguration : IEntityTypeConfiguration<Law>
         // Перечисления храним строками: база читается без справочника и не ломается при добавлении значений
         b.Property(x => x.Kind).HasConversion<string>().HasMaxLength(30);
         b.Property(x => x.Area).HasConversion<string>().HasMaxLength(30);
+        b.Property(x => x.AreaSource).HasConversion<string>().HasMaxLength(20);
 
         b.HasIndex(x => x.Slug).IsUnique();
         b.HasIndex(x => x.SourceSlug).IsUnique();

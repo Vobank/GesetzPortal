@@ -80,4 +80,15 @@
   <data name="PageOf" xml:space="preserve"><value>Сторінка {0} з {1}</value><comment>не проверено</comment></data>
   <data name="SearchLawsByName" xml:space="preserve"><value>Закони з відповідною назвою:</value><comment>не проверено</comment></data>
   <data name="SearchLawsByNameAll" xml:space="preserve"><value>усі збіги в переліку законів: {0}</value><comment>не проверено</comment></data>
+  <data name="Area_Finance" xml:space="preserve"><value>Банки, ринок капіталу, страхування</value><comment>не проверено</comment></data>
+  <data name="Area_Economy" xml:space="preserve"><value>Економіка та енергетика</value><comment>не проверено</comment></data>
+  <data name="Area_Transport" xml:space="preserve"><value>Транспорт</value><comment>не проверено</comment></data>
+  <data name="Area_Environment" xml:space="preserve"><value>Довкілля та сільське господарство</value><comment>не проверено</comment></data>
+  <data name="Area_Health" xml:space="preserve"><value>Охорона здоров’я</value><comment>не проверено</comment></data>
+  <data name="Area_Education" xml:space="preserve"><value>Освіта, наука і культура</value><comment>не проверено</comment></data>
+  <data name="Area_Defence" xml:space="preserve"><value>Оборона</value><comment>не проверено</comment></data>
+  <data name="AreasUnreviewed" xml:space="preserve"><value>Галузі права здебільшого визначено автоматично і ще не перевірено.</value><comment>не проверено</comment></data>
+  <data name="AreaLabel" xml:space="preserve"><value>Галузь права</value><comment>не проверено</comment></data>
+  <data name="AreaAuto" xml:space="preserve"><value>визначено автоматично, не перевірено</value><comment>не проверено</comment></data>
+  <data name="OrdinancesHeading" xml:space="preserve"><value>Постанови, видані на підставі цього закону</value><comment>не проверено</comment></data>
 </root>

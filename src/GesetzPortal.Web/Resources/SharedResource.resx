@@ -78,4 +78,15 @@
   <data name="PageOf" xml:space="preserve"><value>Seite {0} von {1}</value></data>
   <data name="SearchLawsByName" xml:space="preserve"><value>Gesetze mit passendem Namen:</value></data>
   <data name="SearchLawsByNameAll" xml:space="preserve"><value>alle Treffer im Gesetzesverzeichnis: {0}</value></data>
+  <data name="Area_Finance" xml:space="preserve"><value>Banken, Kapitalmarkt, Versicherung</value></data>
+  <data name="Area_Economy" xml:space="preserve"><value>Wirtschaft und Energie</value></data>
+  <data name="Area_Transport" xml:space="preserve"><value>Verkehr</value></data>
+  <data name="Area_Environment" xml:space="preserve"><value>Umwelt und Landwirtschaft</value></data>
+  <data name="Area_Health" xml:space="preserve"><value>Gesundheit</value></data>
+  <data name="Area_Education" xml:space="preserve"><value>Bildung, Wissenschaft und Kultur</value></data>
+  <data name="Area_Defence" xml:space="preserve"><value>Verteidigung</value></data>
+  <data name="AreasUnreviewed" xml:space="preserve"><value>Die Rechtsgebiete sind größtenteils automatisch zugeordnet und noch nicht geprüft.</value></data>
+  <data name="AreaLabel" xml:space="preserve"><value>Rechtsgebiet</value></data>
+  <data name="AreaAuto" xml:space="preserve"><value>automatisch zugeordnet, nicht geprüft</value></data>
+  <data name="OrdinancesHeading" xml:space="preserve"><value>Verordnungen auf Grund dieses Gesetzes</value></data>
 </root>

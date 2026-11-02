@@ -33,7 +33,8 @@ public sealed class ImportOptions
     public bool ForceReparse { get; set; }
 
     /// <summary>
-    /// Только перенести словарь синонимов (Glossary/synonyms.json) в базу, законы не загружать:
+    /// Только перенести словарь синонимов (Glossary/synonyms.json), глоссарий и отрасли законов (Areas/law-areas.json)
+    /// в базу, законы не загружать:
     /// dotnet run --project src\GesetzPortal.Importer -- --Import:GlossaryOnly=true
     /// </summary>
     public bool GlossaryOnly { get; set; }

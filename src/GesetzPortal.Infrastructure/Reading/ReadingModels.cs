@@ -12,6 +12,7 @@ public sealed record LawHeader(
     string Title,
     string? ShortTitle,
     LegalArea Area,
+    LegalAreaSource AreaSource,
     DateOnly? EnactedOn,
     string? PublicationReference,
     string? StatusNote,

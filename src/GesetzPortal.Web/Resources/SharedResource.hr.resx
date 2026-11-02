@@ -80,4 +80,15 @@
   <data name="PageOf" xml:space="preserve"><value>Stranica {0} od {1}</value><comment>не проверено</comment></data>
   <data name="SearchLawsByName" xml:space="preserve"><value>Zakoni s odgovarajućim nazivom:</value><comment>не проверено</comment></data>
   <data name="SearchLawsByNameAll" xml:space="preserve"><value>svi rezultati u popisu zakona: {0}</value><comment>не проверено</comment></data>
+  <data name="Area_Finance" xml:space="preserve"><value>Bankarstvo, tržište kapitala, osiguranje</value><comment>не проверено</comment></data>
+  <data name="Area_Economy" xml:space="preserve"><value>Gospodarstvo i energetika</value><comment>не проверено</comment></data>
+  <data name="Area_Transport" xml:space="preserve"><value>Promet</value><comment>не проверено</comment></data>
+  <data name="Area_Environment" xml:space="preserve"><value>Okoliš i poljoprivreda</value><comment>не проверено</comment></data>
+  <data name="Area_Health" xml:space="preserve"><value>Zdravstvo</value><comment>не проверено</comment></data>
+  <data name="Area_Education" xml:space="preserve"><value>Obrazovanje, znanost i kultura</value><comment>не проверено</comment></data>
+  <data name="Area_Defence" xml:space="preserve"><value>Obrana</value><comment>не проверено</comment></data>
+  <data name="AreasUnreviewed" xml:space="preserve"><value>Pravna područja većinom su dodijeljena automatski i još nisu provjerena.</value><comment>не проверено</comment></data>
+  <data name="AreaLabel" xml:space="preserve"><value>Pravno područje</value><comment>не проверено</comment></data>
+  <data name="AreaAuto" xml:space="preserve"><value>dodijeljeno automatski, nije provjereno</value><comment>не проверено</comment></data>
+  <data name="OrdinancesHeading" xml:space="preserve"><value>Uredbe donesene na temelju ovog zakona</value><comment>не проверено</comment></data>
 </root>

@@ -78,4 +78,15 @@
   <data name="PageOf" xml:space="preserve"><value>Страница {0} из {1}</value></data>
   <data name="SearchLawsByName" xml:space="preserve"><value>Законы с подходящим названием:</value></data>
   <data name="SearchLawsByNameAll" xml:space="preserve"><value>все совпадения в списке законов: {0}</value></data>
+  <data name="Area_Finance" xml:space="preserve"><value>Банки, рынок капитала, страхование</value></data>
+  <data name="Area_Economy" xml:space="preserve"><value>Экономика и энергетика</value></data>
+  <data name="Area_Transport" xml:space="preserve"><value>Транспорт</value></data>
+  <data name="Area_Environment" xml:space="preserve"><value>Экология и сельское хозяйство</value></data>
+  <data name="Area_Health" xml:space="preserve"><value>Здравоохранение</value></data>
+  <data name="Area_Education" xml:space="preserve"><value>Образование, наука и культура</value></data>
+  <data name="Area_Defence" xml:space="preserve"><value>Оборона</value></data>
+  <data name="AreasUnreviewed" xml:space="preserve"><value>Отрасли права в основном расставлены автоматически и ещё не проверены.</value></data>
+  <data name="AreaLabel" xml:space="preserve"><value>Отрасль права</value></data>
+  <data name="AreaAuto" xml:space="preserve"><value>расставлено автоматически, не проверено</value></data>
+  <data name="OrdinancesHeading" xml:space="preserve"><value>Постановления, изданные на основании этого закона</value></data>
 </root>

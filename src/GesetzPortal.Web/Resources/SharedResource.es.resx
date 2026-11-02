@@ -80,4 +80,15 @@
   <data name="PageOf" xml:space="preserve"><value>Página {0} de {1}</value><comment>не проверено</comment></data>
   <data name="SearchLawsByName" xml:space="preserve"><value>Leyes con nombre coincidente:</value><comment>не проверено</comment></data>
   <data name="SearchLawsByNameAll" xml:space="preserve"><value>todas las coincidencias en la lista de leyes: {0}</value><comment>не проверено</comment></data>
+  <data name="Area_Finance" xml:space="preserve"><value>Banca, mercado de capitales, seguros</value><comment>не проверено</comment></data>
+  <data name="Area_Economy" xml:space="preserve"><value>Economía y energía</value><comment>не проверено</comment></data>
+  <data name="Area_Transport" xml:space="preserve"><value>Transporte</value><comment>не проверено</comment></data>
+  <data name="Area_Environment" xml:space="preserve"><value>Medio ambiente y agricultura</value><comment>не проверено</comment></data>
+  <data name="Area_Health" xml:space="preserve"><value>Sanidad</value><comment>не проверено</comment></data>
+  <data name="Area_Education" xml:space="preserve"><value>Educación, ciencia y cultura</value><comment>не проверено</comment></data>
+  <data name="Area_Defence" xml:space="preserve"><value>Defensa</value><comment>не проверено</comment></data>
+  <data name="AreasUnreviewed" xml:space="preserve"><value>Las ramas del derecho se han asignado en su mayoría automáticamente y aún no se han revisado.</value><comment>не проверено</comment></data>
+  <data name="AreaLabel" xml:space="preserve"><value>Rama del derecho</value><comment>не проверено</comment></data>
+  <data name="AreaAuto" xml:space="preserve"><value>asignada automáticamente, sin revisar</value><comment>не проверено</comment></data>
+  <data name="OrdinancesHeading" xml:space="preserve"><value>Reglamentos dictados en virtud de esta ley</value><comment>не проверено</comment></data>
 </root>
