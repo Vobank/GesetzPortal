@@ -40,6 +40,14 @@ Verfassung 209, Gerichte 175, Verteidigung 165, Zivilrecht 158, Arbeitsrecht 122
 цифра завышена (правила правились по ним же). Ошибки модели — в основном на стыке отраслей (внешние отношения, граница,
 поддержка экономики); такие законы видны с пометкой «automatisch zugeordnet, nicht geprüft».
 
+## Проверка владельцем (02.11.2026)
+
+Владелец просмотрел 30 законов из таблицы ниже: 23 — верно; по 7 спорным принял предложения Claude Code — PflZV остаётся
+Verwaltung, BKOrgErl 2007 → Verfassung, NATOVorRV 1962 → Verteidigung (владелец: «Verfassung или Verteidigung, если такая
+отрасль есть» — она есть), MBergBGebV → Wirtschaft, FluLärmHopstV → Umwelt, RheinfallVtrG CHE → Verfassung,
+ERP-WiPlanErV → Wirtschaft. Все 30 в `law-areas.json` — `"source": "Reviewed"`, пометка «владелец принял предложения
+Claude Code (02.11.2026)»; расчёт `classify-areas` их больше не меняет, на сайте у них нет пометки «nicht geprüft».
+
 ## 30 законов на проверку владельцу
 
 Из 150 проверенных: 7 спорных или ошибочных (вверху), 10 — модель, 8 — название, 5 — закон-основание. Если отрасль
