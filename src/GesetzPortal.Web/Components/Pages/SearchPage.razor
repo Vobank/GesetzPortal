@@ -1,12 +1,18 @@
 @page "/{Lang}/suche"
 @using GesetzPortal.Infrastructure.Gii
 @using GesetzPortal.Infrastructure.Search
+@using GesetzPortal.Web.Consultation
 @inject LawSearch Search
 @inject LawReader Reader
 @inject EmbeddingOptions EmbeddingOptions
 @inject SearchOptions SearchOptions
+@inject QuestionPageOptions QuestionPage
 @inject NavigationManager Nav
 @inject IStringLocalizer<SharedResource> T
+
+@* Результаты поиска (D13, docs/design-brief.md, раздел 4): вопрос вверху и его можно изменить → найденные нормы — бесплатно
+   и сразу → под ними «Получить ответ» (только если консультация включена и нормы найдены). Консультацию запускает только
+   нажатие кнопки: это отдельная форма POST на /frage; ни открытие страницы, ни Enter в поле вопроса её не запускают. *@
 
 <PageTitle>@(string.IsNullOrWhiteSpace(Q) ? T["SearchHeading"] : T["SearchResultsFor", Q]) – GesetzPortal</PageTitle>
 <HeadContent>
@@ -14,14 +20,19 @@
     <meta name="robots" content="noindex, follow" />
 </HeadContent>
 
-<div class="page-reading">
+<div class="page-reading search-page">
+    <nav class="back-link" aria-label="@T["Breadcrumb"]">
+        <a href="@($"/{Lang}")">‹ @T["NavHome"]</a>
+    </nav>
+
     <h1>@T["SearchHeading"]</h1>
 
-    <form class="search-form" action="@($"/{Lang}/suche")" method="get" role="search">
-        <input type="search" name="q" value="@Q" placeholder="@T["SearchPlaceholder"]" aria-label="@T["SearchPlaceholder"]" maxlength="500" />
-        <button type="submit">@T["SearchButton"]</button>
+    @* Вопрос вверху, его можно изменить: тот же поиск, что на главной и в шапке *@
+    <form class="search-question" action="@($"/{Lang}/suche")" method="get" role="search">
+        <label class="visually-hidden" for="search-q">@T["HomeQuestionLabel"]</label>
+        <textarea id="search-q" name="q" rows="3" maxlength="500" placeholder="@T["HomePlaceholder"]" required>@Q</textarea>
+        <button class="button-secondary" type="submit">@T["HomeButton"]</button>
     </form>
-    <p class="note">@T["SearchHint"]</p>
 
     @if (_result is { } result)
     {
@@ -74,16 +85,19 @@
 
         @if (result.Hits.Count == 0)
         {
-            <p>@T["SearchNoResults"]</p>
+            <p class="search-empty">@T["SearchNoResults"]</p>
+            @* Подходящих норм нет — платный ответ не предлагается, вместо кнопки — где получить помощь (D13) *@
+            <HelpBlock />
         }
         else
         {
-            <h2 class="search-results__heading">@T["SearchResultsFor", result.Query]</h2>
+            <h2 class="search-results__heading">@T["SearchFound"] <span class="count">@result.Hits.Count</span></h2>
             @if (result.Rewritten is { } rewritten)
             {
                 @* Переписанный вопрос (S8): по каким немецким словам искали дополнительно *@
                 <p class="note">@T["SearchAlsoSearched"] <span lang="de">@rewritten</span></p>
             }
+
             @* Главные законы блоком сверху (S12, решение владельца Q20); нормы словаря — в конце второго списка *@
             var main = SearchOptions.MainLawsBlock != MainLawsBlock.Off
                 ? result.Hits.Where(h => h.IsMainLaw && !h.BySynonym).ToList()
@@ -100,7 +114,32 @@
             {
                 @Hits(result.Hits)
             }
+
+            @if (QuestionPage.Enabled)
+            {
+                @* «Получить ответ» (D13): что человек получит и цена — до нажатия. Консультация — только по нажатию. *@
+                <section class="get-answer" aria-labelledby="get-answer-title">
+                    <h2 id="get-answer-title">@T["GetAnswerHeading"]</h2>
+                    <p>@T["GetAnswerWhat"]</p>
+                    @* ЗАГЛУШКА: цены и пакетов ещё нет (Q4) — строка заменится ценой или «осталось N ответов» *@
+                    <p class="get-answer__price"><strong>@T["GetAnswerPriceLabel"]</strong> <span class="get-answer__placeholder">@T["GetAnswerPricePlaceholder"]</span></p>
+                    <form method="post" action="@($"/{Lang}/frage")">
+                        <AntiforgeryToken />
+                        <input type="hidden" name="_handler" value="frage" />
+                        <input type="hidden" name="Question" value="@Q" />
+                        <button class="button" type="submit">@T["GetAnswerButton"]</button>
+                    </form>
+                </section>
+            }
+            else
+            {
+                <HelpBlock />
+            }
         }
+    }
+    else
+    {
+        <p class="note">@T["SearchHint"]</p>
     }
 </div>
 
@@ -108,18 +147,25 @@
     private RenderFragment Hits(IEnumerable<SearchHit> hits) => @<ol class="search-results">
         @foreach (var hit in hits)
         {
+            var lawName = LawNameInLanguage(hit.LawSlug);
             <li>
-                <a class="search-results__link" href="@Citation.UrlFor(Lang, hit.LawSlug, hit.Segment, hit.SubsectionNumber)" lang="de">
-                    <span class="search-results__citation">@hit.Citation</span>
+                <a class="search-results__link" href="@Citation.UrlFor(Lang, hit.LawSlug, hit.Segment, hit.SubsectionNumber)">
+                    <span class="search-results__citation" lang="de">@hit.Citation</span>
                     @if (hit.NormTitle is { } title)
                     {
-                        <span class="search-results__title">@title</span>
+                        <span class="search-results__title" lang="de">@title</span>
                     }
                 </a>
-                <p class="search-results__law"><span lang="de">@hit.LawTitle</span>@if (hit.BySynonym)
+                <p class="search-results__law">
+                    @if (lawName is not null)
+                    {
+                        <span>@lawName</span>@(" · ")
+                    }
+                    <span lang="de">@hit.LawTitle</span>@if (hit.BySynonym)
                     {
                         <span class="search-results__source"> · @T["SearchFromDictionary"]</span>
-                    }</p>
+                    }
+                </p>
                 <p class="search-results__snippet" lang="de">@((MarkupString)hit.SnippetHtml)</p>
             </li>
         }
@@ -131,6 +177,13 @@
 
     private SearchResult? _result;
     private (IReadOnlyList<LawDirectoryEntry> Laws, int Total) _lawsByName = ([], 0);
+
+    /// <summary>Название закона на языке интерфейса — есть для основных законов главной (LawName_…); иначе null.</summary>
+    private string? LawNameInLanguage(string lawSlug)
+    {
+        var s = T["LawName_" + lawSlug.Replace('-', '_')];
+        return s.ResourceNotFound || s.Value.Length == 0 ? null : s.Value;
+    }
 
     protected override async Task OnInitializedAsync()
     {

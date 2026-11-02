@@ -189,4 +189,10 @@
   <data name="GlossaryHeading" xml:space="preserve"><value>Glossar</value></data>
   <data name="GlossaryIntro" xml:space="preserve"><value>Wichtige deutsche Rechtsbegriffe mit kurzer Erklärung und der Vorschrift, in der sie geregelt sind.</value></data>
   <data name="GlossaryUnreviewed" xml:space="preserve"><value>Übersetzung nicht geprüft</value></data>
+  <data name="SearchFound" xml:space="preserve"><value>Gefundene Vorschriften</value></data>
+  <data name="GetAnswerHeading" xml:space="preserve"><value>Antwort auf Ihre Frage</value></data>
+  <data name="GetAnswerWhat" xml:space="preserve"><value>Eine Auswertung Ihrer Frage mit Verweisen auf diese Vorschriften. Sie wird automatisch von einem KI-Sprachmodell erstellt und ist keine anwaltliche Beratung.</value></data>
+  <data name="GetAnswerPriceLabel" xml:space="preserve"><value>Preis:</value></data>
+  <data name="GetAnswerPricePlaceholder" xml:space="preserve"><value>PLATZHALTER – Preis noch nicht festgelegt</value></data>
+  <data name="GetAnswerButton" xml:space="preserve"><value>Antwort erhalten</value></data>
 </root>

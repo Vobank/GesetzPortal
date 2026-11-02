@@ -189,4 +189,10 @@
   <data name="GlossaryHeading" xml:space="preserve"><value>Glossary</value></data>
   <data name="GlossaryIntro" xml:space="preserve"><value>Key German legal terms with a translation, a short explanation and the provision that governs them.</value></data>
   <data name="GlossaryUnreviewed" xml:space="preserve"><value>translation not checked</value></data>
+  <data name="SearchFound" xml:space="preserve"><value>Provisions found</value></data>
+  <data name="GetAnswerHeading" xml:space="preserve"><value>An answer to your question</value></data>
+  <data name="GetAnswerWhat" xml:space="preserve"><value>An analysis of your question with references to these provisions. It is generated automatically by an AI language model and is not advice from a lawyer.</value></data>
+  <data name="GetAnswerPriceLabel" xml:space="preserve"><value>Price:</value></data>
+  <data name="GetAnswerPricePlaceholder" xml:space="preserve"><value>PLACEHOLDER – price not yet set</value></data>
+  <data name="GetAnswerButton" xml:space="preserve"><value>Get an answer</value></data>
 </root>

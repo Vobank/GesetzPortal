@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    GesetzPortal — современное справочное издание (решения D4a, D12, docs/design-brief.md).
    Интерфейс — Source Sans 3, тексты норм и цитаты — Source Serif 4: свои файлы (wwwroot/fonts, SIL OFL 1.1),
    без серверов Google (DSGVO). Один акцентный цвет; тёмная тема — по настройке системы.
@@ -1060,3 +1060,66 @@ a.gp-ref:hover { text-decoration-color: currentColor; }
 .glossary__unreviewed { font-weight: 400; font-size: 0.875rem; color: var(--ink-faint); margin-inline-start: var(--space-2); }
 .glossary__explanation, .glossary__definition { color: var(--ink-soft); }
 .glossary__definition { font-family: var(--font-text); }
+
+/* ---------- Результаты поиска (D13, пункт 4.1 задания по дизайну) ---------- */
+.back-link { margin-block-end: var(--space-4); font-size: 0.9375rem; }
+.back-link a { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: none; }
+.back-link a:hover { text-decoration: underline; }
+
+.search-page h1 { font-family: var(--font-ui); font-size: 1.75rem; font-weight: 600; margin-block-end: var(--space-4); }
+.search-question { display: grid; gap: var(--space-3); margin-block-end: var(--space-5); }
+.search-question textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    color: var(--ink);
+    background: var(--field-bg);
+    border: 1.5px solid var(--field-border);
+    border-radius: var(--radius);
+    padding: var(--space-3) var(--space-4);
+    min-height: 5.5rem;
+    resize: vertical;
+}
+.search-question .button-secondary { justify-self: start; }
+
+.search-page .search-results__heading {
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink);
+    border-block-end: 1px solid var(--rule);
+    padding-block-end: var(--space-2);
+    margin-block: var(--space-6) var(--space-2);
+}
+.search-page .search-results__block { font-size: 1rem; color: var(--ink-soft); margin-block: var(--space-5) 0; }
+.search-page .search-results li { padding-block: var(--space-4); }
+.search-page .search-results__link { display: block; font-family: var(--font-ui); font-size: 1.125rem; line-height: 1.35; color: var(--ink); }
+.search-page .search-results__link:hover { color: var(--accent); }
+.search-page .search-results__citation { font-weight: 600; color: var(--accent); margin-inline-end: var(--space-2); }
+.search-page .search-results__title { font-family: var(--font-text); }
+.search-page .search-results__law { font-size: 0.875rem; color: var(--ink-faint); margin: var(--space-1) 0 var(--space-2); }
+.search-page .search-results__snippet { font-size: 1rem; }
+.search-empty { margin-block: var(--space-5); }
+
+/* «Получить ответ»: под найденными нормами, спокойно, цена видна до нажатия (D13) */
+.get-answer {
+    margin-block: var(--space-6) var(--space-7);
+    padding: var(--space-5);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+.get-answer h2 { font-size: 1.25rem; margin-block-end: var(--space-2); }
+.get-answer p { margin: 0 0 var(--space-3); color: var(--ink-soft); }
+.get-answer__price strong { color: var(--ink); margin-inline-end: var(--space-1); }
+.get-answer__placeholder {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    color: var(--deadline);
+    background: var(--deadline-soft);
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+}
+.get-answer .button { min-height: 3rem; }

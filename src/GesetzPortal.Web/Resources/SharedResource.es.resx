@@ -191,4 +191,10 @@
   <data name="GlossaryHeading" xml:space="preserve"><value>Glosario</value><comment>не проверено</comment></data>
   <data name="GlossaryIntro" xml:space="preserve"><value>Términos jurídicos alemanes importantes: traducción, breve explicación y la norma que los regula.</value><comment>не проверено</comment></data>
   <data name="GlossaryUnreviewed" xml:space="preserve"><value>traducción sin revisar</value><comment>не проверено</comment></data>
+  <data name="SearchFound" xml:space="preserve"><value>Normas encontradas</value><comment>не проверено</comment></data>
+  <data name="GetAnswerHeading" xml:space="preserve"><value>Respuesta a su pregunta</value><comment>не проверено</comment></data>
+  <data name="GetAnswerWhat" xml:space="preserve"><value>Un análisis de su pregunta con referencias a estas normas. Lo genera automáticamente un modelo de lenguaje de IA y no es asesoramiento de un abogado.</value><comment>не проверено</comment></data>
+  <data name="GetAnswerPriceLabel" xml:space="preserve"><value>Precio:</value><comment>не проверено</comment></data>
+  <data name="GetAnswerPricePlaceholder" xml:space="preserve"><value>MARCADOR – precio aún no definido</value><comment>не проверено</comment></data>
+  <data name="GetAnswerButton" xml:space="preserve"><value>Obtener respuesta</value><comment>не проверено</comment></data>
 </root>

@@ -191,4 +191,10 @@
   <data name="GlossaryHeading" xml:space="preserve"><value>Słowniczek</value><comment>не проверено</comment></data>
   <data name="GlossaryIntro" xml:space="preserve"><value>Ważne niemieckie pojęcia prawne: tłumaczenie, krótkie objaśnienie i przepis, który je reguluje.</value><comment>не проверено</comment></data>
   <data name="GlossaryUnreviewed" xml:space="preserve"><value>tłumaczenie niesprawdzone</value><comment>не проверено</comment></data>
+  <data name="SearchFound" xml:space="preserve"><value>Znalezione przepisy</value><comment>не проверено</comment></data>
+  <data name="GetAnswerHeading" xml:space="preserve"><value>Odpowiedź na Twoje pytanie</value><comment>не проверено</comment></data>
+  <data name="GetAnswerWhat" xml:space="preserve"><value>Analiza Twojego pytania z odesłaniami do tych przepisów. Przygotowuje ją automatycznie model językowy AI – to nie jest porada adwokata.</value><comment>не проверено</comment></data>
+  <data name="GetAnswerPriceLabel" xml:space="preserve"><value>Cena:</value><comment>не проверено</comment></data>
+  <data name="GetAnswerPricePlaceholder" xml:space="preserve"><value>ZAŚLEPKA – cena jeszcze nieustalona</value><comment>не проверено</comment></data>
+  <data name="GetAnswerButton" xml:space="preserve"><value>Uzyskaj odpowiedź</value><comment>не проверено</comment></data>
 </root>

@@ -191,4 +191,10 @@
   <data name="GlossaryHeading" xml:space="preserve"><value>Glosar</value><comment>не проверено</comment></data>
   <data name="GlossaryIntro" xml:space="preserve"><value>Termeni juridici germani importanți: traducere, scurtă explicație și dispoziția care îi reglementează.</value><comment>не проверено</comment></data>
   <data name="GlossaryUnreviewed" xml:space="preserve"><value>traducere neverificată</value><comment>не проверено</comment></data>
+  <data name="SearchFound" xml:space="preserve"><value>Dispoziții găsite</value><comment>не проверено</comment></data>
+  <data name="GetAnswerHeading" xml:space="preserve"><value>Răspuns la întrebarea dvs.</value><comment>не проверено</comment></data>
+  <data name="GetAnswerWhat" xml:space="preserve"><value>O analiză a întrebării dvs. cu trimiteri la aceste dispoziții. Este generată automat de un model lingvistic de IA și nu este consultanță din partea unui avocat.</value><comment>не проверено</comment></data>
+  <data name="GetAnswerPriceLabel" xml:space="preserve"><value>Preț:</value><comment>не проверено</comment></data>
+  <data name="GetAnswerPricePlaceholder" xml:space="preserve"><value>SUBSTITUENT – prețul nu este încă stabilit</value><comment>не проверено</comment></data>
+  <data name="GetAnswerButton" xml:space="preserve"><value>Obțineți răspunsul</value><comment>не проверено</comment></data>
 </root>

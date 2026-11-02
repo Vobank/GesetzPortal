@@ -85,6 +85,20 @@ app.UseAntiforgery();
 
 app.MapStaticAssets();
 
+// Страница консультации выключена (QuestionPage:Enabled, на запущенном сайте) или язык неизвестен — «не найдено» сразу,
+// до Blazor: у страницы потоковый вывод (StreamRendering), и NotFound() из её кода давал ошибку 500
+// («The renderer does not have a component with ID …»)
+app.Use(async (context, next) =>
+{
+    var segments = (context.Request.Path.Value ?? "").Split('/', StringSplitOptions.RemoveEmptyEntries);
+    if (segments.Length == 2 && segments[1] == "frage" && (!questionPage.Enabled || !SupportedLanguages.IsSupported(segments[0])))
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return;
+    }
+    await next();
+});
+
 // Корень сайта (главная): язык, выбранный посетителем раньше; иначе язык браузера (Accept-Language); иначе немецкий
 app.MapGet("/", (HttpContext context) =>
 {

@@ -191,4 +191,10 @@
   <data name="GlossaryHeading" xml:space="preserve"><value>Глосарій</value><comment>не проверено</comment></data>
   <data name="GlossaryIntro" xml:space="preserve"><value>Важливі німецькі юридичні терміни: переклад, коротке пояснення та норма, у якій термін закріплено.</value><comment>не проверено</comment></data>
   <data name="GlossaryUnreviewed" xml:space="preserve"><value>переклад не перевірено</value><comment>не проверено</comment></data>
+  <data name="SearchFound" xml:space="preserve"><value>Знайдені норми</value><comment>не проверено</comment></data>
+  <data name="GetAnswerHeading" xml:space="preserve"><value>Відповідь на ваше запитання</value><comment>не проверено</comment></data>
+  <data name="GetAnswerWhat" xml:space="preserve"><value>Розбір вашого запитання з посиланнями на ці норми. Його автоматично складає мовна модель ШІ — це не консультація адвоката.</value><comment>не проверено</comment></data>
+  <data name="GetAnswerPriceLabel" xml:space="preserve"><value>Ціна:</value><comment>не проверено</comment></data>
+  <data name="GetAnswerPricePlaceholder" xml:space="preserve"><value>ЗАГЛУШКА — ціну ще не визначено</value><comment>не проверено</comment></data>
+  <data name="GetAnswerButton" xml:space="preserve"><value>Отримати відповідь</value><comment>не проверено</comment></data>
 </root>

@@ -189,4 +189,10 @@
   <data name="GlossaryHeading" xml:space="preserve"><value>Глоссарий</value></data>
   <data name="GlossaryIntro" xml:space="preserve"><value>Важные немецкие юридические термины: перевод, краткое пояснение и норма, в которой термин закреплён.</value></data>
   <data name="GlossaryUnreviewed" xml:space="preserve"><value>перевод не проверен</value></data>
+  <data name="SearchFound" xml:space="preserve"><value>Найденные нормы</value></data>
+  <data name="GetAnswerHeading" xml:space="preserve"><value>Ответ на ваш вопрос</value></data>
+  <data name="GetAnswerWhat" xml:space="preserve"><value>Разбор вашего вопроса со ссылками на эти нормы. Его составляет автоматически языковая модель ИИ — это не консультация адвоката.</value></data>
+  <data name="GetAnswerPriceLabel" xml:space="preserve"><value>Цена:</value></data>
+  <data name="GetAnswerPricePlaceholder" xml:space="preserve"><value>ЗАГЛУШКА — цена ещё не определена</value></data>
+  <data name="GetAnswerButton" xml:space="preserve"><value>Получить ответ</value></data>
 </root>

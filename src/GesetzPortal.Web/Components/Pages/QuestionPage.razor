@@ -174,10 +174,8 @@
     private string PagePath => $"/{Lang}/frage";
     private string SearchUrl => $"/{Lang}/suche?q={Uri.EscapeDataString(Question?.Trim() ?? "")}";
 
-    protected override void OnInitialized()
-    {
-        if (!SupportedLanguages.IsSupported(Lang) || !PageOptions.Enabled) Nav.NotFound();
-    }
+    // Выключенная страница и неизвестный язык отсекаются в Program.cs до Blazor (404): NotFound() отсюда при потоковом
+    // выводе давал ошибку 500
 
     private async Task SubmitAsync()
     {
