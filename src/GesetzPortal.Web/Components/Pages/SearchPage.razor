@@ -19,8 +19,7 @@
         <input type="search" name="q" value="@Q" placeholder="@T["SearchPlaceholder"]" aria-label="@T["SearchPlaceholder"]" maxlength="500" />
         <button type="submit">@T["SearchButton"]</button>
     </form>
-    @* Число законов с поиском по смыслу — из списка ядра, а не из текста строки *@
-    <p class="note">@T["SearchHint", LawCatalog.ConsultationCore.Count]</p>
+    <p class="note">@T["SearchHint"]</p>
 
     @if (_result is { } result)
     {

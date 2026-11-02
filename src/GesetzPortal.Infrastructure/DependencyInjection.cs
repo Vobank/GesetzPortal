@@ -64,6 +64,7 @@ public static class DependencyInjection
         services.AddSingleton(_ => new GiiClient(GiiClient.CreateHttpClient()));
         services.AddScoped<LawImporter>();
         services.AddScoped<ReferenceResolver>();
+        services.AddScoped<LawImportance>();
         services.AddScoped<GlossarySync>();
         services.AddScoped<TermGlossarySync>();
         return services;

@@ -50,7 +50,7 @@
   <data name="SearchHeading" xml:space="preserve"><value>Suche</value></data>
   <data name="SearchResultsFor" xml:space="preserve"><value>Ergebnisse für „{0}“</value></data>
   <data name="SearchNoResults" xml:space="preserve"><value>Keine passenden Vorschriften gefunden.</value></data>
-  <data name="SearchHint" xml:space="preserve"><value>Gesucht wird nach Wörtern im Gesetzestext und nach dem Sinn der Frage – in jeder Sprache. Die Suche nach Sinn umfasst bisher nur die Kerngesetze (derzeit {0}).</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Gesucht wird nach Wörtern im Gesetzestext und nach dem Sinn der Frage – in jeder Sprache und in allen Gesetzen und Verordnungen des Bundes.</value></data>
   <data name="SearchMeaningOff" xml:space="preserve"><value>Die Suche nach Sinn ist gerade nicht verfügbar – Ergebnisse nur nach Wörtern im Gesetzestext.</value></data>
   <data name="NormStatus" xml:space="preserve"><value>Stand des Gesetzes</value></data>
   <data name="LastChecked" xml:space="preserve"><value>Zuletzt mit gesetze-im-internet.de abgeglichen</value></data>

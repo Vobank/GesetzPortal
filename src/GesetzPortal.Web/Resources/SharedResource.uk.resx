@@ -52,7 +52,7 @@
   <data name="SearchHeading" xml:space="preserve"><value>Пошук</value><comment>не проверено</comment></data>
   <data name="SearchResultsFor" xml:space="preserve"><value>Результати за запитом «{0}»</value><comment>не проверено</comment></data>
   <data name="SearchNoResults" xml:space="preserve"><value>Відповідних норм не знайдено.</value><comment>не проверено</comment></data>
-  <data name="SearchHint" xml:space="preserve"><value>Пошук шукає слова в текстах законів і зміст запитання — будь-якою мовою. Пошук за змістом поки охоплює лише основні закони (зараз їх {0}).</value><comment>не проверено</comment></data>
+  <data name="SearchHint" xml:space="preserve"><value>Пошук шукає слова в текстах законів і зміст запитання — будь-якою мовою та в усіх федеральних законах і постановах.</value><comment>не проверено</comment></data>
   <data name="SearchMeaningOff" xml:space="preserve"><value>Пошук за змістом зараз недоступний — показано результати лише за словами в текстах законів.</value><comment>не проверено</comment></data>
   <data name="NormStatus" xml:space="preserve"><value>Редакція закону</value><comment>не проверено</comment></data>
   <data name="LastChecked" xml:space="preserve"><value>Остання звірка з gesetze-im-internet.de</value><comment>не проверено</comment></data>

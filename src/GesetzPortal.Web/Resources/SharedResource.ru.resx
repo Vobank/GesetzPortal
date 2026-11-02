@@ -50,7 +50,7 @@
   <data name="SearchHeading" xml:space="preserve"><value>Поиск</value></data>
   <data name="SearchResultsFor" xml:space="preserve"><value>Результаты по запросу «{0}»</value></data>
   <data name="SearchNoResults" xml:space="preserve"><value>Подходящих норм не найдено.</value></data>
-  <data name="SearchHint" xml:space="preserve"><value>Мы ищем по словам в текстах законов и по смыслу вопроса — на любом языке. Поиск по смыслу пока охватывает только основные законы (сейчас их {0}).</value></data>
+  <data name="SearchHint" xml:space="preserve"><value>Мы ищем по словам в текстах законов и по смыслу вопроса — на любом языке и по всем федеральным законам и постановлениям.</value></data>
   <data name="SearchMeaningOff" xml:space="preserve"><value>Поиск по смыслу сейчас недоступен — показаны результаты только по словам в тексте законов.</value></data>
   <data name="NormStatus" xml:space="preserve"><value>Редакция закона</value></data>
   <data name="LastChecked" xml:space="preserve"><value>Последняя сверка с gesetze-im-internet.de</value></data>

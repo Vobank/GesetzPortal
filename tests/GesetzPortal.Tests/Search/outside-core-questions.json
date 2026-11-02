@@ -1,0 +1,12 @@
+[
+  { "id": "out-1", "lang": "de", "question": "Wie hoch ist der gesetzliche Mindestlohn pro Stunde?", "expected": ["milog/1"] },
+  { "id": "out-2", "lang": "ru", "question": "Сколько составляет Elterngeld и сколько месяцев его платят?", "expected": ["beeg/2", "beeg/4"] },
+  { "id": "out-3", "lang": "ru", "question": "Нужны ли водительские права, чтобы водить машину в Германии?", "expected": ["stvg/2", "fev/4"] },
+  { "id": "out-4", "lang": "en", "question": "How many hours a day is an employee allowed to work?", "expected": ["arbzg/3"] },
+  { "id": "out-5", "lang": "de", "question": "Ab wann dürfen Schwangere vor der Geburt nicht mehr beschäftigt werden?", "expected": ["muschg/3"] },
+  { "id": "out-6", "lang": "tr", "question": "Almanya'da kaç yaşında bira satın alabilirim?", "expected": ["juschg/9"] },
+  { "id": "out-7", "lang": "uk", "question": "Чи потрібен дозвіл, щоб мати вогнепальну зброю?", "expected": ["waffg/2", "waffg/10"] },
+  { "id": "out-8", "lang": "de", "question": "Wie lange dauert der Schutz eines Patents?", "expected": ["patg/16"] },
+  { "id": "out-9", "lang": "en", "question": "Who is entitled to housing benefit (Wohngeld)?", "expected": ["wogg/3"] },
+  { "id": "out-10", "lang": "ru", "question": "Сколько длится отпуск по уходу за ребёнком (Elternzeit)?", "expected": ["beeg/15"] }
+]

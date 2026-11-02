@@ -52,7 +52,7 @@
   <data name="SearchHeading" xml:space="preserve"><value>Ricerca</value><comment>не проверено</comment></data>
   <data name="SearchResultsFor" xml:space="preserve"><value>Risultati per «{0}»</value><comment>не проверено</comment></data>
   <data name="SearchNoResults" xml:space="preserve"><value>Nessuna norma pertinente trovata.</value><comment>не проверено</comment></data>
-  <data name="SearchHint" xml:space="preserve"><value>La ricerca cerca parole nei testi di legge e il senso della domanda, in qualsiasi lingua. La ricerca per significato copre per ora solo le leggi principali (attualmente {0}).</value><comment>не проверено</comment></data>
+  <data name="SearchHint" xml:space="preserve"><value>La ricerca cerca parole nei testi di legge e il senso della domanda, in qualsiasi lingua e in tutte le leggi e i regolamenti federali.</value><comment>не проверено</comment></data>
   <data name="SearchMeaningOff" xml:space="preserve"><value>La ricerca per significato non è disponibile al momento: i risultati si basano solo sulle parole nei testi di legge.</value><comment>не проверено</comment></data>
   <data name="NormStatus" xml:space="preserve"><value>Stato della legge</value><comment>не проверено</comment></data>
   <data name="LastChecked" xml:space="preserve"><value>Ultimo confronto con gesetze-im-internet.de</value><comment>не проверено</comment></data>

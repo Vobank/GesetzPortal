@@ -52,7 +52,7 @@
   <data name="SearchHeading" xml:space="preserve"><value>Căutare</value><comment>не проверено</comment></data>
   <data name="SearchResultsFor" xml:space="preserve"><value>Rezultate pentru „{0}”</value><comment>не проверено</comment></data>
   <data name="SearchNoResults" xml:space="preserve"><value>Nu s-au găsit prevederi potrivite.</value><comment>не проверено</comment></data>
-  <data name="SearchHint" xml:space="preserve"><value>Căutarea caută cuvinte în textele legilor și sensul întrebării – în orice limbă. Căutarea după sens cuprinde deocamdată doar legile de bază (în prezent {0}).</value><comment>не проверено</comment></data>
+  <data name="SearchHint" xml:space="preserve"><value>Căutarea caută cuvinte în textele legilor și sensul întrebării – în orice limbă și în toate legile și regulamentele federale.</value><comment>не проверено</comment></data>
   <data name="SearchMeaningOff" xml:space="preserve"><value>Căutarea după sens nu este disponibilă acum – rezultatele se bazează doar pe cuvintele din textele legilor.</value><comment>не проверено</comment></data>
   <data name="NormStatus" xml:space="preserve"><value>Versiunea legii</value><comment>не проверено</comment></data>
   <data name="LastChecked" xml:space="preserve"><value>Ultima verificare cu gesetze-im-internet.de</value><comment>не проверено</comment></data>

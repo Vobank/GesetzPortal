@@ -60,7 +60,15 @@ var embeddingOptions = new EmbeddingOptions();
 var scope = Environment.GetEnvironmentVariable("GESETZPORTAL_SEARCH_SCOPE") is "core" ? SearchScope.ConsultationCore : SearchScope.AllLaws;
 
 // Словарь синонимов: GESETZPORTAL_SYNONYMS=0 — выключен (замер «до и после», Q14)
-var searchOptions = new SearchOptions { UseSynonyms = Environment.GetEnvironmentVariable("GESETZPORTAL_SYNONYMS") is not ("0" or "false") };
+// «Вес» законов по ссылкам (S11): GESETZPORTAL_IMPORTANCE=<вес>; иначе — как на сайте по умолчанию
+var importanceWeight = double.TryParse(Environment.GetEnvironmentVariable("GESETZPORTAL_IMPORTANCE"),
+    System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var weight)
+    ? weight : new SearchOptions().LawImportanceWeight;
+var searchOptions = new SearchOptions
+{
+    UseSynonyms = Environment.GetEnvironmentVariable("GESETZPORTAL_SYNONYMS") is not ("0" or "false"),
+    LawImportanceWeight = importanceWeight,
+};
 var search = new LawSearch(db, new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions),
     embeddingOptions, searchOptions, new SynonymDictionary(), NullLogger<LawSearch>.Instance,
     CreateRewriter(Environment.GetEnvironmentVariable("GESETZPORTAL_REWRITE") ?? "ollama:gemma4:12b"));
@@ -487,8 +495,8 @@ async Task SynonymEvalAsync(IReadOnlyList<string> questionFiles)
     var questions = questionFiles.SelectMany(f => JsonSerializer.Deserialize<List<QuestionItem>>(File.ReadAllText(f), json)!)
         .Where(q => !q.ExpectNoBasis).ToList();
     var client = new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions);
-    var off = new LawSearch(db, client, embeddingOptions, new SearchOptions { UseSynonyms = false }, new SynonymDictionary(), NullLogger<LawSearch>.Instance);
-    var on = new LawSearch(db, client, embeddingOptions, new SearchOptions { UseSynonyms = true }, new SynonymDictionary(), NullLogger<LawSearch>.Instance);
+    var off = new LawSearch(db, client, embeddingOptions, new SearchOptions { UseSynonyms = false, LawImportanceWeight = importanceWeight }, new SynonymDictionary(), NullLogger<LawSearch>.Instance);
+    var on = new LawSearch(db, client, embeddingOptions, new SearchOptions { UseSynonyms = true, LawImportanceWeight = importanceWeight }, new SynonymDictionary(), NullLogger<LawSearch>.Instance);
     const int contextNorms = 6;
 
     var sb = new StringBuilder();
@@ -541,7 +549,7 @@ async Task RewriteEvalAsync(string questionFile, IReadOnlyList<string> sources)
         .Where(q => !q.ExpectNoBasis).ToList();
     var client = new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions);
     var variants = sources.Select(x => x.Split('=', 2)).Select(x => (Name: x[0], Search: new LawSearch(db, client, embeddingOptions,
-        new SearchOptions { UseSynonyms = true }, new SynonymDictionary(), NullLogger<LawSearch>.Instance, CreateRewriter(x[1])))).ToList();
+        new SearchOptions { UseSynonyms = true, LawImportanceWeight = importanceWeight }, new SynonymDictionary(), NullLogger<LawSearch>.Instance, CreateRewriter(x[1])))).ToList();
     const int contextNorms = 6;
 
     var table = new StringBuilder();

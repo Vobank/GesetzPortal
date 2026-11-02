@@ -52,7 +52,7 @@
   <data name="SearchHeading" xml:space="preserve"><value>Pesquisa</value><comment>не проверено</comment></data>
   <data name="SearchResultsFor" xml:space="preserve"><value>Resultados para «{0}»</value><comment>не проверено</comment></data>
   <data name="SearchNoResults" xml:space="preserve"><value>Não foram encontradas disposições adequadas.</value><comment>не проверено</comment></data>
-  <data name="SearchHint" xml:space="preserve"><value>A pesquisa procura palavras nos textos legais e o sentido da pergunta, em qualquer língua. A pesquisa por sentido abrange, por enquanto, apenas as leis principais (atualmente {0}).</value><comment>не проверено</comment></data>
+  <data name="SearchHint" xml:space="preserve"><value>A pesquisa procura palavras nos textos legais e o sentido da pergunta, em qualquer língua e em todas as leis e regulamentos federais.</value><comment>не проверено</comment></data>
   <data name="SearchMeaningOff" xml:space="preserve"><value>A pesquisa por sentido não está disponível neste momento: os resultados baseiam-se apenas nas palavras dos textos legais.</value><comment>не проверено</comment></data>
   <data name="NormStatus" xml:space="preserve"><value>Versão da lei</value><comment>не проверено</comment></data>
   <data name="LastChecked" xml:space="preserve"><value>Última verificação com gesetze-im-internet.de</value><comment>не проверено</comment></data>

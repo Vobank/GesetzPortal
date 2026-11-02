@@ -52,7 +52,7 @@
   <data name="SearchHeading" xml:space="preserve"><value>Arama</value><comment>не проверено</comment></data>
   <data name="SearchResultsFor" xml:space="preserve"><value>“{0}” için sonuçlar</value><comment>не проверено</comment></data>
   <data name="SearchNoResults" xml:space="preserve"><value>Uygun hüküm bulunamadı.</value><comment>не проверено</comment></data>
-  <data name="SearchHint" xml:space="preserve"><value>Arama, kanun metinlerindeki kelimeleri ve sorunuzun anlamını arar — her dilde. Anlama göre arama şimdilik yalnızca temel kanunları kapsıyor (şu anda {0}).</value><comment>не проверено</comment></data>
+  <data name="SearchHint" xml:space="preserve"><value>Arama, kanun metinlerindeki kelimeleri ve sorunuzun anlamını arar — her dilde ve tüm federal kanun ve yönetmeliklerde.</value><comment>не проверено</comment></data>
   <data name="SearchMeaningOff" xml:space="preserve"><value>Anlama göre arama şu anda kullanılamıyor — sonuçlar yalnızca kanun metinlerindeki kelimelere dayanıyor.</value><comment>не проверено</comment></data>
   <data name="NormStatus" xml:space="preserve"><value>Kanunun güncelliği</value><comment>не проверено</comment></data>
   <data name="LastChecked" xml:space="preserve"><value>gesetze-im-internet.de ile son karşılaştırma</value><comment>не проверено</comment></data>

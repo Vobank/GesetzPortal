@@ -52,7 +52,7 @@
   <data name="SearchHeading" xml:space="preserve"><value>Pretraživanje</value><comment>не проверено</comment></data>
   <data name="SearchResultsFor" xml:space="preserve"><value>Rezultati za „{0}”</value><comment>не проверено</comment></data>
   <data name="SearchNoResults" xml:space="preserve"><value>Nisu pronađene odgovarajuće odredbe.</value><comment>не проверено</comment></data>
-  <data name="SearchHint" xml:space="preserve"><value>Tražilica traži riječi u tekstovima zakona i smisao pitanja – na bilo kojem jeziku. Pretraživanje po smislu zasad obuhvaća samo temeljne zakone (trenutačno {0}).</value><comment>не проверено</comment></data>
+  <data name="SearchHint" xml:space="preserve"><value>Tražilica traži riječi u tekstovima zakona i smisao pitanja – na bilo kojem jeziku i u svim saveznim zakonima i uredbama.</value><comment>не проверено</comment></data>
   <data name="SearchMeaningOff" xml:space="preserve"><value>Pretraživanje po smislu trenutačno nije dostupno – rezultati se temelje samo na riječima u tekstovima zakona.</value><comment>не проверено</comment></data>
   <data name="NormStatus" xml:space="preserve"><value>Stanje zakona</value><comment>не проверено</comment></data>
   <data name="LastChecked" xml:space="preserve"><value>Posljednja usporedba s gesetze-im-internet.de</value><comment>не проверено</comment></data>

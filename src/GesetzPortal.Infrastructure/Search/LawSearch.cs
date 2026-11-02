@@ -135,6 +135,8 @@ public sealed class LawSearch(
             : null;
         if (rewritten is not null && string.Equals(rewritten, query, StringComparison.OrdinalIgnoreCase)) rewritten = null;
         var ranking = rewritten is null ? main : Merge(main, await RankAsync(rewritten, sources, scope, ct));
+        if (scope == SearchScope.AllLaws && searchOptions.LawImportanceWeight > 0)
+            ranking = await WeighByLawImportanceAsync(ranking, ct);
 
         var top = ranking.Ordered.Take(limit).ToList();
 
@@ -188,6 +190,26 @@ public sealed class LawSearch(
         foreach (var (id, row) in b.Subsections) subsections.TryAdd(id, row);
         var ordered = merged.OrderByDescending(x => x.Value.Score).Select(x => (x.Key, x.Value)).ToList();
         return new Ranking(ordered, subsections, a.MeaningUsed || b.MeaningUsed);
+    }
+
+    /// <summary>
+    /// Поиск по всем законам: оценка нормы × <see cref="LawImportance.Factor"/> её закона (решение S11) — нормы законов,
+    /// на которые ссылаются сотни других (BGB, ZPO), встают выше похожих норм узких законов и постановлений.
+    /// </summary>
+    private async Task<Ranking> WeighByLawImportanceAsync(Ranking ranking, CancellationToken ct)
+    {
+        var normIds = ranking.Ordered.Select(x => x.NormId).ToList();
+        var counts = await db.Norms.AsNoTracking()
+            .Where(n => normIds.Contains(n.Id))
+            .Select(n => new { n.Id, n.Law.CitingLawCount })
+            .ToDictionaryAsync(n => n.Id, n => n.CitingLawCount, ct);
+        var weight = searchOptions.LawImportanceWeight;
+        var ordered = ranking.Ordered
+            .Select((x, i) => (x.NormId, x.Candidate, Score: x.Candidate.Score * LawImportance.Factor(counts.GetValueOrDefault(x.NormId), weight), Index: i))
+            .OrderByDescending(x => x.Score).ThenBy(x => x.Index)
+            .Select(x => (x.NormId, x.Candidate))
+            .ToList();
+        return ranking with { Ordered = ordered };
     }
 
     /// <summary>Нормы по одному запросу, по убыванию оценки (RRF списков по словам, по смыслу, заголовков, ссылок).</summary>

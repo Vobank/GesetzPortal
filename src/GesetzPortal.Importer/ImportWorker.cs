@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using GesetzPortal.Infrastructure.Gii;
 using GesetzPortal.Infrastructure.Glossary;
 using GesetzPortal.Infrastructure.Import;
@@ -101,7 +101,12 @@ public sealed class ImportWorker(
 
         // Финальный проход: ссылки на законы, которые загрузились позже ссылающихся
         using (var scope = scopes.CreateScope())
+        {
             await scope.ServiceProvider.GetRequiredService<ReferenceResolver>().ResolveAsync(null, ct);
+            // «Вес» законов для поиска на сайте (S11) — по ссылкам, распознанным выше
+            var changed = await scope.ServiceProvider.GetRequiredService<LawImportance>().RecalculateAsync(ct);
+            logger.LogInformation("Вес законов по ссылкам пересчитан, изменился у {Count}", changed);
+        }
 
         logger.LogInformation(
             "Импорт завершён за {Minutes:F1} мин. Новых: {Created}, обновлено: {Updated}, без изменений: {Unchanged}, не найдено: {NotFound}, ошибок: {Failed}",

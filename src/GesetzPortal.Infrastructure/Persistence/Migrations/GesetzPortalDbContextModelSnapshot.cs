@@ -249,6 +249,9 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
 
+                    b.Property<int>("CitingLawCount")
+                        .HasColumnType("integer");
+
                     b.Property<DateOnly?>("EnactedOn")
                         .HasColumnType("date");
 

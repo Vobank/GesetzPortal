@@ -36,9 +36,16 @@ public class SearchQualityTests(ITestOutputHelper output)
 
     private sealed record Question(string Id, string Lang, string Question_, string[] Expected);
 
-    private static IReadOnlyList<Question> LoadQuestions()
+    /// <summary>
+    /// Нижняя граница для 10 вопросов о законах вне ядра (минимальная зарплата, Elterngeld, права, патент …), поиск
+    /// по всем законам: «вес» важных законов (S11) не должен задавить узкие, когда спрашивают именно о них.
+    /// Замер 02.11.2026: без веса 8 из 10, с весом 0,15 — 9 из 10.
+    /// </summary>
+    public const double MinimumOutsideCoreTop5 = 0.7;
+
+    private static IReadOnlyList<Question> LoadQuestions(string file = "search-questions.json")
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "Search", "search-questions.json");
+        var path = Path.Combine(AppContext.BaseDirectory, "Search", file);
         using var doc = JsonDocument.Parse(File.ReadAllText(path));
         return doc.RootElement.EnumerateArray()
             .Select(e => new Question(
@@ -61,9 +68,16 @@ public class SearchQualityTests(ITestOutputHelper output)
         var searchOptions = new SearchOptions
         {
             UseSynonyms = Environment.GetEnvironmentVariable("GESETZPORTAL_SYNONYMS") is not ("0" or "false"),
+            LawImportanceWeight = ImportanceWeight(),
         };
         return (db, new LawSearch(db, client, options, searchOptions, new SynonymDictionary(), NullLogger<LawSearch>.Instance));
     }
+
+    /// <summary>GESETZPORTAL_IMPORTANCE=&lt;вес&gt; — «вес» законов по ссылкам (S11); иначе — как на сайте по умолчанию.</summary>
+    private static double ImportanceWeight() =>
+        double.TryParse(Environment.GetEnvironmentVariable("GESETZPORTAL_IMPORTANCE"),
+            System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var w)
+            ? w : new SearchOptions().LawImportanceWeight;
 
     [SearchQualityFact]
     public async Task Expected_norm_is_in_top_five_for_most_questions()
@@ -81,7 +95,7 @@ public class SearchQualityTests(ITestOutputHelper output)
 
         // GESETZPORTAL_SEARCH_SCOPE=core — только законы ядра, как в консультации (S3a); иначе — все законы, как на сайте
         var scope = Environment.GetEnvironmentVariable("GESETZPORTAL_SEARCH_SCOPE") is "core" ? SearchScope.ConsultationCore : SearchScope.AllLaws;
-        report.Insert(0, $"Поиск: {(scope == SearchScope.ConsultationCore ? "только ядро консультации" : "все законы")}.{Environment.NewLine}{Environment.NewLine}");
+        report.Insert(0, $"Поиск: {(scope == SearchScope.ConsultationCore ? "только ядро консультации" : $"все законы, вес законов {ImportanceWeight().ToString(System.Globalization.CultureInfo.InvariantCulture)}")}.{Environment.NewLine}{Environment.NewLine}");
 
         foreach (var q in questions)
         {
@@ -117,6 +131,25 @@ public class SearchQualityTests(ITestOutputHelper output)
 
         var rate = (double)totals[SearchSources.All] / questions.Count;
         Assert.True(rate >= MinimumTop5, $"Ожидаемая норма в первых пяти: {rate:P0} (нужно не меньше {MinimumTop5:P0}).");
+    }
+
+    [SearchQualityFact]
+    public async Task Laws_outside_core_are_found_in_top_five()
+    {
+        var (db, search) = CreateSearch();
+        await using var _ = db;
+        var questions = LoadQuestions("outside-core-questions.json");
+        var found = 0;
+        foreach (var q in questions)
+        {
+            var result = await search.SearchAsync(q.Question_, 5, CancellationToken.None, SearchSources.All, SearchScope.AllLaws);
+            var keys = result.Hits.Select(h => $"{h.LawSlug}/{h.Segment}").ToList();
+            var index = keys.FindIndex(k => q.Expected.Contains(k));
+            if (index >= 0) found++;
+            output.WriteLine($"{q.Id}: {(index >= 0 ? $"{index + 1}-е" : "нет")} — {string.Join("; ", result.Hits.Select(h => h.Citation.ToString()))}");
+        }
+        Assert.True((double)found / questions.Count >= MinimumOutsideCoreTop5,
+            $"Законы вне ядра: нужная норма в первых пяти у {found} из {questions.Count}.");
     }
 
     /// <summary>

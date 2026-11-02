@@ -62,6 +62,13 @@ public sealed class Law
     /// </summary>
     public bool IsConsultationEnabled { get; set; }
 
+    /// <summary>
+    /// Сколько других законов ссылаются на нормы этого закона (действующие редакции, распознанные ссылки) —
+    /// «вес» закона для поиска на сайте (решение S11): BGB ~430, узкие законы — единицы.
+    /// Пересчитывается после каждого импорта (<c>LawImportance</c>).
+    /// </summary>
+    public int CitingLawCount { get; set; }
+
     /// <summary>SHA-256 скачанного XML: если не изменился, импорт закон пропускает.</summary>
     public string? SourceHash { get; set; }
 
