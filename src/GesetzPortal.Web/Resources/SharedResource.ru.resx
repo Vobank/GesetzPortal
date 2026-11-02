@@ -185,4 +185,8 @@
   <data name="LawName_stvo" xml:space="preserve"><value>Правила дорожного движения</value></data>
   <data name="LawName_vwvfg" xml:space="preserve"><value>Закон об административной процедуре</value></data>
   <data name="LawName_sgb_xii" xml:space="preserve"><value>Социальный кодекс, книга XII — социальная помощь</value></data>
+  <data name="NavGlossary" xml:space="preserve"><value>Глоссарий</value></data>
+  <data name="GlossaryHeading" xml:space="preserve"><value>Глоссарий</value></data>
+  <data name="GlossaryIntro" xml:space="preserve"><value>Важные немецкие юридические термины: перевод, краткое пояснение и норма, в которой термин закреплён.</value></data>
+  <data name="GlossaryUnreviewed" xml:space="preserve"><value>перевод не проверен</value></data>
 </root>

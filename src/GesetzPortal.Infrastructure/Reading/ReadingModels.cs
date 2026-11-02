@@ -71,3 +71,8 @@ public sealed record NormPage(
 {
     public Citation Citation => new(Law.Abbreviation, Designation);
 }
+
+/// <summary>Термин глоссария для страницы «Глоссарий» (G1, D12): немецкий термин, перевод на язык страницы, основная норма.</summary>
+/// <param name="Translation">Перевод на язык страницы; null — на немецкой странице или перевода нет.</param>
+public sealed record GlossaryEntry(string Term, string Slug, string? Definition, string? Translation, string? Explanation,
+    bool TranslationReviewed, string? NormLawSlug, string? NormSegment, string? NormCitation);

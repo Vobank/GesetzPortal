@@ -187,4 +187,8 @@
   <data name="LawName_stvo" xml:space="preserve"><value>Przepisy ruchu drogowego</value><comment>не проверено</comment></data>
   <data name="LawName_vwvfg" xml:space="preserve"><value>Ustawa o postępowaniu administracyjnym</value><comment>не проверено</comment></data>
   <data name="LawName_sgb_xii" xml:space="preserve"><value>Kodeks socjalny, księga XII – pomoc społeczna</value><comment>не проверено</comment></data>
+  <data name="NavGlossary" xml:space="preserve"><value>Słowniczek</value><comment>не проверено</comment></data>
+  <data name="GlossaryHeading" xml:space="preserve"><value>Słowniczek</value><comment>не проверено</comment></data>
+  <data name="GlossaryIntro" xml:space="preserve"><value>Ważne niemieckie pojęcia prawne: tłumaczenie, krótkie objaśnienie i przepis, który je reguluje.</value><comment>не проверено</comment></data>
+  <data name="GlossaryUnreviewed" xml:space="preserve"><value>tłumaczenie niesprawdzone</value><comment>не проверено</comment></data>
 </root>

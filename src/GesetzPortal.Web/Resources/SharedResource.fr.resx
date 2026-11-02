@@ -187,4 +187,8 @@
   <data name="LawName_stvo" xml:space="preserve"><value>Code de la route</value><comment>не проверено</comment></data>
   <data name="LawName_vwvfg" xml:space="preserve"><value>Loi sur la procédure administrative</value><comment>не проверено</comment></data>
   <data name="LawName_sgb_xii" xml:space="preserve"><value>Code social, livre XII – aide sociale</value><comment>не проверено</comment></data>
+  <data name="NavGlossary" xml:space="preserve"><value>Glossaire</value><comment>не проверено</comment></data>
+  <data name="GlossaryHeading" xml:space="preserve"><value>Glossaire</value><comment>не проверено</comment></data>
+  <data name="GlossaryIntro" xml:space="preserve"><value>Termes juridiques allemands importants : traduction, brève explication et disposition qui les régit.</value><comment>не проверено</comment></data>
+  <data name="GlossaryUnreviewed" xml:space="preserve"><value>traduction non vérifiée</value><comment>не проверено</comment></data>
 </root>

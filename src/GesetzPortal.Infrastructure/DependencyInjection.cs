@@ -13,8 +13,14 @@ namespace GesetzPortal.Infrastructure;
 
 public static class DependencyInjection
 {
-    /// <summary>Подключает базу данных. Вызывается из Web и из Importer одинаково.</summary>
-    public static IServiceCollection AddInfrastructure(this IServiceCollection services, string? connectionString)
+    /// <summary>Подключает базу данных. Вызывается из Web и из Importer.</summary>
+    /// <param name="lifetime">
+    /// Сколько живёт <see cref="GesetzPortalDbContext"/>. Importer — Scoped (один на закон). Сайт — Transient: Blazor строит
+    /// макет (шапку, подвал) и страницу одновременно, а один DbContext не допускает двух запросов сразу; Transient даёт
+    /// каждому компоненту своё соединение (решение W12). Службы чтения на сайте — тоже Transient (см. параметры ниже).
+    /// </param>
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services, string? connectionString,
+        ServiceLifetime lifetime = ServiceLifetime.Scoped)
     {
         if (string.IsNullOrWhiteSpace(connectionString))
             throw new InvalidOperationException(
@@ -25,16 +31,16 @@ public static class DependencyInjection
             {
                 npgsql.UseVector();
                 npgsql.MigrationsAssembly(typeof(GesetzPortalDbContext).Assembly.FullName);
-            }));
+            }), lifetime, ServiceLifetime.Singleton);
 
         services.TryAddSingleton(TimeProvider.System);
         return services;
     }
 
-    /// <summary>Чтение законов для сайта.</summary>
-    public static IServiceCollection AddLawReading(this IServiceCollection services)
+    /// <summary>Чтение законов для сайта. <paramref name="lifetime"/> — как у DbContext (на сайте — Transient, W12).</summary>
+    public static IServiceCollection AddLawReading(this IServiceCollection services, ServiceLifetime lifetime = ServiceLifetime.Scoped)
     {
-        services.AddScoped<LawReader>();
+        services.Add(new ServiceDescriptor(typeof(LawReader), typeof(LawReader), lifetime));
         return services;
     }
 
@@ -44,7 +50,7 @@ public static class DependencyInjection
     /// <paramref name="searchOptions"/> — секция "Search" (словарь синонимов); null — по умолчанию.
     /// </summary>
     public static IServiceCollection AddLawSearch(this IServiceCollection services, EmbeddingOptions? options,
-        SearchOptions? searchOptions = null)
+        SearchOptions? searchOptions = null, ServiceLifetime lifetime = ServiceLifetime.Scoped)
     {
         options ??= new EmbeddingOptions();
         services.TryAddSingleton(TimeProvider.System);
@@ -52,7 +58,7 @@ public static class DependencyInjection
         services.AddSingleton(searchOptions ?? new SearchOptions());
         services.AddSingleton<SynonymDictionary>();
         services.AddSingleton<IEmbeddingClient>(_ => new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(options), options));
-        services.AddScoped<LawSearch>();
+        services.Add(new ServiceDescriptor(typeof(LawSearch), typeof(LawSearch), lifetime));
         services.AddScoped<EmbeddingIndexer>();
         return services;
     }

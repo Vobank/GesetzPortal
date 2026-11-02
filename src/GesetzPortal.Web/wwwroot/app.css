@@ -1049,3 +1049,14 @@ a.gp-ref:hover { text-decoration-color: currentColor; }
     color: white;
 }
 .blazor-error-boundary::after { content: "An error has occurred."; }
+
+/* ---------- Глоссарий (простой вид до пункта 4.4) ---------- */
+.glossary__list { margin: 0; }
+.glossary__entry { padding-block: var(--space-4); border-block-end: 1px solid var(--rule); }
+.glossary__entry dt { font-family: var(--font-text); font-size: 1.25rem; font-weight: 600; }
+.glossary__entry dd { margin: var(--space-1) 0 0; }
+.glossary__entry dd p { margin: 0 0 var(--space-1); }
+.glossary__translation { font-weight: 600; }
+.glossary__unreviewed { font-weight: 400; font-size: 0.875rem; color: var(--ink-faint); margin-inline-start: var(--space-2); }
+.glossary__explanation, .glossary__definition { color: var(--ink-soft); }
+.glossary__definition { font-family: var(--font-text); }

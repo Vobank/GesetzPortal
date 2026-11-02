@@ -14,13 +14,14 @@ public static class DependencyInjection
     /// бесплатно) или "Anthropic" (платный API, ключ ANTHROPIC_API_KEY — только с согласия владельца).
     /// Нужны AddInfrastructure и AddLawSearch.
     /// </summary>
-    public static IServiceCollection AddConsultation(this IServiceCollection services, ConsultationOptions? options)
+    public static IServiceCollection AddConsultation(this IServiceCollection services, ConsultationOptions? options,
+        ServiceLifetime lifetime = ServiceLifetime.Scoped)
     {
         options ??= new ConsultationOptions();
         services.AddSingleton(options);
         services.AddSingleton<IChatModel>(_ => CreateModel(options));
         services.AddSingleton<TermGlossary>();
-        services.AddScoped<ConsultationService>();
+        services.Add(new ServiceDescriptor(typeof(ConsultationService), typeof(ConsultationService), lifetime));
         return services;
     }
 

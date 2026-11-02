@@ -137,6 +137,35 @@ public sealed class LawReader(GesetzPortalDbContext db)
         return matches.ToDictionary(m => m.Id);
     }
 
+    /// <summary>
+    /// Глоссарий (G1): термины, у которых есть переводы (термины словаря синонимов без переводов сюда не входят),
+    /// по алфавиту; перевод — на язык страницы.
+    /// </summary>
+    public async Task<IReadOnlyList<GlossaryEntry>> GetGlossaryAsync(string languageCode, CancellationToken ct)
+    {
+        var rows = await db.LegalTerms.AsNoTracking()
+            .Where(t => t.Translations.Any())
+            .Select(t => new
+            {
+                t.Term, t.Slug, t.Definition,
+                Translation = t.Translations.Where(x => x.LanguageCode == languageCode)
+                    .Select(x => new { x.Translation, x.Explanation, x.IsReviewed }).FirstOrDefault(),
+                Norm = t.PrimaryNorm == null ? null : new
+                {
+                    t.PrimaryNorm.Law.Slug, t.PrimaryNorm.Law.Abbreviation, t.PrimaryNorm.Law.OfficialAbbreviation,
+                    t.PrimaryNorm.Designation, t.PrimaryNorm.Number, t.PrimaryNorm.SourceId,
+                },
+            })
+            .ToListAsync(ct);
+        return rows
+            .Select(r => new GlossaryEntry(r.Term, r.Slug, r.Definition, r.Translation?.Translation, r.Translation?.Explanation,
+                r.Translation?.IsReviewed ?? false,
+                r.Norm?.Slug, r.Norm is null ? null : r.Norm.Number ?? r.Norm.SourceId,
+                r.Norm is null ? null : $"{r.Norm.Designation} {LawNames.DisplayAbbreviation(r.Norm.OfficialAbbreviation, r.Norm.Abbreviation)}"))
+            .OrderBy(e => e.Term, GermanOrder)
+            .ToList();
+    }
+
     /// <summary>Когда импорт последний раз сверял законы с gesetze-im-internet.de (для подвала и главной).</summary>
     public async Task<DateTimeOffset?> GetLastUpdateAsync(CancellationToken ct) =>
         await db.Laws.AsNoTracking().MaxAsync(l => (DateTimeOffset?)(l.LastCheckedAt ?? l.LastImportedAt), ct);

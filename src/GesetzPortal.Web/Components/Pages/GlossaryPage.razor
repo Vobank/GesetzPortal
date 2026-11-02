@@ -1,0 +1,65 @@
+@page "/{Lang}/glossar"
+@inject LawReader Reader
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Глоссарий (G1, D12): немецкий термин, перевод на язык страницы, определение и основная норма.
+   Простая страница, чтобы пункт меню «Глоссарий» работал; оформление — в пункте 4.4 задания по дизайну. *@
+
+<PageTitle>@T["GlossaryHeading"] – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="description" content="@T["GlossaryIntro"]" />
+    <LanguageAlternates />
+</HeadContent>
+
+<div class="page-reading glossary">
+    <header class="page-head">
+        <h1>@T["GlossaryHeading"]</h1>
+        <p class="lede">@T["GlossaryIntro"]</p>
+    </header>
+
+    <dl class="glossary__list">
+        @foreach (var e in _entries)
+        {
+            <div class="glossary__entry" id="@e.Slug">
+                <dt lang="de">@e.Term</dt>
+                <dd>
+                    @if (e.Translation is { } translation)
+                    {
+                        <p class="glossary__translation">
+                            @translation
+                            @if (!e.TranslationReviewed)
+                            {
+                                <span class="glossary__unreviewed">@T["GlossaryUnreviewed"]</span>
+                            }
+                        </p>
+                        @if (e.Explanation is { } explanation)
+                        {
+                            <p class="glossary__explanation">@explanation</p>
+                        }
+                    }
+                    @if (e.Definition is { } definition)
+                    {
+                        <p class="glossary__definition" lang="de">@definition</p>
+                    }
+                    @if (e.NormLawSlug is { } law && e.NormSegment is { } segment)
+                    {
+                        <p class="glossary__norm"><a href="@Citation.UrlFor(Lang, law, segment)" lang="de">@e.NormCitation</a></p>
+                    }
+                </dd>
+            </div>
+        }
+    </dl>
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+
+    private IReadOnlyList<GlossaryEntry> _entries = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        _entries = await Reader.GetGlossaryAsync(Lang, CancellationToken.None);
+    }
+}

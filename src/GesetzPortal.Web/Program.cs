@@ -18,16 +18,19 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 // База данных (PostgreSQL + pgvector) и чтение законов
-builder.Services.AddInfrastructure(builder.Configuration.GetConnectionString("Default"));
-builder.Services.AddLawReading();
+// Своё соединение с базой у каждого компонента (W12): Blazor строит макет и страницу одновременно, а один DbContext
+// не допускает двух запросов сразу — раньше это давало «A second operation was started on this context instance»
+builder.Services.AddInfrastructure(builder.Configuration.GetConnectionString("Default"), ServiceLifetime.Transient);
+builder.Services.AddLawReading(ServiceLifetime.Transient);
 builder.Services.AddLawSearch(builder.Configuration.GetSection(EmbeddingOptions.Section).Get<EmbeddingOptions>(),
-    builder.Configuration.GetSection(SearchOptions.Section).Get<SearchOptions>());
+    builder.Configuration.GetSection(SearchOptions.Section).Get<SearchOptions>(), ServiceLifetime.Transient);
 // Переписывание вопроса перед поиском (S8): модель — секция "QueryRewrite", "Off" — выключено
 builder.Services.AddQueryRewrite(builder.Configuration.GetSection(QueryRewriteOptions.Section).Get<QueryRewriteOptions>());
 
 // Консультация «Frage zum Bundesrecht» (C11): модель — секция "Consultation" (для разработки — gemma локально),
 // страница и ограничение числа вопросов — секция "QuestionPage"
-builder.Services.AddConsultation(builder.Configuration.GetSection(ConsultationOptions.Section).Get<ConsultationOptions>());
+builder.Services.AddConsultation(builder.Configuration.GetSection(ConsultationOptions.Section).Get<ConsultationOptions>(),
+    ServiceLifetime.Transient);
 var questionPage = builder.Configuration.GetSection(QuestionPageOptions.Section).Get<QuestionPageOptions>() ?? new QuestionPageOptions();
 builder.Services.AddSingleton(questionPage);
 builder.Services.AddSingleton<QuestionRateLimiter>();

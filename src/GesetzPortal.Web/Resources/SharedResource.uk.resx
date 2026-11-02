@@ -187,4 +187,8 @@
   <data name="LawName_stvo" xml:space="preserve"><value>Правила дорожнього руху</value><comment>не проверено</comment></data>
   <data name="LawName_vwvfg" xml:space="preserve"><value>Закон про адміністративну процедуру</value><comment>не проверено</comment></data>
   <data name="LawName_sgb_xii" xml:space="preserve"><value>Соціальний кодекс, книга XII — соціальна допомога</value><comment>не проверено</comment></data>
+  <data name="NavGlossary" xml:space="preserve"><value>Глосарій</value><comment>не проверено</comment></data>
+  <data name="GlossaryHeading" xml:space="preserve"><value>Глосарій</value><comment>не проверено</comment></data>
+  <data name="GlossaryIntro" xml:space="preserve"><value>Важливі німецькі юридичні терміни: переклад, коротке пояснення та норма, у якій термін закріплено.</value><comment>не проверено</comment></data>
+  <data name="GlossaryUnreviewed" xml:space="preserve"><value>переклад не перевірено</value><comment>не проверено</comment></data>
 </root>

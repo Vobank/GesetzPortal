@@ -187,4 +187,8 @@
   <data name="LawName_stvo" xml:space="preserve"><value>Karayolu Trafik Yönetmeliği</value><comment>не проверено</comment></data>
   <data name="LawName_vwvfg" xml:space="preserve"><value>İdari Usul Kanunu</value><comment>не проверено</comment></data>
   <data name="LawName_sgb_xii" xml:space="preserve"><value>Sosyal Kanun XII – sosyal yardım</value><comment>не проверено</comment></data>
+  <data name="NavGlossary" xml:space="preserve"><value>Sözlük</value><comment>не проверено</comment></data>
+  <data name="GlossaryHeading" xml:space="preserve"><value>Sözlük</value><comment>не проверено</comment></data>
+  <data name="GlossaryIntro" xml:space="preserve"><value>Önemli Alman hukuk terimleri: çeviri, kısa açıklama ve terimin düzenlendiği hüküm.</value><comment>не проверено</comment></data>
+  <data name="GlossaryUnreviewed" xml:space="preserve"><value>çeviri kontrol edilmedi</value><comment>не проверено</comment></data>
 </root>

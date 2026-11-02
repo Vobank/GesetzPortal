@@ -16,6 +16,7 @@
         <nav class="site-nav" aria-label="@T["NavMain"]">
             <a href="@($"/{Lang.Code}#themen")">@T["NavTopics"]</a>
             <a href="@($"/{Lang.Code}/gesetze")" aria-current="@(Section == "laws" ? "page" : null)">@T["NavLaws"]</a>
+            <a href="@($"/{Lang.Code}/glossar")" aria-current="@(Section == "glossary" ? "page" : null)">@T["NavGlossary"]</a>
         </nav>
 
         @* Поиск в шапке — тот же, что большое поле на главной: вопрос своими словами → найденные нормы (D13),
@@ -60,6 +61,7 @@
                     <li><a href="@($"/{Lang.Code}")" aria-current="@(Section == "home" ? "page" : null)">@T["NavHome"]</a></li>
                     <li><a href="@($"/{Lang.Code}#themen")">@T["NavTopics"]</a></li>
                     <li><a href="@($"/{Lang.Code}/gesetze")" aria-current="@(Section == "laws" ? "page" : null)">@T["NavLaws"]</a></li>
+                    <li><a href="@($"/{Lang.Code}/glossar")" aria-current="@(Section == "glossary" ? "page" : null)">@T["NavGlossary"]</a></li>
                 </ul>
                 <p class="menu-panel__label">@T["Language"]</p>
                 <ul class="menu-languages">
@@ -119,14 +121,14 @@
 
     private string CurrentPath => "/" + Nav.ToBaseRelativePath(Nav.Uri).Split('#')[0];
 
-    /// <summary>Раздел для выделения в меню: "home", "laws" или null.</summary>
+    /// <summary>Раздел для выделения в меню: "home", "laws", "glossary" или null.</summary>
     private string? Section
     {
         get
         {
             var segments = Nav.ToBaseRelativePath(Nav.Uri).Split('?', '#')[0].Split('/', StringSplitOptions.RemoveEmptyEntries);
             if (segments.Length <= 1) return "home";
-            return segments[1] == "gesetze" ? "laws" : null;
+            return segments[1] switch { "gesetze" => "laws", "glossar" => "glossary", _ => null };
         }
     }
 

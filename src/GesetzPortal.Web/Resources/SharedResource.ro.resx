@@ -187,4 +187,8 @@
   <data name="LawName_stvo" xml:space="preserve"><value>Regulamentul circulației rutiere</value><comment>не проверено</comment></data>
   <data name="LawName_vwvfg" xml:space="preserve"><value>Legea procedurii administrative</value><comment>не проверено</comment></data>
   <data name="LawName_sgb_xii" xml:space="preserve"><value>Codul social, cartea XII – asistență socială</value><comment>не проверено</comment></data>
+  <data name="NavGlossary" xml:space="preserve"><value>Glosar</value><comment>не проверено</comment></data>
+  <data name="GlossaryHeading" xml:space="preserve"><value>Glosar</value><comment>не проверено</comment></data>
+  <data name="GlossaryIntro" xml:space="preserve"><value>Termeni juridici germani importanți: traducere, scurtă explicație și dispoziția care îi reglementează.</value><comment>не проверено</comment></data>
+  <data name="GlossaryUnreviewed" xml:space="preserve"><value>traducere neverificată</value><comment>не проверено</comment></data>
 </root>

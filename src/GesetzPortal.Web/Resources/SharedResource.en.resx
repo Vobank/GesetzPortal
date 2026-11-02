@@ -185,4 +185,8 @@
   <data name="LawName_stvo" xml:space="preserve"><value>Road Traffic Regulations</value></data>
   <data name="LawName_vwvfg" xml:space="preserve"><value>Administrative Procedure Act</value></data>
   <data name="LawName_sgb_xii" xml:space="preserve"><value>Social Code XII – social assistance</value></data>
+  <data name="NavGlossary" xml:space="preserve"><value>Glossary</value></data>
+  <data name="GlossaryHeading" xml:space="preserve"><value>Glossary</value></data>
+  <data name="GlossaryIntro" xml:space="preserve"><value>Key German legal terms with a translation, a short explanation and the provision that governs them.</value></data>
+  <data name="GlossaryUnreviewed" xml:space="preserve"><value>translation not checked</value></data>
 </root>

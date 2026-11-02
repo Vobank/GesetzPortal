@@ -187,4 +187,8 @@
   <data name="LawName_stvo" xml:space="preserve"><value>Reglamento de Circulación</value><comment>не проверено</comment></data>
   <data name="LawName_vwvfg" xml:space="preserve"><value>Ley de Procedimiento Administrativo</value><comment>не проверено</comment></data>
   <data name="LawName_sgb_xii" xml:space="preserve"><value>Código Social, libro XII – asistencia social</value><comment>не проверено</comment></data>
+  <data name="NavGlossary" xml:space="preserve"><value>Glosario</value><comment>не проверено</comment></data>
+  <data name="GlossaryHeading" xml:space="preserve"><value>Glosario</value><comment>не проверено</comment></data>
+  <data name="GlossaryIntro" xml:space="preserve"><value>Términos jurídicos alemanes importantes: traducción, breve explicación y la norma que los regula.</value><comment>не проверено</comment></data>
+  <data name="GlossaryUnreviewed" xml:space="preserve"><value>traducción sin revisar</value><comment>не проверено</comment></data>
 </root>
