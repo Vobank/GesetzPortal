@@ -91,4 +91,6 @@
   <data name="AreaLabel" xml:space="preserve"><value>Domeniu de drept</value><comment>не проверено</comment></data>
   <data name="AreaAuto" xml:space="preserve"><value>atribuit automat, neverificat</value><comment>не проверено</comment></data>
   <data name="OrdinancesHeading" xml:space="preserve"><value>Regulamente emise în temeiul acestei legi</value><comment>не проверено</comment></data>
+  <data name="SearchMainLaws" xml:space="preserve"><value>Legi principale</value><comment>не проверено</comment></data>
+  <data name="SearchOtherLaws" xml:space="preserve"><value>Alte legi și regulamente</value><comment>не проверено</comment></data>
 </root>

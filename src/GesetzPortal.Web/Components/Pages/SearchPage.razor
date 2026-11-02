@@ -4,6 +4,7 @@
 @inject LawSearch Search
 @inject LawReader Reader
 @inject EmbeddingOptions EmbeddingOptions
+@inject SearchOptions SearchOptions
 @inject NavigationManager Nav
 @inject IStringLocalizer<SharedResource> T
 
@@ -83,30 +84,47 @@
                 @* Переписанный вопрос (S8): по каким немецким словам искали дополнительно *@
                 <p class="note">@T["SearchAlsoSearched"] <span lang="de">@rewritten</span></p>
             }
-            <ol class="search-results">
-                @foreach (var hit in result.Hits)
-                {
-                    <li>
-                        <a class="search-results__link" href="@Citation.UrlFor(Lang, hit.LawSlug, hit.Segment, hit.SubsectionNumber)" lang="de">
-                            <span class="search-results__citation">@hit.Citation</span>
-                            @if (hit.NormTitle is { } title)
-                            {
-                                <span class="search-results__title">@title</span>
-                            }
-                        </a>
-                        <p class="search-results__law"><span lang="de">@hit.LawTitle</span>@if (hit.BySynonym)
-                            {
-                                <span class="search-results__source"> · @T["SearchFromDictionary"]</span>
-                            }</p>
-                        <p class="search-results__snippet" lang="de">@((MarkupString)hit.SnippetHtml)</p>
-                    </li>
-                }
-            </ol>
+            @* Главные законы блоком сверху (S12, решение владельца Q20); нормы словаря — в конце второго списка *@
+            var main = SearchOptions.MainLawsBlock != MainLawsBlock.Off
+                ? result.Hits.Where(h => h.IsMainLaw && !h.BySynonym).ToList()
+                : [];
+            var rest = result.Hits.Except(main).ToList();
+            @if (main.Count > 0 && rest.Count > 0)
+            {
+                <h3 class="search-results__block">@T["SearchMainLaws"]</h3>
+                @Hits(main)
+                <h3 class="search-results__block">@T["SearchOtherLaws"]</h3>
+                @Hits(rest)
+            }
+            else
+            {
+                @Hits(result.Hits)
+            }
         }
     }
 </div>
 
 @code {
+    private RenderFragment Hits(IEnumerable<SearchHit> hits) => @<ol class="search-results">
+        @foreach (var hit in hits)
+        {
+            <li>
+                <a class="search-results__link" href="@Citation.UrlFor(Lang, hit.LawSlug, hit.Segment, hit.SubsectionNumber)" lang="de">
+                    <span class="search-results__citation">@hit.Citation</span>
+                    @if (hit.NormTitle is { } title)
+                    {
+                        <span class="search-results__title">@title</span>
+                    }
+                </a>
+                <p class="search-results__law"><span lang="de">@hit.LawTitle</span>@if (hit.BySynonym)
+                    {
+                        <span class="search-results__source"> · @T["SearchFromDictionary"]</span>
+                    }</p>
+                <p class="search-results__snippet" lang="de">@((MarkupString)hit.SnippetHtml)</p>
+            </li>
+        }
+    </ol>;
+
     [Parameter] public string Lang { get; set; } = "";
 
     [SupplyParameterFromQuery(Name = "q")] public string? Q { get; set; }

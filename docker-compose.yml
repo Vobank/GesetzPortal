@@ -10,6 +10,8 @@ services:
     image: pgvector/pgvector:pg17
     container_name: gesetzportal-db
     restart: unless-stopped
+    # Общая память PostgreSQL: по умолчанию в Docker 64 МБ — на BGB при тяжёлой нагрузке не хватило (02.11.2026)
+    shm_size: 256mb
     environment:
       POSTGRES_DB: gesetzportal
       POSTGRES_USER: gesetzportal

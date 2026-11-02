@@ -89,4 +89,6 @@
   <data name="AreaLabel" xml:space="preserve"><value>Area of law</value></data>
   <data name="AreaAuto" xml:space="preserve"><value>assigned automatically, not checked</value></data>
   <data name="OrdinancesHeading" xml:space="preserve"><value>Ordinances issued under this act</value></data>
+  <data name="SearchMainLaws" xml:space="preserve"><value>Main laws</value></data>
+  <data name="SearchOtherLaws" xml:space="preserve"><value>Other acts and ordinances</value></data>
 </root>

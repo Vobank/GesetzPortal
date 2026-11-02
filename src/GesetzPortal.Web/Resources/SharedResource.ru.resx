@@ -89,4 +89,6 @@
   <data name="AreaLabel" xml:space="preserve"><value>Отрасль права</value></data>
   <data name="AreaAuto" xml:space="preserve"><value>расставлено автоматически, не проверено</value></data>
   <data name="OrdinancesHeading" xml:space="preserve"><value>Постановления, изданные на основании этого закона</value></data>
+  <data name="SearchMainLaws" xml:space="preserve"><value>Главные законы</value></data>
+  <data name="SearchOtherLaws" xml:space="preserve"><value>Другие законы и постановления</value></data>
 </root>

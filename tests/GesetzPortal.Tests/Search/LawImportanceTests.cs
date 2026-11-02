@@ -31,6 +31,9 @@ public class LawImportanceTests
     }
 
     [Fact]
-    public void Site_search_uses_the_measured_weight_by_default() =>
-        Assert.Equal(0.15, new SearchOptions().LawImportanceWeight);
+    public void Site_search_uses_main_laws_block_without_weight_by_default() // решение владельца Q20
+    {
+        Assert.Equal(0, new SearchOptions().LawImportanceWeight);
+        Assert.Equal(MainLawsBlock.WithinPage, new SearchOptions().MainLawsBlock);
+    }
 }

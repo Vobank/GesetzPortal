@@ -91,4 +91,6 @@
   <data name="AreaLabel" xml:space="preserve"><value>Dziedzina prawa</value><comment>не проверено</comment></data>
   <data name="AreaAuto" xml:space="preserve"><value>przypisano automatycznie, niesprawdzone</value><comment>не проверено</comment></data>
   <data name="OrdinancesHeading" xml:space="preserve"><value>Rozporządzenia wydane na podstawie tej ustawy</value><comment>не проверено</comment></data>
+  <data name="SearchMainLaws" xml:space="preserve"><value>Najważniejsze ustawy</value><comment>не проверено</comment></data>
+  <data name="SearchOtherLaws" xml:space="preserve"><value>Inne ustawy i rozporządzenia</value><comment>не проверено</comment></data>
 </root>

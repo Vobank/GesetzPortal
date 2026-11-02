@@ -89,4 +89,6 @@
   <data name="AreaLabel" xml:space="preserve"><value>Rechtsgebiet</value></data>
   <data name="AreaAuto" xml:space="preserve"><value>automatisch zugeordnet, nicht geprüft</value></data>
   <data name="OrdinancesHeading" xml:space="preserve"><value>Verordnungen auf Grund dieses Gesetzes</value></data>
+  <data name="SearchMainLaws" xml:space="preserve"><value>Hauptgesetze</value></data>
+  <data name="SearchOtherLaws" xml:space="preserve"><value>Weitere Gesetze und Verordnungen</value></data>
 </root>

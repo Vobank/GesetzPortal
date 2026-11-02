@@ -170,6 +170,7 @@ h1:focus { outline: none; }
 .search-form { margin-block: 1rem 0.5rem; }
 
 .search-laws { margin-block: 1rem 0; }
+.search-results__block { font-size: 1rem; font-weight: 600; margin-block: 1.5rem 0.25rem; }
 .search-laws a[lang] { font-weight: 600; }
 
 .search-results__heading {

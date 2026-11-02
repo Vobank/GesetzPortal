@@ -25,13 +25,14 @@ public sealed class SearchOptions
     /// </summary>
     /// <remarks>Замер 02.11.2026 на 30 + 20 + 10 вопросах (docs/eval/search-law-importance-2026-11-02/): 0,15–0,2 — лучше
     /// всего, 0,5 и выше — хуже, чем без веса.</remarks>
-    public double LawImportanceWeight { get; set; } = 0.15;
+    /// Решение владельца 02.11.2026 (Q20): на сайте вместо «веса» — блок главных законов (S12), «вес» выключен.
+    public double LawImportanceWeight { get; set; } = 0;
 
     /// <summary>
     /// Нормы 36 главных законов (<c>LawCatalog.MainLaws</c>) — отдельным блоком перед остальными при поиске по всем законам
     /// (вариант, который владелец попросил сравнить с «весом», 02.11.2026). На поиск консультации по ядру не влияет.
     /// </summary>
-    public MainLawsBlock MainLawsBlock { get; set; } = MainLawsBlock.Off;
+    public MainLawsBlock MainLawsBlock { get; set; } = MainLawsBlock.WithinPage;
 }
 
 /// <summary>Как выделять нормы главных законов в выдаче.</summary>

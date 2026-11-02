@@ -91,4 +91,6 @@
   <data name="AreaLabel" xml:space="preserve"><value>Hukuk dalı</value><comment>не проверено</comment></data>
   <data name="AreaAuto" xml:space="preserve"><value>otomatik atandı, kontrol edilmedi</value><comment>не проверено</comment></data>
   <data name="OrdinancesHeading" xml:space="preserve"><value>Bu kanuna dayanılarak çıkarılan yönetmelikler</value><comment>не проверено</comment></data>
+  <data name="SearchMainLaws" xml:space="preserve"><value>Temel kanunlar</value><comment>не проверено</comment></data>
+  <data name="SearchOtherLaws" xml:space="preserve"><value>Diğer kanunlar ve yönetmelikler</value><comment>не проверено</comment></data>
 </root>

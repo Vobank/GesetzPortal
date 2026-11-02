@@ -91,4 +91,6 @@
   <data name="AreaLabel" xml:space="preserve"><value>Галузь права</value><comment>не проверено</comment></data>
   <data name="AreaAuto" xml:space="preserve"><value>визначено автоматично, не перевірено</value><comment>не проверено</comment></data>
   <data name="OrdinancesHeading" xml:space="preserve"><value>Постанови, видані на підставі цього закону</value><comment>не проверено</comment></data>
+  <data name="SearchMainLaws" xml:space="preserve"><value>Головні закони</value><comment>не проверено</comment></data>
+  <data name="SearchOtherLaws" xml:space="preserve"><value>Інші закони та постанови</value><comment>не проверено</comment></data>
 </root>

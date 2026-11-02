@@ -91,4 +91,6 @@
   <data name="AreaLabel" xml:space="preserve"><value>Pravno područje</value><comment>не проверено</comment></data>
   <data name="AreaAuto" xml:space="preserve"><value>dodijeljeno automatski, nije provjereno</value><comment>не проверено</comment></data>
   <data name="OrdinancesHeading" xml:space="preserve"><value>Uredbe donesene na temelju ovog zakona</value><comment>не проверено</comment></data>
+  <data name="SearchMainLaws" xml:space="preserve"><value>Glavni zakoni</value><comment>не проверено</comment></data>
+  <data name="SearchOtherLaws" xml:space="preserve"><value>Ostali zakoni i uredbe</value><comment>не проверено</comment></data>
 </root>

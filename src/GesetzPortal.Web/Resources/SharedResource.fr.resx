@@ -91,4 +91,6 @@
   <data name="AreaLabel" xml:space="preserve"><value>Domaine du droit</value><comment>не проверено</comment></data>
   <data name="AreaAuto" xml:space="preserve"><value>attribué automatiquement, non vérifié</value><comment>не проверено</comment></data>
   <data name="OrdinancesHeading" xml:space="preserve"><value>Règlements pris en application de cette loi</value><comment>не проверено</comment></data>
+  <data name="SearchMainLaws" xml:space="preserve"><value>Lois principales</value><comment>не проверено</comment></data>
+  <data name="SearchOtherLaws" xml:space="preserve"><value>Autres lois et règlements</value><comment>не проверено</comment></data>
 </root>

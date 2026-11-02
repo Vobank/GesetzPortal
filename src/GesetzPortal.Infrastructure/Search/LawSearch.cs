@@ -23,8 +23,10 @@ public sealed record SearchHit(
     bool ByCitation,
     int NormId,
     bool BySynonym = false,
-    double? MeaningDistance = null)
+    double? MeaningDistance = null,
+    bool IsMainLaw = false)
 {
+    // IsMainLaw — норма одного из 36 главных законов (LawCatalog.MainLaws): блок «Hauptgesetze» на странице поиска (S12).
     // MeaningDistance — косинусное расстояние ближайшего абзаца нормы до исходного вопроса (0 — то же самое, ~0,3 — близко,
     // от ~0,5 — о другом); null — норма не найдена по смыслу исходного вопроса.
     public Citation Citation => new(LawAbbreviation, Designation);
@@ -105,6 +107,8 @@ public sealed class LawSearch(
     ILogger<LawSearch> logger,
     IQueryRewriter? rewriter = null)
 {
+    private static readonly HashSet<string> MainLawSlugs = new(Gii.LawCatalog.MainLaws, StringComparer.OrdinalIgnoreCase);
+
     /// <summary>Сколько абзацев брать из каждого списка до объединения.</summary>
     public const int CandidateLimit = 60;
 
@@ -358,7 +362,7 @@ public sealed class LawSearch(
                 n.Number ?? n.SourceId,
                 subsectionNumber,
                 snippet,
-                c.ByText, c.ByMeaning, c.ByCitation, normId, c.BySynonym, c.Distance));
+                c.ByText, c.ByMeaning, c.ByCitation, normId, c.BySynonym, c.Distance, MainLawSlugs.Contains(n.Slug)));
         }
         return hits;
     }
