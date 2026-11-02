@@ -60,4 +60,22 @@
   <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Note from the site glossary, not yet checked by a lawyer.</value></data>
   <data name="SearchFromDictionary" xml:space="preserve"><value>from the glossary</value></data>
   <data name="SearchAlsoSearched" xml:space="preserve"><value>Also searched for:</value></data>
+  <data name="LawFinderLabel" xml:space="preserve"><value>Find a law – name or abbreviation</value></data>
+  <data name="LawFinderButton" xml:space="preserve"><value>Find</value></data>
+  <data name="MainLaws" xml:space="preserve"><value>Main laws</value></data>
+  <data name="KindFilter" xml:space="preserve"><value>Type of act</value></data>
+  <data name="Kind_All" xml:space="preserve"><value>All</value></data>
+  <data name="Kind_Law" xml:space="preserve"><value>Acts</value></data>
+  <data name="Kind_Ordinance" xml:space="preserve"><value>Ordinances</value></data>
+  <data name="Kind_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Alphabet" xml:space="preserve"><value>By abbreviation</value></data>
+  <data name="LawsFound" xml:space="preserve"><value>Legal acts: {0}</value></data>
+  <data name="LawsFoundFor" xml:space="preserve"><value>Results for “{1}”: {0}</value></data>
+  <data name="LawsNone" xml:space="preserve"><value>No legal acts found.</value></data>
+  <data name="Pages" xml:space="preserve"><value>Pages</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Previous</value></data>
+  <data name="NextPage" xml:space="preserve"><value>Next</value></data>
+  <data name="PageOf" xml:space="preserve"><value>Page {0} of {1}</value></data>
+  <data name="SearchLawsByName" xml:space="preserve"><value>Laws with a matching name:</value></data>
+  <data name="SearchLawsByNameAll" xml:space="preserve"><value>all matches in the list of laws: {0}</value></data>
 </root>

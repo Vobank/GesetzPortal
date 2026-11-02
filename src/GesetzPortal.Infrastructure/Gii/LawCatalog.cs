@@ -36,6 +36,17 @@ public static class LawCatalog
         "befbedv",       // Beförderungsbedingungen Straßenbahn, Obus, Linienbus (erhöhtes Beförderungsentgelt)
     ];
 
+    /// <summary>
+    /// «Главные законы» вверху списка законов (решение Q17) — адреса на сайте (<see cref="Law.Slug"/>): законы ядра
+    /// и самые нужные читателю кодексы. Порядок — порядок показа.
+    /// </summary>
+    public static readonly IReadOnlyList<string> MainLaws =
+    [
+        "gg", "bgb", "hgb", "stgb", "owig", "zpo", "stpo", "vwvfg", "vwgo", "gvg", "famfg", "inso",
+        "sgb-i", "sgb-ii", "sgb-iii", "sgb-v", "sgb-vi", "sgb-xii", "kschg", "burlg", "tzbfg", "arbzg", "milog", "betrvg",
+        "estg", "ao", "ustg", "aufenthg", "asylg", "stag", "stvg", "stvo", "bdsg", "beeg", "gmbhg", "aktg",
+    ];
+
     private static readonly HashSet<string> CoreSet = new(ConsultationCore, StringComparer.OrdinalIgnoreCase);
 
     private static readonly Dictionary<string, LegalArea> AreaByAbbreviation = new(StringComparer.OrdinalIgnoreCase)

@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Resources;
 using GesetzPortal.Core.Laws;
 using GesetzPortal.Core.Localization;
+using GesetzPortal.Infrastructure.Reading;
 
 namespace GesetzPortal.Web.Localization;
 
@@ -70,6 +71,49 @@ public static class SiteLanguage
 
     public static LegalArea? AreaFromSlug(string? slug) =>
         string.IsNullOrEmpty(slug) ? null : Enum.GetValues<LegalArea>().Cast<LegalArea?>().FirstOrDefault(a => AreaSlug(a!.Value) == slug);
+
+    public static string KindKey(LawKind kind) => $"Kind_{kind}";
+
+    /// <summary>Вид акта в адресе: "?art=verordnung".</summary>
+    public static string KindSlug(LawKind kind) => kind switch
+    {
+        LawKind.Law => "gesetz",
+        LawKind.Ordinance => "verordnung",
+        _ => "sonstige",
+    };
+
+    public static LawKind? KindFromSlug(string? slug) =>
+        string.IsNullOrEmpty(slug) ? null : Enum.GetValues<LawKind>().Cast<LawKind?>().FirstOrDefault(k => KindSlug(k!.Value) == slug);
+
+    /// <summary>Буква в адресе: "?buchstabe=a"; не буква («1. BImSchV», «§77…») — "0".</summary>
+    public static string LetterSlug(char letter) => letter == LawDirectory.OtherLetter ? "0" : char.ToLowerInvariant(letter).ToString();
+
+    public static char? LetterFromSlug(string? slug) => slug switch
+    {
+        null or "" => null,
+        "0" => LawDirectory.OtherLetter,
+        [var c] when char.ToUpperInvariant(c) is >= 'A' and <= 'Z' => char.ToUpperInvariant(c),
+        _ => null,
+    };
+
+    /// <summary>Буква для показа: "A", для не букв — "0–9".</summary>
+    public static string LetterLabel(char letter) => letter == LawDirectory.OtherLetter ? "0–9" : letter.ToString();
+
+    /// <summary>
+    /// Адрес списка законов с фильтрами (Q17): пустые не пишутся, порядок постоянный —
+    /// "/de/gesetze?q=…&amp;gebiet=…&amp;art=…&amp;buchstabe=…&amp;seite=…".
+    /// </summary>
+    public static string LawListUrl(string lang, string? query = null, LegalArea? area = null, LawKind? kind = null,
+        char? letter = null, int page = 1)
+    {
+        var parts = new List<string>();
+        if (!string.IsNullOrWhiteSpace(query)) parts.Add("q=" + Uri.EscapeDataString(query.Trim()));
+        if (area is { } a) parts.Add("gebiet=" + AreaSlug(a));
+        if (kind is { } k) parts.Add("art=" + KindSlug(k));
+        if (letter is { } l) parts.Add("buchstabe=" + LetterSlug(l));
+        if (page > 1) parts.Add("seite=" + page.ToString(CultureInfo.InvariantCulture));
+        return $"/{lang}/gesetze" + (parts.Count > 0 ? "?" + string.Join('&', parts) : "");
+    }
 
     /// <summary>Порядок отраслей в списке: сначала основные.</summary>
     public static readonly IReadOnlyList<LegalArea> AreaOrder =

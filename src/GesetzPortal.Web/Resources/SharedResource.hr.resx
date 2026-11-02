@@ -62,4 +62,22 @@
   <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Napomena iz rječnika stranice, još je nije provjerio pravnik.</value><comment>не проверено</comment></data>
   <data name="SearchFromDictionary" xml:space="preserve"><value>iz rječnika</value><comment>не проверено</comment></data>
   <data name="SearchAlsoSearched" xml:space="preserve"><value>Traženo i po riječima:</value><comment>не проверено</comment></data>
+  <data name="LawFinderLabel" xml:space="preserve"><value>Pronađi zakon – naziv ili kratica</value><comment>не проверено</comment></data>
+  <data name="LawFinderButton" xml:space="preserve"><value>Traži</value><comment>не проверено</comment></data>
+  <data name="MainLaws" xml:space="preserve"><value>Glavni zakoni</value><comment>не проверено</comment></data>
+  <data name="KindFilter" xml:space="preserve"><value>Vrsta akta</value><comment>не проверено</comment></data>
+  <data name="Kind_All" xml:space="preserve"><value>Svi</value><comment>не проверено</comment></data>
+  <data name="Kind_Law" xml:space="preserve"><value>Zakoni</value><comment>не проверено</comment></data>
+  <data name="Kind_Ordinance" xml:space="preserve"><value>Uredbe</value><comment>не проверено</comment></data>
+  <data name="Kind_Other" xml:space="preserve"><value>Ostalo</value><comment>не проверено</comment></data>
+  <data name="Alphabet" xml:space="preserve"><value>Po kratici</value><comment>не проверено</comment></data>
+  <data name="LawsFound" xml:space="preserve"><value>Broj akata: {0}</value><comment>не проверено</comment></data>
+  <data name="LawsFoundFor" xml:space="preserve"><value>Rezultati za „{1}”: {0}</value><comment>не проверено</comment></data>
+  <data name="LawsNone" xml:space="preserve"><value>Nije pronađen nijedan akt.</value><comment>не проверено</comment></data>
+  <data name="Pages" xml:space="preserve"><value>Stranice</value><comment>не проверено</comment></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Prethodna</value><comment>не проверено</comment></data>
+  <data name="NextPage" xml:space="preserve"><value>Sljedeća</value><comment>не проверено</comment></data>
+  <data name="PageOf" xml:space="preserve"><value>Stranica {0} od {1}</value><comment>не проверено</comment></data>
+  <data name="SearchLawsByName" xml:space="preserve"><value>Zakoni s odgovarajućim nazivom:</value><comment>не проверено</comment></data>
+  <data name="SearchLawsByNameAll" xml:space="preserve"><value>svi rezultati u popisu zakona: {0}</value><comment>не проверено</comment></data>
 </root>

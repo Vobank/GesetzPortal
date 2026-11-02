@@ -4,11 +4,16 @@
 @inject NavigationManager Nav
 @inject IStringLocalizer<SharedResource> T
 
-@if (_laws is not null)
+@if (_page is { } dir)
 {
-    <PageTitle>@T["LawsHeading"] – GesetzPortal</PageTitle>
+    <PageTitle>@PageTitleText() – GesetzPortal</PageTitle>
     <HeadContent>
         <meta name="description" content="@T["LawsIntro"]" />
+        @if (!string.IsNullOrWhiteSpace(Q))
+        {
+            @* Результаты поиска по названию не индексируются; выборки по отрасли, виду и букве — индексируются *@
+            <meta name="robots" content="noindex, follow" />
+        }
         <LanguageAlternates />
     </HeadContent>
 
@@ -18,34 +23,119 @@
             <p class="lede">@T["LawsIntro"]</p>
         </header>
 
+        @* Поиск по названию и сокращению (Q17): обычная форма, работает без JavaScript. Отрасль и вид акта сохраняются,
+           буква и страница — нет: найденное идёт по совпадению, а не по алфавиту *@
+        <form class="law-finder" action="@($"/{Lang}/gesetze")" method="get" role="search">
+            <label for="law-finder-q">@T["LawFinderLabel"]</label>
+            <div class="law-finder__row">
+                <input id="law-finder-q" type="search" name="q" value="@Q" maxlength="200" autocomplete="off" />
+                @if (_area is { } a) { <input type="hidden" name="gebiet" value="@SiteLanguage.AreaSlug(a)" /> }
+                @if (_kind is { } k) { <input type="hidden" name="art" value="@SiteLanguage.KindSlug(k)" /> }
+                <button type="submit">@T["LawFinderButton"]</button>
+            </div>
+        </form>
+
+        @if (dir.MainLaws.Count > 0)
+        {
+            <section class="main-laws" aria-labelledby="main-laws-heading">
+                <h2 id="main-laws-heading">@T["MainLaws"]</h2>
+                <ul>
+                    @foreach (var law in dir.MainLaws)
+                    {
+                        <li><a href="@Citation.UrlFor(Lang, law.Slug)" title="@law.Title" lang="de">@law.Abbreviation</a></li>
+                    }
+                </ul>
+            </section>
+        }
+
         <nav class="area-filter" aria-label="@T["AreaFilter"]">
-            <a href="@($"/{Lang}/gesetze")" aria-current="@(_area is null ? "page" : null)">
-                @T["AllAreas"] <span class="count">@_laws.Count</span>
+            <a href="@Url(area: null)" aria-current="@(_area is null ? "page" : null)">
+                @T["AllAreas"] <span class="count">@dir.Areas.Values.Sum()</span>
             </a>
-            @foreach (var area in _areas)
+            @foreach (var area in SiteLanguage.AreaOrder.Where(a => dir.Areas.GetValueOrDefault(a) > 0 || a == _area))
             {
-                <a href="@($"/{Lang}/gesetze?gebiet={SiteLanguage.AreaSlug(area)}")" aria-current="@(_area == area ? "page" : null)">
-                    @T[SiteLanguage.AreaKey(area)] <span class="count">@_laws.Count(l => l.Area == area)</span>
+                <a href="@Url(area: area)" aria-current="@(_area == area ? "page" : null)">
+                    @T[SiteLanguage.AreaKey(area)] <span class="count">@dir.Areas.GetValueOrDefault(area)</span>
                 </a>
             }
         </nav>
 
-        @foreach (var area in _areas.Where(a => _area is null || a == _area))
-        {
-            <section class="law-group" aria-labelledby="area-@SiteLanguage.AreaSlug(area)">
-                <h2 id="area-@SiteLanguage.AreaSlug(area)">@T[SiteLanguage.AreaKey(area)]</h2>
-                <ul class="law-list">
-                    @foreach (var law in _laws.Where(l => l.Area == area))
+        <div class="list-filters">
+            <nav class="kind-filter" aria-label="@T["KindFilter"]">
+                <a href="@Url(kind: null)" aria-current="@(_kind is null ? "page" : null)">
+                    @T["Kind_All"] <span class="count">@dir.Kinds.Values.Sum()</span>
+                </a>
+                @foreach (var kind in new[] { LawKind.Law, LawKind.Ordinance, LawKind.Other })
+                {
+                    <a href="@Url(kind: kind)" aria-current="@(_kind == kind ? "page" : null)">
+                        @T[SiteLanguage.KindKey(kind)] <span class="count">@dir.Kinds.GetValueOrDefault(kind)</span>
+                    </a>
+                }
+            </nav>
+
+            @* Алфавит — по сокращению; при поиске по названию не показывается: там порядок — по совпадению *@
+            @if (string.IsNullOrWhiteSpace(Q))
+            {
+                <nav class="alphabet" aria-label="@T["Alphabet"]">
+                    <a href="@Url(letter: null)" aria-current="@(_letter is null ? "page" : null)">@T["Kind_All"]</a>
+                    @foreach (var (letter, count) in dir.Letters)
                     {
-                        <li>
-                            <a href="@Citation.UrlFor(Lang, law.Slug)">
-                                <span class="law-list__abbr">@law.Abbreviation</span>
-                                <span class="law-list__title" lang="de">@law.Title</span>
-                            </a>
-                        </li>
+                        <a href="@Url(letter: letter)" aria-current="@(_letter == letter ? "page" : null)"
+                           title="@count">@SiteLanguage.LetterLabel(letter)</a>
                     }
-                </ul>
-            </section>
+                </nav>
+            }
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Q))
+        {
+            <p class="list-summary">@T["LawsFoundFor", dir.Total, Q.Trim()]</p>
+        }
+        else
+        {
+            <p class="list-summary">@T["LawsFound", dir.Total]</p>
+        }
+
+        @if (dir.Laws.Count == 0)
+        {
+            <p>@T["LawsNone"]</p>
+        }
+        else
+        {
+            <ul class="law-list">
+                @foreach (var law in dir.Laws)
+                {
+                    <li>
+                        <a href="@Citation.UrlFor(Lang, law.Slug)">
+                            <span class="law-list__abbr" lang="de">@law.Abbreviation</span>
+                            <span class="law-list__title" lang="de">@law.Title</span>
+                        </a>
+                    </li>
+                }
+            </ul>
+        }
+
+        @if (dir.PageCount > 1)
+        {
+            <nav class="list-pager" aria-label="@T["Pages"]">
+                @if (dir.Page > 1)
+                {
+                    <a href="@Url(page: dir.Page - 1)" rel="prev">← @T["PreviousPage"]</a>
+                }
+                else
+                {
+                    <span></span>
+                }
+                <span class="list-pager__position">@T["PageOf", dir.Page, dir.PageCount]</span>
+                @if (dir.Page < dir.PageCount)
+                {
+                    <a href="@Url(page: dir.Page + 1)" rel="next">@T["NextPage"] →</a>
+                }
+                else
+                {
+                    <span></span>
+                }
+            </nav>
         }
     </div>
 }
@@ -53,20 +143,60 @@
 @code {
     [Parameter] public string Lang { get; set; } = "";
 
+    [SupplyParameterFromQuery(Name = "q")] public string? Q { get; set; }
     [SupplyParameterFromQuery(Name = "gebiet")] public string? AreaSlug { get; set; }
+    [SupplyParameterFromQuery(Name = "art")] public string? KindSlug { get; set; }
+    [SupplyParameterFromQuery(Name = "buchstabe")] public string? LetterSlug { get; set; }
+    [SupplyParameterFromQuery(Name = "seite")] public int? PageNumber { get; set; }
 
-    private IReadOnlyList<LawListItem>? _laws;
-    private IReadOnlyList<LegalArea> _areas = [];
+    private LawDirectoryPage? _page;
     private LegalArea? _area;
+    private LawKind? _kind;
+    private char? _letter;
 
     protected override async Task OnInitializedAsync()
     {
         if (!SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
 
         _area = SiteLanguage.AreaFromSlug(AreaSlug);
-        if (AreaSlug is not null && _area is null) { Nav.NotFound(); return; }
+        _kind = SiteLanguage.KindFromSlug(KindSlug);
+        _letter = SiteLanguage.LetterFromSlug(LetterSlug);
+        // Неизвестное значение фильтра в адресе — 404, а не тихо весь список
+        if ((AreaSlug is not null && _area is null) || (KindSlug is not null && _kind is null)
+            || (LetterSlug is not null && _letter is null) || PageNumber is < 1)
+        {
+            Nav.NotFound();
+            return;
+        }
 
-        _laws = await Reader.GetLawsAsync(CancellationToken.None);
-        _areas = SiteLanguage.AreaOrder.Where(a => _laws.Any(l => l.Area == a)).ToList();
+        _page = await Reader.GetDirectoryAsync(new LawDirectoryFilter(Q, _area, _kind, _letter, PageNumber ?? 1), CancellationToken.None);
+    }
+
+    /// <summary>Адрес с одним изменённым фильтром; остальные сохраняются, страница — с первой.</summary>
+    private string Url(Optional<LegalArea?> area = default, Optional<LawKind?> kind = default, Optional<char?> letter = default,
+        int page = 1) =>
+        SiteLanguage.LawListUrl(Lang, Q,
+            area.HasValue ? area.Value : _area,
+            kind.HasValue ? kind.Value : _kind,
+            letter.HasValue ? letter.Value : _letter,
+            page);
+
+    private string PageTitleText()
+    {
+        var parts = new List<string> { T["LawsHeading"] };
+        if (_area is { } a) parts.Add(T[SiteLanguage.AreaKey(a)]);
+        if (_kind is { } k) parts.Add(T[SiteLanguage.KindKey(k)]);
+        if (_letter is { } l) parts.Add(SiteLanguage.LetterLabel(l));
+        if (_page is { Page: > 1 } p) parts.Add(T["PageOf", p.Page, p.PageCount]);
+        return string.Join(" · ", parts);
+    }
+
+    /// <summary>Необязательный аргумент, отличающий «не передан» от «передан null» (сбросить фильтр).</summary>
+    private readonly struct Optional<TValue>
+    {
+        public bool HasValue { get; }
+        public TValue Value { get; }
+        private Optional(TValue value) { Value = value; HasValue = true; }
+        public static implicit operator Optional<TValue>(TValue value) => new(value);
     }
 }

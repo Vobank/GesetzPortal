@@ -17,13 +17,124 @@ public sealed class LawReader(GesetzPortalDbContext db)
 
     private static readonly StringComparer GermanOrder = StringComparer.Create(CultureInfo.GetCultureInfo("de-DE"), true);
 
-    public async Task<IReadOnlyList<LawListItem>> GetLawsAsync(CancellationToken ct)
+    private sealed record DirectoryRow(int Id, string Slug, string Abbreviation, string? OfficialAbbreviation, string Title,
+        LawKind Kind, LegalArea Area, int CitingLawCount);
+
+    private sealed class TitleMatch
     {
-        var laws = await db.Laws.AsNoTracking()
-            .Select(l => new LawListItem(l.Slug, LawNames.DisplayAbbreviation(l.OfficialAbbreviation, l.Abbreviation),
-                LawNames.DisplayTitle(l.Title), l.ShortTitle, l.Area))
+        public int Id { get; set; }
+        public double Similarity { get; set; }
+        public bool Contains { get; set; }
+    }
+
+    /// <summary>
+    /// Список законов с поиском по названию, отраслью, видом акта, буквой и страницами (решение Q17).
+    /// Все 6 143 закона читаются короткими строками (~10 мс), фильтры и счётчики — в памяти; похожесть названий — в базе (pg_trgm).
+    /// </summary>
+    public async Task<LawDirectoryPage> GetDirectoryAsync(LawDirectoryFilter filter, CancellationToken ct)
+    {
+        var all = await LoadDirectoryAsync(ct);
+
+        // Найденное по запросу — по оценке; без запроса — по алфавиту сокращений, не буквы («§ 118a …», «1-DM-…») — в конце
+        List<(DirectoryRow Row, LawDirectoryEntry Entry)> found;
+        var query = filter.Query?.Trim() ?? "";
+        if (query.Length > 0)
+        {
+            found = (await RankByNameAsync(all, query, ct)).Select(x => (x.Row, x.Entry)).ToList();
+        }
+        else
+        {
+            found = all
+                .OrderBy(x => LawDirectory.LetterOf(x.Entry.Abbreviation) == LawDirectory.OtherLetter ? 1 : 0)
+                .ThenBy(x => x.Entry.Abbreviation, GermanOrder)
+                .ToList();
+        }
+
+        bool AreaOk((DirectoryRow Row, LawDirectoryEntry Entry) x) => filter.Area is null || x.Row.Area == filter.Area;
+        bool KindOk((DirectoryRow Row, LawDirectoryEntry Entry) x) => filter.Kind is null || x.Row.Kind == filter.Kind;
+        bool LetterOk((DirectoryRow Row, LawDirectoryEntry Entry) x) => filter.Letter is null || LawDirectory.LetterOf(x.Entry.Abbreviation) == filter.Letter;
+
+        // Счётчик каждого фильтра — при остальных выбранных фильтрах, но без него самого
+        var letters = found.Where(x => AreaOk(x) && KindOk(x))
+            .GroupBy(x => LawDirectory.LetterOf(x.Entry.Abbreviation))
+            .Select(g => (g.Key, g.Count()))
+            .OrderBy(g => g.Key == LawDirectory.OtherLetter ? 1 : 0).ThenBy(g => g.Key)
+            .ToList();
+        var kinds = found.Where(x => AreaOk(x) && LetterOk(x)).GroupBy(x => x.Row.Kind).ToDictionary(g => g.Key, g => g.Count());
+        var areas = found.Where(x => KindOk(x) && LetterOk(x)).GroupBy(x => x.Row.Area).ToDictionary(g => g.Key, g => g.Count());
+
+        var selected = found.Where(x => AreaOk(x) && KindOk(x) && LetterOk(x)).ToList();
+        var (page, pageCount) = LawDirectory.Paging(selected.Count, filter.Page);
+        var laws = selected.Skip((page - 1) * LawDirectory.PageSize).Take(LawDirectory.PageSize).Select(x => x.Entry).ToList();
+
+        var bySlug = all.ToDictionary(x => x.Row.Slug, x => x.Entry);
+        var main = filter.IsEmpty
+            ? Gii.LawCatalog.MainLaws.Select(s => bySlug.GetValueOrDefault(s)).OfType<LawDirectoryEntry>().ToList()
+            : [];
+
+        return new LawDirectoryPage(laws, selected.Count, page, pageCount, letters, kinds, areas, main);
+    }
+
+    /// <summary>
+    /// Законы, чьё сокращение или название явно совпадает с запросом страницы поиска («BGB», «Mindestlohngesetz»,
+    /// «Aufentaltsgesetz»): оценка не ниже <see cref="LawDirectory.StrongMatch"/>, до <paramref name="limit"/> штук.
+    /// Длинный вопрос обычной речью (больше 4 слов) — не название закона, пусто.
+    /// </summary>
+    public async Task<(IReadOnlyList<LawDirectoryEntry> Laws, int Total)> FindLawsByNameAsync(string query, int limit, CancellationToken ct)
+    {
+        query = query.Trim();
+        if (query.Length < 2 || query.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length > 4) return ([], 0);
+        var ranked = await RankByNameAsync(await LoadDirectoryAsync(ct), query, ct);
+        var strong = ranked.Where(x => x.Score >= LawDirectory.StrongMatch).Select(x => x.Entry).Take(limit).ToList();
+        return (strong, strong.Count == 0 ? 0 : ranked.Count);
+    }
+
+    private async Task<List<(DirectoryRow Row, LawDirectoryEntry Entry)>> LoadDirectoryAsync(CancellationToken ct)
+    {
+        var rows = await db.Laws.AsNoTracking()
+            .Select(l => new DirectoryRow(l.Id, l.Slug, l.Abbreviation, l.OfficialAbbreviation, l.Title, l.Kind, l.Area, l.CitingLawCount))
             .ToListAsync(ct);
-        return laws.OrderBy(l => l.Abbreviation, GermanOrder).ToList();
+        return rows.Select(r => (Row: r, Entry: new LawDirectoryEntry(r.Slug, LawNames.DisplayAbbreviation(r.OfficialAbbreviation, r.Abbreviation),
+            LawNames.DisplayTitle(r.Title), r.Kind, r.Area))).ToList();
+    }
+
+    /// <summary>Законы, подходящие под запрос по названию, по убыванию оценки (<see cref="LawDirectory.Score"/>).</summary>
+    private async Task<List<(DirectoryRow Row, LawDirectoryEntry Entry, double Score)>> RankByNameAsync(
+        List<(DirectoryRow Row, LawDirectoryEntry Entry)> all, string query, CancellationToken ct)
+    {
+        if (query.Length > 200) query = query[..200];
+        var titles = await TitleMatchesAsync(query, ct);
+        return all
+            .Select(x => (x.Row, x.Entry, Score: LawDirectory.Score(
+                LawDirectory.AbbreviationMatch(query, [x.Entry.Abbreviation, x.Row.Abbreviation, x.Row.OfficialAbbreviation]),
+                titles.TryGetValue(x.Row.Id, out var t) ? (double?)t.Similarity : null,
+                t?.Contains ?? false,
+                x.Row.CitingLawCount)))
+            .Where(x => x.Score is not null)
+            .OrderByDescending(x => x.Score).ThenBy(x => x.Entry.Abbreviation, GermanOrder)
+            .Select(x => (x.Row, x.Entry, x.Score!.Value))
+            .ToList();
+    }
+
+    /// <summary>
+    /// Законы, название или сокращения которых похожи на запрос (pg_trgm: опечатки, часть слова) или содержат его.
+    /// Выражение — то же, что в индексе IX_Laws_NameTrgm, иначе индекс не используется. Запрос короче 3 знаков —
+    /// только по сокращениям (в памяти): «GG», «AO».
+    /// </summary>
+    private async Task<Dictionary<int, TitleMatch>> TitleMatchesAsync(string query, CancellationToken ct)
+    {
+        var q = query.ToLowerInvariant();
+        if (q.Length < 3) return [];
+        var pattern = "%" + q.Replace(@"\", @"\\").Replace("%", @"\%").Replace("_", @"\_") + "%";
+        var matches = await db.Database.SqlQuery<TitleMatch>($"""
+            SELECT l."Id",
+                   word_similarity({q}, lower(coalesce(l."OfficialAbbreviation", '') || ' ' || l."Abbreviation" || ' ' || coalesce(l."ShortTitle", '') || ' ' || l."Title"))::float8 AS "Similarity",
+                   lower(coalesce(l."OfficialAbbreviation", '') || ' ' || l."Abbreviation" || ' ' || coalesce(l."ShortTitle", '') || ' ' || l."Title") LIKE {pattern} AS "Contains"
+            FROM "Laws" l
+            WHERE {q} <% lower(coalesce(l."OfficialAbbreviation", '') || ' ' || l."Abbreviation" || ' ' || coalesce(l."ShortTitle", '') || ' ' || l."Title")
+               OR lower(coalesce(l."OfficialAbbreviation", '') || ' ' || l."Abbreviation" || ' ' || coalesce(l."ShortTitle", '') || ' ' || l."Title") LIKE {pattern}
+            """).ToListAsync(ct);
+        return matches.ToDictionary(m => m.Id);
     }
 
     public Task<LawHeader?> GetLawAsync(string slug, CancellationToken ct) =>

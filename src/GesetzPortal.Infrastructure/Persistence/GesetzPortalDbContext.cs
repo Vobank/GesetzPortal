@@ -25,6 +25,8 @@ public sealed class GesetzPortalDbContext(DbContextOptions<GesetzPortalDbContext
     {
         // Расширение pgvector для смыслового поиска
         modelBuilder.HasPostgresExtension("vector");
+        // Поиск законов по названию с опечатками (Q17); индекс по выражению — в миграции LawNameSearch
+        modelBuilder.HasPostgresExtension("pg_trgm");
 
         // Все настройки таблиц лежат в папке Configurations, по файлу на сущность
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(GesetzPortalDbContext).Assembly);

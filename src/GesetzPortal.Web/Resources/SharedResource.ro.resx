@@ -62,4 +62,22 @@
   <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Indicație din glosarul site-ului, încă neverificată de un jurist.</value><comment>не проверено</comment></data>
   <data name="SearchFromDictionary" xml:space="preserve"><value>din glosar</value><comment>не проверено</comment></data>
   <data name="SearchAlsoSearched" xml:space="preserve"><value>S-a căutat și după cuvintele:</value><comment>не проверено</comment></data>
+  <data name="LawFinderLabel" xml:space="preserve"><value>Găsiți o lege – denumire sau abreviere</value><comment>не проверено</comment></data>
+  <data name="LawFinderButton" xml:space="preserve"><value>Căutare</value><comment>не проверено</comment></data>
+  <data name="MainLaws" xml:space="preserve"><value>Legi principale</value><comment>не проверено</comment></data>
+  <data name="KindFilter" xml:space="preserve"><value>Tipul actului</value><comment>не проверено</comment></data>
+  <data name="Kind_All" xml:space="preserve"><value>Toate</value><comment>не проверено</comment></data>
+  <data name="Kind_Law" xml:space="preserve"><value>Legi</value><comment>не проверено</comment></data>
+  <data name="Kind_Ordinance" xml:space="preserve"><value>Regulamente</value><comment>не проверено</comment></data>
+  <data name="Kind_Other" xml:space="preserve"><value>Altele</value><comment>не проверено</comment></data>
+  <data name="Alphabet" xml:space="preserve"><value>După abreviere</value><comment>не проверено</comment></data>
+  <data name="LawsFound" xml:space="preserve"><value>Număr de acte: {0}</value><comment>не проверено</comment></data>
+  <data name="LawsFoundFor" xml:space="preserve"><value>Rezultate pentru „{1}”: {0}</value><comment>не проверено</comment></data>
+  <data name="LawsNone" xml:space="preserve"><value>Nu s-au găsit acte.</value><comment>не проверено</comment></data>
+  <data name="Pages" xml:space="preserve"><value>Pagini</value><comment>не проверено</comment></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Înapoi</value><comment>не проверено</comment></data>
+  <data name="NextPage" xml:space="preserve"><value>Înainte</value><comment>не проверено</comment></data>
+  <data name="PageOf" xml:space="preserve"><value>Pagina {0} din {1}</value><comment>не проверено</comment></data>
+  <data name="SearchLawsByName" xml:space="preserve"><value>Legi cu denumire potrivită:</value><comment>не проверено</comment></data>
+  <data name="SearchLawsByNameAll" xml:space="preserve"><value>toate rezultatele din lista legilor: {0}</value><comment>не проверено</comment></data>
 </root>

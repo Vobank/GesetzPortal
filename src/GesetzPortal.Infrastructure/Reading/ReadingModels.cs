@@ -5,8 +5,6 @@ namespace GesetzPortal.Infrastructure.Reading;
 // Данные для страниц чтения. Только то, что нужно показать: без сущностей EF и без языка сайта.
 // Адрес нормы — "сегмент": номер ("535a") или doknr, если номера нет или он в законе не уникален.
 
-public sealed record LawListItem(string Slug, string Abbreviation, string Title, string? ShortTitle, LegalArea Area);
-
 public sealed record LawHeader(
     int Id,
     string Slug,

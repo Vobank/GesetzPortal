@@ -62,4 +62,22 @@
   <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Indicación del glosario del sitio, todavía no revisada por un jurista.</value><comment>не проверено</comment></data>
   <data name="SearchFromDictionary" xml:space="preserve"><value>del glosario</value><comment>не проверено</comment></data>
   <data name="SearchAlsoSearched" xml:space="preserve"><value>También se buscó por las palabras:</value><comment>не проверено</comment></data>
+  <data name="LawFinderLabel" xml:space="preserve"><value>Buscar una ley – nombre o abreviatura</value><comment>не проверено</comment></data>
+  <data name="LawFinderButton" xml:space="preserve"><value>Buscar</value><comment>не проверено</comment></data>
+  <data name="MainLaws" xml:space="preserve"><value>Leyes principales</value><comment>не проверено</comment></data>
+  <data name="KindFilter" xml:space="preserve"><value>Tipo de norma</value><comment>не проверено</comment></data>
+  <data name="Kind_All" xml:space="preserve"><value>Todas</value><comment>не проверено</comment></data>
+  <data name="Kind_Law" xml:space="preserve"><value>Leyes</value><comment>не проверено</comment></data>
+  <data name="Kind_Ordinance" xml:space="preserve"><value>Reglamentos</value><comment>не проверено</comment></data>
+  <data name="Kind_Other" xml:space="preserve"><value>Otras</value><comment>не проверено</comment></data>
+  <data name="Alphabet" xml:space="preserve"><value>Por abreviatura</value><comment>не проверено</comment></data>
+  <data name="LawsFound" xml:space="preserve"><value>Número de normas: {0}</value><comment>не проверено</comment></data>
+  <data name="LawsFoundFor" xml:space="preserve"><value>Resultados para «{1}»: {0}</value><comment>не проверено</comment></data>
+  <data name="LawsNone" xml:space="preserve"><value>No se han encontrado normas.</value><comment>не проверено</comment></data>
+  <data name="Pages" xml:space="preserve"><value>Páginas</value><comment>не проверено</comment></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Anterior</value><comment>не проверено</comment></data>
+  <data name="NextPage" xml:space="preserve"><value>Siguiente</value><comment>не проверено</comment></data>
+  <data name="PageOf" xml:space="preserve"><value>Página {0} de {1}</value><comment>не проверено</comment></data>
+  <data name="SearchLawsByName" xml:space="preserve"><value>Leyes con nombre coincidente:</value><comment>не проверено</comment></data>
+  <data name="SearchLawsByNameAll" xml:space="preserve"><value>todas las coincidencias en la lista de leyes: {0}</value><comment>не проверено</comment></data>
 </root>

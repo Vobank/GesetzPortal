@@ -60,4 +60,22 @@
   <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Подсказка из словаря сайта, ещё не проверена юристом.</value></data>
   <data name="SearchFromDictionary" xml:space="preserve"><value>из словаря</value></data>
   <data name="SearchAlsoSearched" xml:space="preserve"><value>Искали также по словам:</value></data>
+  <data name="LawFinderLabel" xml:space="preserve"><value>Найти закон — название или сокращение</value></data>
+  <data name="LawFinderButton" xml:space="preserve"><value>Найти</value></data>
+  <data name="MainLaws" xml:space="preserve"><value>Главные законы</value></data>
+  <data name="KindFilter" xml:space="preserve"><value>Вид акта</value></data>
+  <data name="Kind_All" xml:space="preserve"><value>Все</value></data>
+  <data name="Kind_Law" xml:space="preserve"><value>Законы</value></data>
+  <data name="Kind_Ordinance" xml:space="preserve"><value>Постановления</value></data>
+  <data name="Kind_Other" xml:space="preserve"><value>Прочие</value></data>
+  <data name="Alphabet" xml:space="preserve"><value>По сокращению</value></data>
+  <data name="LawsFound" xml:space="preserve"><value>Актов: {0}</value></data>
+  <data name="LawsFoundFor" xml:space="preserve"><value>Найдено по запросу «{1}»: {0}</value></data>
+  <data name="LawsNone" xml:space="preserve"><value>Ничего не найдено.</value></data>
+  <data name="Pages" xml:space="preserve"><value>Страницы</value></data>
+  <data name="PreviousPage" xml:space="preserve"><value>Назад</value></data>
+  <data name="NextPage" xml:space="preserve"><value>Дальше</value></data>
+  <data name="PageOf" xml:space="preserve"><value>Страница {0} из {1}</value></data>
+  <data name="SearchLawsByName" xml:space="preserve"><value>Законы с подходящим названием:</value></data>
+  <data name="SearchLawsByNameAll" xml:space="preserve"><value>все совпадения в списке законов: {0}</value></data>
 </root>
