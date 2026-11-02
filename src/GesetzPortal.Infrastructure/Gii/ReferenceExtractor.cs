@@ -8,7 +8,8 @@ namespace GesetzPortal.Infrastructure.Gii;
 /// Находит в тексте ссылки на нормы и определяет, на какой закон они указывают:
 /// <list type="bullet">
 /// <item>"§ 242 BGB", "§ 7 Abs. 2 SGB II" — по сокращению;</item>
-/// <item>"§ 129b Abs. 1, des Strafgesetzbuches", "§§ 52 bis 54 der Abgabenordnung" — по полному названию;</item>
+/// <item>"§ 129b Abs. 1, des Strafgesetzbuches", "§§ 52 bis 54 der Abgabenordnung", "des Teilzeit- und Befristungsgesetzes",
+///   "des Gesetzes über Ordnungswidrigkeiten" — по полному названию;</item>
 /// <item>"§ 20 des Zweiten Buches Sozialgesetzbuch" — книги SGB превращаются в сокращение "SGB 2";</item>
 /// <item>"§ 47 des Dritten Buches" — книга SGB без слова "Sozialgesetzbuch": название сохраняется,
 ///   закон определяет <c>ReferenceResolver</c> (понятно только внутри SGB);</item>
@@ -284,8 +285,13 @@ public static partial class ReferenceExtractor
             "(?<external>,?" + H + "+(?:der|des)" + H + "+(?:Delegierten" + H + "+)?(?:Durchführungsverordnung|Verordnung|Durchführungsrichtlinie|Richtlinie|Beschlusses|Beschluss|Rahmenbeschlusses)" + H + @"*(?:\((?:EU|EG|EWG|Euratom)\)|\d+/\d+/(?:EU|EG|EWG)|Nr\.))" +
             // Книга SGB без слова "Sozialgesetzbuch": "des Dritten Buches"
             "|" + H + "+des" + H + "+(?<book>" + BookOrdinal + H + @"+Buch(?:es|s)?)(?!" + H + @"+Sozialgesetzbuch)(?![\wäöüß])" +
-            // Полное название с артиклем: "des Bürgerlichen Gesetzbuchs", "der Abgabenordnung"
-            "|,?" + H + "+(?:des|der)" + H + "+(?<name>(?:[A-ZÄÖÜ][a-zäöüß]+" + H + "+){0,3}" + CompoundLawWord + @"(?:/EU)?)(?![\wäöüß])" +
+            // Название вида «Gesetz über …»: "des Gesetzes über Ordnungswidrigkeiten", "der Verordnung über die Arbeitszeit …",
+            // "des Gesetzes gegen Wettbewerbsbeschränkungen". Слова берутся до знака препинания или цифры (до 12);
+            // где кончается название, решает ReferenceResolver — по самому длинному началу, совпавшему с законом в базе
+            "|,?" + H + "+(?:des|der)" + H + "+(?<name>(?:Gesetz(?:es)?|Verordnung)" + H + "+(?:über|zur|zum|gegen|betreffend|für|zu)" + H + @"+\p{L}[\p{L}\-]*(?:" + H + @"+\p{L}[\p{L}\-]*){0,11})(?![\wäöüß])" +
+            // Полное название с артиклем: "des Bürgerlichen Gesetzbuchs", "der Abgabenordnung",
+            // "des Bundeselterngeld- und Elternzeitgesetzes" (слово с дефисом и «und»/«oder»)
+            "|,?" + H + "+(?:des|der)" + H + "+(?<name>(?:[A-ZÄÖÜ][a-zäöüß]+(?:-" + H + "+(?:und|oder)" + H + "+|" + H + "+)){0,3}" + CompoundLawWord + @"(?:/EU)?)(?![\wäöüß])" +
             // Сокращение: "BGB", "SGB II", "FreizügG/EU" — целиком, без обрезки на дефисе
             "|" + H + @"+(?<law>[A-ZÄÖÜ][A-Za-zÄÖÜäöü\-]*[A-ZÄÖÜ](?:/[A-Z]+)?(?:" + H + @"(?:[IVXL]+|\d+)\b)?)(?![\wäöüß\-])" +
             // Название без артикля, одним словом: "Altersvorsorgeverträge-Zertifizierungsgesetz"

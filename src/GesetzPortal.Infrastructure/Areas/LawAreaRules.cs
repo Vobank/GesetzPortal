@@ -14,7 +14,7 @@ public static partial class LawAreaRules
     [
         (R(@"sozialgesetzbuch|sozialversicherung|rentenversicherung|krankenversicherung|pflegeversicherung|unfallversicherung|arbeitslosenversicherung|bürgergeld|sozialhilfe|kindergeld|elterngeld|wohngeld|ausbildungsförderung"), LegalArea.Social),
         // «Steuerung» (управление) — не налоги, но «Besteuerung» — налоги
-        (R(@"steuer(?!ung)|besteuerung|\bzoll"), LegalArea.Tax),
+        (R(@"steuer(?!ung)|besteuerung|versteuerung|\bzoll"), LegalArea.Tax),
         // Служебное право ведомств раньше их предмета: «Beamtenverhältnis … Bundeseisenbahnvermögen» — не транспорт
         (R(@"beamtenverhältnis|beamtinnen und beamte|besoldung|beamtenversorgung"), LegalArea.Administrative),
         (R(@"bundesnetzagentur"), LegalArea.Economy),
@@ -41,8 +41,9 @@ public static partial class LawAreaRules
     }
 
     /// <summary>Законы, которые упоминаются в Eingangsformel по служебной причине и не говорят об отрасли постановления.</summary>
-    /// <remarks>ZustAnpG — «in Verbindung mit § 1 des Zuständigkeitsanpassungsgesetzes» (смена названий министерств).
+    /// <remarks>ZustAnpG — «in Verbindung mit § 1 des Zuständigkeitsanpassungsgesetzes» (смена названий министерств);
+    /// OWiG — «§ 36 Abs. 1 Nr. 1 des Gesetzes über Ordnungswidrigkeiten» (кто преследует нарушения), с 02.11.2026 распознаётся (R10).
     /// BGebG (общий закон о сборах) сюда не входит: без него модель относит «Besondere Gebührenverordnungen» к налогам,
     /// а с ним они — Verwaltung, единообразно (выборка 02.11.2026).</remarks>
-    public static readonly IReadOnlySet<string> GenericParentSlugs = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "zustanpg" };
+    public static readonly IReadOnlySet<string> GenericParentSlugs = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "zustanpg", "owig" };
 }

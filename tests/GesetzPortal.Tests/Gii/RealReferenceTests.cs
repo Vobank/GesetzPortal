@@ -1,6 +1,7 @@
 using System.Xml.Linq;
 using GesetzPortal.Core.Laws;
 using GesetzPortal.Infrastructure.Gii;
+using GesetzPortal.Infrastructure.Import;
 
 namespace GesetzPortal.Tests.Gii;
 
@@ -266,4 +267,81 @@ public class ReferenceRangeTests
     public void Range_of_subsections_is_not_a_range_of_norms() =>
         Assert.Null(Assert.Single(ReferenceExtractor.Extract("§ 5 Abs. 1 bis 3")).RangeStart);
 
+}
+
+/// <summary>
+/// Ссылки по полному названию, которые до 02.11.2026 не распознавались (из-за них занижен «вес» закона, S11):
+/// название с дефисом и «und» и название вида «Gesetz über …». Фрагменты StVG § 24, SGB VI § 41, TKG § 163 — 02.11.2026.
+/// </summary>
+public class LawNameReferenceTests
+{
+    private static IReadOnlyList<GiiReference> RefsOf(string fixture)
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "Gii", "Real", fixture + ".xml");
+        var content = XElement.Load(path, LoadOptions.PreserveWhitespace).Descendants("Content").First();
+        return ContentRenderer.Render(content).SelectMany(s => s.References).ToList();
+    }
+
+    [Fact]
+    public void Name_with_hyphen_and_und_sgb_6_41()
+    {
+        var refs = RefsOf("sgb_6-41").Where(r => r.NormNumber == "14").ToList();
+        Assert.NotEmpty(refs);
+        Assert.All(refs, r => Assert.Equal("Teilzeit- und Befristungsgesetzes", r.LawName));
+    }
+
+    [Fact]
+    public void Gesetz_ueber_takes_the_following_words_stvg_24()
+    {
+        // Где кончается название, решает ReferenceResolver: самое длинное начало, совпавшее с названием закона в базе
+        var r = Assert.Single(RefsOf("stvg-24"), r => r.NormNumber == "30");
+        Assert.StartsWith("Gesetzes über Ordnungswidrigkeiten", r.LawName);
+        Assert.Null(r.LawAbbreviation);
+    }
+
+    [Fact]
+    public void Gesetz_gegen_applies_to_the_whole_chain_tkg_2021_163()
+    {
+        var refs = RefsOf("tkg_2021-163").Where(r => r.NormNumber is "36" or "38").ToList();
+        Assert.Equal(2, refs.Count);
+        Assert.All(refs, r => Assert.StartsWith("Gesetzes gegen Wettbewerbsbeschränkungen", r.LawName));
+    }
+
+    [Theory]
+    [InlineData("§ 2 des Bundeselterngeld- und Elternzeitgesetzes gilt", "Bundeselterngeld- und Elternzeitgesetzes")]
+    [InlineData("nach § 15 der Verordnung über die Arbeitszeit der Beamtinnen und Beamten des Bundes", "Verordnung über die Arbeitszeit der Beamtinnen und Beamten des Bundes")]
+    [InlineData("§ 5 des Gesetzes vom 12. Mai 2026", "Gesetzes")] // изменяющий закон по дате — не название
+    public void Name_examples(string text, string name) =>
+        Assert.Equal(name, ReferenceExtractor.Extract(text).First().LawName);
+
+    [Fact]
+    public void Eu_regulation_stays_external() =>
+        Assert.True(ReferenceExtractor.Extract("Artikel 4 der Verordnung (EU) 2020/1784").Single().IsExternal);
+}
+
+public class LawNamePrefixTests
+{
+    private static readonly Dictionary<string, int> Names = new()
+    {
+        [ReferenceExtractor.LawNameKey("Gesetz über Ordnungswidrigkeiten")] = 1,
+        [ReferenceExtractor.LawNameKey("Gesetz gegen Wettbewerbsbeschränkungen")] = 2,
+        [ReferenceExtractor.LawNameKey("Gesetz über das Verfahren in Familiensachen und in den Angelegenheiten der freiwilligen Gerichtsbarkeit")] = 3,
+    };
+
+    [Theory]
+    [InlineData("Gesetzes über Ordnungswidrigkeiten anzuwenden", 1, "Gesetzes über Ordnungswidrigkeiten")]
+    [InlineData("Gesetzes gegen Wettbewerbsbeschränkungen entsprechend", 2, "Gesetzes gegen Wettbewerbsbeschränkungen")]
+    [InlineData("Gesetzes über das Verfahren in Familiensachen und in den Angelegenheiten der freiwilligen Gerichtsbarkeit gilt", 3,
+        "Gesetzes über das Verfahren in Familiensachen und in den Angelegenheiten der freiwilligen Gerichtsbarkeit")]
+    public void Longest_known_title_wins(string name, int lawId, string matched)
+    {
+        var m = ReferenceResolver.MatchNamePrefix(name, Names);
+        Assert.Equal((lawId, matched), m);
+    }
+
+    [Theory]
+    [InlineData("Gesetzes über die Statistik der Bundesfernstraßen")] // такого закона нет
+    [InlineData("Gesetzes über")]
+    public void Unknown_name_is_not_matched(string name) =>
+        Assert.Null(ReferenceResolver.MatchNamePrefix(name, Names));
 }

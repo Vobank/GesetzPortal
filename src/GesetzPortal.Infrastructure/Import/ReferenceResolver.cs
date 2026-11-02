@@ -19,7 +19,7 @@ namespace GesetzPortal.Infrastructure.Import;
 /// </list>
 /// Запускается после импорта каждого закона и в конце всего прогона.
 /// </summary>
-public sealed class ReferenceResolver(GesetzPortalDbContext db, ILogger<ReferenceResolver> logger)
+public sealed partial class ReferenceResolver(GesetzPortalDbContext db, ILogger<ReferenceResolver> logger)
 {
     private const int BatchSize = 5000;
 
@@ -63,9 +63,13 @@ public sealed class ReferenceResolver(GesetzPortalDbContext db, ILogger<Referenc
 
             var targets = new Dictionary<int, List<long>>(); // NormId → ссылки на неё
             var members = new List<CrossReference>();        // нормы внутри диапазонов
+            var trimmed = new List<(long Id, string RawText, string Name)>(); // «Gesetz über …»: лишние слова после названия
             foreach (var r in batch)
             {
                 int targetLawId;
+                var rawText = r.RawText;
+                var lawName = r.TargetLawName;
+                (long Id, string RawText, string Name)? pendingTrim = null;
                 if (r.TargetLawAbbreviation is { } abbreviation)
                 {
                     if (!byAbbreviation.TryGetValue(ReferenceExtractor.NormalizeAbbreviation(abbreviation), out targetLawId))
@@ -79,7 +83,16 @@ public sealed class ReferenceResolver(GesetzPortalDbContext db, ILogger<Referenc
                             continue;
                     }
                     else if (!byName.TryGetValue(ReferenceExtractor.LawNameKey(name), out targetLawId))
-                        continue;
+                    {
+                        // «des Gesetzes über Ordnungswidrigkeiten anzuwenden»: разбор взял слова до знака препинания —
+                        // название закона — самое длинное начало, совпавшее с законом в базе
+                        if (MatchNamePrefix(name, byName) is not { } prefix) continue;
+                        targetLawId = prefix.LawId;
+                        lawName = prefix.Name;
+                        if (rawText.EndsWith(name, StringComparison.Ordinal))
+                            rawText = rawText[..^name.Length] + prefix.Name;
+                        pendingTrim = (r.Id, rawText, lawName);
+                    }
                 }
                 else
                 {
@@ -97,6 +110,7 @@ public sealed class ReferenceResolver(GesetzPortalDbContext db, ILogger<Referenc
 
                 if (!targets.TryGetValue(target.Id, out var list)) targets[target.Id] = list = [];
                 list.Add(r.Id);
+                if (pendingTrim is { } t) trimmed.Add(t);
 
                 // "§§ 535 bis 548": конец распознан — добавляем нормы между концами по порядку в законе
                 if (r.RangeStartNumber is { } startNumber
@@ -114,10 +128,10 @@ public sealed class ReferenceResolver(GesetzPortalDbContext db, ILogger<Referenc
                     members.AddRange(inside.Select(n => new CrossReference
                     {
                         SourceSubsectionId = r.SourceSubsectionId,
-                        RawText = r.RawText,
+                        RawText = rawText,
                         TargetKind = kind,
                         TargetLawAbbreviation = r.TargetLawAbbreviation,
-                        TargetLawName = r.TargetLawName,
+                        TargetLawName = lawName,
                         TargetNormNumber = n.Number,
                         TargetNormId = n.Id,
                         IsRangeMember = true,
@@ -130,6 +144,14 @@ public sealed class ReferenceResolver(GesetzPortalDbContext db, ILogger<Referenc
                 resolved += await db.CrossReferences
                     .Where(r => ids.Contains(r.Id))
                     .ExecuteUpdateAsync(s => s.SetProperty(r => r.TargetNormId, normId), ct);
+            }
+
+            // Текст ссылки — до конца названия: на сайте ссылкой станет «§ 30 … des Gesetzes über Ordnungswidrigkeiten»,
+            // а не следующее слово предложения
+            foreach (var (refId, raw, trimmedName) in trimmed)
+            {
+                await db.CrossReferences.Where(c => c.Id == refId)
+                    .ExecuteUpdateAsync(s => s.SetProperty(c => c.RawText, raw).SetProperty(c => c.TargetLawName, trimmedName), ct);
             }
 
             if (members.Count > 0)
@@ -210,6 +232,25 @@ public sealed class ReferenceResolver(GesetzPortalDbContext db, ILogger<Referenc
             yield return ReferenceExtractor.LawNameKey(head);
         }
     }
+
+    /// <summary>
+    /// Самое длинное начало названия (не короче трёх слов: «Gesetz über X»), совпавшее с названием закона в базе.
+    /// null — ни одно не совпало.
+    /// </summary>
+    public static (int LawId, string Name)? MatchNamePrefix(string name, IReadOnlyDictionary<string, int> byName)
+    {
+        var words = WordRegex().Matches(name);
+        for (var k = words.Count; k >= 3; k--)
+        {
+            var candidate = name[..(words[k - 1].Index + words[k - 1].Length)];
+            var key = ReferenceExtractor.LawNameKey(candidate);
+            if (!GenericNameKeys.Contains(key) && byName.TryGetValue(key, out var lawId)) return (lawId, candidate);
+        }
+        return null;
+    }
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"[\p{L}\-]+")]
+    private static partial System.Text.RegularExpressions.Regex WordRegex();
 
     private async Task<LawNorms> LoadNormNumbersAsync(int lawId, CancellationToken ct)
     {
