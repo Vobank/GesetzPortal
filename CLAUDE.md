@@ -88,7 +88,7 @@ docker compose up -d                                   # база (gesetzportal-
 docker exec gesetzportal-ollama ollama pull bge-m3      # модель для поиска по смыслу (один раз, ~1,2 ГБ)
 dotnet build GesetzPortal.slnx
 dotnet test GesetzPortal.slnx
-$env:GESETZPORTAL_SEARCH_EVAL="1"; dotnet test GesetzPortal.slnx --filter Category=SearchQuality   # 30 + 10 вопросов, нужны база и Ollama ($env:GESETZPORTAL_SEARCH_SCOPE="core" — как консультация, только ядро; $env:GESETZPORTAL_IMPORTANCE="0" — без «веса» законов)
+$env:GESETZPORTAL_SEARCH_EVAL="1"; dotnet test GesetzPortal.slnx --filter Category=SearchQuality   # 30 + 10 вопросов, нужны база и Ollama ($env:GESETZPORTAL_SEARCH_SCOPE="core" — как консультация, только ядро; $env:GESETZPORTAL_IMPORTANCE="0" — без «веса» законов; GESETZPORTAL_MAIN_BLOCK, GESETZPORTAL_SEARCH_LIMIT — вариант S12)
 powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1 -Name <ИмяМиграции>   # создать и применить
 powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1                       # только применить
 dotnet run --project src\GesetzPortal.Importer                                  # импорт ядра (22 закона)
@@ -135,6 +135,7 @@ Qwen 27b отложена до своего сервера. Словарь си�
 всех (`docs/night-2026-11-01.md`). 02.11.2026: индекс векторов (S3a, поиск 0,04–0,07 с), консультация ищет только
 по ядру (S10) — `docs/eval/search-all-laws-2026-11-02/`. Навигация по законам и отрасли — предложение
 `docs/law-navigation-2026-11.md` (Q17, Q18) — решения владельца 02.11.2026: поиск («вес» законов, S11), навигация (W10) и отрасли всех законов (W11, 30 законов — владельцу на проверку) сделаны;
-ссылки на нормы вне ядра при отказе консультации — предложение `docs/consultation-outside-core-2026-11.md` (Q19).
+ссылки на нормы вне ядра при отказе консультации и счётчик отказов — сделано (Q19, C10); ссылки по полному названию (R10);
+вариант поиска «главные законы блоком» (S12) замерен — **ждёт решения владельца (Q20)**.
 **Первоочередной открытый вопрос — Q8 (юрист).** К расширению глоссария и шагу 8 не переходить без
 указания владельца. Платный API — только с согласия (правило выше). Подробно — `docs/roadmap.md`.

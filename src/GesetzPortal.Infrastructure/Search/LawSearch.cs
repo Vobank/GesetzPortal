@@ -22,8 +22,11 @@ public sealed record SearchHit(
     bool ByMeaning,
     bool ByCitation,
     int NormId,
-    bool BySynonym = false)
+    bool BySynonym = false,
+    double? MeaningDistance = null)
 {
+    // MeaningDistance — косинусное расстояние ближайшего абзаца нормы до исходного вопроса (0 — то же самое, ~0,3 — близко,
+    // от ~0,5 — о другом); null — норма не найдена по смыслу исходного вопроса.
     public Citation Citation => new(LawAbbreviation, Designation);
 }
 
@@ -119,8 +122,11 @@ public sealed class LawSearch(
     private const char MarkStart = '⟦';
     private const char MarkEnd = '⟧';
 
+    /// <param name="rewrittenQuery">Уже переписанный вопрос (S8) — второй раз модель не вызывается.</param>
+    /// <param name="allowRewrite">false — не переписывать (кроме <paramref name="rewrittenQuery"/>).</param>
     public async Task<SearchResult> SearchAsync(string query, int limit, CancellationToken ct,
-        SearchSources sources = SearchSources.All, SearchScope scope = SearchScope.AllLaws)
+        SearchSources sources = SearchSources.All, SearchScope scope = SearchScope.AllLaws,
+        string? rewrittenQuery = null, bool allowRewrite = true)
     {
         query = query.Trim();
         if (query.Length > 500) query = query[..500];
@@ -130,15 +136,17 @@ public sealed class LawSearch(
 
         // Переписанный вопрос (S8): второй список норм, объединение RRF. Прямые ссылки («§ 573 BGB») и запрос
         // из одного слова не переписываются — там человек уже назвал, что ищет.
-        var rewritten = rewriter is not null && sources == SearchSources.All && ShouldRewrite(query)
+        var rewritten = rewrittenQuery ?? (allowRewrite && rewriter is not null && sources == SearchSources.All && ShouldRewrite(query)
             ? await rewriter.RewriteAsync(query, ct)
-            : null;
+            : null);
         if (rewritten is not null && string.Equals(rewritten, query, StringComparison.OrdinalIgnoreCase)) rewritten = null;
         var ranking = rewritten is null ? main : Merge(main, await RankAsync(rewritten, sources, scope, ct));
         if (scope == SearchScope.AllLaws && searchOptions.LawImportanceWeight > 0)
             ranking = await WeighByLawImportanceAsync(ranking, ct);
 
-        var top = ranking.Ordered.Take(limit).ToList();
+        var top = searchOptions.MainLawsBlock != MainLawsBlock.Off && scope == SearchScope.AllLaws
+            ? await MainLawsFirstAsync(ranking.Ordered, limit, ct)
+            : ranking.Ordered.Take(limit).ToList();
 
         // Словарь синонимов: нормы терминов добавляются после найденного, найденное не вытесняется.
         // Слова ищутся и в переписанном запросе («Mietkaution», «Schwarzfahren»), но подсказка на странице
@@ -184,6 +192,9 @@ public sealed class LawSearch(
                 m.ByText |= c.ByText;
                 m.ByMeaning |= c.ByMeaning;
                 m.ByCitation |= c.ByCitation;
+                // Расстояние — только до исходного вопроса: переписанный («keine rechtliche Fragestellung» на рецепт
+                // штруделя) бывает «близок» к случайным нормам (подсказки при отказе, C10)
+                if (ReferenceEquals(list, a.Ordered)) m.Distance = c.Distance;
             }
         }
         var subsections = new Dictionary<long, SubsectionRow>(a.Subsections);
@@ -212,6 +223,26 @@ public sealed class LawSearch(
         return ranking with { Ordered = ordered };
     }
 
+    /// <summary>
+    /// Нормы главных законов блоком сверху (<see cref="SearchOptions.MainLawsBlock"/>): внутри блока и после него — порядок
+    /// поиска. WithinPage — переставляются только первые <paramref name="limit"/>; AllCandidates — все найденные.
+    /// </summary>
+    private async Task<List<(int NormId, Candidate Candidate)>> MainLawsFirstAsync(
+        List<(int NormId, Candidate Candidate)> ordered, int limit, CancellationToken ct)
+    {
+        var main = Gii.LawCatalog.MainLaws.ToArray();
+        var pool = searchOptions.MainLawsBlock == MainLawsBlock.WithinPage ? ordered.Take(limit).ToList() : ordered;
+        var ids = pool.Select(x => x.NormId).ToList();
+        var mainNorms = (await db.Norms.AsNoTracking()
+            .Where(n => ids.Contains(n.Id) && main.Contains(n.Law.Slug))
+            .Select(n => n.Id)
+            .ToListAsync(ct)).ToHashSet();
+        return pool.Where(x => mainNorms.Contains(x.NormId))
+            .Concat(pool.Where(x => !mainNorms.Contains(x.NormId)))
+            .Take(limit)
+            .ToList();
+    }
+
     /// <summary>Нормы по одному запросу, по убыванию оценки (RRF списков по словам, по смыслу, заголовков, ссылок).</summary>
     private async Task<Ranking> RankAsync(string query, SearchSources sources, SearchScope scope, CancellationToken ct)
     {
@@ -225,7 +256,7 @@ public sealed class LawSearch(
         var cited = sources.HasFlag(SearchSources.Citation) ? await CitedNormsAsync(query, ct) : [];
 
         // Абзац → норма
-        var subsectionIds = text.Select(t => t.SubsectionId).Concat(meaning).Distinct().ToList();
+        var subsectionIds = text.Select(t => t.SubsectionId).Concat(meaning.Select(m => m.SubsectionId)).Distinct().ToList();
         var subsections = await db.Subsections.AsNoTracking()
             .Where(s => subsectionIds.Contains(s.Id))
             .Select(s => new SubsectionRow(s.Id, s.Number, s.Text, s.NormVersion.NormId))
@@ -247,14 +278,15 @@ public sealed class LawSearch(
         }
 
         rank = 0;
-        foreach (var id in meaning)
+        foreach (var row in meaning)
         {
-            if (!subsections.TryGetValue(id, out var s)) continue;
+            if (!subsections.TryGetValue(row.SubsectionId, out var s)) continue;
             var c = For(s.NormId);
             if (c.ByMeaning) continue;
             c.ByMeaning = true;
+            c.Distance = row.Distance; // список упорядочен по расстоянию — первый абзац нормы самый близкий
             c.Score += MeaningWeight / (RrfK + ++rank);
-            c.SubsectionId ??= id;
+            c.SubsectionId ??= row.SubsectionId;
         }
 
         // Заголовок нормы ("Mord", "Diebstahl", "Ordentliche Kündigung des Vermieters") — отдельный список
@@ -326,7 +358,7 @@ public sealed class LawSearch(
                 n.Number ?? n.SourceId,
                 subsectionNumber,
                 snippet,
-                c.ByText, c.ByMeaning, c.ByCitation, normId, c.BySynonym));
+                c.ByText, c.ByMeaning, c.ByCitation, normId, c.BySynonym, c.Distance));
         }
         return hits;
     }
@@ -393,7 +425,13 @@ public sealed class LawSearch(
 
     // ---------- По смыслу ----------
 
-    private async Task<(List<long> Ids, bool Used)> MeaningSearchAsync(string query, bool coreOnly, CancellationToken ct)
+    private sealed class MeaningRow
+    {
+        public long SubsectionId { get; set; }
+        public double Distance { get; set; }
+    }
+
+    private async Task<(List<MeaningRow> Rows, bool Used)> MeaningSearchAsync(string query, bool coreOnly, CancellationToken ct)
     {
         if (!options.Enabled || DateTimeOffset.UtcNow < _meaningUnavailableUntil) return ([], false);
 
@@ -422,9 +460,9 @@ public sealed class LawSearch(
     /// затем считает расстояния только для них (~0,1 с). "+ 0" не даёт взять индекс HNSW: он шёл бы по всем
     /// 280 тыс. векторам и отбрасывал 94 % найденного.
     /// </summary>
-    private async Task<List<long>> NearestInCoreAsync(Vector queryVector, CancellationToken ct) =>
-        await db.Database.SqlQuery<long>($"""
-            SELECT e."SubsectionId" AS "Value"
+    private async Task<List<MeaningRow>> NearestInCoreAsync(Vector queryVector, CancellationToken ct) =>
+        await db.Database.SqlQuery<MeaningRow>($"""
+            SELECT e."SubsectionId", (e."Embedding" <=> {queryVector})::float8 AS "Distance"
             FROM "SubsectionEmbeddings" e
             JOIN "Subsections" s ON s."Id" = e."SubsectionId"
             JOIN "NormVersions" v ON v."Id" = s."NormVersionId" AND v."ValidTo" IS NULL
@@ -442,14 +480,14 @@ public sealed class LawSearch(
     /// (без него он отдаёт не больше ef_search строк до фильтра), порядок — строго по расстоянию.
     /// Настройки — <c>set_config(…, true)</c>: только до конца своей транзакции.
     /// </summary>
-    private async Task<List<long>> NearestInAllLawsAsync(Vector queryVector, CancellationToken ct)
+    private async Task<List<MeaningRow>> NearestInAllLawsAsync(Vector queryVector, CancellationToken ct)
     {
         await using var transaction = db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(ct) : null;
         var efSearch = Math.Clamp(options.EfSearch, 1, 1000).ToString(System.Globalization.CultureInfo.InvariantCulture);
         await db.Database.ExecuteSqlAsync(
             $"SELECT set_config('hnsw.ef_search', {efSearch}, true), set_config('hnsw.iterative_scan', 'strict_order', true)", ct);
-        var ids = await db.Database.SqlQuery<long>($"""
-            SELECT e."SubsectionId" AS "Value"
+        var ids = await db.Database.SqlQuery<MeaningRow>($"""
+            SELECT e."SubsectionId", (e."Embedding" <=> {queryVector})::float8 AS "Distance"
             FROM "SubsectionEmbeddings" e
             JOIN "Subsections" s ON s."Id" = e."SubsectionId"
             JOIN "NormVersions" v ON v."Id" = s."NormVersionId" AND v."ValidTo" IS NULL
@@ -542,6 +580,7 @@ public sealed class LawSearch(
         public bool ByCitation;
         public bool BySynonym;
         public long? SubsectionId;
+        public double? Distance;
         public string? Headline;
     }
 }

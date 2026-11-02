@@ -69,9 +69,16 @@ public class SearchQualityTests(ITestOutputHelper output)
         {
             UseSynonyms = Environment.GetEnvironmentVariable("GESETZPORTAL_SYNONYMS") is not ("0" or "false"),
             LawImportanceWeight = ImportanceWeight(),
+            // GESETZPORTAL_MAIN_BLOCK = WithinPage | AllCandidates — главные законы блоком сверху
+            MainLawsBlock = Enum.TryParse<MainLawsBlock>(Environment.GetEnvironmentVariable("GESETZPORTAL_MAIN_BLOCK"), true, out var b)
+                ? b : new SearchOptions().MainLawsBlock,
         };
         return (db, new LawSearch(db, client, options, searchOptions, new SynonymDictionary(), NullLogger<LawSearch>.Instance));
     }
+
+    /// <summary>GESETZPORTAL_SEARCH_LIMIT — сколько результатов просить у поиска (страница сайта — 20); по умолчанию 5.</summary>
+    private static int PageLimit() =>
+        int.TryParse(Environment.GetEnvironmentVariable("GESETZPORTAL_SEARCH_LIMIT"), out var l) ? l : 5;
 
     /// <summary>GESETZPORTAL_IMPORTANCE=&lt;вес&gt; — «вес» законов по ссылкам (S11); иначе — как на сайте по умолчанию.</summary>
     private static double ImportanceWeight() =>
@@ -103,12 +110,15 @@ public class SearchQualityTests(ITestOutputHelper output)
             IReadOnlyList<string> topAll = [];
             foreach (var sources in new[] { SearchSources.Text, SearchSources.Meaning, SearchSources.All })
             {
-                var result = await search.SearchAsync(q.Question_, 5, CancellationToken.None, sources, scope);
-                var keys = result.Hits.Select(h => $"{h.LawSlug}/{h.Segment}").ToList();
+                // Первые 5 из страницы в PageLimit() результатов: с главными законами блоком (WithinPage) это не одно и то же
+                var result = await search.SearchAsync(q.Question_, PageLimit(), CancellationToken.None, sources, scope);
+                // Как раньше при 5 результатах: первые 5 найденных, затем нормы словаря
+                var shown = result.Hits.Where(h => !h.BySynonym).Take(5).Concat(result.Hits.Where(h => h.BySynonym)).ToList();
+                var keys = shown.Select(h => $"{h.LawSlug}/{h.Segment}").ToList();
                 var index = keys.FindIndex(k => q.Expected.Contains(k));
                 ranks[sources] = index >= 0 ? index + 1 : null;
                 if (index >= 0) totals[sources]++;
-                if (sources == SearchSources.All) topAll = result.Hits.Select(h => h.Citation.ToString()).ToList();
+                if (sources == SearchSources.All) topAll = shown.Select(h => h.Citation.ToString()).ToList();
             }
 
             var (h, c) = byLanguage.GetValueOrDefault(q.Lang);
@@ -142,11 +152,12 @@ public class SearchQualityTests(ITestOutputHelper output)
         var found = 0;
         foreach (var q in questions)
         {
-            var result = await search.SearchAsync(q.Question_, 5, CancellationToken.None, SearchSources.All, SearchScope.AllLaws);
-            var keys = result.Hits.Select(h => $"{h.LawSlug}/{h.Segment}").ToList();
+            var result = await search.SearchAsync(q.Question_, PageLimit(), CancellationToken.None, SearchSources.All, SearchScope.AllLaws);
+            var shown = result.Hits.Where(h => !h.BySynonym).Take(5).Concat(result.Hits.Where(h => h.BySynonym)).ToList();
+            var keys = shown.Select(h => $"{h.LawSlug}/{h.Segment}").ToList();
             var index = keys.FindIndex(k => q.Expected.Contains(k));
             if (index >= 0) found++;
-            output.WriteLine($"{q.Id}: {(index >= 0 ? $"{index + 1}-е" : "нет")} — {string.Join("; ", result.Hits.Select(h => h.Citation.ToString()))}");
+            output.WriteLine($"{q.Id}: {(index >= 0 ? $"{index + 1}-е" : "нет")} — {string.Join("; ", shown.Select(h => h.Citation.ToString()))}");
         }
         Assert.True((double)found / questions.Count >= MinimumOutsideCoreTop5,
             $"Законы вне ядра: нужная норма в первых пяти у {found} из {questions.Count}.");

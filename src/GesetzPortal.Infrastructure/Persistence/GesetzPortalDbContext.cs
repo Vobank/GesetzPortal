@@ -21,6 +21,8 @@ public sealed class GesetzPortalDbContext(DbContextOptions<GesetzPortalDbContext
 
     public DbSet<SubsectionEmbedding> SubsectionEmbeddings => Set<SubsectionEmbedding>();
 
+    public DbSet<GesetzPortal.Core.Consultation.RefusalLawCount> RefusalLawCounts => Set<GesetzPortal.Core.Consultation.RefusalLawCount>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // Расширение pgvector для смыслового поиска

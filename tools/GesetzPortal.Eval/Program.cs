@@ -17,6 +17,8 @@
 //       статус ответа, проверка ссылок по базе, сравнение моделей: report.md, answers-<модель>.md;
 //       если в папке есть review.json — отдельный раздел «Оценка Claude Code» (не программа, проверит юрист)
 //
+//   dotnet run --project tools/GesetzPortal.Eval -- hint-eval <папка> <вопросы.json> …
+//       подсказка при отказе (Q19): какие нормы вне ядра были бы предложены (как если бы консультация отказала)
 //   dotnet run --project tools/GesetzPortal.Eval -- classify-areas <law-areas.json> [catalog | <сколько законов спросить модель>]
 //       отрасли законов (Q18): правила, затем gemma4:12b; catalog — только сверка модели с ручной разметкой LawCatalog
 //
@@ -67,10 +69,14 @@ var scope = Environment.GetEnvironmentVariable("GESETZPORTAL_SEARCH_SCOPE") is "
 var importanceWeight = double.TryParse(Environment.GetEnvironmentVariable("GESETZPORTAL_IMPORTANCE"),
     System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var weight)
     ? weight : new SearchOptions().LawImportanceWeight;
+// Главные законы блоком сверху: GESETZPORTAL_MAIN_BLOCK = WithinPage | AllCandidates (по умолчанию — как на сайте)
+var mainBlock = Enum.TryParse<MainLawsBlock>(Environment.GetEnvironmentVariable("GESETZPORTAL_MAIN_BLOCK"), true, out var mb)
+    ? mb : new SearchOptions().MainLawsBlock;
 var searchOptions = new SearchOptions
 {
     UseSynonyms = Environment.GetEnvironmentVariable("GESETZPORTAL_SYNONYMS") is not ("0" or "false"),
     LawImportanceWeight = importanceWeight,
+    MainLawsBlock = mainBlock,
 };
 var search = new LawSearch(db, new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions),
     embeddingOptions, searchOptions, new SynonymDictionary(), NullLogger<LawSearch>.Instance,
@@ -96,6 +102,9 @@ switch (args[0])
         return 0;
     case "synonym-eval":
         await SynonymEvalAsync(args.Skip(2).ToList());
+        return 0;
+    case "hint-eval":
+        await HintEvalAsync(args.Skip(2).ToList());
         return 0;
     case "classify-areas":
     {
@@ -129,6 +138,48 @@ switch (args[0])
     default:
         Console.WriteLine($"Неизвестная команда {args[0]}");
         return 1;
+}
+
+async Task HintEvalAsync(IReadOnlyList<string> questionFiles)
+{
+    var options = new ConsultationOptions();
+    var service = new ConsultationService(db, search, DependencyInjection.CreateModel(options), options);
+    var questions = questionFiles.SelectMany(f => JsonSerializer.Deserialize<List<QuestionItem>>(File.ReadAllText(f), json)!).ToList();
+    var sb = new StringBuilder("| № | Вопрос | Нужная норма | Подсказки (до 3, вне ядра) | Нужная среди подсказок |\n|---|---|---|---|---|\n");
+    int withExpected = 0, found = 0, noBasis = 0, noBasisWithHints = 0;
+    foreach (var q in questions)
+    {
+        var context = await service.PrepareAsync(q.Question, CancellationToken.None);
+        var hints = await service.OutsideCoreHintsAsync(context, CancellationToken.None);
+        // GESETZPORTAL_COUNT_REFUSALS=1 — проверить счётчик отказов (пишет в базу, как сайт)
+        if (Environment.GetEnvironmentVariable("GESETZPORTAL_COUNT_REFUSALS") == "1") await service.CountRefusalAsync(hints, CancellationToken.None);
+        // Для выбора правила: те же подсказки с отметкой, нашлась ли норма и по словам (т — текст, с — смысл)
+        var all = await search.SearchAsync(context.Question, 5, CancellationToken.None, scope: SearchScope.AllLaws,
+            rewrittenQuery: context.SearchQuery, allowRewrite: false);
+        Console.WriteLine($"{q.Id}: переписано «{context.SearchQuery}» — " + string.Join("; ", all.Hits.Select(h =>
+            $"{h.Citation}[{(h.ByText ? "т" : "")}{(h.ByMeaning ? "с" : "")}{(h.BySynonym ? "д" : "")}]")));
+        var keys = hints.Select(h => $"{h.LawSlug}/{h.Segment}").ToList();
+        string mark;
+        if (q.ExpectNoBasis)
+        {
+            noBasis++;
+            if (hints.Count > 0) noBasisWithHints++;
+            mark = "— (вопрос без основания)";
+        }
+        else
+        {
+            withExpected++;
+            var hit = q.Expected.Any(keys.Contains);
+            if (hit) found++;
+            mark = hit ? "да" : "нет";
+        }
+        sb.AppendLine($"| {q.Id} | {q.Question} | {(q.ExpectNoBasis ? "—" : string.Join(", ", q.Expected))} | " +
+            $"{(hints.Count == 0 ? "нет подсказок" : string.Join("; ", hints.Select(h => h.Citation + (h.NormTitle is { } t ? " — " + t : ""))))} | {mark} |");
+    }
+    var summary = $"Нужная норма среди подсказок: {found} из {withExpected}. Вопросы без основания с подсказками: {noBasisWithHints} из {noBasis}.";
+    sb.Insert(0, summary + "\n\n");
+    await File.WriteAllTextAsync(Path.Combine(dir, "hints.md"), sb.ToString());
+    Console.WriteLine(summary);
 }
 
 async Task PrepareAsync(IReadOnlyList<string> questionFiles)
@@ -512,8 +563,8 @@ async Task SynonymEvalAsync(IReadOnlyList<string> questionFiles)
     var questions = questionFiles.SelectMany(f => JsonSerializer.Deserialize<List<QuestionItem>>(File.ReadAllText(f), json)!)
         .Where(q => !q.ExpectNoBasis).ToList();
     var client = new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions);
-    var off = new LawSearch(db, client, embeddingOptions, new SearchOptions { UseSynonyms = false, LawImportanceWeight = importanceWeight }, new SynonymDictionary(), NullLogger<LawSearch>.Instance);
-    var on = new LawSearch(db, client, embeddingOptions, new SearchOptions { UseSynonyms = true, LawImportanceWeight = importanceWeight }, new SynonymDictionary(), NullLogger<LawSearch>.Instance);
+    var off = new LawSearch(db, client, embeddingOptions, new SearchOptions { UseSynonyms = false, LawImportanceWeight = importanceWeight, MainLawsBlock = mainBlock }, new SynonymDictionary(), NullLogger<LawSearch>.Instance);
+    var on = new LawSearch(db, client, embeddingOptions, new SearchOptions { UseSynonyms = true, LawImportanceWeight = importanceWeight, MainLawsBlock = mainBlock }, new SynonymDictionary(), NullLogger<LawSearch>.Instance);
     const int contextNorms = 6;
 
     var sb = new StringBuilder();
@@ -566,7 +617,7 @@ async Task RewriteEvalAsync(string questionFile, IReadOnlyList<string> sources)
         .Where(q => !q.ExpectNoBasis).ToList();
     var client = new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions);
     var variants = sources.Select(x => x.Split('=', 2)).Select(x => (Name: x[0], Search: new LawSearch(db, client, embeddingOptions,
-        new SearchOptions { UseSynonyms = true, LawImportanceWeight = importanceWeight }, new SynonymDictionary(), NullLogger<LawSearch>.Instance, CreateRewriter(x[1])))).ToList();
+        new SearchOptions { UseSynonyms = true, LawImportanceWeight = importanceWeight, MainLawsBlock = mainBlock }, new SynonymDictionary(), NullLogger<LawSearch>.Instance, CreateRewriter(x[1])))).ToList();
     const int contextNorms = 6;
 
     var table = new StringBuilder();
@@ -579,7 +630,9 @@ async Task RewriteEvalAsync(string questionFile, IReadOnlyList<string> sources)
         var cells = new List<string>();
         foreach (var (name, s) in variants)
         {
-            var r = await s.SearchAsync(q.Question, contextNorms * 2, CancellationToken.None, scope: scope);
+            // GESETZPORTAL_SEARCH_LIMIT — сколько результатов просить у поиска (на странице сайта — 20); по умолчанию 12
+            var limit = int.TryParse(Environment.GetEnvironmentVariable("GESETZPORTAL_SEARCH_LIMIT"), out var l) ? l : contextNorms * 2;
+            var r = await s.SearchAsync(q.Question, limit, CancellationToken.None, scope: scope);
             bool Has(IEnumerable<SearchHit> hits) => hits.Any(h => q.Expected.Contains($"{h.LawSlug}/{h.Segment}"));
             var found = r.Hits.Where(h => !h.BySynonym).ToList();
             bool[] marks = [Has(found.Take(5)), Has(found.Take(contextNorms)), Has(r.ContextHits(contextNorms, 3))];

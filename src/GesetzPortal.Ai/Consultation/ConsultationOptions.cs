@@ -51,6 +51,15 @@ public sealed class ConsultationOptions
     public bool RetryWrongLanguage { get; set; } = true;
 
     /// <summary>
+    /// При отказе «в нормах ответа нет» — до <see cref="ConsultationService.MaxOutsideCoreHints"/> ссылок на нормы законов
+    /// вне ядра, найденные поиском по всем законам (решение владельца Q19). Модели не передаются.
+    /// </summary>
+    public bool OutsideCoreHints { get; set; } = true;
+
+    /// <summary>Считать отказы по законам подсказок (только сокращение закона и дата, Q19).</summary>
+    public bool CountRefusals { get; set; } = true;
+
+    /// <summary>
     /// Предел токенов ответа. У рассуждающих моделей (gpt-oss) сюда входит и рассуждение, поэтому для них
     /// предел нужен больше (например, 8000), иначе ответ обрывается.
     /// </summary>

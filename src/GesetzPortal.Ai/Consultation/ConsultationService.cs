@@ -29,8 +29,15 @@ public sealed record ConsultationResult(
     int? OutputTokens,
     string? ExpectedLanguage = null,
     string? AnswerLanguage = null,
-    bool LanguageRetried = false)
+    bool LanguageRetried = false,
+    IReadOnlyList<SearchHit>? OutsideCoreHints = null)
 {
+    /// <summary>
+    /// Отказ «в нормах ответа нет», а поиск по всем законам нашёл нормы законов вне ядра (Q19): подсказка, где читать.
+    /// Это результаты поиска, а не ответ: модель их не видела, ссылки построил код.
+    /// </summary>
+    public IReadOnlyList<SearchHit> Hints => OutsideCoreHints ?? [];
+
     /// <summary>Ответ определённо не на языке вопроса (и после повторного запроса).</summary>
     public bool WrongLanguage => ExpectedLanguage is not null && AnswerLanguage is not null && AnswerLanguage != ExpectedLanguage;
 }
@@ -100,7 +107,66 @@ public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch sear
 
         var result = await EvaluateAsync(context, model.Name, reply.Reply, ct);
         var answerLanguage = AnswerLanguage.DetectAnswer(reply.Reply.Text);
-        return result with { ExpectedLanguage = expected, AnswerLanguage = answerLanguage, LanguageRetried = reply.Retried };
+
+        IReadOnlyList<SearchHit> hints = [];
+        if (result.Status == ConsultationStatus.NoBasis && options.OutsideCoreHints)
+        {
+            hints = await OutsideCoreHintsAsync(context, ct);
+            if (options.CountRefusals) await CountRefusalAsync(hints, ct);
+        }
+        return result with { ExpectedLanguage = expected, AnswerLanguage = answerLanguage, LanguageRetried = reply.Retried, OutsideCoreHints = hints };
+    }
+
+    /// <summary>Сколько ссылок на нормы вне ядра показывать при отказе (решение владельца Q19).</summary>
+    public const int MaxOutsideCoreHints = 3;
+
+    /// <summary>
+    /// Нормы законов вне ядра для подсказки при отказе (Q19): тот же вопрос (и тот же переписанный, S8 — модель второй раз
+    /// не вызывается) ищется по всем законам; берутся нормы из первых пяти, найденные поиском по смыслу, — не больше
+    /// <see cref="MaxOutsideCoreHints"/>. Нормы ядра не берутся: по ним консультация уже ответила отказом.
+    /// </summary>
+    public async Task<IReadOnlyList<SearchHit>> OutsideCoreHintsAsync(ConsultationContext context, CancellationToken ct)
+    {
+        var found = await search.SearchAsync(context.Question, 5, ct, scope: SearchScope.AllLaws,
+            rewrittenQuery: context.SearchQuery, allowRewrite: false);
+        var slugs = found.Hits.Select(h => h.LawSlug).Distinct().ToList();
+        var core = await db.Laws.AsNoTracking()
+            .Where(l => slugs.Contains(l.Slug) && l.IsConsultationEnabled)
+            .Select(l => l.Slug)
+            .ToListAsync(ct);
+        return SelectHints(found.Hits, core.ToHashSet());
+    }
+
+    /// <summary>
+    /// Насколько близкой по смыслу должна быть норма подсказки (косинусное расстояние bge-m3). Замер 02.11.2026: у нужных
+    /// норм 10 вопросов вне ядра — 0,28–0,43, у случайных норм на вопросы без основания («Hundesteuer in München»,
+    /// «развод в Австрии», «рецепт штруделя») — 0,48–0,58.
+    /// </summary>
+    public const double MaxHintDistance = 0.45;
+
+    /// <summary>
+    /// Отбор подсказок: нормы вне ядра, найденные поиском по смыслу (не только словарём синонимов) и достаточно близкие
+    /// (<see cref="MaxHintDistance"/>), в порядке поиска, не больше <see cref="MaxOutsideCoreHints"/>.
+    /// </summary>
+    public static IReadOnlyList<SearchHit> SelectHints(IEnumerable<SearchHit> hits, IReadOnlySet<string> coreLawSlugs) =>
+        hits.Where(h => !h.BySynonym && h.ByMeaning && h.MeaningDistance <= MaxHintDistance && !coreLawSlugs.Contains(h.LawSlug))
+            .Take(MaxOutsideCoreHints).ToList();
+
+    private static readonly TimeZoneInfo Berlin = TimeZoneInfo.FindSystemTimeZoneById("Europe/Berlin");
+
+    /// <summary>
+    /// Счётчик отказов по законам (Q19): +1 за день каждому закону подсказок. Только сокращение и дата — без вопроса.
+    /// </summary>
+    public async Task CountRefusalAsync(IEnumerable<SearchHit> hints, CancellationToken ct)
+    {
+        var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, Berlin).DateTime);
+        foreach (var abbreviation in hints.Select(h => h.LawAbbreviation).Distinct())
+        {
+            await db.Database.ExecuteSqlAsync($"""
+                INSERT INTO "RefusalLawCounts" ("Date", "LawAbbreviation", "Count") VALUES ({today}, {abbreviation}, 1)
+                ON CONFLICT ("Date", "LawAbbreviation") DO UPDATE SET "Count" = "RefusalLawCounts"."Count" + 1
+                """, ct);
+        }
     }
 
     /// <summary>
