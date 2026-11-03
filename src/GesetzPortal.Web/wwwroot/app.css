@@ -1602,3 +1602,26 @@ html.gp-where .to-top { display: inline-flex; }
 /* Телефон: 3 нормы до «Ответ на ваш вопрос», 4-я и 5-я — под «Показать ещё нормы» (решение владельца 03.11.2026) */
 @media (max-width: 40rem) { .wide-only { display: none !important; } }
 @media (min-width: 40.0625rem) { .narrow-only { display: none !important; } }
+
+/* ---------- Глоссарий в новом стиле (пункт 4.4, только глоссарий; 03.11.2026) ---------- */
+.glossary .page-head h1 { font-family: var(--font-ui); }
+.glossary .alphabet { margin-block-end: var(--space-5); }
+.glossary__group { margin-block-start: var(--space-5); }
+.glossary__letter {
+    font-family: var(--font-ui);
+    font-size: 1.25rem;
+    color: var(--accent);
+    padding-block-end: var(--space-2);
+    border-block-end: 1px solid var(--rule-strong);
+    scroll-margin-top: calc(var(--header-height) + var(--space-4));
+}
+.glossary__entry { padding-block: var(--space-4); scroll-margin-top: calc(var(--header-height) + var(--space-4)); }
+.glossary__entry:target { background: var(--accent-soft); box-shadow: 0 0 0 0.5rem var(--accent-soft); border-radius: 2px; }
+.glossary__entry dt { font-size: 1.3125rem; }
+.glossary__translation { font-family: var(--font-ui); font-size: 1.0625rem; margin-block-start: var(--space-1) !important; }
+.glossary__explanation { font-size: 1rem; }
+.glossary__definition { font-size: 1rem; line-height: 1.55; border-inline-start: 2px solid var(--rule-strong); padding-inline-start: var(--space-3); margin-block: var(--space-2) !important; }
+.glossary__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-4); font-size: 0.9375rem; }
+.glossary__norm { color: var(--ink-soft); }
+.glossary__links a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.glossary__norm a { font-weight: 600; }

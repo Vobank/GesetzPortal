@@ -207,4 +207,8 @@
   <data name="AnswerNormText" xml:space="preserve"><value>Текст нормы</value></data>
   <data name="TitleMachineTranslated" xml:space="preserve"><value>перевод автоматический</value></data>
   <data name="TitlesMachineNote" xml:space="preserve"><value>Переводы заголовков — автоматические, не проверены. Юридическую силу имеет немецкий текст.</value></data>
+  <data name="GlossaryNote" xml:space="preserve"><value>Переводы и пояснения — черновые, ещё не проверены юристом и носителями языка. Юридическую силу имеет немецкий текст закона.</value></data>
+  <data name="GlossaryLetters" xml:space="preserve"><value>По буквам</value></data>
+  <data name="GlossaryMainNorm" xml:space="preserve"><value>Основная норма:</value></data>
+  <data name="GlossarySearchTerm" xml:space="preserve"><value>Найти нормы с этим термином</value></data>
 </root>

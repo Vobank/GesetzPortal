@@ -207,4 +207,8 @@
   <data name="AnswerNormText" xml:space="preserve"><value>Wortlaut</value></data>
   <data name="TitleMachineTranslated" xml:space="preserve"><value>automatische Übersetzung</value></data>
   <data name="TitlesMachineNote" xml:space="preserve"><value>Übersetzungen der Überschriften sind automatisch und nicht geprüft. Maßgeblich ist der deutsche Text.</value></data>
+  <data name="GlossaryNote" xml:space="preserve"><value>Übersetzungen und Erläuterungen sind Entwürfe und noch nicht von Juristen und Muttersprachlern geprüft. Maßgeblich ist der deutsche Gesetzestext.</value></data>
+  <data name="GlossaryLetters" xml:space="preserve"><value>Nach Buchstaben</value></data>
+  <data name="GlossaryMainNorm" xml:space="preserve"><value>Grundnorm:</value></data>
+  <data name="GlossarySearchTerm" xml:space="preserve"><value>Vorschriften mit diesem Begriff finden</value></data>
 </root>

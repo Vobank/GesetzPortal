@@ -209,4 +209,8 @@
   <data name="AnswerNormText" xml:space="preserve"><value>Hükmün metni</value><comment>не проверено</comment></data>
   <data name="TitleMachineTranslated" xml:space="preserve"><value>otomatik çeviri</value><comment>не проверено</comment></data>
   <data name="TitlesMachineNote" xml:space="preserve"><value>Başlık çevirileri otomatiktir ve kontrol edilmemiştir. Geçerli olan Almanca metindir.</value><comment>не проверено</comment></data>
+  <data name="GlossaryNote" xml:space="preserve"><value>Çeviriler ve açıklamalar taslaktır; henüz hukukçular ve anadili konuşanlar tarafından kontrol edilmemiştir. Geçerli olan Almanca kanun metnidir.</value><comment>не проверено</comment></data>
+  <data name="GlossaryLetters" xml:space="preserve"><value>Harflere göre</value><comment>не проверено</comment></data>
+  <data name="GlossaryMainNorm" xml:space="preserve"><value>Temel hüküm:</value><comment>не проверено</comment></data>
+  <data name="GlossarySearchTerm" xml:space="preserve"><value>Bu terimi içeren hükümleri bul</value><comment>не проверено</comment></data>
 </root>

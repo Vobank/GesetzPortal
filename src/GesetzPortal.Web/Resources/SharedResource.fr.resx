@@ -209,4 +209,8 @@
   <data name="AnswerNormText" xml:space="preserve"><value>Texte de la disposition</value><comment>не проверено</comment></data>
   <data name="TitleMachineTranslated" xml:space="preserve"><value>traduction automatique</value><comment>не проверено</comment></data>
   <data name="TitlesMachineNote" xml:space="preserve"><value>Les traductions des titres sont automatiques et non vérifiées. Seul le texte allemand fait foi.</value><comment>не проверено</comment></data>
+  <data name="GlossaryNote" xml:space="preserve"><value>Les traductions et explications sont des brouillons, pas encore vérifiés par des juristes ni des locuteurs natifs. Seul le texte de loi allemand fait foi.</value><comment>не проверено</comment></data>
+  <data name="GlossaryLetters" xml:space="preserve"><value>Par lettre</value><comment>не проверено</comment></data>
+  <data name="GlossaryMainNorm" xml:space="preserve"><value>Disposition principale :</value><comment>не проверено</comment></data>
+  <data name="GlossarySearchTerm" xml:space="preserve"><value>Trouver les dispositions avec ce terme</value><comment>не проверено</comment></data>
 </root>

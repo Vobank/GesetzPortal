@@ -209,4 +209,8 @@
   <data name="AnswerNormText" xml:space="preserve"><value>Tekst propisa</value><comment>не проверено</comment></data>
   <data name="TitleMachineTranslated" xml:space="preserve"><value>automatski prijevod</value><comment>не проверено</comment></data>
   <data name="TitlesMachineNote" xml:space="preserve"><value>Prijevodi naslova su automatski i nisu provjereni. Pravnu snagu ima njemački tekst.</value><comment>не проверено</comment></data>
+  <data name="GlossaryNote" xml:space="preserve"><value>Prijevodi i objašnjenja su nacrti i još ih nisu provjerili pravnici ni izvorni govornici. Pravnu snagu ima njemački tekst zakona.</value><comment>не проверено</comment></data>
+  <data name="GlossaryLetters" xml:space="preserve"><value>Po slovima</value><comment>не проверено</comment></data>
+  <data name="GlossaryMainNorm" xml:space="preserve"><value>Glavni propis:</value><comment>не проверено</comment></data>
+  <data name="GlossarySearchTerm" xml:space="preserve"><value>Pronađi propise s ovim pojmom</value><comment>не проверено</comment></data>
 </root>

@@ -3,8 +3,9 @@
 @inject NavigationManager Nav
 @inject IStringLocalizer<SharedResource> T
 
-@* Глоссарий (G1, D12): немецкий термин, перевод на язык страницы, определение и основная норма.
-   Простая страница, чтобы пункт меню «Глоссарий» работал; оформление — в пункте 4.4 задания по дизайну. *@
+@* Глоссарий (G1, D12; пункт 4.4 задания по дизайну — только глоссарий): немецкий термин, перевод на язык страницы,
+   пояснение, немецкое определение, основная норма и поиск по термину. Термины по буквам, переход по буквам — плашками
+   (на телефоне — строкой с прокруткой вбок, как в «Все законы»). У каждого термина якорь #slug — на него ведут темы. *@
 
 <PageTitle>@T["GlossaryHeading"] – GesetzPortal</PageTitle>
 <HeadContent>
@@ -12,54 +13,92 @@
     <LanguageAlternates />
 </HeadContent>
 
-<div class="page-reading glossary">
+<div class="page-reading reading glossary law-list-page">
+    <Trail UpHref="@($"/{Lang}")" UpLabel="@T["NavHome"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["GlossaryHeading"])])" />
+
     <header class="page-head">
         <h1>@T["GlossaryHeading"]</h1>
         <p class="lede">@T["GlossaryIntro"]</p>
     </header>
 
-    <dl class="glossary__list">
-        @foreach (var e in _entries)
-        {
-            <div class="glossary__entry" id="@e.Slug">
-                <dt lang="de">@e.Term</dt>
-                <dd>
-                    @if (e.Translation is { } translation)
-                    {
-                        <p class="glossary__translation">
-                            @translation
-                            @if (!e.TranslationReviewed)
+    @if (_entries.Any(e => e.Translation is not null && !e.TranslationReviewed))
+    {
+        <p class="note">@T["GlossaryNote"]</p>
+    }
+
+    @if (_groups.Count > 1)
+    {
+        <p class="filter-label" aria-hidden="true">@T["GlossaryLetters"]</p>
+        <nav class="alphabet" aria-label="@T["GlossaryLetters"]">
+            @foreach (var g in _groups)
+            {
+                <a href="@($"/{Lang}/glossar#letter-{g.Key}")">@g.Key</a>
+            }
+        </nav>
+    }
+
+    @foreach (var g in _groups)
+    {
+        <section class="glossary__group" aria-labelledby="@($"letter-{g.Key}")">
+            <h2 class="glossary__letter" id="@($"letter-{g.Key}")">@g.Key</h2>
+            <dl class="glossary__list">
+                @foreach (var e in g)
+                {
+                    <div class="glossary__entry" id="@e.Slug">
+                        <dt lang="de">@e.Term</dt>
+                        <dd>
+                            @if (e.Translation is { } translation)
                             {
-                                <span class="glossary__unreviewed">@T["GlossaryUnreviewed"]</span>
+                                <p class="glossary__translation">
+                                    @translation
+                                    @if (!e.TranslationReviewed)
+                                    {
+                                        <span class="glossary__unreviewed">@T["GlossaryUnreviewed"]</span>
+                                    }
+                                </p>
+                                @if (e.Explanation is { } explanation)
+                                {
+                                    <p class="glossary__explanation">@explanation</p>
+                                }
                             }
-                        </p>
-                        @if (e.Explanation is { } explanation)
-                        {
-                            <p class="glossary__explanation">@explanation</p>
-                        }
-                    }
-                    @if (e.Definition is { } definition)
-                    {
-                        <p class="glossary__definition" lang="de">@definition</p>
-                    }
-                    @if (e.NormLawSlug is { } law && e.NormSegment is { } segment)
-                    {
-                        <p class="glossary__norm"><a href="@Citation.UrlFor(Lang, law, segment)" lang="de">@e.NormCitation</a></p>
-                    }
-                </dd>
-            </div>
-        }
-    </dl>
+                            @if (e.Definition is { } definition)
+                            {
+                                <p class="glossary__definition" lang="de">@definition</p>
+                            }
+                            <p class="glossary__links">
+                                @if (e.NormLawSlug is { } law && e.NormSegment is { } segment)
+                                {
+                                    <span class="glossary__norm">@T["GlossaryMainNorm"] <a href="@Citation.UrlFor(Lang, law, segment)" lang="de">@e.NormCitation</a></span>
+                                }
+                                <a class="glossary__search" href="@($"/{Lang}/suche?q={Uri.EscapeDataString(e.Term)}")">@T["GlossarySearchTerm"]</a>
+                            </p>
+                        </dd>
+                    </div>
+                }
+            </dl>
+        </section>
+    }
 </div>
 
 @code {
     [Parameter] public string Lang { get; set; } = "";
 
     private IReadOnlyList<GlossaryEntry> _entries = [];
+    private List<IGrouping<string, GlossaryEntry>> _groups = [];
 
     protected override async Task OnInitializedAsync()
     {
         if (!SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
         _entries = await Reader.GetGlossaryAsync(Lang, CancellationToken.None);
+        // По первой букве немецкого термина (Ä → A, как в немецких словарях)
+        _groups = _entries.OrderBy(e => e.Term, StringComparer.Create(new System.Globalization.CultureInfo("de-DE"), true))
+            .GroupBy(e => Letter(e.Term)).ToList();
+    }
+
+    private static string Letter(string term)
+    {
+        var c = char.ToUpperInvariant(term.TrimStart('„', '"', '(')[0]);
+        return c switch { 'Ä' => "A", 'Ö' => "O", 'Ü' => "U", _ => char.IsLetter(c) ? c.ToString() : "#" };
     }
 }

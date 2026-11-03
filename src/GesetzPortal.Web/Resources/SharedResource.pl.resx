@@ -209,4 +209,8 @@
   <data name="AnswerNormText" xml:space="preserve"><value>Treść przepisu</value><comment>не проверено</comment></data>
   <data name="TitleMachineTranslated" xml:space="preserve"><value>tłumaczenie automatyczne</value><comment>не проверено</comment></data>
   <data name="TitlesMachineNote" xml:space="preserve"><value>Tłumaczenia nagłówków są automatyczne i niesprawdzone. Moc prawną ma tekst niemiecki.</value><comment>не проверено</comment></data>
+  <data name="GlossaryNote" xml:space="preserve"><value>Tłumaczenia i objaśnienia są robocze i nie zostały jeszcze sprawdzone przez prawników ani rodzimych użytkowników języka. Moc prawną ma niemiecki tekst ustawy.</value><comment>не проверено</comment></data>
+  <data name="GlossaryLetters" xml:space="preserve"><value>Według liter</value><comment>не проверено</comment></data>
+  <data name="GlossaryMainNorm" xml:space="preserve"><value>Główny przepis:</value><comment>не проверено</comment></data>
+  <data name="GlossarySearchTerm" xml:space="preserve"><value>Znajdź przepisy z tym terminem</value><comment>не проверено</comment></data>
 </root>

@@ -207,4 +207,8 @@
   <data name="AnswerNormText" xml:space="preserve"><value>Text of the provision</value></data>
   <data name="TitleMachineTranslated" xml:space="preserve"><value>machine translation</value></data>
   <data name="TitlesMachineNote" xml:space="preserve"><value>Translations of the headings are machine translations and have not been checked. The German text is authoritative.</value></data>
+  <data name="GlossaryNote" xml:space="preserve"><value>Translations and explanations are drafts and have not yet been checked by lawyers or native speakers. The German statutory text is authoritative.</value></data>
+  <data name="GlossaryLetters" xml:space="preserve"><value>By letter</value></data>
+  <data name="GlossaryMainNorm" xml:space="preserve"><value>Main provision:</value></data>
+  <data name="GlossarySearchTerm" xml:space="preserve"><value>Find provisions with this term</value></data>
 </root>

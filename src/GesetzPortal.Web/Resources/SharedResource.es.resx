@@ -209,4 +209,8 @@
   <data name="AnswerNormText" xml:space="preserve"><value>Texto de la norma</value><comment>не проверено</comment></data>
   <data name="TitleMachineTranslated" xml:space="preserve"><value>traducción automática</value><comment>не проверено</comment></data>
   <data name="TitlesMachineNote" xml:space="preserve"><value>Las traducciones de los títulos son automáticas y no están revisadas. Hace fe el texto alemán.</value><comment>не проверено</comment></data>
+  <data name="GlossaryNote" xml:space="preserve"><value>Las traducciones y explicaciones son borradores y aún no han sido revisadas por juristas ni hablantes nativos. Hace fe el texto legal alemán.</value><comment>не проверено</comment></data>
+  <data name="GlossaryLetters" xml:space="preserve"><value>Por letra</value><comment>не проверено</comment></data>
+  <data name="GlossaryMainNorm" xml:space="preserve"><value>Norma principal:</value><comment>не проверено</comment></data>
+  <data name="GlossarySearchTerm" xml:space="preserve"><value>Buscar normas con este término</value><comment>не проверено</comment></data>
 </root>
