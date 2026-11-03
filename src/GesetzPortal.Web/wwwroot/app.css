@@ -1543,3 +1543,35 @@ html.gp-where .to-top { display: inline-flex; }
 
 .answer-help { border-block-start: 1px solid var(--rule); }
 .answer-disclaimer { background: var(--surface); border-radius: var(--radius); color: var(--ink-soft); }
+
+/* ---------- Проверка доступности (03.11.2026): цели нажатия не меньше 44 px, длинные слова в узких колонках ---------- */
+.skip-link { min-height: var(--tap); display: inline-flex; align-items: center; }
+.lang-hint__link { display: inline-flex; align-items: center; min-height: var(--tap); }
+.search-page .search-results li { padding-block: var(--space-2) var(--space-4); }
+.search-page .search-results__link { padding-block: 0.6rem 0.25rem; min-height: var(--tap); }
+/* Оглавление: колонка заголовка может сжиматься, длинное немецкое слово переносится, а не вылезает за экран */
+.outline__norm a > *, .law-list a > *, .incoming__list li > * { min-width: 0; }
+.outline__title, .outline__node-title, .law-list__title { overflow-wrap: break-word; }
+/* Рамки плашек, букв и «Наверх» — не ниже 3:1 к фону (WCAG 1.4.11): --rule-strong давал 1,7:1 */
+.chips a, .main-laws a, .alphabet a, .to-top, .term-chips li { border-color: var(--field-border); }
+.chips a[aria-current], .alphabet a[aria-current] { border-color: var(--accent); }
+/* Шапка с «BGB › § 573»: кнопка поиска не переносится, поле сжимается, «где я» не шире 16rem */
+.header-search button { white-space: nowrap; flex: none; }
+.header-search { min-width: 0; }
+.header-search input { width: 22rem; flex: 1 1 auto; }
+@media (min-width: 64rem) {
+    .header-where { max-width: 16rem; flex: none; }
+    .header-search { flex: 0 1 auto; }
+    .header-search input { min-width: 6rem; }
+    html.gp-where .site-header:has(.header-where:not(:empty)) .header-search input { width: 14rem; }
+}
+/* Телефон: отрывок нормы в результатах — не больше трёх строк, чтобы «Ответ на ваш вопрос» был ближе (D14) */
+@media (max-width: 40rem) {
+    .search-page .search-results__snippet {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}
