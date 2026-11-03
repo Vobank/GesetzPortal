@@ -118,7 +118,7 @@
   <data name="Help_General" xml:space="preserve"><value>For personal legal advice, contact a lawyer (Rechtsanwalt). On a low income you can get legal advice assistance (Beratungshilfe) – the voucher is issued by the local court (Amtsgericht) where you live.</value></data>
   <data name="Help_Civil" xml:space="preserve"><value>Tenants' associations (Mietervereine) advise on rent; consumer advice centres (Verbraucherzentralen) on contracts and purchases.</value></data>
   <data name="Help_Labour" xml:space="preserve"><value>Trade union members get legal advice from their union; otherwise from a specialist employment lawyer (Fachanwalt für Arbeitsrecht). The labour court's legal application office (Rechtsantragstelle) also records claims.</value></data>
-  <data name="Help_Social" xml:space="preserve"><value>Social associations (e.g. VdK, SoVD), counselling centres for the unemployed and specialist social law lawyers advise on Bürgergeld, pensions and other benefits. The deadline for an objection (Widerspruch) is short.</value></data>
+  <data name="Help_Social" xml:space="preserve"><value>Social associations (e.g. VdK, SoVD), counselling centres for the unemployed and specialist social law lawyers advise on Grundsicherungsgeld (until July 2026: Bürgergeld), pensions and other benefits. The deadline for an objection (Widerspruch) is short.</value></data>
   <data name="Help_Migration" xml:space="preserve"><value>Free advice is offered by the migration advice service for adults (MBE), the youth migration services (Jugendmigrationsdienste) and refugee counselling centres.</value></data>
   <data name="Help_Tax" xml:space="preserve"><value>Wage tax assistance associations (Lohnsteuerhilfevereine, for employees) and tax advisers help with tax returns.</value></data>
   <data name="Help_Criminal" xml:space="preserve"><value>Anyone accused of an offence should contact a defence lawyer; in certain cases the court appoints one (Pflichtverteidigung). Victim support services help victims of crime.</value></data>
@@ -150,7 +150,7 @@
   <data name="Topic_Work_Q2" xml:space="preserve"><value>How many days of holiday am I entitled to?</value></data>
   <data name="Topic_Work_Q3" xml:space="preserve"><value>Can I switch from part-time to full-time?</value></data>
   <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter and benefits</value></data>
-  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Who can get Bürgergeld?</value></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Who can get Grundsicherungsgeld (until July 2026: Bürgergeld)?</value></data>
   <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Will the Jobcenter pay my rent?</value></data>
   <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>The Jobcenter cut my money – can I object?</value></data>
   <data name="Topic_Residence_Title" xml:space="preserve"><value>Residence and citizenship</value></data>
@@ -176,7 +176,7 @@
   <data name="LawName_bgb" xml:space="preserve"><value>Civil Code</value></data>
   <data name="LawName_stgb" xml:space="preserve"><value>Criminal Code</value></data>
   <data name="LawName_gg" xml:space="preserve"><value>Basic Law (constitution)</value></data>
-  <data name="LawName_sgb_ii" xml:space="preserve"><value>Social Code II – Bürgergeld</value></data>
+  <data name="LawName_sgb_ii" xml:space="preserve"><value>Social Code II – Grundsicherungsgeld</value></data>
   <data name="LawName_aufenthg" xml:space="preserve"><value>Residence Act</value></data>
   <data name="LawName_kschg" xml:space="preserve"><value>Protection Against Dismissal Act</value></data>
   <data name="LawName_zpo" xml:space="preserve"><value>Code of Civil Procedure</value></data>
@@ -205,4 +205,6 @@
   <data name="Neighbours" xml:space="preserve"><value>Neighbouring provisions</value></data>
   <data name="NewTabHint" xml:space="preserve"><value>opens in a new tab</value></data>
   <data name="AnswerNormText" xml:space="preserve"><value>Text of the provision</value></data>
+  <data name="TitleMachineTranslated" xml:space="preserve"><value>machine translation</value></data>
+  <data name="TitlesMachineNote" xml:space="preserve"><value>Translations of the headings are machine translations and have not been checked. The German text is authoritative.</value></data>
 </root>

@@ -41,6 +41,7 @@ public static class DependencyInjection
     public static IServiceCollection AddLawReading(this IServiceCollection services, ServiceLifetime lifetime = ServiceLifetime.Scoped)
     {
         services.Add(new ServiceDescriptor(typeof(LawReader), typeof(LawReader), lifetime));
+        services.Add(new ServiceDescriptor(typeof(TitleTranslations), typeof(TitleTranslations), lifetime));
         return services;
     }
 

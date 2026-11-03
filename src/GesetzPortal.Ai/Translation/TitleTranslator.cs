@@ -1,0 +1,204 @@
+using System.Globalization;
+using System.Text;
+using System.Text.RegularExpressions;
+using GesetzPortal.Ai.Consultation;
+using GesetzPortal.Core.Localization;
+
+namespace GesetzPortal.Ai.Translation;
+
+/// <summary>Настройки автоматического перевода заголовков (секция "TitleTranslation", Q22).</summary>
+public sealed class TitleTranslationOptions
+{
+    public const string Section = "TitleTranslation";
+
+    /// <summary>
+    /// Переводить ли новые и изменённые заголовки после ежедневного импорта. Платно (API) — по умолчанию выключено,
+    /// включает владелец (решение 03.11.2026: Claude Haiku 5.5, предел стоимости <see cref="MaxCostUsd"/>).
+    /// </summary>
+    public bool Enabled { get; set; }
+
+    public string Provider { get; set; } = "Anthropic";
+    public string Model { get; set; } = "claude-haiku-5-5";
+    public string Effort { get; set; } = "low";
+
+    /// <summary>Языки перевода: пока только русский — он один виден на сайте кроме немецкого (L2).</summary>
+    public string[] Languages { get; set; } = ["ru"];
+
+    /// <summary>Какие заголовки: Core — 22 закона ядра, Main — 36 главных, All — все законы.</summary>
+    public string Scope { get; set; } = "Core";
+
+    /// <summary>Переводить и названия законов (для «Все законы»).</summary>
+    public bool IncludeLawTitles { get; set; } = true;
+
+    public int BatchSize { get; set; } = 100;
+    public int Parallelism { get; set; } = 4;
+
+    /// <summary>Жёсткий предел стоимости одного прогона, $: дальше перевод не продолжается.</summary>
+    public decimal MaxCostUsd { get; set; } = 10m;
+
+    /// <summary>Цены, $ за 1 млн токенов (Claude Haiku 5.5 на 06.10.2026, запросы до 100 тыс. токенов).</summary>
+    public decimal InputPricePerMTok { get; set; } = 0.10m;
+    public decimal OutputPricePerMTok { get; set; } = 0.50m;
+}
+
+/// <summary>Заголовок для перевода: немецкий текст и подсказка, откуда он (сокращение закона или «Gesetz»).</summary>
+public sealed record TitleSource(string Text, string Context);
+
+/// <summary>Учёт стоимости по ответам API (реальные токены) и жёсткий предел.</summary>
+public sealed class TranslationBudget(decimal maxUsd, decimal inputPerMTok, decimal outputPerMTok)
+{
+    private long _input, _output;
+    private readonly Lock _lock = new();
+
+    public long InputTokens { get { lock (_lock) return _input; } }
+    public long OutputTokens { get { lock (_lock) return _output; } }
+    public decimal SpentUsd { get { lock (_lock) return Cost(_input, _output); } }
+    public decimal MaxUsd => maxUsd;
+
+    /// <summary>Можно ли сделать ещё запрос: потраченное плюс оценка следующего запроса не выше предела.</summary>
+    public bool CanSpend(decimal nextEstimateUsd) { lock (_lock) return Cost(_input, _output) + nextEstimateUsd <= maxUsd; }
+
+    public void Add(int? input, int? output) { lock (_lock) { _input += input ?? 0; _output += output ?? 0; } }
+
+    public decimal Cost(long input, long output) => (input * inputPerMTok + output * outputPerMTok) / 1_000_000m;
+}
+
+/// <summary>
+/// Перевод немецких заголовков норм и законов на язык интерфейса языковой моделью (Q22). Пакет — до 100 заголовков
+/// пронумерованными строками; ответ разбирается и каждый перевод проверяется программой (<see cref="Check"/>): не прошёл —
+/// второй попыткой маленьким пакетом, снова не прошёл — без перевода (на сайте остаётся только немецкий).
+/// </summary>
+public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOptions options, TranslationBudget budget)
+{
+    public string ModelName => model.Name;
+
+    /// <summary>Инструкции для модели. Проба 03.11.2026 на 30 заголовках — docs/eval/title-translation-2026-11-03/.</summary>
+    public static string SystemPrompt(Language target) =>
+        $"You translate headings of sections of German federal statutes and titles of German statutes into {target.EnglishName} " +
+        "for a legal information website for laypeople and lawyers. Translate precisely, using established terminology for " +
+        "German law in that language; keep German legal concepts recognisable (do not localise them to another country's law). " +
+        "No explanations and no German words in the output, except abbreviations that appear in the heading. " +
+        "Input: numbered lines 'N. context | heading'. Output exactly one line per input: 'N. translation'.";
+
+    /// <summary>Перевести заголовки; результат — немецкий текст → перевод (только прошедшие проверку).</summary>
+    public async Task<TranslationRun> TranslateAsync(IReadOnlyList<TitleSource> sources, Language target, CancellationToken ct)
+    {
+        var done = new Dictionary<string, string>();
+        var failed = new List<string>();
+        var stoppedByBudget = false;
+        string? error = null;
+
+        var batches = sources.Chunk(Math.Max(1, options.BatchSize)).ToList();
+        using var gate = new SemaphoreSlim(Math.Max(1, options.Parallelism));
+        var tasks = batches.Select(async batch =>
+        {
+            await gate.WaitAsync(ct);
+            try
+            {
+                if (error is not null || stoppedByBudget) return;
+                if (!budget.CanSpend(EstimateUsd(batch))) { stoppedByBudget = true; return; }
+                var (ok, bad) = await TranslateBatchAsync(batch, target, ct);
+                // Не прошедшие проверку — второй попыткой по 10
+                var retried = new Dictionary<string, string>();
+                foreach (var small in bad.Chunk(10))
+                {
+                    if (!budget.CanSpend(EstimateUsd(small))) { stoppedByBudget = true; break; }
+                    var (ok2, _) = await TranslateBatchAsync(small, target, ct);
+                    foreach (var kv in ok2) retried[kv.Key] = kv.Value;
+                }
+                lock (done)
+                {
+                    foreach (var kv in ok) done[kv.Key] = kv.Value;
+                    foreach (var kv in retried) done[kv.Key] = kv.Value;
+                    failed.AddRange(bad.Select(b => b.Text).Where(t => !retried.ContainsKey(t)));
+                }
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                // Нет ключа, нет кредитов, ошибка сети — дальше не идём, переведённое сохраняется
+                error ??= $"{ex.GetType().Name}: {ex.Message}";
+            }
+            finally { gate.Release(); }
+        });
+        await Task.WhenAll(tasks);
+        return new TranslationRun(done, failed, stoppedByBudget, error);
+    }
+
+    private async Task<(Dictionary<string, string> Ok, List<TitleSource> Bad)> TranslateBatchAsync(
+        IReadOnlyList<TitleSource> batch, Language target, CancellationToken ct)
+    {
+        var user = new StringBuilder();
+        for (var i = 0; i < batch.Count; i++)
+            user.Append(i + 1).Append(". ").Append(batch[i].Context).Append(" | ").Append(OneLine(batch[i].Text)).Append('\n');
+
+        var reply = await model.CompleteAsync(SystemPrompt(target), user.ToString(), ct);
+        budget.Add(reply.InputTokens, reply.OutputTokens);
+
+        var parsed = Parse(reply.Text);
+        var ok = new Dictionary<string, string>();
+        var bad = new List<TitleSource>();
+        for (var i = 0; i < batch.Count; i++)
+        {
+            if (parsed.TryGetValue(i + 1, out var text) && Check(batch[i].Text, text, target) is null) ok[batch[i].Text] = text;
+            else bad.Add(batch[i]);
+        }
+        return (ok, bad);
+    }
+
+    /// <summary>Грубая оценка стоимости пакета до запроса: ~10 токенов на 30 знаков входа, перевод — вдвое длиннее.</summary>
+    private decimal EstimateUsd(IReadOnlyList<TitleSource> batch)
+    {
+        var chars = batch.Sum(b => b.Text.Length + b.Context.Length + 6) + 900;
+        long input = chars / 3, output = chars * 2 / 3 + batch.Count * 6;
+        return budget.Cost(input, output);
+    }
+
+    /// <summary>Ответ модели «N. перевод» → номер → перевод.</summary>
+    public static Dictionary<int, string> Parse(string reply)
+    {
+        var result = new Dictionary<int, string>();
+        foreach (var raw in reply.Split('\n'))
+        {
+            var m = LineRegex().Match(raw.Trim());
+            if (m.Success && int.TryParse(m.Groups[1].Value, CultureInfo.InvariantCulture, out var n) && !result.ContainsKey(n))
+                result[n] = m.Groups[2].Value.Trim().Trim('"', '«', '»', '„', '“');
+        }
+        return result;
+    }
+
+    /// <summary>
+    /// Проверка перевода программой; null — годится, иначе причина. Не пустой; не длиннее втрое (+40 знаков); для языков
+    /// не на латинице — без латинских слов из 3+ букв, которых нет в немецком заголовке (проба: «right-жалобы» у Sonnet).
+    /// </summary>
+    public static string? Check(string source, string translation, Language target)
+    {
+        if (string.IsNullOrWhiteSpace(translation)) return "пусто";
+        if (translation.Length > source.Length * 3 + 40) return "слишком длинно";
+        if (translation.Contains('|')) return "служебный знак";
+        if (target.Code is "ru" or "uk")
+        {
+            foreach (Match w in LatinWordRegex().Matches(translation))
+                if (!source.Contains(w.Value, StringComparison.OrdinalIgnoreCase)) return $"латинское слово «{w.Value}»";
+            if (!CyrillicRegex().IsMatch(translation)) return "нет кириллицы";
+        }
+        return null;
+    }
+
+    private static string OneLine(string text) => SpacesRegex().Replace(text, " ").Trim();
+
+    [GeneratedRegex(@"^(\d+)[.)]\s*(.+)$")]
+    private static partial Regex LineRegex();
+
+    [GeneratedRegex(@"[A-Za-zÄÖÜäöüß]{3,}")]
+    private static partial Regex LatinWordRegex();
+
+    [GeneratedRegex(@"\p{IsCyrillic}")]
+    private static partial Regex CyrillicRegex();
+
+    [GeneratedRegex(@"\s+")]
+    private static partial Regex SpacesRegex();
+}
+
+/// <summary>Итог прогона: переводы, не прошедшие проверку, остановка по пределу стоимости, ошибка API.</summary>
+public sealed record TranslationRun(IReadOnlyDictionary<string, string> Translations, IReadOnlyList<string> Failed,
+    bool StoppedByBudget, string? Error);

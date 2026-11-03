@@ -56,7 +56,7 @@ public class SearchQualityTests(ITestOutputHelper output)
             .ToList();
     }
 
-    private static (GesetzPortalDbContext Db, LawSearch Search) CreateSearch()
+    private static (GesetzPortalDbContext Db, LawSearch Search) CreateSearch(bool rewrite = false)
     {
         var connection = Environment.GetEnvironmentVariable("GESETZPORTAL_DB")
             ?? "Host=localhost;Port=5432;Database=gesetzportal;Username=gesetzportal;Password=dev_password_change_me";
@@ -73,7 +73,12 @@ public class SearchQualityTests(ITestOutputHelper output)
             MainLawsBlock = Enum.TryParse<MainLawsBlock>(Environment.GetEnvironmentVariable("GESETZPORTAL_MAIN_BLOCK"), true, out var b)
                 ? b : new SearchOptions().MainLawsBlock,
         };
-        return (db, new LawSearch(db, client, options, searchOptions, new SynonymDictionary(), NullLogger<LawSearch>.Instance));
+        // Переписывание вопроса (S8) — как на сайте в разработке: gemma4:12b локально
+        var rewriter = rewrite
+            ? new GesetzPortal.Ai.Search.QueryRewriter(new GesetzPortal.Ai.Search.QueryRewriteOptions { Provider = "Ollama", Model = "gemma4:12b" },
+                NullLogger<GesetzPortal.Ai.Search.QueryRewriter>.Instance)
+            : null;
+        return (db, new LawSearch(db, client, options, searchOptions, new SynonymDictionary(), NullLogger<LawSearch>.Instance, rewriter));
     }
 
     /// <summary>GESETZPORTAL_SEARCH_LIMIT — сколько результатов просить у поиска (страница сайта — 20); по умолчанию 5.</summary>
@@ -164,38 +169,72 @@ public class SearchQualityTests(ITestOutputHelper output)
     }
 
     /// <summary>
-    /// Порог «подходящих норм» (S13, решение владельца 03.11.2026): все 20 тестовых вопросов владельца и короткие правовые
-    /// запросы — с подходящими нормами; бессмыслица и вопросы не о праве — без них. Поиск — как на странице сайта
-    /// (все законы, 20 результатов; переписывание вопроса не влияет: расстояние считается до исходного вопроса).
+    /// Порог «подходящих норм» (S13, решения владельца 03.11.2026): все правовые вопросы — с подходящими нормами
+    /// (20 вопросов владельца, короткие запросы, 20 вопросов с ошибками и опечатками, 30 + 10 вопросов проверки поиска,
+    /// вопросы с плиток тем — они же примеры на главной — на всех 12 языках); бессмыслица — без них. Ошибка «правовой
+    /// вопрос не прошёл» хуже, чем «посторонний прошёл» (на посторонний консультация честно откажет), поэтому вопросы
+    /// не о праве только печатаются и считаются, а не проверяются. Поиск — как на сайте (все законы, 20 результатов).
     /// </summary>
     [SearchQualityFact]
     public async Task Relevance_threshold_separates_legal_questions_from_unrelated()
     {
-        var (db, search) = CreateSearch();
+        var (db, search) = CreateSearch(rewrite: true);
         await using var _ = db;
         var threshold = new SearchOptions().MaxRelevantDistance;
+        var rewrittenThreshold = new SearchOptions().MaxRelevantRewrittenDistance;
         var path = Path.Combine(AppContext.BaseDirectory, "Search", "relevance-questions.json");
         using var doc = JsonDocument.Parse(await File.ReadAllTextAsync(path));
 
         // Плюс 30 + 10 вопросов проверки поиска — тоже правовые
         var items = doc.RootElement.GetProperty("legal").EnumerateArray()
-            .Select(e => (Id: e.GetProperty("id").GetString()!, Text: e.GetProperty("text").GetString()!, MustPass: true))
-            .Concat(LoadQuestions().Concat(LoadQuestions("outside-core-questions.json")).Select(q => (Id: q.Id, Text: q.Question_, MustPass: true)))
+            .Select(e => (Id: e.GetProperty("id").GetString()!, Text: e.GetProperty("text").GetString()!, Legal: true))
+            .Concat(LoadQuestions().Concat(LoadQuestions("outside-core-questions.json")).Select(q => (Id: q.Id, Text: q.Question_, Legal: true)))
+            .Concat(TopicQuestions().Select(q => (q.Id, q.Text, Legal: true)))
             .Concat(doc.RootElement.GetProperty("unrelated").EnumerateArray()
-                .Select(e => (Id: e.GetProperty("id").GetString()!, Text: e.GetProperty("text").GetString()!, MustPass: false)));
+                .Select(e => (Id: e.GetProperty("id").GetString()!, Text: e.GetProperty("text").GetString()!, Legal: false)))
+            .ToList();
 
         var failures = new List<string>();
-        foreach (var (id, text, mustPass) in items)
+        var unrelatedPassed = new List<string>();
+        var minSlack = double.MaxValue;
+        foreach (var (id, text, legal) in items)
         {
+            var result = await search.SearchAsync(text, 20, CancellationToken.None, SearchSources.All, SearchScope.AllLaws);
+            var relevant = result.HasRelevantHits(threshold, rewrittenThreshold);
+            var byRule = result.Hits.Any(h => h.ByCitation) || result.Terms.Count > 0;
+            output.WriteLine(FormattableString.Invariant(
+                $"{id,-16} {(relevant ? "есть" : "нет "),-5} пять ближайших {result.MeaningCloseness:F3} переписанный {result.RewrittenCloseness:F3}{(result.RewriterSaysNotLegal ? " «не о праве»" : "")} ссылка {result.Hits.Any(h => h.ByCitation)} словарь {result.Terms.Count}"));
+            if (legal && !relevant) failures.Add(id);
+            if (!legal && relevant) unrelatedPassed.Add(id);
+            // Бессмыслица (junk-*) не проходит никогда
+            if (!legal && relevant && id.StartsWith("junk-")) failures.Add(id);
+            if (result.MeaningCloseness is { } c && !byRule)
             {
-                var result = await search.SearchAsync(text, 20, CancellationToken.None, SearchSources.All, SearchScope.AllLaws);
-                var relevant = result.HasRelevantHits(threshold);
-                output.WriteLine(FormattableString.Invariant(
-                    $"{id,-9} {(relevant ? "есть" : "нет "),-5} пять ближайших {result.MeaningCloseness:F3} ссылка {result.Hits.Any(h => h.ByCitation)} словарь {result.Terms.Count}"));
-                if (relevant != mustPass) failures.Add(id);
+                // Запас правового вопроса — по лучшему из двух признаков: насколько он ниже своего порога
+                var slack = Math.Max(threshold - c, result.RewrittenCloseness is { } r ? rewrittenThreshold - r : double.MinValue);
+                if (legal) minSlack = Math.Min(minSlack, slack);
             }
         }
+        output.WriteLine(FormattableString.Invariant(
+            $"Вопросов: {items.Count(i => i.Legal)} правовых, {items.Count(i => !i.Legal)} посторонних. Пороги {threshold:F2} / {rewrittenThreshold:F2}; наименьший запас правового вопроса {minSlack:F3}; посторонних прошло: {unrelatedPassed.Count} ({string.Join(", ", unrelatedPassed)})"));
         Assert.True(failures.Count == 0, $"Порог {threshold}: не так у {string.Join(", ", failures)}");
+    }
+
+    /// <summary>Вопросы с плиток тем (Topic_*_Q1–3; на главной — те же как примеры) на всех 12 языках, из файлов интерфейса.</summary>
+    private static IEnumerable<(string Id, string Text)> TopicQuestions()
+    {
+        foreach (var file in Directory.GetFiles(Path.Combine(AppContext.BaseDirectory, "WebResources"), "SharedResource*.resx"))
+        {
+            var lang = Path.GetFileNameWithoutExtension(file).Split('.').Skip(1).FirstOrDefault() ?? "de";
+            var xml = System.Xml.Linq.XDocument.Load(file);
+            foreach (var data in xml.Root!.Elements("data"))
+            {
+                var name = (string?)data.Attribute("name") ?? "";
+                if (!System.Text.RegularExpressions.Regex.IsMatch(name, @"^Topic_\w+_Q\d$")) continue;
+                var value = (string?)data.Element("value");
+                if (!string.IsNullOrWhiteSpace(value)) yield return ($"{lang}-{name[6..]}", value);
+            }
+        }
     }
 
 

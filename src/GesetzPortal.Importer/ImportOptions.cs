@@ -39,6 +39,12 @@ public sealed class ImportOptions
     /// </summary>
     public bool GlossaryOnly { get; set; }
 
+    /// <summary>
+    /// Только перевести заголовки, которых ещё нет (Q22; настройки — секция "TitleTranslation"), законы не загружать:
+    /// dotnet run --project src\GesetzPortal.Importer -- --Import:TranslateOnly=true --Import:ExitAfterRun=true
+    /// </summary>
+    public bool TranslateOnly { get; set; }
+
     /// <summary>Время ежедневного обновления по Берлину.</summary>
     public TimeSpan DailyAt { get; set; } = new(4, 0, 0);
 

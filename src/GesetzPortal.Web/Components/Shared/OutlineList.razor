@@ -19,7 +19,13 @@
                     }
                     else if (item.Title is not null)
                     {
-                        <span class="outline__title">@item.Title</span>
+                        <span class="outline__title">
+                            @item.Title
+                            @if (Translations?.GetValueOrDefault(item.Title) is { } translated)
+                            {
+                                <span class="title-translation" lang="@Lang" title="@T["TitleMachineTranslated"]">@translated</span>
+                            }
+                        </span>
                     }
                 </a>
             </li>
@@ -33,7 +39,7 @@
                         <span class="outline__node-title">@item.Title</span>
                         <span class="count">@item.NormCount</span>
                     </summary>
-                    <OutlineList Items="item.Children" Lang="@Lang" Slug="@Slug" Depth="Depth + 1" Collapse="Collapse" />
+                    <OutlineList Items="item.Children" Lang="@Lang" Slug="@Slug" Depth="Depth + 1" Collapse="Collapse" Translations="Translations" />
                 </details>
             </li>
         }
@@ -44,7 +50,7 @@
                     <span class="outline__node-desig">@item.Designation</span>
                     <span class="outline__node-title">@item.Title</span>
                 </div>
-                <OutlineList Items="item.Children" Lang="@Lang" Slug="@Slug" Depth="Depth + 1" Collapse="Collapse" />
+                <OutlineList Items="item.Children" Lang="@Lang" Slug="@Slug" Depth="Depth + 1" Collapse="Collapse" Translations="Translations" />
             </li>
         }
     }
@@ -57,4 +63,7 @@
     [Parameter, EditorRequired] public string Slug { get; set; } = "";
     [Parameter] public int Depth { get; set; }
     [Parameter] public bool Collapse { get; set; }
+
+    /// <summary>Переводы заголовков норм (Q22): немецкий заголовок → перевод; null — без переводов.</summary>
+    [Parameter] public IReadOnlyDictionary<string, string>? Translations { get; set; }
 }

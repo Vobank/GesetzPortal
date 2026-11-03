@@ -1,5 +1,6 @@
 @page "/{Lang}/gesetze/{Slug}/{Segment}"
 @inject LawReader Reader
+@inject TitleTranslations Titles
 @inject NavigationManager Nav
 @inject IStringLocalizer<SharedResource> T
 
@@ -40,6 +41,11 @@
                         <span class="norm__title">@title</span>
                     }
                 </h1>
+                @if (norm.Title is { } t2 && _titles.TryGetValue(t2, out var translated))
+                {
+                    @* Перевод заголовка на язык интерфейса (Q22); текст нормы не переводится *@
+                    <p class="title-translation title-translation--head" lang="@Lang">@translated <span class="machine-mark">· @T["TitleMachineTranslated"]</span></p>
+                }
                 @Neighbours(norm, "neighbours")
                 @* По состоянию на: отметка «Stand» с gesetze-im-internet.de и дата нашей последней сверки.
                    Дату начала редакции не показываем — это не дата вступления в силу (known-issues). *@
@@ -134,11 +140,15 @@
 
     private NormPage? _page;
 
+    /// <summary>Перевод заголовка нормы (Q22).</summary>
+    private IReadOnlyDictionary<string, string> _titles = new Dictionary<string, string>();
+
     protected override async Task OnInitializedAsync()
     {
         if (!SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
         _page = await Reader.GetNormAsync(Slug, Segment, CancellationToken.None);
-        if (_page is null) Nav.NotFound();
+        if (_page is null) { Nav.NotFound(); return; }
+        _titles = await Titles.GetAsync(Lang, [_page.Title], CancellationToken.None);
     }
 
     /// <summary>Оглавление закона на месте этой нормы (#p-573): человек возвращается туда, откуда пришёл.</summary>

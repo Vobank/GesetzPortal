@@ -62,22 +62,30 @@ public enum SearchScope
 /// поиск нашёл сам: они в <paramref name="Hits"/> без пометки <see cref="SearchHit.BySynonym"/>.</param>
 /// <param name="MeaningCloseness">Среднее расстояние по смыслу пяти ближайших норм до исходного вопроса (S13) — до переписывания,
 /// словаря и перестановок; null — поиск по смыслу не работал.</param>
+/// <param name="RewrittenCloseness">То же для переписанного вопроса (S8, немецкие юридические термины); null — вопрос
+/// не переписывался.</param>
 public sealed record SearchResult(string Query, IReadOnlyList<SearchHit> Hits, bool MeaningUsed,
     IReadOnlyList<SynonymMatch>? Synonyms = null, string? Rewritten = null, IReadOnlyList<int>? DictionaryNormIds = null,
-    double? MeaningCloseness = null)
+    double? MeaningCloseness = null, double? RewrittenCloseness = null, bool RewriterSaysNotLegal = false)
 {
     public IReadOnlyList<SynonymMatch> Terms => Synonyms ?? [];
 
     /// <summary>
-    /// Есть ли среди найденного подходящие нормы (S13): прямая ссылка в запросе («§ 573 BGB»), слово из словаря синонимов
-    /// или пять ближайших по смыслу норм в среднем не дальше <paramref name="maxDistance"/>. Поиск по смыслу не работал —
-    /// считаем, что есть: без расстояний судить не по чему.
+    /// Есть ли среди найденного подходящие нормы (S13): прямая ссылка в запросе («§ 573 BGB»), слово из словаря синонимов,
+    /// пять ближайших по смыслу норм в среднем не дальше <paramref name="maxDistance"/> от исходного вопроса или не дальше
+    /// <paramref name="maxRewrittenDistance"/> от переписанного (немецкие юридические термины, S8; ответ модели «keine
+    /// rechtliche Fragestellung» не засчитывается). Поиск по смыслу не работал — считаем, что есть: судить не по чему.
     /// </summary>
-    /// <remarks>Среднее пяти, а не одна лучшая норма: на 20 вопросах владельца и 20 посторонних запросах лучшая норма у тех
-    /// и других доходит до 0,484 (не разделить), среднее пяти — до 0,498 у вопросов и от 0,503 у посторонних.</remarks>
-    public bool HasRelevantHits(double maxDistance) =>
-        Hits.Count > 0 && (!MeaningUsed || Hits.Any(h => h.ByCitation) || Terms.Count > 0
-            || MeaningCloseness is not { } closeness || closeness <= maxDistance);
+    /// <remarks>Второй признак нужен для языков, которые модель векторов хуже связывает с немецким текстом (испанский,
+    /// португальский, румынский, турецкий): их вопросы с плиток тем по исходному тексту далеки (до 0,548), по переписанному
+    /// — близки. Подбор — docs/decisions.md, S13.</remarks>
+    public bool HasRelevantHits(double maxDistance, double maxRewrittenDistance)
+    {
+        if (Hits.Count == 0) return false;
+        if (Hits.Any(h => h.ByCitation) || Terms.Count > 0) return true;
+        if (!MeaningUsed || MeaningCloseness is not { } closeness) return true;
+        return closeness <= maxDistance || RewrittenCloseness is { } rewritten && rewritten <= maxRewrittenDistance;
+    }
 
     /// <summary>
     /// Нормы для консультации: первые <paramref name="count"/> найденных поиском и сверх них до
@@ -112,7 +120,7 @@ public sealed record SearchResult(string Query, IReadOnlyList<SearchHit> Hits, b
 /// Если подключено переписывание вопроса (S8, <see cref="IQueryRewriter"/>), поиск идёт и по исходному,
 /// и по переписанному запросу; два списка норм объединяются тем же RRF.
 /// </summary>
-public sealed class LawSearch(
+public sealed partial class LawSearch(
     GesetzPortalDbContext db,
     IEmbeddingClient embeddings,
     EmbeddingOptions options,
@@ -158,7 +166,12 @@ public sealed class LawSearch(
             ? await rewriter.RewriteAsync(query, ct)
             : null);
         if (rewritten is not null && string.Equals(rewritten, query, StringComparison.OrdinalIgnoreCase)) rewritten = null;
-        var ranking = rewritten is null ? main : Merge(main, await RankAsync(rewritten, sources, scope, ct));
+        // Модель переписывания сама говорит, что вопрос не о праве («keine rechtliche Fragestellung») — по этим словам
+        // не ищем и для порога «подходящих норм» (S13) их не учитываем
+        var notLegal = rewritten is not null && NotLegalRegex().IsMatch(rewritten);
+        if (notLegal) rewritten = null;
+        var rewrittenRanking = rewritten is null ? null : await RankAsync(rewritten, sources, scope, ct);
+        var ranking = rewrittenRanking is null ? main : Merge(main, rewrittenRanking);
         if (scope == SearchScope.AllLaws && searchOptions.LawImportanceWeight > 0)
             ranking = await WeighByLawImportanceAsync(ranking, ct);
 
@@ -178,7 +191,8 @@ public sealed class LawSearch(
         foreach (var id in synonymIds) top.Add((id, new Candidate { BySynonym = true }));
 
         var hits = await BuildHitsAsync(top, ranking.Subsections, ct);
-        return new SearchResult(query, hits, ranking.MeaningUsed, matches, rewritten, dictionaryIds, Closeness(main));
+        return new SearchResult(query, hits, ranking.MeaningUsed, matches, rewritten, dictionaryIds, Closeness(main),
+            rewrittenRanking is null ? null : Closeness(rewrittenRanking), notLegal);
     }
 
     /// <summary>Среднее расстояние пяти ближайших по смыслу норм до запроса (S13); null — по смыслу ничего не нашлось.</summary>
@@ -187,6 +201,10 @@ public sealed class LawSearch(
         var nearest = ranking.Ordered.Where(x => x.Candidate.ByMeaning).Select(x => x.Candidate.Distance).Order().Take(5).ToList();
         return nearest.Count == 0 ? null : nearest.Average();
     }
+
+    /// <summary>Ответ модели переписывания «вопрос не о праве»: «keine rechtliche Fragestellung», «keine Rechtsfrage».</summary>
+    [System.Text.RegularExpressions.GeneratedRegex(@"\bkeine?\s+(?:rechtlichen?|juristischen?)\s+(?:frage|fragestellung)|\bkeine\s+rechtsfrage", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
+    private static partial System.Text.RegularExpressions.Regex NotLegalRegex();
 
     /// <summary>Переписывать ли запрос: не прямая ссылка на норму и не одно слово.</summary>
     public static bool ShouldRewrite(string query)

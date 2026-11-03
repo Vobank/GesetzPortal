@@ -20,7 +20,7 @@ public static class LawCatalog
         "aufenthg_2004", // Aufenthaltsgesetz
         "asylvfg_1992",  // Asylgesetz
         "stag",          // Staatsangehörigkeitsgesetz
-        "sgb_2",         // SGB II — Bürgergeld
+        "sgb_2",         // SGB II — Grundsicherungsgeld (до 01.07.2026 — Bürgergeld)
         "sgb_12",        // SGB XII — Sozialhilfe
         "kschg",         // Kündigungsschutzgesetz
         "burlg",         // Bundesurlaubsgesetz

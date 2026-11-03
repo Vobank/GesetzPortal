@@ -14,8 +14,10 @@
 - Ссылки вида «§ 573 BGB» на сайте станут ссылками на нормы (как в остальном тексте сайта).
 
 Замечания, найденные при сверке (подробно — в конце):
-1. В действующей редакции SGB II пособие называется **Grundsicherungsgeld** (§ 19 SGB II), а не Bürgergeld. На сайте
-   «Bürgergeld» стоит в вопросе плитки, в названии закона (LawName_sgb_ii) и в блоке помощи.
+1. В действующей редакции SGB II пособие называется **Grundsicherungsgeld** (§ 19 SGB II), а не Bürgergeld.
+   **Решение владельца 03.11.2026:** в текстах сайта — Grundsicherungsgeld (13. SGB II-ÄndG, с 01.07.2026); в текстах тем и
+   примерах — «Grundsicherungsgeld (до июля 2026 — Bürgergeld)»; «Bürgergeld» и «Hartz IV» остаются синонимами в поиске.
+   Сделано: вопрос плитки, название SGB II, блок помощи (12 языков).
 2. § 1 Abs. 2 MiLoG в базе называет 12 евро «ab dem 1. Oktober 2022» — действующую сумму устанавливает постановление
    (тот же абзац, Satz 2). Цифру в тексты темы не ставлю.
 
@@ -114,13 +116,13 @@ Wochen Beschäftigung) · § 8 TzBfG (Verringerung der Arbeitszeit) · § 11 Arb
 ## 3. Jobcenter и пособия · Jobcenter und Sozialleistungen
 
 **Типичные вопросы**
-- ru: Кто может получать Bürgergeld? · Оплатит ли Jobcenter мою квартиру? · Jobcenter урезал пособие — можно обжаловать?
-- de: Wer bekommt Bürgergeld? · Zahlt das Jobcenter meine Miete? · Das Jobcenter hat mein Geld gekürzt – kann ich mich wehren?
-- **Предложение:** в действующей редакции пособие называется Grundsicherungsgeld (§ 19 SGB II) — заменить вопрос 1 на
-  «Кто может получать пособие от Jobcenter (Grundsicherungsgeld)?» / «Wer bekommt Grundsicherungsgeld vom Jobcenter?».
+- ru: Кто может получать Grundsicherungsgeld (до июля 2026 — Bürgergeld)? · Оплатит ли Jobcenter мою квартиру? ·
+  Jobcenter урезал пособие — можно обжаловать?
+- de: Wer bekommt Grundsicherungsgeld (bis Juli 2026: Bürgergeld)? · Zahlt das Jobcenter meine Miete? · Das Jobcenter
+  hat mein Geld gekürzt – kann ich mich wehren?
 
 **Вступление (ru)**
-Пособие от Jobcenter (Grundsicherungsgeld) получают трудоспособные люди от 15 лет до пенсионного возраста, которые
+Пособие от Jobcenter — Grundsicherungsgeld (до июля 2026 — Bürgergeld) — получают трудоспособные люди от 15 лет до пенсионного возраста, которые
 нуждаются в помощи и обычно живут в Германии; для некоторых иностранцев есть исключения (§ 7 Abs. 1 SGB II). Пособие
 включает обычную потребность, надбавки и расходы на жильё и отопление (§ 19 Abs. 1 SGB II). Жильё оплачивается в
 фактическом размере, если оно соразмерно; первый год — в фактическом размере в любом случае (§ 22 Abs. 1 SGB II). До
@@ -129,7 +131,7 @@ Wochen Beschäftigung) · § 8 TzBfG (Verringerung der Arbeitszeit) · § 11 Arb
 Abs. 1 SGB II); возражение (Widerspruch) против решения — **в течение месяца** (§ 84 Abs. 1 SGG).
 
 **Einleitung (de)**
-Grundsicherungsgeld vom Jobcenter erhalten erwerbsfähige, hilfebedürftige Menschen zwischen 15 Jahren und der
+Grundsicherungsgeld (bis Juli 2026: Bürgergeld) vom Jobcenter erhalten erwerbsfähige, hilfebedürftige Menschen zwischen 15 Jahren und der
 Altersgrenze mit gewöhnlichem Aufenthalt in Deutschland; für bestimmte Ausländer gelten Ausnahmen (§ 7 Abs. 1 SGB II).
 Es umfasst Regelbedarf, Mehrbedarfe und den Bedarf für Unterkunft und Heizung (§ 19 Abs. 1 SGB II). Die Wohnkosten
 werden in tatsächlicher Höhe übernommen, soweit angemessen; im ersten Jahr (Karenzzeit) in tatsächlicher Höhe
@@ -379,8 +381,7 @@ des Jahres (§ 149 Abs. 2 AO).
 1. **Bürgergeld → Grundsicherungsgeld.** В действующей редакции (база, 02.11.2026) § 19 SGB II называется
    «Grundsicherungsgeld und Leistungen für Bildung und Teilhabe». На сайте «Bürgergeld» стоит в вопросе плитки
    «Jobcenter» (12 языков), в русском названии закона «Социальный кодекс, книга II — Bürgergeld» и в блоке помощи
-   «По Bürgergeld, пенсиям…». Предлагаю заменить на «Grundsicherungsgeld» (люди ещё долго будут писать «Bürgergeld» —
-   оставить его в словаре синонимов, S7). **Решения не принимал — вопрос владельцу.**
+   «По Bürgergeld, пенсиям…». **Решение владельца 03.11.2026 — заменить; сделано** (см. начало файла).
 2. **Минимальная зарплата:** в § 1 Abs. 2 MiLoG в базе — 12 евро «ab dem 1. Oktober 2022»; действующая сумма задаётся
    постановлением (Mindestlohnanpassungsverordnung). Если указывать сумму на сайте — только по тексту постановления из базы.
 3. **Убежище:** редакция после реформы ЕС; § 4 AsylG в базе нет. Тексты темы — только с юристом.

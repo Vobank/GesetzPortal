@@ -120,7 +120,7 @@
   <data name="Help_General" xml:space="preserve"><value>Osobni pravni savjet daje odvjetnik (Rechtsanwalt). Uz niske prihode možete dobiti pomoć za savjetovanje (Beratungshilfe) – uputnicu izdaje općinski sud (Amtsgericht) prema mjestu stanovanja.</value><comment>не проверено</comment></data>
   <data name="Help_Civil" xml:space="preserve"><value>O najmu savjetuju udruge najmoprimaca (Mieterverein), o ugovorima i kupnji centri za zaštitu potrošača (Verbraucherzentrale).</value><comment>не проверено</comment></data>
   <data name="Help_Labour" xml:space="preserve"><value>Članovi sindikata dobivaju pravni savjet u svom sindikatu, ostali kod odvjetnika specijaliziranog za radno pravo (Fachanwalt für Arbeitsrecht). Tužbe zaprima i ured za zahtjeve radnog suda (Rechtsantragstelle).</value><comment>не проверено</comment></data>
-  <data name="Help_Social" xml:space="preserve"><value>O Bürgergeldu, mirovinama i drugim davanjima savjetuju socijalne udruge (npr. VdK, SoVD), savjetovališta za nezaposlene i odvjetnici za socijalno pravo. Rok za prigovor (Widerspruch) je kratak.</value><comment>не проверено</comment></data>
+  <data name="Help_Social" xml:space="preserve"><value>O Grundsicherungsgeldu (do srpnja 2026.: Bürgergeld), mirovinama i drugim davanjima savjetuju socijalne udruge (npr. VdK, SoVD), savjetovališta za nezaposlene i odvjetnici za socijalno pravo. Rok za prigovor (Widerspruch) je kratak.</value><comment>не проверено</comment></data>
   <data name="Help_Migration" xml:space="preserve"><value>Besplatno savjetuju savjetovalište za odrasle migrante (MBE), službe za mlade migrante (Jugendmigrationsdienste) i savjetovališta za izbjeglice.</value><comment>не проверено</comment></data>
   <data name="Help_Tax" xml:space="preserve"><value>Pri poreznoj prijavi pomažu udruge za pomoć pri porezu na plaću (Lohnsteuerhilfeverein, za zaposlenike) i porezni savjetnici.</value><comment>не проверено</comment></data>
   <data name="Help_Criminal" xml:space="preserve"><value>Okrivljeni bi se trebao obratiti branitelju; u nekim slučajevima sud sam imenuje branitelja (Pflichtverteidigung). Žrtvama kaznenih djela pomažu službe za podršku žrtvama.</value><comment>не проверено</comment></data>
@@ -152,7 +152,7 @@
   <data name="Topic_Work_Q2" xml:space="preserve"><value>Koliko dana godišnjeg odmora imam?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q3" xml:space="preserve"><value>Mogu li prijeći s nepunog na puno radno vrijeme?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter i naknade</value><comment>не проверено</comment></data>
-  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Tko može dobiti Bürgergeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Tko može dobiti Grundsicherungsgeld (do srpnja 2026.: Bürgergeld)?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Plaća li Jobcenter moj najam?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Jobcenter mi je smanjio naknadu – mogu li se žaliti?</value><comment>не проверено</comment></data>
   <data name="Topic_Residence_Title" xml:space="preserve"><value>Boravak i državljanstvo</value><comment>не проверено</comment></data>
@@ -178,7 +178,7 @@
   <data name="LawName_bgb" xml:space="preserve"><value>Građanski zakonik</value><comment>не проверено</comment></data>
   <data name="LawName_stgb" xml:space="preserve"><value>Kazneni zakon</value><comment>не проверено</comment></data>
   <data name="LawName_gg" xml:space="preserve"><value>Temeljni zakon (ustav)</value><comment>не проверено</comment></data>
-  <data name="LawName_sgb_ii" xml:space="preserve"><value>Socijalni zakonik, knjiga II – Bürgergeld</value><comment>не проверено</comment></data>
+  <data name="LawName_sgb_ii" xml:space="preserve"><value>Socijalni zakonik, knjiga II – Grundsicherungsgeld</value><comment>не проверено</comment></data>
   <data name="LawName_aufenthg" xml:space="preserve"><value>Zakon o boravku</value><comment>не проверено</comment></data>
   <data name="LawName_kschg" xml:space="preserve"><value>Zakon o zaštiti od otkaza</value><comment>не проверено</comment></data>
   <data name="LawName_zpo" xml:space="preserve"><value>Zakon o parničnom postupku</value><comment>не проверено</comment></data>
@@ -207,4 +207,6 @@
   <data name="Neighbours" xml:space="preserve"><value>Susjedni propisi</value><comment>не проверено</comment></data>
   <data name="NewTabHint" xml:space="preserve"><value>otvara se u novoj kartici</value><comment>не проверено</comment></data>
   <data name="AnswerNormText" xml:space="preserve"><value>Tekst propisa</value><comment>не проверено</comment></data>
+  <data name="TitleMachineTranslated" xml:space="preserve"><value>automatski prijevod</value><comment>не проверено</comment></data>
+  <data name="TitlesMachineNote" xml:space="preserve"><value>Prijevodi naslova su automatski i nisu provjereni. Pravnu snagu ima njemački tekst.</value><comment>не проверено</comment></data>
 </root>

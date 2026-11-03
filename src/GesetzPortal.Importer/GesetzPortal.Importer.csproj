@@ -18,5 +18,7 @@
   <ItemGroup>
     <ProjectReference Include="..\GesetzPortal.Core\GesetzPortal.Core.csproj" />
     <ProjectReference Include="..\GesetzPortal.Infrastructure\GesetzPortal.Infrastructure.csproj" />
+    <!-- Перевод заголовков (Q22): модель из проекта Ai -->
+    <ProjectReference Include="..\GesetzPortal.Ai\GesetzPortal.Ai.csproj" />
   </ItemGroup>
 </Project>

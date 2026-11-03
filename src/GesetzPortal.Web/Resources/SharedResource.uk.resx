@@ -120,7 +120,7 @@
   <data name="Help_General" xml:space="preserve"><value>Особисту юридичну консультацію надає адвокат (Rechtsanwalt). За низького доходу можна отримати допомогу на консультацію (Beratungshilfe) — направлення видає дільничний суд (Amtsgericht) за місцем проживання.</value><comment>не проверено</comment></data>
   <data name="Help_Civil" xml:space="preserve"><value>З питань оренди консультують спілки орендарів (Mieterverein), з договорів і покупок — центри захисту прав споживачів (Verbraucherzentrale).</value><comment>не проверено</comment></data>
   <data name="Help_Labour" xml:space="preserve"><value>Члени профспілки отримують юридичну консультацію у своїй профспілці, інші — в адвоката з трудового права (Fachanwalt für Arbeitsrecht). Позов можна подати й через приймальню трудового суду (Rechtsantragstelle).</value><comment>не проверено</comment></data>
-  <data name="Help_Social" xml:space="preserve"><value>Щодо Bürgergeld, пенсій та інших виплат консультують соціальні спілки (наприклад, VdK, SoVD), консультації для безробітних і адвокати із соціального права. Строк для заперечення (Widerspruch) короткий.</value><comment>не проверено</comment></data>
+  <data name="Help_Social" xml:space="preserve"><value>Щодо Grundsicherungsgeld (до липня 2026 — Bürgergeld), пенсій та інших виплат консультують соціальні спілки (наприклад, VdK, SoVD), консультації для безробітних і адвокати із соціального права. Строк для заперечення (Widerspruch) короткий.</value><comment>не проверено</comment></data>
   <data name="Help_Migration" xml:space="preserve"><value>Безкоштовно консультують міграційна служба для дорослих (MBE), молодіжні міграційні служби (Jugendmigrationsdienste) та консультації для біженців.</value><comment>не проверено</comment></data>
   <data name="Help_Tax" xml:space="preserve"><value>З податковою декларацією допомагають об’єднання допомоги з податку на заробітну плату (Lohnsteuerhilfeverein, для працівників) і податкові консультанти.</value><comment>не проверено</comment></data>
   <data name="Help_Criminal" xml:space="preserve"><value>Обвинуваченому варто звернутися до захисника; у деяких випадках суд призначає захисника сам (Pflichtverteidigung). Жертвам злочинів допомагають служби підтримки потерпілих.</value><comment>не проверено</comment></data>
@@ -152,7 +152,7 @@
   <data name="Topic_Work_Q2" xml:space="preserve"><value>Скільки днів відпустки мені належить?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q3" xml:space="preserve"><value>Чи можна перейти з неповного дня на повний?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter і виплати</value><comment>не проверено</comment></data>
-  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Хто може отримувати Bürgergeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Хто може отримувати Grundsicherungsgeld (до липня 2026 — Bürgergeld)?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Чи оплатить Jobcenter мою квартиру?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Jobcenter урізав виплату — чи можна оскаржити?</value><comment>не проверено</comment></data>
   <data name="Topic_Residence_Title" xml:space="preserve"><value>Посвідка на проживання та громадянство</value><comment>не проверено</comment></data>
@@ -178,7 +178,7 @@
   <data name="LawName_bgb" xml:space="preserve"><value>Цивільний кодекс</value><comment>не проверено</comment></data>
   <data name="LawName_stgb" xml:space="preserve"><value>Кримінальний кодекс</value><comment>не проверено</comment></data>
   <data name="LawName_gg" xml:space="preserve"><value>Основний закон (конституція)</value><comment>не проверено</comment></data>
-  <data name="LawName_sgb_ii" xml:space="preserve"><value>Соціальний кодекс, книга II — Bürgergeld</value><comment>не проверено</comment></data>
+  <data name="LawName_sgb_ii" xml:space="preserve"><value>Соціальний кодекс, книга II — Grundsicherungsgeld</value><comment>не проверено</comment></data>
   <data name="LawName_aufenthg" xml:space="preserve"><value>Закон про перебування іноземців</value><comment>не проверено</comment></data>
   <data name="LawName_kschg" xml:space="preserve"><value>Закон про захист від звільнення</value><comment>не проверено</comment></data>
   <data name="LawName_zpo" xml:space="preserve"><value>Цивільний процесуальний кодекс</value><comment>не проверено</comment></data>
@@ -207,4 +207,6 @@
   <data name="Neighbours" xml:space="preserve"><value>Сусідні норми</value><comment>не проверено</comment></data>
   <data name="NewTabHint" xml:space="preserve"><value>відкриється в новій вкладці</value><comment>не проверено</comment></data>
   <data name="AnswerNormText" xml:space="preserve"><value>Текст норми</value><comment>не проверено</comment></data>
+  <data name="TitleMachineTranslated" xml:space="preserve"><value>переклад автоматичний</value><comment>не проверено</comment></data>
+  <data name="TitlesMachineNote" xml:space="preserve"><value>Переклади заголовків — автоматичні, не перевірені. Юридичну силу має німецький текст.</value><comment>не проверено</comment></data>
 </root>

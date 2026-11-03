@@ -78,7 +78,7 @@ tools/GesetzPortal.Eval          проба консультации: prepare / 
 src/GesetzPortal.Importer        фоновый сервис импорта (ImportWorker, ImportOptions)
 tests/GesetzPortal.Tests         Core/, Gii/ (синтетический GiiSample.cs и настоящие фрагменты Gii/Real/*.xml), Reading/
 ```
-Ссылки: Infrastructure→Core; Ai→Core,Infrastructure; Importer→Core,Infrastructure;
+Ссылки: Infrastructure→Core; Ai→Core,Infrastructure; Importer→Core,Infrastructure,Ai (перевод заголовков, T1);
 Web→Core,Infrastructure,Ai; Tests→Core,Infrastructure,Ai,Web.
 
 ## Команды (PowerShell, из корня репозитория)

@@ -118,7 +118,7 @@
   <data name="Help_General" xml:space="preserve"><value>Persönliche Rechtsberatung erhalten Sie bei einer Rechtsanwältin oder einem Rechtsanwalt. Bei geringem Einkommen gibt es Beratungshilfe – den Beratungsschein stellt das Amtsgericht Ihres Wohnorts aus.</value></data>
   <data name="Help_Civil" xml:space="preserve"><value>Bei Fragen zur Miete beraten Mietervereine, bei Verträgen und Einkäufen die Verbraucherzentralen.</value></data>
   <data name="Help_Labour" xml:space="preserve"><value>Gewerkschaftsmitglieder erhalten Rechtsberatung bei ihrer Gewerkschaft, sonst bei einer Fachanwältin oder einem Fachanwalt für Arbeitsrecht. Klagen nimmt auch die Rechtsantragstelle des Arbeitsgerichts auf.</value></data>
-  <data name="Help_Social" xml:space="preserve"><value>Zu Bürgergeld, Rente und anderen Sozialleistungen beraten Sozialverbände (z. B. VdK, SoVD), Erwerbslosenberatungsstellen und Fachanwälte für Sozialrecht. Die Frist für einen Widerspruch ist kurz.</value></data>
+  <data name="Help_Social" xml:space="preserve"><value>Zu Grundsicherungsgeld (bis Juli 2026: Bürgergeld), Rente und anderen Sozialleistungen beraten Sozialverbände (z. B. VdK, SoVD), Erwerbslosenberatungsstellen und Fachanwälte für Sozialrecht. Die Frist für einen Widerspruch ist kurz.</value></data>
   <data name="Help_Migration" xml:space="preserve"><value>Kostenlos beraten die Migrationsberatung für Erwachsene (MBE), die Jugendmigrationsdienste und Flüchtlingsberatungsstellen.</value></data>
   <data name="Help_Tax" xml:space="preserve"><value>Bei der Steuererklärung helfen Lohnsteuerhilfevereine (für Arbeitnehmerinnen und Arbeitnehmer) sowie Steuerberaterinnen und Steuerberater.</value></data>
   <data name="Help_Criminal" xml:space="preserve"><value>Wer beschuldigt wird, sollte eine Strafverteidigerin oder einen Strafverteidiger einschalten; in bestimmten Fällen bestellt das Gericht eine Pflichtverteidigung. Opfern von Straftaten helfen Opferberatungsstellen.</value></data>
@@ -150,7 +150,7 @@
   <data name="Topic_Work_Q2" xml:space="preserve"><value>Wie viele Urlaubstage stehen mir zu?</value></data>
   <data name="Topic_Work_Q3" xml:space="preserve"><value>Kann ich von Teilzeit in Vollzeit wechseln?</value></data>
   <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter und Sozialleistungen</value></data>
-  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Wer bekommt Bürgergeld?</value></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Wer bekommt Grundsicherungsgeld (bis Juli 2026: Bürgergeld)?</value></data>
   <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Zahlt das Jobcenter meine Miete?</value></data>
   <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Das Jobcenter hat mein Geld gekürzt – kann ich mich wehren?</value></data>
   <data name="Topic_Residence_Title" xml:space="preserve"><value>Aufenthalt und Einbürgerung</value></data>
@@ -205,4 +205,6 @@
   <data name="Neighbours" xml:space="preserve"><value>Benachbarte Vorschriften</value></data>
   <data name="NewTabHint" xml:space="preserve"><value>öffnet in neuem Tab</value></data>
   <data name="AnswerNormText" xml:space="preserve"><value>Wortlaut</value></data>
+  <data name="TitleMachineTranslated" xml:space="preserve"><value>automatische Übersetzung</value></data>
+  <data name="TitlesMachineNote" xml:space="preserve"><value>Übersetzungen der Überschriften sind automatisch und nicht geprüft. Maßgeblich ist der deutsche Text.</value></data>
 </root>

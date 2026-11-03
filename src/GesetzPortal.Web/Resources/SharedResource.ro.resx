@@ -120,7 +120,7 @@
   <data name="Help_General" xml:space="preserve"><value>Consultanță juridică personală oferă un avocat (Rechtsanwalt). Cu venituri mici puteți primi ajutor pentru consultanță (Beratungshilfe) – documentul îl eliberează judecătoria (Amtsgericht) de la domiciliu.</value><comment>не проверено</comment></data>
   <data name="Help_Civil" xml:space="preserve"><value>În probleme de chirie consiliază asociațiile chiriașilor (Mieterverein), în privința contractelor și cumpărăturilor – centrele pentru consumatori (Verbraucherzentrale).</value><comment>не проверено</comment></data>
   <data name="Help_Labour" xml:space="preserve"><value>Membrii unui sindicat primesc consultanță juridică la sindicat, ceilalți la un avocat specializat în dreptul muncii (Fachanwalt für Arbeitsrecht). Acțiunile pot fi depuse și la biroul de cereri al instanței de muncă (Rechtsantragstelle).</value><comment>не проверено</comment></data>
-  <data name="Help_Social" xml:space="preserve"><value>Pentru Bürgergeld, pensii și alte prestații consiliază asociațiile sociale (de ex. VdK, SoVD), centrele de consiliere pentru șomeri și avocații de drept social. Termenul pentru contestație (Widerspruch) este scurt.</value><comment>не проверено</comment></data>
+  <data name="Help_Social" xml:space="preserve"><value>Pentru Grundsicherungsgeld (până în iulie 2026: Bürgergeld), pensii și alte prestații consiliază asociațiile sociale (de ex. VdK, SoVD), centrele de consiliere pentru șomeri și avocații de drept social. Termenul pentru contestație (Widerspruch) este scurt.</value><comment>не проверено</comment></data>
   <data name="Help_Migration" xml:space="preserve"><value>Consiliere gratuită oferă serviciul de consiliere pentru migranți adulți (MBE), serviciile de migrație pentru tineri (Jugendmigrationsdienste) și centrele de consiliere pentru refugiați.</value><comment>не проверено</comment></data>
   <data name="Help_Tax" xml:space="preserve"><value>La declarația fiscală ajută asociațiile de asistență fiscală pentru salariați (Lohnsteuerhilfeverein) și consultanții fiscali.</value><comment>не проверено</comment></data>
   <data name="Help_Criminal" xml:space="preserve"><value>Persoana acuzată ar trebui să apeleze la un avocat apărător; în anumite cazuri instanța numește un apărător din oficiu (Pflichtverteidigung). Victimelor infracțiunilor le ajută centrele de sprijin pentru victime.</value><comment>не проверено</comment></data>
@@ -152,7 +152,7 @@
   <data name="Topic_Work_Q2" xml:space="preserve"><value>Câte zile de concediu mi se cuvin?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q3" xml:space="preserve"><value>Pot trece de la normă parțială la normă întreagă?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter și prestații</value><comment>не проверено</comment></data>
-  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Cine poate primi Bürgergeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Cine poate primi Grundsicherungsgeld (până în iulie 2026: Bürgergeld)?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Îmi plătește Jobcenter chiria?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Jobcenter mi-a redus banii – pot contesta?</value><comment>не проверено</comment></data>
   <data name="Topic_Residence_Title" xml:space="preserve"><value>Ședere și cetățenie</value><comment>не проверено</comment></data>
@@ -178,7 +178,7 @@
   <data name="LawName_bgb" xml:space="preserve"><value>Codul civil</value><comment>не проверено</comment></data>
   <data name="LawName_stgb" xml:space="preserve"><value>Codul penal</value><comment>не проверено</comment></data>
   <data name="LawName_gg" xml:space="preserve"><value>Legea fundamentală (constituția)</value><comment>не проверено</comment></data>
-  <data name="LawName_sgb_ii" xml:space="preserve"><value>Codul social, cartea II – Bürgergeld</value><comment>не проверено</comment></data>
+  <data name="LawName_sgb_ii" xml:space="preserve"><value>Codul social, cartea II – Grundsicherungsgeld</value><comment>не проверено</comment></data>
   <data name="LawName_aufenthg" xml:space="preserve"><value>Legea privind șederea</value><comment>не проверено</comment></data>
   <data name="LawName_kschg" xml:space="preserve"><value>Legea privind protecția împotriva concedierii</value><comment>не проверено</comment></data>
   <data name="LawName_zpo" xml:space="preserve"><value>Codul de procedură civilă</value><comment>не проверено</comment></data>
@@ -207,4 +207,6 @@
   <data name="Neighbours" xml:space="preserve"><value>Dispoziții învecinate</value><comment>не проверено</comment></data>
   <data name="NewTabHint" xml:space="preserve"><value>se deschide într-o filă nouă</value><comment>не проверено</comment></data>
   <data name="AnswerNormText" xml:space="preserve"><value>Textul dispoziției</value><comment>не проверено</comment></data>
+  <data name="TitleMachineTranslated" xml:space="preserve"><value>traducere automată</value><comment>не проверено</comment></data>
+  <data name="TitlesMachineNote" xml:space="preserve"><value>Traducerile titlurilor sunt automate și neverificate. Are valoare juridică textul german.</value><comment>не проверено</comment></data>
 </root>

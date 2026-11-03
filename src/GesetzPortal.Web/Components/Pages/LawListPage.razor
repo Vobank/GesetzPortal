@@ -1,5 +1,6 @@
 @page "/{Lang}/gesetze"
 @inject LawReader Reader
+@inject TitleTranslations Titles
 @inject NavigationManager Nav
 @inject IStringLocalizer<SharedResource> T
 
@@ -110,13 +111,23 @@
         }
         else
         {
+            @if (_titles.Count > 0)
+            {
+                <p class="machine-note">@T["TitlesMachineNote"]</p>
+            }
             <ul class="law-list">
                 @foreach (var law in dir.Laws)
                 {
                     <li>
                         <a href="@Citation.UrlFor(Lang, law.Slug)">
                             <span class="law-list__abbr" lang="de">@law.Abbreviation</span>
-                            <span class="law-list__title" lang="de">@law.Title</span>
+                            <span class="law-list__titles">
+                                <span class="law-list__title" lang="de">@law.Title</span>
+                                @if (_titles.TryGetValue(law.Title, out var translated))
+                                {
+                                    <span class="title-translation" lang="@Lang" title="@T["TitleMachineTranslated"]">@translated</span>
+                                }
+                            </span>
                         </a>
                     </li>
                 }
@@ -178,7 +189,11 @@
         }
 
         _page = await Reader.GetDirectoryAsync(new LawDirectoryFilter(Q, _area, _kind, _letter, PageNumber ?? 1), CancellationToken.None);
+        _titles = await Titles.GetAsync(Lang, _page.Laws.Select(l => l.Title), CancellationToken.None);
     }
+
+    /// <summary>Переводы названий законов (Q22).</summary>
+    private IReadOnlyDictionary<string, string> _titles = new Dictionary<string, string>();
 
     /// <summary>Адрес с одним изменённым фильтром; остальные сохраняются, страница — с первой.</summary>
     private string Url(Optional<LegalArea?> area = default, Optional<LawKind?> kind = default, Optional<char?> letter = default,

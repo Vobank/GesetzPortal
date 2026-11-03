@@ -59,6 +59,11 @@ public sealed class ImportWorker(
             await SyncGlossaryAsync(ct);
             return;
         }
+        if (o.TranslateOnly)
+        {
+            await TranslateTitlesAsync(force: true, ct);
+            return;
+        }
 
         var stopwatch = Stopwatch.StartNew();
         var slugs = await SelectLawsAsync(o, ct);
@@ -122,6 +127,28 @@ public sealed class ImportWorker(
 
         await SyncGlossaryAsync(ct);
         await IndexEmbeddingsAsync(ct);
+        // Новые и изменённые заголовки — перевод сразу после импорта (Q22), если включено
+        await TranslateTitlesAsync(force: false, ct);
+    }
+
+    /// <summary>
+    /// Перевод заголовков, которых ещё нет в базе (Q22). Платно — только при TitleTranslation:Enabled (или явном
+    /// TranslateOnly). Ошибка API (нет ключа, нет кредитов) импорт не прерывает — записывается в журнал.
+    /// </summary>
+    private async Task TranslateTitlesAsync(bool force, CancellationToken ct)
+    {
+        using var scope = scopes.CreateScope();
+        var translationOptions = scope.ServiceProvider.GetRequiredService<GesetzPortal.Ai.Translation.TitleTranslationOptions>();
+        if (!force && !translationOptions.Enabled) return;
+        var sync = scope.ServiceProvider.GetRequiredService<GesetzPortal.Ai.Translation.TitleTranslationSync>();
+        foreach (var s in await sync.RunAsync(ct))
+        {
+            logger.LogInformation(
+                "Перевод заголовков на {Lang}: нужно {Needed}, переведено {Done}, не прошло проверку {Failed}; токены {In} + {Out}, стоимость ${Cost:F4}{Budget}",
+                s.Language, s.Needed, s.Translated, s.Failed, s.InputTokens, s.OutputTokens, s.CostUsd,
+                s.StoppedByBudget ? " — ОСТАНОВЛЕНО: достигнут предел стоимости" : "");
+            if (s.Error is not null) logger.LogError("Перевод заголовков прерван: {Error}", s.Error);
+        }
     }
 
     /// <summary>Векторы для смыслового поиска (законы ядра). Без Ollama импорт не прерывается.</summary>

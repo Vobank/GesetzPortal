@@ -120,7 +120,7 @@
   <data name="Help_General" xml:space="preserve"><value>Kişisel hukuki danışmanlık için bir avukata (Rechtsanwalt) başvurun. Geliri düşük olanlar danışmanlık yardımı (Beratungshilfe) alabilir — belgeyi oturduğunuz yerin sulh mahkemesi (Amtsgericht) verir.</value><comment>не проверено</comment></data>
   <data name="Help_Civil" xml:space="preserve"><value>Kira konularında kiracı dernekleri (Mieterverein), sözleşme ve alışverişlerde tüketici danışma merkezleri (Verbraucherzentrale) danışmanlık verir.</value><comment>не проверено</comment></data>
   <data name="Help_Labour" xml:space="preserve"><value>Sendika üyeleri sendikalarından hukuki danışmanlık alır; diğerleri iş hukuku uzmanı bir avukattan (Fachanwalt für Arbeitsrecht). Davalar iş mahkemesinin başvuru bürosunda (Rechtsantragstelle) da kayda alınır.</value><comment>не проверено</comment></data>
-  <data name="Help_Social" xml:space="preserve"><value>Bürgergeld, emeklilik ve diğer sosyal yardımlar konusunda sosyal dernekler (ör. VdK, SoVD), işsizlere danışma merkezleri ve sosyal hukuk avukatları danışmanlık verir. İtiraz (Widerspruch) süresi kısadır.</value><comment>не проверено</comment></data>
+  <data name="Help_Social" xml:space="preserve"><value>Grundsicherungsgeld (Temmuz 2026’ya kadar: Bürgergeld), emeklilik ve diğer sosyal yardımlar konusunda sosyal dernekler (ör. VdK, SoVD), işsizlere danışma merkezleri ve sosyal hukuk avukatları danışmanlık verir. İtiraz (Widerspruch) süresi kısadır.</value><comment>не проверено</comment></data>
   <data name="Help_Migration" xml:space="preserve"><value>Yetişkinler için göç danışmanlığı (MBE), gençlik göç hizmetleri (Jugendmigrationsdienste) ve mülteci danışma merkezleri ücretsiz danışmanlık verir.</value><comment>не проверено</comment></data>
   <data name="Help_Tax" xml:space="preserve"><value>Vergi beyannamesinde ücret vergisi yardım dernekleri (Lohnsteuerhilfeverein, çalışanlar için) ve vergi danışmanları yardımcı olur.</value><comment>не проверено</comment></data>
   <data name="Help_Criminal" xml:space="preserve"><value>Suçlanan kişi bir ceza avukatına başvurmalıdır; bazı durumlarda mahkeme zorunlu müdafi (Pflichtverteidigung) atar. Suç mağdurlarına mağdur destek merkezleri yardım eder.</value><comment>не проверено</comment></data>
@@ -152,7 +152,7 @@
   <data name="Topic_Work_Q2" xml:space="preserve"><value>Kaç gün izin hakkım var?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q3" xml:space="preserve"><value>Yarı zamanlıdan tam zamanlıya geçebilir miyim?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter ve yardımlar</value><comment>не проверено</comment></data>
-  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Bürgergeld kimlere verilir?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Grundsicherungsgeld (Temmuz 2026’ya kadar: Bürgergeld) kimlere verilir?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Jobcenter kiramı öder mi?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Jobcenter yardımımı kesti — itiraz edebilir miyim?</value><comment>не проверено</comment></data>
   <data name="Topic_Residence_Title" xml:space="preserve"><value>Oturum ve vatandaşlık</value><comment>не проверено</comment></data>
@@ -178,7 +178,7 @@
   <data name="LawName_bgb" xml:space="preserve"><value>Medeni Kanun</value><comment>не проверено</comment></data>
   <data name="LawName_stgb" xml:space="preserve"><value>Ceza Kanunu</value><comment>не проверено</comment></data>
   <data name="LawName_gg" xml:space="preserve"><value>Anayasa (Grundgesetz)</value><comment>не проверено</comment></data>
-  <data name="LawName_sgb_ii" xml:space="preserve"><value>Sosyal Kanun II – Bürgergeld</value><comment>не проверено</comment></data>
+  <data name="LawName_sgb_ii" xml:space="preserve"><value>Sosyal Kanun II – Grundsicherungsgeld</value><comment>не проверено</comment></data>
   <data name="LawName_aufenthg" xml:space="preserve"><value>İkamet Kanunu</value><comment>не проверено</comment></data>
   <data name="LawName_kschg" xml:space="preserve"><value>İşten Çıkarılmaya Karşı Koruma Kanunu</value><comment>не проверено</comment></data>
   <data name="LawName_zpo" xml:space="preserve"><value>Hukuk Muhakemeleri Kanunu</value><comment>не проверено</comment></data>
@@ -207,4 +207,6 @@
   <data name="Neighbours" xml:space="preserve"><value>Komşu hükümler</value><comment>не проверено</comment></data>
   <data name="NewTabHint" xml:space="preserve"><value>yeni sekmede açılır</value><comment>не проверено</comment></data>
   <data name="AnswerNormText" xml:space="preserve"><value>Hükmün metni</value><comment>не проверено</comment></data>
+  <data name="TitleMachineTranslated" xml:space="preserve"><value>otomatik çeviri</value><comment>не проверено</comment></data>
+  <data name="TitlesMachineNote" xml:space="preserve"><value>Başlık çevirileri otomatiktir ve kontrol edilmemiştir. Geçerli olan Almanca metindir.</value><comment>не проверено</comment></data>
 </root>

@@ -1575,3 +1575,30 @@ html.gp-where .to-top { display: inline-flex; }
         overflow: hidden;
     }
 }
+
+/* ---------- Переводы заголовков (Q22): строка на языке интерфейса под немецким заголовком, автоматическая ---------- */
+.title-translation {
+    display: block;
+    margin-block-start: 0.15rem;
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--ink-soft);
+}
+.title-translation--head { margin: var(--space-2) 0 0; font-size: 1.0625rem; }
+.machine-mark { font-size: 0.875rem; color: var(--ink-faint); white-space: nowrap; }
+.machine-note { margin: var(--space-1) 0 var(--space-2); font-size: 0.8125rem; color: var(--ink-faint); }
+.law-list__titles { display: block; min-width: 0; }
+.outline__title .title-translation { font-size: 0.875rem; }
+
+/* Телефон: карточка найденной нормы компактнее — заголовок, перевод, закон одной строкой, отрывок до двух строк (D14) */
+@media (max-width: 40rem) {
+    .search-page .search-results li { padding-block: var(--space-1) var(--space-3); }
+    .search-page .search-results__law { margin-block: var(--space-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .search-page .search-results__snippet { -webkit-line-clamp: 2; line-clamp: 2; }
+}
+
+/* Телефон: 3 нормы до «Ответ на ваш вопрос», 4-я и 5-я — под «Показать ещё нормы» (решение владельца 03.11.2026) */
+@media (max-width: 40rem) { .wide-only { display: none !important; } }
+@media (min-width: 40.0625rem) { .narrow-only { display: none !important; } }

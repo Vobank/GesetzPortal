@@ -4,6 +4,7 @@
 @using GesetzPortal.Web.Consultation
 @inject LawSearch Search
 @inject LawReader Reader
+@inject TitleTranslations Titles
 @inject EmbeddingOptions EmbeddingOptions
 @inject SearchOptions SearchOptions
 @inject QuestionPageOptions QuestionPage
@@ -94,7 +95,7 @@
         var first = ordered.Take(FirstCount).ToList();
         var more = ordered.Skip(FirstCount).ToList();
 
-        @if (result.Hits.Count == 0 || !result.HasRelevantHits(SearchOptions.MaxRelevantDistance))
+        @if (result.Hits.Count == 0 || !result.HasRelevantHits(SearchOptions.MaxRelevantDistance, SearchOptions.MaxRelevantRewrittenDistance))
         {
             @* Подходящих норм нет (S13): платный ответ не предлагается — совет и где получить помощь (D13) *@
             <section class="search-none" aria-labelledby="search-none">
@@ -105,16 +106,18 @@
             @if (result.Hits.Count > 0)
             {
                 <h2 class="search-results__heading">@T["SearchMaybeRelated"]</h2>
+                @MachineNote()
                 @Terms(result)
-                @Hits(first)
-                @More(more, main)
+                @Hits(first, PhoneCount)
+                @More(more, main, first.Skip(PhoneCount).ToList())
             }
         }
         else
         {
             <h2 class="search-results__heading">@T["SearchFound"] <span class="count">@result.Hits.Count</span></h2>
+            @MachineNote()
             @Terms(result)
-            @Hits(first)
+            @Hits(first, PhoneCount)
 
             @if (QuestionPage.Enabled)
             {
@@ -133,7 +136,7 @@
                 </section>
             }
 
-            @More(more, main)
+            @More(more, main, first.Skip(PhoneCount).ToList())
 
             @if (!QuestionPage.Enabled)
             {
@@ -150,6 +153,12 @@
 @code {
     /// <summary>Сколько норм показывать до блока «Ответ на ваш вопрос» (решение владельца 03.11.2026).</summary>
     private const int FirstCount = 5;
+
+    /// <summary>
+    /// На телефоне — 3 (решение владельца 03.11.2026: с 5 компактными карточками блок был дальше полутора экранов).
+    /// 4-я и 5-я нормы на телефоне скрыты в списке и стоят первыми под «Показать ещё нормы» (без JavaScript, по ширине).
+    /// </summary>
+    private const int PhoneCount = 3;
 
     /// <summary>Переписанный вопрос (S8): немецкие термины, по которым искали дополнительно, — плашками.</summary>
     private RenderFragment Terms(SearchResult result) => __builder =>
@@ -170,13 +179,17 @@
     };
 
     /// <summary>Остальные нормы — свёрнуты под «Показать ещё нормы»; главные и остальные законы — блоками (S12).</summary>
-    private RenderFragment More(List<SearchHit> more, List<SearchHit> main) => __builder =>
+    private RenderFragment More(List<SearchHit> more, List<SearchHit> main, List<SearchHit> phoneExtra) => __builder =>
     {
-        if (more.Count == 0) return;
+        if (more.Count + phoneExtra.Count == 0) return;
         var moreMain = more.Where(main.Contains).ToList();
         var moreRest = more.Except(moreMain).ToList();
-        <details class="search-more">
-            <summary>@T["SearchShowMore"] <span class="count">@more.Count</span></summary>
+        <details class="search-more@(more.Count == 0 ? " narrow-only" : null)">
+            <summary>@T["SearchShowMore"] <span class="count wide-only">@more.Count</span><span class="count narrow-only">@(more.Count + phoneExtra.Count)</span></summary>
+            @if (phoneExtra.Count > 0)
+            {
+                <div class="narrow-only">@Hits(phoneExtra)</div>
+            }
             @if (moreMain.Count > 0 && moreRest.Count > 0)
             {
                 <h3 class="search-results__block">@T["SearchMainLaws"]</h3>
@@ -191,16 +204,22 @@
         </details>
     };
 
-    private RenderFragment Hits(IEnumerable<SearchHit> hits) => @<ol class="search-results">
-        @foreach (var hit in hits)
+    /// <param name="phoneLimit">Сколько показывать на телефоне; остальные — только на компьютере.</param>
+    private RenderFragment Hits(IEnumerable<SearchHit> hits, int? phoneLimit = null) => @<ol class="search-results">
+        @foreach (var (hit, index) in hits.Select((h, i) => (h, i)))
         {
             var lawName = LawNameInLanguage(hit.LawSlug);
-            <li>
+            <li class="@(index >= phoneLimit ? "wide-only" : null)">
                 <a class="search-results__link" href="@Citation.UrlFor(Lang, hit.LawSlug, hit.Segment, hit.SubsectionNumber)">
                     <span class="search-results__citation" lang="de">@hit.Citation</span>
                     @if (hit.NormTitle is { } title)
                     {
                         <span class="search-results__title" lang="de">@title</span>
+                        @* Перевод заголовка на язык интерфейса (Q22) — автоматический *@
+                        @if (_titles.TryGetValue(title, out var translated))
+                        {
+                            <span class="title-translation" lang="@Lang" title="@T["TitleMachineTranslated"]">@translated</span>
+                        }
                     }
                 </a>
                 <p class="search-results__law">
@@ -222,6 +241,15 @@
 
     [SupplyParameterFromQuery(Name = "q")] public string? Q { get; set; }
 
+    /// <summary>Переводы заголовков найденных норм (Q22): немецкий заголовок → перевод.</summary>
+    private IReadOnlyDictionary<string, string> _titles = new Dictionary<string, string>();
+
+    /// <summary>Одна пометка над списком: переводы заголовков — автоматические.</summary>
+    private RenderFragment MachineNote() => __builder =>
+    {
+        if (_titles.Count > 0) { <p class="machine-note">@T["TitlesMachineNote"]</p> }
+    };
+
     private SearchResult? _result;
     private (IReadOnlyList<LawDirectoryEntry> Laws, int Total) _lawsByName = ([], 0);
 
@@ -235,6 +263,7 @@
         {
             _result = await Search.SearchAsync(Q, limit: 20, CancellationToken.None);
             _lawsByName = await Reader.FindLawsByNameAsync(Q, 3, CancellationToken.None);
+            _titles = await Titles.GetAsync(Lang, _result.Hits.Select(h => h.NormTitle), CancellationToken.None);
         }
     }
 }

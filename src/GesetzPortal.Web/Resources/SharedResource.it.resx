@@ -120,7 +120,7 @@
   <data name="Help_General" xml:space="preserve"><value>Una consulenza legale personale la dà un avvocato (Rechtsanwalt). Con un reddito basso si può ottenere l'assistenza per la consulenza (Beratungshilfe): il buono lo rilascia il tribunale locale (Amtsgericht) del luogo di residenza.</value><comment>не проверено</comment></data>
   <data name="Help_Civil" xml:space="preserve"><value>Sull'affitto consigliano le associazioni degli inquilini (Mieterverein), su contratti e acquisti i centri per i consumatori (Verbraucherzentrale).</value><comment>не проверено</comment></data>
   <data name="Help_Labour" xml:space="preserve"><value>Gli iscritti a un sindacato ricevono consulenza legale dal sindacato, gli altri da un avvocato specializzato in diritto del lavoro (Fachanwalt für Arbeitsrecht). Le domande giudiziali si possono presentare anche all'ufficio ricorsi del tribunale del lavoro (Rechtsantragstelle).</value><comment>не проверено</comment></data>
-  <data name="Help_Social" xml:space="preserve"><value>Su Bürgergeld, pensioni e altre prestazioni consigliano le associazioni sociali (ad es. VdK, SoVD), i centri di consulenza per disoccupati e gli avvocati di diritto sociale. Il termine per l'opposizione (Widerspruch) è breve.</value><comment>не проверено</comment></data>
+  <data name="Help_Social" xml:space="preserve"><value>Su Grundsicherungsgeld (fino a luglio 2026: Bürgergeld), pensioni e altre prestazioni consigliano le associazioni sociali (ad es. VdK, SoVD), i centri di consulenza per disoccupati e gli avvocati di diritto sociale. Il termine per l'opposizione (Widerspruch) è breve.</value><comment>не проверено</comment></data>
   <data name="Help_Migration" xml:space="preserve"><value>Consulenza gratuita offrono il servizio di consulenza per migranti adulti (MBE), i servizi per giovani migranti (Jugendmigrationsdienste) e i centri di consulenza per rifugiati.</value><comment>не проверено</comment></data>
   <data name="Help_Tax" xml:space="preserve"><value>Per la dichiarazione dei redditi aiutano le associazioni di assistenza fiscale per lavoratori dipendenti (Lohnsteuerhilfeverein) e i consulenti fiscali.</value><comment>не проверено</comment></data>
   <data name="Help_Criminal" xml:space="preserve"><value>Chi è accusato dovrebbe rivolgersi a un difensore; in alcuni casi il tribunale nomina un difensore d'ufficio (Pflichtverteidigung). Le vittime di reati sono aiutate dai servizi di assistenza alle vittime.</value><comment>не проверено</comment></data>
@@ -152,7 +152,7 @@
   <data name="Topic_Work_Q2" xml:space="preserve"><value>Quanti giorni di ferie mi spettano?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q3" xml:space="preserve"><value>Posso passare dal part-time al tempo pieno?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter e prestazioni</value><comment>не проверено</comment></data>
-  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Chi può ricevere il Bürgergeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Chi può ricevere il Grundsicherungsgeld (fino a luglio 2026: Bürgergeld)?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Il Jobcenter paga il mio affitto?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Il Jobcenter mi ha ridotto i soldi: posso fare ricorso?</value><comment>не проверено</comment></data>
   <data name="Topic_Residence_Title" xml:space="preserve"><value>Soggiorno e cittadinanza</value><comment>не проверено</comment></data>
@@ -178,7 +178,7 @@
   <data name="LawName_bgb" xml:space="preserve"><value>Codice civile</value><comment>не проверено</comment></data>
   <data name="LawName_stgb" xml:space="preserve"><value>Codice penale</value><comment>не проверено</comment></data>
   <data name="LawName_gg" xml:space="preserve"><value>Legge fondamentale (costituzione)</value><comment>не проверено</comment></data>
-  <data name="LawName_sgb_ii" xml:space="preserve"><value>Codice sociale, libro II – Bürgergeld</value><comment>не проверено</comment></data>
+  <data name="LawName_sgb_ii" xml:space="preserve"><value>Codice sociale, libro II – Grundsicherungsgeld</value><comment>не проверено</comment></data>
   <data name="LawName_aufenthg" xml:space="preserve"><value>Legge sul soggiorno</value><comment>не проверено</comment></data>
   <data name="LawName_kschg" xml:space="preserve"><value>Legge sulla tutela contro il licenziamento</value><comment>не проверено</comment></data>
   <data name="LawName_zpo" xml:space="preserve"><value>Codice di procedura civile</value><comment>не проверено</comment></data>
@@ -207,4 +207,6 @@
   <data name="Neighbours" xml:space="preserve"><value>Norme vicine</value><comment>не проверено</comment></data>
   <data name="NewTabHint" xml:space="preserve"><value>si apre in una nuova scheda</value><comment>не проверено</comment></data>
   <data name="AnswerNormText" xml:space="preserve"><value>Testo della norma</value><comment>не проверено</comment></data>
+  <data name="TitleMachineTranslated" xml:space="preserve"><value>traduzione automatica</value><comment>не проверено</comment></data>
+  <data name="TitlesMachineNote" xml:space="preserve"><value>Le traduzioni dei titoli sono automatiche e non verificate. Fa fede il testo tedesco.</value><comment>не проверено</comment></data>
 </root>

@@ -118,7 +118,7 @@
   <data name="Help_General" xml:space="preserve"><value>Личную юридическую консультацию даёт адвокат (Rechtsanwalt). При низком доходе можно получить помощь на консультацию (Beratungshilfe) — направление выдаёт участковый суд (Amtsgericht) по месту жительства.</value></data>
   <data name="Help_Civil" xml:space="preserve"><value>По вопросам аренды консультируют союзы квартиросъёмщиков (Mieterverein), по договорам и покупкам — центры защиты прав потребителей (Verbraucherzentrale).</value></data>
   <data name="Help_Labour" xml:space="preserve"><value>Члены профсоюза получают юридическую консультацию в своём профсоюзе, остальные — у адвоката по трудовому праву (Fachanwalt für Arbeitsrecht). Иск можно подать и через приёмную трудового суда (Rechtsantragstelle).</value></data>
-  <data name="Help_Social" xml:space="preserve"><value>По Bürgergeld, пенсиям и другим пособиям консультируют социальные союзы (например, VdK, SoVD), консультации для безработных и адвокаты по социальному праву. Срок для возражения (Widerspruch) короткий.</value></data>
+  <data name="Help_Social" xml:space="preserve"><value>По Grundsicherungsgeld (до июля 2026 — Bürgergeld), пенсиям и другим пособиям консультируют социальные союзы (например, VdK, SoVD), консультации для безработных и адвокаты по социальному праву. Срок для возражения (Widerspruch) короткий.</value></data>
   <data name="Help_Migration" xml:space="preserve"><value>Бесплатно консультируют миграционная служба для взрослых (MBE), молодёжные миграционные службы (Jugendmigrationsdienste) и консультации для беженцев.</value></data>
   <data name="Help_Tax" xml:space="preserve"><value>С налоговой декларацией помогают объединения помощи по подоходному налогу (Lohnsteuerhilfeverein, для работников) и налоговые консультанты.</value></data>
   <data name="Help_Criminal" xml:space="preserve"><value>Обвиняемому стоит обратиться к защитнику; в некоторых случаях суд назначает защитника сам (Pflichtverteidigung). Жертвам преступлений помогают службы поддержки потерпевших.</value></data>
@@ -150,7 +150,7 @@
   <data name="Topic_Work_Q2" xml:space="preserve"><value>Сколько дней отпуска мне положено?</value></data>
   <data name="Topic_Work_Q3" xml:space="preserve"><value>Можно ли перейти с неполного дня на полный?</value></data>
   <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter и пособия</value></data>
-  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Кто может получать Bürgergeld?</value></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Кто может получать Grundsicherungsgeld (до июля 2026 — Bürgergeld)?</value></data>
   <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Оплатит ли Jobcenter мою квартиру?</value></data>
   <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Jobcenter урезал пособие — можно обжаловать?</value></data>
   <data name="Topic_Residence_Title" xml:space="preserve"><value>Вид на жительство и гражданство</value></data>
@@ -176,7 +176,7 @@
   <data name="LawName_bgb" xml:space="preserve"><value>Гражданский кодекс</value></data>
   <data name="LawName_stgb" xml:space="preserve"><value>Уголовный кодекс</value></data>
   <data name="LawName_gg" xml:space="preserve"><value>Основной закон (конституция)</value></data>
-  <data name="LawName_sgb_ii" xml:space="preserve"><value>Социальный кодекс, книга II — Bürgergeld</value></data>
+  <data name="LawName_sgb_ii" xml:space="preserve"><value>Социальный кодекс, книга II — Grundsicherungsgeld</value></data>
   <data name="LawName_aufenthg" xml:space="preserve"><value>Закон о пребывании иностранцев</value></data>
   <data name="LawName_kschg" xml:space="preserve"><value>Закон о защите от увольнения</value></data>
   <data name="LawName_zpo" xml:space="preserve"><value>Гражданский процессуальный кодекс</value></data>
@@ -205,4 +205,6 @@
   <data name="Neighbours" xml:space="preserve"><value>Соседние нормы</value></data>
   <data name="NewTabHint" xml:space="preserve"><value>откроется в новой вкладке</value></data>
   <data name="AnswerNormText" xml:space="preserve"><value>Текст нормы</value></data>
+  <data name="TitleMachineTranslated" xml:space="preserve"><value>перевод автоматический</value></data>
+  <data name="TitlesMachineNote" xml:space="preserve"><value>Переводы заголовков — автоматические, не проверены. Юридическую силу имеет немецкий текст.</value></data>
 </root>

@@ -9,6 +9,10 @@ builder.Services.AddLawImport();
 builder.Services.AddLawSearch(builder.Configuration.GetSection(EmbeddingOptions.Section).Get<EmbeddingOptions>(),
     builder.Configuration.GetSection(SearchOptions.Section).Get<SearchOptions>());
 builder.Services.Configure<ImportOptions>(builder.Configuration.GetSection(ImportOptions.Section));
+// Перевод заголовков (Q22): платный API — включается настройкой TitleTranslation:Enabled
+builder.Services.AddSingleton(builder.Configuration.GetSection(GesetzPortal.Ai.Translation.TitleTranslationOptions.Section)
+    .Get<GesetzPortal.Ai.Translation.TitleTranslationOptions>() ?? new GesetzPortal.Ai.Translation.TitleTranslationOptions());
+builder.Services.AddTransient<GesetzPortal.Ai.Translation.TitleTranslationSync>();
 builder.Services.AddHostedService<ImportWorker>();
 
 var host = builder.Build();
