@@ -1,0 +1,90 @@
+# ENTWURF – Datenschutzerklärung
+
+> **Entwurf, prüft der Rechtsanwalt. Nicht auf der Website veröffentlichen.** Erstellt von Claude Code am 03.11.2026
+> nach dem tatsächlichen Stand des Quellcodes. Leere Felder `[…]` füllt der Betreiber aus; **Rechtsgrundlagen und
+> Bewertungen sind bewusst offen gelassen** (`[Rechtsgrundlage – Anwalt]`) – das entscheidet der Anwalt.
+> Abschnitte mit „(nur wenn eingeschaltet)“ betreffen Funktionen, die derzeit ausgeschaltet sind.
+
+## 1. Verantwortlicher
+
+[Vorname Nachname], [Anschrift], E-Mail: [E-Mail-Adresse]
+
+## 2. Überblick
+
+Sie können Gesetze lesen, Vorschriften suchen und das Glossar nutzen, **ohne sich anzumelden**. Es gibt **keine
+Analyse- oder Werbe-Tracker**, keine eingebundenen Inhalte Dritter, keine externen Schriften (alle Schriften liegen auf
+unserem Server). [Rechtsgrundlagen – Anwalt]
+
+## 3. Hosting und technische Protokolle
+
+- Die Website läuft auf einem Server bei [Hoster, Sitz, Rechenzentrum in der EU]. [Auftragsverarbeitungsvertrag – Anwalt]
+- Beim Aufruf einer Seite verarbeitet der Server technisch notwendige Daten (IP-Adresse, Zeitpunkt, aufgerufene Adresse,
+  Browserangaben), um die Seite auszuliefern.
+- **Technische Protokolle** werden **7 Tage** aufbewahrt und danach automatisch gelöscht. Die Website schreibt **keine
+  Suchfragen** in Protokolle (siehe 4). [Ob der Webserver überhaupt ein Zugriffsprotokoll führt, wird bei der
+  Einrichtung festgelegt – Betreiber]
+- [Rechtsgrundlage – Anwalt]
+
+## 4. Suche nach Vorschriften
+
+- Ihre Frage wird **per Formular (POST)** an unseren Server gesendet und **nicht in die Adresse der Seite** geschrieben.
+  Die Ergebnisse öffnen sich unter einer kurzen Adresse mit einer **zufälligen Nummer** (z. B. `/de/suche/Ab3x…`).
+- Damit „Zurück“ und erneutes Öffnen funktionieren, hält der Server die Frage **nur im Arbeitsspeicher**: höchstens
+  **1 Stunde** nach dem letzten Öffnen, längstens **6 Stunden**; nach einem Neustart des Servers ist sie gelöscht. Sie
+  wird **nicht in einer Datenbank** und **nicht in Protokollen** gespeichert.
+- Die Suche läuft **vollständig auf unserem Server**: Suche nach Wörtern und nach Bedeutung (ein Sprachmodell zur
+  Umrechnung von Texten in Zahlen, bge-m3, läuft auf unserem Server). Die Frage wird **nicht an Dritte übermittelt**.
+- Beim Klick von den Ergebnissen auf eine Vorschrift übermittelt Ihr Browser nur die Adresse unserer Website, nicht die
+  Ergebnisseite (Einstellung `Referrer-Policy: strict-origin`).
+- [Rechtsgrundlage – Anwalt]
+
+## 5. Cookies
+
+| Name | Zweck | Wann gesetzt | Dauer |
+|---|---|---|---|
+| `gp_lang` | die von Ihnen gewählte Sprache | nur wenn Sie im Sprachwähler eine Sprache wählen | 1 Jahr |
+| `gp_lang_hint` | Hinweis „Diese Seite gibt es auch auf …“ ausgeblendet | nur wenn Sie den Hinweis schließen | 1 Jahr |
+| `.AspNetCore.Antiforgery.*` | Schutz von Formularen vor Missbrauch (technisch, vom Framework ASP.NET Core) | beim Aufruf einer Seite | bis zum Schließen des Browsers |
+
+Die Sprache wird beim ersten Besuch aus der Spracheinstellung Ihres Browsers gewählt, ohne etwas zu speichern.
+[§ 25 TDDDG, Einwilligung erforderlich oder nicht – Anwalt]
+
+## 6. „Fehler melden“
+
+- Über den Link „Fehler melden“ können Sie uns einen Fehler auf einer Seite mitteilen. Gespeichert werden **nur Ihr
+  Text und die Adresse der Seite** (ohne Parameter) mit Datum – **keine IP-Adresse, kein Name, keine E-Mail**.
+- Bitte schreiben Sie keine persönlichen Daten in die Meldung. Meldungen werden bis zur Bearbeitung aufbewahrt,
+  **höchstens 6 Monate**, und danach automatisch gelöscht.
+- [Rechtsgrundlage – Anwalt]
+
+## 7. Übersetzungen von Überschriften
+
+Überschriften der Gesetze und Vorschriften (keine personenbezogenen Daten) wurden mit einem KI-Dienst (Anthropic)
+automatisch übersetzt. Dabei werden **keine Daten der Besucher** übermittelt.
+
+## 8. Automatische Auskunft (nur wenn eingeschaltet – derzeit ausgeschaltet)
+
+- Vor dem Absenden weist die Seite deutlich darauf hin: Die Antwort erstellt eine KI; Ihre Frage wird an
+  **Anthropic (USA)** übermittelt; bitte keine Namen, Adressen, Ausweis- oder Aktenzeichen, Gesundheitsdaten oder
+  Angaben zu Vorstrafen.
+- Die Frage wird per Formular gesendet und zusammen mit den Texten der gefundenen Vorschriften an die Schnittstelle von
+  [Anthropic Ireland, Limited / Anthropic, PBC – Vertragspartner und Ort der Verarbeitung: Anwalt] übermittelt.
+  Angaben des Anbieters zu Aufbewahrung und Training: [aus `Rechtsfragen-GesetzPortal.md`, Abschnitt 5.4 – Anwalt].
+- Frage und Antwort werden bei uns **nicht gespeichert**; das Protokoll enthält nur Status, Sprache, Zahl der Verweise,
+  Dauer und Modell, nicht den Text.
+- Zur Begrenzung (höchstens [5] Fragen in [10] Minuten) wird die IP-Adresse **nur im Arbeitsspeicher**, höchstens
+  10 Minuten, verarbeitet.
+- [Rechtsgrundlage, Drittlandübermittlung, ggf. Einwilligung, Datenschutz-Folgenabschätzung – Anwalt]
+- [Zahlung: Anbieter, Daten – erst bei kostenpflichtigen Paketen]
+
+## 9. Ihre Rechte
+
+Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der
+Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21) sowie das Recht auf Beschwerde bei
+einer Aufsichtsbehörde (Art. 77), z. B. [zuständige Landesbeauftragte für Datenschutz – nach Wohnsitz des Betreibers].
+Da wir zu Suchfragen und Fehlermeldungen keine Namen oder Kontaktdaten speichern, können wir solche Einträge in der
+Regel keiner Person zuordnen.
+
+## 10. Stand
+
+[Datum der Veröffentlichung]

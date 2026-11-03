@@ -47,7 +47,7 @@ festgelegt“**. Konto, Bezahlung und Anmeldung gibt es noch nicht.
    arbeitet, findet sich dazu keine Antwort“) und zeigt Hinweise auf Vorschriften anderer Gesetze und Hilfestellen.
    Fragen außerhalb des deutschen Bundesrechts werden abgelehnt.
 6. Die Antwort ist wie eine Auskunft aufgebaut: „So habe ich Ihre Frage verstanden“, Ergebnis, ggf. Frist,
-   Begründung, Vorschriften (zum Nachlesen, Links öffnen sich in neuem Tab), „Wo Sie Hilfe bekommen“, KI-Hinweis.
+   Begründung, Vorschriften (zum Nachlesen, Links öffnen sich in neuem Tab), „Mögliche Anlaufstellen für eine persönliche Beratung“, KI-Hinweis, „Fehler melden“.
 7. Begrenzung: höchstens 5 Fragen je IP-Adresse in 10 Minuten.
 8. **Modell:** in der Entwicklung ein lokales offenes Modell (gemma, auf dem Rechner des Betreibers). Für den Betrieb
    vorläufig vorgesehen: **Claude Opus 5.5 über die Anthropic-API** – endgültige Entscheidung offen. Vertragspartner
@@ -70,7 +70,11 @@ festgelegt“**. Konto, Bezahlung und Anmeldung gibt es noch nicht.
 | Seiten mit Gesetzestext (nicht-deutsche Oberfläche) | (ru) Текст закона приведён на языке оригинала — немецком. | |
 | Übersetzte Überschriften | Übersetzungen der Überschriften sind automatisch und nicht geprüft. Maßgeblich ist der deutsche Text. | Переводы заголовков — автоматические, не проверены. … |
 | Glossar | Übersetzungen und Erläuterungen sind Entwürfe und noch nicht von Juristen und Muttersprachlern geprüft. Maßgeblich ist der deutsche Gesetzestext. | (entsprechend) |
-| „Wo Sie Hilfe bekommen“ | Nennt Mietervereine, Verbraucherzentralen, Gewerkschaften, Sozialverbände (VdK, SoVD), Migrationsberatung, Lohnsteuerhilfevereine, Rechtsanwälte und Beratungshilfe beim Amtsgericht – je nach Rechtsgebiet. | |
+| Über dem Knopf „Antwort erhalten“ und im Formular der Auskunft (seit 03.11.2026, deutlich hervorgehoben) | Die Antwort erstellt eine KI. Ihre Frage wird an Anthropic (USA) übermittelt. Bitte geben Sie keine Namen, Adressen, Ausweis- oder Aktenzeichen, Angaben zur Gesundheit oder zu Vorstrafen an. | Ответ составляет ИИ. Ваш вопрос передаётся компании Anthropic (США). Не указывайте имена, адреса, номера документов, сведения о здоровье и судимостях. |
+| Zusatz zu allen Übersetzungshinweisen (seit 03.11.2026) | Die Übersetzung dient ausschließlich der Orientierung und kann Fehler enthalten. | Перевод служит только для ориентации и может содержать ошибки. |
+| Überschrift des Hilfeblocks (seit 03.11.2026, vorher „Wo Sie Hilfe bekommen“) | Mögliche Anlaufstellen für eine persönliche Beratung – darunter: „Die genannten Stellen sind keine Partner dieser Website; die Liste dient nur der Orientierung.“ | Куда можно обратиться за личной консультацией — «Названные организации не являются партнёрами сайта; перечень — только для ориентации.» |
+| Vorschrift, Themenseite, unter jeder Auskunft (seit 03.11.2026) | Link „Fehler melden“ → Formular: „Bitte keine persönlichen Daten angeben. Gespeichert werden nur Ihr Text und die Adresse der Seite – ohne Name, E-Mail und IP-Adresse.“ | «Сообщить об ошибке» → форма: «Не указывайте личные данные…» |
+| Hilfestellen (Inhalt) | Nennt Mietervereine, Verbraucherzentralen, Gewerkschaften, Sozialverbände (VdK, SoVD), Migrationsberatung, Lohnsteuerhilfevereine, Rechtsanwälte und Beratungshilfe beim Amtsgericht – je nach Rechtsgebiet. | |
 
 Bildschirmfotos (Russisch, hell): Startseite `../design/2026-11-02-home/`, Suchergebnisse mit Knopf und
 Preis-Platzhalter `../design/2026-11-03-search/5-ru-search-first5-phone.png` und `6-…-desktop.png`, Auskunft
@@ -82,7 +86,13 @@ Vorschrift `../design/2026-11-03-reading/8-ru-573-desktop.png`. Neue Fotos diese
 Stand des Quellcodes. Hosting und Server-Protokolle des künftigen Anbieters sind noch nicht festgelegt.
 
 ### 5.1 Suche (kostenlos)
-- Die Frage wird per **GET in der Adresse** übertragen (`/ru/suche?q=…`). Sie steht damit im Browserverlauf des Nutzers.
+- **Seit 03.11.2026 (abends):** Die Frage wird **per Formular (POST)** gesendet und **nicht in die Adresse** geschrieben.
+  Die Ergebnisse öffnen sich unter `/ru/suche/{zufällige Nummer}`; der Server hält die Frage dafür **nur im
+  Arbeitsspeicher**, höchstens 1 Stunde nach dem letzten Öffnen, längstens 6 Stunden, nicht in der Datenbank. Der Titel
+  der Seite (Browserverlauf) enthält die Frage nicht mehr. Fertige Beispielfragen (Themen, Glossar) sind Links mit dem
+  Text in der Adresse und werden sofort auf eine solche Nummer umgeleitet.
+- **Technische Protokolle:** 7 Tage, dann automatische Löschung (Einstellung des künftigen Servers, Plan
+  `docs/deploy-plan-2026-11.md`).
 - **Protokolle (Stand 03.11.2026, geprüft):** Die Anwendung schreibt weder Adressen der Aufrufe noch den Suchtext in ihr
   Protokoll (Protokollstufe für Anfragen: nur Warnungen). Geprüft im Produktivmodus auf dem Rechner des Betreibers: Suche
   mit einem Kennwort in der Adresse und im Referer – das Kennwort stand danach in keinem Protokoll der Anwendung.
@@ -125,6 +135,11 @@ Stand des Quellcodes. Hosting und Server-Protokolle des künftigen Anbieters sin
 | `.AspNetCore.Antiforgery.*` | Schutz von Formularen (CSRF), vom Framework ASP.NET Core | **beim Aufruf jeder Seite** (geprüft 03.11.2026 lokal; HttpOnly, SameSite=Strict) | Sitzung |
 
 - Die Sprache wird beim ersten Besuch aus der Browsereinstellung (Accept-Language) gewählt; nichts wird gespeichert.
+- **„Fehler melden“** (seit 03.11.2026): gespeichert werden nur der Text des Nutzers und die Adresse der Seite (ohne
+  Parameter) mit Datum – keine IP-Adresse, kein Name, keine E-Mail; Grenze von 30 Meldungen je 10 Minuten für die ganze
+  Website (ohne IP); Löschung nach 6 Monaten durch den täglichen Import.
+- **Entwürfe** von Impressum und Datenschutzerklärung nach diesem Stand: `Impressum-Entwurf.de.md`,
+  `Datenschutz-Entwurf.de.md` (Rechtsgrundlagen offen gelassen – bitte ergänzen oder korrigieren).
 - **Keine Analyse- oder Werbe-Tracker**, keine Einbindung von Google Fonts (Schriften liegen auf dem eigenen Server),
   keine externen Skripte außer dem eigenen.
 - **Übersetzung von Überschriften** (Überschriften der Vorschriften, Namen der Gesetze und der Gliederungsabschnitte;
@@ -152,6 +167,27 @@ Seiten können sich ändern.
 | Vertragspartner | „"Anthropic" means Anthropic Ireland, Limited if Customer resides in the European Economic Area … Switzerland or UK, and Anthropic, PBC if Customer resides anywhere else.“ Recht und Gerichte: Irland. | [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) |
 | Workspaces, Ausgabenlimit | API-Schlüssel können auf einen Workspace beschränkt werden; „Spend limits: Cap monthly spending for a workspace“. Für den Server ist ein eigener Workspace mit Monatslimit geplant. | [Workspaces](https://platform.claude.com/docs/en/manage-claude/workspaces) (ohne Datum) |
 
+### 5.5 Variante: Umschreiben der Suche über Claude in einer EU-Region (abgerufen am 03.11.2026)
+
+Vom Betreiber gewünschte Variante für Frage A10: Claude nicht über die Anthropic-API (Verarbeitung „global“ oder USA),
+sondern über einen Cloud-Anbieter mit Verarbeitung in der EU. Nur Angaben der Anbieter mit Quelle, ohne Bewertung.
+**Wichtig:** Das API-Guthaben des Betreibers bei Anthropic (Max) gilt dort nicht – Abrechnung über AWS bzw. Google.
+
+| Thema | AWS Amazon Bedrock | Google Cloud Vertex AI |
+|---|---|---|
+| Modelle in der EU | Claude Haiku 5.5, Sonnet 5.5, Opus 5.5 aus Frankfurt (eu-central-1) **nur über das EU-Inferenzprofil** (`eu.anthropic.claude-haiku-5-5` usw.), das an „eu-central-1 (Frankfurt), eu-north-1 (Stockholm), eu-south-1 (Milan), eu-south-2 (Spain), eu-west-1 (Ireland), eu-west-3 (Paris)“ verteilt; Opus 5.5 in einer einzigen Region: „eu-west-2 (London) only“. [Modellkarten](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-haiku-5-5.html), [Inference profiles](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html) | Haiku, Sonnet, Opus 5.5 über den Multi-Region-Endpoint `eu` („any region in the European Union“, Liste der Regionen nicht gefunden). Einzelregionen nur bis Sonnet 4.6 (`europe-west1`); Frankfurt (europe-west3): nicht gefunden. [Claude Haiku 5.5](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/haiku-5-5), [Google-managed](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed) |
+| Preis Haiku 5.5 (je 1 Mio. Token Eingabe / Ausgabe) | 0,11 / 0,55 USD (EU-Profil; Anthropic-API global: 0,10 / 0,50) – „Regional and multi-region endpoints include a 10 percent premium“ | 0,11 / 0,55 USD (EU Multi-Region); Batch EU 0,055 / 0,275 |
+| Preis Sonnet 5.5 / Opus 5.5 | 2,20 / 11 bzw. 4,40 / 22 USD | ebenso |
+| Quellen Preise | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing); [AWS Price List eu-central-1](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/eu-central-1/index.json) (12.10.2026) | [Vertex partner models pricing](https://cloud.google.com/model-garden/partner-models/pricing) (Zuordnung der Tabellen zu den Reitern von Claude Code aus der Reihenfolge erschlossen) |
+| Vertrag / Auftragsverarbeitung | AWS Customer Agreement und Service Terms; „These Service Terms incorporate the AWS Data Processing Addendum“ (§ 1.14.1); Claude ist „Third-Party Content“ (§ 50.12.1). Zusätzlich „Anthropic on Bedrock – Commercial Terms“: Vertragspartner im EWR „Anthropic Ireland, Limited“, „not for consumer use“, „Anthropic may not train models on Customer Content“. [Service Terms](https://aws.amazon.com/service-terms/), [Third-party models](https://aws.amazon.com/legal/bedrock/third-party-models/) | Google Cloud Terms und Cloud Data Processing Addendum: „Google is a processor and Customer is a controller or processor“ (§ 4.1). [CDPA](https://cloud.google.com/terms/data-processing-addendum) |
+| Zugriff von Anthropic auf Anfragen | „Model providers don't have any access to those accounts … they don't have access to … customer prompts and completions.“ [Data protection](https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html) | „Customer prompts and model responses are not shared with third-parties“; „Your data is stored at rest within the selected region or multi-region“. [Use partner models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/use-partner-models) |
+| Speicherung / Missbrauchserkennung | „Retained inputs and outputs are stored and processed by AWS and are not shared with third-party model providers“; Speicherung bis 30 Tage laut Liste nur für Claude Fable 5/5.1; Modus `none` = „Zero data retention“. [Abuse detection](https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html), [Data retention](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html) | Training: „Google won't use your data to train … without your prior permission“. [Data governance](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance). Speicherung zur Missbrauchserkennung für Claude: nicht gefunden. |
+| Konto als Privatperson | „There is no difference in account type or functionality“ zwischen privat und geschäftlich; Steuernummer entscheidet B2B/B2C. [Account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-creating.html) | In der EU Kontotyp standardmäßig „Business“, wählbar „Individual Entrepreneur“, später nicht änderbar; rein privat: nicht gefunden. [VAT](https://docs.cloud.google.com/billing/docs/resources/vat-overview) |
+| Einrichtung | Einmaliges Formular „First Time Use (FTU)“ für Anthropic (Anwendungsfall, Website), Zahlungsmittel nötig; „pay-per-token access with no commitment“. [Model access](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html) | Modell in Model Garden freischalten (Rolle `consumerprocurement.entitlementManager`, Nutzungsbedingungen); Pay-as-you-go; Mindestumsatz: nicht gefunden. |
+
+Zum Vergleich der Kosten: Das Umschreiben einer Suchfrage mit Haiku braucht einige Hundert Token – größenordnungsmäßig
+0,0001 USD je Suche (Schätzung aus den Proben vom 01.11.2026).
+
 ## 6. Fragen an Sie
 
 ### Stufe A – für den Start des kostenlosen Teils (Gesetze lesen, Suche, Glossar) – bitte zuerst
@@ -173,10 +209,11 @@ Seiten können sich ändern.
 - A8. Brauchen wir für den kostenlosen Teil Nutzungsbedingungen (Haftung für Fehler in Suche, Übersetzungen, Glossar)?
 
 **Datenschutz (DSGVO, TDDDG) für den kostenlosen Teil**
-- A9. Suchtext in der Adresse (GET), Protokolle und Referer wie in Abschnitt 5.1 beschrieben: ausreichend, oder sollten
-  wir etwas ändern?
+- A9. Suche per Formular mit kurzer Ergebnisadresse, Speicherung der Frage im Arbeitsspeicher (bis 6 Stunden), Protokolle
+  7 Tage, Referer wie in Abschnitt 5.1: ausreichend, oder sollten wir etwas ändern?
 - A10. Umschreiben der Suche über Anthropic (Abschnitt 5.1, derzeit ausgeschaltet): Unter welchen Voraussetzungen dürfen
-  wir es einschalten – jeder Suchtext ginge dann an Anthropic (Abschnitt 5.4)?
+  wir es einschalten – jeder Suchtext ginge dann an Anthropic (Abschnitt 5.4)? Ändert sich die Bewertung, wenn wir Claude
+  über AWS Bedrock oder Google Cloud mit Verarbeitung in der EU nutzen (Abschnitt 5.5)?
 - A11. Sind die drei Cookies ohne Einwilligung zulässig (§ 25 TDDDG)? Brauchen wir ein Cookie-Banner?
 - A12. Was muss in die Datenschutzerklärung für den kostenlosen Teil (Hosting, Protokolle, Übersetzung von Überschriften
   über Anthropic)?
@@ -195,7 +232,7 @@ Seiten können sich ändern.
   kostenpflichtig? Wenn ja: unter welchen Voraussetzungen ist das Angebot zulässig, und was müsste sich ändern?
 - B2. Dürfen wir für diese Auskünfte Geld nehmen (Pakete)? Ändert ein Preis die Bewertung?
 - B3. Ändert das Qualitätsziel „Niveau einer Juristin / eines Juristen“ etwas an der Bewertung – auch wenn es nur intern ist?
-- B4. Sind die Bestandteile „So habe ich Ihre Frage verstanden“, „Ergebnis“, „Frist“ und „Wo Sie Hilfe bekommen“ unbedenklich?
+- B4. Sind die Bestandteile „So habe ich Ihre Frage verstanden“, „Ergebnis“, „Frist“ und „Mögliche Anlaufstellen für eine persönliche Beratung“ unbedenklich?
 
 **Datenschutz**
 - B5. Übermittlung der Fragen (mit möglichen Gesundheits-, Aufenthalts- und Strafdaten) an Anthropic: Was ist nötig
