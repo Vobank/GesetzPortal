@@ -146,13 +146,13 @@
   <data name="Topic_Housing_Title" xml:space="preserve"><value>Konut ve kira</value><comment>не проверено</comment></data>
   <data name="Topic_Housing_Q1" xml:space="preserve"><value>Ev sahibi kirayı artırdı — bu yasal mı?</value><comment>не проверено</comment></data>
   <data name="Topic_Housing_Q2" xml:space="preserve"><value>Ev sahibi kendisi oturmak için beni çıkarmak istiyor</value><comment>не проверено</comment></data>
-  <data name="Topic_Housing_Q3" xml:space="preserve"><value>Depozitomu ne zaman geri alırım?</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q3" xml:space="preserve"><value>Evde küf var – daha az kira ödeyebilir miyim?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Title" xml:space="preserve"><value>İş</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q1" xml:space="preserve"><value>Sebepsiz yere işten çıkarıldım — ne yapabilirim?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q2" xml:space="preserve"><value>Kaç gün izin hakkım var?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q3" xml:space="preserve"><value>Yarı zamanlıdan tam zamanlıya geçebilir miyim?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter ve yardımlar</value><comment>не проверено</comment></data>
-  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Grundsicherungsgeld (Temmuz 2026’ya kadar: Bürgergeld) kimlere verilir?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Jobcenter’dan yardımı (Grundsicherungsgeld) kimler alabilir?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Jobcenter kiramı öder mi?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Jobcenter yardımımı kesti — itiraz edebilir miyim?</value><comment>не проверено</comment></data>
   <data name="Topic_Residence_Title" xml:space="preserve"><value>Oturum ve vatandaşlık</value><comment>не проверено</comment></data>
@@ -173,7 +173,7 @@
   <data name="Topic_Fines_Q3" xml:space="preserve"><value>Biletsiz yolculuğun cezası nedir?</value><comment>не проверено</comment></data>
   <data name="Topic_Tax_Title" xml:space="preserve"><value>Vergiler ve Kindergeld</value><comment>не проверено</comment></data>
   <data name="Topic_Tax_Q1" xml:space="preserve"><value>Kindergeld kimlere verilir?</value><comment>не проверено</comment></data>
-  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Kira gelirine vergi ödemem gerekir mi?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Daire kiraya verirsem vergi ödemem gerekir mi?</value><comment>не проверено</comment></data>
   <data name="Topic_Tax_Q3" xml:space="preserve"><value>Vergi beyannamesi vermek zorunda mıyım?</value><comment>не проверено</comment></data>
   <data name="LawName_bgb" xml:space="preserve"><value>Medeni Kanun</value><comment>не проверено</comment></data>
   <data name="LawName_stgb" xml:space="preserve"><value>Ceza Kanunu</value><comment>не проверено</comment></data>
@@ -213,4 +213,15 @@
   <data name="GlossaryLetters" xml:space="preserve"><value>Harflere göre</value><comment>не проверено</comment></data>
   <data name="GlossaryMainNorm" xml:space="preserve"><value>Temel hüküm:</value><comment>не проверено</comment></data>
   <data name="GlossarySearchTerm" xml:space="preserve"><value>Bu terimi içeren hükümleri bul</value><comment>не проверено</comment></data>
+  <data name="TopicDeadlines" xml:space="preserve"><value>Önemli süreler</value><comment>не проверено</comment></data>
+  <data name="TopicMain" xml:space="preserve"><value>En önemlisi</value><comment>не проверено</comment></data>
+  <data name="TopicSteps" xml:space="preserve"><value>Adım adım</value><comment>не проверено</comment></data>
+  <data name="TopicQuestions" xml:space="preserve"><value>Sık sorulan sorular</value><comment>не проверено</comment></data>
+  <data name="TopicAsk" xml:space="preserve"><value>Bu konuda kendi sorunuz</value><comment>не проверено</comment></data>
+  <data name="TopicBeratungshilfe" xml:space="preserve"><value>Düşük gelirde: oturduğunuz yerdeki sulh mahkemesine (Amtsgericht) gelir ve gider bilgileriyle başvuru. Mahkeme danışmanlık için belge verir; önce danışmana gidip başvuruyu dört hafta içinde de yapabilirsiniz.</value><comment>не проверено</comment></data>
+  <data name="TopicHelpUnchecked" xml:space="preserve"><value>Adı geçen kuruluşlar örnektir ve henüz hukuki olarak kontrol edilmemiştir.</value><comment>не проверено</comment></data>
+  <data name="TopicFooter" xml:space="preserve"><value>Sadeleştirilmiş anlatım. Yalnızca kanun metni bağlayıcıdır. Durum: {0}</value><comment>не проверено</comment></data>
+  <data name="TopicDraft" xml:space="preserve"><value>Taslak – yalnızca kontrol için, yayımlanmadı</value><comment>не проверено</comment></data>
+  <data name="TopicGermanUnchecked" xml:space="preserve"><value>Almanca metin: anadili konuşan biri kontrol etmeli</value><comment>не проверено</comment></data>
+  <data name="TopicNeedsReview" xml:space="preserve"><value>Kontrol gerekli: ilgili hükümler değişti</value><comment>не проверено</comment></data>
 </root>

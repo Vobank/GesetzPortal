@@ -146,13 +146,13 @@
   <data name="Topic_Housing_Title" xml:space="preserve"><value>Locuință și chirie</value><comment>не проверено</comment></data>
   <data name="Topic_Housing_Q1" xml:space="preserve"><value>Proprietarul a mărit chiria – este legal?</value><comment>не проверено</comment></data>
   <data name="Topic_Housing_Q2" xml:space="preserve"><value>Proprietarul vrea să mă evacueze ca să locuiască el</value><comment>не проверено</comment></data>
-  <data name="Topic_Housing_Q3" xml:space="preserve"><value>Când îmi primesc garanția înapoi?</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q3" xml:space="preserve"><value>În apartament e mucegai – pot plăti mai puțin?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Title" xml:space="preserve"><value>Muncă</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q1" xml:space="preserve"><value>Am fost concediat fără motiv – ce pot face?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q2" xml:space="preserve"><value>Câte zile de concediu mi se cuvin?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q3" xml:space="preserve"><value>Pot trece de la normă parțială la normă întreagă?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter și prestații</value><comment>не проверено</comment></data>
-  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Cine poate primi Grundsicherungsgeld (până în iulie 2026: Bürgergeld)?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Cine poate primi ajutor de la Jobcenter (Grundsicherungsgeld)?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Îmi plătește Jobcenter chiria?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Jobcenter mi-a redus banii – pot contesta?</value><comment>не проверено</comment></data>
   <data name="Topic_Residence_Title" xml:space="preserve"><value>Ședere și cetățenie</value><comment>не проверено</comment></data>
@@ -173,7 +173,7 @@
   <data name="Topic_Fines_Q3" xml:space="preserve"><value>Ce risc dacă circul fără bilet?</value><comment>не проверено</comment></data>
   <data name="Topic_Tax_Title" xml:space="preserve"><value>Impozite și Kindergeld</value><comment>не проверено</comment></data>
   <data name="Topic_Tax_Q1" xml:space="preserve"><value>Cine primește Kindergeld?</value><comment>не проверено</comment></data>
-  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Trebuie să plătesc impozit pe chiria încasată?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Trebuie să plătesc impozit dacă închiriez un apartament?</value><comment>не проверено</comment></data>
   <data name="Topic_Tax_Q3" xml:space="preserve"><value>Trebuie să depun declarație fiscală?</value><comment>не проверено</comment></data>
   <data name="LawName_bgb" xml:space="preserve"><value>Codul civil</value><comment>не проверено</comment></data>
   <data name="LawName_stgb" xml:space="preserve"><value>Codul penal</value><comment>не проверено</comment></data>
@@ -213,4 +213,15 @@
   <data name="GlossaryLetters" xml:space="preserve"><value>După literă</value><comment>не проверено</comment></data>
   <data name="GlossaryMainNorm" xml:space="preserve"><value>Dispoziția principală:</value><comment>не проверено</comment></data>
   <data name="GlossarySearchTerm" xml:space="preserve"><value>Găsiți dispoziții cu acest termen</value><comment>не проверено</comment></data>
+  <data name="TopicDeadlines" xml:space="preserve"><value>Termene importante</value><comment>не проверено</comment></data>
+  <data name="TopicMain" xml:space="preserve"><value>Esențialul</value><comment>не проверено</comment></data>
+  <data name="TopicSteps" xml:space="preserve"><value>Pas cu pas</value><comment>не проверено</comment></data>
+  <data name="TopicQuestions" xml:space="preserve"><value>Întrebări frecvente</value><comment>не проверено</comment></data>
+  <data name="TopicAsk" xml:space="preserve"><value>Întrebarea dvs. pe această temă</value><comment>не проверено</comment></data>
+  <data name="TopicBeratungshilfe" xml:space="preserve"><value>La venit redus: cerere la judecătoria locală (Amtsgericht) de la domiciliu, cu date despre venituri și cheltuieli. Instanța eliberează o adeverință pentru consiliere; puteți merge și întâi la consilier și depune cererea în patru săptămâni.</value><comment>не проверено</comment></data>
+  <data name="TopicHelpUnchecked" xml:space="preserve"><value>Organizațiile numite sunt exemple și nu au fost încă verificate juridic.</value><comment>не проверено</comment></data>
+  <data name="TopicFooter" xml:space="preserve"><value>Prezentare simplificată. Are valoare juridică doar textul legii. Situația la: {0}</value><comment>не проверено</comment></data>
+  <data name="TopicDraft" xml:space="preserve"><value>Ciornă – doar pentru verificare, nepublicată</value><comment>не проверено</comment></data>
+  <data name="TopicGermanUnchecked" xml:space="preserve"><value>text german – necesită verificare de un vorbitor nativ</value><comment>не проверено</comment></data>
+  <data name="TopicNeedsReview" xml:space="preserve"><value>Necesită verificare: dispozițiile legate s-au schimbat</value><comment>не проверено</comment></data>
 </root>

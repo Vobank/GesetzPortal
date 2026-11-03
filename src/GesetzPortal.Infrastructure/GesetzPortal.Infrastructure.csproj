@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
     <ProjectReference Include="..\GesetzPortal.Core\GesetzPortal.Core.csproj" />
@@ -14,6 +14,8 @@
     <EmbeddedResource Include="Glossary\synonyms.json" />
     <!-- Юридический глоссарий (Q16): термины, определения, переводы на 11 языков -->
     <EmbeddedResource Include="Glossary\glossary.json" />
+    <!-- Темы (пункт 4.4): тексты и нормы, на которых они основаны -->
+    <EmbeddedResource Include="Topics\topics.json" />
     <!-- Отрасли всех законов (Q18): правила и локальная модель, переносится в базу импортёром -->
     <EmbeddedResource Include="Areas\law-areas.json" Condition="Exists('Areas\law-areas.json')" />
   </ItemGroup>

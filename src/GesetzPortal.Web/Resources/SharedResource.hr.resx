@@ -146,13 +146,13 @@
   <data name="Topic_Housing_Title" xml:space="preserve"><value>Stanovanje i najam</value><comment>не проверено</comment></data>
   <data name="Topic_Housing_Q1" xml:space="preserve"><value>Najmodavac je povisio najamninu – je li to zakonito?</value><comment>не проверено</comment></data>
   <data name="Topic_Housing_Q2" xml:space="preserve"><value>Vlasnik me želi iseliti jer će sam stanovati</value><comment>не проверено</comment></data>
-  <data name="Topic_Housing_Q3" xml:space="preserve"><value>Kada ću dobiti natrag polog?</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q3" xml:space="preserve"><value>U stanu je plijesan – mogu li plaćati manje?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Title" xml:space="preserve"><value>Rad</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q1" xml:space="preserve"><value>Otpustili su me bez razloga – što mogu učiniti?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q2" xml:space="preserve"><value>Koliko dana godišnjeg odmora imam?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q3" xml:space="preserve"><value>Mogu li prijeći s nepunog na puno radno vrijeme?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter i naknade</value><comment>не проверено</comment></data>
-  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Tko može dobiti Grundsicherungsgeld (do srpnja 2026.: Bürgergeld)?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Tko može dobiti potporu Jobcentra (Grundsicherungsgeld)?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Plaća li Jobcenter moj najam?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Jobcenter mi je smanjio naknadu – mogu li se žaliti?</value><comment>не проверено</comment></data>
   <data name="Topic_Residence_Title" xml:space="preserve"><value>Boravak i državljanstvo</value><comment>не проверено</comment></data>
@@ -173,7 +173,7 @@
   <data name="Topic_Fines_Q3" xml:space="preserve"><value>Što mi prijeti za vožnju bez karte?</value><comment>не проверено</comment></data>
   <data name="Topic_Tax_Title" xml:space="preserve"><value>Porezi i Kindergeld</value><comment>не проверено</comment></data>
   <data name="Topic_Tax_Q1" xml:space="preserve"><value>Tko dobiva Kindergeld?</value><comment>не проверено</comment></data>
-  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Moram li plaćati porez na prihod od najma?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Moram li plaćati porez ako iznajmljujem stan?</value><comment>не проверено</comment></data>
   <data name="Topic_Tax_Q3" xml:space="preserve"><value>Moram li predati poreznu prijavu?</value><comment>не проверено</comment></data>
   <data name="LawName_bgb" xml:space="preserve"><value>Građanski zakonik</value><comment>не проверено</comment></data>
   <data name="LawName_stgb" xml:space="preserve"><value>Kazneni zakon</value><comment>не проверено</comment></data>
@@ -213,4 +213,15 @@
   <data name="GlossaryLetters" xml:space="preserve"><value>Po slovima</value><comment>не проверено</comment></data>
   <data name="GlossaryMainNorm" xml:space="preserve"><value>Glavni propis:</value><comment>не проверено</comment></data>
   <data name="GlossarySearchTerm" xml:space="preserve"><value>Pronađi propise s ovim pojmom</value><comment>не проверено</comment></data>
+  <data name="TopicDeadlines" xml:space="preserve"><value>Važni rokovi</value><comment>не проверено</comment></data>
+  <data name="TopicMain" xml:space="preserve"><value>Najvažnije</value><comment>не проверено</comment></data>
+  <data name="TopicSteps" xml:space="preserve"><value>Korak po korak</value><comment>не проверено</comment></data>
+  <data name="TopicQuestions" xml:space="preserve"><value>Tipična pitanja</value><comment>не проверено</comment></data>
+  <data name="TopicAsk" xml:space="preserve"><value>Vaše pitanje o ovoj temi</value><comment>не проверено</comment></data>
+  <data name="TopicBeratungshilfe" xml:space="preserve"><value>Uz niske prihode: zahtjev općinskom sudu (Amtsgericht) prema mjestu stanovanja, s podacima o prihodima i rashodima. Sud izdaje uputnicu za savjetovanje; može se i prvo otići savjetniku i podnijeti zahtjev u roku od četiri tjedna.</value><comment>не проверено</comment></data>
+  <data name="TopicHelpUnchecked" xml:space="preserve"><value>Navedene organizacije su primjeri i pravnik ih još nije provjerio.</value><comment>не проверено</comment></data>
+  <data name="TopicFooter" xml:space="preserve"><value>Pojednostavljeni prikaz. Pravnu snagu ima samo tekst zakona. Stanje: {0}</value><comment>не проверено</comment></data>
+  <data name="TopicDraft" xml:space="preserve"><value>Nacrt – samo za provjeru, nije objavljeno</value><comment>не проверено</comment></data>
+  <data name="TopicGermanUnchecked" xml:space="preserve"><value>njemački tekst – potrebna provjera izvornog govornika</value><comment>не проверено</comment></data>
+  <data name="TopicNeedsReview" xml:space="preserve"><value>Potrebna provjera: povezani propisi su se promijenili</value><comment>не проверено</comment></data>
 </root>

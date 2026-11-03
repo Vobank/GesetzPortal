@@ -129,6 +129,24 @@ public sealed class ImportWorker(
         await IndexEmbeddingsAsync(ct);
         // Новые и изменённые заголовки — перевод сразу после импорта (Q22), если включено
         await TranslateTitlesAsync(force: false, ct);
+        await CheckTopicsAsync(ct);
+    }
+
+    /// <summary>
+    /// Темы (пункт 4.4): если у нормы, на которой основан текст темы, появилась новая редакция — тема «нужна проверка»
+    /// (страница темы показывает это сама; здесь — запись в журнал для отчёта владельцу).
+    /// </summary>
+    private async Task CheckTopicsAsync(CancellationToken ct)
+    {
+        using var scope = scopes.CreateScope();
+        var catalog = scope.ServiceProvider.GetRequiredService<GesetzPortal.Infrastructure.Topics.TopicCatalog>();
+        var norms = scope.ServiceProvider.GetRequiredService<GesetzPortal.Infrastructure.Topics.TopicNorms>();
+        foreach (var topic in catalog.Topics)
+        {
+            var review = await norms.NeedsReviewAsync(topic, ct);
+            if (review.Count > 0)
+                logger.LogWarning("Тема «{Topic}» — нужна проверка: {Changes}", topic.Slug, string.Join("; ", review));
+        }
     }
 
     /// <summary>

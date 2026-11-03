@@ -33,6 +33,7 @@ builder.Services.AddConsultation(builder.Configuration.GetSection(ConsultationOp
     ServiceLifetime.Transient);
 var questionPage = builder.Configuration.GetSection(QuestionPageOptions.Section).Get<QuestionPageOptions>() ?? new QuestionPageOptions();
 builder.Services.AddSingleton(questionPage);
+builder.Services.AddSingleton(builder.Configuration.GetSection(TopicPageOptions.Section).Get<TopicPageOptions>() ?? new TopicPageOptions());
 builder.Services.AddSingleton<QuestionRateLimiter>();
 builder.Services.AddSingleton<SiteFacts>();
 

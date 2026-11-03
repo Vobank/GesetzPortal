@@ -1,0 +1,283 @@
+// Темы на главной (пункт 4.4 задания по дизайну). Тексты — по черновику docs/reports/topics-draft.md с правками владельца
+// от 03.11.2026; каждое утверждение сверено с текстом нормы в базе на дату checkedOn ("norms": "закон норма абзац").
+// Нормы в "help" не показываются людям — они для проверки после импорта и для юриста. Немецкие тексты — нужна проверка
+// носителем. Перед публикацией — проверка юристом (Q8); на запущенном сайте темы выключены (Topics:Enabled).
+{
+  "checkedOn": "2026-11-03",
+  "topics": [
+    {
+      "slug": "wohnen", "key": "Housing", "area": "Civil",
+      "title": { "ru": "Жильё и аренда", "de": "Wohnen und Miete" },
+      "lead": {
+        "ru": "Аренда квартиры: что должен арендодатель, когда можно платить меньше, повышение платы, расторжение договора и залог.",
+        "de": "Wohnungsmiete: Pflichten des Vermieters, Mietminderung, Mieterhöhung, Kündigung und Kaution." },
+      "deadlines": [
+        { "ru": "Повышение до местного уровня: подумать можно до конца второго месяца после получения письма; если согласились — новая плата с третьего месяца.",
+          "de": "Mieterhöhung auf die Vergleichsmiete: Bedenkzeit bis zum Ende des zweiten Monats nach Zugang; bei Zustimmung gilt die neue Miete ab dem dritten Monat.",
+          "norms": ["bgb 558b 1", "bgb 558b 2"] },
+        { "ru": "Расторжение арендодателем: письмо не позже третьего рабочего дня месяца — договор кончается в конце следующего за ним месяца; через 5 и 8 лет аренды — на 3 месяца позже.",
+          "de": "Kündigung durch den Vermieter: spätestens am dritten Werktag eines Monats zum Ende des übernächsten Monats; nach fünf und acht Jahren jeweils drei Monate länger.",
+          "norms": ["bgb 573c 1"] },
+        { "ru": "Возражение против расторжения из-за тяжёлого положения — письменно, не позже чем за два месяца до окончания аренды.",
+          "de": "Widerspruch gegen die Kündigung wegen Härte – in Textform spätestens zwei Monate vor Ende des Mietverhältnisses.",
+          "norms": ["bgb 574 1", "bgb 574b 1", "bgb 574b 2"] }
+      ],
+      "points": [
+        { "ru": "Арендодатель обязан передать квартиру пригодной для жилья и поддерживать её в таком состоянии.",
+          "de": "Der Vermieter muss die Wohnung in gebrauchsfähigem Zustand übergeben und erhalten.", "norms": ["bgb 535 1"] },
+        { "ru": "О недостатке (плесень, сломанное отопление) сразу сообщите арендодателю — иначе можно потерять право платить меньше.",
+          "de": "Einen Mangel (Schimmel, defekte Heizung) sofort dem Vermieter melden – sonst kann das Recht auf Minderung entfallen.", "norms": ["bgb 536c 1", "bgb 536c 2"] },
+        { "ru": "Пока недостаток мешает пользоваться квартирой, плата снижается; если жить в ней невозможно — за это время не платят.",
+          "de": "Solange ein Mangel die Nutzung beeinträchtigt, ist die Miete gemindert; ist die Wohnung unbenutzbar, entfällt die Miete.", "norms": ["bgb 536 1"] },
+        { "ru": "Повысить плату до обычной для местности можно, только если она не менялась 15 месяцев, и не больше чем на 20 % за три года (в некоторых городах — на 15 %). Для этого нужно ваше согласие.",
+          "de": "Eine Erhöhung bis zur ortsüblichen Vergleichsmiete ist nur nach 15 Monaten unveränderter Miete und höchstens um 20 % in drei Jahren möglich (in manchen Städten 15 %). Dafür ist Ihre Zustimmung nötig.", "norms": ["bgb 558 1", "bgb 558 3", "bgb 558b 1"] },
+        { "ru": "Расторгнуть договор арендодатель может только при законной причине — например, квартира нужна ему или его семье. Причину он пишет в письме, а расторжение действует только на бумаге с подписью.",
+          "de": "Kündigen darf der Vermieter nur mit berechtigtem Interesse, z. B. Eigenbedarf. Die Gründe gehören ins Kündigungsschreiben; die Kündigung muss schriftlich sein.", "norms": ["bgb 573 1", "bgb 573 2", "bgb 573 3", "bgb 568 1"] },
+        { "ru": "Залог — не больше трёх месячных плат без коммунальных платежей, платить можно тремя частями; арендодатель хранит его отдельно от своих денег.",
+          "de": "Die Kaution beträgt höchstens drei Monatsmieten ohne Betriebskosten, zahlbar in drei Raten; der Vermieter legt sie getrennt von seinem Vermögen an.", "norms": ["bgb 551 1", "bgb 551 2", "bgb 551 3"] },
+        { "ru": "Расчёт коммунальных платежей — раз в год и не позже 12 месяцев после окончания периода; позже арендодатель доплату требовать уже не может.",
+          "de": "Die Betriebskostenabrechnung kommt jährlich, spätestens zwölf Monate nach Ende des Abrechnungszeitraums; danach sind Nachforderungen in der Regel ausgeschlossen.", "norms": ["bgb 556 3"] }
+      ],
+      "help": [
+        { "name": "Mieterverein", "ru": "союз квартиросъёмщиков: консультирует своих членов по аренде, помогает в спорах с арендодателем", "de": "berät Mitglieder zu allen Mietfragen und unterstützt bei Streit mit dem Vermieter", "norms": ["rdg 7 1"] },
+        { "name": "Verbraucherzentrale", "ru": "центр защиты прав потребителей: консультирует, в том числе по коммунальным платежам и энергии", "de": "berät Verbraucher, u. a. zu Nebenkosten und Energie", "norms": ["rdg 8 1"] }
+      ]
+    },
+    {
+      "slug": "arbeit", "key": "Work", "area": "Labour",
+      "title": { "ru": "Работа", "de": "Arbeit" },
+      "lead": {
+        "ru": "Работа по найму: увольнение, отпуск, болезнь, минимальная зарплата, неполный и полный рабочий день.",
+        "de": "Arbeitsverhältnis: Kündigung, Urlaub, Krankheit, Mindestlohn, Teilzeit und Vollzeit." },
+      "deadlines": [
+        { "ru": "Оспорить увольнение можно только иском в трудовой суд — в течение трёх недель после получения письма.",
+          "de": "Gegen eine Kündigung hilft nur eine Klage beim Arbeitsgericht – innerhalb von drei Wochen nach Zugang.", "norms": ["kschg 4"] },
+        { "ru": "Сократить рабочее время: заявите работодателю письменно не позже чем за три месяца.",
+          "de": "Verringerung der Arbeitszeit: spätestens drei Monate vorher in Textform beantragen.", "norms": ["tzbfg 8 2"] }
+      ],
+      "points": [
+        { "ru": "Увольнение действует только на бумаге с собственноручной подписью; увольнение по e-mail или в мессенджере недействительно.",
+          "de": "Eine Kündigung ist nur schriftlich mit eigenhändiger Unterschrift wirksam; per E-Mail oder Messenger ist sie unwirksam.", "norms": ["bgb 623", "bgb 126 1"] },
+        { "ru": "Если вы работаете больше шести месяцев и закон о защите от увольнения применяется (как правило, в фирмах больше чем с десятью работниками), нужна причина: ваше поведение, ваша личность или нужды предприятия.",
+          "de": "Nach mehr als sechs Monaten im Betrieb und wenn das Kündigungsschutzgesetz gilt (in der Regel bei mehr als zehn Beschäftigten), braucht die Kündigung einen Grund: Verhalten, Person oder dringende betriebliche Erfordernisse.", "norms": ["kschg 1 1", "kschg 1 2", "kschg 23 1"] },
+        { "ru": "Срок предупреждения — от четырёх недель; чем дольше вы работаете, тем он длиннее.",
+          "de": "Die Kündigungsfrist beträgt mindestens vier Wochen und wird mit der Beschäftigungsdauer länger.", "norms": ["bgb 622 1", "bgb 622 2"] },
+        { "ru": "Отпуск — не меньше 24 рабочих дней в году при шестидневной неделе (рабочими считаются все дни, кроме воскресений и праздников), то есть четыре недели; при пятидневной неделе это 20 дней. Перенести на следующий год можно только по уважительной причине и до конца марта.",
+          "de": "Der Urlaub beträgt mindestens 24 Werktage (alle Tage außer Sonn- und Feiertagen), also vier Wochen; bei einer Fünf-Tage-Woche sind das 20 Arbeitstage. Übertragung ins nächste Jahr nur aus dringenden Gründen und bis Ende März.", "norms": ["burlg 3 1", "burlg 3 2", "burlg 7 3"] },
+        { "ru": "При болезни работодатель платит зарплату до шести недель, если вы работаете у него больше четырёх недель.",
+          "de": "Bei Krankheit zahlt der Arbeitgeber bis zu sechs Wochen weiter, wenn das Arbeitsverhältnis länger als vier Wochen besteht.", "norms": ["entgfg 3 1", "entgfg 3 3"] },
+        { "ru": "Минимальная зарплата — 13,90 € брутто в час с 1 января 2026 года, 14,60 € — с 1 января 2027 года.",
+          "de": "Der Mindestlohn beträgt 13,90 Euro brutto je Stunde ab 1. Januar 2026 und 14,60 Euro ab 1. Januar 2027.", "norms": ["milog 1 1", "milov5 1"] },
+        { "ru": "Хотите работать больше часов — сообщите письменно: при свободном месте работодатель должен предпочесть вас. Сократить время на срок от года до пяти лет можно в фирмах больше чем с 45 работниками.",
+          "de": "Wer länger arbeiten möchte, teilt das in Textform mit: Bei einem freien Arbeitsplatz ist er bevorzugt zu berücksichtigen. Eine befristete Verringerung (ein bis fünf Jahre) gibt es in Betrieben mit mehr als 45 Beschäftigten.", "norms": ["tzbfg 9", "tzbfg 9a 1"] }
+      ],
+      "help": [
+        { "name": "Gewerkschaft", "ru": "профсоюз: консультирует своих членов и может представлять их в трудовом суде", "de": "berät Mitglieder und kann sie vor dem Arbeitsgericht vertreten", "norms": ["rdg 7 1", "arbgg 11 2"] },
+        { "name": "Arbeitsgericht (Rechtsantragstelle)", "ru": "трудовой суд: иск можно подать без адвоката — устно, под запись в суде. В первой инстанции каждая сторона сама платит своему адвокату, даже при выигрыше", "de": "Klage ohne Anwalt möglich – mündlich zu Protokoll der Geschäftsstelle. In der ersten Instanz trägt jede Seite ihre Anwaltskosten selbst, auch wenn sie gewinnt", "norms": ["arbgg 11 1", "arbgg 46 2", "zpo 496", "arbgg 12a 1"] }
+      ]
+    },
+    {
+      "slug": "jobcenter", "key": "Jobcenter", "area": "Social",
+      "title": { "ru": "Jobcenter и пособия", "de": "Jobcenter und Sozialleistungen" },
+      "lead": {
+        "ru": "Grundsicherungsgeld (до июля 2026 — Bürgergeld) от Jobcenter: кто получает, что оплачивается, когда пособие уменьшают и как обжаловать решение.",
+        "de": "Grundsicherungsgeld (bis Juli 2026: Bürgergeld) vom Jobcenter: wer es bekommt, was gezahlt wird, wann gekürzt wird und wie man widerspricht.",
+        "norms": ["sgb-ii 19 1"] },
+      "deadlines": [
+        { "ru": "Возражение (Widerspruch) против решения Jobcenter — в течение месяца.",
+          "de": "Widerspruch gegen einen Bescheid des Jobcenters – innerhalb eines Monats.", "norms": ["sgg 84 1"] },
+        { "ru": "Пособие платят только с месяца подачи заявления — подавайте сразу.",
+          "de": "Leistungen gibt es erst ab dem Monat der Antragstellung – also sofort beantragen.", "norms": ["sgb-ii 37 2"] },
+        { "ru": "Исправить неверное решение задним числом можно только за один год (в других социальных пособиях — за четыре).",
+          "de": "Rückwirkend korrigiert wird ein falscher Bescheid im SGB II nur für ein Jahr (bei anderen Sozialleistungen vier Jahre).", "norms": ["sgb-ii 40 1", "sgb-x 44 4"] }
+      ],
+      "points": [
+        { "ru": "Пособие получают трудоспособные люди от 15 лет до пенсионного возраста, которые нуждаются в помощи и обычно живут в Германии; для некоторых иностранцев есть исключения.",
+          "de": "Erwerbsfähige, hilfebedürftige Menschen ab 15 Jahren bis zur Altersgrenze mit gewöhnlichem Aufenthalt in Deutschland; für bestimmte Ausländer gelten Ausnahmen.", "norms": ["sgb-ii 7 1"] },
+        { "ru": "Пособие включает обычную потребность (еда, одежда, хозяйство, личные нужды), надбавки и расходы на жильё и отопление.",
+          "de": "Es umfasst den Regelbedarf (Ernährung, Kleidung, Hausrat, persönliche Bedürfnisse), Mehrbedarfe sowie Unterkunft und Heizung.", "norms": ["sgb-ii 19 1", "sgb-ii 20 1"] },
+        { "ru": "Жильё оплачивается в фактическом размере, если оно соразмерно. Первый год — как правило, в фактическом размере, но не больше полуторного размера соразмерной платы; есть и другие ограничения.",
+          "de": "Die Wohnkosten werden in tatsächlicher Höhe übernommen, soweit angemessen. Im ersten Jahr in der Regel in tatsächlicher Höhe, aber höchstens bis zum Eineinhalbfachen des Angemessenen; es gibt weitere Grenzen.", "norms": ["sgb-ii 22 1"] },
+        { "ru": "До договора на новую квартиру получите согласие (Zusicherung) Jobcenter.",
+          "de": "Vor dem Mietvertrag für eine neue Wohnung die Zusicherung des Jobcenters einholen.", "norms": ["sgb-ii 22 4"] },
+        { "ru": "За нарушение обязанностей пособие уменьшают на 30 % обычной потребности; повторные уменьшения вместе — тоже не больше 30 %. Если вы отказываетесь от работы, которую можно сразу начать, обычную потребность могут не платить совсем. Расходы на жильё не уменьшают.",
+          "de": "Bei Pflichtverletzungen wird um 30 % des Regelbedarfs gemindert; auch wiederholte Minderungen zusammen höchstens 30 %. Wer eine sofort mögliche zumutbare Arbeit verweigert, kann den Regelbedarf ganz verlieren. Wohnkosten werden nicht gekürzt.", "norms": ["sgb-ii 31a 1", "sgb-ii 31a 4", "sgb-ii 31a 7"] },
+        { "ru": "Если вы повторно не приходите на встречу в Jobcenter без уважительной причины, пособие уменьшают на 30 % на месяц.",
+          "de": "Wer wiederholt ohne wichtigen Grund nicht zum Termin erscheint, bekommt einen Monat lang 30 % weniger.", "norms": ["sgb-ii 32 1", "sgb-ii 32 2"] },
+        { "ru": "Вы имеете право на консультацию о своих правах в самом Jobcenter.",
+          "de": "Sie haben Anspruch auf Beratung über Ihre Rechte beim Jobcenter.", "norms": ["sgb-i 14"] }
+      ],
+      "help": [
+        { "name": "Sozialverbände (VdK, SoVD)", "ru": "социальные союзы: консультируют членов по пособиям, помогают с возражением", "de": "beraten Mitglieder zu Sozialleistungen und helfen beim Widerspruch", "norms": ["rdg 7 1"] },
+        { "name": "Caritas, Diakonie, AWO, DRK (Sozialberatung)", "ru": "социальная консультация благотворительных организаций — бесплатно для всех", "de": "kostenlose Sozialberatung der Wohlfahrtsverbände", "norms": ["rdg 8 1"] }
+      ]
+    },
+    {
+      "slug": "aufenthalt", "key": "Residence", "area": "Migration",
+      "title": { "ru": "Вид на жительство и гражданство", "de": "Aufenthalt und Einbürgerung" },
+      "lead": {
+        "ru": "Вид на жительство, продление, право на работу, временная защита для беженцев из Украины и немецкое гражданство.",
+        "de": "Aufenthaltstitel, Verlängerung, Arbeiten, vorübergehender Schutz für Geflüchtete aus der Ukraine und Einbürgerung." },
+      "deadlines": [
+        { "ru": "Продление подавайте до окончания срока — тогда прежний вид на жительство действует до решения, вам выдают Fiktionsbescheinigung.",
+          "de": "Verlängerung vor Ablauf beantragen – dann gilt der bisherige Titel bis zur Entscheidung fort; Sie erhalten eine Fiktionsbescheinigung.", "norms": ["aufenthg 81 4", "aufenthg 81 5"] }
+      ],
+      "points": [
+        { "ru": "Иностранцу для жизни в Германии нужен вид на жительство, если право ЕС или соглашения не говорят иного.",
+          "de": "Ausländer brauchen einen Aufenthaltstitel, soweit EU-Recht oder Abkommen nichts anderes bestimmen.", "norms": ["aufenthg 4 1"] },
+        { "ru": "Обычный вид на жительство — срочный. Бессрочный (Niederlassungserlaubnis) — в частности после пяти лет с видом на жительство, при обеспеченном доходе, 60 месяцах пенсионных взносов и других условиях.",
+          "de": "Die Aufenthaltserlaubnis ist befristet. Die Niederlassungserlaubnis gibt es u. a. nach fünf Jahren Aufenthaltserlaubnis, mit gesichertem Lebensunterhalt, 60 Monaten Rentenbeiträgen und weiteren Voraussetzungen.", "norms": ["aufenthg 7 1", "aufenthg 9 2"] },
+        { "ru": "Работать можно, если закон не запрещает; разрешено ли и с какими ограничениями — написано в самом документе.",
+          "de": "Arbeiten ist erlaubt, wenn kein Gesetz es verbietet; ob und mit welchen Beschränkungen, steht im Aufenthaltstitel.", "norms": ["aufenthg 4a 1", "aufenthg 4a 3"] },
+        { "ru": "Беженцы из Украины получают вид на жительство для временной защиты на срок, установленный решением ЕС; жить нужно там, куда распределили.",
+          "de": "Geflüchtete aus der Ukraine erhalten eine Aufenthaltserlaubnis zum vorübergehenden Schutz für die Dauer nach dem EU-Beschluss; Wohnsitz ist am zugewiesenen Ort.", "norms": ["aufenthg 24 1", "aufenthg 24 5"] },
+        { "ru": "Гражданство по заявлению — после пяти лет законной жизни в Германии и при других условиях, в том числе немецкий на уровне B1 и тест.",
+          "de": "Einbürgerung auf Antrag nach fünf Jahren rechtmäßigen Aufenthalts und bei weiteren Voraussetzungen, u. a. Deutsch auf Stufe B1 und Einbürgerungstest.", "norms": ["stag 10 1", "stag 10 4", "stag 10 5"] },
+        { "ru": "Отказываться от прежнего гражданства для натурализации больше не нужно: это условие исключено из закона.",
+          "de": "Die frühere Staatsangehörigkeit muss für die Einbürgerung nicht mehr aufgegeben werden: Diese Voraussetzung ist gestrichen.", "norms": ["stag 10 1"] },
+        { "ru": "Решения принимает ведомство по делам иностранцев (Ausländerbehörde).",
+          "de": "Zuständig ist die Ausländerbehörde.", "norms": ["aufenthg 71 1"] }
+      ],
+      "help": [
+        { "name": "Migrationsberatung für Erwachsene (MBE)", "ru": "миграционная консультация для взрослых — бесплатно, по пребыванию, работе, языку", "de": "kostenlose Beratung zu Aufenthalt, Arbeit und Sprache", "norms": ["rdg 8 1"] },
+        { "name": "Jugendmigrationsdienste", "ru": "миграционные службы для молодёжи", "de": "Beratung für junge Menschen mit Migrationsgeschichte", "norms": ["rdg 8 1"] },
+        { "name": "Caritas, Diakonie, AWO, DRK (Sozialberatung)", "ru": "социальная консультация благотворительных организаций", "de": "Sozialberatung der Wohlfahrtsverbände", "norms": ["rdg 8 1"] }
+      ]
+    },
+    {
+      "slug": "asyl", "key": "Asylum", "area": "Migration",
+      "title": { "ru": "Убежище", "de": "Asyl" },
+      "alert": {
+        "ru": "Сроки очень короткие — одна или две недели. Сразу обратитесь за консультацией.",
+        "de": "Die Fristen sind sehr kurz – eine oder zwei Wochen. Lassen Sie sich sofort beraten.", "norms": ["asylg 74 1", "asylg 36 2"] },
+      "lead": {
+        "ru": "Процедура убежища: заявление, собеседование, решение, обжалование и пособия.",
+        "de": "Asylverfahren: Antrag, Anhörung, Entscheidung, Klage und Leistungen." },
+      "deadlines": [
+        { "ru": "Иск против отказа — как правило, в течение двух недель после вручения решения, в отдельных случаях — одной недели.",
+          "de": "Klage gegen die Ablehnung – in der Regel innerhalb von zwei Wochen nach Zustellung, in bestimmten Fällen innerhalb einer Woche.", "norms": ["asylg 74 1"] },
+        { "ru": "Срочное заявление в суд, чтобы остановить высылку, — в течение одной недели.",
+          "de": "Eilantrag gegen die Abschiebungsandrohung – innerhalb einer Woche.", "norms": ["asylg 36 2"] },
+        { "ru": "Факты и доказательства для иска — в течение месяца после вручения решения.",
+          "de": "Tatsachen und Beweismittel zur Klagebegründung – innerhalb eines Monats nach Zustellung.", "norms": ["asylg 74 2"] }
+      ],
+      "points": [
+        { "ru": "Кто въехал в Германию без разрешения, должен сразу обратиться в центр приёма или заявить об убежище в ведомстве по делам иностранцев или в полиции; само заявление подают лично в BAMF.",
+          "de": "Wer unerlaubt eingereist ist, muss sich unverzüglich bei einer Aufnahmeeinrichtung melden oder bei Ausländerbehörde oder Polizei um Asyl nachsuchen; der Antrag wird persönlich beim BAMF gestellt.", "norms": ["asylg 13 2", "asylg 14 1"] },
+        { "ru": "На собеседовании назовите все факты, которые мешают высылке: поздние сведения могут не учесть.",
+          "de": "In der Anhörung alle Tatsachen nennen, die einer Abschiebung entgegenstehen: Späteres Vorbringen kann unberücksichtigt bleiben.", "norms": ["asylg 25 1", "asylg 25 2"] },
+        { "ru": "На собеседование можно прийти с представителем или помощником.",
+          "de": "Zur Anhörung kann ein Bevollmächtigter oder Beistand mitkommen.", "norms": ["asylg 25 4"] },
+        { "ru": "На время процедуры — пособия на еду, жильё, отопление, одежду, здоровье и личные нужды; через 36 месяцев — по правилам социальной помощи.",
+          "de": "Während des Verfahrens Leistungen für Ernährung, Unterkunft, Heizung, Kleidung, Gesundheit und persönliche Bedürfnisse; nach 36 Monaten entsprechend der Sozialhilfe.", "norms": ["asylblg 3 1", "asylblg 2 1"] },
+        { "ru": "Работать в первые месяцы, как правило, нельзя; разрешение возможно через три месяца.",
+          "de": "In den ersten Monaten ist Arbeiten meist nicht erlaubt; eine Erlaubnis ist nach drei Monaten möglich.", "norms": ["asylg 61 1", "asylg 61 2"] }
+      ],
+      "help": [
+        { "name": "Flüchtlingsberatung", "ru": "консультации для беженцев (часто при благотворительных организациях и советах по делам беженцев)", "de": "Beratungsstellen für Geflüchtete (oft bei Wohlfahrtsverbänden und Flüchtlingsräten)", "norms": ["rdg 8 1"] },
+        { "name": "Refugee Law Clinics", "ru": "бесплатные консультации студентов-юристов под руководством юристов", "de": "kostenlose Beratung durch Jurastudierende unter juristischer Anleitung", "norms": ["rdg 6 2"] },
+        { "name": "Caritas, Diakonie, AWO, DRK (Sozialberatung)", "ru": "социальная консультация благотворительных организаций", "de": "Sozialberatung der Wohlfahrtsverbände", "norms": ["rdg 8 1"] }
+      ]
+    },
+    {
+      "slug": "post-vom-amt", "key": "Letter", "area": "Administrative",
+      "title": { "ru": "Мне пришло письмо от ведомства", "de": "Post vom Amt" },
+      "lead": {
+        "ru": "Как понять, что за письмо пришло, найти срок и ответить вовремя.",
+        "de": "Wie Sie verstehen, was für ein Brief gekommen ist, die Frist finden und rechtzeitig antworten." },
+      "deadlines": [
+        { "ru": "Обычный срок — один месяц: возражение против решения ведомства или Jobcenter, возражение (Einspruch) против решения налоговой.",
+          "de": "Übliche Frist: ein Monat – Widerspruch gegen Bescheide von Behörden und Jobcenter, Einspruch gegen Steuerbescheide.", "norms": ["vwgo 70 1", "sgg 84 1", "ao 355 1"] },
+        { "ru": "Против штрафа (Bußgeldbescheid) — две недели.",
+          "de": "Gegen einen Bußgeldbescheid – zwei Wochen.", "norms": ["owig 67 1"] },
+        { "ru": "Если в конце письма нет разъяснения о сроке или оно неверное, срок не начинается — обжаловать можно в течение года.",
+          "de": "Fehlt die Rechtsbehelfsbelehrung oder ist sie falsch, läuft die Frist nicht – dann gilt ein Jahr.", "norms": ["vwgo 58 1", "vwgo 58 2"] }
+      ],
+      "stepwise": true,
+      "points": [
+        { "ru": "Кто прислал: название ведомства должно быть видно в письме.",
+          "de": "Wer schreibt: Die Behörde muss im Brief erkennbar sein.", "norms": ["vwvfg 37 3"] },
+        { "ru": "Что это за документ: Bescheid — решение по вашему делу; Anhörung — вам дают высказаться до решения; Mahnung — напоминание об оплате перед взысканием.",
+          "de": "Was für ein Schreiben: Bescheid – Entscheidung über Ihren Fall; Anhörung – Gelegenheit zur Äußerung vor der Entscheidung; Mahnung – Zahlungserinnerung vor der Vollstreckung.", "norms": ["vwvfg 35", "vwvfg 28 1", "ao 259"] },
+        { "ru": "Найдите срок в разъяснении в конце письма (Rechtsbehelfsbelehrung): что можно подать, куда и в какой срок.",
+          "de": "Frist in der Rechtsbehelfsbelehrung am Ende suchen: welcher Rechtsbehelf, wo, in welcher Frist.", "norms": ["vwgo 58 1"] },
+        { "ru": "Как считается срок: письмо по почте считается полученным на 4-й день после отправки, от этого дня — месяц (или срок из разъяснения).",
+          "de": "Fristberechnung: Ein Brief per Post gilt am vierten Tag nach Aufgabe zur Post als bekannt gegeben; ab dann läuft ein Monat (oder die Frist aus der Belehrung).", "norms": ["vwvfg 41 2", "vwgo 70 1"] },
+        { "ru": "Ответьте письменно и подпишите; сохраните копию и подтверждение отправки. Обычный e-mail, как правило, не подходит: электронная форма требует квалифицированной электронной подписи или особых способов передачи.",
+          "de": "Schriftlich antworten und unterschreiben; Kopie und Versandnachweis aufbewahren. Eine einfache E-Mail genügt in der Regel nicht: Die elektronische Form verlangt eine qualifizierte elektronische Signatur oder besondere Übermittlungswege.", "norms": ["vwgo 70 1", "vwvfg 3a 2", "vwvfg 3a 3"] },
+        { "ru": "Иногда возражение не подают, а сразу идут в суд — если так установлено законом; это будет написано в разъяснении в конце письма.",
+          "de": "Manchmal gibt es keinen Widerspruch, sondern gleich die Klage – wenn ein Gesetz das bestimmt; das steht dann in der Rechtsbehelfsbelehrung.", "norms": ["vwgo 68 1", "vwgo 58 1"] }
+      ],
+      "help": [
+        { "name": "Behörde selbst", "ru": "социальные ведомства обязаны разъяснить ваши права и помочь правильно оформить заявление", "de": "Sozialleistungsträger müssen über Rechte beraten und bei Anträgen helfen", "norms": ["sgb-i 14", "sgb-i 16 3"] },
+        { "name": "Caritas, Diakonie, AWO, DRK (Sozialberatung)", "ru": "помогают понять письмо и ответить на него", "de": "helfen beim Verstehen und Beantworten von Behördenbriefen", "norms": ["rdg 8 1"] },
+        { "name": "Verbraucherzentrale", "ru": "консультирует по письмам о долгах и взысканию", "de": "berät bei Forderungen und Inkasso", "norms": ["rdg 8 1"] }
+      ]
+    },
+    {
+      "slug": "bussgeld-polizei-gericht", "key": "Fines", "area": "Criminal",
+      "title": { "ru": "Штрафы, полиция, суд", "de": "Bußgeld, Polizei, Gericht" },
+      "lead": {
+        "ru": "Штраф за нарушение, вызов в полицию свидетелем или подозреваемым, проезд без билета, приказ о наказании.",
+        "de": "Bußgeld, Vorladung als Zeuge oder Beschuldigter, Fahren ohne Fahrschein, Strafbefehl." },
+      "deadlines": [
+        { "ru": "Возражение против штрафа (Bußgeldbescheid) — в течение двух недель после вручения.",
+          "de": "Einspruch gegen den Bußgeldbescheid – innerhalb von zwei Wochen nach Zustellung.", "norms": ["owig 67 1"] },
+        { "ru": "Возражение против приказа о наказании (Strafbefehl) — в течение двух недель.",
+          "de": "Einspruch gegen einen Strafbefehl – innerhalb von zwei Wochen.", "norms": ["stpo 410 1"] }
+      ],
+      "points": [
+        { "ru": "Штраф за нарушение правил дорожного движения назначают по каталогу; в населённом пункте — не больше 50 км/ч, если знаки не говорят иного.",
+          "de": "Verkehrsverstöße werden nach dem Bußgeldkatalog geahndet; innerorts gilt höchstens 50 km/h, soweit nichts anderes angeordnet ist.", "norms": ["bkatv 1 1", "stvo 3 3"] },
+        { "ru": "В решении о штрафе указаны нарушение, доказательства и сумма; без возражения оно вступает в силу.",
+          "de": "Der Bußgeldbescheid nennt Tat, Beweismittel und Geldbuße; ohne Einspruch wird er rechtskräftig.", "norms": ["owig 66 1", "owig 66 2"] },
+        { "ru": "Если вас подозревают, вы вправе молчать и до допроса поговорить с адвокатом — об этом обязаны сказать и в полиции.",
+          "de": "Als Beschuldigter dürfen Sie schweigen und vorher einen Verteidiger befragen – darauf muss auch die Polizei hinweisen.", "norms": ["stpo 136 1", "stpo 163a 4"] },
+        { "ru": "Свидетель обязан прийти в полицию, если вызов идёт по поручению прокуратуры, но может не отвечать на вопросы, опасные для него или его близких.",
+          "de": "Zeugen müssen bei der Polizei erscheinen, wenn die Ladung auf einem Auftrag der Staatsanwaltschaft beruht, dürfen aber Fragen nicht beantworten, die sie oder Angehörige belasten würden.", "norms": ["stpo 163 3", "stpo 55 1"] },
+        { "ru": "Проезд без билета: перевозчик вправе взять повышенную плату до 60 € (или двойную цену билета, если это больше); кроме того, возможно уголовное преследование.",
+          "de": "Fahren ohne gültigen Fahrschein: Das Verkehrsunternehmen kann ein erhöhtes Beförderungsentgelt bis 60 Euro verlangen (oder den doppelten Fahrpreis, wenn höher); daneben ist Strafverfolgung möglich.", "norms": ["befbedv 9 1", "befbedv 9 2", "stgb 265a 1"] },
+        { "ru": "Защитника можно взять на любом этапе; в тяжёлых случаях суд назначает его сам.",
+          "de": "Einen Verteidiger können Sie in jeder Lage des Verfahrens hinzuziehen; in schweren Fällen wird einer bestellt.", "norms": ["stpo 137 1", "stpo 140 1"] }
+      ],
+      "help": [
+        { "name": "Rechtsanwalt / Strafverteidiger", "ru": "адвокат-защитник; в тяжёлых случаях суд назначает защитника сам (Pflichtverteidigung)", "de": "Strafverteidigung; in schweren Fällen Pflichtverteidigung", "norms": ["stpo 140 1"] }
+      ]
+    },
+    {
+      "slug": "steuern-kindergeld", "key": "Tax", "area": "Tax",
+      "title": { "ru": "Налоги и Kindergeld", "de": "Steuern und Kindergeld" },
+      "lead": {
+        "ru": "Пособие на детей (Kindergeld), налоговая декларация, доход от сдачи жилья и возражение против решения налоговой.",
+        "de": "Kindergeld, Steuererklärung, Mieteinnahmen und Einspruch gegen den Steuerbescheid." },
+      "deadlines": [
+        { "ru": "Kindergeld задним числом выплачивают только за 6 месяцев до месяца заявления — подавайте сразу.",
+          "de": "Kindergeld wird rückwirkend nur für sechs Monate vor dem Antragsmonat ausgezahlt – sofort beantragen.", "norms": ["estg 70 1"] },
+        { "ru": "Если декларация обязательна и вы готовите её сами — срок семь месяцев после окончания года.",
+          "de": "Pflicht-Steuererklärung ohne Steuerberater: sieben Monate nach Ablauf des Jahres.", "norms": ["ao 149 2"] },
+        { "ru": "Добровольно декларацию можно подать, как правило, в течение четырёх лет — так можно вернуть удержанный налог.",
+          "de": "Freiwillig kann die Erklärung in der Regel innerhalb von vier Jahren abgegeben werden – so lässt sich einbehaltene Lohnsteuer zurückholen.", "norms": ["estg 46 2", "ao 169 2"] },
+        { "ru": "Возражение (Einspruch) против решения налоговой — один месяц.",
+          "de": "Einspruch gegen einen Steuerbescheid – ein Monat.", "norms": ["ao 355 1"] }
+      ],
+      "points": [
+        { "ru": "Kindergeld получает тот, кто живёт в Германии (или платит здесь налоги как резидент) и имеет налоговый идентификационный номер (Steuer-ID).",
+          "de": "Kindergeld erhält, wer in Deutschland wohnt (oder unbeschränkt steuerpflichtig ist) und durch die Steuer-ID identifiziert ist.", "norms": ["estg 62 1"] },
+        { "ru": "Иностранцы без права свободного передвижения получают Kindergeld только с определёнными видами на жительство.",
+          "de": "Nicht freizügigkeitsberechtigte Ausländer erhalten Kindergeld nur mit bestimmten Aufenthaltstiteln.", "norms": ["estg 62 2"] },
+        { "ru": "Kindergeld — 259 € в месяц на каждого ребёнка; заявление — в семейную кассу (Familienkasse).",
+          "de": "Das Kindergeld beträgt 259 Euro monatlich je Kind; Antrag bei der Familienkasse.", "norms": ["estg 66 1", "estg 67"] },
+        { "ru": "Ребёнок учитывается до 18 лет, а в некоторых случаях — дольше, например во время учёбы до 25 лет.",
+          "de": "Kinder werden bis 18 berücksichtigt, in bestimmten Fällen länger, z. B. in der Ausbildung bis 25.", "norms": ["estg 32 3", "estg 32 4"] },
+        { "ru": "Плата за сдачу квартиры — это доход (Einkünfte aus Vermietung und Verpachtung), его указывают в декларации.",
+          "de": "Mieteinnahmen sind Einkünfte aus Vermietung und Verpachtung und gehören in die Steuererklärung.", "norms": ["estg 21 1", "estg 46 2"] },
+        { "ru": "Работник, с зарплаты которого удерживали налог, обязан подавать декларацию только в случаях из закона — например, при нескольких работодателях одновременно или при других доходах больше 410 €.",
+          "de": "Arbeitnehmer mit Lohnsteuerabzug müssen nur in gesetzlich genannten Fällen eine Erklärung abgeben, z. B. bei mehreren Arbeitgebern gleichzeitig oder anderen Einkünften über 410 Euro.", "norms": ["estg 46 2"] }
+      ],
+      "help": [
+        { "name": "Lohnsteuerhilfeverein", "ru": "объединение помощи по подоходному налогу: помогает членам с доходом от работы по найму, в том числе с Kindergeld", "de": "hilft Mitgliedern mit Arbeitnehmereinkünften, auch beim Kindergeld", "norms": ["stberg 4 1", "stberg 4 4"] },
+        { "name": "Steuerberater", "ru": "налоговый консультант — платно, для любых доходов", "de": "Steuerberater – kostenpflichtig, für alle Einkunftsarten" }
+      ]
+    }
+  ]
+}

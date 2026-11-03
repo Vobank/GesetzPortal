@@ -42,6 +42,8 @@ public static class DependencyInjection
     {
         services.Add(new ServiceDescriptor(typeof(LawReader), typeof(LawReader), lifetime));
         services.Add(new ServiceDescriptor(typeof(TitleTranslations), typeof(TitleTranslations), lifetime));
+        services.AddSingleton<Topics.TopicCatalog>();
+        services.Add(new ServiceDescriptor(typeof(Topics.TopicNorms), typeof(Topics.TopicNorms), lifetime));
         return services;
     }
 

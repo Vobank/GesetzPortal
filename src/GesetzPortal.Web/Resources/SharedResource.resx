@@ -144,13 +144,13 @@
   <data name="Topic_Housing_Title" xml:space="preserve"><value>Wohnen und Miete</value></data>
   <data name="Topic_Housing_Q1" xml:space="preserve"><value>Mein Vermieter hat die Miete erhöht – ist das erlaubt?</value></data>
   <data name="Topic_Housing_Q2" xml:space="preserve"><value>Der Vermieter will mir wegen Eigenbedarf kündigen</value></data>
-  <data name="Topic_Housing_Q3" xml:space="preserve"><value>Wann bekomme ich meine Kaution zurück?</value></data>
+  <data name="Topic_Housing_Q3" xml:space="preserve"><value>In der Wohnung ist Schimmel – darf ich die Miete mindern?</value></data>
   <data name="Topic_Work_Title" xml:space="preserve"><value>Arbeit</value></data>
   <data name="Topic_Work_Q1" xml:space="preserve"><value>Mir wurde ohne Grund gekündigt – was kann ich tun?</value></data>
   <data name="Topic_Work_Q2" xml:space="preserve"><value>Wie viele Urlaubstage stehen mir zu?</value></data>
   <data name="Topic_Work_Q3" xml:space="preserve"><value>Kann ich von Teilzeit in Vollzeit wechseln?</value></data>
   <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter und Sozialleistungen</value></data>
-  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Wer bekommt Grundsicherungsgeld (bis Juli 2026: Bürgergeld)?</value></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Wer bekommt Grundsicherungsgeld vom Jobcenter?</value></data>
   <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Zahlt das Jobcenter meine Miete?</value></data>
   <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Das Jobcenter hat mein Geld gekürzt – kann ich mich wehren?</value></data>
   <data name="Topic_Residence_Title" xml:space="preserve"><value>Aufenthalt und Einbürgerung</value></data>
@@ -171,7 +171,7 @@
   <data name="Topic_Fines_Q3" xml:space="preserve"><value>Was droht beim Schwarzfahren?</value></data>
   <data name="Topic_Tax_Title" xml:space="preserve"><value>Steuern und Kindergeld</value></data>
   <data name="Topic_Tax_Q1" xml:space="preserve"><value>Wer bekommt Kindergeld?</value></data>
-  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Muss ich Mieteinnahmen versteuern?</value></data>
+  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Muss ich Steuern zahlen, wenn ich eine Wohnung vermiete?</value></data>
   <data name="Topic_Tax_Q3" xml:space="preserve"><value>Muss ich eine Steuererklärung abgeben?</value></data>
   <data name="LawName_bgb" xml:space="preserve"><value></value></data>
   <data name="LawName_stgb" xml:space="preserve"><value></value></data>
@@ -211,4 +211,15 @@
   <data name="GlossaryLetters" xml:space="preserve"><value>Nach Buchstaben</value></data>
   <data name="GlossaryMainNorm" xml:space="preserve"><value>Grundnorm:</value></data>
   <data name="GlossarySearchTerm" xml:space="preserve"><value>Vorschriften mit diesem Begriff finden</value></data>
+  <data name="TopicDeadlines" xml:space="preserve"><value>Wichtige Fristen</value></data>
+  <data name="TopicMain" xml:space="preserve"><value>Das Wichtigste</value></data>
+  <data name="TopicSteps" xml:space="preserve"><value>Schritt für Schritt</value></data>
+  <data name="TopicQuestions" xml:space="preserve"><value>Typische Fragen</value></data>
+  <data name="TopicAsk" xml:space="preserve"><value>Eigene Frage zu diesem Thema</value></data>
+  <data name="TopicBeratungshilfe" xml:space="preserve"><value>Bei geringem Einkommen: Antrag beim Amtsgericht am Wohnort – mit Angaben zu Einkommen und Ausgaben. Das Gericht stellt einen Berechtigungsschein für eine Beratung aus; man kann auch zuerst zur Beratung gehen und den Antrag innerhalb von vier Wochen nachreichen.</value></data>
+  <data name="TopicHelpUnchecked" xml:space="preserve"><value>Die genannten Stellen sind Beispiele und noch nicht juristisch geprüft.</value></data>
+  <data name="TopicFooter" xml:space="preserve"><value>Vereinfachte Darstellung. Rechtsverbindlich ist allein der Gesetzestext. Stand: {0}</value></data>
+  <data name="TopicDraft" xml:space="preserve"><value>Entwurf – nur zur Prüfung, nicht veröffentlicht</value></data>
+  <data name="TopicGermanUnchecked" xml:space="preserve"><value>Deutscher Text: Prüfung durch Muttersprachler nötig</value></data>
+  <data name="TopicNeedsReview" xml:space="preserve"><value>Prüfung nötig: Zugehörige Vorschriften haben sich geändert</value></data>
 </root>

@@ -146,13 +146,13 @@
   <data name="Topic_Housing_Title" xml:space="preserve"><value>Habitação e renda</value><comment>не проверено</comment></data>
   <data name="Topic_Housing_Q1" xml:space="preserve"><value>O senhorio aumentou a renda – é legal?</value><comment>не проверено</comment></data>
   <data name="Topic_Housing_Q2" xml:space="preserve"><value>O senhorio quer despejar-me para ir lá viver</value><comment>не проверено</comment></data>
-  <data name="Topic_Housing_Q3" xml:space="preserve"><value>Quando me devolvem a caução?</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q3" xml:space="preserve"><value>Há bolor na casa – posso pagar menos renda?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Title" xml:space="preserve"><value>Trabalho</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q1" xml:space="preserve"><value>Fui despedido sem motivo – o que posso fazer?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q2" xml:space="preserve"><value>Quantos dias de férias tenho direito?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q3" xml:space="preserve"><value>Posso passar de tempo parcial para tempo inteiro?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter e prestações</value><comment>не проверено</comment></data>
-  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Quem pode receber o Grundsicherungsgeld (até julho de 2026: Bürgergeld)?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Quem pode receber a prestação do Jobcenter (Grundsicherungsgeld)?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>O Jobcenter paga a minha renda?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>O Jobcenter cortou-me o dinheiro – posso reclamar?</value><comment>не проверено</comment></data>
   <data name="Topic_Residence_Title" xml:space="preserve"><value>Residência e nacionalidade</value><comment>не проверено</comment></data>
@@ -173,7 +173,7 @@
   <data name="Topic_Fines_Q3" xml:space="preserve"><value>O que arrisco se viajar sem bilhete?</value><comment>не проверено</comment></data>
   <data name="Topic_Tax_Title" xml:space="preserve"><value>Impostos e Kindergeld</value><comment>не проверено</comment></data>
   <data name="Topic_Tax_Q1" xml:space="preserve"><value>Quem recebe o Kindergeld?</value><comment>не проверено</comment></data>
-  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Tenho de pagar imposto sobre as rendas que recebo?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Tenho de pagar impostos se arrendar um apartamento?</value><comment>не проверено</comment></data>
   <data name="Topic_Tax_Q3" xml:space="preserve"><value>Tenho de entregar a declaração de impostos?</value><comment>не проверено</comment></data>
   <data name="LawName_bgb" xml:space="preserve"><value>Código Civil</value><comment>не проверено</comment></data>
   <data name="LawName_stgb" xml:space="preserve"><value>Código Penal</value><comment>не проверено</comment></data>
@@ -213,4 +213,15 @@
   <data name="GlossaryLetters" xml:space="preserve"><value>Por letra</value><comment>не проверено</comment></data>
   <data name="GlossaryMainNorm" xml:space="preserve"><value>Norma principal:</value><comment>не проверено</comment></data>
   <data name="GlossarySearchTerm" xml:space="preserve"><value>Encontrar normas com este termo</value><comment>не проверено</comment></data>
+  <data name="TopicDeadlines" xml:space="preserve"><value>Prazos importantes</value><comment>не проверено</comment></data>
+  <data name="TopicMain" xml:space="preserve"><value>O essencial</value><comment>не проверено</comment></data>
+  <data name="TopicSteps" xml:space="preserve"><value>Passo a passo</value><comment>не проверено</comment></data>
+  <data name="TopicQuestions" xml:space="preserve"><value>Perguntas típicas</value><comment>не проверено</comment></data>
+  <data name="TopicAsk" xml:space="preserve"><value>A sua pergunta sobre este tema</value><comment>не проверено</comment></data>
+  <data name="TopicBeratungshilfe" xml:space="preserve"><value>Com rendimentos baixos: pedido no tribunal local (Amtsgericht) da residência, com dados sobre rendimentos e despesas. O tribunal emite um vale para aconselhamento; pode também ir primeiro ao consultor e pedir no prazo de quatro semanas.</value><comment>не проверено</comment></data>
+  <data name="TopicHelpUnchecked" xml:space="preserve"><value>As organizações referidas são exemplos ainda não verificados por um jurista.</value><comment>не проверено</comment></data>
+  <data name="TopicFooter" xml:space="preserve"><value>Exposição simplificada. Só o texto da lei tem força jurídica. Situação em: {0}</value><comment>не проверено</comment></data>
+  <data name="TopicDraft" xml:space="preserve"><value>Rascunho – apenas para verificação, não publicado</value><comment>не проверено</comment></data>
+  <data name="TopicGermanUnchecked" xml:space="preserve"><value>texto alemão – requer verificação por um falante nativo</value><comment>не проверено</comment></data>
+  <data name="TopicNeedsReview" xml:space="preserve"><value>Requer verificação: as normas relacionadas mudaram</value><comment>не проверено</comment></data>
 </root>

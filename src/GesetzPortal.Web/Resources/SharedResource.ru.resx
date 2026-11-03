@@ -144,13 +144,13 @@
   <data name="Topic_Housing_Title" xml:space="preserve"><value>Жильё и аренда</value></data>
   <data name="Topic_Housing_Q1" xml:space="preserve"><value>Арендодатель поднял плату — это законно?</value></data>
   <data name="Topic_Housing_Q2" xml:space="preserve"><value>Хозяин хочет меня выселить, чтобы жить самому</value></data>
-  <data name="Topic_Housing_Q3" xml:space="preserve"><value>Когда мне вернут залог за квартиру?</value></data>
+  <data name="Topic_Housing_Q3" xml:space="preserve"><value>В квартире плесень — можно платить меньше?</value></data>
   <data name="Topic_Work_Title" xml:space="preserve"><value>Работа</value></data>
   <data name="Topic_Work_Q1" xml:space="preserve"><value>Меня уволили без причины — что делать?</value></data>
   <data name="Topic_Work_Q2" xml:space="preserve"><value>Сколько дней отпуска мне положено?</value></data>
   <data name="Topic_Work_Q3" xml:space="preserve"><value>Можно ли перейти с неполного дня на полный?</value></data>
   <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter и пособия</value></data>
-  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Кто может получать Grundsicherungsgeld (до июля 2026 — Bürgergeld)?</value></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Кто может получать пособие от Jobcenter (Grundsicherungsgeld)?</value></data>
   <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Оплатит ли Jobcenter мою квартиру?</value></data>
   <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Jobcenter урезал пособие — можно обжаловать?</value></data>
   <data name="Topic_Residence_Title" xml:space="preserve"><value>Вид на жительство и гражданство</value></data>
@@ -171,7 +171,7 @@
   <data name="Topic_Fines_Q3" xml:space="preserve"><value>Что грозит за проезд без билета?</value></data>
   <data name="Topic_Tax_Title" xml:space="preserve"><value>Налоги и Kindergeld</value></data>
   <data name="Topic_Tax_Q1" xml:space="preserve"><value>Кто получает Kindergeld?</value></data>
-  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Нужно ли платить налог с аренды квартиры?</value></data>
+  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Нужно ли платить налог, если я сдаю квартиру?</value></data>
   <data name="Topic_Tax_Q3" xml:space="preserve"><value>Обязан ли я подавать налоговую декларацию?</value></data>
   <data name="LawName_bgb" xml:space="preserve"><value>Гражданский кодекс</value></data>
   <data name="LawName_stgb" xml:space="preserve"><value>Уголовный кодекс</value></data>
@@ -211,4 +211,15 @@
   <data name="GlossaryLetters" xml:space="preserve"><value>По буквам</value></data>
   <data name="GlossaryMainNorm" xml:space="preserve"><value>Основная норма:</value></data>
   <data name="GlossarySearchTerm" xml:space="preserve"><value>Найти нормы с этим термином</value></data>
+  <data name="TopicDeadlines" xml:space="preserve"><value>Важные сроки</value></data>
+  <data name="TopicMain" xml:space="preserve"><value>Главное</value></data>
+  <data name="TopicSteps" xml:space="preserve"><value>Пошагово</value></data>
+  <data name="TopicQuestions" xml:space="preserve"><value>Типичные вопросы</value></data>
+  <data name="TopicAsk" xml:space="preserve"><value>Свой вопрос по этой теме</value></data>
+  <data name="TopicBeratungshilfe" xml:space="preserve"><value>При низком доходе: заявление в участковый суд (Amtsgericht) по месту жительства, со сведениями о доходах и расходах. Суд выдаёт направление на консультацию; можно сначала пойти к консультанту и подать заявление в течение четырёх недель.</value></data>
+  <data name="TopicHelpUnchecked" xml:space="preserve"><value>Названные организации — примеры, ещё не проверены юристом.</value></data>
+  <data name="TopicFooter" xml:space="preserve"><value>Упрощённое изложение. Юридическую силу имеет только текст закона. Состояние: {0}</value></data>
+  <data name="TopicDraft" xml:space="preserve"><value>Черновик — только для проверки, не опубликован</value></data>
+  <data name="TopicGermanUnchecked" xml:space="preserve"><value>немецкий текст — нужна проверка носителем</value></data>
+  <data name="TopicNeedsReview" xml:space="preserve"><value>Нужна проверка: связанные нормы изменились</value></data>
 </root>

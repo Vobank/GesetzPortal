@@ -146,13 +146,13 @@
   <data name="Topic_Housing_Title" xml:space="preserve"><value>Житло та оренда</value><comment>не проверено</comment></data>
   <data name="Topic_Housing_Q1" xml:space="preserve"><value>Орендодавець підняв плату — це законно?</value><comment>не проверено</comment></data>
   <data name="Topic_Housing_Q2" xml:space="preserve"><value>Власник хоче мене виселити, щоб жити самому</value><comment>не проверено</comment></data>
-  <data name="Topic_Housing_Q3" xml:space="preserve"><value>Коли мені повернуть заставу за квартиру?</value><comment>не проверено</comment></data>
+  <data name="Topic_Housing_Q3" xml:space="preserve"><value>У квартирі пліснява — можна платити менше?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Title" xml:space="preserve"><value>Робота</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q1" xml:space="preserve"><value>Мене звільнили без причини — що робити?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q2" xml:space="preserve"><value>Скільки днів відпустки мені належить?</value><comment>не проверено</comment></data>
   <data name="Topic_Work_Q3" xml:space="preserve"><value>Чи можна перейти з неповного дня на повний?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter і виплати</value><comment>не проверено</comment></data>
-  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Хто може отримувати Grundsicherungsgeld (до липня 2026 — Bürgergeld)?</value><comment>не проверено</comment></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Хто може отримувати допомогу від Jobcenter (Grundsicherungsgeld)?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Чи оплатить Jobcenter мою квартиру?</value><comment>не проверено</comment></data>
   <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>Jobcenter урізав виплату — чи можна оскаржити?</value><comment>не проверено</comment></data>
   <data name="Topic_Residence_Title" xml:space="preserve"><value>Посвідка на проживання та громадянство</value><comment>не проверено</comment></data>
@@ -173,7 +173,7 @@
   <data name="Topic_Fines_Q3" xml:space="preserve"><value>Що загрожує за проїзд без квитка?</value><comment>не проверено</comment></data>
   <data name="Topic_Tax_Title" xml:space="preserve"><value>Податки та Kindergeld</value><comment>не проверено</comment></data>
   <data name="Topic_Tax_Q1" xml:space="preserve"><value>Хто отримує Kindergeld?</value><comment>не проверено</comment></data>
-  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Чи треба платити податок з оренди квартири?</value><comment>не проверено</comment></data>
+  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Чи треба платити податок, якщо я здаю квартиру?</value><comment>не проверено</comment></data>
   <data name="Topic_Tax_Q3" xml:space="preserve"><value>Чи мушу я подавати податкову декларацію?</value><comment>не проверено</comment></data>
   <data name="LawName_bgb" xml:space="preserve"><value>Цивільний кодекс</value><comment>не проверено</comment></data>
   <data name="LawName_stgb" xml:space="preserve"><value>Кримінальний кодекс</value><comment>не проверено</comment></data>
@@ -213,4 +213,15 @@
   <data name="GlossaryLetters" xml:space="preserve"><value>За літерами</value><comment>не проверено</comment></data>
   <data name="GlossaryMainNorm" xml:space="preserve"><value>Основна норма:</value><comment>не проверено</comment></data>
   <data name="GlossarySearchTerm" xml:space="preserve"><value>Знайти норми з цим терміном</value><comment>не проверено</comment></data>
+  <data name="TopicDeadlines" xml:space="preserve"><value>Важливі строки</value><comment>не проверено</comment></data>
+  <data name="TopicMain" xml:space="preserve"><value>Головне</value><comment>не проверено</comment></data>
+  <data name="TopicSteps" xml:space="preserve"><value>Крок за кроком</value><comment>не проверено</comment></data>
+  <data name="TopicQuestions" xml:space="preserve"><value>Типові запитання</value><comment>не проверено</comment></data>
+  <data name="TopicAsk" xml:space="preserve"><value>Своє запитання з цієї теми</value><comment>не проверено</comment></data>
+  <data name="TopicBeratungshilfe" xml:space="preserve"><value>За низького доходу: заява до дільничного суду (Amtsgericht) за місцем проживання з відомостями про доходи й витрати. Суд видає направлення на консультацію; можна спершу піти до консультанта і подати заяву протягом чотирьох тижнів.</value><comment>не проверено</comment></data>
+  <data name="TopicHelpUnchecked" xml:space="preserve"><value>Названі організації — приклади, ще не перевірені юристом.</value><comment>не проверено</comment></data>
+  <data name="TopicFooter" xml:space="preserve"><value>Спрощений виклад. Юридичну силу має лише текст закону. Стан: {0}</value><comment>не проверено</comment></data>
+  <data name="TopicDraft" xml:space="preserve"><value>Чернетка — лише для перевірки, не опубліковано</value><comment>не проверено</comment></data>
+  <data name="TopicGermanUnchecked" xml:space="preserve"><value>німецький текст — потрібна перевірка носієм</value><comment>не проверено</comment></data>
+  <data name="TopicNeedsReview" xml:space="preserve"><value>Потрібна перевірка: пов’язані норми змінилися</value><comment>не проверено</comment></data>
 </root>

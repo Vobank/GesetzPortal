@@ -1625,3 +1625,56 @@ html.gp-where .to-top { display: inline-flex; }
 .glossary__norm { color: var(--ink-soft); }
 .glossary__links a { display: inline-flex; align-items: center; min-height: var(--tap); }
 .glossary__norm a { font-weight: 600; }
+
+/* ---------- Страницы тем (пункт 4.4; решение владельца 03.11.2026): сроки, главное, вопросы, помощь ---------- */
+.topic-page .page-head h1 { font-family: var(--font-ui); }
+.topic-draft {
+    display: inline-block;
+    margin: 0 0 var(--space-4);
+    padding: 0.15rem 0.6rem;
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+    border: 1px dashed var(--field-border);
+    border-radius: var(--radius);
+}
+.topic-review {
+    margin: 0 0 var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--danger);
+    border-inline-start-width: 4px;
+    border-radius: var(--radius);
+    color: var(--ink);
+}
+.topic-review ul { margin: var(--space-1) 0 0; padding-inline-start: 1.1rem; font-size: 0.9375rem; }
+.topic-alert {
+    margin: 0 0 var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    background: var(--deadline-soft);
+    border: 1px solid color-mix(in srgb, var(--deadline) 45%, transparent);
+    border-inline-start: 4px solid var(--deadline);
+    border-radius: var(--radius);
+    font-size: 1.0625rem;
+}
+.topic-section { margin-block: var(--space-6); }
+.topic-section h2 { font-family: var(--font-ui); font-size: 1.25rem; margin-block-end: var(--space-3); }
+.topic-deadlines { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.topic-deadlines li {
+    padding: var(--space-3) var(--space-4);
+    background: var(--deadline-soft);
+    border-inline-start: 4px solid var(--deadline);
+    border-radius: var(--radius);
+}
+.topic-points { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: var(--space-3); font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.55; }
+.topic-points--steps { padding-inline-start: 1.5rem; }
+.topic-points--steps li::marker { font-family: var(--font-ui); font-weight: 600; color: var(--accent); }
+.topic-refs { font-family: var(--font-ui); font-size: 0.8125rem; color: var(--ink-faint); white-space: normal; }
+.topic-refs a { color: var(--ink-soft); }
+.topic-questions { margin: 0 0 var(--space-4); padding-inline-start: 1.25rem; display: grid; gap: var(--space-1); }
+.topic-questions a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.topic-ask label { font-size: 0.9375rem; color: var(--ink-soft); }
+.topic-help { margin: 0; }
+.topic-help dt { font-weight: 600; margin-block-start: var(--space-3); }
+.topic-help dd { margin: 0; color: var(--ink-soft); }
+.topic-footer { margin-block: var(--space-6) 0; padding-block-start: var(--space-3); border-block-start: 1px solid var(--rule); font-size: 0.875rem; color: var(--ink-faint); }
+.topic h3 a { color: inherit; text-decoration: none; }
+.topic h3 a:hover { color: var(--accent); text-decoration: underline; }

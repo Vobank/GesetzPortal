@@ -144,13 +144,13 @@
   <data name="Topic_Housing_Title" xml:space="preserve"><value>Housing and rent</value></data>
   <data name="Topic_Housing_Q1" xml:space="preserve"><value>My landlord raised the rent – is that allowed?</value></data>
   <data name="Topic_Housing_Q2" xml:space="preserve"><value>The landlord wants to evict me to move in himself</value></data>
-  <data name="Topic_Housing_Q3" xml:space="preserve"><value>When do I get my deposit back?</value></data>
+  <data name="Topic_Housing_Q3" xml:space="preserve"><value>There is mould in my flat – can I pay less rent?</value></data>
   <data name="Topic_Work_Title" xml:space="preserve"><value>Work</value></data>
   <data name="Topic_Work_Q1" xml:space="preserve"><value>I was dismissed without a reason – what can I do?</value></data>
   <data name="Topic_Work_Q2" xml:space="preserve"><value>How many days of holiday am I entitled to?</value></data>
   <data name="Topic_Work_Q3" xml:space="preserve"><value>Can I switch from part-time to full-time?</value></data>
   <data name="Topic_Jobcenter_Title" xml:space="preserve"><value>Jobcenter and benefits</value></data>
-  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Who can get Grundsicherungsgeld (until July 2026: Bürgergeld)?</value></data>
+  <data name="Topic_Jobcenter_Q1" xml:space="preserve"><value>Who can get benefits from the Jobcenter (Grundsicherungsgeld)?</value></data>
   <data name="Topic_Jobcenter_Q2" xml:space="preserve"><value>Will the Jobcenter pay my rent?</value></data>
   <data name="Topic_Jobcenter_Q3" xml:space="preserve"><value>The Jobcenter cut my money – can I object?</value></data>
   <data name="Topic_Residence_Title" xml:space="preserve"><value>Residence and citizenship</value></data>
@@ -171,7 +171,7 @@
   <data name="Topic_Fines_Q3" xml:space="preserve"><value>What happens if I ride without a ticket?</value></data>
   <data name="Topic_Tax_Title" xml:space="preserve"><value>Taxes and Kindergeld</value></data>
   <data name="Topic_Tax_Q1" xml:space="preserve"><value>Who gets Kindergeld?</value></data>
-  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Do I have to pay tax on rental income?</value></data>
+  <data name="Topic_Tax_Q2" xml:space="preserve"><value>Do I have to pay tax if I rent out a flat?</value></data>
   <data name="Topic_Tax_Q3" xml:space="preserve"><value>Do I have to file a tax return?</value></data>
   <data name="LawName_bgb" xml:space="preserve"><value>Civil Code</value></data>
   <data name="LawName_stgb" xml:space="preserve"><value>Criminal Code</value></data>
@@ -211,4 +211,15 @@
   <data name="GlossaryLetters" xml:space="preserve"><value>By letter</value></data>
   <data name="GlossaryMainNorm" xml:space="preserve"><value>Main provision:</value></data>
   <data name="GlossarySearchTerm" xml:space="preserve"><value>Find provisions with this term</value></data>
+  <data name="TopicDeadlines" xml:space="preserve"><value>Important deadlines</value></data>
+  <data name="TopicMain" xml:space="preserve"><value>Key points</value></data>
+  <data name="TopicSteps" xml:space="preserve"><value>Step by step</value></data>
+  <data name="TopicQuestions" xml:space="preserve"><value>Typical questions</value></data>
+  <data name="TopicAsk" xml:space="preserve"><value>Your own question on this topic</value></data>
+  <data name="TopicBeratungshilfe" xml:space="preserve"><value>On a low income: apply at the local court (Amtsgericht) where you live, with details of income and expenses. The court issues a voucher for legal advice; you can also go to the adviser first and apply within four weeks.</value></data>
+  <data name="TopicHelpUnchecked" xml:space="preserve"><value>The organisations named are examples and have not yet been legally checked.</value></data>
+  <data name="TopicFooter" xml:space="preserve"><value>Simplified summary. Only the text of the law is legally binding. As of: {0}</value></data>
+  <data name="TopicDraft" xml:space="preserve"><value>Draft – for review only, not published</value></data>
+  <data name="TopicGermanUnchecked" xml:space="preserve"><value>German text: needs checking by a native speaker</value></data>
+  <data name="TopicNeedsReview" xml:space="preserve"><value>Needs review: related provisions have changed</value></data>
 </root>
