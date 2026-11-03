@@ -114,7 +114,7 @@
   <data name="AnswerUnavailable" xml:space="preserve"><value>The service is currently unavailable. Please try again later or use the search.</value></data>
   <data name="AnswerRateLimited" xml:space="preserve"><value>Too many questions in a short time. Please try again in a few minutes.</value></data>
   <data name="AnswerDisclaimer" xml:space="preserve"><value>This answer was generated automatically by an AI language model, based solely on the provisions shown. It is legal information, not legal advice, and may contain errors. Only the official German text is legally binding.</value></data>
-  <data name="HelpHeading" xml:space="preserve"><value>Where to get help</value></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Where you can get personal advice</value></data>
   <data name="Help_General" xml:space="preserve"><value>For personal legal advice, contact a lawyer (Rechtsanwalt). On a low income you can get legal advice assistance (Beratungshilfe) – the voucher is issued by the local court (Amtsgericht) where you live.</value></data>
   <data name="Help_Civil" xml:space="preserve"><value>Tenants' associations (Mietervereine) advise on rent; consumer advice centres (Verbraucherzentralen) on contracts and purchases.</value></data>
   <data name="Help_Labour" xml:space="preserve"><value>Trade union members get legal advice from their union; otherwise from a specialist employment lawyer (Fachanwalt für Arbeitsrecht). The labour court's legal application office (Rechtsantragstelle) also records claims.</value></data>
@@ -223,4 +223,16 @@
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>German text: needs checking by a native speaker</value></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>Needs review: related provisions have changed</value></data>
   <data name="SearchHowSearched" xml:space="preserve"><value>How we searched</value></data>
+  <data name="HelpNotPartners" xml:space="preserve"><value>The organisations named are not partners of this website; the list is for orientation only.</value></data>
+  <data name="TranslationOrientation" xml:space="preserve"><value>The translation is for orientation only and may contain errors.</value></data>
+  <data name="ConsultationNotice" xml:space="preserve"><value>The answer is written by an AI. Your question is sent to Anthropic (USA). Please do not include names, addresses, document or case numbers, health information or criminal records.</value></data>
+  <data name="SearchExpired" xml:space="preserve"><value>The link to these results has expired. Please ask your question again.</value></data>
+  <data name="ReportError" xml:space="preserve"><value>Report an error</value></data>
+  <data name="ReportErrorIntro" xml:space="preserve"><value>What is wrong on the page? Describe it briefly.</value></data>
+  <data name="ReportErrorPrivacy" xml:space="preserve"><value>Please do not include personal data. We store only your text and the page address – no name, e-mail or IP address.</value></data>
+  <data name="ReportErrorPage" xml:space="preserve"><value>Page</value></data>
+  <data name="ReportErrorSend" xml:space="preserve"><value>Send</value></data>
+  <data name="ReportErrorThanks" xml:space="preserve"><value>Thank you! Your report has been received.</value></data>
+  <data name="ReportErrorTooMany" xml:space="preserve"><value>We are receiving too many reports right now. Please try again later.</value></data>
+  <data name="ReportErrorBack" xml:space="preserve"><value>Back to the page</value></data>
 </root>

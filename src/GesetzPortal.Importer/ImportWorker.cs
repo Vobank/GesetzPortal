@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
 using GesetzPortal.Infrastructure.Gii;
 using GesetzPortal.Infrastructure.Glossary;
 using GesetzPortal.Infrastructure.Import;
@@ -62,6 +63,12 @@ public sealed class ImportWorker(
         if (o.TranslateOnly)
         {
             await TranslateTitlesAsync(force: true, ct);
+            await IndexTranslatedTitlesAsync(ct);
+            return;
+        }
+        if (o.TitleIndexOnly)
+        {
+            await IndexTranslatedTitlesAsync(ct);
             return;
         }
 
@@ -129,7 +136,9 @@ public sealed class ImportWorker(
         await IndexEmbeddingsAsync(ct);
         // Новые и изменённые заголовки — перевод сразу после импорта (Q22), если включено
         await TranslateTitlesAsync(force: false, ct);
+        await IndexTranslatedTitlesAsync(ct);
         await CheckTopicsAsync(ct);
+        await DeleteOldErrorReportsAsync(ct);
     }
 
     /// <summary>
@@ -174,6 +183,32 @@ public sealed class ImportWorker(
             if (s.Error is not null)
                 logger.LogError("Перевод заголовков прерван: {Error}. Не переведено {Remaining} ({Kind}) — переведутся при следующем прогоне",
                     s.Error, s.Remaining, s.Kind);
+        }
+    }
+
+    /// <summary>Сообщения «Сообщить об ошибке» старше полугода удаляются (обещано в черновике Datenschutzerklärung).</summary>
+    private async Task DeleteOldErrorReportsAsync(CancellationToken ct)
+    {
+        using var scope = scopes.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<GesetzPortal.Infrastructure.Persistence.GesetzPortalDbContext>();
+        var limit = DateTimeOffset.UtcNow.AddMonths(-6);
+        var removed = await db.ErrorReports.Where(r => r.CreatedAt < limit).ExecuteDeleteAsync(ct);
+        if (removed > 0) logger.LogInformation("Удалено старых сообщений об ошибках: {Count}", removed);
+    }
+
+    /// <summary>«Паспорта» норм на языках перевода для поиска (S14a). Без Ollama импорт не прерывается.</summary>
+    private async Task IndexTranslatedTitlesAsync(CancellationToken ct)
+    {
+        using var scope = scopes.CreateScope();
+        var languages = scope.ServiceProvider.GetRequiredService<GesetzPortal.Ai.Translation.TitleTranslationOptions>().Languages;
+        var indexer = scope.ServiceProvider.GetRequiredService<GesetzPortal.Infrastructure.Search.TranslatedTitleIndexer>();
+        foreach (var lang in languages.Where(l => l != "de"))
+        {
+            try { await indexer.IndexAsync(lang, ct); }
+            catch (Exception ex) when (ex is HttpRequestException or InvalidOperationException && !ct.IsCancellationRequested)
+            {
+                logger.LogWarning("Паспорта норм ({Lang}) не построены: {Message}", lang, ex.Message);
+            }
         }
     }
 

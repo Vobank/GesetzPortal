@@ -8,6 +8,7 @@
 @inject LawReader Reader
 @inject QuestionPageOptions PageOptions
 @inject QuestionRateLimiter Limiter
+@inject SearchQueryStore Store
 @inject NavigationManager Nav
 @inject ILogger<QuestionPage> Logger
 @inject IStringLocalizer<SharedResource> T
@@ -51,6 +52,8 @@
             <label for="question">@T["QuestionLabel"]</label>
             <textarea id="question" name="Question" rows="4" maxlength="@PageOptions.MaxQuestionLength" required>@Question</textarea>
             <p class="question-form__what">@T["GetAnswerWhat"]</p>
+            @* Заметное уведомление ДО отправки (решение владельца 03.11.2026) *@
+            <p class="consult-notice" role="note">@T["ConsultationNotice"]</p>
             <p class="get-answer__price"><strong>@T["GetAnswerPriceLabel"]</strong> <span class="get-answer__placeholder">@T["GetAnswerPricePlaceholder"]</span></p>
             <button class="button" type="submit">@T["QuestionButton"]</button>
         </form>
@@ -178,6 +181,7 @@
             </article>
             <HelpBlock Area="_area" />
             <Disclaimer />
+            <p class="report-link"><a href="@ErrorReports.LinkFor(Lang, $"/{Lang}/frage")">@T["ReportError"]</a></p>
             break;
     }
 </div>
@@ -199,7 +203,8 @@
     private List<ContextNorm> _cited = [];
     private List<ContextNorm> _other = [];
 
-    private string SearchUrl => $"/{Lang}/suche?q={Uri.EscapeDataString(Question?.Trim() ?? "")}";
+    /// <summary>Те же нормы на странице поиска — по короткой ссылке, вопрос не в адресе (D24).</summary>
+    private string SearchUrl => string.IsNullOrWhiteSpace(Question) ? $"/{Lang}/suche" : $"/{Lang}/suche/{Store.Add(Question)}";
 
     // Выключенная страница и неизвестный язык отсекаются в Program.cs до Blazor (404): NotFound() отсюда при потоковом
     // выводе давал ошибку 500

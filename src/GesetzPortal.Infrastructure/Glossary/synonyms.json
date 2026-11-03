@@ -1,7 +1,8 @@
 // Словарь синонимов (решение Q14): разговорные, устаревшие и иноязычные слова → официальный термин и нормы.
 // Все записи составлены Claude Code 01.11.2026 и НЕ ПРОВЕРЕНЫ юристом ("reviewed": false). Дополнено 01.11.2026:
 // бытовые русские и украинские слова (выселить, залог, уволить, без билета, обжаловать…) и термины новых законов
-// (AsylbLG, OWiG, StVO, BKatV, BefBedV). «слово*» — явная основа: «увол*» совпадает с «уволили» и «увольнение».
+// (AsylbLG, OWiG, StVO, BKatV, BefBedV). Дополнено 03.11.2026 (S14b): разговорные слова по 8 темам сайта (жильё, работа, Jobcenter,
+// пребывание, убежище, письмо от ведомства, штрафы, налоги) — 125 слов, новые термины Mindestlohn, Teilzeit, Steuererklärung, Steuer-ID. «слово*» — явная основа: «увол*» совпадает с «уволили» и «увольнение».
 // Нормы — «закон/номер» по адресам сайта (bgb/536, sgb-ii/19, bkatv/anhang — приложение); поиск добавляет первые из них к найденному,
 // не вытесняя результаты. Пояснение (note) видит модель консультации и посетитель на странице поиска.
 // kind: Colloquial — разговорное; Outdated — прежнее название; Abbreviation — сокращение;
@@ -12,6 +13,9 @@
     "term": "Grundsicherungsgeld",
     "norms": ["sgb-ii/19", "sgb-ii/7", "sgb-ii/9"],
     "aliases": [
+      { "text": "грундзихерунг*", "lang": "ru", "kind": "Translation" },
+      { "text": "пособие от джобцентра", "lang": "ru", "kind": "Colloquial" },
+      { "text": "допомога від джобцентру", "lang": "uk", "kind": "Colloquial" },
       { "text": "Bürgergeld", "lang": "de", "kind": "Outdated", "note": "Frühere Bezeichnung. Im geltenden SGB II heißt die Leistung „Grundsicherungsgeld“ (§ 19 SGB II); wer sie erhält, regelt § 7 SGB II." },
       { "text": "Hartz IV", "lang": "de", "kind": "Outdated", "note": "Umgangssprachlich für die frühere Grundsicherung für Arbeitsuchende. Heute: Grundsicherungsgeld nach dem SGB II (§§ 7, 19 SGB II)." },
       { "text": "Hartz 4", "lang": "de", "kind": "Outdated", "note": "Umgangssprachlich für die frühere Grundsicherung für Arbeitsuchende. Heute: Grundsicherungsgeld nach dem SGB II (§§ 7, 19 SGB II)." },
@@ -33,6 +37,9 @@
     "term": "Regelbedarf",
     "norms": ["sgb-ii/20"],
     "aliases": [
+      { "text": "размер пособия", "lang": "ru", "kind": "Colloquial" },
+      { "text": "сколько платит джобцентр", "lang": "ru", "kind": "Colloquial" },
+      { "text": "регельзатц", "lang": "ru", "kind": "Translation" },
       { "text": "Regelsatz", "lang": "de", "kind": "Colloquial" }
     ]
   },
@@ -40,6 +47,11 @@
     "term": "Bedarfe für Unterkunft und Heizung",
     "norms": ["sgb-ii/22"],
     "aliases": [
+      { "text": "оплата жилья", "lang": "ru", "kind": "Colloquial" },
+      { "text": "плата за жильё", "lang": "ru", "kind": "Colloquial" },
+      { "text": "расходы на жильё", "lang": "ru", "kind": "Colloquial" },
+      { "text": "квартплат*", "lang": "ru", "kind": "Colloquial" },
+      { "text": "оплата житла", "lang": "uk", "kind": "Colloquial" },
       { "text": "Kosten der Unterkunft", "lang": "de", "kind": "Colloquial" },
       { "text": "KdU", "lang": "de", "kind": "Abbreviation" }
     ]
@@ -80,6 +92,15 @@
     "term": "Mietminderung",
     "norms": ["bgb/536"],
     "aliases": [
+      { "text": "плесень", "lang": "ru", "kind": "Colloquial" },
+      { "text": "плесени", "lang": "ru", "kind": "Colloquial" },
+      { "text": "сырость", "lang": "ru", "kind": "Colloquial" },
+      { "text": "пліснява", "lang": "uk", "kind": "Colloquial" },
+      { "text": "не работает отопление", "lang": "ru", "kind": "Colloquial" },
+      { "text": "нет отопления", "lang": "ru", "kind": "Colloquial" },
+      { "text": "нет горячей воды", "lang": "ru", "kind": "Colloquial" },
+      { "text": "дефект в квартире", "lang": "ru", "kind": "Colloquial" },
+      { "text": "недостатки квартиры", "lang": "ru", "kind": "Colloquial" },
       { "text": "Miete mindern", "lang": "de", "kind": "Colloquial" },
       { "text": "Miete kürzen", "lang": "de", "kind": "Colloquial" },
       { "text": "Mietkürzung", "lang": "de", "kind": "Colloquial" },
@@ -104,6 +125,12 @@
     "term": "Betriebskosten",
     "norms": ["bgb/556"],
     "aliases": [
+      { "text": "Nebenkostenabrechnung", "lang": "de", "kind": "Colloquial" },
+      { "text": "нэбенкостен", "lang": "ru", "kind": "Translation" },
+      { "text": "доплата за коммунальные", "lang": "ru", "kind": "Colloquial" },
+      { "text": "расчёт коммунальных", "lang": "ru", "kind": "Colloquial" },
+      { "text": "комуналь*", "lang": "uk", "kind": "Colloquial" },
+      { "text": "коммуналк*", "lang": "ru", "kind": "Colloquial" },
       { "text": "Nebenkosten", "lang": "de", "kind": "Colloquial" },
       { "text": "коммунальные платежи", "lang": "ru", "kind": "Translation" }
     ]
@@ -119,6 +146,13 @@
     "term": "Ortsübliche Vergleichsmiete",
     "norms": ["bgb/558"],
     "aliases": [
+      { "text": "Mieterhöhung", "lang": "de", "kind": "Colloquial" },
+      { "text": "повышение аренды", "lang": "ru", "kind": "Colloquial" },
+      { "text": "повышение арендной платы", "lang": "ru", "kind": "Colloquial" },
+      { "text": "подняли аренду", "lang": "ru", "kind": "Colloquial" },
+      { "text": "повысили аренду", "lang": "ru", "kind": "Colloquial" },
+      { "text": "повысить аренду", "lang": "ru", "kind": "Colloquial" },
+      { "text": "підвищення орендної плати", "lang": "uk", "kind": "Colloquial" },
       { "text": "Mietspiegel", "lang": "de", "kind": "Colloquial" }
     ]
   },
@@ -126,6 +160,9 @@
     "term": "Kündigung wegen Eigenbedarfs",
     "norms": ["bgb/573"],
     "aliases": [
+      { "text": "собственные нужды", "lang": "ru", "kind": "Colloquial" },
+      { "text": "эйгенбедарф", "lang": "ru", "kind": "Translation" },
+      { "text": "власні потреби", "lang": "uk", "kind": "Colloquial" },
       { "text": "Eigenbedarf", "lang": "de", "kind": "Colloquial", "note": "Berechtigtes Interesse des Vermieters nach § 573 Abs. 2 Nr. 2 BGB." }
     ]
   },
@@ -166,6 +203,9 @@
     "term": "Urlaubsanspruch",
     "norms": ["burlg/3", "burlg/1"],
     "aliases": [
+      { "text": "отпускн*", "lang": "ru", "kind": "Colloquial" },
+      { "text": "дней отпуска", "lang": "ru", "kind": "Colloquial" },
+      { "text": "днів відпустки", "lang": "uk", "kind": "Colloquial" },
       { "text": "Mindesturlaub", "lang": "de", "kind": "Colloquial" },
       { "text": "Urlaubstage", "lang": "de", "kind": "Colloquial" },
       { "text": "отпуска", "lang": "ru", "kind": "Translation" },
@@ -180,6 +220,12 @@
     "term": "Übertragung und Abgeltung des Urlaubs",
     "norms": ["burlg/7"],
     "aliases": [
+      { "text": "неиспользованный отпуск", "lang": "ru", "kind": "Colloquial" },
+      { "text": "перенести отпуск", "lang": "ru", "kind": "Colloquial" },
+      { "text": "перенос отпуска", "lang": "ru", "kind": "Colloquial" },
+      { "text": "сгорает отпуск", "lang": "ru", "kind": "Colloquial" },
+      { "text": "компенсация за отпуск", "lang": "ru", "kind": "Colloquial" },
+      { "text": "невикористана відпустка", "lang": "uk", "kind": "Colloquial" },
       { "text": "Resturlaub", "lang": "de", "kind": "Colloquial" }
     ]
   },
@@ -187,6 +233,9 @@
     "term": "Erkrankung während des Urlaubs",
     "norms": ["burlg/9"],
     "aliases": [
+      { "text": "заболел в отпуске", "lang": "ru", "kind": "Colloquial" },
+      { "text": "больничный в отпуске", "lang": "ru", "kind": "Colloquial" },
+      { "text": "захворів у відпустці", "lang": "uk", "kind": "Colloquial" },
       { "text": "krank im Urlaub", "lang": "de", "kind": "Colloquial" }
     ]
   },
@@ -215,6 +264,10 @@
     "term": "Diebstahl geringwertiger Sachen",
     "norms": ["stgb/242", "stgb/248a"],
     "aliases": [
+      { "text": "кража в магазине", "lang": "ru", "kind": "Colloquial" },
+      { "text": "магазинная кража", "lang": "ru", "kind": "Colloquial" },
+      { "text": "украл в магазине", "lang": "ru", "kind": "Colloquial" },
+      { "text": "крадіжка в магазині", "lang": "uk", "kind": "Colloquial" },
       { "text": "Ladendiebstahl", "lang": "de", "kind": "Colloquial" },
       { "text": "klauen", "lang": "de", "kind": "Colloquial" },
       { "text": "geklaut", "lang": "de", "kind": "Colloquial" }
@@ -243,6 +296,10 @@
     "term": "Unerlaubtes Entfernen vom Unfallort",
     "norms": ["stgb/142"],
     "aliases": [
+      { "text": "уехал с места аварии", "lang": "ru", "kind": "Colloquial" },
+      { "text": "скрылся с места ДТП", "lang": "ru", "kind": "Colloquial" },
+      { "text": "уехал с места ДТП", "lang": "ru", "kind": "Colloquial" },
+      { "text": "поїхав з місця ДТП", "lang": "uk", "kind": "Colloquial" },
       { "text": "Fahrerflucht", "lang": "de", "kind": "Colloquial" },
       { "text": "Unfallflucht", "lang": "de", "kind": "Colloquial" }
     ]
@@ -260,6 +317,10 @@
     "term": "Entziehung der Fahrerlaubnis",
     "norms": ["stgb/69", "stgb/44"],
     "aliases": [
+      { "text": "лишили прав", "lang": "ru", "kind": "Colloquial" },
+      { "text": "лишение прав", "lang": "ru", "kind": "Colloquial" },
+      { "text": "забрали права", "lang": "ru", "kind": "Colloquial" },
+      { "text": "позбавили прав", "lang": "uk", "kind": "Colloquial" },
       { "text": "Führerscheinentzug", "lang": "de", "kind": "Colloquial", "note": "Entziehung der Fahrerlaubnis (§ 69 StGB); Fahrverbot (§ 44 StGB)." }
     ]
   },
@@ -328,6 +389,13 @@
     "term": "Aufenthaltstitel",
     "norms": ["aufenthg/4", "aufenthg/7"],
     "aliases": [
+      { "text": "продление ВНЖ", "lang": "ru", "kind": "Colloquial" },
+      { "text": "продлить вид на жительство", "lang": "ru", "kind": "Colloquial" },
+      { "text": "продлить ВНЖ", "lang": "ru", "kind": "Colloquial" },
+      { "text": "Ausländerbehörde", "lang": "de", "kind": "Colloquial" },
+      { "text": "ведомство по делам иностранцев", "lang": "ru", "kind": "Colloquial" },
+      { "text": "аусленденбехёрде", "lang": "ru", "kind": "Translation" },
+      { "text": "продовжити посвідку", "lang": "uk", "kind": "Colloquial" },
       { "text": "Aufenthaltsgenehmigung", "lang": "de", "kind": "Outdated", "note": "Frühere Bezeichnung. Heute: Aufenthaltstitel (§ 4 AufenthG), z. B. Aufenthaltserlaubnis (§ 7 AufenthG)." },
       { "text": "Aufenthaltserlaubnis", "lang": "de", "kind": "Broader", "note": "Die Aufenthaltserlaubnis (§ 7 AufenthG) ist eine Art des Aufenthaltstitels (§ 4 AufenthG); daneben z. B. Niederlassungserlaubnis (§ 9) und Blaue Karte EU (§ 18g)." },
       { "text": "вид на жительство", "lang": "ru", "kind": "Translation" },
@@ -365,6 +433,9 @@
     "term": "Vorübergehender Schutz",
     "norms": ["aufenthg/24"],
     "aliases": [
+      { "text": "беженцы из Украины", "lang": "ru", "kind": "Colloquial" },
+      { "text": "біженці з України", "lang": "uk", "kind": "Colloquial" },
+      { "text": "параграф 24", "lang": "ru", "kind": "Colloquial" },
       { "text": "временная защита", "lang": "ru", "kind": "Translation" },
       { "text": "тимчасовий захист", "lang": "uk", "kind": "Translation" },
       { "text": "temporary protection", "lang": "en", "kind": "Translation" }
@@ -393,6 +464,9 @@
     "term": "Abschiebung",
     "norms": ["aufenthg/58", "aufenthg/60a"],
     "aliases": [
+      { "text": "высылк*", "lang": "ru", "kind": "Colloquial" },
+      { "text": "выслать", "lang": "ru", "kind": "Colloquial" },
+      { "text": "вислати", "lang": "uk", "kind": "Colloquial" },
       { "text": "депортация", "lang": "ru", "kind": "Translation" },
       { "text": "депортація", "lang": "uk", "kind": "Translation" },
       { "text": "sınır dışı", "lang": "tr", "kind": "Translation" },
@@ -419,6 +493,12 @@
     "term": "Asylantrag",
     "norms": ["asylg/13", "asylg/55"],
     "aliases": [
+      { "text": "азюль", "lang": "ru", "kind": "Translation" },
+      { "text": "BAMF", "lang": "de", "kind": "Abbreviation" },
+      { "text": "бамф", "lang": "ru", "kind": "Translation" },
+      { "text": "интервью в BAMF", "lang": "ru", "kind": "Colloquial" },
+      { "text": "отказ в убежище", "lang": "ru", "kind": "Colloquial" },
+      { "text": "відмова у притулку", "lang": "uk", "kind": "Colloquial" },
       { "text": "Asyl beantragen", "lang": "de", "kind": "Colloquial" },
       { "text": "убежище", "lang": "ru", "kind": "Translation" },
       { "text": "притулок", "lang": "uk", "kind": "Translation" },
@@ -432,6 +512,12 @@
     "term": "Einbürgerung",
     "norms": ["stag/10", "stag/8", "stag/9"],
     "aliases": [
+      { "text": "немецкий паспорт", "lang": "ru", "kind": "Colloquial" },
+      { "text": "паспорт Германии", "lang": "ru", "kind": "Colloquial" },
+      { "text": "натурализац*", "lang": "ru", "kind": "Colloquial" },
+      { "text": "натуралізац*", "lang": "uk", "kind": "Colloquial" },
+      { "text": "двойное гражданство", "lang": "ru", "kind": "Colloquial" },
+      { "text": "подвійне громадянство", "lang": "uk", "kind": "Colloquial" },
       { "text": "Staatsbürgerschaft", "lang": "de", "kind": "Colloquial", "note": "Im Gesetz: Staatsangehörigkeit; Erwerb durch Einbürgerung (§§ 8–16 StAG)." },
       { "text": "deutscher Pass", "lang": "de", "kind": "Colloquial" },
       { "text": "гражданство", "lang": "ru", "kind": "Translation" },
@@ -448,6 +534,10 @@
     "term": "Kindergeld",
     "norms": ["estg/62", "estg/66"],
     "aliases": [
+      { "text": "детские деньги", "lang": "ru", "kind": "Colloquial" },
+      { "text": "пособие на ребёнка", "lang": "ru", "kind": "Colloquial" },
+      { "text": "пособие на детей", "lang": "ru", "kind": "Colloquial" },
+      { "text": "дитячі гроші", "lang": "uk", "kind": "Colloquial" },
       { "text": "киндергельд", "lang": "ru", "kind": "Translation" },
       { "text": "кіндергельд", "lang": "uk", "kind": "Translation" },
       { "text": "çocuk parası", "lang": "tr", "kind": "Translation" },
@@ -458,6 +548,9 @@
     "term": "Entfernungspauschale",
     "norms": ["estg/9"],
     "aliases": [
+      { "text": "дорога на работу", "lang": "ru", "kind": "Colloquial" },
+      { "text": "проезд до работы", "lang": "ru", "kind": "Colloquial" },
+      { "text": "пендлерпаушале", "lang": "ru", "kind": "Translation" },
       { "text": "Pendlerpauschale", "lang": "de", "kind": "Colloquial", "note": "Im Gesetz: Entfernungspauschale bei den Werbungskosten (§ 9 Abs. 1 Satz 3 Nr. 4 EStG)." }
     ]
   },
@@ -488,6 +581,10 @@
     "term": "Einkünfte aus Vermietung und Verpachtung",
     "norms": ["estg/21"],
     "aliases": [
+      { "text": "сдаю квартиру", "lang": "ru", "kind": "Colloquial" },
+      { "text": "сдавать квартиру", "lang": "ru", "kind": "Colloquial" },
+      { "text": "сдаю жильё", "lang": "ru", "kind": "Colloquial" },
+      { "text": "здаю квартиру", "lang": "uk", "kind": "Colloquial" },
       { "text": "Mieteinnahmen", "lang": "de", "kind": "Colloquial" },
       { "text": "доход от аренды", "lang": "ru", "kind": "Translation" },
       { "text": "kira geliri", "lang": "tr", "kind": "Translation" },
@@ -678,6 +775,11 @@
     "term": "Widerspruch gegen einen Verwaltungsakt",
     "norms": ["vwgo/68", "vwgo/70", "vwgo/69"],
     "aliases": [
+      { "text": "бешайд", "lang": "ru", "kind": "Translation" },
+      { "text": "письмо из ведомства", "lang": "ru", "kind": "Colloquial" },
+      { "text": "решение ведомства", "lang": "ru", "kind": "Colloquial" },
+      { "text": "срок обжалования", "lang": "ru", "kind": "Colloquial" },
+      { "text": "лист від відомства", "lang": "uk", "kind": "Colloquial" },
       { "text": "Widerspruch einlegen", "lang": "de", "kind": "Colloquial" },
       { "text": "возражени*", "lang": "ru", "kind": "Translation" },
       { "text": "обжал*", "lang": "ru", "kind": "Broader", "note": "Gegen Bescheide einer Behörde: Widerspruch; gegen einen Bußgeldbescheid: Einspruch (OWiG)." },
@@ -775,6 +877,55 @@
       { "text": "bilet kontrolü", "lang": "tr", "kind": "Colloquial" },
       { "text": "ticket inspection", "lang": "en", "kind": "Colloquial" },
       { "text": "penalty fare", "lang": "en", "kind": "Translation", "note": "Gilt für Straßenbahn, Obus und Linienbus, auch U-Bahn (§ 4 Abs. 2 PBefG); nicht für die Eisenbahn." }
+    ]
+  },
+
+  // ---------- Разговорные слова по 8 темам (S14b, 03.11.2026, не проверено) ----------
+  {
+    "term": "Mindestlohn",
+    "norms": ["milog/1"],
+    "aliases": [
+      { "text": "минимальная зарплата", "lang": "ru", "kind": "Colloquial" },
+      { "text": "минимальной зарплаты", "lang": "ru", "kind": "Colloquial" },
+      { "text": "минималк*", "lang": "ru", "kind": "Colloquial" },
+      { "text": "мінімальна зарплата", "lang": "uk", "kind": "Colloquial" },
+      { "text": "мінімалк*", "lang": "uk", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Verringerung und Verlängerung der Arbeitszeit",
+    "norms": ["tzbfg/8", "tzbfg/9", "tzbfg/9a"],
+    "aliases": [
+      { "text": "Teilzeit", "lang": "de", "kind": "Colloquial" },
+      { "text": "неполный рабочий день", "lang": "ru", "kind": "Colloquial" },
+      { "text": "неполная занятость", "lang": "ru", "kind": "Colloquial" },
+      { "text": "частичная занятость", "lang": "ru", "kind": "Colloquial" },
+      { "text": "полный рабочий день", "lang": "ru", "kind": "Colloquial" },
+      { "text": "неповний робочий день", "lang": "uk", "kind": "Colloquial" },
+      { "text": "повний робочий день", "lang": "uk", "kind": "Colloquial" }
+    ]
+  },
+  {
+    "term": "Veranlagung zur Einkommensteuer",
+    "norms": ["estg/46", "estg/25"],
+    "aliases": [
+      { "text": "Steuererklärung", "lang": "de", "kind": "Colloquial" },
+      { "text": "налоговая декларация", "lang": "ru", "kind": "Colloquial" },
+      { "text": "налоговую декларацию", "lang": "ru", "kind": "Colloquial" },
+      { "text": "подать декларацию", "lang": "ru", "kind": "Colloquial" },
+      { "text": "податкова декларація", "lang": "uk", "kind": "Colloquial" },
+      { "text": "штойерэрклерунг", "lang": "ru", "kind": "Translation" }
+    ]
+  },
+  {
+    "term": "Identifikationsmerkmal (Steuer-ID)",
+    "norms": ["ao/139b"],
+    "aliases": [
+      { "text": "Steuer-ID", "lang": "de", "kind": "Colloquial" },
+      { "text": "Steuernummer", "lang": "de", "kind": "Colloquial" },
+      { "text": "налоговый номер", "lang": "ru", "kind": "Colloquial" },
+      { "text": "идентификационный номер", "lang": "ru", "kind": "Colloquial" },
+      { "text": "податковий номер", "lang": "uk", "kind": "Colloquial" }
     ]
   }
 ]

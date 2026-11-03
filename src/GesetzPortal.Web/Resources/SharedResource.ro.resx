@@ -116,7 +116,7 @@
   <data name="AnswerUnavailable" xml:space="preserve"><value>Serviciul nu este disponibil momentan. Încercați mai târziu sau folosiți căutarea.</value><comment>не проверено</comment></data>
   <data name="AnswerRateLimited" xml:space="preserve"><value>Prea multe întrebări într-un timp scurt. Încercați din nou peste câteva minute.</value><comment>не проверено</comment></data>
   <data name="AnswerDisclaimer" xml:space="preserve"><value>Acest răspuns a fost generat automat de un model lingvistic de IA – exclusiv pe baza dispozițiilor afișate. Este informație juridică, nu consultanță juridică, și poate conține erori. Are putere juridică doar textul oficial german.</value><comment>не проверено</comment></data>
-  <data name="HelpHeading" xml:space="preserve"><value>Unde primiți ajutor</value><comment>не проверено</comment></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Unde puteți obține consiliere personală</value><comment>не проверено</comment></data>
   <data name="Help_General" xml:space="preserve"><value>Consultanță juridică personală oferă un avocat (Rechtsanwalt). Cu venituri mici puteți primi ajutor pentru consultanță (Beratungshilfe) – documentul îl eliberează judecătoria (Amtsgericht) de la domiciliu.</value><comment>не проверено</comment></data>
   <data name="Help_Civil" xml:space="preserve"><value>În probleme de chirie consiliază asociațiile chiriașilor (Mieterverein), în privința contractelor și cumpărăturilor – centrele pentru consumatori (Verbraucherzentrale).</value><comment>не проверено</comment></data>
   <data name="Help_Labour" xml:space="preserve"><value>Membrii unui sindicat primesc consultanță juridică la sindicat, ceilalți la un avocat specializat în dreptul muncii (Fachanwalt für Arbeitsrecht). Acțiunile pot fi depuse și la biroul de cereri al instanței de muncă (Rechtsantragstelle).</value><comment>не проверено</comment></data>
@@ -225,4 +225,16 @@
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>text german – necesită verificare de un vorbitor nativ</value><comment>не проверено</comment></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>Necesită verificare: dispozițiile legate s-au schimbat</value><comment>не проверено</comment></data>
   <data name="SearchHowSearched" xml:space="preserve"><value>Cum am căutat</value><comment>не проверено</comment></data>
+  <data name="HelpNotPartners" xml:space="preserve"><value>Organizațiile menționate nu sunt parteneri ai acestui site; lista are doar rol orientativ.</value><comment>не проверено</comment></data>
+  <data name="TranslationOrientation" xml:space="preserve"><value>Traducerea are doar rol orientativ și poate conține erori.</value><comment>не проверено</comment></data>
+  <data name="ConsultationNotice" xml:space="preserve"><value>Răspunsul este redactat de o IA. Întrebarea dvs. este transmisă companiei Anthropic (SUA). Nu indicați nume, adrese, numere de documente, date despre sănătate sau antecedente penale.</value><comment>не проверено</comment></data>
+  <data name="SearchExpired" xml:space="preserve"><value>Linkul către rezultate a expirat. Vă rugăm să puneți întrebarea din nou.</value><comment>не проверено</comment></data>
+  <data name="ReportError" xml:space="preserve"><value>Raportați o eroare</value><comment>не проверено</comment></data>
+  <data name="ReportErrorIntro" xml:space="preserve"><value>Ce nu este în regulă pe pagină? Descrieți pe scurt.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorPrivacy" xml:space="preserve"><value>Nu indicați date personale. Păstrăm doar textul dvs. și adresa paginii – fără nume, e-mail și adresă IP.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorPage" xml:space="preserve"><value>Pagina</value><comment>не проверено</comment></data>
+  <data name="ReportErrorSend" xml:space="preserve"><value>Trimiteți</value><comment>не проверено</comment></data>
+  <data name="ReportErrorThanks" xml:space="preserve"><value>Mulțumim! Mesajul a fost primit.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorTooMany" xml:space="preserve"><value>Acum sunt prea multe mesaje. Încercați mai târziu.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorBack" xml:space="preserve"><value>Înapoi la pagină</value><comment>не проверено</comment></data>
 </root>

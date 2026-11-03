@@ -142,6 +142,13 @@ public sealed partial class LawSearch(
     private const double TextWeight = 0.5;
     private const double TitleWeight = 0.5;
 
+    /// <summary>
+    /// «Паспорта» норм на русском (S14a): по смыслу и по словам. Только для вопросов кириллицей — переводы есть на ru.
+    /// </summary>
+    private const double TranslatedMeaningWeight = 1.0;
+    private const double TranslatedTextWeight = 0.5;
+    private const string TranslatedLanguage = "ru";
+
     /// <summary>До какого времени не обращаться к Ollama после отказа (общий для всех запросов).</summary>
     private static DateTimeOffset _meaningUnavailableUntil;
     // Маркеры найденных слов в ts_headline: символы, которых нет в текстах законов
@@ -292,7 +299,11 @@ public sealed partial class LawSearch(
         var useText = sources.HasFlag(SearchSources.Text) && UseTextSearch(query);
         var text = useText ? await TextSearchAsync(query, coreOnly, ct) : [];
         var titles = useText ? await TitleSearchAsync(query, coreOnly, ct) : [];
-        var (meaning, meaningUsed) = sources.HasFlag(SearchSources.Meaning) ? await MeaningSearchAsync(query, coreOnly, ct) : ([], false);
+        var (meaning, meaningUsed, queryVector) = sources.HasFlag(SearchSources.Meaning) ? await MeaningSearchAsync(query, coreOnly, ct) : ([], false, null);
+        // Паспорта норм на русском (S14a): тот же вектор вопроса — второго обращения к модели нет
+        var cyrillic = HasCyrillic(query) && searchOptions.UseTranslatedTitles;
+        var translatedMeaning = cyrillic && queryVector is not null ? await TranslatedMeaningAsync(queryVector, coreOnly, ct) : [];
+        var translatedText = cyrillic && sources.HasFlag(SearchSources.Text) ? await TranslatedTextAsync(query, coreOnly, ct) : [];
         var cited = sources.HasFlag(SearchSources.Citation) ? await CitedNormsAsync(query, ct) : [];
 
         // Абзац → норма
@@ -336,6 +347,19 @@ public sealed partial class LawSearch(
             var c = For(normId);
             c.ByText = true;
             c.Score += TitleWeight / (RrfK + ++rank);
+        }
+
+        rank = 0;
+        foreach (var normId in translatedMeaning)
+        {
+            var c = For(normId);
+            c.Score += TranslatedMeaningWeight / (RrfK + ++rank);
+        }
+        rank = 0;
+        foreach (var normId in translatedText)
+        {
+            var c = For(normId);
+            c.Score += TranslatedTextWeight / (RrfK + ++rank);
         }
 
         foreach (var normId in cited)
@@ -471,9 +495,9 @@ public sealed partial class LawSearch(
         public double Distance { get; set; }
     }
 
-    private async Task<(List<MeaningRow> Rows, bool Used)> MeaningSearchAsync(string query, bool coreOnly, CancellationToken ct)
+    private async Task<(List<MeaningRow> Rows, bool Used, Vector? QueryVector)> MeaningSearchAsync(string query, bool coreOnly, CancellationToken ct)
     {
-        if (!options.Enabled || DateTimeOffset.UtcNow < _meaningUnavailableUntil) return ([], false);
+        if (!options.Enabled || DateTimeOffset.UtcNow < _meaningUnavailableUntil) return ([], false, null);
 
         float[] vector;
         try
@@ -487,13 +511,52 @@ public sealed partial class LawSearch(
             // чтобы каждый поиск не ждал отказа в соединении.
             _meaningUnavailableUntil = DateTimeOffset.UtcNow.AddMinutes(1);
             logger.LogWarning("Смысловой поиск недоступен на минуту: {Message}", ex.Message);
-            return ([], false);
+            return ([], false, null);
         }
 
         var queryVector = new Vector(vector);
         var ids = coreOnly ? await NearestInCoreAsync(queryVector, ct) : await NearestInAllLawsAsync(queryVector, ct);
-        return (ids, true);
+        return (ids, true, queryVector);
     }
+
+    private static bool HasCyrillic(string query) => query.Any(ch => ch is >= '\u0400' and <= '\u04FF');
+
+    /// <summary>
+    /// Нормы, «паспорт» которых на русском (<see cref="TranslatedNormTitle"/>) ближе всего по смыслу к вопросу (S14a).
+    /// Индекс HNSW с продолжением поиска, пока не наберётся <see cref="CandidateLimit"/> строк нужного языка (и ядра).
+    /// </summary>
+    private async Task<List<int>> TranslatedMeaningAsync(Vector queryVector, bool coreOnly, CancellationToken ct)
+    {
+        await using var transaction = db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(ct) : null;
+        var efSearch = Math.Clamp(options.EfSearch, 1, 1000).ToString(System.Globalization.CultureInfo.InvariantCulture);
+        await db.Database.ExecuteSqlAsync(
+            $"SELECT set_config('hnsw.ef_search', {efSearch}, true), set_config('hnsw.iterative_scan', 'strict_order', true)", ct);
+        var ids = await db.Database.SqlQuery<int>($"""
+            SELECT t."NormId" AS "Value"
+            FROM "TranslatedNormTitles" t
+            WHERE t."LanguageCode" = {TranslatedLanguage} AND t."Model" = {embeddings.Model}
+              AND (NOT {coreOnly} OR EXISTS (SELECT 1 FROM "Norms" n JOIN "Laws" l ON l."Id" = n."LawId"
+                                             WHERE n."Id" = t."NormId" AND l."IsConsultationEnabled"))
+            ORDER BY t."Embedding" <=> {queryVector}
+            LIMIT {CandidateLimit}
+            """).ToListAsync(ct);
+        if (transaction is not null) await transaction.CommitAsync(ct);
+        return ids;
+    }
+
+    /// <summary>Нормы, в «паспорте» которых есть слова вопроса (русский словарь PostgreSQL, через «ИЛИ»; S14a).</summary>
+    private async Task<List<int>> TranslatedTextAsync(string query, bool coreOnly, CancellationToken ct) =>
+        await db.Database.SqlQuery<int>($"""
+            WITH q AS (SELECT replace(plainto_tsquery('russian', {query})::text, '&', '|')::tsquery AS query)
+            SELECT t."NormId" AS "Value"
+            FROM "TranslatedNormTitles" t
+            CROSS JOIN q
+            WHERE t."LanguageCode" = {TranslatedLanguage} AND t."SearchVector" @@ q.query
+              AND (NOT {coreOnly} OR EXISTS (SELECT 1 FROM "Norms" n JOIN "Laws" l ON l."Id" = n."LawId"
+                                             WHERE n."Id" = t."NormId" AND l."IsConsultationEnabled"))
+            ORDER BY ts_rank(t."SearchVector", q.query, 2) DESC, t."NormId"
+            LIMIT {CandidateLimit}
+            """).ToListAsync(ct);
 
     /// <summary>
     /// Ядро консультации (~18 тыс. векторов) — точный перебор: база сначала отбирает абзацы законов ядра,

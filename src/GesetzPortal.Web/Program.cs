@@ -35,6 +35,10 @@ var questionPage = builder.Configuration.GetSection(QuestionPageOptions.Section)
 builder.Services.AddSingleton(questionPage);
 builder.Services.AddSingleton(builder.Configuration.GetSection(TopicPageOptions.Section).Get<TopicPageOptions>() ?? new TopicPageOptions());
 builder.Services.AddSingleton<QuestionRateLimiter>();
+// Поиск по короткой ссылке (D24): вопрос — только в памяти сервера, недолго; отдельный кэш с пределом размера
+builder.Services.AddSingleton(new SearchQueryStore(new Microsoft.Extensions.Caching.Memory.MemoryCache(
+    new Microsoft.Extensions.Caching.Memory.MemoryCacheOptions { SizeLimit = 20_000 })));
+builder.Services.AddSingleton<ErrorReportLimiter>();
 builder.Services.AddSingleton<SiteFacts>();
 
 // Видимые языки (L2): на запущенном сайте — только проверенные переводы интерфейса
@@ -133,6 +137,22 @@ app.MapGet("/sprache/hinweis-aus", (string? zurueck, HttpContext context) =>
     SiteCookies.Remember(context, SiteCookies.HintOff, "1");
     return Results.Redirect("/" + SiteCookies.LocalPath(zurueck));
 });
+
+// Поиск (D24): вопрос приходит формой (POST), не в адресе; сайт открывает результаты по короткой ссылке со случайным
+// номером. Защита от подделки формы не нужна: поиск ничего не меняет, кроме записи в памяти на час.
+app.MapPost("/{lang}/suchen", async (string lang, HttpContext context, SearchQueryStore store) =>
+{
+    if (!SupportedLanguages.IsSupported(lang)) return Results.NotFound();
+    var form = await context.Request.ReadFormAsync();
+    var question = form["q"].ToString().Trim();
+    if (question.Length == 0) return Results.Redirect($"/{lang}/suche");
+    // 303: после POST браузер открывает результаты обычным GET (кнопка «назад» не отправляет форму снова)
+    context.Response.Headers.Location = $"/{lang}/suche/{store.Add(question)}";
+    return Results.StatusCode(StatusCodes.Status303SeeOther);
+}).DisableAntiforgery();
+
+// «Сообщить об ошибке»: адрес страницы и текст человека
+ErrorReports.Map(app);
 
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();

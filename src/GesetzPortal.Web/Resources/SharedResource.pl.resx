@@ -116,7 +116,7 @@
   <data name="AnswerUnavailable" xml:space="preserve"><value>Serwis jest obecnie niedostępny. Spróbuj później lub skorzystaj z wyszukiwarki.</value><comment>не проверено</comment></data>
   <data name="AnswerRateLimited" xml:space="preserve"><value>Zbyt wiele pytań w krótkim czasie. Spróbuj ponownie za kilka minut.</value><comment>не проверено</comment></data>
   <data name="AnswerDisclaimer" xml:space="preserve"><value>Ta odpowiedź została wygenerowana automatycznie przez model językowy AI – wyłącznie na podstawie pokazanych przepisów. Jest informacją prawną, a nie poradą prawną, i może zawierać błędy. Moc prawną ma wyłącznie urzędowy tekst niemiecki.</value><comment>не проверено</comment></data>
-  <data name="HelpHeading" xml:space="preserve"><value>Gdzie uzyskać pomoc</value><comment>не проверено</comment></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Gdzie można uzyskać osobistą poradę</value><comment>не проверено</comment></data>
   <data name="Help_General" xml:space="preserve"><value>Osobistej porady prawnej udziela adwokat (Rechtsanwalt). Przy niskich dochodach przysługuje pomoc w uzyskaniu porady (Beratungshilfe) – zaświadczenie wydaje sąd rejonowy (Amtsgericht) właściwy dla miejsca zamieszkania.</value><comment>не проверено</comment></data>
   <data name="Help_Civil" xml:space="preserve"><value>W sprawach najmu doradzają związki lokatorów (Mieterverein), w sprawach umów i zakupów – centra konsumenckie (Verbraucherzentrale).</value><comment>не проверено</comment></data>
   <data name="Help_Labour" xml:space="preserve"><value>Członkowie związków zawodowych otrzymują poradę prawną w swoim związku, pozostali – u adwokata specjalisty prawa pracy (Fachanwalt für Arbeitsrecht). Pozew przyjmuje też biuro wniosków sądu pracy (Rechtsantragstelle).</value><comment>не проверено</comment></data>
@@ -225,4 +225,16 @@
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>tekst niemiecki – wymaga sprawdzenia przez native speakera</value><comment>не проверено</comment></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>Wymaga sprawdzenia: powiązane przepisy się zmieniły</value><comment>не проверено</comment></data>
   <data name="SearchHowSearched" xml:space="preserve"><value>Jak szukaliśmy</value><comment>не проверено</comment></data>
+  <data name="HelpNotPartners" xml:space="preserve"><value>Wymienione organizacje nie są partnerami tej strony; lista służy wyłącznie orientacji.</value><comment>не проверено</comment></data>
+  <data name="TranslationOrientation" xml:space="preserve"><value>Tłumaczenie służy wyłącznie orientacji i może zawierać błędy.</value><comment>не проверено</comment></data>
+  <data name="ConsultationNotice" xml:space="preserve"><value>Odpowiedź tworzy SI. Twoje pytanie jest przekazywane firmie Anthropic (USA). Nie podawaj imion, adresów, numerów dokumentów, informacji o zdrowiu ani o karalności.</value><comment>не проверено</comment></data>
+  <data name="SearchExpired" xml:space="preserve"><value>Link do wyników wygasł. Zadaj pytanie ponownie.</value><comment>не проверено</comment></data>
+  <data name="ReportError" xml:space="preserve"><value>Zgłoś błąd</value><comment>не проверено</comment></data>
+  <data name="ReportErrorIntro" xml:space="preserve"><value>Co jest nie tak na stronie? Opisz krótko.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorPrivacy" xml:space="preserve"><value>Nie podawaj danych osobowych. Zapisujemy tylko Twój tekst i adres strony – bez imienia, e-maila i adresu IP.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorPage" xml:space="preserve"><value>Strona</value><comment>не проверено</comment></data>
+  <data name="ReportErrorSend" xml:space="preserve"><value>Wyślij</value><comment>не проверено</comment></data>
+  <data name="ReportErrorThanks" xml:space="preserve"><value>Dziękujemy! Zgłoszenie dotarło.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorTooMany" xml:space="preserve"><value>Teraz jest zbyt wiele zgłoszeń. Spróbuj później.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorBack" xml:space="preserve"><value>Wróć do strony</value><comment>не проверено</comment></data>
 </root>

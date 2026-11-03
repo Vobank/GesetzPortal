@@ -116,7 +116,7 @@
   <data name="AnswerUnavailable" xml:space="preserve"><value>Сервіс зараз недоступний. Спробуйте пізніше або скористайтеся пошуком.</value><comment>не проверено</comment></data>
   <data name="AnswerRateLimited" xml:space="preserve"><value>Забагато запитань за короткий час. Спробуйте за кілька хвилин.</value><comment>не проверено</comment></data>
   <data name="AnswerDisclaimer" xml:space="preserve"><value>Цю відповідь автоматично створила мовна модель ШІ — лише на основі показаних норм. Це правова інформація, а не юридична консультація, і в ній можливі помилки. Юридичну силу має лише офіційний німецький текст.</value><comment>не проверено</comment></data>
-  <data name="HelpHeading" xml:space="preserve"><value>Де отримати допомогу</value><comment>не проверено</comment></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Куди можна звернутися по особисту консультацію</value><comment>не проверено</comment></data>
   <data name="Help_General" xml:space="preserve"><value>Особисту юридичну консультацію надає адвокат (Rechtsanwalt). За низького доходу можна отримати допомогу на консультацію (Beratungshilfe) — направлення видає дільничний суд (Amtsgericht) за місцем проживання.</value><comment>не проверено</comment></data>
   <data name="Help_Civil" xml:space="preserve"><value>З питань оренди консультують спілки орендарів (Mieterverein), з договорів і покупок — центри захисту прав споживачів (Verbraucherzentrale).</value><comment>не проверено</comment></data>
   <data name="Help_Labour" xml:space="preserve"><value>Члени профспілки отримують юридичну консультацію у своїй профспілці, інші — в адвоката з трудового права (Fachanwalt für Arbeitsrecht). Позов можна подати й через приймальню трудового суду (Rechtsantragstelle).</value><comment>не проверено</comment></data>
@@ -225,4 +225,16 @@
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>німецький текст — потрібна перевірка носієм</value><comment>не проверено</comment></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>Потрібна перевірка: пов’язані норми змінилися</value><comment>не проверено</comment></data>
   <data name="SearchHowSearched" xml:space="preserve"><value>Як ми шукали</value><comment>не проверено</comment></data>
+  <data name="HelpNotPartners" xml:space="preserve"><value>Названі організації не є партнерами сайту; перелік — лише для орієнтації.</value><comment>не проверено</comment></data>
+  <data name="TranslationOrientation" xml:space="preserve"><value>Переклад служить лише для орієнтації і може містити помилки.</value><comment>не проверено</comment></data>
+  <data name="ConsultationNotice" xml:space="preserve"><value>Відповідь складає ШІ. Ваше запитання передається компанії Anthropic (США). Не вказуйте імена, адреси, номери документів, відомості про здоров’я та судимості.</value><comment>не проверено</comment></data>
+  <data name="SearchExpired" xml:space="preserve"><value>Посилання на результати застаріло. Поставте запитання знову.</value><comment>не проверено</comment></data>
+  <data name="ReportError" xml:space="preserve"><value>Повідомити про помилку</value><comment>не проверено</comment></data>
+  <data name="ReportErrorIntro" xml:space="preserve"><value>Що не так на сторінці? Опишіть коротко.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorPrivacy" xml:space="preserve"><value>Не вказуйте особисті дані. Ми зберігаємо лише ваш текст і адресу сторінки — без імені, e-mail та IP-адреси.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorPage" xml:space="preserve"><value>Сторінка</value><comment>не проверено</comment></data>
+  <data name="ReportErrorSend" xml:space="preserve"><value>Надіслати</value><comment>не проверено</comment></data>
+  <data name="ReportErrorThanks" xml:space="preserve"><value>Дякуємо! Повідомлення отримано.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorTooMany" xml:space="preserve"><value>Зараз надто багато повідомлень. Спробуйте пізніше.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorBack" xml:space="preserve"><value>Повернутися на сторінку</value><comment>не проверено</comment></data>
 </root>

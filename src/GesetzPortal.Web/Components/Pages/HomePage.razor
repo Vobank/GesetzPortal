@@ -20,7 +20,7 @@
     <section class="hero" aria-labelledby="home-title">
         <h1 id="home-title">@T["HomeTitle"]</h1>
         @* Без подзаголовка (решение владельца): что делать, говорят подсказка в поле и строка под кнопкой *@
-        <form class="hero__form" action="@($"/{Lang}/suche")" method="get" role="search">
+        <form class="hero__form" action="@($"/{Lang}/suchen")" method="post" role="search">
             <label class="visually-hidden" for="home-q">@T["HomeQuestionLabel"]</label>
             <textarea id="home-q" name="q" rows="3" maxlength="500" placeholder="@T["HomePlaceholder"]" required></textarea>
             <div class="hero__actions">

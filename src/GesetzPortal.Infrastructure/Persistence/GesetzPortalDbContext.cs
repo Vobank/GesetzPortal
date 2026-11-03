@@ -20,6 +20,8 @@ public sealed class GesetzPortalDbContext(DbContextOptions<GesetzPortalDbContext
     public DbSet<LegalTermNorm> LegalTermNorms => Set<LegalTermNorm>();
 
     public DbSet<SubsectionEmbedding> SubsectionEmbeddings => Set<SubsectionEmbedding>();
+    public DbSet<TranslatedNormTitle> TranslatedNormTitles => Set<TranslatedNormTitle>();
+    public DbSet<GesetzPortal.Core.Feedback.ErrorReport> ErrorReports => Set<GesetzPortal.Core.Feedback.ErrorReport>();
 
     public DbSet<GesetzPortal.Core.Consultation.RefusalLawCount> RefusalLawCounts => Set<GesetzPortal.Core.Consultation.RefusalLawCount>();
 

@@ -53,6 +53,39 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                     b.ToTable("RefusalLawCounts");
                 });
 
+            modelBuilder.Entity("GesetzPortal.Core.Feedback.ErrorReport", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("LanguageCode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<string>("PagePath")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.ToTable("ErrorReports");
+                });
+
             modelBuilder.Entity("GesetzPortal.Core.Glossary.LegalTerm", b =>
                 {
                     b.Property<int>("Id")
@@ -614,6 +647,54 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                     b.ToTable("SubsectionEmbeddings");
                 });
 
+            modelBuilder.Entity("GesetzPortal.Infrastructure.Search.TranslatedNormTitle", b =>
+                {
+                    b.Property<int>("NormId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("LanguageCode")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<Vector>("Embedding")
+                        .HasColumnType("vector(1024)");
+
+                    b.Property<string>("Model")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<NpgsqlTsVector>("SearchVector")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("tsvector")
+                        .HasComputedColumnSql("to_tsvector(CASE WHEN \"LanguageCode\" = 'ru' THEN 'russian'::regconfig ELSE 'simple'::regconfig END, coalesce(\"Text\", ''))", true);
+
+                    b.Property<string>("SourceHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character(64)")
+                        .IsFixedLength();
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("NormId", "LanguageCode");
+
+                    b.HasIndex("Embedding");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("Embedding"), "hnsw");
+                    NpgsqlIndexBuilderExtensions.HasOperators(b.HasIndex("Embedding"), new[] { "vector_cosine_ops" });
+
+                    b.HasIndex("SearchVector");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("SearchVector"), "GIN");
+
+                    b.ToTable("TranslatedNormTitles");
+                });
+
             modelBuilder.Entity("GesetzPortal.Core.Glossary.LegalTerm", b =>
                 {
                     b.HasOne("GesetzPortal.Core.Laws.Norm", "PrimaryNorm")
@@ -750,6 +831,15 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Subsection");
+                });
+
+            modelBuilder.Entity("GesetzPortal.Infrastructure.Search.TranslatedNormTitle", b =>
+                {
+                    b.HasOne("GesetzPortal.Core.Laws.Norm", null)
+                        .WithMany()
+                        .HasForeignKey("NormId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("GesetzPortal.Core.Glossary.LegalTerm", b =>

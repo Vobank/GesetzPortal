@@ -116,7 +116,7 @@
   <data name="AnswerUnavailable" xml:space="preserve"><value>Le service est actuellement indisponible. Veuillez réessayer plus tard ou utiliser la recherche.</value><comment>не проверено</comment></data>
   <data name="AnswerRateLimited" xml:space="preserve"><value>Trop de questions en peu de temps. Veuillez réessayer dans quelques minutes.</value><comment>не проверено</comment></data>
   <data name="AnswerDisclaimer" xml:space="preserve"><value>Cette réponse a été générée automatiquement par un modèle de langage d’IA, uniquement sur la base des dispositions affichées. Il s’agit d’une information juridique, non d’un conseil juridique, et elle peut contenir des erreurs. Seul le texte officiel allemand fait foi.</value><comment>не проверено</comment></data>
-  <data name="HelpHeading" xml:space="preserve"><value>Où obtenir de l’aide</value><comment>не проверено</comment></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Où obtenir un conseil personnalisé</value><comment>не проверено</comment></data>
   <data name="Help_General" xml:space="preserve"><value>Un conseil juridique personnel est donné par un avocat (Rechtsanwalt). En cas de faibles revenus, une aide au conseil (Beratungshilfe) est possible – le bon est délivré par le tribunal d’instance (Amtsgericht) de votre domicile.</value><comment>не проверено</comment></data>
   <data name="Help_Civil" xml:space="preserve"><value>Pour le loyer, les associations de locataires (Mieterverein) conseillent ; pour les contrats et achats, les centres de consommateurs (Verbraucherzentrale).</value><comment>не проверено</comment></data>
   <data name="Help_Labour" xml:space="preserve"><value>Les membres d’un syndicat obtiennent un conseil juridique auprès de leur syndicat, les autres auprès d’un avocat spécialisé en droit du travail (Fachanwalt für Arbeitsrecht). Le bureau des requêtes du tribunal du travail (Rechtsantragstelle) enregistre aussi les demandes.</value><comment>не проверено</comment></data>
@@ -225,4 +225,16 @@
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>texte allemand – à vérifier par un locuteur natif</value><comment>не проверено</comment></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>À vérifier : les dispositions liées ont changé</value><comment>не проверено</comment></data>
   <data name="SearchHowSearched" xml:space="preserve"><value>Comment nous avons cherché</value><comment>не проверено</comment></data>
+  <data name="HelpNotPartners" xml:space="preserve"><value>Les organismes cités ne sont pas partenaires de ce site ; la liste est donnée à titre indicatif.</value><comment>не проверено</comment></data>
+  <data name="TranslationOrientation" xml:space="preserve"><value>La traduction est fournie à titre indicatif et peut contenir des erreurs.</value><comment>не проверено</comment></data>
+  <data name="ConsultationNotice" xml:space="preserve"><value>La réponse est rédigée par une IA. Votre question est transmise à Anthropic (États-Unis). N’indiquez pas de noms, d’adresses, de numéros de documents, d’informations de santé ni d’antécédents judiciaires.</value><comment>не проверено</comment></data>
+  <data name="SearchExpired" xml:space="preserve"><value>Le lien vers les résultats a expiré. Posez à nouveau votre question.</value><comment>не проверено</comment></data>
+  <data name="ReportError" xml:space="preserve"><value>Signaler une erreur</value><comment>не проверено</comment></data>
+  <data name="ReportErrorIntro" xml:space="preserve"><value>Qu’est-ce qui ne va pas sur la page ? Décrivez-le brièvement.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorPrivacy" xml:space="preserve"><value>N’indiquez pas de données personnelles. Nous conservons uniquement votre texte et l’adresse de la page – sans nom, e-mail ni adresse IP.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorPage" xml:space="preserve"><value>Page</value><comment>не проверено</comment></data>
+  <data name="ReportErrorSend" xml:space="preserve"><value>Envoyer</value><comment>не проверено</comment></data>
+  <data name="ReportErrorThanks" xml:space="preserve"><value>Merci ! Votre signalement a bien été reçu.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorTooMany" xml:space="preserve"><value>Trop de signalements en ce moment. Réessayez plus tard.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorBack" xml:space="preserve"><value>Retour à la page</value><comment>не проверено</comment></data>
 </root>

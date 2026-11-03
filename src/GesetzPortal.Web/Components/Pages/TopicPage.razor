@@ -88,7 +88,7 @@
                     <li><a href="@($"/{Lang}/suche?q={Uri.EscapeDataString(question)}")">@question</a></li>
                 }
             </ul>
-            <form class="search-question topic-ask" action="@($"/{Lang}/suche")" method="get" role="search">
+            <form class="search-question topic-ask" action="@($"/{Lang}/suchen")" method="post" role="search">
                 <label for="topic-q">@T["TopicAsk"]</label>
                 <textarea id="topic-q" name="q" rows="2" maxlength="500" placeholder="@T["HomePlaceholder"]" required></textarea>
                 <button class="button" type="submit">@T["HomeButton"]</button>
@@ -106,10 +106,11 @@
                 <dt lang="de">Beratungshilfe</dt>
                 <dd>@T["TopicBeratungshilfe"]</dd>
             </dl>
-            <p class="note">@T["TopicHelpUnchecked"]</p>
+            <p class="note">@T["TopicHelpUnchecked"] @T["HelpNotPartners"]</p>
         </section>
 
         <p class="topic-footer">@T["TopicFooter", Catalog.CheckedOn.ToString("dd.MM.yyyy")]</p>
+        <p class="report-link"><a href="@ErrorReports.LinkFor(Lang, $"/{Lang}/themen/{Slug}")">@T["ReportError"]</a></p>
     </div>
 }
 

@@ -114,7 +114,7 @@
   <data name="AnswerUnavailable" xml:space="preserve"><value>Die Auskunft ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut oder nutzen Sie die Suche.</value></data>
   <data name="AnswerRateLimited" xml:space="preserve"><value>Zu viele Fragen in kurzer Zeit. Bitte versuchen Sie es in einigen Minuten erneut.</value></data>
   <data name="AnswerDisclaimer" xml:space="preserve"><value>Diese Auskunft wurde automatisch mit einem KI-Sprachmodell erstellt – ausschließlich auf Grundlage der angezeigten Vorschriften. Sie ist Rechtsinformation, keine Rechtsberatung, und kann Fehler enthalten. Verbindlich ist allein der amtliche Wortlaut.</value></data>
-  <data name="HelpHeading" xml:space="preserve"><value>Wo Sie Hilfe bekommen</value></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Mögliche Anlaufstellen für eine persönliche Beratung</value></data>
   <data name="Help_General" xml:space="preserve"><value>Persönliche Rechtsberatung erhalten Sie bei einer Rechtsanwältin oder einem Rechtsanwalt. Bei geringem Einkommen gibt es Beratungshilfe – den Beratungsschein stellt das Amtsgericht Ihres Wohnorts aus.</value></data>
   <data name="Help_Civil" xml:space="preserve"><value>Bei Fragen zur Miete beraten Mietervereine, bei Verträgen und Einkäufen die Verbraucherzentralen.</value></data>
   <data name="Help_Labour" xml:space="preserve"><value>Gewerkschaftsmitglieder erhalten Rechtsberatung bei ihrer Gewerkschaft, sonst bei einer Fachanwältin oder einem Fachanwalt für Arbeitsrecht. Klagen nimmt auch die Rechtsantragstelle des Arbeitsgerichts auf.</value></data>
@@ -223,4 +223,16 @@
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>Deutscher Text: Prüfung durch Muttersprachler nötig</value></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>Prüfung nötig: Zugehörige Vorschriften haben sich geändert</value></data>
   <data name="SearchHowSearched" xml:space="preserve"><value>Wie wir gesucht haben</value></data>
+  <data name="HelpNotPartners" xml:space="preserve"><value>Die genannten Stellen sind keine Partner dieser Website; die Liste dient nur der Orientierung.</value></data>
+  <data name="TranslationOrientation" xml:space="preserve"><value>Die Übersetzung dient ausschließlich der Orientierung und kann Fehler enthalten.</value></data>
+  <data name="ConsultationNotice" xml:space="preserve"><value>Die Antwort erstellt eine KI. Ihre Frage wird an Anthropic (USA) übermittelt. Bitte geben Sie keine Namen, Adressen, Ausweis- oder Aktenzeichen, Angaben zur Gesundheit oder zu Vorstrafen an.</value></data>
+  <data name="SearchExpired" xml:space="preserve"><value>Der Link zu diesen Ergebnissen ist abgelaufen. Bitte stellen Sie Ihre Frage erneut.</value></data>
+  <data name="ReportError" xml:space="preserve"><value>Fehler melden</value></data>
+  <data name="ReportErrorIntro" xml:space="preserve"><value>Was stimmt auf der Seite nicht? Beschreiben Sie es kurz.</value></data>
+  <data name="ReportErrorPrivacy" xml:space="preserve"><value>Bitte keine persönlichen Daten angeben. Gespeichert werden nur Ihr Text und die Adresse der Seite – ohne Name, E-Mail und IP-Adresse.</value></data>
+  <data name="ReportErrorPage" xml:space="preserve"><value>Seite</value></data>
+  <data name="ReportErrorSend" xml:space="preserve"><value>Senden</value></data>
+  <data name="ReportErrorThanks" xml:space="preserve"><value>Danke! Ihre Meldung ist angekommen.</value></data>
+  <data name="ReportErrorTooMany" xml:space="preserve"><value>Gerade gehen sehr viele Meldungen ein. Bitte versuchen Sie es später noch einmal.</value></data>
+  <data name="ReportErrorBack" xml:space="preserve"><value>Zurück zur Seite</value></data>
 </root>

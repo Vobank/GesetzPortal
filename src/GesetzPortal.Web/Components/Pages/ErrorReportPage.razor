@@ -1,0 +1,57 @@
+@page "/{Lang}/fehler"
+@using GesetzPortal.Web.Consultation
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* «Сообщить об ошибке» (решение владельца 03.11.2026): адрес страницы и текст человека — больше ничего. *@
+
+<PageTitle>@T["ReportError"] – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-reading report-page">
+    @if (_page != "")
+    {
+        <nav class="back-link" aria-label="@T["Breadcrumb"]"><a href="@_page">‹ @T["ReportErrorBack"]</a></nav>
+    }
+    <h1>@T["ReportError"]</h1>
+
+    @if (Gesendet == "1")
+    {
+        <p class="report-page__thanks" role="status">@T["ReportErrorThanks"]</p>
+    }
+    else
+    {
+        @if (Zuviel == "1")
+        {
+            <p class="answer-message" role="status">@T["ReportErrorTooMany"]</p>
+        }
+        <form class="report-form" method="post" action="@($"/{Lang}/fehler-senden")">
+            <input type="hidden" name="seite" value="@_page" />
+            @if (_page != "")
+            {
+                <p class="report-form__page">@T["ReportErrorPage"]: <span lang="de">@_page</span></p>
+            }
+            <label for="report-text">@T["ReportErrorIntro"]</label>
+            <textarea id="report-text" name="text" rows="5" maxlength="2000" required></textarea>
+            <p class="note">@T["ReportErrorPrivacy"]</p>
+            <button class="button" type="submit">@T["ReportErrorSend"]</button>
+        </form>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "seite")] public string? Seite { get; set; }
+    [SupplyParameterFromQuery(Name = "gesendet")] public string? Gesendet { get; set; }
+    [SupplyParameterFromQuery(Name = "zuviel")] public string? Zuviel { get; set; }
+
+    private string _page = "";
+
+    protected override void OnInitialized()
+    {
+        if (!SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        _page = ErrorReports.PathOnly(Seite);
+    }
+}

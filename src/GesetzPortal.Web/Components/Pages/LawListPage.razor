@@ -113,7 +113,7 @@
         {
             @if (_titles.Count > 0)
             {
-                <p class="machine-note">@T["TitlesMachineNote"]</p>
+                <p class="machine-note">@T["TitlesMachineNote"] @T["TranslationOrientation"]</p>
             }
             <ul class="law-list">
                 @foreach (var law in dir.Laws)

@@ -29,6 +29,7 @@
             @if (_titles.TryGetValue(law.Title, out var lawTitle))
             {
                 <p class="title-translation title-translation--head" lang="@Lang">@lawTitle <span class="machine-mark">· @T["TitleMachineTranslated"]</span></p>
+                <p class="machine-note machine-note--head" lang="@Lang">@T["TranslationOrientation"]</p>
             }
             @if (law.ShortTitle is { } shortTitle && shortTitle != law.Title)
             {
@@ -103,7 +104,7 @@
             <h2 id="contents">@T["Contents"] <span class="count">@T["ProvisionCount", outline.NormCount]</span></h2>
             @if (_titles.Count > 0)
             {
-                <p class="machine-note">@T["TitlesMachineNote"]</p>
+                <p class="machine-note">@T["TitlesMachineNote"] @T["TranslationOrientation"]</p>
             }
             <div lang="de">
                 <OutlineList Items="outline.Items" Lang="@Lang" Slug="@law.Slug" Collapse="@(outline.NormCount > 300)" Translations="_titles" />

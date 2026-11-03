@@ -42,6 +42,8 @@ public static class DependencyInjection
     {
         services.Add(new ServiceDescriptor(typeof(LawReader), typeof(LawReader), lifetime));
         services.Add(new ServiceDescriptor(typeof(TitleTranslations), typeof(TitleTranslations), lifetime));
+        services.TryAddSingleton(TimeProvider.System);
+        services.Add(new ServiceDescriptor(typeof(ErrorReportStore), typeof(ErrorReportStore), lifetime));
         services.AddSingleton<Topics.TopicCatalog>();
         services.Add(new ServiceDescriptor(typeof(Topics.TopicNorms), typeof(Topics.TopicNorms), lifetime));
         return services;
@@ -63,6 +65,7 @@ public static class DependencyInjection
         services.AddSingleton<IEmbeddingClient>(_ => new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(options), options));
         services.Add(new ServiceDescriptor(typeof(LawSearch), typeof(LawSearch), lifetime));
         services.AddScoped<EmbeddingIndexer>();
+        services.AddScoped<TranslatedTitleIndexer>();
         return services;
     }
 

@@ -42,6 +42,21 @@ public sealed class TitleTranslationOptions
     /// </summary>
     public string SectionScope { get; set; } = "All";
 
+    /// <summary>
+    /// Передавать модели переводы терминов глоссария, которые встречаются в заголовках пакета (решение владельца
+    /// 03.11.2026: «чтобы термины совпадали»).
+    /// </summary>
+    public bool UseGlossary { get; set; } = true;
+
+    /// <summary>Какие проходы делать: General, InLaw, Sections через запятую; пусто — все.</summary>
+    public string Passes { get; set; } = "";
+
+    /// <summary>
+    /// Переводить заново, даже если перевод в базе есть, и писать не в базу, а в этот файл JSON — для сравнения вариантов
+    /// (Sonnet против Haiku, 03.11.2026). Пусто — обычный режим.
+    /// </summary>
+    public string ExportFile { get; set; } = "";
+
     public int BatchSize { get; set; } = 100;
     public int Parallelism { get; set; } = 4;
 
@@ -87,7 +102,8 @@ public sealed class TranslationBudget(decimal maxUsd, decimal inputPerMTok, deci
 /// пронумерованными строками; ответ разбирается и каждый перевод проверяется программой (<see cref="Check"/>): не прошёл —
 /// второй попыткой маленьким пакетом, снова не прошёл — без перевода (на сайте остаётся только немецкий).
 /// </summary>
-public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOptions options, TranslationBudget budget)
+public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOptions options, TranslationBudget budget,
+    IReadOnlyDictionary<string, string>? glossary = null)
 {
     public string ModelName => model.Name;
 
@@ -99,7 +115,7 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
         "No explanations and no German words in the output, except abbreviations that appear in the heading. " +
         "Input: numbered lines 'N. context | heading'. The context is the statute's abbreviation or the part of the " +
         "statute's table of contents the heading belongs to; if the input starts with a line 'Statute: …', all headings " +
-        "come from that statute. Use the statute and the context to choose the term that fits this area of law; " +
+        "come from that statute. A line 'Glossary: …' gives the required translations of legal terms: use them. Use the statute and the context to choose the term that fits this area of law; " +
         "give one translation, not alternatives. Translate only the heading itself: do not repeat the context and do not " +
         "add a designation such as 'Buch 2', 'Abschnitt 3' or 'Titel 9' that is not part of the heading. " +
         "Output exactly one line per input: 'N. translation' — " +
@@ -158,6 +174,10 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
         // С немецкой строкой «Statute: …» модель иногда отвечала по-немецки целым пакетом (прогон 03.11.2026) — язык явно
         user.Append("Target language: ").Append(target.EnglishName).Append('\n');
         if (batch[0].Statute is { } statute) user.Append("Statute: ").Append(OneLine(statute)).Append('\n');
+        // Глоссарий (решение владельца 03.11.2026): переводы терминов, которые встречаются в заголовках пакета
+        var terms = GlossaryFor(batch);
+        if (terms.Count > 0)
+            user.Append("Glossary: ").Append(string.Join("; ", terms.Select(t => $"{t.Key} = {t.Value}"))).Append('\n');
         for (var i = 0; i < batch.Count; i++)
             user.Append(i + 1).Append(". ").Append(batch[i].Context).Append(" | ").Append(OneLine(batch[i].Text)).Append('\n');
 
@@ -182,6 +202,14 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
             }
         }
         return (ok, bad);
+    }
+
+    /// <summary>Термины глоссария, которые есть в заголовках пакета (по вхождению: «Kündigung» и в «Kündigungsfrist»).</summary>
+    public List<KeyValuePair<string, string>> GlossaryFor(IReadOnlyList<TitleSource> batch)
+    {
+        if (glossary is null || glossary.Count == 0) return [];
+        return glossary.Where(t => batch.Any(b => b.Text.Contains(t.Key, StringComparison.OrdinalIgnoreCase)))
+            .OrderBy(t => t.Key, StringComparer.Ordinal).ToList();
     }
 
     /// <summary>Грубая оценка стоимости пакета до запроса: ~10 токенов на 30 знаков входа, перевод — вдвое длиннее.</summary>

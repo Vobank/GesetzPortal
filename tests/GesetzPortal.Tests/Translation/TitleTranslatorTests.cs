@@ -26,7 +26,7 @@ public class TitleTranslatorTests(Xunit.Abstractions.ITestOutputHelper output)
             Interlocked.Increment(ref Calls);
             Requests.Add(user);
             if (fail is not null) throw fail;
-            var lines = user.Split('\n', StringSplitOptions.RemoveEmptyEntries).Where(l => !l.StartsWith("Statute:") && !l.StartsWith("Target language:")).Select(l =>
+            var lines = user.Split('\n', StringSplitOptions.RemoveEmptyEntries).Where(l => !l.StartsWith("Statute:") && !l.StartsWith("Target language:") && !l.StartsWith("Glossary:")).Select(l =>
             {
                 var n = l[..l.IndexOf('.')];
                 var heading = l[(l.IndexOf('|') + 1)..].Trim();
@@ -148,6 +148,19 @@ public class TitleTranslatorTests(Xunit.Abstractions.ITestOutputHelper output)
         Assert.InRange(sections.Translated, 1, sections.Needed);   // тексты, совпавшие с заголовком нормы этого закона, — уже есть
         Assert.Equal(inLaw.Translated + sections.Translated, await db.TitleTranslations.CountAsync(t => t.LanguageCode == "uk" && t.LawSlug != ""));
         await transaction.RollbackAsync();
+    }
+
+    /// <summary>Глоссарий (решение владельца 03.11.2026): в пакет — переводы только тех терминов, что есть в его заголовках.</summary>
+    [Fact]
+    public async Task Glossary_terms_found_in_the_batch_are_sent_to_the_model()
+    {
+        var model = new FakeModel();
+        var glossary = new Dictionary<string, string> { ["Kündigung"] = "расторжение", ["Kaution"] = "залог", ["Erbschein"] = "свидетельство о наследстве" };
+        var translator = new TitleTranslator(model, new TitleTranslationOptions { Parallelism = 1 }, new TranslationBudget(10m, 0.1m, 0.5m), glossary);
+        await translator.TranslateAsync([new("Kündigungsfrist", "BGB"), new("Kaution", "BGB")], Ru, CancellationToken.None);
+        var request = Assert.Single(model.Requests);
+        Assert.Contains("Glossary: Kaution = залог; Kündigung = расторжение", request);
+        Assert.DoesNotContain("Erbschein", request);
     }
 
     [Fact]

@@ -1,0 +1,51 @@
+using System.Security.Cryptography;
+using Microsoft.Extensions.Caching.Memory;
+
+namespace GesetzPortal.Web.Consultation;
+
+/// <summary>
+/// Вопросы поиска по короткой ссылке (решение владельца 03.11.2026, D24): вопрос отправляется формой (POST) и не стоит в
+/// адресе страницы — сайт кладёт его сюда под случайным номером и открывает <c>/{язык}/suche/{номер}</c>. Так работают
+/// «назад» и повторное открытие, а вопрос не попадает ни в адрес, ни в историю браузера, ни в журналы сервера.
+/// Хранится только в памяти сервера и недолго (<see cref="Lifetime"/>, при каждом открытии срок продлевается, но не дольше
+/// <see cref="MaxLifetime"/>); после перезапуска ссылки устаревают. Ни в базу, ни в журнал вопрос не пишется.
+/// </summary>
+public sealed class SearchQueryStore(IMemoryCache cache)
+{
+    /// <summary>Сколько живёт ссылка без открытия.</summary>
+    public static readonly TimeSpan Lifetime = TimeSpan.FromHours(1);
+
+    /// <summary>Сколько живёт ссылка в любом случае.</summary>
+    public static readonly TimeSpan MaxLifetime = TimeSpan.FromHours(6);
+
+    public const int MaxLength = 500;
+
+    /// <summary>Положить вопрос, вернуть номер для адреса (12 знаков, 72 случайных бита).</summary>
+    public string Add(string question)
+    {
+        var text = question.Trim();
+        if (text.Length > MaxLength) text = text[..MaxLength];
+        var id = Base64Url(RandomNumberGenerator.GetBytes(9));
+        cache.Set(Key(id), text, new MemoryCacheEntryOptions
+        {
+            SlidingExpiration = Lifetime,
+            AbsoluteExpirationRelativeToNow = MaxLifetime,
+            Size = 1,
+        });
+        return id;
+    }
+
+    /// <summary>Вопрос по номеру; false — ссылка устарела или неверна.</summary>
+    public bool TryGet(string? id, out string question)
+    {
+        question = "";
+        if (string.IsNullOrEmpty(id) || id.Length > 32) return false;
+        if (cache.TryGetValue(Key(id), out string? text) && text is not null) { question = text; return true; }
+        return false;
+    }
+
+    private static string Key(string id) => "suche:" + id;
+
+    private static string Base64Url(byte[] bytes) =>
+        Convert.ToBase64String(bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+}

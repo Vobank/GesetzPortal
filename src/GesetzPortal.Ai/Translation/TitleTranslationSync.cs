@@ -38,31 +38,62 @@ public sealed class TitleTranslationSync(GesetzPortalDbContext db, TitleTranslat
     {
         var budget = new TranslationBudget(maxCostUsd ?? options.MaxCostUsd, options.InputPricePerMTok, options.OutputPricePerMTok);
         var model = (createModel ?? CreateModel)(options);
-        var translator = new TitleTranslator(model, options, budget);
+        var wanted = options.Passes.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        bool Wanted(string pass) => wanted.Count == 0 || wanted.Contains(pass);
         var passes = new (string Kind, List<TitleSource> Sources)[]
         {
-            (General, await CollectAsync(ct)),
-            (InLawContext, await CollectInLawContextAsync(ct)),
-            (Sections, await CollectSectionsAsync(ct)),
+            (General, Wanted("General") ? await CollectAsync(ct) : []),
+            (InLawContext, Wanted("InLaw") ? await CollectInLawContextAsync(ct) : []),
+            (Sections, Wanted("Sections") ? await CollectSectionsAsync(ct) : []),
         };
         var result = new List<Summary>();
+        var export = options.ExportFile.Trim() != "";
 
-        foreach (var code in options.Languages)
+        try
         {
-            if (!SupportedLanguages.TryGet(code, out var language) || code == "de") continue;
-            var existing = (await db.TitleTranslations.AsNoTracking().Where(t => t.LanguageCode == code)
-                .Select(t => new { t.LawSlug, t.SourceHash }).ToListAsync(ct))
-                .Select(t => Key(t.LawSlug, t.SourceHash)).ToHashSet();
-            foreach (var (kind, sources) in passes)
+            foreach (var code in options.Languages)
             {
-                if (sources.Count == 0) continue;
-                var summary = await PassAsync(code, language, kind, sources, existing, translator, budget, ct);
-                result.Add(summary);
-                if (summary.StoppedByBudget || summary.Error is not null) return result;
+                if (!SupportedLanguages.TryGet(code, out var language) || code == "de") continue;
+                var glossary = options.UseGlossary ? await GlossaryAsync(code, ct) : null;
+                var translator = new TitleTranslator(model, options, budget, glossary);
+                // Сравнение вариантов (ExportFile): переводить всё заново, в базу не писать
+                HashSet<string> existing = export ? [] : (await db.TitleTranslations.AsNoTracking().Where(t => t.LanguageCode == code)
+                    .Select(t => new { t.LawSlug, t.SourceHash }).ToListAsync(ct))
+                    .Select(t => Key(t.LawSlug, t.SourceHash)).ToHashSet();
+                foreach (var (kind, sources) in passes)
+                {
+                    if (sources.Count == 0) continue;
+                    var summary = await PassAsync(code, language, kind, sources, existing, translator, budget, ct);
+                    result.Add(summary);
+                    if (summary.StoppedByBudget || summary.Error is not null) return result;
+                }
+            }
+            return result;
+        }
+        finally
+        {
+            if (export)
+            {
+                await File.WriteAllTextAsync(options.ExportFile, System.Text.Json.JsonSerializer.Serialize(_exported,
+                    new System.Text.Json.JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }), ct);
+                logger.LogInformation("Переводы для сравнения записаны в {File}: {Count}", options.ExportFile, _exported.Count);
             }
         }
-        return result;
     }
+
+    /// <summary>Переводы для сравнения (режим ExportFile): язык, закон, немецкий заголовок, подсказка, перевод.</summary>
+    public sealed record ExportedTranslation(string Language, string Kind, string LawSlug, string Source, string Context, string Text, string Model);
+
+    private readonly List<ExportedTranslation> _exported = [];
+
+    /// <summary>Глоссарий для языка: немецкий термин → перевод (решение владельца 03.11.2026 — термины должны совпадать).</summary>
+    private async Task<Dictionary<string, string>> GlossaryAsync(string code, CancellationToken ct) =>
+        (await db.LegalTermTranslations.AsNoTracking()
+            .Where(t => t.LanguageCode == code && t.Translation != "")
+            .Select(t => new { t.LegalTerm.Term, t.Translation })
+            .ToListAsync(ct))
+        .GroupBy(t => t.Term).ToDictionary(g => g.Key, g => g.First().Translation);
 
     private async Task<Summary> PassAsync(string code, Language language, string kind, List<TitleSource> sources, HashSet<string> existing,
         TitleTranslator translator, TranslationBudget budget, CancellationToken ct)
@@ -80,7 +111,14 @@ public sealed class TitleTranslationSync(GesetzPortalDbContext db, TitleTranslat
         {
             last = await translator.TranslateAsync(part, language, ct);
             var byId = part.ToDictionary(s => s.Id);
-            saved += await SaveAsync(code, last.Translations.Select(kv => (byId[kv.Key], kv.Value)), translator.ModelName, ct);
+            if (options.ExportFile.Trim() != "")
+            {
+                foreach (var (id, text) in last.Translations)
+                    _exported.Add(new ExportedTranslation(code, kind, byId[id].LawSlug ?? "", byId[id].Text, byId[id].Context, text, translator.ModelName));
+                saved += last.Translations.Count;
+            }
+            else
+                saved += await SaveAsync(code, last.Translations.Select(kv => (byId[kv.Key], kv.Value)), translator.ModelName, ct);
             failed += last.Failed.Count;
             foreach (var r in last.Rejected ?? [])
                 logger.LogWarning("Перевод не прошёл проверку: {Reason} — {Count} раз; примеры: {Examples}", r.Reason, r.Count,

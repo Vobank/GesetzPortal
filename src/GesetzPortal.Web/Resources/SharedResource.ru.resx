@@ -114,7 +114,7 @@
   <data name="AnswerUnavailable" xml:space="preserve"><value>Сервис сейчас недоступен. Попробуйте позже или воспользуйтесь поиском.</value></data>
   <data name="AnswerRateLimited" xml:space="preserve"><value>Слишком много вопросов за короткое время. Попробуйте через несколько минут.</value></data>
   <data name="AnswerDisclaimer" xml:space="preserve"><value>Этот ответ создан автоматически языковой моделью ИИ — только на основе показанных норм. Это правовая информация, а не юридическая консультация, и в ней возможны ошибки. Юридическую силу имеет только официальный немецкий текст.</value></data>
-  <data name="HelpHeading" xml:space="preserve"><value>Где получить помощь</value></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Куда можно обратиться за личной консультацией</value></data>
   <data name="Help_General" xml:space="preserve"><value>Личную юридическую консультацию даёт адвокат (Rechtsanwalt). При низком доходе можно получить помощь на консультацию (Beratungshilfe) — направление выдаёт участковый суд (Amtsgericht) по месту жительства.</value></data>
   <data name="Help_Civil" xml:space="preserve"><value>По вопросам аренды консультируют союзы квартиросъёмщиков (Mieterverein), по договорам и покупкам — центры защиты прав потребителей (Verbraucherzentrale).</value></data>
   <data name="Help_Labour" xml:space="preserve"><value>Члены профсоюза получают юридическую консультацию в своём профсоюзе, остальные — у адвоката по трудовому праву (Fachanwalt für Arbeitsrecht). Иск можно подать и через приёмную трудового суда (Rechtsantragstelle).</value></data>
@@ -223,4 +223,16 @@
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>немецкий текст — нужна проверка носителем</value></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>Нужна проверка: связанные нормы изменились</value></data>
   <data name="SearchHowSearched" xml:space="preserve"><value>Как мы искали</value></data>
+  <data name="HelpNotPartners" xml:space="preserve"><value>Названные организации не являются партнёрами сайта; перечень — только для ориентации.</value></data>
+  <data name="TranslationOrientation" xml:space="preserve"><value>Перевод служит только для ориентации и может содержать ошибки.</value></data>
+  <data name="ConsultationNotice" xml:space="preserve"><value>Ответ составляет ИИ. Ваш вопрос передаётся компании Anthropic (США). Не указывайте имена, адреса, номера документов, сведения о здоровье и судимостях.</value></data>
+  <data name="SearchExpired" xml:space="preserve"><value>Ссылка на результаты устарела. Задайте вопрос снова.</value></data>
+  <data name="ReportError" xml:space="preserve"><value>Сообщить об ошибке</value></data>
+  <data name="ReportErrorIntro" xml:space="preserve"><value>Что не так на странице? Опишите коротко.</value></data>
+  <data name="ReportErrorPrivacy" xml:space="preserve"><value>Не указывайте личные данные. Мы сохраняем только ваш текст и адрес страницы — без имени, e-mail и IP-адреса.</value></data>
+  <data name="ReportErrorPage" xml:space="preserve"><value>Страница</value></data>
+  <data name="ReportErrorSend" xml:space="preserve"><value>Отправить</value></data>
+  <data name="ReportErrorThanks" xml:space="preserve"><value>Спасибо! Сообщение получено.</value></data>
+  <data name="ReportErrorTooMany" xml:space="preserve"><value>Сейчас слишком много сообщений. Попробуйте позже.</value></data>
+  <data name="ReportErrorBack" xml:space="preserve"><value>Вернуться на страницу</value></data>
 </root>

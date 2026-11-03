@@ -45,6 +45,12 @@ public sealed class SearchOptions
 
     /// <summary>То же для переписанного вопроса (S8) — модель переписывания gemma4:12b; при другой модели подобрать заново.</summary>
     public double MaxRelevantRewrittenDistance { get; set; } = 0.48;
+
+    /// <summary>
+    /// Искать и по «паспортам» норм на русском — переведённые закон, раздел и заголовок (решение владельца 03.11.2026,
+    /// S14a: сначала способы без передачи данных). Только для вопросов кириллицей.
+    /// </summary>
+    public bool UseTranslatedTitles { get; set; } = true;
 }
 
 /// <summary>Как выделять нормы главных законов в выдаче.</summary>

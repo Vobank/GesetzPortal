@@ -45,6 +45,12 @@ public sealed class ImportOptions
     /// </summary>
     public bool TranslateOnly { get; set; }
 
+    /// <summary>
+    /// Только «паспорта» норм на языке перевода для поиска (S14a): из переводов заголовков, векторы — локально (Ollama).
+    /// Бесплатно. dotnet run --project src\GesetzPortal.Importer -- --Import:TitleIndexOnly=true --Import:ExitAfterRun=true
+    /// </summary>
+    public bool TitleIndexOnly { get; set; }
+
     /// <summary>Время ежедневного обновления по Берлину.</summary>
     public TimeSpan DailyAt { get; set; } = new(4, 0, 0);
 

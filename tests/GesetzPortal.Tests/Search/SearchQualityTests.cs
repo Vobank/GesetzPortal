@@ -68,6 +68,7 @@ public class SearchQualityTests(ITestOutputHelper output)
         var searchOptions = new SearchOptions
         {
             UseSynonyms = Environment.GetEnvironmentVariable("GESETZPORTAL_SYNONYMS") is not ("0" or "false"),
+            UseTranslatedTitles = Environment.GetEnvironmentVariable("GESETZPORTAL_TRANSLATED_TITLES") is not "0",
             LawImportanceWeight = ImportanceWeight(),
             // GESETZPORTAL_MAIN_BLOCK = WithinPage | AllCandidates — главные законы блоком сверху
             MainLawsBlock = Enum.TryParse<MainLawsBlock>(Environment.GetEnvironmentVariable("GESETZPORTAL_MAIN_BLOCK"), true, out var b)

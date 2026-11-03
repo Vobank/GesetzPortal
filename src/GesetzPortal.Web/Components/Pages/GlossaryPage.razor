@@ -24,7 +24,7 @@
 
     @if (_entries.Any(e => e.Translation is not null && !e.TranslationReviewed))
     {
-        <p class="note">@T["GlossaryNote"]</p>
+        <p class="note">@T["GlossaryNote"] @T["TranslationOrientation"]</p>
     }
 
     @if (_groups.Count > 1)

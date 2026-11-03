@@ -116,7 +116,7 @@
   <data name="AnswerUnavailable" xml:space="preserve"><value>Il servizio non è al momento disponibile. Riprovi più tardi o usi la ricerca.</value><comment>не проверено</comment></data>
   <data name="AnswerRateLimited" xml:space="preserve"><value>Troppe domande in poco tempo. Riprovi tra qualche minuto.</value><comment>не проверено</comment></data>
   <data name="AnswerDisclaimer" xml:space="preserve"><value>Questa risposta è stata generata automaticamente da un modello linguistico di IA, esclusivamente sulla base delle norme mostrate. È informazione giuridica, non consulenza legale, e può contenere errori. Fa fede solo il testo ufficiale tedesco.</value><comment>не проверено</comment></data>
-  <data name="HelpHeading" xml:space="preserve"><value>Dove trovare aiuto</value><comment>не проверено</comment></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Dove ottenere una consulenza personale</value><comment>не проверено</comment></data>
   <data name="Help_General" xml:space="preserve"><value>Una consulenza legale personale la dà un avvocato (Rechtsanwalt). Con un reddito basso si può ottenere l'assistenza per la consulenza (Beratungshilfe): il buono lo rilascia il tribunale locale (Amtsgericht) del luogo di residenza.</value><comment>не проверено</comment></data>
   <data name="Help_Civil" xml:space="preserve"><value>Sull'affitto consigliano le associazioni degli inquilini (Mieterverein), su contratti e acquisti i centri per i consumatori (Verbraucherzentrale).</value><comment>не проверено</comment></data>
   <data name="Help_Labour" xml:space="preserve"><value>Gli iscritti a un sindacato ricevono consulenza legale dal sindacato, gli altri da un avvocato specializzato in diritto del lavoro (Fachanwalt für Arbeitsrecht). Le domande giudiziali si possono presentare anche all'ufficio ricorsi del tribunale del lavoro (Rechtsantragstelle).</value><comment>не проверено</comment></data>
@@ -225,4 +225,16 @@
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>testo tedesco – da verificare da un madrelingua</value><comment>не проверено</comment></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>Da verificare: le norme collegate sono cambiate</value><comment>не проверено</comment></data>
   <data name="SearchHowSearched" xml:space="preserve"><value>Come abbiamo cercato</value><comment>не проверено</comment></data>
+  <data name="HelpNotPartners" xml:space="preserve"><value>Le organizzazioni indicate non sono partner di questo sito; l’elenco serve solo come orientamento.</value><comment>не проверено</comment></data>
+  <data name="TranslationOrientation" xml:space="preserve"><value>La traduzione serve solo come orientamento e può contenere errori.</value><comment>не проверено</comment></data>
+  <data name="ConsultationNotice" xml:space="preserve"><value>La risposta è redatta da un’IA. La sua domanda viene trasmessa ad Anthropic (USA). Non indichi nomi, indirizzi, numeri di documenti, dati sanitari o precedenti penali.</value><comment>не проверено</comment></data>
+  <data name="SearchExpired" xml:space="preserve"><value>Il link ai risultati è scaduto. Ponga di nuovo la domanda.</value><comment>не проверено</comment></data>
+  <data name="ReportError" xml:space="preserve"><value>Segnala un errore</value><comment>не проверено</comment></data>
+  <data name="ReportErrorIntro" xml:space="preserve"><value>Che cosa non va nella pagina? Lo descriva brevemente.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorPrivacy" xml:space="preserve"><value>Non indichi dati personali. Salviamo solo il suo testo e l’indirizzo della pagina – senza nome, e-mail e indirizzo IP.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorPage" xml:space="preserve"><value>Pagina</value><comment>не проверено</comment></data>
+  <data name="ReportErrorSend" xml:space="preserve"><value>Invia</value><comment>не проверено</comment></data>
+  <data name="ReportErrorThanks" xml:space="preserve"><value>Grazie! La segnalazione è arrivata.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorTooMany" xml:space="preserve"><value>Al momento arrivano troppe segnalazioni. Riprovi più tardi.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorBack" xml:space="preserve"><value>Torna alla pagina</value><comment>не проверено</comment></data>
 </root>

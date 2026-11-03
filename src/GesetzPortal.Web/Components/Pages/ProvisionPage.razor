@@ -1,4 +1,5 @@
 @page "/{Lang}/gesetze/{Slug}/{Segment}"
+@using GesetzPortal.Web.Consultation
 @inject LawReader Reader
 @inject TitleTranslations Titles
 @inject NavigationManager Nav
@@ -45,6 +46,7 @@
                 {
                     @* Перевод заголовка на язык интерфейса (Q22); текст нормы не переводится *@
                     <p class="title-translation title-translation--head" lang="@Lang">@translated <span class="machine-mark">· @T["TitleMachineTranslated"]</span></p>
+                <p class="machine-note machine-note--head" lang="@Lang">@T["TranslationOrientation"]</p>
                 }
                 @Neighbours(norm, "neighbours")
                 @* По состоянию на: отметка «Stand» с gesetze-im-internet.de и дата нашей последней сверки.
@@ -83,6 +85,7 @@
         {
             <p class="note">@note</p>
         }
+        <p class="report-link"><a href="@ErrorReports.LinkFor(Lang, $"/{Lang}/gesetze/{norm.Law.Slug}/{norm.Segment}")">@T["ReportError"]</a></p>
 
         <nav class="pager" aria-label="@T["Neighbours"]">
             @if (norm.Previous is { } previous)

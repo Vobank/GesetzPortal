@@ -116,7 +116,7 @@
   <data name="AnswerUnavailable" xml:space="preserve"><value>Služba trenutačno nije dostupna. Pokušajte kasnije ili upotrijebite pretraživanje.</value><comment>не проверено</comment></data>
   <data name="AnswerRateLimited" xml:space="preserve"><value>Previše pitanja u kratkom vremenu. Pokušajte ponovno za nekoliko minuta.</value><comment>не проверено</comment></data>
   <data name="AnswerDisclaimer" xml:space="preserve"><value>Ovaj je odgovor automatski izradio jezični model umjetne inteligencije, isključivo na temelju prikazanih propisa. To je pravna informacija, a ne pravni savjet, i može sadržavati pogreške. Pravno je obvezujući samo službeni njemački tekst.</value><comment>не проверено</comment></data>
-  <data name="HelpHeading" xml:space="preserve"><value>Gdje dobiti pomoć</value><comment>не проверено</comment></data>
+  <data name="HelpHeading" xml:space="preserve"><value>Gdje možete dobiti osobni savjet</value><comment>не проверено</comment></data>
   <data name="Help_General" xml:space="preserve"><value>Osobni pravni savjet daje odvjetnik (Rechtsanwalt). Uz niske prihode možete dobiti pomoć za savjetovanje (Beratungshilfe) – uputnicu izdaje općinski sud (Amtsgericht) prema mjestu stanovanja.</value><comment>не проверено</comment></data>
   <data name="Help_Civil" xml:space="preserve"><value>O najmu savjetuju udruge najmoprimaca (Mieterverein), o ugovorima i kupnji centri za zaštitu potrošača (Verbraucherzentrale).</value><comment>не проверено</comment></data>
   <data name="Help_Labour" xml:space="preserve"><value>Članovi sindikata dobivaju pravni savjet u svom sindikatu, ostali kod odvjetnika specijaliziranog za radno pravo (Fachanwalt für Arbeitsrecht). Tužbe zaprima i ured za zahtjeve radnog suda (Rechtsantragstelle).</value><comment>не проверено</comment></data>
@@ -225,4 +225,16 @@
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>njemački tekst – potrebna provjera izvornog govornika</value><comment>не проверено</comment></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>Potrebna provjera: povezani propisi su se promijenili</value><comment>не проверено</comment></data>
   <data name="SearchHowSearched" xml:space="preserve"><value>Kako smo tražili</value><comment>не проверено</comment></data>
+  <data name="HelpNotPartners" xml:space="preserve"><value>Navedene organizacije nisu partneri ove stranice; popis služi samo za orijentaciju.</value><comment>не проверено</comment></data>
+  <data name="TranslationOrientation" xml:space="preserve"><value>Prijevod služi samo za orijentaciju i može sadržavati pogreške.</value><comment>не проверено</comment></data>
+  <data name="ConsultationNotice" xml:space="preserve"><value>Odgovor sastavlja UI. Vaše pitanje prosljeđuje se tvrtki Anthropic (SAD). Ne navodite imena, adrese, brojeve dokumenata, podatke o zdravlju ni o kaznenoj evidenciji.</value><comment>не проверено</comment></data>
+  <data name="SearchExpired" xml:space="preserve"><value>Poveznica na rezultate je istekla. Ponovno postavite pitanje.</value><comment>не проверено</comment></data>
+  <data name="ReportError" xml:space="preserve"><value>Prijavi pogrešku</value><comment>не проверено</comment></data>
+  <data name="ReportErrorIntro" xml:space="preserve"><value>Što nije u redu na stranici? Kratko opišite.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorPrivacy" xml:space="preserve"><value>Ne navodite osobne podatke. Spremamo samo vaš tekst i adresu stranice – bez imena, e-pošte i IP adrese.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorPage" xml:space="preserve"><value>Stranica</value><comment>не проверено</comment></data>
+  <data name="ReportErrorSend" xml:space="preserve"><value>Pošalji</value><comment>не проверено</comment></data>
+  <data name="ReportErrorThanks" xml:space="preserve"><value>Hvala! Prijava je zaprimljena.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorTooMany" xml:space="preserve"><value>Trenutačno ima previše prijava. Pokušajte kasnije.</value><comment>не проверено</comment></data>
+  <data name="ReportErrorBack" xml:space="preserve"><value>Natrag na stranicu</value><comment>не проверено</comment></data>
 </root>

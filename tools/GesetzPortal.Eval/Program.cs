@@ -617,7 +617,10 @@ async Task RewriteEvalAsync(string questionFile, IReadOnlyList<string> sources)
         .Where(q => !q.ExpectNoBasis).ToList();
     var client = new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions);
     var variants = sources.Select(x => x.Split('=', 2)).Select(x => (Name: x[0], Search: new LawSearch(db, client, embeddingOptions,
-        new SearchOptions { UseSynonyms = true, LawImportanceWeight = importanceWeight, MainLawsBlock = mainBlock }, new SynonymDictionary(), NullLogger<LawSearch>.Instance, CreateRewriter(x[1])))).ToList();
+        new SearchOptions { UseSynonyms = true, LawImportanceWeight = importanceWeight, MainLawsBlock = mainBlock,
+            // GESETZPORTAL_TRANSLATED_TITLES=0 — без «паспортов» норм на русском (S14a), для сравнения
+            UseTranslatedTitles = Environment.GetEnvironmentVariable("GESETZPORTAL_TRANSLATED_TITLES") is not "0" },
+        new SynonymDictionary(), NullLogger<LawSearch>.Instance, CreateRewriter(x[1])))).ToList();
     const int contextNorms = 6;
 
     var table = new StringBuilder();

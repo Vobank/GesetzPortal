@@ -29,7 +29,7 @@
         @if (!HasOwnSearchField)
         {
             <div class="header-search" role="search">
-                <form action="@($"/{Lang.Code}/suche")" method="get">
+                <form action="@($"/{Lang.Code}/suchen")" method="post">
                     <label class="visually-hidden" for="header-q">@T["HomeQuestionLabel"]</label>
                     <input id="header-q" type="search" name="q" placeholder="@T["HomePlaceholder"]" title="@T["HomePlaceholder"]" maxlength="500" />
                     <button type="submit">@T["HomeButton"]</button>
@@ -47,7 +47,7 @@
             </summary>
             <div class="header-panel search-panel" role="search">
                 @* То же поле, что на главной: вопрос своими словами → найденные нормы (D13) *@
-                <form action="@($"/{Lang.Code}/suche")" method="get">
+                <form action="@($"/{Lang.Code}/suchen")" method="post">
                     <label class="visually-hidden" for="panel-q">@T["HomeQuestionLabel"]</label>
                     <textarea id="panel-q" name="q" rows="3" maxlength="500" placeholder="@T["HomePlaceholder"]"></textarea>
                     <button class="button" type="submit">@T["HomeButton"]</button>
