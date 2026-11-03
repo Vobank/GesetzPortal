@@ -11,6 +11,9 @@
     <HeadContent>
         <meta name="description" content="@Description(norm)" />
         <LanguageAlternates />
+        @* schema.org Legislation: норма как часть закона (D33) *@
+        @((MarkupString)GesetzPortal.Web.Consultation.Seo.JsonLdScript(GesetzPortal.Web.Consultation.Seo.LegislationJsonLd(
+            norm.Title is { } jt ? $"{norm.Citation} – {jt}" : norm.Citation.ToString(), norm.Citation.ToString(), Nav.Uri, norm.Law.Title, norm.Law.Abbreviation)))
     </HeadContent>
 
     @* «BGB › § 573» в шапке при прокрутке (D12) *@

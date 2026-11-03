@@ -39,6 +39,9 @@ builder.Services.AddSingleton<QuestionRateLimiter>();
 builder.Services.AddSingleton(new SearchQueryStore(new Microsoft.Extensions.Caching.Memory.MemoryCache(
     new Microsoft.Extensions.Caching.Memory.MemoryCacheOptions { SizeLimit = 20_000 })));
 builder.Services.AddSingleton<ErrorReportLimiter>();
+// Поисковики (D33): по умолчанию — запрет индексации (сайт не запущен)
+var seo = builder.Configuration.GetSection(SeoOptions.Section).Get<SeoOptions>() ?? new SeoOptions();
+builder.Services.AddSingleton(seo);
 // Защита от ботов (D30): ограничение частоты поиска и «Сообщить об ошибке» по IP — только счётчик в памяти
 SecurityHeaders.AddRateLimits(builder.Services);
 // Сжатие страниц (D32): оглавление BGB — 1 МБ HTML; на сервере сжимает и Caddy, здесь — на случай работы без него.
@@ -105,6 +108,8 @@ app.Use(async (context, next) =>
 
 // Адрес скрытого языка ("/uk/…") — та же страница по-немецки
 var visible = app.Services.GetRequiredService<VisibleLanguages>();
+// robots.txt, sitemap, X-Robots-Tag (D33)
+Seo.Map(app, seo, visible);
 app.Use(async (context, next) =>
 {
     if (visible.RedirectFor(context.Request.Path.Value ?? "", context.Request.QueryString.Value) is { } target)

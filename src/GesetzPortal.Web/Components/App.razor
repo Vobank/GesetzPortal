@@ -5,6 +5,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
+    @if (!Seo.IndexingEnabled)
+    {
+        @* Сайт не запущен — поисковикам не индексировать (D33; включение — Seo:IndexingEnabled) *@
+        <meta name="robots" content="noindex, nofollow" />
+    }
     <ResourcePreloader />
     <link rel="icon" href="@Assets["favicon.svg"]" type="image/svg+xml" />
     <link rel="preload" href="fonts/GPSans3-Regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -29,6 +34,7 @@
 
 @code {
     [CascadingParameter] public HttpContext? HttpContext { get; set; }
+    [Inject] public GesetzPortal.Web.Consultation.SeoOptions Seo { get; set; } = null!;
 
     /// <summary>Страница ответа /{язык}/frage — единственная с потоковым выводом.</summary>
     private bool NeedsBlazorScript => HttpContext?.Request.Path.Value?.Split('/', StringSplitOptions.RemoveEmptyEntries) is [_, "frage", ..];

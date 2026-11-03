@@ -45,6 +45,7 @@ public static class DependencyInjection
         services.TryAddSingleton(TimeProvider.System);
         services.Add(new ServiceDescriptor(typeof(ErrorReportStore), typeof(ErrorReportStore), lifetime));
         services.Add(new ServiceDescriptor(typeof(SiteHealth), typeof(SiteHealth), lifetime));
+        services.Add(new ServiceDescriptor(typeof(SitemapReader), typeof(SitemapReader), lifetime));
         services.AddSingleton<Topics.TopicCatalog>();
         services.Add(new ServiceDescriptor(typeof(Topics.TopicNorms), typeof(Topics.TopicNorms), lifetime));
         return services;

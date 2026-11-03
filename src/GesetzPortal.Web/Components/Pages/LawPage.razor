@@ -11,6 +11,8 @@
     <HeadContent>
         <meta name="description" content="@($"{law.Title} ({law.Abbreviation}): {T["Contents"]}")" />
         <LanguageAlternates />
+        @* schema.org Legislation (D33) *@
+        @((MarkupString)GesetzPortal.Web.Consultation.Seo.JsonLdScript(GesetzPortal.Web.Consultation.Seo.LegislationJsonLd(law.Title, law.Abbreviation, Nav.Uri, date: law.EnactedOn)))
     </HeadContent>
 
     @* «BGB › Оглавление» в шапке при прокрутке (D12) *@
