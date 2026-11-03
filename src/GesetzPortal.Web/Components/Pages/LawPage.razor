@@ -12,20 +12,22 @@
         <LanguageAlternates />
     </HeadContent>
 
-    <div class="page-wide">
-        <nav class="breadcrumb" aria-label="@T["Breadcrumb"]">
-            <ol>
-                <li><a href="@($"/{Lang}/gesetze")">@T["NavLaws"]</a></li>
-                <li aria-current="page">@law.Abbreviation</li>
-            </ol>
-        </nav>
+    @* «BGB › Оглавление» в шапке при прокрутке (D12) *@
+    <SectionContent SectionName="@MainLayout.HeaderWhere">
+        <a href="@Citation.UrlFor(Lang, law.Slug)" lang="de">@law.Abbreviation</a><span aria-hidden="true"> › </span><span>@T["Contents"]</span>
+    </SectionContent>
 
-        <header class="law-head" lang="de">
-            <p class="law-head__abbr">@law.Abbreviation</p>
-            <h1>@law.Title</h1>
+    <div class="page-wide reading">
+        <Trail UpHref="@($"/{Lang}/gesetze")" UpLabel="@T["LawsHeading"]"
+               Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["LawsHeading"], $"/{Lang}/gesetze"), new TrailItem(law.Abbreviation, null, "de", law.Title)])" />
+
+        <header class="law-head">
+            @* Строка контекста на языке интерфейса (D12): «BGB · Гражданский кодекс» *@
+            <p class="kicker"><span lang="de">@law.Abbreviation</span>@if (SiteLanguage.LawName(law.Slug) is { } lawName) { <span> · @lawName</span> }</p>
+            <h1 lang="de" data-where>@law.Title</h1>
             @if (law.ShortTitle is { } shortTitle && shortTitle != law.Title)
             {
-                <p class="law-head__short">@shortTitle</p>
+                <p class="law-head__short" lang="de">@shortTitle</p>
             }
         </header>
 

@@ -9,7 +9,7 @@
   <data name="SkipToContent" xml:space="preserve"><value>Перейти до тексту</value><comment>не проверено</comment></data>
   <data name="NavLaws" xml:space="preserve"><value>Закони</value><comment>не проверено</comment></data>
   <data name="SiteTagline" xml:space="preserve"><value>Федеральне право Німеччини в офіційній редакції</value><comment>не проверено</comment></data>
-  <data name="LawsHeading" xml:space="preserve"><value>Закони та постанови</value><comment>не проверено</comment></data>
+  <data name="LawsHeading" xml:space="preserve"><value>Усі закони</value><comment>не проверено</comment></data>
   <data name="LawsIntro" xml:space="preserve"><value>Федеральне право Німеччини в офіційній редакції з gesetze-im-internet.de. Тексти законів наведено німецькою: юридичну силу має лише вона.</value><comment>не проверено</comment></data>
   <data name="AreaFilter" xml:space="preserve"><value>Галузі права</value><comment>не проверено</comment></data>
   <data name="AllAreas" xml:space="preserve"><value>Усі галузі</value><comment>не проверено</comment></data>
@@ -201,4 +201,10 @@
   <data name="SearchNoneTitle" xml:space="preserve"><value>Відповідних норм не знайшли</value><comment>не проверено</comment></data>
   <data name="SearchNoneAdvice" xml:space="preserve"><value>Спробуйте описати ситуацію інакше: що сталося, хто бере участь і що ви хочете дізнатися. Писати можна будь-якою мовою.</value><comment>не проверено</comment></data>
   <data name="SearchMaybeRelated" xml:space="preserve"><value>Можливо, пов’язані норми</value><comment>не проверено</comment></data>
+  <data name="UpToContents" xml:space="preserve"><value>{0} — зміст</value><comment>не проверено</comment></data>
+  <data name="TrailWhole" xml:space="preserve"><value>Увесь шлях</value><comment>не проверено</comment></data>
+  <data name="ToTop" xml:space="preserve"><value>Угору</value><comment>не проверено</comment></data>
+  <data name="Neighbours" xml:space="preserve"><value>Сусідні норми</value><comment>не проверено</comment></data>
+  <data name="NewTabHint" xml:space="preserve"><value>відкриється в новій вкладці</value><comment>не проверено</comment></data>
+  <data name="AnswerNormText" xml:space="preserve"><value>Текст норми</value><comment>не проверено</comment></data>
 </root>

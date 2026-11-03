@@ -226,11 +226,7 @@
     private (IReadOnlyList<LawDirectoryEntry> Laws, int Total) _lawsByName = ([], 0);
 
     /// <summary>Название закона на языке интерфейса — есть для основных законов главной (LawName_…); иначе null.</summary>
-    private string? LawNameInLanguage(string lawSlug)
-    {
-        var s = T["LawName_" + lawSlug.Replace('-', '_')];
-        return s.ResourceNotFound || s.Value.Length == 0 ? null : s.Value;
-    }
+    private static string? LawNameInLanguage(string lawSlug) => SiteLanguage.LawName(lawSlug);
 
     protected override async Task OnInitializedAsync()
     {

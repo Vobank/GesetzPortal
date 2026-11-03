@@ -12,23 +12,28 @@ namespace GesetzPortal.Web.Consultation;
 /// Текст ответа консультации → безопасный HTML (решение C11). Текст модели экранируется целиком; добавляются только
 /// абзацы, списки, &lt;strong&gt; (из **…**) и ссылки, которые построил код по проверке ссылок (C2):
 /// <list type="bullet">
-/// <item>норма была среди показанных модели — ссылка на неё в колонке «Normen» этой же страницы;</item>
-/// <item>на неё ссылается текст показанных норм — ссылка на страницу нормы;</item>
+/// <item>норма была среди показанных модели или на неё ссылается их текст — ссылка на страницу нормы, сразу на нужный
+///   абзац, в новой вкладке (D13, docs/design-brief.md, раздел 8: значок «новая вкладка», подсказка для экранных
+///   дикторов, новая вкладка не получает доступа к странице ответа — rel="noopener");</item>
 /// <item>норма есть, но модели не показывалась — без ссылки, пометка «nicht geprüft»;</item>
 /// <item>прочее (номер без закона, закон не загружен) — просто текст. Выдуманную норму страница не показывает вовсе.</item>
 /// </list>
 /// </summary>
-public sealed partial class AnswerHtml(IReadOnlyList<CheckedCitation> citations, string lang, string pagePath, string uncheckedLabel)
+public sealed partial class AnswerHtml(IReadOnlyList<CheckedCitation> citations, string lang, string uncheckedLabel, string newTabHint)
 {
+    /// <summary>Значок «новая вкладка» и та же подсказка текстом для экранных дикторов — после текста ссылки.</summary>
+    public static string NewTabMarkup(string hint) =>
+        "<svg class=\"new-tab\" viewBox=\"0 0 12 12\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 2.5H2.5v7h7V7M7 2.5h2.5V5M9.5 2.5 5.5 6.5\"/></svg>"
+        + $"<span class=\"visually-hidden\"> ({WebUtility.HtmlEncode(hint)})</span>";
+
+    private readonly string _newTab = NewTabMarkup(newTabHint);
+
     private readonly Dictionary<string, CheckedCitation> _byLabel = citations
         .GroupBy(c => c.Text).ToDictionary(g => g.Key, g => g.First());
 
     /// <summary>Якорь нормы в колонке «Normen»: "norm-bgb-536".</summary>
     public static string NormAnchor(string lawSlug, string segment) =>
         "norm-" + lawSlug + "-" + AnchorRegex().Replace(segment.ToLowerInvariant(), "-");
-
-    /// <summary>Адрес нормы в колонке: полный путь страницы — на сайте задан &lt;base href="/"&gt;.</summary>
-    public string SidebarHref(string lawSlug, string segment) => pagePath + "#" + NormAnchor(lawSlug, segment);
 
     /// <summary>Абзац ответа: строки-пункты («- », «1. ») — список, остальные строки — через перенос.</summary>
     public string Paragraph(string text)
@@ -58,14 +63,7 @@ public sealed partial class AnswerHtml(IReadOnlyList<CheckedCitation> citations,
             if (!_byLabel.TryGetValue(label, out var c)) continue;
             switch (c.Kind)
             {
-                case CitationKind.Shown when c.LawSlug is not null && c.Segment is not null:
-                {
-                    var link = new OutgoingLink(r.RawText, r.NormNumber, c.LawSlug, c.Segment, r.SubsectionNumber);
-                    links.Add(link);
-                    hrefs[link] = SidebarHref(c.LawSlug, c.Segment);
-                    break;
-                }
-                case CitationKind.MentionedInShown when c.LawSlug is not null && c.Segment is not null:
+                case CitationKind.Shown or CitationKind.MentionedInShown when c.LawSlug is not null && c.Segment is not null:
                 {
                     var link = new OutgoingLink(r.RawText, r.NormNumber, c.LawSlug, c.Segment, r.SubsectionNumber);
                     links.Add(link);
@@ -78,7 +76,7 @@ public sealed partial class AnswerHtml(IReadOnlyList<CheckedCitation> citations,
             }
         }
 
-        html = ReferenceLinker.Link(html, links, l => hrefs[l]);
+        html = ReferenceLinker.Link(html, links, l => hrefs[l], _newTab);
         foreach (var raw in outside.Distinct())
         {
             var encoded = WebUtility.HtmlEncode(raw);

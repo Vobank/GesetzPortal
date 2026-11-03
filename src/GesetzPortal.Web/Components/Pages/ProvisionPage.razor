@@ -11,28 +11,36 @@
         <LanguageAlternates />
     </HeadContent>
 
-    <div class="page-reading">
-        <nav class="breadcrumb" aria-label="@T["Breadcrumb"]">
-            <ol>
-                <li><a href="@($"/{Lang}/gesetze")">@T["NavLaws"]</a></li>
-                <li><a href="@Citation.UrlFor(Lang, norm.Law.Slug)">@norm.Law.Abbreviation</a></li>
-                @foreach (var crumb in norm.Breadcrumb)
-                {
-                    <li lang="de" title="@crumb.Title">@crumb.Designation</li>
-                }
-            </ol>
-        </nav>
+    @* «BGB › § 573» в шапке при прокрутке (D12) *@
+    <SectionContent SectionName="@MainLayout.HeaderWhere">
+        <a href="@ContentsUrl(norm)" lang="de">@norm.Law.Abbreviation</a><span aria-hidden="true"> › </span><span lang="de">@norm.Designation</span>
+    </SectionContent>
+
+    <div class="page-reading reading">
+        <Trail UpHref="@ContentsUrl(norm)" UpLabel="@T["UpToContents", norm.Law.Abbreviation]" Items="@TrailItems(norm)" />
 
         <article class="norm" lang="de" dir="ltr">
             <header class="norm__head">
-                <h1>
+                @* Строка контекста на языке интерфейса (D12): «§ 573 BGB · Гражданский кодекс» *@
+                <p class="kicker" lang="@Lang">
+                    <span lang="de">@norm.Citation</span> ·
+                    @if (SiteLanguage.LawName(norm.Law.Slug) is { } lawName)
+                    {
+                        <span title="@norm.Law.Title">@lawName</span>
+                    }
+                    else
+                    {
+                        <span lang="de">@norm.Law.Title</span>
+                    }
+                </p>
+                <h1 data-where>
                     <span class="norm__desig">@norm.Designation</span>
                     @if (norm.Title is { } title)
                     {
                         <span class="norm__title">@title</span>
                     }
                 </h1>
-                <p class="norm__law"><a href="@Citation.UrlFor(Lang, norm.Law.Slug)">@norm.Law.Title (@norm.Law.Abbreviation)</a></p>
+                @Neighbours(norm, "neighbours")
                 @* По состоянию на: отметка «Stand» с gesetze-im-internet.de и дата нашей последней сверки.
                    Дату начала редакции не показываем — это не дата вступления в силу (known-issues). *@
                 <dl class="norm__status" lang="@Lang">
@@ -52,8 +60,14 @@
             <div class="norm__body@(norm.IsRepealed ? " is-repealed" : null)">
                 @foreach (var s in norm.Subsections)
                 {
-                    <div class="absatz" id="@(s.Number is { } n ? $"abs-{n}" : null)">
-                        @((MarkupString)ReferenceLinker.Link(s.Html, s.Links, Href))
+                    @* Номер абзаца — отдельно: на компьютере на левом поле, на телефоне в начале текста (D12) *@
+                    var (number, html) = ParagraphNumber.Split(ReferenceLinker.Link(s.Html, s.Links, Href), s.Number);
+                    <div class="absatz@(number is null ? null : " has-nr")" id="@(s.Number is { } n ? $"abs-{n}" : null)">
+                        @if (number is not null)
+                        {
+                            <span class="absatz__nr">@number</span>
+                        }
+                        @((MarkupString)html)
                     </div>
                 }
             </div>
@@ -64,20 +78,22 @@
             <p class="note">@note</p>
         }
 
-        <nav class="pager" aria-label="@T["Previous"] / @T["Next"]">
+        <nav class="pager" aria-label="@T["Neighbours"]">
             @if (norm.Previous is { } previous)
             {
                 <a class="pager__prev" rel="prev" href="@Citation.UrlFor(Lang, norm.Law.Slug, previous.Segment)">
-                    <span class="pager__label">@T["Previous"]</span>
+                    <span class="pager__label">‹ @T["Previous"]</span>
                     <span class="pager__target" lang="de">@previous.Designation</span>
+                    @if (previous.Title is { } pt) { <span class="pager__title" lang="de">@pt</span> }
                 </a>
             }
-            <a class="pager__up" href="@Citation.UrlFor(Lang, norm.Law.Slug)">@T["ToContents"]</a>
+            <a class="pager__up" href="@ContentsUrl(norm)">@T["ToContents"]</a>
             @if (norm.Next is { } next)
             {
                 <a class="pager__next" rel="next" href="@Citation.UrlFor(Lang, norm.Law.Slug, next.Segment)">
-                    <span class="pager__label">@T["Next"]</span>
+                    <span class="pager__label">@T["Next"] ›</span>
                     <span class="pager__target" lang="de">@next.Designation</span>
+                    @if (next.Title is { } nt) { <span class="pager__title" lang="de">@nt</span> }
                 </a>
             }
         </nav>
@@ -124,6 +140,33 @@
         _page = await Reader.GetNormAsync(Slug, Segment, CancellationToken.None);
         if (_page is null) Nav.NotFound();
     }
+
+    /// <summary>Оглавление закона на месте этой нормы (#p-573): человек возвращается туда, откуда пришёл.</summary>
+    private string ContentsUrl(NormPage norm) => $"{Citation.UrlFor(Lang, norm.Law.Slug)}#p-{norm.Segment}";
+
+    /// <summary>Главная › Все законы › BGB › Buch 2 › … › § 573.</summary>
+    private IReadOnlyList<TrailItem> TrailItems(NormPage norm) =>
+    [
+        new(T["NavHome"], $"/{Lang}"),
+        new(T["LawsHeading"], $"/{Lang}/gesetze"),
+        new(norm.Law.Abbreviation, ContentsUrl(norm), "de", norm.Law.Title),
+        .. norm.Breadcrumb.Select(c => new TrailItem(c.Designation, null, "de", c.Title)),
+        new(norm.Designation, null, "de", norm.Title),
+    ];
+
+    /// <summary>Соседние нормы коротко (D12): ‹ § 572 · Оглавление · § 574 ›.</summary>
+    private RenderFragment Neighbours(NormPage norm, string css) =>
+        @<nav class="@css" aria-label="@T["Neighbours"]" lang="@Lang">
+            @if (norm.Previous is { } previous)
+            {
+                <a rel="prev" href="@Citation.UrlFor(Lang, norm.Law.Slug, previous.Segment)" title="@previous.Title"><span aria-hidden="true">‹ </span><span lang="de">@previous.Designation</span></a>
+            }
+            <a href="@ContentsUrl(norm)">@T["ToContents"]</a>
+            @if (norm.Next is { } next)
+            {
+                <a rel="next" href="@Citation.UrlFor(Lang, norm.Law.Slug, next.Segment)" title="@next.Title"><span lang="de">@next.Designation</span><span aria-hidden="true"> ›</span></a>
+            }
+        </nav>;
 
     private string Href(OutgoingLink link) =>
         Citation.UrlFor(Lang, link.TargetLawSlug, link.TargetSegment, link.TargetSubsection);

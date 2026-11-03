@@ -17,7 +17,9 @@ namespace GesetzPortal.Infrastructure.Reading;
 /// </summary>
 public static class ReferenceLinker
 {
-    public static string Link(string html, IReadOnlyList<OutgoingLink> links, Func<OutgoingLink, string> hrefFor)
+    /// <param name="newTab">Не null — ссылки открываются в новой вкладке (ответ консультации, D13): target="_blank",
+    /// rel="noopener", после текста ссылки — эта разметка (значок и подсказка для экранных дикторов).</param>
+    public static string Link(string html, IReadOnlyList<OutgoingLink> links, Func<OutgoingLink, string> hrefFor, string? newTab = null)
     {
         if (links.Count == 0 || html.Length == 0) return html;
 
@@ -58,7 +60,7 @@ public static class ReferenceLinker
         {
             if (c.Start < position) continue;
             sb.Append(html, position, c.Start - position);
-            sb.Append(Wrap(html.Substring(c.Start, c.Length), groups[c.Group].Items));
+            sb.Append(Wrap(html.Substring(c.Start, c.Length), groups[c.Group].Items, newTab));
             position = c.Start + c.Length;
         }
         sb.Append(html, position, html.Length - position);
@@ -67,9 +69,9 @@ public static class ReferenceLinker
 
     private const string ParagraphEntity = "&#167;";
 
-    private static string Wrap(string span, List<(string Number, string Href)> items)
+    private static string Wrap(string span, List<(string Number, string Href)> items, string? newTab)
     {
-        if (items.Count == 1) return Anchor(items[0].Href, span);
+        if (items.Count == 1) return Anchor(items[0].Href, span, newTab);
 
         var sb = new StringBuilder(span.Length + items.Count * 48);
         var cursor = 0;
@@ -78,15 +80,16 @@ public static class ReferenceLinker
             var m = NumberToken(number).Match(span, cursor);
             if (!m.Success) continue;
             sb.Append(span, cursor, m.Index - cursor);
-            sb.Append(Anchor(href, m.Value));
+            sb.Append(Anchor(href, m.Value, newTab));
             cursor = m.Index + m.Length;
         }
         sb.Append(span, cursor, span.Length - cursor);
         return sb.ToString();
     }
 
-    private static string Anchor(string href, string innerHtml) =>
-        $"<a class=\"gp-ref\" href=\"{WebUtility.HtmlEncode(href)}\">{innerHtml}</a>";
+    private static string Anchor(string href, string innerHtml, string? newTab) => newTab is null
+        ? $"<a class=\"gp-ref\" href=\"{WebUtility.HtmlEncode(href)}\">{innerHtml}</a>"
+        : $"<a class=\"gp-ref\" href=\"{WebUtility.HtmlEncode(href)}\" target=\"_blank\" rel=\"noopener\">{innerHtml}{newTab}</a>";
 
     // Номер как отдельное слово; цифры внутри сущностей ("&#167;") не трогаем
     private static Regex NumberToken(string number) =>

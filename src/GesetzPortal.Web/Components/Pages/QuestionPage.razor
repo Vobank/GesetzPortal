@@ -18,24 +18,52 @@
     <meta name="robots" content="noindex, follow" />
 </HeadContent>
 
+@* Справка, а не чат (C11), в стиле пункта 4.3 задания по дизайну: вверху «‹ Найденные нормы» — назад к результатам поиска
+   с тем же вопросом (D13); ответ — вывод, срок, обоснование; нормы сбоку (на телефоне — под ответом); ссылки на нормы —
+   в новой вкладке на нужном абзаце (раздел 8 задания); помощь и спокойная пометка об ИИ. *@
 <div class="page-wide question-page">
+    <nav class="back-link" aria-label="@T["Breadcrumb"]">
+        @if (string.IsNullOrWhiteSpace(Question))
+        {
+            <a href="@($"/{Lang}")">‹ @T["NavHome"]</a>
+        }
+        else
+        {
+            <a href="@SearchUrl">‹ @T["SearchFound"]</a>
+        }
+    </nav>
+
     <header class="page-head">
         <h1>@T["QuestionHeading"]</h1>
-        <p class="lede">@T["QuestionIntro"]</p>
+        @if (_state == State.None)
+        {
+            <p class="lede">@T["QuestionIntro"]</p>
+        }
     </header>
 
-    @* POST, а не GET: вопрос не попадает в адрес, историю браузера и журналы (C11) *@
-    <form class="question-form" method="post" @formname="frage" @onsubmit="SubmitAsync">
-        <AntiforgeryToken />
-        <label for="question">@T["QuestionLabel"]</label>
-        <textarea id="question" name="Question" rows="4" maxlength="@PageOptions.MaxQuestionLength" required>@Question</textarea>
-        <button type="submit">@T["QuestionButton"]</button>
-    </form>
+    @if (_state == State.None)
+    {
+        @* Прямой заход на /frage. POST, а не GET: вопрос не попадает в адрес, историю браузера и журналы (C11).
+           Форма нужна и для «Получить ответ» со страницы поиска (обработчик «frage»). Что получит человек и цена —
+           до нажатия, как на странице поиска (D13); цена — заглушка (Q4, Q21) *@
+        <form class="question-form" method="post" @formname="frage" @onsubmit="SubmitAsync">
+            <AntiforgeryToken />
+            <label for="question">@T["QuestionLabel"]</label>
+            <textarea id="question" name="Question" rows="4" maxlength="@PageOptions.MaxQuestionLength" required>@Question</textarea>
+            <p class="question-form__what">@T["GetAnswerWhat"]</p>
+            <p class="get-answer__price"><strong>@T["GetAnswerPriceLabel"]</strong> <span class="get-answer__placeholder">@T["GetAnswerPricePlaceholder"]</span></p>
+            <button class="button" type="submit">@T["QuestionButton"]</button>
+        </form>
+    }
 
     @switch (_state)
     {
         case State.Working:
-            <p class="answer-working" role="status">@T["QuestionWorking"]</p>
+            <section class="answer-working" role="status">
+                <h2>@T["QuestionLabel"]</h2>
+                <blockquote>@Question</blockquote>
+                <p>@T["QuestionWorking"]</p>
+            </section>
             break;
 
         case State.RateLimited:
@@ -59,7 +87,7 @@
                 <ul class="answer-hints">
                     @foreach (var n in r.Context.Norms)
                     {
-                        <li><a href="@Citation.UrlFor(Lang, n.LawSlug, n.Segment)" lang="de">@n.Citation</a>@if (n.Title is { } t) { <span lang="de"> — @t</span> }</li>
+                        <li><a href="@Citation.UrlFor(Lang, n.LawSlug, n.Segment)" target="_blank" rel="noopener" lang="de">@n.Citation@((MarkupString)AnswerHtml.NewTabMarkup(T["NewTabHint"]))</a>@if (n.Title is { } t) { <span lang="de"> — @t</span> }</li>
                     }
                 </ul>
             </section>
@@ -77,7 +105,7 @@
                         @foreach (var h in r.Hints)
                         {
                             <li>
-                                <a href="@Citation.UrlFor(Lang, h.LawSlug, h.Segment, h.SubsectionNumber)" lang="de">@h.Citation</a>
+                                <a href="@Citation.UrlFor(Lang, h.LawSlug, h.Segment, h.SubsectionNumber)" target="_blank" rel="noopener" lang="de">@h.Citation@((MarkupString)AnswerHtml.NewTabMarkup(T["NewTabHint"]))</a>
                                 @if (h.NormTitle is { } t) { <span lang="de"> — @t</span> }
                                 <span class="answer-hints__law" lang="de">@h.LawTitle</span>
                             </li>
@@ -171,7 +199,6 @@
     private List<ContextNorm> _cited = [];
     private List<ContextNorm> _other = [];
 
-    private string PagePath => $"/{Lang}/frage";
     private string SearchUrl => $"/{Lang}/suche?q={Uri.EscapeDataString(Question?.Trim() ?? "")}";
 
     // Выключенная страница и неизвестный язык отсекаются в Program.cs до Blazor (404): NotFound() отсюда при потоковом
@@ -216,7 +243,7 @@
             {
                 case ConsultationStatus.Answer:
                     _sections = AnswerParser.Split(result.Text);
-                    _html = new AnswerHtml(result.Citations, Lang, PagePath, T["AnswerUnchecked"]);
+                    _html = new AnswerHtml(result.Citations, Lang, T["AnswerUnchecked"], T["NewTabHint"]);
                     var cited = result.Citations.Where(c => c.Kind == CitationKind.Shown)
                         .Select(c => (c.LawSlug, c.Segment)).Distinct().ToList();
                     _cited = cited.Select(c => result.Context.Norms.FirstOrDefault(n => n.LawSlug == c.LawSlug && n.Segment == c.Segment))
@@ -244,18 +271,22 @@
     private async Task<LegalArea?> AreaOfAsync(string? lawSlug) =>
         lawSlug is null ? null : (await Reader.GetLawAsync(lawSlug, CancellationToken.None))?.Area;
 
+    /// <summary>
+    /// Норма в колонке: заголовок — ссылка на страницу нормы в новой вкладке (раздел 8 задания); текст нормы раскрывается
+    /// на месте (&lt;details&gt;, без JavaScript).
+    /// </summary>
     private RenderFragment NormItem(ContextNorm n, AnswerHtml html) =>
         @<div class="answer-norm" id="@AnswerHtml.NormAnchor(n.LawSlug, n.Segment)">
-            <a class="answer-norm__head" href="@html.SidebarHref(n.LawSlug, n.Segment)" lang="de">
-                <span class="answer-norm__citation">@n.Citation</span>
+            <a class="answer-norm__head" href="@Citation.UrlFor(Lang, n.LawSlug, n.Segment)" target="_blank" rel="noopener">
+                <span class="answer-norm__citation" lang="de">@n.Citation@((MarkupString)AnswerHtml.NewTabMarkup(T["NewTabHint"]))</span>
                 @if (n.Title is { } title)
                 {
-                    <span class="answer-norm__title">@title</span>
+                    <span class="answer-norm__title" lang="de">@title</span>
                 }
             </a>
-            <div class="answer-norm__text" lang="de">
-                @((MarkupString)AnswerHtml.NormText(n.Text))
-                <p class="answer-norm__link"><a href="@Citation.UrlFor(Lang, n.LawSlug, n.Segment)">@T["AnswerToNorm"] →</a></p>
-            </div>
+            <details class="answer-norm__text">
+                <summary>@T["AnswerNormText"]</summary>
+                <div lang="de">@((MarkupString)AnswerHtml.NormText(n.Text))</div>
+            </details>
         </div>;
 }

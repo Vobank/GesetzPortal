@@ -7,7 +7,7 @@
   <data name="SkipToContent" xml:space="preserve"><value>Перейти к тексту</value></data>
   <data name="NavLaws" xml:space="preserve"><value>Законы</value></data>
   <data name="SiteTagline" xml:space="preserve"><value>Федеральное право Германии в официальной редакции</value></data>
-  <data name="LawsHeading" xml:space="preserve"><value>Законы и постановления</value></data>
+  <data name="LawsHeading" xml:space="preserve"><value>Все законы</value></data>
   <data name="LawsIntro" xml:space="preserve"><value>Федеральное право Германии в официальной редакции с gesetze-im-internet.de. Тексты законов приведены на немецком: юридическую силу имеет только он.</value></data>
   <data name="AreaFilter" xml:space="preserve"><value>Отрасли права</value></data>
   <data name="AllAreas" xml:space="preserve"><value>Все отрасли</value></data>
@@ -22,7 +22,7 @@
   <data name="Area_Social" xml:space="preserve"><value>Социальное право</value></data>
   <data name="Area_Tax" xml:space="preserve"><value>Налоговое право</value></data>
   <data name="Area_Procedure" xml:space="preserve"><value>Процессуальное право</value></data>
-  <data name="Contents" xml:space="preserve"><value>Содержание</value></data>
+  <data name="Contents" xml:space="preserve"><value>Оглавление</value></data>
   <data name="ProvisionCount" xml:space="preserve"><value>Норм: {0}</value></data>
   <data name="LawMeta" xml:space="preserve"><value>О законе</value></data>
   <data name="EnactedOn" xml:space="preserve"><value>Дата подписания</value></data>
@@ -32,7 +32,7 @@
   <data name="Repealed" xml:space="preserve"><value>утратила силу</value></data>
   <data name="Previous" xml:space="preserve"><value>Предыдущая норма</value></data>
   <data name="Next" xml:space="preserve"><value>Следующая норма</value></data>
-  <data name="ToContents" xml:space="preserve"><value>Содержание</value></data>
+  <data name="ToContents" xml:space="preserve"><value>Оглавление</value></data>
   <data name="IncomingHeading" xml:space="preserve"><value>Нормы, которые ссылаются на эту</value></data>
   <data name="IncomingMore" xml:space="preserve"><value>и ещё норм: {0}</value></data>
   <data name="Subsection" xml:space="preserve"><value>абз.</value></data>
@@ -199,4 +199,10 @@
   <data name="SearchNoneTitle" xml:space="preserve"><value>Подходящих норм не нашли</value></data>
   <data name="SearchNoneAdvice" xml:space="preserve"><value>Попробуйте описать ситуацию иначе: что случилось, кто участвует и что вы хотите узнать. Писать можно на любом языке.</value></data>
   <data name="SearchMaybeRelated" xml:space="preserve"><value>Возможно, связанные нормы</value></data>
+  <data name="UpToContents" xml:space="preserve"><value>{0} — оглавление</value></data>
+  <data name="TrailWhole" xml:space="preserve"><value>Весь путь</value></data>
+  <data name="ToTop" xml:space="preserve"><value>Наверх</value></data>
+  <data name="Neighbours" xml:space="preserve"><value>Соседние нормы</value></data>
+  <data name="NewTabHint" xml:space="preserve"><value>откроется в новой вкладке</value></data>
+  <data name="AnswerNormText" xml:space="preserve"><value>Текст нормы</value></data>
 </root>

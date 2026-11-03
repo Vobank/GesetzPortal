@@ -1,4 +1,6 @@
-@* Оглавление закона: разделы и нормы. Для больших законов верхние разделы свёрнуты (<details>). *@
+@* Оглавление закона: разделы и нормы. Верхние разделы — <details>: их можно свернуть (длинное оглавление на телефоне, D12);
+   у больших законов (Collapse) они сразу свёрнуты. У нормы — якорь #p-573: «‹ BGB — оглавление» со страницы нормы
+   возвращает на её место (браузер сам раскрывает свёрнутый раздел). *@
 @inject IStringLocalizer<SharedResource> T
 
 @if (Items.Count > 0)
@@ -8,7 +10,7 @@
     {
         if (item.IsNorm)
         {
-            <li class="outline__norm@(item.IsRepealed ? " is-repealed" : null)">
+            <li class="outline__norm@(item.IsRepealed ? " is-repealed" : null)" id="@(item.Segment is { } seg ? $"p-{seg}" : null)">
                 <a href="@Citation.UrlFor(Lang, Slug, item.Segment)">
                     <span class="outline__desig">@item.Designation</span>
                     @if (item.IsRepealed)
@@ -22,10 +24,10 @@
                 </a>
             </li>
         }
-        else if (Collapse && Depth == 0)
+        else if (Depth == 0)
         {
             <li class="outline__node">
-                <details>
+                <details open="@(!Collapse)">
                     <summary>
                         <span class="outline__node-desig">@item.Designation</span>
                         <span class="outline__node-title">@item.Title</span>

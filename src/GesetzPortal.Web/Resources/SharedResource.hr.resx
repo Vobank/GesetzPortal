@@ -9,7 +9,7 @@
   <data name="SkipToContent" xml:space="preserve"><value>Prijeđi na sadržaj</value><comment>не проверено</comment></data>
   <data name="NavLaws" xml:space="preserve"><value>Zakoni</value><comment>не проверено</comment></data>
   <data name="SiteTagline" xml:space="preserve"><value>Njemačko savezno pravo u službenom tekstu</value><comment>не проверено</comment></data>
-  <data name="LawsHeading" xml:space="preserve"><value>Zakoni i uredbe</value><comment>не проверено</comment></data>
+  <data name="LawsHeading" xml:space="preserve"><value>Svi zakoni</value><comment>не проверено</comment></data>
   <data name="LawsIntro" xml:space="preserve"><value>Njemačko savezno pravo u službenom tekstu s gesetze-im-internet.de. Tekstovi zakona prikazani su na njemačkom: pravno je obvezujuća samo njemačka verzija.</value><comment>не проверено</comment></data>
   <data name="AreaFilter" xml:space="preserve"><value>Pravna područja</value><comment>не проверено</comment></data>
   <data name="AllAreas" xml:space="preserve"><value>Sva područja</value><comment>не проверено</comment></data>
@@ -201,4 +201,10 @@
   <data name="SearchNoneTitle" xml:space="preserve"><value>Nismo pronašli odgovarajuće propise</value><comment>не проверено</comment></data>
   <data name="SearchNoneAdvice" xml:space="preserve"><value>Pokušajte drukčije opisati situaciju: što se dogodilo, tko je uključen i što želite saznati. Možete pisati na bilo kojem jeziku.</value><comment>не проверено</comment></data>
   <data name="SearchMaybeRelated" xml:space="preserve"><value>Možda povezani propisi</value><comment>не проверено</comment></data>
+  <data name="UpToContents" xml:space="preserve"><value>{0} – sadržaj</value><comment>не проверено</comment></data>
+  <data name="TrailWhole" xml:space="preserve"><value>Cijeli put</value><comment>не проверено</comment></data>
+  <data name="ToTop" xml:space="preserve"><value>Na vrh</value><comment>не проверено</comment></data>
+  <data name="Neighbours" xml:space="preserve"><value>Susjedni propisi</value><comment>не проверено</comment></data>
+  <data name="NewTabHint" xml:space="preserve"><value>otvara se u novoj kartici</value><comment>не проверено</comment></data>
+  <data name="AnswerNormText" xml:space="preserve"><value>Tekst propisa</value><comment>не проверено</comment></data>
 </root>

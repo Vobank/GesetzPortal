@@ -9,7 +9,7 @@
   <data name="SkipToContent" xml:space="preserve"><value>İçeriğe geç</value><comment>не проверено</comment></data>
   <data name="NavLaws" xml:space="preserve"><value>Kanunlar</value><comment>не проверено</comment></data>
   <data name="SiteTagline" xml:space="preserve"><value>Resmî metniyle Alman federal hukuku</value><comment>не проверено</comment></data>
-  <data name="LawsHeading" xml:space="preserve"><value>Kanunlar ve yönetmelikler</value><comment>не проверено</comment></data>
+  <data name="LawsHeading" xml:space="preserve"><value>Tüm kanunlar</value><comment>не проверено</comment></data>
   <data name="LawsIntro" xml:space="preserve"><value>gesetze-im-internet.de kaynağından resmî metniyle Alman federal hukuku. Kanun metinleri Almanca gösterilir; yalnızca Almanca metin hukuken bağlayıcıdır.</value><comment>не проверено</comment></data>
   <data name="AreaFilter" xml:space="preserve"><value>Hukuk alanları</value><comment>не проверено</comment></data>
   <data name="AllAreas" xml:space="preserve"><value>Tüm alanlar</value><comment>не проверено</comment></data>
@@ -201,4 +201,10 @@
   <data name="SearchNoneTitle" xml:space="preserve"><value>Uygun hüküm bulamadık</value><comment>не проверено</comment></data>
   <data name="SearchNoneAdvice" xml:space="preserve"><value>Durumu farklı anlatmayı deneyin: ne oldu, kimler ilgili ve ne öğrenmek istiyorsunuz. Herhangi bir dilde yazabilirsiniz.</value><comment>не проверено</comment></data>
   <data name="SearchMaybeRelated" xml:space="preserve"><value>Muhtemelen ilgili hükümler</value><comment>не проверено</comment></data>
+  <data name="UpToContents" xml:space="preserve"><value>{0} – içindekiler</value><comment>не проверено</comment></data>
+  <data name="TrailWhole" xml:space="preserve"><value>Tüm yol</value><comment>не проверено</comment></data>
+  <data name="ToTop" xml:space="preserve"><value>Yukarı</value><comment>не проверено</comment></data>
+  <data name="Neighbours" xml:space="preserve"><value>Komşu hükümler</value><comment>не проверено</comment></data>
+  <data name="NewTabHint" xml:space="preserve"><value>yeni sekmede açılır</value><comment>не проверено</comment></data>
+  <data name="AnswerNormText" xml:space="preserve"><value>Hükmün metni</value><comment>не проверено</comment></data>
 </root>

@@ -35,6 +35,16 @@ public static class SiteLanguage
         return "/" + string.Join('/', segments) + query;
     }
 
+    /// <summary>
+    /// Название закона на языке интерфейса («Гражданский кодекс») — есть для 12 основных законов главной (LawName_…);
+    /// null — нет, показывается немецкое название.
+    /// </summary>
+    public static string? LawName(string lawSlug)
+    {
+        var name = Resources.GetString("LawName_" + lawSlug.Replace('-', '_'), CultureInfo.CurrentUICulture);
+        return string.IsNullOrEmpty(name) ? null : name;
+    }
+
     /// <summary>Строка интерфейса именно на этом языке; null — перевода на этот язык нет.</summary>
     public static string? ExactString(string key, Language language)
     {

@@ -13,6 +13,10 @@
     <div class="site-header__inner">
         <a class="brand" href="@($"/{Lang.Code}")">GesetzPortal</a>
 
+        @* «Где я» при прокрутке (D12): страницы закона и нормы кладут сюда «BGB › § 573» (SectionContent); показывается,
+           когда заголовок страницы ушёл под шапку (reading.js). Без JavaScript не показывается — есть цепочка над заголовком *@
+        <div class="header-where"><SectionOutlet SectionName="@HeaderWhere" /></div>
+
         <nav class="site-nav" aria-label="@T["NavMain"]">
             <a href="@($"/{Lang.Code}#themen")">@T["NavTopics"]</a>
             <a href="@($"/{Lang.Code}/gesetze")" aria-current="@(Section == "laws" ? "page" : null)">@T["NavLaws"]</a>
@@ -86,6 +90,9 @@
     @Body
 </main>
 
+@* «Наверх» на длинных страницах (D12, раздел 3): появляется, когда заголовок страницы ушёл под шапку (reading.js) *@
+<a class="to-top" href="#main">↑ @T["ToTop"]</a>
+
 <footer class="site-footer">
     <div class="site-footer__inner">
         <p>@T["Disclaimer"]</p>
@@ -116,6 +123,9 @@
 </div>
 
 @code {
+    /// <summary>Имя места в шапке для «BGB › § 573» (SectionContent на страницах закона и нормы).</summary>
+    public const string HeaderWhere = "header-where";
+
     private static Language Lang => SiteLanguage.Current;
 
     private DateTimeOffset? _updated;

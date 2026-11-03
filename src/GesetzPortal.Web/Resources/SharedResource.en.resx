@@ -7,7 +7,7 @@
   <data name="SkipToContent" xml:space="preserve"><value>Skip to content</value></data>
   <data name="NavLaws" xml:space="preserve"><value>Laws</value></data>
   <data name="SiteTagline" xml:space="preserve"><value>German federal law in the official wording</value></data>
-  <data name="LawsHeading" xml:space="preserve"><value>Laws and regulations</value></data>
+  <data name="LawsHeading" xml:space="preserve"><value>All laws</value></data>
   <data name="LawsIntro" xml:space="preserve"><value>German federal law in the official wording from gesetze-im-internet.de. The legal texts are shown in German, the only legally binding version.</value></data>
   <data name="AreaFilter" xml:space="preserve"><value>Areas of law</value></data>
   <data name="AllAreas" xml:space="preserve"><value>All areas</value></data>
@@ -199,4 +199,10 @@
   <data name="SearchNoneTitle" xml:space="preserve"><value>We found no matching provisions</value></data>
   <data name="SearchNoneAdvice" xml:space="preserve"><value>Try describing the situation differently: what happened, who is involved and what you want to know. You can write in any language.</value></data>
   <data name="SearchMaybeRelated" xml:space="preserve"><value>Possibly related provisions</value></data>
+  <data name="UpToContents" xml:space="preserve"><value>{0} – contents</value></data>
+  <data name="TrailWhole" xml:space="preserve"><value>Full path</value></data>
+  <data name="ToTop" xml:space="preserve"><value>Back to top</value></data>
+  <data name="Neighbours" xml:space="preserve"><value>Neighbouring provisions</value></data>
+  <data name="NewTabHint" xml:space="preserve"><value>opens in a new tab</value></data>
+  <data name="AnswerNormText" xml:space="preserve"><value>Text of the provision</value></data>
 </root>

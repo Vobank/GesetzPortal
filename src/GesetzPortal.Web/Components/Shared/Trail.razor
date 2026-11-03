@@ -1,0 +1,45 @@
+@* «Где я» и «как вернуться» (D12, docs/design-brief.md, раздел 3): над заголовком.
+   Телефон — ссылка на ближайший уровень выше («‹ BGB — оглавление») и «Весь путь» (<details>, без JavaScript).
+   Компьютер — вся цепочка (Главная › Законы › BGB › Buch 2 › … › § 573); ближайший уровень в ней — ссылка. *@
+@inject IStringLocalizer<SharedResource> T
+
+<nav class="trail" aria-label="@T["Breadcrumb"]">
+    <div class="trail__narrow">
+        <a class="trail__up" href="@UpHref">‹ @UpLabel</a>
+        @if (Items.Count > 2)
+        {
+            <details class="trail__all">
+                <summary>@T["TrailWhole"]</summary>
+                @Chain
+            </details>
+        }
+    </div>
+    <div class="trail__wide">@Chain</div>
+</nav>
+
+@code {
+    /// <summary>Ссылка на уровень выше и её подпись («BGB — оглавление», «Все законы», «Главная»).</summary>
+    [Parameter, EditorRequired] public string UpHref { get; set; } = "";
+    [Parameter, EditorRequired] public string UpLabel { get; set; } = "";
+
+    /// <summary>Цепочка от главной до текущей страницы; последний элемент — текущая страница (без ссылки).</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<TrailItem> Items { get; set; } = [];
+
+    private RenderFragment Chain => @<ol class="trail__chain">
+        @for (var i = 0; i < Items.Count; i++)
+        {
+            var item = Items[i];
+            var current = i == Items.Count - 1;
+            <li lang="@item.Lang" title="@item.Title" aria-current="@(current ? "page" : null)">
+                @if (item.Href is { } href && !current)
+                {
+                    <a href="@href">@item.Text</a>
+                }
+                else
+                {
+                    @item.Text
+                }
+            </li>
+        }
+    </ol>;
+}

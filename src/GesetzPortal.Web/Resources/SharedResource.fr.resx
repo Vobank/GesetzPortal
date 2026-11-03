@@ -9,7 +9,7 @@
   <data name="SkipToContent" xml:space="preserve"><value>Aller au contenu</value><comment>не проверено</comment></data>
   <data name="NavLaws" xml:space="preserve"><value>Lois</value><comment>не проверено</comment></data>
   <data name="SiteTagline" xml:space="preserve"><value>Le droit fédéral allemand dans sa version officielle</value><comment>не проверено</comment></data>
-  <data name="LawsHeading" xml:space="preserve"><value>Lois et règlements</value><comment>не проверено</comment></data>
+  <data name="LawsHeading" xml:space="preserve"><value>Toutes les lois</value><comment>не проверено</comment></data>
   <data name="LawsIntro" xml:space="preserve"><value>Le droit fédéral allemand dans sa version officielle, issu de gesetze-im-internet.de. Les textes de loi sont présentés en allemand : seule cette version fait foi.</value><comment>не проверено</comment></data>
   <data name="AreaFilter" xml:space="preserve"><value>Domaines du droit</value><comment>не проверено</comment></data>
   <data name="AllAreas" xml:space="preserve"><value>Tous les domaines</value><comment>не проверено</comment></data>
@@ -201,4 +201,10 @@
   <data name="SearchNoneTitle" xml:space="preserve"><value>Nous n’avons pas trouvé de dispositions adaptées</value><comment>не проверено</comment></data>
   <data name="SearchNoneAdvice" xml:space="preserve"><value>Essayez de décrire la situation autrement : ce qui s’est passé, qui est concerné et ce que vous voulez savoir. Vous pouvez écrire dans n’importe quelle langue.</value><comment>не проверено</comment></data>
   <data name="SearchMaybeRelated" xml:space="preserve"><value>Dispositions peut-être liées</value><comment>не проверено</comment></data>
+  <data name="UpToContents" xml:space="preserve"><value>{0} – sommaire</value><comment>не проверено</comment></data>
+  <data name="TrailWhole" xml:space="preserve"><value>Chemin complet</value><comment>не проверено</comment></data>
+  <data name="ToTop" xml:space="preserve"><value>Haut de page</value><comment>не проверено</comment></data>
+  <data name="Neighbours" xml:space="preserve"><value>Dispositions voisines</value><comment>не проверено</comment></data>
+  <data name="NewTabHint" xml:space="preserve"><value>s’ouvre dans un nouvel onglet</value><comment>не проверено</comment></data>
+  <data name="AnswerNormText" xml:space="preserve"><value>Texte de la disposition</value><comment>не проверено</comment></data>
 </root>

@@ -16,7 +16,10 @@
         <LanguageAlternates />
     </HeadContent>
 
-    <div class="page-wide">
+    <div class="page-wide reading law-list-page">
+        <Trail UpHref="@($"/{Lang}")" UpLabel="@T["NavHome"]"
+               Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["LawsHeading"])])" />
+
         <header class="page-head">
             <h1>@T["LawsHeading"]</h1>
             <p class="lede">@T["LawsIntro"]</p>
@@ -30,7 +33,7 @@
                 <input id="law-finder-q" type="search" name="q" value="@Q" maxlength="200" autocomplete="off" />
                 @if (_area is { } a) { <input type="hidden" name="gebiet" value="@SiteLanguage.AreaSlug(a)" /> }
                 @if (_kind is { } k) { <input type="hidden" name="art" value="@SiteLanguage.KindSlug(k)" /> }
-                <button type="submit">@T["LawFinderButton"]</button>
+                <button class="button" type="submit">@T["LawFinderButton"]</button>
             </div>
         </form>
 
@@ -47,7 +50,9 @@
             </section>
         }
 
-        <nav class="area-filter" aria-label="@T["AreaFilter"]">
+        @* Фильтры — плашками с подписями (D12): нажимать пальцем, текущий выбор залит *@
+        <p class="filter-label" aria-hidden="true">@T["AreaFilter"]</p>
+        <nav class="area-filter chips" aria-label="@T["AreaFilter"]">
             <a href="@Url(area: null)" aria-current="@(_area is null ? "page" : null)">
                 @T["AllAreas"] <span class="count">@dir.Areas.Values.Sum()</span>
             </a>
@@ -62,7 +67,8 @@
         <p class="note area-note">@T["AreasUnreviewed"]</p>
 
         <div class="list-filters">
-            <nav class="kind-filter" aria-label="@T["KindFilter"]">
+            <p class="filter-label" aria-hidden="true">@T["KindFilter"]</p>
+            <nav class="kind-filter chips" aria-label="@T["KindFilter"]">
                 <a href="@Url(kind: null)" aria-current="@(_kind is null ? "page" : null)">
                     @T["Kind_All"] <span class="count">@dir.Kinds.Values.Sum()</span>
                 </a>
@@ -77,6 +83,7 @@
             @* Алфавит — по сокращению; при поиске по названию не показывается: там порядок — по совпадению *@
             @if (string.IsNullOrWhiteSpace(Q))
             {
+                <p class="filter-label" aria-hidden="true">@T["Alphabet"]</p>
                 <nav class="alphabet" aria-label="@T["Alphabet"]">
                     <a href="@Url(letter: null)" aria-current="@(_letter is null ? "page" : null)">@T["Kind_All"]</a>
                     @foreach (var (letter, count) in dir.Letters)

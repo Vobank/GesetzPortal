@@ -52,14 +52,17 @@ public class AnswerParserTests
 
 public class AnswerHtmlTests
 {
-    private static AnswerHtml Html(params CheckedCitation[] citations) => new(citations, "ru", "/ru/frage", "nicht geprüft");
+    private static AnswerHtml Html(params CheckedCitation[] citations) => new(citations, "ru", "nicht geprüft", "откроется в новой вкладке");
 
+    /// <summary>Ссылка на норму в ответе — в новой вкладке, сразу на нужном абзаце (D13, раздел 8 задания по дизайну).</summary>
     [Fact]
-    public void Shown_norm_links_to_the_sidebar_with_full_page_path()
+    public void Shown_norm_opens_in_a_new_tab_at_the_paragraph()
     {
         var html = Html(new CheckedCitation("§ 536 BGB", "bgb", "536", CitationKind.Shown))
             .Line("Можно (§ 536 Abs. 1 BGB).");
-        Assert.Contains("href=\"/ru/frage#norm-bgb-536\"", html);
+        Assert.Contains("href=\"/ru/gesetze/bgb/536#abs-1\" target=\"_blank\" rel=\"noopener\"", html);
+        Assert.Contains("class=\"new-tab\" viewBox", html);
+        Assert.Contains("<span class=\"visually-hidden\"> (откроется в новой вкладке)</span></a>", html);
     }
 
     [Fact]
@@ -69,7 +72,7 @@ public class AnswerHtmlTests
                 new CheckedCitation("§ 535 BGB", "bgb", "535", CitationKind.MentionedInShown),
                 new CheckedCitation("§ 543 BGB", "bgb", "543", CitationKind.Outside))
             .Line("См. § 535 BGB и § 543 BGB.");
-        Assert.Contains("href=\"/ru/gesetze/bgb/535\"", html);
+        Assert.Contains("href=\"/ru/gesetze/bgb/535\" target=\"_blank\"", html);
         Assert.DoesNotContain("543\"", html);
         Assert.Contains("543 BGB <span class=\"answer-unchecked\">(nicht gepr&#252;ft)</span>", html);
     }

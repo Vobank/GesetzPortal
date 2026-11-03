@@ -9,7 +9,7 @@
   <data name="SkipToContent" xml:space="preserve"><value>Salt la conținut</value><comment>не проверено</comment></data>
   <data name="NavLaws" xml:space="preserve"><value>Legi</value><comment>не проверено</comment></data>
   <data name="SiteTagline" xml:space="preserve"><value>Dreptul federal german în forma oficială</value><comment>не проверено</comment></data>
-  <data name="LawsHeading" xml:space="preserve"><value>Legi și regulamente</value><comment>не проверено</comment></data>
+  <data name="LawsHeading" xml:space="preserve"><value>Toate legile</value><comment>не проверено</comment></data>
   <data name="LawsIntro" xml:space="preserve"><value>Dreptul federal german în forma oficială, de pe gesetze-im-internet.de. Textele legilor sunt redate în germană; doar textul german are forță juridică.</value><comment>не проверено</comment></data>
   <data name="AreaFilter" xml:space="preserve"><value>Domenii de drept</value><comment>не проверено</comment></data>
   <data name="AllAreas" xml:space="preserve"><value>Toate domeniile</value><comment>не проверено</comment></data>
@@ -201,4 +201,10 @@
   <data name="SearchNoneTitle" xml:space="preserve"><value>Nu am găsit dispoziții potrivite</value><comment>не проверено</comment></data>
   <data name="SearchNoneAdvice" xml:space="preserve"><value>Încercați să descrieți situația altfel: ce s-a întâmplat, cine este implicat și ce doriți să aflați. Puteți scrie în orice limbă.</value><comment>не проверено</comment></data>
   <data name="SearchMaybeRelated" xml:space="preserve"><value>Dispoziții posibil legate</value><comment>не проверено</comment></data>
+  <data name="UpToContents" xml:space="preserve"><value>{0} – cuprins</value><comment>не проверено</comment></data>
+  <data name="TrailWhole" xml:space="preserve"><value>Calea completă</value><comment>не проверено</comment></data>
+  <data name="ToTop" xml:space="preserve"><value>Sus</value><comment>не проверено</comment></data>
+  <data name="Neighbours" xml:space="preserve"><value>Dispoziții învecinate</value><comment>не проверено</comment></data>
+  <data name="NewTabHint" xml:space="preserve"><value>se deschide într-o filă nouă</value><comment>не проверено</comment></data>
+  <data name="AnswerNormText" xml:space="preserve"><value>Textul dispoziției</value><comment>не проверено</comment></data>
 </root>

@@ -9,7 +9,7 @@
   <data name="SkipToContent" xml:space="preserve"><value>Przejdź do treści</value><comment>не проверено</comment></data>
   <data name="NavLaws" xml:space="preserve"><value>Ustawy</value><comment>не проверено</comment></data>
   <data name="SiteTagline" xml:space="preserve"><value>Niemieckie prawo federalne w brzmieniu urzędowym</value><comment>не проверено</comment></data>
-  <data name="LawsHeading" xml:space="preserve"><value>Ustawy i rozporządzenia</value><comment>не проверено</comment></data>
+  <data name="LawsHeading" xml:space="preserve"><value>Wszystkie ustawy</value><comment>не проверено</comment></data>
   <data name="LawsIntro" xml:space="preserve"><value>Niemieckie prawo federalne w brzmieniu urzędowym z gesetze-im-internet.de. Teksty ustaw są podane po niemiecku – wiążąca prawnie jest wyłącznie wersja niemiecka.</value><comment>не проверено</comment></data>
   <data name="AreaFilter" xml:space="preserve"><value>Dziedziny prawa</value><comment>не проверено</comment></data>
   <data name="AllAreas" xml:space="preserve"><value>Wszystkie dziedziny</value><comment>не проверено</comment></data>
@@ -201,4 +201,10 @@
   <data name="SearchNoneTitle" xml:space="preserve"><value>Nie znaleźliśmy pasujących przepisów</value><comment>не проверено</comment></data>
   <data name="SearchNoneAdvice" xml:space="preserve"><value>Spróbuj opisać sytuację inaczej: co się stało, kogo dotyczy i czego chcesz się dowiedzieć. Możesz pisać w dowolnym języku.</value><comment>не проверено</comment></data>
   <data name="SearchMaybeRelated" xml:space="preserve"><value>Być może powiązane przepisy</value><comment>не проверено</comment></data>
+  <data name="UpToContents" xml:space="preserve"><value>{0} – spis treści</value><comment>не проверено</comment></data>
+  <data name="TrailWhole" xml:space="preserve"><value>Cała ścieżka</value><comment>не проверено</comment></data>
+  <data name="ToTop" xml:space="preserve"><value>Do góry</value><comment>не проверено</comment></data>
+  <data name="Neighbours" xml:space="preserve"><value>Sąsiednie przepisy</value><comment>не проверено</comment></data>
+  <data name="NewTabHint" xml:space="preserve"><value>otworzy się w nowej karcie</value><comment>не проверено</comment></data>
+  <data name="AnswerNormText" xml:space="preserve"><value>Treść przepisu</value><comment>не проверено</comment></data>
 </root>

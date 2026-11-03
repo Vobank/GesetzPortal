@@ -1154,8 +1154,6 @@ a.gp-ref:hover { text-decoration-color: currentColor; }
     list-style: none;
 }
 .search-more > summary::-webkit-details-marker { display: none; }
-.search-more > summary::after { content: "▾"; font-size: 0.8em; }
-.search-more[open] > summary::after { content: "▴"; }
 .search-more > summary:hover { background: var(--accent-soft); }
 .search-more[open] > summary { margin-block-end: var(--space-2); }
 .search-none {
@@ -1167,3 +1165,381 @@ a.gp-ref:hover { text-decoration-color: currentColor; }
 }
 .search-none h2 { font-family: var(--font-ui); font-size: 1.25rem; margin: 0 0 var(--space-2); }
 .search-none p { margin: 0; color: var(--ink-soft); }
+
+/* ---------- Страницы чтения (D12, пункт 4.2): «где я», «Все законы», оглавление, норма ---------- */
+
+/* «Где я»: телефон — уровень выше и «Весь путь», компьютер — вся цепочка */
+.trail { margin-block-end: var(--space-4); }
+.trail__narrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-4); }
+.trail__up { display: inline-flex; align-items: center; min-height: var(--tap); font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
+.trail__up:hover { text-decoration: underline; }
+.trail__all > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+    list-style: none;
+}
+.trail__all > summary::-webkit-details-marker { display: none; }
+.trail__all > summary::after, .search-more > summary::after, .law-ordinances summary::before,
+.answer-norm__text > summary::after, .answer__more > summary::after,
+.outline__node > details > summary::before {
+    /* Стрелка рамкой: символов ▾ ▸ нет в шрифте интерфейса */
+    content: "";
+    display: inline-block;
+    flex: none;
+    width: 0.45em;
+    height: 0.45em;
+    border-inline-end: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    transform: translateY(-0.2em) rotate(45deg);
+    margin-inline: 0.5em 0.15em;
+}
+.trail__all[open] > summary::after, .search-more[open] > summary::after,
+.answer-norm__text[open] > summary::after, .answer__more[open] > summary::after { transform: translateY(0.1em) rotate(-135deg); }
+.trail__all[open] { flex-basis: 100%; }
+.trail__chain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0;
+    font-size: 0.875rem;
+    color: var(--ink-faint);
+}
+.trail__chain li + li::before { content: "›"; padding-inline: 0.5rem; color: var(--ink-faint); }
+.trail__chain a { color: var(--ink-soft); }
+.trail__chain a:hover { color: var(--accent); }
+.trail__chain li[aria-current] { color: var(--ink); }
+.trail__all .trail__chain { flex-direction: column; gap: 0.4rem; padding: var(--space-1) 0 var(--space-3); }
+.trail__all .trail__chain li + li::before { padding-inline: 0 0.4rem; }
+.trail__wide { display: none; }
+@media (min-width: 48rem) {
+    .trail { margin-block-end: var(--space-5); }
+    .trail__narrow { display: none; }
+    .trail__wide { display: block; }
+}
+
+/* Строка контекста над заголовком: «§ 573 BGB · Гражданский кодекс» */
+.kicker {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--accent);
+    hyphens: manual;
+}
+
+/* «BGB › § 573» в шапке, когда заголовок ушёл под шапку (reading.js) */
+.header-where {
+    display: none;
+    min-width: 0;
+    align-items: center;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--ink);
+}
+.header-where a { color: var(--accent); text-decoration: none; }
+.header-where > * + * { margin-inline-start: 0.35em; }
+.header-where a:hover { text-decoration: underline; }
+html.gp-where .header-where:not(:empty) { display: flex; margin-inline-end: auto; }
+html.gp-where .site-header:has(.header-where:not(:empty)) .brand { margin-inline-end: 0; }
+@media (max-width: 63.99rem) {
+    /* На телефоне место в шапке занимает «где я», на главную — через «Меню» */
+    html.gp-where .site-header:has(.header-where:not(:empty)) .brand { display: none; }
+    .header-where { font-size: 1rem; }
+}
+@media (min-width: 64rem) {
+    .header-where { padding-inline-start: var(--space-4); border-inline-start: 1px solid var(--rule-strong); }
+}
+
+/* «Наверх» на длинных страницах */
+.to-top {
+    position: fixed;
+    inset-inline-end: var(--gutter);
+    bottom: var(--space-4);
+    z-index: 15;
+    display: none;
+    align-items: center;
+    min-height: var(--tap);
+    padding: 0 var(--space-4);
+    background: var(--paper);
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.12);
+    font-weight: 600;
+    text-decoration: none;
+}
+html.gp-where .to-top { display: inline-flex; }
+
+/* «Все законы»: поле, фильтры плашками, алфавит, список */
+.law-list-page .page-head h1 { font-family: var(--font-ui); }
+.law-finder { margin-block: 0 var(--space-5); max-width: 38rem; }
+.law-finder label { font-size: 0.9375rem; color: var(--ink-soft); }
+.law-finder__row { display: flex; gap: var(--space-2); }
+.law-finder input {
+    font-size: 1.0625rem;
+    min-height: 3rem;
+    background: var(--field-bg);
+    border: 1.5px solid var(--field-border);
+    border-radius: var(--radius);
+    padding: 0.5rem 0.875rem;
+}
+.law-finder button.button { min-height: 3rem; border-radius: var(--radius); font-size: 1rem; }
+
+.filter-label { margin: var(--space-4) 0 var(--space-2); font-size: 0.9375rem; font-weight: 600; color: var(--ink-soft); }
+.chips, .area-filter.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 0.9375rem;
+}
+.chips a, .main-laws a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: var(--tap);
+    padding: 0 0.85rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 400;
+}
+.chips a:hover, .main-laws a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.chips a[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.chips a[aria-current] .count { color: inherit; }
+.main-laws { margin-block-end: var(--space-2); }
+.main-laws h2, .list-summary, .incoming h2 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink-soft);
+}
+.main-laws h2 { margin: 0 0 var(--space-2); }
+.main-laws ul { gap: var(--space-2); }
+.main-laws a { font-weight: 600; color: var(--accent); }
+.area-note { margin-block: var(--space-3) 0; }
+.list-filters { margin-block-end: var(--space-5); }
+.kind-filter.chips { padding: 0; }
+.alphabet { gap: 0.375rem; padding: 0; }
+.alphabet a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--tap);
+    min-height: var(--tap);
+    padding: 0 0.5rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    color: var(--ink);
+}
+.alphabet a:hover { border-color: var(--accent); }
+.alphabet a[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.list-summary { margin-block: var(--space-5) 0; }
+.law-list a { padding: 0.75rem 0; min-height: var(--tap); align-items: baseline; grid-template-columns: 9rem 1fr; }
+.law-list__abbr { color: var(--accent); }
+.list-pager a { display: inline-flex; align-items: center; min-height: var(--tap); }
+
+/* Оглавление закона: разделы сворачиваются, у нормы — строка не ниже 44 px */
+.law-head h1 { font-weight: 600; }
+.law-outline h2 { font-family: var(--font-ui); font-size: 1.25rem; }
+.outline__node > details > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-2);
+    min-height: var(--tap);
+    padding: 0.6rem 0;
+    border-block-end: 1px solid var(--rule);
+    list-style: none;
+}
+.outline__node > details > summary::-webkit-details-marker { display: none; }
+.outline__node > details > summary::before, .law-ordinances summary::before {
+    color: var(--accent);
+    margin-inline: 0.15em 0.6em;
+    transform: rotate(-45deg);
+}
+.outline__node > details[open] > summary::before, .law-ordinances details[open] summary::before { transform: translateY(-0.15em) rotate(45deg); }
+.law-ordinances summary { display: flex; align-items: baseline; min-height: var(--tap); padding-block: 0.6rem; list-style: none; }
+.law-ordinances summary::-webkit-details-marker { display: none; }
+.outline__node > details > summary:hover .outline__node-title { color: var(--accent); }
+.outline__node-desig { margin-inline-end: 0; }
+.outline__norm a { padding: 0.55rem 0; align-items: baseline; }
+.outline__norm:target a { background: var(--accent-soft); box-shadow: 0 0 0 0.375rem var(--accent-soft); border-radius: 2px; }
+.outline__norm { scroll-margin-top: calc(var(--header-height) + var(--space-6)); }
+
+/* Норма: заголовок, соседние нормы, номера абзацев на левом поле (компьютер) */
+.norm__head h1 { font-weight: 600; font-size: 1.875rem; }
+.norm__desig { font-weight: 600; }
+.neighbours {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-block: var(--space-2) 0;
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+}
+.neighbours a { display: inline-flex; align-items: center; gap: 0.3em; min-height: var(--tap); padding-inline: var(--space-3); font-weight: 600; text-decoration: none; }
+.neighbours a:first-child { padding-inline-start: 0; }
+.neighbours a + a { border-inline-start: 1px solid var(--rule-strong); }
+.neighbours a:hover { text-decoration: underline; }
+.norm__status { margin-block-start: var(--space-3); }
+
+.absatz.has-nr > .absatz__nr { float: left; margin-inline-end: 0.35em; font-variant-numeric: tabular-nums; }
+.absatz { scroll-margin-top: calc(var(--header-height) + var(--space-4)); }
+@media (min-width: 64rem) {
+    .absatz.has-nr { position: relative; }
+    .absatz.has-nr > .absatz__nr {
+        float: none;
+        position: absolute;
+        inset-inline-end: calc(100% + 1.25rem);
+        top: 0;
+        margin: 0;
+        color: var(--ink-faint);
+        white-space: nowrap;
+    }
+}
+/* Переносы длинных немецких слов — на телефоне; на компьютере строка достаточно широкая */
+@media (min-width: 48rem) {
+    .norm__body, .norm__body * { hyphens: manual; -webkit-hyphens: manual; }
+}
+
+.pager { font-size: 0.9375rem; align-items: stretch; }
+.pager a { display: block; min-height: var(--tap); padding-block: var(--space-2); }
+.pager a:hover .pager__target { text-decoration: underline; }
+.pager__label { color: var(--ink-soft); }
+.pager__target { color: var(--accent); }
+.pager__title { display: block; font-family: var(--font-text); font-size: 0.875rem; color: var(--ink-soft); }
+.pager a.pager__up { display: inline-flex; align-items: center; font-weight: 600; }
+/* Телефон: соседние нормы строками во всю ширину — узкие столбцы рвали немецкие заголовки; сведения о законе —
+   в одну колонку; закон в списке — сокращение над названием (длинные сокращения не рвутся) */
+@media (max-width: 40rem) {
+    .law-meta dl { grid-template-columns: 1fr; gap: 0; }
+    .law-meta dt { margin-block-start: var(--space-3); }
+    .law-meta dt:first-child { margin-block-start: 0; }
+    .law-list a { display: block; }
+    .law-list__abbr { display: block; margin-block-end: 0.15rem; }
+    /* Фильтры «Всех законов» — каждая группа одной строкой, листается вбок: иначе до списка законов два экрана плашек */
+    .law-list-page .chips, .law-list-page .main-laws ul, .law-list-page .alphabet {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin-inline: calc(-1 * var(--gutter));
+        padding: 0.25rem var(--gutter) 0.5rem;
+        scrollbar-width: thin;
+    }
+    .law-list-page .chips a, .law-list-page .main-laws a, .law-list-page .alphabet a { flex: none; white-space: nowrap; }
+    .pager { display: flex; flex-direction: column; gap: var(--space-2); }
+    .pager a { padding: var(--space-2) 0; border-block-end: 1px solid var(--rule); }
+    .pager__next { text-align: start; }
+    .pager a.pager__up { border: 0; }
+}
+
+/* ---------- Страница ответа /frage (D13, пункт 4.3): справка; нормы — в новой вкладке на нужном абзаце ---------- */
+.question-page .page-head h1 { font-family: var(--font-ui); font-size: 1.75rem; }
+.question-form { max-width: var(--measure); }
+.question-form label { font-size: 0.9375rem; }
+.question-form textarea {
+    font-size: 1.0625rem;
+    background: var(--field-bg);
+    border: 1.5px solid var(--field-border);
+    border-radius: var(--radius);
+    padding: var(--space-3) var(--space-4);
+    min-height: 6rem;
+}
+.question-form__what { margin: var(--space-3) 0 var(--space-2); color: var(--ink-soft); }
+.question-form .get-answer__price { margin: 0 0 var(--space-3); color: var(--ink-soft); }
+.question-form button.button {
+    margin-block-start: 0;
+    min-height: 3rem;
+    padding: 0 var(--space-5);
+    border-radius: var(--radius);
+    color: var(--on-accent);
+    font-weight: 600;
+}
+
+.answer-working { max-width: var(--measure); color: var(--ink-soft); font-style: normal; }
+.answer-working blockquote, .answer__question blockquote {
+    margin: 0 0 var(--space-3);
+    padding-inline-start: var(--space-3);
+    border-inline-start: 2px solid var(--rule-strong);
+    color: var(--ink-soft);
+    white-space: pre-line;
+    font-family: var(--font-text);
+}
+.answer h2, .answer-help h2, .answer-working h2 {
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink-soft);
+    margin-block: 0 var(--space-2);
+}
+.answer { border-block-start: 0; padding-block-start: 0; }
+.answer__understood { background: var(--surface); border-radius: var(--radius); padding: var(--space-3) var(--space-4); }
+.answer__result { border-inline-start: 3px solid var(--accent); padding-inline-start: var(--space-4); }
+.answer__result h2 { color: var(--accent); }
+.answer__result p { font-size: 1.1875rem; }
+/* Срок — янтарным, но не только цветом: подпись «Срок:» и рамка (раздел 7 задания) */
+.answer__frist {
+    border: 1px solid color-mix(in srgb, var(--deadline) 45%, transparent);
+    border-inline-start: 4px solid var(--deadline);
+    background: var(--deadline-soft);
+    border-radius: var(--radius);
+    padding: var(--space-3) var(--space-4);
+}
+.answer__frist strong {
+    font-size: 0.9375rem;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--deadline);
+}
+
+.answer__norms h2 { color: var(--ink); }
+.answer-norm__head { display: block; min-height: var(--tap); padding-block: 0.6rem 0.25rem; }
+.answer-norm__citation { color: var(--accent); }
+.answer-norm__head:hover .answer-norm__citation { text-decoration: underline; }
+.answer-norm__head:hover .answer-norm__title { text-decoration: none; color: var(--ink-soft); }
+.answer-norm__text { display: block; padding-block-end: var(--space-2); }
+.answer-norm__text > summary, .answer__more > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: var(--tap);
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+    list-style: none;
+}
+.answer-norm__text > summary::-webkit-details-marker, .answer__more > summary::-webkit-details-marker { display: none; }
+.answer-norm__text > div { font-family: var(--font-text); font-size: 0.9375rem; line-height: 1.55; }
+
+/* Значок «новая вкладка» (раздел 8 задания) */
+.new-tab {
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    margin-inline-start: 0.25em;
+    vertical-align: baseline;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.answer-help { border-block-start: 1px solid var(--rule); }
+.answer-disclaimer { background: var(--surface); border-radius: var(--radius); color: var(--ink-soft); }

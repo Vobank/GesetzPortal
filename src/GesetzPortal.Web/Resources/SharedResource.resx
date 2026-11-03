@@ -7,7 +7,7 @@
   <data name="SkipToContent" xml:space="preserve"><value>Zum Inhalt springen</value></data>
   <data name="NavLaws" xml:space="preserve"><value>Gesetze</value></data>
   <data name="SiteTagline" xml:space="preserve"><value>Bundesrecht im amtlichen Wortlaut</value></data>
-  <data name="LawsHeading" xml:space="preserve"><value>Gesetze und Verordnungen</value></data>
+  <data name="LawsHeading" xml:space="preserve"><value>Alle Gesetze</value></data>
   <data name="LawsIntro" xml:space="preserve"><value>Bundesrecht im amtlichen Wortlaut nach gesetze-im-internet.de.</value></data>
   <data name="AreaFilter" xml:space="preserve"><value>Rechtsgebiete</value></data>
   <data name="AllAreas" xml:space="preserve"><value>Alle Rechtsgebiete</value></data>
@@ -199,4 +199,10 @@
   <data name="SearchNoneTitle" xml:space="preserve"><value>Keine passenden Vorschriften gefunden</value></data>
   <data name="SearchNoneAdvice" xml:space="preserve"><value>Beschreiben Sie die Situation anders: was passiert ist, wer beteiligt ist und was Sie wissen möchten. Sie können in jeder Sprache schreiben.</value></data>
   <data name="SearchMaybeRelated" xml:space="preserve"><value>Möglicherweise verwandte Vorschriften</value></data>
+  <data name="UpToContents" xml:space="preserve"><value>{0} – Inhaltsübersicht</value></data>
+  <data name="TrailWhole" xml:space="preserve"><value>Ganzer Pfad</value></data>
+  <data name="ToTop" xml:space="preserve"><value>Nach oben</value></data>
+  <data name="Neighbours" xml:space="preserve"><value>Benachbarte Vorschriften</value></data>
+  <data name="NewTabHint" xml:space="preserve"><value>öffnet in neuem Tab</value></data>
+  <data name="AnswerNormText" xml:space="preserve"><value>Wortlaut</value></data>
 </root>
