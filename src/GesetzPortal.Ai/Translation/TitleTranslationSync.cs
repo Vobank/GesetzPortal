@@ -56,7 +56,7 @@ public sealed class TitleTranslationSync(GesetzPortalDbContext db, TitleTranslat
             {
                 if (!SupportedLanguages.TryGet(code, out var language) || code == "de") continue;
                 var glossary = options.UseGlossary ? await GlossaryAsync(code, ct) : null;
-                var translator = new TitleTranslator(model, options, budget, glossary);
+                var translator = new TitleTranslator(model, options, budget, glossary, _rules);
                 // Сравнение вариантов (ExportFile): переводить всё заново, в базу не писать
                 HashSet<string> existing = export ? [] : (await db.TitleTranslations.AsNoTracking().Where(t => t.LanguageCode == code)
                     .Select(t => new { t.LawSlug, t.SourceHash }).ToListAsync(ct))
@@ -87,6 +87,9 @@ public sealed class TitleTranslationSync(GesetzPortalDbContext db, TitleTranslat
 
     private readonly List<ExportedTranslation> _exported = [];
 
+    /// <summary>Правила перевода (translation-glossary.json).</summary>
+    private readonly TranslationGlossary _rules = TranslationGlossary.Load();
+
     /// <summary>Глоссарий для языка: немецкий термин → перевод (решение владельца 03.11.2026 — термины должны совпадать).</summary>
     private async Task<Dictionary<string, string>> GlossaryAsync(string code, CancellationToken ct) =>
         (await db.LegalTermTranslations.AsNoTracking()
@@ -98,7 +101,9 @@ public sealed class TitleTranslationSync(GesetzPortalDbContext db, TitleTranslat
     private async Task<Summary> PassAsync(string code, Language language, string kind, List<TitleSource> sources, HashSet<string> existing,
         TitleTranslator translator, TranslationBudget budget, CancellationToken ct)
     {
-        var needed = sources.Where(s => !existing.Contains(Key(s.LawSlug ?? "", TitleTranslations.Hash(s.Text)))).ToList();
+        // Новое правило глоссария — заголовки под ним переводятся заново, их переводы заменяются
+        var needed = sources.Where(s => !existing.Contains(Key(s.LawSlug ?? "", TitleTranslations.Hash(s.Text)))
+            || options.RetranslateGlossaryMatches && _rules.Covers(s)).ToList();
         logger.LogInformation("Перевод заголовков на {Lang} ({Kind}): нужно {Count} (уже есть {Existing})", code, kind, needed.Count,
             sources.Count - needed.Count);
 
@@ -118,7 +123,8 @@ public sealed class TitleTranslationSync(GesetzPortalDbContext db, TitleTranslat
                 saved += last.Translations.Count;
             }
             else
-                saved += await SaveAsync(code, last.Translations.Select(kv => (byId[kv.Key], kv.Value)), translator.ModelName, ct);
+                saved += await SaveAsync(code, last.Translations.Select(kv => (byId[kv.Key], kv.Value)), translator.ModelName, ct,
+                    overwrite: options.RetranslateGlossaryMatches);
             failed += last.Failed.Count;
             foreach (var r in last.Rejected ?? [])
                 logger.LogWarning("Перевод не прошёл проверку: {Reason} — {Count} раз; примеры: {Examples}", r.Reason, r.Count,
@@ -252,18 +258,30 @@ public sealed class TitleTranslationSync(GesetzPortalDbContext db, TitleTranslat
     private static bool IsRepealedMarker(string text) =>
         text.Trim('(', ')', ' ').Equals("weggefallen", StringComparison.OrdinalIgnoreCase);
 
-    private async Task<int> SaveAsync(string language, IEnumerable<(TitleSource Source, string Text)> translations, string model, CancellationToken ct)
+    private async Task<int> SaveAsync(string language, IEnumerable<(TitleSource Source, string Text)> translations, string model, CancellationToken ct,
+        bool overwrite = false)
     {
         var list = translations.ToList();
         if (list.Count == 0) return 0;
         var now = DateTimeOffset.UtcNow;
         var hashes = list.Select(t => TitleTranslations.Hash(t.Source.Text)).Distinct().ToList();
-        var existing = (await db.TitleTranslations.Where(t => t.LanguageCode == language && hashes.Contains(t.SourceHash))
-            .Select(t => new { t.LawSlug, t.SourceHash }).ToListAsync(ct)).Select(t => Key(t.LawSlug, t.SourceHash)).ToHashSet();
+        var rows = (await db.TitleTranslations.Where(t => t.LanguageCode == language && hashes.Contains(t.SourceHash)).ToListAsync(ct))
+            .GroupBy(t => Key(t.LawSlug, t.SourceHash)).ToDictionary(g => g.Key, g => g.First());
+        var existing = rows.Keys.ToHashSet();
         var added = 0;
         foreach (var (source, text) in list)
         {
             var hash = TitleTranslations.Hash(source.Text);
+            if (overwrite && rows.TryGetValue(Key(source.LawSlug ?? "", hash), out var row))
+            {
+                // Перевод заново по правилу глоссария — заменить
+                row.Text = text;
+                row.Model = model;
+                row.CreatedAt = now;
+                row.IsReviewed = false;
+                added++;
+                continue;
+            }
             if (!existing.Add(Key(source.LawSlug ?? "", hash))) continue;
             db.TitleTranslations.Add(new TitleTranslation
             {

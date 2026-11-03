@@ -57,6 +57,12 @@ public sealed class TitleTranslationOptions
     /// </summary>
     public string ExportFile { get; set; } = "";
 
+    /// <summary>
+    /// Перевести заново заголовки, к которым относится правило из <c>translation-glossary.json</c> (например, после нового
+    /// правила «Land = федеральная земля»), и заменить их переводы в базе.
+    /// </summary>
+    public bool RetranslateGlossaryMatches { get; set; }
+
     public int BatchSize { get; set; } = 100;
     public int Parallelism { get; set; } = 4;
 
@@ -103,7 +109,7 @@ public sealed class TranslationBudget(decimal maxUsd, decimal inputPerMTok, deci
 /// второй попыткой маленьким пакетом, снова не прошёл — без перевода (на сайте остаётся только немецкий).
 /// </summary>
 public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOptions options, TranslationBudget budget,
-    IReadOnlyDictionary<string, string>? glossary = null)
+    IReadOnlyDictionary<string, string>? glossary = null, TranslationGlossary? rules = null)
 {
     public string ModelName => model.Name;
 
@@ -175,9 +181,10 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
         user.Append("Target language: ").Append(target.EnglishName).Append('\n');
         if (batch[0].Statute is { } statute) user.Append("Statute: ").Append(OneLine(statute)).Append('\n');
         // Глоссарий (решение владельца 03.11.2026): переводы терминов, которые встречаются в заголовках пакета
-        var terms = GlossaryFor(batch);
+        var terms = GlossaryFor(batch).Select(t => $"{t.Key} = {t.Value}")
+            .Concat((rules ?? TranslationGlossary.Empty).HintsFor(batch, target.Code)).ToList();
         if (terms.Count > 0)
-            user.Append("Glossary: ").Append(string.Join("; ", terms.Select(t => $"{t.Key} = {t.Value}"))).Append('\n');
+            user.Append("Glossary: ").Append(string.Join("; ", terms)).Append('\n');
         for (var i = 0; i < batch.Count; i++)
             user.Append(i + 1).Append(". ").Append(batch[i].Context).Append(" | ").Append(OneLine(batch[i].Text)).Append('\n');
 

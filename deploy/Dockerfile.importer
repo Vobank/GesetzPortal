@@ -1,0 +1,13 @@
+# Импортёр: ежедневная сверка законов, векторы, перевод новых заголовков, паспорта норм (D31).
+#   docker build -f deploy/Dockerfile.importer -t gesetzportal-importer .
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY . .
+RUN dotnet publish src/GesetzPortal.Importer/GesetzPortal.Importer.csproj -c Release -o /app --no-self-contained
+
+FROM mcr.microsoft.com/dotnet/runtime:10.0
+WORKDIR /app
+COPY --from=build /app .
+ENV DOTNET_ENVIRONMENT=Production
+USER app
+ENTRYPOINT ["dotnet", "GesetzPortal.Importer.dll"]

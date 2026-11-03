@@ -185,6 +185,12 @@ sondern über einen Cloud-Anbieter mit Verarbeitung in der EU. Nur Angaben der A
 | Konto als Privatperson | „There is no difference in account type or functionality“ zwischen privat und geschäftlich; Steuernummer entscheidet B2B/B2C. [Account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-creating.html) | In der EU Kontotyp standardmäßig „Business“, wählbar „Individual Entrepreneur“, später nicht änderbar; rein privat: nicht gefunden. [VAT](https://docs.cloud.google.com/billing/docs/resources/vat-overview) |
 | Einrichtung | Einmaliges Formular „First Time Use (FTU)“ für Anthropic (Anwendungsfall, Website), Zahlungsmittel nötig; „pay-per-token access with no commitment“. [Model access](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html) | Modell in Model Garden freischalten (Rolle `consumerprocurement.entitlementManager`, Nutzungsbedingungen); Pay-as-you-go; Mindestumsatz: nicht gefunden. |
 
+**Variante „Genauer suchen“ (Vorschlag des Betreibers, 04.11.2026):** Das Sprachmodell wird **nicht automatisch**
+eingeschaltet. Unter den Suchergebnissen steht ein Knopf **„Genauer suchen“** mit dem Hinweis davor, dass die Frage dann
+von einer KI bearbeitet wird (Anthropic – je nach Ausgestaltung in der EU über AWS/Google oder in den USA). Erst nach
+diesem Klick wird die Frage an das Modell gesendet und die Suche mit den umgeschriebenen Begriffen wiederholt. Ohne
+Klick bleibt alles auf dem eigenen Server (Abschnitt 5.1). Noch nicht gebaut.
+
 Zum Vergleich der Kosten: Das Umschreiben einer Suchfrage mit Haiku braucht einige Hundert Token – größenordnungsmäßig
 0,0001 USD je Suche (Schätzung aus den Proben vom 01.11.2026).
 
@@ -214,6 +220,9 @@ Zum Vergleich der Kosten: Das Umschreiben einer Suchfrage mit Haiku braucht eini
 - A10. Umschreiben der Suche über Anthropic (Abschnitt 5.1, derzeit ausgeschaltet): Unter welchen Voraussetzungen dürfen
   wir es einschalten – jeder Suchtext ginge dann an Anthropic (Abschnitt 5.4)? Ändert sich die Bewertung, wenn wir Claude
   über AWS Bedrock oder Google Cloud mit Verarbeitung in der EU nutzen (Abschnitt 5.5)?
+- A16. **Variante „Genauer suchen“** (Abschnitt 5.5): Ist es zulässig, die Frage nur nach diesem ausdrücklichen Klick
+  mit dem Hinweis davor an das Modell zu übermitteln? Reicht das als Einwilligung bzw. Grundlage – für die Verarbeitung
+  in der EU und in den USA? Was muss im Hinweis stehen?
 - A11. Sind die drei Cookies ohne Einwilligung zulässig (§ 25 TDDDG)? Brauchen wir ein Cookie-Banner?
 - A12. Was muss in die Datenschutzerklärung für den kostenlosen Teil (Hosting, Protokolle, Übersetzung von Überschriften
   über Anthropic)?

@@ -7,7 +7,12 @@
 
   <ItemGroup>
     <!-- Claude через Anthropic API (Consultation:Provider = Anthropic) — только с согласия владельца -->
-    <PackageReference Include="Anthropic" Version="13.3.0" />
+    <PackageReference Include="Anthropic" Version="13.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Правила перевода заголовков (решение владельца 03.11.2026) -->
+    <EmbeddedResource Include="Translation\translation-glossary.json" />
   </ItemGroup>
 
   <PropertyGroup>

@@ -34,6 +34,8 @@ unserem Server). [Rechtsgrundlagen – Anwalt]
   wird **nicht in einer Datenbank** und **nicht in Protokollen** gespeichert.
 - Die Suche läuft **vollständig auf unserem Server**: Suche nach Wörtern und nach Bedeutung (ein Sprachmodell zur
   Umrechnung von Texten in Zahlen, bge-m3, läuft auf unserem Server). Die Frage wird **nicht an Dritte übermittelt**.
+- Schutz vor automatisierten Abrufen: höchstens 30 Suchen pro Minute je IP-Adresse; die IP-Adresse dient dabei nur
+  als Zähler im Arbeitsspeicher für die Dauer einer Minute und wird nicht gespeichert. [Rechtsgrundlage – Anwalt]
 - Beim Klick von den Ergebnissen auf eine Vorschrift übermittelt Ihr Browser nur die Adresse unserer Website, nicht die
   Ergebnisseite (Einstellung `Referrer-Policy: strict-origin`).
 - [Rechtsgrundlage – Anwalt]

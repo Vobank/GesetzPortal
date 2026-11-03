@@ -180,6 +180,9 @@ public sealed partial class LawSearch(
         if (rewritten is not null && string.Equals(rewritten, query, StringComparison.OrdinalIgnoreCase)) rewritten = null;
         var rewrittenRanking = rewritten is null ? null : await RankAsync(rewritten, sources, scope, ct);
         var ranking = rewrittenRanking is null ? main : Merge(main, rewrittenRanking);
+        // Опечатки (S14c): исправленный по словарю вопрос — ещё один список, исходный не заменяется
+        var corrected = searchOptions.UseTypoCorrection && HasCyrillic(query) ? (await TypoCorrectorAsync(ct)).Correct(query) : null;
+        if (corrected is not null) ranking = Merge(ranking, await RankAsync(corrected, sources, scope, ct));
         if (scope == SearchScope.AllLaws && searchOptions.LawImportanceWeight > 0)
             ranking = await WeighByLawImportanceAsync(ranking, ct);
 
@@ -193,7 +196,8 @@ public sealed partial class LawSearch(
         var dictionary = searchOptions.UseSynonyms ? await synonyms.GetAsync(db, ct) : [];
         var matches = searchOptions.UseSynonyms ? SynonymMatcher.Match(query, dictionary) : [];
         var rewriteMatches = searchOptions.UseSynonyms && rewritten is not null ? SynonymMatcher.Match(rewritten, dictionary) : [];
-        var dictionaryIds = matches.Concat(rewriteMatches).SelectMany(m => m.NormIds).Distinct().ToList();
+        var correctedMatches = searchOptions.UseSynonyms && corrected is not null ? SynonymMatcher.Match(corrected, dictionary) : [];
+        var dictionaryIds = matches.Concat(rewriteMatches).Concat(correctedMatches).SelectMany(m => m.NormIds).Distinct().ToList();
         var foundIds = top.Select(t => t.NormId).ToHashSet();
         var synonymIds = dictionaryIds.Where(id => !foundIds.Contains(id)).Take(searchOptions.MaxSynonymNorms).ToList();
         foreach (var id in synonymIds) top.Add((id, new Candidate { BySynonym = true }));
@@ -517,6 +521,34 @@ public sealed partial class LawSearch(
         var queryVector = new Vector(vector);
         var ids = coreOnly ? await NearestInCoreAsync(queryVector, ct) : await NearestInAllLawsAsync(queryVector, ct);
         return (ids, true, queryVector);
+    }
+
+    private static TypoCorrector? _typoCorrector;
+    private static DateTimeOffset _typoCorrectorBuilt;
+    private static readonly SemaphoreSlim TypoLock = new(1, 1);
+
+    /// <summary>
+    /// Словарь для опечаток (S14c): слова русских переводов заголовков и словаря синонимов; строится из базы один раз и
+    /// обновляется раз в 6 часов (после ежедневного импорта появляются новые переводы).
+    /// </summary>
+    private async Task<TypoCorrector> TypoCorrectorAsync(CancellationToken ct)
+    {
+        if (_typoCorrector is { } ready && DateTimeOffset.UtcNow - _typoCorrectorBuilt < TimeSpan.FromHours(6)) return ready;
+        await TypoLock.WaitAsync(ct);
+        try
+        {
+            if (_typoCorrector is { } again && DateTimeOffset.UtcNow - _typoCorrectorBuilt < TimeSpan.FromHours(6)) return again;
+            var texts = await db.TitleTranslations.AsNoTracking().Where(t => t.LanguageCode == TranslatedLanguage)
+                .Select(t => t.Text).ToListAsync(ct);
+            var dictionary = await synonyms.GetAsync(db, ct);
+            var aliases = dictionary.Where(e => e.LanguageCode is "ru" or "uk").Select(e => e.Alias).ToList();
+            var words = TypoCorrector.CountWords(texts.Concat(aliases.Select(a => a.TrimEnd('*'))));
+            var stems = aliases.Where(a => a.EndsWith('*')).Select(a => a.TrimEnd('*').Trim()).Where(a => !a.Contains(' '));
+            _typoCorrector = new TypoCorrector(words, stems);
+            _typoCorrectorBuilt = DateTimeOffset.UtcNow;
+            return _typoCorrector;
+        }
+        finally { TypoLock.Release(); }
     }
 
     private static bool HasCyrillic(string query) => query.Any(ch => ch is >= '\u0400' and <= '\u04FF');

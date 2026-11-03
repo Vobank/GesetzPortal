@@ -1,0 +1,28 @@
+# Сборка и обычные тесты при каждом push (D31). Проверки на базе и моделях (Category=SearchQuality и др.) здесь
+# пропускаются сами: им нужны PostgreSQL с законами и Ollama — они запускаются локально.
+name: build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore
+        run: dotnet restore GesetzPortal.slnx
+      - name: Build (без предупреждений)
+        run: dotnet build GesetzPortal.slnx --no-restore -c Release -warnaserror
+      - name: Test
+        run: dotnet test GesetzPortal.slnx --no-build -c Release --logger "console;verbosity=normal"
+      - name: Vulnerable packages
+        run: dotnet list GesetzPortal.slnx package --vulnerable --include-transitive

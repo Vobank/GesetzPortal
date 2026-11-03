@@ -51,6 +51,12 @@ public sealed class SearchOptions
     /// S14a: сначала способы без передачи данных). Только для вопросов кириллицей.
     /// </summary>
     public bool UseTranslatedTitles { get; set; } = true;
+
+    /// <summary>
+    /// Исправлять опечатки в вопросах кириллицей по словарю переводов и синонимов (S14c, без модели и без передачи
+    /// данных); исправленный вопрос ищется дополнительно.
+    /// </summary>
+    public bool UseTypoCorrection { get; set; } = true;
 }
 
 /// <summary>Как выделять нормы главных законов в выдаче.</summary>

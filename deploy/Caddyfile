@@ -1,0 +1,7 @@
+# Caddy: https-сертификат сам, сжатие, без журнала обращений (вопросы поиска и Referer в журнал не пишутся, D24).
+{$SITE_ADDRESS} {
+	encode zstd gzip
+	reverse_proxy web:8080
+	# Журнала обращений нет (директивы log нет). Если понадобится — только с фильтром:
+	# log { format filter { wrap console; fields { request>uri query { delete q } request>headers>Referer delete } } }
+}

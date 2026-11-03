@@ -163,6 +163,37 @@ public class TitleTranslatorTests(Xunit.Abstractions.ITestOutputHelper output)
         Assert.DoesNotContain("Erbschein", request);
     }
 
+    /// <summary>
+    /// Правила перевода (решение владельца 03.11.2026): «Leistungen» — только в социальном праве; «Land, Landes-» — везде,
+    /// но не «Landgericht» и «Landwirtschaft».
+    /// </summary>
+    [Theory]
+    [InlineData("Leistungen", "sgb-xii", "leistungen-sozialrecht", true)]
+    [InlineData("Leistungen", "bgb", "leistungen-sozialrecht", false)]
+    [InlineData("Art der Leistung", "SGB II", "leistungen-sozialrecht", true)]   // общий перевод: закон — в подсказке
+    [InlineData("Kostenerstattung auf Landesebene", "sgb-xii", "land", true)]
+    [InlineData("Zuständigkeit der Länder", "gg", "land", true)]
+    [InlineData("Landgericht", "zpo", "land", false)]
+    [InlineData("Landwirtschaftliche Betriebe", "estg", "land", false)]
+    public void Translation_rules_apply_by_word_and_law(string heading, string law, string ruleId, bool applies)
+    {
+        var rule = TranslationGlossary.Load().Rules.Single(r => r.Id == ruleId);
+        var source = law.Contains(' ') ? new TitleSource(heading, law) : new TitleSource(heading, "x", law, law.ToUpperInvariant());
+        Assert.Equal(applies, rule.AppliesTo(source));
+    }
+
+    [Fact]
+    public async Task Translation_rule_hint_is_sent_with_the_batch()
+    {
+        var model = new FakeModel();
+        var translator = new TitleTranslator(model, new TitleTranslationOptions { Parallelism = 1 }, new TranslationBudget(10m, 0.1m, 0.5m),
+            rules: TranslationGlossary.Load());
+        await translator.TranslateAsync([new("Kostenerstattung auf Landesebene", "x", "sgb-xii", "SGB XII"), new("Leistungen", "x", "sgb-xii", "SGB XII")], Ru, CancellationToken.None);
+        var request = Assert.Single(model.Requests);
+        Assert.Contains("Leistungen = пособия, выплаты", request);
+        Assert.Contains("федеральная земля", request);
+    }
+
     [Fact]
     public async Task Failed_check_is_retried_once_then_left_untranslated()
     {

@@ -39,6 +39,10 @@ builder.Services.AddSingleton<QuestionRateLimiter>();
 builder.Services.AddSingleton(new SearchQueryStore(new Microsoft.Extensions.Caching.Memory.MemoryCache(
     new Microsoft.Extensions.Caching.Memory.MemoryCacheOptions { SizeLimit = 20_000 })));
 builder.Services.AddSingleton<ErrorReportLimiter>();
+// Защита от ботов (D30): ограничение частоты поиска и «Сообщить об ошибке» по IP — только счётчик в памяти
+SecurityHeaders.AddRateLimits(builder.Services);
+// HSTS: год, без поддоменов и без preload — домен ещё не выбран (D30, решил сам)
+builder.Services.AddHsts(options => { options.MaxAge = TimeSpan.FromDays(365); options.IncludeSubDomains = false; });
 builder.Services.AddSingleton<SiteFacts>();
 
 // Видимые языки (L2): на запущенном сайте — только проверенные переводы интерфейса
@@ -53,12 +57,17 @@ builder.Services.AddLocalization(options => options.ResourcesPath = "Resources")
 
 var app = builder.Build();
 
+// За прокси-сервером (Caddy на том же сервере) — настоящий адрес посетителя и https
+SecurityHeaders.UseForwardedHeaders(app);
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+// Заголовки безопасности: CSP, nosniff, запрет встраивания и др. (D30)
+SecurityHeaders.Use(app);
+app.UseRateLimiter();
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
 
 // На сервере — только https. Локально сайт работает по http (профиль "http"), перенаправление не нужно.
@@ -154,7 +163,17 @@ app.MapPost("/{lang}/suchen", async (string lang, HttpContext context, SearchQue
 // «Сообщить об ошибке»: адрес страницы и текст человека
 ErrorReports.Map(app);
 
+// Проверка здоровья (D31): 200 — сайт и база работают, 503 — база недоступна. Для Docker и мониторинга; без подробностей.
+app.MapGet("/health", async (GesetzPortal.Infrastructure.Reading.SiteHealth health, HttpContext context) =>
+{
+    context.Response.Headers.CacheControl = "no-store";
+    return await health.DatabaseAvailableAsync(context.RequestAborted)
+        ? Results.Text("ok", "text/plain")
+        : Results.Text("database unavailable", "text/plain", statusCode: StatusCodes.Status503ServiceUnavailable);
+});
+
 app.MapRazorComponents<App>()
-    .AddInteractiveServerRenderMode();
+    // Свой frame-ancestors Blazor не добавляет: запрет встраивания уже в общей CSP (D30)
+    .AddInteractiveServerRenderMode(options => options.ContentSecurityFrameAncestorsPolicy = null);
 
 app.Run();

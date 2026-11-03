@@ -1,0 +1,78 @@
+# Рабочий режим на сервере (D31) — пока НЕ используется: сервера нет (Q3). План — docs/deploy-plan-2026-11.md.
+# Запуск из корня репозитория:
+#   cp deploy/production.env.example deploy/production.env   # заполнить пароль и ключ, доступ только владельцу (chmod 600)
+#   docker compose -f deploy/docker-compose.prod.yml --env-file deploy/production.env up -d --build
+# Журналы контейнеров — в журнал systemd (journald), хранится 7 дней (MaxRetentionSec=7day, D24).
+
+x-logging: &logging
+  driver: journald
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    shm_size: 256mb
+    logging: *logging
+    environment:
+      POSTGRES_DB: gesetzportal
+      POSTGRES_USER: gesetzportal
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD не задан}
+    # Без журнала запросов (вопросы поиска туда и так не попадают — запросы с параметрами)
+    command: ["postgres", "-c", "log_statement=none", "-c", "log_min_duration_statement=-1"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gesetzportal -d gesetzportal"]
+      interval: 10s
+      retries: 5
+
+  # Только модель векторов bge-m3 на процессоре (~0,1 с на вопрос); один раз: docker compose exec ollama ollama pull bge-m3
+  ollama:
+    image: ollama/ollama:0.40.13
+    restart: unless-stopped
+    logging: *logging
+    volumes:
+      - ollama:/root/.ollama
+
+  web:
+    build: { context: .., dockerfile: deploy/Dockerfile.web }
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      ConnectionStrings__Default: Host=db;Port=5432;Database=gesetzportal;Username=gesetzportal;Password=${DB_PASSWORD}
+      Embeddings__Endpoint: http://ollama:11434
+    # Наружу — только через Caddy (https); сам сайт слушает внутри сети Docker
+    expose: ["8080"]
+
+  importer:
+    build: { context: .., dockerfile: deploy/Dockerfile.importer }
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      ConnectionStrings__Default: Host=db;Port=5432;Database=gesetzportal;Username=gesetzportal;Password=${DB_PASSWORD}
+      Embeddings__Endpoint: http://ollama:11434
+      # Ключ отдельного workspace сервера с месячным лимитом $5 (решение владельца 03.11.2026)
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      Import__Mode: All
+      Import__RunOnStartup: "false"
+
+  caddy:
+    image: caddy:2.10
+    restart: unless-stopped
+    logging: *logging
+    depends_on: [web]
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+
+volumes:
+  pgdata:
+  ollama:
+  caddy_data:
