@@ -1,0 +1,31 @@
+# GesetzPortal – Fragen an die Steuerberatung
+
+Stand: 3. November 2026. Erstellt von Claude Code (KI-Assistent des Betreibers). **Nur Tatsachen und Fragen, keine
+steuerlichen Bewertungen.** Aktuell: **für später** – relevant, sobald die kostenpflichtige Auskunft startet.
+
+## Sachverhalt
+
+- Betreiber: Privatperson mit Wohnsitz in Deutschland; bisher keine gewerbliche Tätigkeit für diese Website.
+- Website mit Bundesrecht: Lesen und Suche **kostenlos**. Geplant: **kostenpflichtige „Auskunft“** – eine automatisch
+  (mit einem KI-Sprachmodell) erstellte Antwort auf eine Rechtsfrage, verkauft in **Paketen** (z. B. mehrere Antworten);
+  Preise noch offen. Bezahlung: Stripe (eigener Verkauf) oder ein Merchant of Record (z. B. Paddle) – noch offen.
+- Kunden: **Verbraucher** in Deutschland, in anderen EU-Staaten und außerhalb der EU (Oberfläche in mehreren Sprachen).
+- Kosten: Server (Hosting in der EU), KI-Schnittstelle (Anthropic, Vertragspartner für den EWR: Anthropic Ireland,
+  Limited), Domain, später ggf. Rechtsberatung.
+- Einnahmen am Anfang voraussichtlich gering; genaue Erwartungen: `docs/monetization-2026-11.md`.
+
+## Fragen
+
+1. **Gewerbe:** Muss für den Verkauf der Auskunftspakete ein Gewerbe angemeldet werden (oder freiberuflich / sonstige
+   Tätigkeit)? Ab wann – schon bei kleinen Einnahmen?
+2. **Kleinunternehmerregelung (§ 19 UStG):** Kommt sie in Frage, und was bedeutet sie für Verkäufe an Verbraucher in
+   anderen EU-Staaten?
+3. **Umsatzsteuer auf elektronische Dienstleistungen an Verbraucher in anderen EU-Staaten:** Ist die Auskunft eine
+   elektronisch erbrachte Dienstleistung? Ab wann gilt die Steuer des Landes des Kunden, und brauchen wir das
+   **OSS-Verfahren** (One-Stop-Shop)? Wie ist der Wohnsitz des Kunden nachzuweisen?
+4. **Kunden außerhalb der EU** (z. B. Ukraine, Türkei, Schweiz, UK): Was ist umsatzsteuerlich zu beachten?
+5. **Merchant of Record oder eigener Verkauf über Stripe:** Wie unterscheiden sich Umsatzsteuer, Rechnungen und
+   Buchhaltung? Was wäre für den Anfang einfacher?
+6. **Einkommensteuer:** Einnahmen-Überschuss-Rechnung? Welche Kosten sind absetzbar (Server, KI-Schnittstelle in USD aus
+   Irland – Reverse-Charge?, Domain, Rechtsberatung)?
+7. **Rechnungen:** Was müssen Rechnungen oder Belege für Verbraucher enthalten, auch in anderen Sprachen?

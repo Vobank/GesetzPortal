@@ -1,8 +1,12 @@
 # GesetzPortal – Sachstand und Fragen für die rechtliche Prüfung
 
-Stand: 3. November 2026. Erstellt von Claude Code (KI-Assistent des Betreibers) auf Grundlage des Quellcodes und der
-Projektdokumentation. **Dieses Dokument enthält nur Tatsachen über die Website und Fragen – keine rechtlichen
-Bewertungen.** Arbeitstitel der Website: „GesetzPortal“ (Name und Domain noch offen).
+Stand: 3. November 2026 (abends ergänzt). Erstellt von Claude Code (KI-Assistent des Betreibers) auf Grundlage des
+Quellcodes und der Projektdokumentation. **Dieses Dokument enthält nur Tatsachen über die Website und Fragen – keine
+rechtlichen Bewertungen.** Arbeitstitel der Website: „GesetzPortal“ (Name und Domain noch offen).
+
+> **Bitte an Sie:** Die Fragen in Abschnitt 6 sind in zwei Stufen geteilt. **Bitte prüfen Sie zuerst Stufe A** – sie
+> wird für den Start des kostenlosen Teils gebraucht (Gesetze lesen, Suche, Glossar). **Stufe B** betrifft die
+> kostenpflichtige Auskunft; sie ist ausgeschaltet und kann warten.
 
 ## 1. Stand des Projekts
 
@@ -46,8 +50,10 @@ festgelegt“**. Konto, Bezahlung und Anmeldung gibt es noch nicht.
    Begründung, Vorschriften (zum Nachlesen, Links öffnen sich in neuem Tab), „Wo Sie Hilfe bekommen“, KI-Hinweis.
 7. Begrenzung: höchstens 5 Fragen je IP-Adresse in 10 Minuten.
 8. **Modell:** in der Entwicklung ein lokales offenes Modell (gemma, auf dem Rechner des Betreibers). Für den Betrieb
-   vorläufig vorgesehen: **Claude Opus 5.5 der Anthropic PBC (USA) über die Anthropic-API** – endgültige Entscheidung
-   offen. Für das Umschreiben der Suchanfrage (siehe 5.2) ist im Betrieb **Claude Haiku (Anthropic, USA)** vorgesehen.
+   vorläufig vorgesehen: **Claude Opus 5.5 über die Anthropic-API** – endgültige Entscheidung offen. Vertragspartner
+   für Kunden im EWR laut Commercial Terms: Anthropic Ireland, Limited (Abschnitt 5.4). Das Umschreiben der Suchanfrage
+   über Anthropic ist **im Betrieb ausgeschaltet**, bis Sie die Fragen zur Übermittlung in die USA beantwortet haben
+   (Abschnitt 5.1).
 9. Ziel des Betreibers für die Qualität: Niveau einer Juristin / eines Juristen in Deutschland. Die Positionierung
    ist bisher „Rechtsinformation, keine Rechtsberatung“.
 
@@ -76,14 +82,23 @@ Vorschrift `../design/2026-11-03-reading/8-ru-573-desktop.png`. Neue Fotos diese
 Stand des Quellcodes. Hosting und Server-Protokolle des künftigen Anbieters sind noch nicht festgelegt.
 
 ### 5.1 Suche (kostenlos)
-- Die Frage wird per **GET in der Adresse** übertragen (`/ru/suche?q=…`). Sie steht damit im Browserverlauf des Nutzers
-  und kann in Zugriffsprotokollen des Webservers oder Hosters stehen (noch nicht festgelegt). Die Anwendung selbst
-  schreibt den Suchtext nicht in ihr Protokoll.
+- Die Frage wird per **GET in der Adresse** übertragen (`/ru/suche?q=…`). Sie steht damit im Browserverlauf des Nutzers.
+- **Protokolle (Stand 03.11.2026, geprüft):** Die Anwendung schreibt weder Adressen der Aufrufe noch den Suchtext in ihr
+  Protokoll (Protokollstufe für Anfragen: nur Warnungen). Geprüft im Produktivmodus auf dem Rechner des Betreibers: Suche
+  mit einem Kennwort in der Adresse und im Referer – das Kennwort stand danach in keinem Protokoll der Anwendung.
+- **Referer:** Jede Seite sendet `Referrer-Policy: strict-origin`. Beim Klick von den Suchergebnissen auf eine Vorschrift
+  übermittelt der Browser dadurch nur die Adresse der Website, nicht die Suchfrage – auch nicht an den eigenen Server.
+- **Server-Protokolle des künftigen Hosters/Webservers** (noch kein Server): geplant ist ein Webserver ohne
+  Zugriffsprotokoll oder mit einem Filter, der den Parameter `q` und den Referer entfernt; Datenbank ohne
+  Anfrageprotokoll. Nach der Einrichtung soll dieselbe Prüfung mit einem Kennwort wiederholt werden.
 - Für die Suche nach Bedeutung wird die Frage auf dem **eigenen Server** in Zahlen umgerechnet (Modell bge-m3, lokal) –
   ohne Übermittlung an Dritte.
-- **Umschreiben der Frage** in deutsche Rechtsbegriffe durch ein Sprachmodell: in der Entwicklung lokal; im Betrieb
-  vorgesehen **Anthropic (USA)** – dann geht **jeder Suchtext** an Anthropic. Die Anwendung hält die letzten bis zu
-  2 000 Fragen mit Umschreibung im Arbeitsspeicher (bis zum Neustart), nicht in der Datenbank.
+- **Umschreiben der Frage** in deutsche Rechtsbegriffe durch ein Sprachmodell: in der Entwicklung lokal (gemma, auf dem
+  Rechner des Betreibers). **Im Betrieb ausgeschaltet** (Einstellung `QueryRewrite:Provider = Off`): Über Anthropic
+  (USA) würde **jeder Suchtext** dorthin gehen – das soll erst nach Ihrer Antwort eingeschaltet werden. Ohne Umschreiben
+  sucht die Website nur mit der Frage selbst (bei frei formulierten Fragen etwas schlechter). Beim Umschreiben hält die
+  Anwendung die letzten bis zu 2 000 Fragen mit Umschreibung im Arbeitsspeicher (bis zum Neustart), nicht in der
+  Datenbank.
 
 ### 5.2 Auskunft (geplant kostenpflichtig)
 - Die Frage wird per **POST** übertragen (nicht in der Adresse, nicht im Browserverlauf).
@@ -96,8 +111,11 @@ Stand des Quellcodes. Hosting und Server-Protokolle des künftigen Anbieters sin
   der Antwort**; bei einer erfundenen Vorschrift zusätzlich diese Vorschrift und das Modell.
 - **IP-Adresse**: für die Begrenzung (5 Fragen / 10 Minuten) im Arbeitsspeicher, höchstens 10 Minuten.
 - **Zähler der Absagen**: Abkürzung des Gesetzes und Datum (welche Gesetze Nutzer brauchen) – ohne Frage, ohne IP.
-- Welche Aufbewahrung, Nutzung zum Training und Auftragsverarbeitung bei Anthropic gelten, ist **noch nicht geprüft**
-  (kein Vertrag geschlossen; API-Schlüssel noch nicht im Einsatz).
+- **Anthropic-API ist bereits im Einsatz** (Organisationskonto des Betreibers in der Anthropic Console, seit
+  03.11.2026), und zwar nur für: (a) die Übersetzung von **Überschriften der Gesetze** (nur Gesetzestexte, keine
+  personenbezogenen Daten) und (b) **Tests der Auskunft durch den Betreiber mit Testfragen** – ohne echte Nutzer.
+  Nutzerfragen gehen derzeit nicht an Anthropic. Was Anthropic zu Training, Aufbewahrung, DPA usw. veröffentlicht:
+  Abschnitt 5.4.
 
 ### 5.3 Cookies, Speicher, Dritte
 | Cookie | Zweck | Gesetzt wann | Dauer |
@@ -109,52 +127,104 @@ Stand des Quellcodes. Hosting und Server-Protokolle des künftigen Anbieters sin
 - Die Sprache wird beim ersten Besuch aus der Browsereinstellung (Accept-Language) gewählt; nichts wird gespeichert.
 - **Keine Analyse- oder Werbe-Tracker**, keine Einbindung von Google Fonts (Schriften liegen auf dem eigenen Server),
   keine externen Skripte außer dem eigenen.
-- **Übersetzung von Überschriften** (Gesetzestexte, keine personenbezogenen Daten) über die Anthropic-API (USA), einmalig
-  und beim täglichen Import für neue Überschriften.
+- **Übersetzung von Überschriften** (Überschriften der Vorschriften, Namen der Gesetze und der Gliederungsabschnitte;
+  keine personenbezogenen Daten) über die Anthropic-API: am 03.11.2026 einmalig für alle Gesetze, danach beim täglichen
+  Import für neue und geänderte Überschriften (Kostengrenze 1 USD je Lauf). Auf der Website als „automatische
+  Übersetzung“ gekennzeichnet.
+
+### 5.4 Anthropic: Angaben aus offiziellen Dokumenten (abgerufen am 03.11.2026)
+
+Von Claude Code zusammengestellt; nur Zitate mit Quelle, ohne Bewertung. Bitte prüfen Sie die Quellen selbst – die
+Seiten können sich ändern.
+
+| Thema | Angabe von Anthropic | Quelle |
+|---|---|---|
+| Training mit API-Daten | „By default, we will not use your inputs or outputs from our commercial products“ (u. a. Anthropic API). Ausnahme: ausdrückliches Feedback (z. B. Daumen hoch/runter) – „then we may use your chats and coding sessions to train our models“, Feedback wird „up to 5 years“ gespeichert. | [privacy.claude.com – Is my data used for model training?](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training) (Stand 18.08.2026) |
+| Training (Vertrag) | „Anthropic may not train models on Customer Content from Services.“ (Commercial Terms, Abschnitt B) | [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) (gültig ab 17.06.2025) |
+| Development Partner Program | Freiwillige Teilnahme (Opt-in); betrifft „only your Claude Code input and output tokens from the first-party Claude API“, Speicherung „up to two years“. Ob das Konto des Betreibers teilnimmt, ist nicht bekannt – in der Console zu prüfen. | [support.claude.com – Development Partner Program](https://support.claude.com/en/articles/11174108-about-the-development-partner-program) (ohne Datum) |
+| Aufbewahrung | „we automatically delete inputs and outputs on our backend within 30 days of receipt or generation“ – außer bei anderer Vereinbarung (z. B. ZDR) oder zur Durchsetzung der Nutzungsrichtlinie: bei Markierung durch automatische Systeme Ein-/Ausgaben „up to 2 years“, „trust and safety classification scores for up to 7 years“. | [privacy.claude.com – How long do you store my organization's data?](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) (Stand 01.07.2026) |
+| Auftragsverarbeitung (DPA) | Der DPA „is incorporated into and forms part of the Anthropic Commercial Terms of Service“; „When you accept Anthropic's Commercial Terms of Service, you also accept our DPA.“ | [Data Processing Addendum](https://www.anthropic.com/legal/data-processing-addendum) (gültig ab 24.02.2025); [privacy.claude.com – DPA](https://privacy.claude.com/en/articles/7996862-how-do-i-view-and-sign-your-data-processing-addendum-dpa) (16.03.2026) |
+| Standardvertragsklauseln | Die SCC (Modul 2 und/oder 3, Durchführungsbeschluss (EU) 2021/914) „are hereby incorporated by reference and will be deemed to have been executed by the parties“; anwendbares Recht und Gerichtsstand der SCC: Irland. Unterauftragsverarbeiter: anthropic.com/subprocessors. | [Data Processing Addendum](https://www.anthropic.com/legal/data-processing-addendum) |
+| EU-US Data Privacy Framework | **Nicht gefunden.** DPA, Datenschutzerklärung (nennt Angemessenheitsbeschlüsse und SCC) und Hilfeartikel erwähnen das DPF nicht. Die Liste auf dataprivacyframework.gov konnte nicht automatisch gelesen werden – **bitte manuell prüfen**. | [Privacy Policy](https://www.anthropic.com/legal/privacy) (gültig ab 10.09.2026); [DPF-Liste](https://www.dataprivacyframework.gov/list) |
+| Verarbeitung in der EU (direkte API) | „Inference geo: Only "us" and "global" are available. Workspace geo: Only "us" is currently available.“ („global“ = „may run in any available geography“; Workspace geo = Speicherung „at rest“.) | [Data residency](https://platform.claude.com/docs/en/manage-claude/data-residency) (ohne Datum) |
+| Verarbeitung in der EU (Cloud) | Über Amazon Bedrock (EU-Inference-Profile, z. B. eu-central-1 Frankfurt) und Google Cloud (Endpoint „eu“: „Requests go to any region in … the European Union“) möglich, jeweils ca. +10 % Preis; dort ist laut Anthropic der Cloud-Anbieter „the data processor“. | [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention); [Claude in Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock); [Google Cloud](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed) |
+| Keine Speicherung (ZDR) | „Under a ZDR arrangement, Anthropic does not store customer prompts or responses at rest after the API response is returned. To request ZDR … contact the Anthropic sales team.“ Einzelne Freischaltung je Organisation; einige Funktionen ausgenommen; „Even with ZDR … if a chat or session is flagged, Anthropic may retain inputs and outputs for up to 2 years.“ | [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) (ohne Datum) |
+| Vertragspartner | „"Anthropic" means Anthropic Ireland, Limited if Customer resides in the European Economic Area … Switzerland or UK, and Anthropic, PBC if Customer resides anywhere else.“ Recht und Gerichte: Irland. | [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) |
+| Workspaces, Ausgabenlimit | API-Schlüssel können auf einen Workspace beschränkt werden; „Spend limits: Cap monthly spending for a workspace“. Für den Server ist ein eigener Workspace mit Monatslimit geplant. | [Workspaces](https://platform.claude.com/docs/en/manage-claude/workspaces) (ohne Datum) |
 
 ## 6. Fragen an Sie
 
-**Rechtsdienstleistungsgesetz (RDG)**
-1. Ist die automatisch erstellte „Auskunft“ (Abschnitt 3) eine Rechtsdienstleistung nach § 2 RDG – kostenlos und
-   kostenpflichtig? Wenn ja: unter welchen Voraussetzungen ist das Angebot zulässig, und was müsste sich ändern?
-2. Dürfen wir für diese Auskünfte Geld nehmen (Pakete)? Ändert ein Preis die Bewertung?
-3. Ändert das Qualitätsziel „Niveau einer Juristin / eines Juristen“ etwas an der Bewertung – auch wenn es nur intern ist?
-4. Sind die Bestandteile „So habe ich Ihre Frage verstanden“, „Ergebnis“, „Frist“ und „Wo Sie Hilfe bekommen“ unbedenklich?
+### Stufe A – für den Start des kostenlosen Teils (Gesetze lesen, Suche, Glossar) – bitte zuerst
 
-**Formulierungen und Werbung**
-5. Reichen die Hinweise in Abschnitt 4? Welche Formulierungen sollten geändert oder ergänzt werden – auch für die
-   russische und weitere Sprachfassungen?
-6. Was dürfen wir in Werbung und auf der Startseite sagen (z. B. „Jeden Verweis prüft ein Programm“, „auf Ihrer Sprache“,
-   „Gesetze verständlich“) – UWG, irreführende Werbung?
-7. Dürfen die Hilfestellen (Mieterverein, VdK, Caritas usw.) ohne deren Zustimmung namentlich genannt werden?
+**Inhalte und Name**
+- A1. Dürfen die Texte von gesetze-im-internet.de so übernommen und angezeigt werden (amtliche Werke, § 5 UrhG)?
+- A2. **Name der Website:** Bitte prüfen Sie „GesetzPortal“ (oder einen anderen Namen, den wir Ihnen nennen) als
+  Marke – Kollision mit eingetragenen Marken oder Unternehmenskennzeichen, Domain.
+- A3. Glossar und automatisch übersetzte Überschriften (in Zukunft auch Themenseiten): Prüfen Sie bitte Stichproben
+  oder sagen Sie, wer prüfen sollte.
 
-**Datenschutz (DSGVO, TDDDG)**
-8. Übermittlung der Fragen (mit möglichen Gesundheits-, Aufenthalts- und Strafdaten) an Anthropic in den USA: Was ist
-   nötig (Rechtsgrundlage, Einwilligung, Auftragsverarbeitungsvertrag, Data Privacy Framework / Standardvertragsklauseln,
-   Datenschutz-Folgenabschätzung)? Müssen wir Nutzer vor dem Absenden warnen, keine persönlichen Daten zu schreiben?
-9. Suchtext in der Adresse (GET) und Umschreiben der Suche über Anthropic: zulässig, oder sollten wir das ändern?
-10. Sind die drei Cookies ohne Einwilligung zulässig (TDDDG § 25)? Brauchen wir ein Cookie-Banner?
-11. Was muss in die Datenschutzerklärung (Hosting, Protokolle, Anthropic, Zahlungsanbieter)?
-12. Speicherdauer der IP-Adresse (10 Minuten im Arbeitsspeicher) und der Zugriffsprotokolle des Hosters – was ist angemessen?
+**Hinweise, Werbung, Impressum**
+- A4. Reichen die Hinweise in Abschnitt 4 für den kostenlosen Teil? Welche Formulierungen sollten geändert oder ergänzt
+  werden – auch in der russischen Fassung?
+- A5. Was dürfen wir auf der Startseite und in Werbung sagen (z. B. „Jeden Verweis prüft ein Programm“, „in Ihrer
+  Sprache“, „Gesetze verständlich“) – UWG, irreführende Werbung?
+- A6. Dürfen die Hilfestellen (Mieterverein, VdK, Caritas usw.) ohne deren Zustimmung namentlich genannt werden?
+- A7. Impressum nach § 5 DDG: Was genau muss der Betreiber (Privatperson) angeben?
+- A8. Brauchen wir für den kostenlosen Teil Nutzungsbedingungen (Haftung für Fehler in Suche, Übersetzungen, Glossar)?
+
+**Datenschutz (DSGVO, TDDDG) für den kostenlosen Teil**
+- A9. Suchtext in der Adresse (GET), Protokolle und Referer wie in Abschnitt 5.1 beschrieben: ausreichend, oder sollten
+  wir etwas ändern?
+- A10. Umschreiben der Suche über Anthropic (Abschnitt 5.1, derzeit ausgeschaltet): Unter welchen Voraussetzungen dürfen
+  wir es einschalten – jeder Suchtext ginge dann an Anthropic (Abschnitt 5.4)?
+- A11. Sind die drei Cookies ohne Einwilligung zulässig (§ 25 TDDDG)? Brauchen wir ein Cookie-Banner?
+- A12. Was muss in die Datenschutzerklärung für den kostenlosen Teil (Hosting, Protokolle, Übersetzung von Überschriften
+  über Anthropic)?
+- A13. Speicherdauer der Zugriffsprotokolle des Hosters – was ist angemessen?
 
 **KI-Verordnung (EU AI Act)**
-13. Welche Pflichten haben wir als Betreiber/Anbieter dieses Systems (Transparenz, Kennzeichnung KI-generierter Inhalte,
-    Art. 50)? Reicht der Hinweis unter jeder Auskunft? Sind maschinell übersetzte Überschriften zu kennzeichnen?
+- A14. Sind maschinell übersetzte Überschriften zu kennzeichnen, und reicht die Kennzeichnung „automatische Übersetzung“?
 
-**Impressum, Bedingungen, Bezahlung**
-14. Impressum nach § 5 DDG: Was genau muss der Betreiber (Privatperson) angeben?
-15. Nutzungsbedingungen (AGB): Haftung für fehlerhafte Auskünfte, Ausschlüsse, anwendbares Recht für Nutzer im Ausland.
-16. Widerrufsrecht bei digitalen Leistungen (Pakete), Preisangaben (PAngV), Gestaltung des Bestellknopfs (§ 312j BGB).
-17. **Ehrliche Absage:** Soll eine Auskunft vom Paket abgezogen werden, wenn die Website ehrlich sagt „keine Grundlage
-    in den Gesetzen“ oder „Antwort nicht zuverlässig“ (erfundene Vorschrift)? Was ist zulässig und fair?
-18. Gibt es Pflichten, weil sich das Angebot an Menschen in anderen Ländern und in anderen Sprachen richtet?
+**Ausland**
+- A15. Gibt es Pflichten, weil sich die Website an Menschen in anderen Ländern und in anderen Sprachen richtet?
 
-**Inhalte**
-19. Dürfen die Texte von gesetze-im-internet.de so übernommen und angezeigt werden (amtliche Werke, § 5 UrhG)?
-20. Glossar, Themenseiten und übersetzte Überschriften: Prüfen Sie bitte Stichproben oder sagen Sie, wer prüfen sollte.
+### Stufe B – für die kostenpflichtige Auskunft (ausgeschaltet; kann warten)
+
+**Rechtsdienstleistungsgesetz (RDG)**
+- B1. Ist die automatisch erstellte „Auskunft“ (Abschnitt 3) eine Rechtsdienstleistung nach § 2 RDG – kostenlos und
+  kostenpflichtig? Wenn ja: unter welchen Voraussetzungen ist das Angebot zulässig, und was müsste sich ändern?
+- B2. Dürfen wir für diese Auskünfte Geld nehmen (Pakete)? Ändert ein Preis die Bewertung?
+- B3. Ändert das Qualitätsziel „Niveau einer Juristin / eines Juristen“ etwas an der Bewertung – auch wenn es nur intern ist?
+- B4. Sind die Bestandteile „So habe ich Ihre Frage verstanden“, „Ergebnis“, „Frist“ und „Wo Sie Hilfe bekommen“ unbedenklich?
+
+**Datenschutz**
+- B5. Übermittlung der Fragen (mit möglichen Gesundheits-, Aufenthalts- und Strafdaten) an Anthropic: Was ist nötig
+  (Rechtsgrundlage, Einwilligung, Auftragsverarbeitung – DPA und SCC laut Abschnitt 5.4, Datenschutz-Folgenabschätzung)?
+  Reichen die Angaben in Abschnitt 5.4, oder brauchen wir EU-Verarbeitung (Cloud-Anbieter) oder ZDR? Müssen wir Nutzer
+  vor dem Absenden warnen, keine persönlichen Daten zu schreiben?
+- B6. Speicherdauer der IP-Adresse für die Begrenzung (10 Minuten im Arbeitsspeicher) – angemessen?
+- B7. Was muss zusätzlich in die Datenschutzerklärung (Auskunft, Anthropic, Zahlungsanbieter)?
+
+**KI-Verordnung**
+- B8. Welche Pflichten haben wir als Betreiber/Anbieter dieses Systems (Transparenz, Kennzeichnung KI-generierter
+  Inhalte, Art. 50)? Reicht der Hinweis unter jeder Auskunft?
+
+**Barrierefreiheit**
+- B9. Gilt das Barrierefreiheitsstärkungsgesetz (BFSG) für die kostenpflichtige Auskunft (Dienstleistung im
+  elektronischen Geschäftsverkehr)? Gilt die Ausnahme für Kleinstunternehmen, und was müssten wir sonst erfüllen?
+
+**Bedingungen und Bezahlung**
+- B10. Nutzungsbedingungen (AGB): Haftung für fehlerhafte Auskünfte, Ausschlüsse, anwendbares Recht für Nutzer im Ausland.
+- B11. Widerrufsrecht bei digitalen Leistungen (Pakete), Preisangaben (PAngV), Gestaltung des Bestellknopfs (§ 312j BGB).
+- B12. **Ehrliche Absage:** Soll eine Auskunft vom Paket abgezogen werden, wenn die Website ehrlich sagt „keine Grundlage
+  in den Gesetzen“ oder „Antwort nicht zuverlässig“ (erfundene Vorschrift)? Was ist zulässig und fair?
+
+Steuerliche Fragen (Gewerbe, Umsatzsteuer/OSS, Kleinunternehmer) gehen an eine Steuerberaterin / einen Steuerberater:
+`Fragen-Steuerberater.md`.
 
 ## 7. Anlagen
 - `README-ru.md` – Kurzfassung für den Betreiber (Russisch).
+- `Fragen-Steuerberater.md` – Fragen an die Steuerberatung (für später, wenn die Auskunft kostenpflichtig wird).
 - Bildschirmfotos: `docs/design/` (siehe Abschnitt 4).
 - Projektentscheidungen: `docs/decisions.md` (insbesondere D10, D11, D13, C2, C10, C11, T1), Kosten- und Preisvarianten:
   `docs/monetization-2026-11.md`.
