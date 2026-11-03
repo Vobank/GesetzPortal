@@ -51,6 +51,12 @@ public sealed class ImportOptions
     /// </summary>
     public bool TitleIndexOnly { get; set; }
 
+    /// <summary>
+    /// Только распознать нераспознанные ссылки между нормами (после изменения правил, D34), законы не загружать:
+    /// dotnet run --project src\GesetzPortal.Importer -- --Import:ResolveOnly=true --Import:ExitAfterRun=true
+    /// </summary>
+    public bool ResolveOnly { get; set; }
+
     /// <summary>Время ежедневного обновления по Берлину.</summary>
     public TimeSpan DailyAt { get; set; } = new(4, 0, 0);
 

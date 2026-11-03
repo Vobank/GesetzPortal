@@ -15,7 +15,9 @@ namespace GesetzPortal.Infrastructure.Import;
 ///   она никогда не «проваливается» в тот же закон;</item>
 /// <item>"Artikel N" ищется только среди статей, "§ N" — только среди параграфов;</item>
 /// <item>книга SGB без слова "Sozialgesetzbuch" ("§ 47 des Dritten Buches") понятна только
-///   внутри SGB: из SGB II это SGB III; из других законов такая ссылка не связывается.</item>
+///   внутри SGB: из SGB II это SGB III; из других законов такая ссылка не связывается;</item>
+/// <item>"Artikel N" без закона в законе, где нет ни одной статьи (только §), — ссылка на другой акт (почти всегда
+///   регламент или директиву ЕС, названные дальше в цепочке «in Verbindung mit …»): помечается внешней (D34).</item>
 /// </list>
 /// Запускается после импорта каждого закона и в конце всего прогона.
 /// </summary>
@@ -33,6 +35,7 @@ public sealed partial class ReferenceResolver(GesetzPortalDbContext db, ILogger<
         var normsByLaw = new Dictionary<int, LawNorms>();
         var resolved = 0;
         var rangeMembers = 0;
+        var external = 0;
         long lastId = 0;
 
         while (true)
@@ -64,6 +67,7 @@ public sealed partial class ReferenceResolver(GesetzPortalDbContext db, ILogger<
             var targets = new Dictionary<int, List<long>>(); // NormId → ссылки на неё
             var members = new List<CrossReference>();        // нормы внутри диапазонов
             var trimmed = new List<(long Id, string RawText, string Name)>(); // «Gesetz über …»: лишние слова после названия
+            var foreign = new List<long>();                                   // «Artikel N» из закона без статей (D34)
             foreach (var r in batch)
             {
                 int targetLawId;
@@ -73,7 +77,11 @@ public sealed partial class ReferenceResolver(GesetzPortalDbContext db, ILogger<
                 if (r.TargetLawAbbreviation is { } abbreviation)
                 {
                     if (!byAbbreviation.TryGetValue(ReferenceExtractor.NormalizeAbbreviation(abbreviation), out targetLawId))
+                    {
+                        // Акт ЕС или международный договор по сокращению (DSGVO, CRR, AEUV …) — внешняя ссылка (D34)
+                        if (IsForeignAbbreviation(abbreviation)) foreign.Add(r.Id);
                         continue; // закона нет в базе (или это не закон) — оставляем на потом
+                    }
                 }
                 else if (r.TargetLawName is { } name)
                 {
@@ -106,6 +114,11 @@ public sealed partial class ReferenceResolver(GesetzPortalDbContext db, ILogger<
                 }
 
                 var kind = r.TargetKind == NormKind.Article ? NormKind.Article : NormKind.Section;
+                if (IsForeignArticle(kind, r.TargetLawAbbreviation is null && r.TargetLawName is null, norms.InOrder(NormKind.Article).Any()))
+                {
+                    foreign.Add(r.Id);
+                    continue;
+                }
                 if (!norms.ByNumber.TryGetValue((kind, r.TargetNormNumber), out var target)) continue;
 
                 if (!targets.TryGetValue(target.Id, out var list)) targets[target.Id] = list = [];
@@ -154,6 +167,10 @@ public sealed partial class ReferenceResolver(GesetzPortalDbContext db, ILogger<
                     .ExecuteUpdateAsync(s => s.SetProperty(c => c.RawText, raw).SetProperty(c => c.TargetLawName, trimmedName), ct);
             }
 
+            foreach (var chunk in foreign.Chunk(2000))
+                external += await db.CrossReferences.Where(c => chunk.Contains(c.Id))
+                    .ExecuteUpdateAsync(s => s.SetProperty(c => c.IsExternal, true), ct);
+
             if (members.Count > 0)
             {
                 db.CrossReferences.AddRange(members);
@@ -165,8 +182,24 @@ public sealed partial class ReferenceResolver(GesetzPortalDbContext db, ILogger<
 
         if (resolved > 0)
             logger.LogInformation("Распознано ссылок между нормами: {Count}, из диапазонов добавлено: {Members}", resolved, rangeMembers);
+        if (external > 0)
+            logger.LogInformation("Ссылок помечено внешними («Artikel N» из законов без статей, акты ЕС и договоры по сокращению): {Count}", external);
         return resolved;
     }
+
+    /// <summary>
+    /// «Artikel N» без закона, а в своём законе статей нет (только §) — это ссылка на другой акт (D34): так пишут о
+    /// регламентах и директивах ЕС («entgegen Artikel 4 … in Verbindung mit Artikel 6 der Verordnung (EU) Nr. 995/2010»).
+    /// </summary>
+    public static bool IsForeignArticle(NormKind kind, bool withoutLaw, bool lawHasArticles) =>
+        kind == NormKind.Article && withoutLaw && !lawHasArticles;
+
+    /// <summary>Сокращения актов ЕС и международных договоров — не федеральное право Германии (D34).</summary>
+    private static readonly HashSet<string> ForeignAbbreviations =
+        ["DSGVO", "DS-GVO", "CRR", "AEUV", "EUV", "EMRK", "BEPS-MLI", "EUGVVO", "EUERBVO", "BRÜSSEL-IA-VO", "ROM-I-VO", "ROM-II-VO"];
+
+    public static bool IsForeignAbbreviation(string abbreviation) =>
+        ForeignAbbreviations.Contains(ReferenceExtractor.NormalizeAbbreviation(abbreviation));
 
     private async Task<(Dictionary<string, int> ByAbbreviation, Dictionary<string, int> ByName, HashSet<int> SgbLaws)> LoadLawIndexAsync(CancellationToken ct)
     {

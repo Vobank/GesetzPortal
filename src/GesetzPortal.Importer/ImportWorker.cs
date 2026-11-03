@@ -66,6 +66,12 @@ public sealed class ImportWorker(
             await IndexTranslatedTitlesAsync(ct);
             return;
         }
+        if (o.ResolveOnly)
+        {
+            using var scope = scopes.CreateScope();
+            await scope.ServiceProvider.GetRequiredService<ReferenceResolver>().ResolveAsync(null, ct);
+            return;
+        }
         if (o.TitleIndexOnly)
         {
             await IndexTranslatedTitlesAsync(ct);
