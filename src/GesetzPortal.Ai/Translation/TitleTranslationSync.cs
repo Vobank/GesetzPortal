@@ -47,6 +47,9 @@ public sealed class TitleTranslationSync(GesetzPortalDbContext db, TitleTranslat
                 last = await translator.TranslateAsync(part, language, ct);
                 saved += await SaveAsync(code, last.Translations, translator.ModelName, ct);
                 failed += last.Failed.Count;
+                foreach (var r in last.Rejected ?? [])
+                    logger.LogWarning("Перевод не прошёл проверку: {Reason} — {Count} раз; примеры: {Examples}", r.Reason, r.Count,
+                        string.Join(" | ", r.Examples));
                 logger.LogInformation("Переведено {Saved} из {Needed}, стоимость ${Cost:F4}", saved, needed.Count, budget.SpentUsd);
                 if (last.StoppedByBudget || last.Error is not null) break;
             }

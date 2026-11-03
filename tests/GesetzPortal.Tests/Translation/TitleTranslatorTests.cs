@@ -64,6 +64,26 @@ public class TitleTranslatorTests
         Assert.Equal(0.0012m, budget.SpentUsd);   // 2 000 × $0,10 + 2 000 × $0,50 за 1 млн
     }
 
+    [Theory]
+    [InlineData("BGB | Правление и представительство", "Правление и представительство")]
+    [InlineData(" bgb |Правление", "Правление")]
+    [InlineData("Правление и представительство", "Правление и представительство")]
+    [InlineData("GO-BT 2025 | Совет старейшин", "Совет старейшин")]   // изменённая подсказка (прогон 03.11.2026)
+    [InlineData("SprengV, § 2 | Безопасные расстояния", "Безопасные расстояния")]
+    public void Echoed_context_is_cut_off(string reply, string expected) =>
+        Assert.Equal(expected, TitleTranslator.WithoutContext(reply));
+
+    [Fact]
+    public async Task Echoed_context_in_reply_is_accepted_and_rejections_are_counted()
+    {
+        var model = new FakeModel(h => h == "Bad" ? "right" : "X | хорошо");
+        var run = await Translator(model).TranslateAsync([new("Good", "X"), new("Bad", "X")], Ru, CancellationToken.None);
+        Assert.Equal("хорошо", run.Translations["Good"]);
+        var reason = Assert.Single(run.Rejected!);
+        Assert.Equal("латинское слово", reason.Reason);
+        Assert.Equal(2, reason.Count);   // первая попытка и повтор
+    }
+
     [Fact]
     public async Task Failed_check_is_retried_once_then_left_untranslated()
     {

@@ -78,7 +78,8 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
         "for a legal information website for laypeople and lawyers. Translate precisely, using established terminology for " +
         "German law in that language; keep German legal concepts recognisable (do not localise them to another country's law). " +
         "No explanations and no German words in the output, except abbreviations that appear in the heading. " +
-        "Input: numbered lines 'N. context | heading'. Output exactly one line per input: 'N. translation'.";
+        "Input: numbered lines 'N. context | heading'. Output exactly one line per input: 'N. translation' — " +
+        "the translation of the heading only, without the context and without the '|' sign.";
 
     /// <summary>Перевести заголовки; результат — немецкий текст → перевод (только прошедшие проверку).</summary>
     public async Task<TranslationRun> TranslateAsync(IReadOnlyList<TitleSource> sources, Language target, CancellationToken ct)
@@ -87,6 +88,7 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
         var failed = new List<string>();
         var stoppedByBudget = false;
         string? error = null;
+        var rejections = new Rejections();
 
         var batches = sources.Chunk(Math.Max(1, options.BatchSize)).ToList();
         using var gate = new SemaphoreSlim(Math.Max(1, options.Parallelism));
@@ -97,13 +99,13 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
             {
                 if (error is not null || stoppedByBudget) return;
                 if (!budget.CanSpend(EstimateUsd(batch))) { stoppedByBudget = true; return; }
-                var (ok, bad) = await TranslateBatchAsync(batch, target, ct);
+                var (ok, bad) = await TranslateBatchAsync(batch, target, rejections, ct);
                 // Не прошедшие проверку — второй попыткой по 10
                 var retried = new Dictionary<string, string>();
                 foreach (var small in bad.Chunk(10))
                 {
                     if (!budget.CanSpend(EstimateUsd(small))) { stoppedByBudget = true; break; }
-                    var (ok2, _) = await TranslateBatchAsync(small, target, ct);
+                    var (ok2, _) = await TranslateBatchAsync(small, target, rejections, ct);
                     foreach (var kv in ok2) retried[kv.Key] = kv.Value;
                 }
                 lock (done)
@@ -121,11 +123,11 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
             finally { gate.Release(); }
         });
         await Task.WhenAll(tasks);
-        return new TranslationRun(done, failed, stoppedByBudget, error);
+        return new TranslationRun(done, failed, stoppedByBudget, error, rejections.Snapshot());
     }
 
     private async Task<(Dictionary<string, string> Ok, List<TitleSource> Bad)> TranslateBatchAsync(
-        IReadOnlyList<TitleSource> batch, Language target, CancellationToken ct)
+        IReadOnlyList<TitleSource> batch, Language target, Rejections rejections, CancellationToken ct)
     {
         var user = new StringBuilder();
         for (var i = 0; i < batch.Count; i++)
@@ -139,8 +141,17 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
         var bad = new List<TitleSource>();
         for (var i = 0; i < batch.Count; i++)
         {
-            if (parsed.TryGetValue(i + 1, out var text) && Check(batch[i].Text, text, target) is null) ok[batch[i].Text] = text;
-            else bad.Add(batch[i]);
+            if (parsed.TryGetValue(i + 1, out var text)) text = WithoutContext(text);
+            var reason = text is not null
+                ? Check(batch[i].Text, text, target)
+                : reply.StopReason is { } stop && stop.Contains("max_tokens", StringComparison.OrdinalIgnoreCase)
+                    ? "ответ обрезан (max_tokens)" : "нет строки в ответе";
+            if (reason is null) ok[batch[i].Text] = text!;
+            else
+            {
+                bad.Add(batch[i]);
+                rejections.Add(reason, $"{batch[i].Text} → {text ?? "—"}");
+            }
         }
         return (ok, bad);
     }
@@ -164,6 +175,17 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
                 result[n] = m.Groups[2].Value.Trim().Trim('"', '«', '»', '„', '“');
         }
         return result;
+    }
+
+    /// <summary>
+    /// Модель иногда повторяет подсказку из запроса: «BGB | Правление и представительство» (прогон 03.11.2026 — у трети
+    /// заголовков), в том числе изменённой — «GO-BT 2025 | …», «БНДГ | …». Всё до последнего «|» отрезается;
+    /// остаток проверяет <see cref="Check"/> (немецкий без перевода, латинские слова — не пройдут).
+    /// </summary>
+    public static string WithoutContext(string text)
+    {
+        var bar = text.LastIndexOf('|');
+        return bar >= 0 ? text[(bar + 1)..].Trim() : text;
     }
 
     /// <summary>
@@ -199,6 +221,36 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
     private static partial Regex SpacesRegex();
 }
 
-/// <summary>Итог прогона: переводы, не прошедшие проверку, остановка по пределу стоимости, ошибка API.</summary>
+/// <summary>
+/// Итог прогона: переводы, не прошедшие проверку, остановка по пределу стоимости, ошибка API, причины отказов
+/// (каждая попытка: причина → сколько раз и до 3 примеров «немецкий → перевод») — для журнала импорта.
+/// </summary>
 public sealed record TranslationRun(IReadOnlyDictionary<string, string> Translations, IReadOnlyList<string> Failed,
-    bool StoppedByBudget, string? Error);
+    bool StoppedByBudget, string? Error, IReadOnlyList<RejectionReason>? Rejected = null);
+
+/// <summary>Причина отказа: «латинское слово «BGB»» и т. п. Слово в кавычках отбрасывается при группировке.</summary>
+public sealed record RejectionReason(string Reason, int Count, IReadOnlyList<string> Examples);
+
+/// <summary>Сбор причин отказов из параллельных пакетов.</summary>
+internal sealed class Rejections
+{
+    private readonly Dictionary<string, (int Count, List<string> Examples)> _items = [];
+    private readonly Lock _lock = new();
+
+    public void Add(string reason, string example)
+    {
+        var key = reason.Split('«')[0].Trim();
+        lock (_lock)
+        {
+            var (count, examples) = _items.GetValueOrDefault(key, (0, []));
+            if (examples.Count < 3) examples.Add($"{example} ({reason})");
+            _items[key] = (count + 1, examples);
+        }
+    }
+
+    public IReadOnlyList<RejectionReason> Snapshot()
+    {
+        lock (_lock)
+            return [.. _items.OrderByDescending(kv => kv.Value.Count).Select(kv => new RejectionReason(kv.Key, kv.Value.Count, kv.Value.Examples))];
+    }
+}
