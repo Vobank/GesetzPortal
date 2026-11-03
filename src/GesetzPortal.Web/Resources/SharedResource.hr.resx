@@ -61,7 +61,7 @@
   <data name="SearchSynonym" xml:space="preserve"><value>„{0}” se u zakonu zove: {1}.</value><comment>не проверено</comment></data>
   <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Napomena iz rječnika stranice, još je nije provjerio pravnik.</value><comment>не проверено</comment></data>
   <data name="SearchFromDictionary" xml:space="preserve"><value>iz rječnika</value><comment>не проверено</comment></data>
-  <data name="SearchAlsoSearched" xml:space="preserve"><value>Traženo i po riječima:</value><comment>не проверено</comment></data>
+  <data name="SearchAlsoSearched" xml:space="preserve"><value>Tražili smo prema njemačkim pravnim pojmovima:</value><comment>не проверено</comment></data>
   <data name="LawFinderLabel" xml:space="preserve"><value>Pronađi zakon – naziv ili kratica</value><comment>не проверено</comment></data>
   <data name="LawFinderButton" xml:space="preserve"><value>Traži</value><comment>не проверено</comment></data>
   <data name="MainLaws" xml:space="preserve"><value>Glavni zakoni</value><comment>не проверено</comment></data>
@@ -193,8 +193,12 @@
   <data name="GlossaryUnreviewed" xml:space="preserve"><value>prijevod nije provjeren</value><comment>не проверено</comment></data>
   <data name="SearchFound" xml:space="preserve"><value>Pronađeni propisi</value><comment>не проверено</comment></data>
   <data name="GetAnswerHeading" xml:space="preserve"><value>Odgovor na vaše pitanje</value><comment>не проверено</comment></data>
-  <data name="GetAnswerWhat" xml:space="preserve"><value>Analiza vašeg pitanja s upućivanjem na ove propise. Automatski je izrađuje jezični model umjetne inteligencije i nije savjet odvjetnika.</value><comment>не проверено</comment></data>
+  <data name="GetAnswerWhat" xml:space="preserve"><value>Analiza se izrađuje automatski, uz pomoć umjetne inteligencije, na temelju tekstova ovih propisa. Nije savjet odvjetnika.</value><comment>не проверено</comment></data>
   <data name="GetAnswerPriceLabel" xml:space="preserve"><value>Cijena:</value><comment>не проверено</comment></data>
   <data name="GetAnswerPricePlaceholder" xml:space="preserve"><value>ZAMJENSKI TEKST – cijena još nije određena</value><comment>не проверено</comment></data>
   <data name="GetAnswerButton" xml:space="preserve"><value>Dobiti odgovor</value><comment>не проверено</comment></data>
+  <data name="SearchShowMore" xml:space="preserve"><value>Prikaži još propisa</value><comment>не проверено</comment></data>
+  <data name="SearchNoneTitle" xml:space="preserve"><value>Nismo pronašli odgovarajuće propise</value><comment>не проверено</comment></data>
+  <data name="SearchNoneAdvice" xml:space="preserve"><value>Pokušajte drukčije opisati situaciju: što se dogodilo, tko je uključen i što želite saznati. Možete pisati na bilo kojem jeziku.</value><comment>не проверено</comment></data>
+  <data name="SearchMaybeRelated" xml:space="preserve"><value>Možda povezani propisi</value><comment>не проверено</comment></data>
 </root>

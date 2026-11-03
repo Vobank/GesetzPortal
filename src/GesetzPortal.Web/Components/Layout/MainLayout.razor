@@ -20,8 +20,9 @@
         </nav>
 
         @* Поиск в шапке — тот же, что большое поле на главной: вопрос своими словами → найденные нормы (D13),
-           та же подсказка и та же кнопка. На главной не показывается: там уже есть большое поле (решение владельца) *@
-        @if (Section != "home")
+           та же подсказка и та же кнопка. На главной и на странице поиска не показывается: там уже есть большое поле
+           (решения владельца 02.11 и 03.11.2026) *@
+        @if (!HasOwnSearchField)
         {
             <div class="header-search" role="search">
                 <form action="@($"/{Lang.Code}/suche")" method="get">
@@ -34,7 +35,7 @@
 
         <div class="header-lang"><LanguageSwitcher /></div>
 
-        @if (Section != "home")
+        @if (!HasOwnSearchField)
         {
         <details class="header-toggle header-toggle--search">
             <summary aria-label="@T["SearchHeading"]">
@@ -121,14 +122,17 @@
 
     private string CurrentPath => "/" + Nav.ToBaseRelativePath(Nav.Uri).Split('#')[0];
 
-    /// <summary>Раздел для выделения в меню: "home", "laws", "glossary" или null.</summary>
+    /// <summary>На странице уже есть большое поле вопроса (главная, поиск) — поле в шапке не нужно.</summary>
+    private bool HasOwnSearchField => Section is "home" or "search";
+
+    /// <summary>Раздел: "home", "laws", "glossary", "search" или null.</summary>
     private string? Section
     {
         get
         {
             var segments = Nav.ToBaseRelativePath(Nav.Uri).Split('?', '#')[0].Split('/', StringSplitOptions.RemoveEmptyEntries);
             if (segments.Length <= 1) return "home";
-            return segments[1] switch { "gesetze" => "laws", "glossar" => "glossary", _ => null };
+            return segments[1] switch { "gesetze" => "laws", "glossar" => "glossary", "suche" => "search", _ => null };
         }
     }
 

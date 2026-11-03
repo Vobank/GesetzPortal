@@ -164,6 +164,42 @@ public class SearchQualityTests(ITestOutputHelper output)
     }
 
     /// <summary>
+    /// Порог «подходящих норм» (S13, решение владельца 03.11.2026): все 20 тестовых вопросов владельца и короткие правовые
+    /// запросы — с подходящими нормами; бессмыслица и вопросы не о праве — без них. Поиск — как на странице сайта
+    /// (все законы, 20 результатов; переписывание вопроса не влияет: расстояние считается до исходного вопроса).
+    /// </summary>
+    [SearchQualityFact]
+    public async Task Relevance_threshold_separates_legal_questions_from_unrelated()
+    {
+        var (db, search) = CreateSearch();
+        await using var _ = db;
+        var threshold = new SearchOptions().MaxRelevantDistance;
+        var path = Path.Combine(AppContext.BaseDirectory, "Search", "relevance-questions.json");
+        using var doc = JsonDocument.Parse(await File.ReadAllTextAsync(path));
+
+        // Плюс 30 + 10 вопросов проверки поиска — тоже правовые
+        var items = doc.RootElement.GetProperty("legal").EnumerateArray()
+            .Select(e => (Id: e.GetProperty("id").GetString()!, Text: e.GetProperty("text").GetString()!, MustPass: true))
+            .Concat(LoadQuestions().Concat(LoadQuestions("outside-core-questions.json")).Select(q => (Id: q.Id, Text: q.Question_, MustPass: true)))
+            .Concat(doc.RootElement.GetProperty("unrelated").EnumerateArray()
+                .Select(e => (Id: e.GetProperty("id").GetString()!, Text: e.GetProperty("text").GetString()!, MustPass: false)));
+
+        var failures = new List<string>();
+        foreach (var (id, text, mustPass) in items)
+        {
+            {
+                var result = await search.SearchAsync(text, 20, CancellationToken.None, SearchSources.All, SearchScope.AllLaws);
+                var relevant = result.HasRelevantHits(threshold);
+                output.WriteLine(FormattableString.Invariant(
+                    $"{id,-9} {(relevant ? "есть" : "нет "),-5} пять ближайших {result.MeaningCloseness:F3} ссылка {result.Hits.Any(h => h.ByCitation)} словарь {result.Terms.Count}"));
+                if (relevant != mustPass) failures.Add(id);
+            }
+        }
+        Assert.True(failures.Count == 0, $"Порог {threshold}: не так у {string.Join(", ", failures)}");
+    }
+
+
+    /// <summary>
     /// Поиск для консультации (S3a) находит только нормы законов ядра — и по словам, и по смыслу, и по заголовкам;
     /// нормы остальных законов не занимают места среди найденного. Исключение — нормы словаря синонимов
     /// (<see cref="SearchHit.BySynonym"/>): их консультация проверяет отдельно.

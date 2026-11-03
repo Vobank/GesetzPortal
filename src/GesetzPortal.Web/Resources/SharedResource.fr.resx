@@ -61,7 +61,7 @@
   <data name="SearchSynonym" xml:space="preserve"><value>« {0} » s’appelle dans la loi : {1}.</value><comment>не проверено</comment></data>
   <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Indication du glossaire du site, pas encore vérifiée par un juriste.</value><comment>не проверено</comment></data>
   <data name="SearchFromDictionary" xml:space="preserve"><value>du glossaire</value><comment>не проверено</comment></data>
-  <data name="SearchAlsoSearched" xml:space="preserve"><value>Également recherché avec les mots :</value><comment>не проверено</comment></data>
+  <data name="SearchAlsoSearched" xml:space="preserve"><value>Nous avons cherché avec des termes juridiques allemands :</value><comment>не проверено</comment></data>
   <data name="LawFinderLabel" xml:space="preserve"><value>Trouver une loi : nom ou abréviation</value><comment>не проверено</comment></data>
   <data name="LawFinderButton" xml:space="preserve"><value>Rechercher</value><comment>не проверено</comment></data>
   <data name="MainLaws" xml:space="preserve"><value>Lois principales</value><comment>не проверено</comment></data>
@@ -193,8 +193,12 @@
   <data name="GlossaryUnreviewed" xml:space="preserve"><value>traduction non vérifiée</value><comment>не проверено</comment></data>
   <data name="SearchFound" xml:space="preserve"><value>Dispositions trouvées</value><comment>не проверено</comment></data>
   <data name="GetAnswerHeading" xml:space="preserve"><value>Réponse à votre question</value><comment>не проверено</comment></data>
-  <data name="GetAnswerWhat" xml:space="preserve"><value>Une analyse de votre question avec des renvois à ces dispositions. Elle est générée automatiquement par un modèle de langage d’IA et ne constitue pas un conseil d’avocat.</value><comment>не проверено</comment></data>
+  <data name="GetAnswerWhat" xml:space="preserve"><value>L’analyse est établie automatiquement, à l’aide de l’IA, à partir des textes de ces dispositions. Ce n’est pas un conseil d’avocat.</value><comment>не проверено</comment></data>
   <data name="GetAnswerPriceLabel" xml:space="preserve"><value>Prix :</value><comment>не проверено</comment></data>
   <data name="GetAnswerPricePlaceholder" xml:space="preserve"><value>TEXTE PROVISOIRE – prix pas encore fixé</value><comment>не проверено</comment></data>
   <data name="GetAnswerButton" xml:space="preserve"><value>Obtenir la réponse</value><comment>не проверено</comment></data>
+  <data name="SearchShowMore" xml:space="preserve"><value>Afficher d’autres dispositions</value><comment>не проверено</comment></data>
+  <data name="SearchNoneTitle" xml:space="preserve"><value>Nous n’avons pas trouvé de dispositions adaptées</value><comment>не проверено</comment></data>
+  <data name="SearchNoneAdvice" xml:space="preserve"><value>Essayez de décrire la situation autrement : ce qui s’est passé, qui est concerné et ce que vous voulez savoir. Vous pouvez écrire dans n’importe quelle langue.</value><comment>не проверено</comment></data>
+  <data name="SearchMaybeRelated" xml:space="preserve"><value>Dispositions peut-être liées</value><comment>не проверено</comment></data>
 </root>

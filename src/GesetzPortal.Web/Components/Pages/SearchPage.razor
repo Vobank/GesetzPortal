@@ -10,9 +10,11 @@
 @inject NavigationManager Nav
 @inject IStringLocalizer<SharedResource> T
 
-@* Результаты поиска (D13, docs/design-brief.md, раздел 4): вопрос вверху и его можно изменить → найденные нормы — бесплатно
-   и сразу → под ними «Получить ответ» (только если консультация включена и нормы найдены). Консультацию запускает только
-   нажатие кнопки: это отдельная форма POST на /frage; ни открытие страницы, ни Enter в поле вопроса её не запускают. *@
+@* Результаты поиска (D13, docs/design-brief.md, раздел 4): вопрос вверху и его можно изменить → первые 5 найденных норм —
+   бесплатно и сразу → под ними «Получить ответ» (только если консультация включена и нормы подходящие, S13) → «Показать ещё
+   нормы». Консультацию запускает только нажатие кнопки: это отдельная форма POST на /frage; ни открытие страницы, ни Enter
+   в поле вопроса её не запускают. Подходящих норм нет (порог S13) — вверху «Подходящих норм не нашли», совет и помощь,
+   найденное ниже как «Возможно, связанные нормы», без кнопки. *@
 
 <PageTitle>@(string.IsNullOrWhiteSpace(Q) ? T["SearchHeading"] : T["SearchResultsFor", Q]) – GesetzPortal</PageTitle>
 <HeadContent>
@@ -31,7 +33,7 @@
     <form class="search-question" action="@($"/{Lang}/suche")" method="get" role="search">
         <label class="visually-hidden" for="search-q">@T["HomeQuestionLabel"]</label>
         <textarea id="search-q" name="q" rows="3" maxlength="500" placeholder="@T["HomePlaceholder"]" required>@Q</textarea>
-        <button class="button-secondary" type="submit">@T["HomeButton"]</button>
+        <button class="button" type="submit">@T["HomeButton"]</button>
     </form>
 
     @if (_result is { } result)
@@ -83,37 +85,36 @@
             </div>
         }
 
-        @if (result.Hits.Count == 0)
+        @* Главные законы впереди (S12, Q20): первые 5 — по возможности из них, нишевые — за «Показать ещё» (решение
+           владельца 03.11.2026); нормы словаря — в конце *@
+        var main = SearchOptions.MainLawsBlock != MainLawsBlock.Off
+            ? result.Hits.Where(h => h.IsMainLaw && !h.BySynonym).ToList()
+            : [];
+        var ordered = main.Concat(result.Hits.Except(main)).ToList();
+        var first = ordered.Take(FirstCount).ToList();
+        var more = ordered.Skip(FirstCount).ToList();
+
+        @if (result.Hits.Count == 0 || !result.HasRelevantHits(SearchOptions.MaxRelevantDistance))
         {
-            <p class="search-empty">@T["SearchNoResults"]</p>
-            @* Подходящих норм нет — платный ответ не предлагается, вместо кнопки — где получить помощь (D13) *@
+            @* Подходящих норм нет (S13): платный ответ не предлагается — совет и где получить помощь (D13) *@
+            <section class="search-none" aria-labelledby="search-none">
+                <h2 id="search-none">@T["SearchNoneTitle"]</h2>
+                <p>@T["SearchNoneAdvice"]</p>
+            </section>
             <HelpBlock />
+            @if (result.Hits.Count > 0)
+            {
+                <h2 class="search-results__heading">@T["SearchMaybeRelated"]</h2>
+                @Terms(result)
+                @Hits(first)
+                @More(more, main)
+            }
         }
         else
         {
             <h2 class="search-results__heading">@T["SearchFound"] <span class="count">@result.Hits.Count</span></h2>
-            @if (result.Rewritten is { } rewritten)
-            {
-                @* Переписанный вопрос (S8): по каким немецким словам искали дополнительно *@
-                <p class="note">@T["SearchAlsoSearched"] <span lang="de">@rewritten</span></p>
-            }
-
-            @* Главные законы блоком сверху (S12, решение владельца Q20); нормы словаря — в конце второго списка *@
-            var main = SearchOptions.MainLawsBlock != MainLawsBlock.Off
-                ? result.Hits.Where(h => h.IsMainLaw && !h.BySynonym).ToList()
-                : [];
-            var rest = result.Hits.Except(main).ToList();
-            @if (main.Count > 0 && rest.Count > 0)
-            {
-                <h3 class="search-results__block">@T["SearchMainLaws"]</h3>
-                @Hits(main)
-                <h3 class="search-results__block">@T["SearchOtherLaws"]</h3>
-                @Hits(rest)
-            }
-            else
-            {
-                @Hits(result.Hits)
-            }
+            @Terms(result)
+            @Hits(first)
 
             @if (QuestionPage.Enabled)
             {
@@ -131,7 +132,10 @@
                     </form>
                 </section>
             }
-            else
+
+            @More(more, main)
+
+            @if (!QuestionPage.Enabled)
             {
                 <HelpBlock />
             }
@@ -144,6 +148,49 @@
 </div>
 
 @code {
+    /// <summary>Сколько норм показывать до блока «Ответ на ваш вопрос» (решение владельца 03.11.2026).</summary>
+    private const int FirstCount = 5;
+
+    /// <summary>Переписанный вопрос (S8): немецкие термины, по которым искали дополнительно, — плашками.</summary>
+    private RenderFragment Terms(SearchResult result) => __builder =>
+    {
+        if (result.Rewritten is not { } rewritten) return;
+        var words = rewritten.Contains(',')
+            ? rewritten.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            : rewritten.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        <div class="search-rewritten">
+            <p>@T["SearchAlsoSearched"]</p>
+            <ul class="term-chips" lang="de">
+                @foreach (var w in words.Distinct(StringComparer.OrdinalIgnoreCase))
+                {
+                    <li>@w</li>
+                }
+            </ul>
+        </div>
+    };
+
+    /// <summary>Остальные нормы — свёрнуты под «Показать ещё нормы»; главные и остальные законы — блоками (S12).</summary>
+    private RenderFragment More(List<SearchHit> more, List<SearchHit> main) => __builder =>
+    {
+        if (more.Count == 0) return;
+        var moreMain = more.Where(main.Contains).ToList();
+        var moreRest = more.Except(moreMain).ToList();
+        <details class="search-more">
+            <summary>@T["SearchShowMore"] <span class="count">@more.Count</span></summary>
+            @if (moreMain.Count > 0 && moreRest.Count > 0)
+            {
+                <h3 class="search-results__block">@T["SearchMainLaws"]</h3>
+                @Hits(moreMain)
+                <h3 class="search-results__block">@T["SearchOtherLaws"]</h3>
+                @Hits(moreRest)
+            }
+            else
+            {
+                @Hits(more)
+            }
+        </details>
+    };
+
     private RenderFragment Hits(IEnumerable<SearchHit> hits) => @<ol class="search-results">
         @foreach (var hit in hits)
         {

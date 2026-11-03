@@ -61,7 +61,7 @@
   <data name="SearchSynonym" xml:space="preserve"><value>„{0}” w ustawie nazywa się: {1}.</value><comment>не проверено</comment></data>
   <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Wskazówka ze słownika serwisu, jeszcze niesprawdzona przez prawnika.</value><comment>не проверено</comment></data>
   <data name="SearchFromDictionary" xml:space="preserve"><value>ze słownika</value><comment>не проверено</comment></data>
-  <data name="SearchAlsoSearched" xml:space="preserve"><value>Szukano też według słów:</value><comment>не проверено</comment></data>
+  <data name="SearchAlsoSearched" xml:space="preserve"><value>Szukaliśmy według niemieckich terminów prawnych:</value><comment>не проверено</comment></data>
   <data name="LawFinderLabel" xml:space="preserve"><value>Znajdź ustawę – nazwa lub skrót</value><comment>не проверено</comment></data>
   <data name="LawFinderButton" xml:space="preserve"><value>Szukaj</value><comment>не проверено</comment></data>
   <data name="MainLaws" xml:space="preserve"><value>Najważniejsze ustawy</value><comment>не проверено</comment></data>
@@ -193,8 +193,12 @@
   <data name="GlossaryUnreviewed" xml:space="preserve"><value>tłumaczenie niesprawdzone</value><comment>не проверено</comment></data>
   <data name="SearchFound" xml:space="preserve"><value>Znalezione przepisy</value><comment>не проверено</comment></data>
   <data name="GetAnswerHeading" xml:space="preserve"><value>Odpowiedź na Twoje pytanie</value><comment>не проверено</comment></data>
-  <data name="GetAnswerWhat" xml:space="preserve"><value>Analiza Twojego pytania z odesłaniami do tych przepisów. Przygotowuje ją automatycznie model językowy AI – to nie jest porada adwokata.</value><comment>не проверено</comment></data>
+  <data name="GetAnswerWhat" xml:space="preserve"><value>Analiza jest tworzona automatycznie, z pomocą AI, na podstawie tekstów tych przepisów. To nie jest porada adwokata.</value><comment>не проверено</comment></data>
   <data name="GetAnswerPriceLabel" xml:space="preserve"><value>Cena:</value><comment>не проверено</comment></data>
   <data name="GetAnswerPricePlaceholder" xml:space="preserve"><value>ZAŚLEPKA – cena jeszcze nieustalona</value><comment>не проверено</comment></data>
   <data name="GetAnswerButton" xml:space="preserve"><value>Uzyskaj odpowiedź</value><comment>не проверено</comment></data>
+  <data name="SearchShowMore" xml:space="preserve"><value>Pokaż więcej przepisów</value><comment>не проверено</comment></data>
+  <data name="SearchNoneTitle" xml:space="preserve"><value>Nie znaleźliśmy pasujących przepisów</value><comment>не проверено</comment></data>
+  <data name="SearchNoneAdvice" xml:space="preserve"><value>Spróbuj opisać sytuację inaczej: co się stało, kogo dotyczy i czego chcesz się dowiedzieć. Możesz pisać w dowolnym języku.</value><comment>не проверено</comment></data>
+  <data name="SearchMaybeRelated" xml:space="preserve"><value>Być może powiązane przepisy</value><comment>не проверено</comment></data>
 </root>

@@ -34,6 +34,23 @@ public class VisibleLanguagesTests
     public void Hidden_language_redirects_to_german(string path, string? query, string? expected) =>
         Assert.Equal(expected, With("ru").RedirectFor(path, query));
 
+    /// <summary>
+    /// Рабочие настройки (запущенный сайт, L2): в переключателе, меню, подвале и hreflang — только de и ru
+    /// (все эти места берут языки из <see cref="VisibleLanguages"/>; проверено и вживую 03.11.2026).
+    /// </summary>
+    [Fact]
+    public void Production_settings_show_only_german_and_russian()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "GesetzPortal.slnx"))) dir = dir.Parent;
+        Assert.NotNull(dir);
+        var path = Path.Combine(dir.FullName, "src", "GesetzPortal.Web", "appsettings.Production.json");
+        using var json = System.Text.Json.JsonDocument.Parse(File.ReadAllText(path),
+            new System.Text.Json.JsonDocumentOptions { CommentHandling = System.Text.Json.JsonCommentHandling.Skip });
+        var codes = json.RootElement.GetProperty("Site").GetProperty("VisibleLanguages").EnumerateArray().Select(e => e.GetString()!).ToArray();
+        Assert.Equal(["de", "ru"], With(codes).All.Select(l => l.Code));
+    }
+
     [Fact]
     public void Core_best_match_without_filter_is_unchanged() =>
         Assert.Equal("uk", SupportedLanguages.BestMatch("uk-UA,uk;q=0.9,ru;q=0.8")?.Code);

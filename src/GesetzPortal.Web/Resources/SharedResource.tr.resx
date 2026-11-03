@@ -61,7 +61,7 @@
   <data name="SearchSynonym" xml:space="preserve"><value>“{0}” kanunda şöyle geçer: {1}.</value><comment>не проверено</comment></data>
   <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Sitenin sözlüğünden bir not; henüz bir hukukçu tarafından kontrol edilmedi.</value><comment>не проверено</comment></data>
   <data name="SearchFromDictionary" xml:space="preserve"><value>sözlükten</value><comment>не проверено</comment></data>
-  <data name="SearchAlsoSearched" xml:space="preserve"><value>Ayrıca şu kelimelerle arandı:</value><comment>не проверено</comment></data>
+  <data name="SearchAlsoSearched" xml:space="preserve"><value>Alman hukuk terimleriyle aradık:</value><comment>не проверено</comment></data>
   <data name="LawFinderLabel" xml:space="preserve"><value>Kanun bul — ad veya kısaltma</value><comment>не проверено</comment></data>
   <data name="LawFinderButton" xml:space="preserve"><value>Bul</value><comment>не проверено</comment></data>
   <data name="MainLaws" xml:space="preserve"><value>Temel kanunlar</value><comment>не проверено</comment></data>
@@ -193,8 +193,12 @@
   <data name="GlossaryUnreviewed" xml:space="preserve"><value>çeviri kontrol edilmedi</value><comment>не проверено</comment></data>
   <data name="SearchFound" xml:space="preserve"><value>Bulunan hükümler</value><comment>не проверено</comment></data>
   <data name="GetAnswerHeading" xml:space="preserve"><value>Sorunuza yanıt</value><comment>не проверено</comment></data>
-  <data name="GetAnswerWhat" xml:space="preserve"><value>Sorunuzun bu hükümlere atıflarla incelenmesi. Bir yapay zekâ dil modeli tarafından otomatik olarak hazırlanır; avukat danışmanlığı değildir.</value><comment>не проверено</comment></data>
+  <data name="GetAnswerWhat" xml:space="preserve"><value>İnceleme, bu hükümlerin metinlerine dayanarak yapay zekâ yardımıyla otomatik olarak hazırlanır. Avukat danışmanlığı değildir.</value><comment>не проверено</comment></data>
   <data name="GetAnswerPriceLabel" xml:space="preserve"><value>Fiyat:</value><comment>не проверено</comment></data>
   <data name="GetAnswerPricePlaceholder" xml:space="preserve"><value>YER TUTUCU – fiyat henüz belirlenmedi</value><comment>не проверено</comment></data>
   <data name="GetAnswerButton" xml:space="preserve"><value>Yanıt al</value><comment>не проверено</comment></data>
+  <data name="SearchShowMore" xml:space="preserve"><value>Daha fazla hüküm göster</value><comment>не проверено</comment></data>
+  <data name="SearchNoneTitle" xml:space="preserve"><value>Uygun hüküm bulamadık</value><comment>не проверено</comment></data>
+  <data name="SearchNoneAdvice" xml:space="preserve"><value>Durumu farklı anlatmayı deneyin: ne oldu, kimler ilgili ve ne öğrenmek istiyorsunuz. Herhangi bir dilde yazabilirsiniz.</value><comment>не проверено</comment></data>
+  <data name="SearchMaybeRelated" xml:space="preserve"><value>Muhtemelen ilgili hükümler</value><comment>не проверено</comment></data>
 </root>

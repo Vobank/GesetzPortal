@@ -1123,3 +1123,47 @@ a.gp-ref:hover { text-decoration-color: currentColor; }
     border-radius: 3px;
 }
 .get-answer .button { min-height: 3rem; }
+
+/* ---------- Поиск: первые 5, «Показать ещё», нет подходящих (S13), термины плашками ---------- */
+.search-question .button { justify-self: start; min-height: 3rem; }
+.search-rewritten { margin-block: var(--space-2) var(--space-3); font-size: 0.9375rem; color: var(--ink-soft); }
+.search-rewritten p { margin: 0 0 var(--space-2); }
+.term-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.term-chips li {
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    line-height: 1.3;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+}
+.search-more { margin-block: var(--space-5); }
+.search-more > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap);
+    padding: 0 var(--space-4);
+    border: 1.5px solid var(--accent);
+    border-radius: var(--radius);
+    color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+.search-more > summary::-webkit-details-marker { display: none; }
+.search-more > summary::after { content: "▾"; font-size: 0.8em; }
+.search-more[open] > summary::after { content: "▴"; }
+.search-more > summary:hover { background: var(--accent-soft); }
+.search-more[open] > summary { margin-block-end: var(--space-2); }
+.search-none {
+    margin-block: var(--space-5) var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border-inline-start: 3px solid var(--rule-strong);
+    background: var(--surface);
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+.search-none h2 { font-family: var(--font-ui); font-size: 1.25rem; margin: 0 0 var(--space-2); }
+.search-none p { margin: 0; color: var(--ink-soft); }

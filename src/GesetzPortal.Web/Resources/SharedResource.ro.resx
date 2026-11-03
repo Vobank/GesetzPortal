@@ -61,7 +61,7 @@
   <data name="SearchSynonym" xml:space="preserve"><value>„{0}” se numește în lege: {1}.</value><comment>не проверено</comment></data>
   <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Indicație din glosarul site-ului, încă neverificată de un jurist.</value><comment>не проверено</comment></data>
   <data name="SearchFromDictionary" xml:space="preserve"><value>din glosar</value><comment>не проверено</comment></data>
-  <data name="SearchAlsoSearched" xml:space="preserve"><value>S-a căutat și după cuvintele:</value><comment>не проверено</comment></data>
+  <data name="SearchAlsoSearched" xml:space="preserve"><value>Am căutat după termeni juridici germani:</value><comment>не проверено</comment></data>
   <data name="LawFinderLabel" xml:space="preserve"><value>Găsiți o lege – denumire sau abreviere</value><comment>не проверено</comment></data>
   <data name="LawFinderButton" xml:space="preserve"><value>Căutare</value><comment>не проверено</comment></data>
   <data name="MainLaws" xml:space="preserve"><value>Legi principale</value><comment>не проверено</comment></data>
@@ -193,8 +193,12 @@
   <data name="GlossaryUnreviewed" xml:space="preserve"><value>traducere neverificată</value><comment>не проверено</comment></data>
   <data name="SearchFound" xml:space="preserve"><value>Dispoziții găsite</value><comment>не проверено</comment></data>
   <data name="GetAnswerHeading" xml:space="preserve"><value>Răspuns la întrebarea dvs.</value><comment>не проверено</comment></data>
-  <data name="GetAnswerWhat" xml:space="preserve"><value>O analiză a întrebării dvs. cu trimiteri la aceste dispoziții. Este generată automat de un model lingvistic de IA și nu este consultanță din partea unui avocat.</value><comment>не проверено</comment></data>
+  <data name="GetAnswerWhat" xml:space="preserve"><value>Analiza este întocmită automat, cu ajutorul IA, pe baza textelor acestor dispoziții. Nu este consultanță din partea unui avocat.</value><comment>не проверено</comment></data>
   <data name="GetAnswerPriceLabel" xml:space="preserve"><value>Preț:</value><comment>не проверено</comment></data>
   <data name="GetAnswerPricePlaceholder" xml:space="preserve"><value>SUBSTITUENT – prețul nu este încă stabilit</value><comment>не проверено</comment></data>
   <data name="GetAnswerButton" xml:space="preserve"><value>Obțineți răspunsul</value><comment>не проверено</comment></data>
+  <data name="SearchShowMore" xml:space="preserve"><value>Afișați mai multe dispoziții</value><comment>не проверено</comment></data>
+  <data name="SearchNoneTitle" xml:space="preserve"><value>Nu am găsit dispoziții potrivite</value><comment>не проверено</comment></data>
+  <data name="SearchNoneAdvice" xml:space="preserve"><value>Încercați să descrieți situația altfel: ce s-a întâmplat, cine este implicat și ce doriți să aflați. Puteți scrie în orice limbă.</value><comment>не проверено</comment></data>
+  <data name="SearchMaybeRelated" xml:space="preserve"><value>Dispoziții posibil legate</value><comment>не проверено</comment></data>
 </root>

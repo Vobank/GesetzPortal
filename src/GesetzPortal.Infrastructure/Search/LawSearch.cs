@@ -60,10 +60,24 @@ public enum SearchScope
 /// <param name="Rewritten">Переписанный моделью запрос, по которому искали дополнительно (S8); null — не переписывался.</param>
 /// <param name="DictionaryNormIds">Все нормы словаря для слов запроса (и переписанного запроса) по порядку — и те, что
 /// поиск нашёл сам: они в <paramref name="Hits"/> без пометки <see cref="SearchHit.BySynonym"/>.</param>
+/// <param name="MeaningCloseness">Среднее расстояние по смыслу пяти ближайших норм до исходного вопроса (S13) — до переписывания,
+/// словаря и перестановок; null — поиск по смыслу не работал.</param>
 public sealed record SearchResult(string Query, IReadOnlyList<SearchHit> Hits, bool MeaningUsed,
-    IReadOnlyList<SynonymMatch>? Synonyms = null, string? Rewritten = null, IReadOnlyList<int>? DictionaryNormIds = null)
+    IReadOnlyList<SynonymMatch>? Synonyms = null, string? Rewritten = null, IReadOnlyList<int>? DictionaryNormIds = null,
+    double? MeaningCloseness = null)
 {
     public IReadOnlyList<SynonymMatch> Terms => Synonyms ?? [];
+
+    /// <summary>
+    /// Есть ли среди найденного подходящие нормы (S13): прямая ссылка в запросе («§ 573 BGB»), слово из словаря синонимов
+    /// или пять ближайших по смыслу норм в среднем не дальше <paramref name="maxDistance"/>. Поиск по смыслу не работал —
+    /// считаем, что есть: без расстояний судить не по чему.
+    /// </summary>
+    /// <remarks>Среднее пяти, а не одна лучшая норма: на 20 вопросах владельца и 20 посторонних запросах лучшая норма у тех
+    /// и других доходит до 0,484 (не разделить), среднее пяти — до 0,498 у вопросов и от 0,503 у посторонних.</remarks>
+    public bool HasRelevantHits(double maxDistance) =>
+        Hits.Count > 0 && (!MeaningUsed || Hits.Any(h => h.ByCitation) || Terms.Count > 0
+            || MeaningCloseness is not { } closeness || closeness <= maxDistance);
 
     /// <summary>
     /// Нормы для консультации: первые <paramref name="count"/> найденных поиском и сверх них до
@@ -164,7 +178,14 @@ public sealed class LawSearch(
         foreach (var id in synonymIds) top.Add((id, new Candidate { BySynonym = true }));
 
         var hits = await BuildHitsAsync(top, ranking.Subsections, ct);
-        return new SearchResult(query, hits, ranking.MeaningUsed, matches, rewritten, dictionaryIds);
+        return new SearchResult(query, hits, ranking.MeaningUsed, matches, rewritten, dictionaryIds, Closeness(main));
+    }
+
+    /// <summary>Среднее расстояние пяти ближайших по смыслу норм до запроса (S13); null — по смыслу ничего не нашлось.</summary>
+    private static double? Closeness(Ranking ranking)
+    {
+        var nearest = ranking.Ordered.Where(x => x.Candidate.ByMeaning).Select(x => x.Candidate.Distance).Order().Take(5).ToList();
+        return nearest.Count == 0 ? null : nearest.Average();
     }
 
     /// <summary>Переписывать ли запрос: не прямая ссылка на норму и не одно слово.</summary>

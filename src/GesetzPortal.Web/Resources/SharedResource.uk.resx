@@ -61,7 +61,7 @@
   <data name="SearchSynonym" xml:space="preserve"><value>«{0}» у законі називається: {1}.</value><comment>не проверено</comment></data>
   <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Підказка зі словника сайту, ще не перевірена юристом.</value><comment>не проверено</comment></data>
   <data name="SearchFromDictionary" xml:space="preserve"><value>зі словника</value><comment>не проверено</comment></data>
-  <data name="SearchAlsoSearched" xml:space="preserve"><value>Шукали також за словами:</value><comment>не проверено</comment></data>
+  <data name="SearchAlsoSearched" xml:space="preserve"><value>Ми шукали за німецькими юридичними термінами:</value><comment>не проверено</comment></data>
   <data name="LawFinderLabel" xml:space="preserve"><value>Знайти закон — назва або скорочення</value><comment>не проверено</comment></data>
   <data name="LawFinderButton" xml:space="preserve"><value>Знайти</value><comment>не проверено</comment></data>
   <data name="MainLaws" xml:space="preserve"><value>Головні закони</value><comment>не проверено</comment></data>
@@ -193,8 +193,12 @@
   <data name="GlossaryUnreviewed" xml:space="preserve"><value>переклад не перевірено</value><comment>не проверено</comment></data>
   <data name="SearchFound" xml:space="preserve"><value>Знайдені норми</value><comment>не проверено</comment></data>
   <data name="GetAnswerHeading" xml:space="preserve"><value>Відповідь на ваше запитання</value><comment>не проверено</comment></data>
-  <data name="GetAnswerWhat" xml:space="preserve"><value>Розбір вашого запитання з посиланнями на ці норми. Його автоматично складає мовна модель ШІ — це не консультація адвоката.</value><comment>не проверено</comment></data>
+  <data name="GetAnswerWhat" xml:space="preserve"><value>Розбір складається автоматично, за допомогою ШІ, за текстами цих норм. Це не консультація адвоката.</value><comment>не проверено</comment></data>
   <data name="GetAnswerPriceLabel" xml:space="preserve"><value>Ціна:</value><comment>не проверено</comment></data>
   <data name="GetAnswerPricePlaceholder" xml:space="preserve"><value>ЗАГЛУШКА — ціну ще не визначено</value><comment>не проверено</comment></data>
   <data name="GetAnswerButton" xml:space="preserve"><value>Отримати відповідь</value><comment>не проверено</comment></data>
+  <data name="SearchShowMore" xml:space="preserve"><value>Показати ще норми</value><comment>не проверено</comment></data>
+  <data name="SearchNoneTitle" xml:space="preserve"><value>Відповідних норм не знайшли</value><comment>не проверено</comment></data>
+  <data name="SearchNoneAdvice" xml:space="preserve"><value>Спробуйте описати ситуацію інакше: що сталося, хто бере участь і що ви хочете дізнатися. Писати можна будь-якою мовою.</value><comment>не проверено</comment></data>
+  <data name="SearchMaybeRelated" xml:space="preserve"><value>Можливо, пов’язані норми</value><comment>не проверено</comment></data>
 </root>

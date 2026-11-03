@@ -59,7 +59,7 @@
   <data name="SearchSynonym" xml:space="preserve"><value>“{0}” is called in the law: {1}.</value></data>
   <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Note from the site glossary, not yet checked by a lawyer.</value></data>
   <data name="SearchFromDictionary" xml:space="preserve"><value>from the glossary</value></data>
-  <data name="SearchAlsoSearched" xml:space="preserve"><value>Also searched for:</value></data>
+  <data name="SearchAlsoSearched" xml:space="preserve"><value>We searched for German legal terms:</value></data>
   <data name="LawFinderLabel" xml:space="preserve"><value>Find a law – name or abbreviation</value></data>
   <data name="LawFinderButton" xml:space="preserve"><value>Find</value></data>
   <data name="MainLaws" xml:space="preserve"><value>Main laws</value></data>
@@ -191,8 +191,12 @@
   <data name="GlossaryUnreviewed" xml:space="preserve"><value>translation not checked</value></data>
   <data name="SearchFound" xml:space="preserve"><value>Provisions found</value></data>
   <data name="GetAnswerHeading" xml:space="preserve"><value>An answer to your question</value></data>
-  <data name="GetAnswerWhat" xml:space="preserve"><value>An analysis of your question with references to these provisions. It is generated automatically by an AI language model and is not advice from a lawyer.</value></data>
+  <data name="GetAnswerWhat" xml:space="preserve"><value>The analysis is generated automatically, with the help of AI, from the texts of these provisions. It is not advice from a lawyer.</value></data>
   <data name="GetAnswerPriceLabel" xml:space="preserve"><value>Price:</value></data>
   <data name="GetAnswerPricePlaceholder" xml:space="preserve"><value>PLACEHOLDER – price not yet set</value></data>
   <data name="GetAnswerButton" xml:space="preserve"><value>Get an answer</value></data>
+  <data name="SearchShowMore" xml:space="preserve"><value>Show more provisions</value></data>
+  <data name="SearchNoneTitle" xml:space="preserve"><value>We found no matching provisions</value></data>
+  <data name="SearchNoneAdvice" xml:space="preserve"><value>Try describing the situation differently: what happened, who is involved and what you want to know. You can write in any language.</value></data>
+  <data name="SearchMaybeRelated" xml:space="preserve"><value>Possibly related provisions</value></data>
 </root>
