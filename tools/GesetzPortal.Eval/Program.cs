@@ -679,7 +679,7 @@ async Task RewriteImportAsync(string rawDir, string outFile)
     {
         var id = Path.GetFileNameWithoutExtension(file);
         var reply = ReadClaudeJson(await File.ReadAllTextAsync(file));
-        var clean = QueryRewritePrompt.Clean(reply.Text);
+        var clean = QueryRewritePrompt.Parse(reply.Text)?.Query;
         Console.WriteLine($"{id} ({reply.Duration.TotalSeconds:F1} с): {clean ?? "— непригоден"}");
         if (clean is not null && questions.TryGetValue(id, out var question)) result[question] = clean;
     }
@@ -719,8 +719,8 @@ record Prompt(string Id, string Lang, string Question, string[] Expected, bool E
 // Готовые переписанные запросы (вопрос → запрос)
 sealed class FixedRewriter(Dictionary<string, string> rewrites) : IQueryRewriter
 {
-    public Task<string?> RewriteAsync(string query, CancellationToken ct) =>
-        Task.FromResult(rewrites.TryGetValue(query, out var r) ? r : null);
+    public Task<QueryRewrite?> RewriteAsync(string query, CancellationToken ct) =>
+        Task.FromResult(rewrites.TryGetValue(query, out var r) ? new QueryRewrite(true, r) : null);
 }
 
 record Review(string Id, string Model, string Verdict, string Comment);

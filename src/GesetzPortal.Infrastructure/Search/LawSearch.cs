@@ -73,8 +73,8 @@ public sealed record SearchResult(string Query, IReadOnlyList<SearchHit> Hits, b
     /// <summary>
     /// Есть ли среди найденного подходящие нормы (S13): прямая ссылка в запросе («§ 573 BGB»), слово из словаря синонимов,
     /// пять ближайших по смыслу норм в среднем не дальше <paramref name="maxDistance"/> от исходного вопроса или не дальше
-    /// <paramref name="maxRewrittenDistance"/> от переписанного (немецкие юридические термины, S8; ответ модели «keine
-    /// rechtliche Fragestellung» не засчитывается). Поиск по смыслу не работал — считаем, что есть: судить не по чему.
+    /// <paramref name="maxRewrittenDistance"/> от переписанного (немецкие юридические термины, S8; если модель переписывания
+    /// ответила «не правовой вопрос» — переписанного нет). Поиск по смыслу не работал — считаем, что есть: судить не по чему.
     /// </summary>
     /// <remarks>Второй признак нужен для языков, которые модель векторов хуже связывает с немецким текстом (испанский,
     /// португальский, румынский, турецкий): их вопросы с плиток тем по исходному тексту далеки (до 0,548), по переписанному
@@ -162,14 +162,15 @@ public sealed partial class LawSearch(
 
         // Переписанный вопрос (S8): второй список норм, объединение RRF. Прямые ссылки («§ 573 BGB») и запрос
         // из одного слова не переписываются — там человек уже назвал, что ищет.
-        var rewritten = rewrittenQuery ?? (allowRewrite && rewriter is not null && sources == SearchSources.All && ShouldRewrite(query)
-            ? await rewriter.RewriteAsync(query, ct)
-            : null);
+        var rewrite = rewrittenQuery is not null ? new QueryRewrite(true, rewrittenQuery)
+            : allowRewrite && rewriter is not null && sources == SearchSources.All && ShouldRewrite(query)
+                ? await rewriter.RewriteAsync(query, ct)
+                : null;
+        // Модель переписывания отдельным полем говорит, что вопрос не о праве (решение владельца 03.11.2026) — по
+        // переписанному не ищем и для порога «подходящих норм» (S13a) его не учитываем
+        var notLegal = rewrite is { IsLegal: false };
+        var rewritten = rewrite?.Query;
         if (rewritten is not null && string.Equals(rewritten, query, StringComparison.OrdinalIgnoreCase)) rewritten = null;
-        // Модель переписывания сама говорит, что вопрос не о праве («keine rechtliche Fragestellung») — по этим словам
-        // не ищем и для порога «подходящих норм» (S13) их не учитываем
-        var notLegal = rewritten is not null && NotLegalRegex().IsMatch(rewritten);
-        if (notLegal) rewritten = null;
         var rewrittenRanking = rewritten is null ? null : await RankAsync(rewritten, sources, scope, ct);
         var ranking = rewrittenRanking is null ? main : Merge(main, rewrittenRanking);
         if (scope == SearchScope.AllLaws && searchOptions.LawImportanceWeight > 0)
@@ -201,10 +202,6 @@ public sealed partial class LawSearch(
         var nearest = ranking.Ordered.Where(x => x.Candidate.ByMeaning).Select(x => x.Candidate.Distance).Order().Take(5).ToList();
         return nearest.Count == 0 ? null : nearest.Average();
     }
-
-    /// <summary>Ответ модели переписывания «вопрос не о праве»: «keine rechtliche Fragestellung», «keine Rechtsfrage».</summary>
-    [System.Text.RegularExpressions.GeneratedRegex(@"\bkeine?\s+(?:rechtlichen?|juristischen?)\s+(?:frage|fragestellung)|\bkeine\s+rechtsfrage", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
-    private static partial System.Text.RegularExpressions.Regex NotLegalRegex();
 
     /// <summary>Переписывать ли запрос: не прямая ссылка на норму и не одно слово.</summary>
     public static bool ShouldRewrite(string query)

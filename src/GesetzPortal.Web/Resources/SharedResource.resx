@@ -222,4 +222,5 @@
   <data name="TopicDraft" xml:space="preserve"><value>Entwurf – nur zur Prüfung, nicht veröffentlicht</value></data>
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>Deutscher Text: Prüfung durch Muttersprachler nötig</value></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>Prüfung nötig: Zugehörige Vorschriften haben sich geändert</value></data>
+  <data name="SearchHowSearched" xml:space="preserve"><value>Wie wir gesucht haben</value></data>
 </root>

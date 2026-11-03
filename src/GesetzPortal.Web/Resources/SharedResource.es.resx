@@ -224,4 +224,5 @@
   <data name="TopicDraft" xml:space="preserve"><value>Borrador – solo para revisión, no publicado</value><comment>не проверено</comment></data>
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>texto alemán – requiere revisión por un nativo</value><comment>не проверено</comment></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>Requiere revisión: las normas relacionadas han cambiado</value><comment>не проверено</comment></data>
+  <data name="SearchHowSearched" xml:space="preserve"><value>Cómo buscamos</value><comment>не проверено</comment></data>
 </root>

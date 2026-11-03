@@ -224,4 +224,5 @@
   <data name="TopicDraft" xml:space="preserve"><value>Wersja robocza – tylko do sprawdzenia, nieopublikowana</value><comment>не проверено</comment></data>
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>tekst niemiecki – wymaga sprawdzenia przez native speakera</value><comment>не проверено</comment></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>Wymaga sprawdzenia: powiązane przepisy się zmieniły</value><comment>не проверено</comment></data>
+  <data name="SearchHowSearched" xml:space="preserve"><value>Jak szukaliśmy</value><comment>не проверено</comment></data>
 </root>

@@ -224,4 +224,5 @@
   <data name="TopicDraft" xml:space="preserve"><value>Чернетка — лише для перевірки, не опубліковано</value><comment>не проверено</comment></data>
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>німецький текст — потрібна перевірка носієм</value><comment>не проверено</comment></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>Потрібна перевірка: пов’язані норми змінилися</value><comment>не проверено</comment></data>
+  <data name="SearchHowSearched" xml:space="preserve"><value>Як ми шукали</value><comment>не проверено</comment></data>
 </root>

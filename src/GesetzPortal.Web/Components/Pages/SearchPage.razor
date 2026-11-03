@@ -61,30 +61,8 @@
             </p>
         }
 
-        @if (result.Terms.Count > 0)
-        {
-            @* Словарь синонимов (Q14): как называет закон слово из запроса *@
-            <div class="search-terms">
-                @foreach (var term in result.Terms)
-                {
-                    <p>
-                        @T["SearchSynonym", term.Matched, term.Term]
-                        @foreach (var hit in result.Hits.Where(h => term.NormIds.Contains(h.NormId)))
-                        {
-                            @(" ")<a href="@Citation.UrlFor(Lang, hit.LawSlug, hit.Segment, null)" lang="de">@hit.Citation</a>
-                        }
-                        @if (term.Note is { } note)
-                        {
-                            <span lang="de">@(" " + note)</span>
-                        }
-                    </p>
-                }
-                @if (result.Terms.Any(t => !t.IsReviewed))
-                {
-                    <p class="note">@T["SearchSynonymUnreviewed"]</p>
-                }
-            </div>
-        }
+        @* Словарь синонимов (Q14) — на компьютере над нормами; на телефоне — в свёрнутом «Как мы искали» под нормами *@
+        <div class="wide-only">@Dictionary(result)</div>
 
         @* Главные законы впереди (S12, Q20): первые 5 — по возможности из них, нишевые — за «Показать ещё» (решение
            владельца 03.11.2026); нормы словаря — в конце *@
@@ -109,6 +87,7 @@
                 @MachineNote()
                 @Terms(result)
                 @Hits(first, PhoneCount)
+                @HowWeSearched(result)
                 @More(more, main, first.Skip(PhoneCount).ToList())
             }
         }
@@ -118,6 +97,7 @@
             @MachineNote()
             @Terms(result)
             @Hits(first, PhoneCount)
+            @HowWeSearched(result)
 
             @if (QuestionPage.Enabled)
             {
@@ -160,8 +140,13 @@
     /// </summary>
     private const int PhoneCount = 3;
 
-    /// <summary>Переписанный вопрос (S8): немецкие термины, по которым искали дополнительно, — плашками.</summary>
+    /// <summary>Переписанный вопрос (S8): немецкие термины, по которым искали дополнительно, — плашками (на компьютере).</summary>
     private RenderFragment Terms(SearchResult result) => __builder =>
+    {
+        <div class="wide-only">@Chips(result)</div>
+    };
+
+    private RenderFragment Chips(SearchResult result) => __builder =>
     {
         if (result.Rewritten is not { } rewritten) return;
         var words = rewritten.Contains(',')
@@ -176,6 +161,46 @@
                 }
             </ul>
         </div>
+    };
+
+    /// <summary>Словарь синонимов (Q14): как называет закон слово из запроса.</summary>
+    private RenderFragment Dictionary(SearchResult result) => __builder =>
+    {
+        if (result.Terms.Count == 0) return;
+        <div class="search-terms">
+            @foreach (var term in result.Terms)
+            {
+                <p>
+                    @T["SearchSynonym", term.Matched, term.Term]
+                    @foreach (var hit in result.Hits.Where(h => term.NormIds.Contains(h.NormId)))
+                    {
+                        @(" ")<a href="@Citation.UrlFor(Lang, hit.LawSlug, hit.Segment, null)" lang="de">@hit.Citation</a>
+                    }
+                    @if (term.Note is { } note)
+                    {
+                        <span lang="de">@(" " + note)</span>
+                    }
+                </p>
+            }
+            @if (result.Terms.Any(t => !t.IsReviewed))
+            {
+                <p class="note">@T["SearchSynonymUnreviewed"]</p>
+            }
+        </div>
+    };
+
+    /// <summary>
+    /// Телефон (решение владельца 03.11.2026: «Ответ на ваш вопрос» не дальше 1,3 экрана): словарь и плашки «Мы искали
+    /// по немецким юридическим терминам» — под нормами, свёрнуто одной строкой «Как мы искали».
+    /// </summary>
+    private RenderFragment HowWeSearched(SearchResult result) => __builder =>
+    {
+        if (result.Terms.Count == 0 && result.Rewritten is null) return;
+        <details class="search-how narrow-only">
+            <summary>@T["SearchHowSearched"]</summary>
+            @Dictionary(result)
+            @Chips(result)
+        </details>
     };
 
     /// <summary>Остальные нормы — свёрнуты под «Показать ещё нормы»; главные и остальные законы — блоками (S12).</summary>
@@ -216,7 +241,7 @@
                     {
                         <span class="search-results__title" lang="de">@title</span>
                         @* Перевод заголовка на язык интерфейса (Q22) — автоматический *@
-                        @if (_titles.TryGetValue(title, out var translated))
+                        @if (_titles.TryGetValue((hit.LawSlug, title), out var translated))
                         {
                             <span class="title-translation" lang="@Lang" title="@T["TitleMachineTranslated"]">@translated</span>
                         }
@@ -241,8 +266,8 @@
 
     [SupplyParameterFromQuery(Name = "q")] public string? Q { get; set; }
 
-    /// <summary>Переводы заголовков найденных норм (Q22): немецкий заголовок → перевод.</summary>
-    private IReadOnlyDictionary<string, string> _titles = new Dictionary<string, string>();
+    /// <summary>Переводы заголовков найденных норм (Q22): (закон, немецкий заголовок) → перевод (для ядра — с учётом закона).</summary>
+    private IReadOnlyDictionary<(string LawSlug, string Text), string> _titles = new Dictionary<(string, string), string>();
 
     /// <summary>Одна пометка над списком: переводы заголовков — автоматические.</summary>
     private RenderFragment MachineNote() => __builder =>
@@ -263,7 +288,7 @@
         {
             _result = await Search.SearchAsync(Q, limit: 20, CancellationToken.None);
             _lawsByName = await Reader.FindLawsByNameAsync(Q, 3, CancellationToken.None);
-            _titles = await Titles.GetAsync(Lang, _result.Hits.Select(h => h.NormTitle), CancellationToken.None);
+            _titles = await Titles.GetForLawsAsync(Lang, _result.Hits.Select(h => (h.LawSlug, h.NormTitle)), CancellationToken.None);
         }
     }
 }

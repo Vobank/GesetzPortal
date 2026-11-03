@@ -1,12 +1,16 @@
 using GesetzPortal.Ai.Consultation;
 using GesetzPortal.Ai.Translation;
 using GesetzPortal.Core.Localization;
+using GesetzPortal.Infrastructure.Persistence;
 using GesetzPortal.Infrastructure.Reading;
+using GesetzPortal.Tests.Search;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GesetzPortal.Tests.Translation;
 
 /// <summary>Перевод заголовков (Q22): разбор ответа модели, проверка переводов программой, предел стоимости.</summary>
-public class TitleTranslatorTests
+public class TitleTranslatorTests(Xunit.Abstractions.ITestOutputHelper output)
 {
     private static readonly Language Ru = SupportedLanguages.All.Single(l => l.Code == "ru");
 
@@ -14,13 +18,15 @@ public class TitleTranslatorTests
     private sealed class FakeModel(Func<string, string>? translate = null, Exception? fail = null) : IChatModel
     {
         public int Calls;
+        public readonly System.Collections.Concurrent.ConcurrentBag<string> Requests = [];
         public string Name => "fake";
 
         public Task<ChatReply> CompleteAsync(string system, string user, CancellationToken ct)
         {
             Interlocked.Increment(ref Calls);
+            Requests.Add(user);
             if (fail is not null) throw fail;
-            var lines = user.Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(l =>
+            var lines = user.Split('\n', StringSplitOptions.RemoveEmptyEntries).Where(l => !l.StartsWith("Statute:") && !l.StartsWith("Target language:")).Select(l =>
             {
                 var n = l[..l.IndexOf('.')];
                 var heading = l[(l.IndexOf('|') + 1)..].Trim();
@@ -48,6 +54,11 @@ public class TitleTranslatorTests
     [InlineData("Anwendung des § 13 EGBGB", "Применение § 13 EGBGB", true)]   // сокращение из заголовка — можно
     [InlineData("Kündigung", "", false)]
     [InlineData("Kündigung", "Kündigung", false)]                              // не переведено
+    [InlineData("Zuständigkeit", "Компетенция / Подсудность", false)]          // два варианта
+    [InlineData("Verfahren im ersten Rechtszug", "Книга 2. Производство в суде первой инстанции", false)]   // обозначение раздела
+    [InlineData("Datenübermittlung", "Глава 2. Регистр › Раздел 2. Передача данных", false)]                 // путь раздела
+    [InlineData("Teil 2 Allgemeine Vorschriften", "Часть 2. Общие положения", true)]                          // обозначение есть в заголовке
+    [InlineData("Vergütung/Auslagen", "Вознаграждение / расходы", true)]
     public void Translation_is_checked(string source, string translation, bool ok) =>
         Assert.Equal(ok, TitleTranslator.Check(source, translation, Ru) is null);
 
@@ -82,6 +93,61 @@ public class TitleTranslatorTests
         var reason = Assert.Single(run.Rejected!);
         Assert.Equal("латинское слово", reason.Reason);
         Assert.Equal(2, reason.Count);   // первая попытка и повтор
+    }
+
+    /// <summary>Перевод с учётом закона: пакет — заголовки одного закона, первая строка запроса — закон, ключ — закон + текст.</summary>
+    [Fact]
+    public async Task Titles_in_law_context_are_batched_per_statute()
+    {
+        var model = new FakeModel(h => "перевод");
+        var run = await Translator(model).TranslateAsync(
+        [
+            new("Besteller", "Buch 2 › Titel 9 Werkvertrag und ähnliche Verträge", "bgb", "BGB — Bürgerliches Gesetzbuch"),
+            new("Besteller", "Erster Abschnitt", "hgb", "HGB — Handelsgesetzbuch"),
+            new("Kündigung", "Buch 2 › Titel 5 Mietvertrag", "bgb", "BGB — Bürgerliches Gesetzbuch"),
+        ], Ru, CancellationToken.None);
+        Assert.Equal(2, model.Calls);
+        Assert.All(model.Requests, r => Assert.StartsWith("Target language: Russian\nStatute: ", r));
+        var bgb = Assert.Single(model.Requests, r => r.Contains("BGB —"));
+        Assert.Contains("1. Buch 2 › Titel 9 Werkvertrag und ähnliche Verträge | Besteller", bgb);
+        Assert.Equal(["bgb\nBesteller", "bgb\nKündigung", "hgb\nBesteller"], run.Translations.Keys.Order());
+    }
+
+    /// <summary>
+    /// Предел стоимости (решение владельца: $1 за ежедневный прогон): что не успело — не теряется, следующий прогон берёт
+    /// ровно остаток. Живая проверка на базе (украинский — переводов на него нет), в транзакции — откатывается.
+    /// </summary>
+    [SearchQualityFact]
+    public async Task Budget_stop_leaves_the_rest_for_the_next_run()
+    {
+        var connection = Environment.GetEnvironmentVariable("GESETZPORTAL_DB")
+            ?? "Host=localhost;Port=5432;Database=gesetzportal;Username=gesetzportal;Password=dev_password_change_me";
+        await using var db = new GesetzPortalDbContext(new DbContextOptionsBuilder<GesetzPortalDbContext>()
+            .UseNpgsql(connection, npgsql => npgsql.UseVector()).Options);
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        var options = new TitleTranslationOptions { Languages = ["uk"], Scope = "Core", ContextScope = "Core", SectionScope = "Core", IncludeLawTitles = false, Parallelism = 1 };
+        var model = new FakeModel();
+        TitleTranslationSync Sync() => new(db, options, NullLogger<TitleTranslationSync>.Instance, _ => model);
+
+        var first = Assert.Single(await Sync().RunAsync(CancellationToken.None, maxCostUsd: 0.01m));
+        output.WriteLine($"1-й прогон: нужно {first.Needed}, переведено {first.Translated}, осталось {first.Remaining}, ${first.CostUsd}");
+        Assert.True(first.StoppedByBudget);
+        Assert.Equal(TitleTranslationSync.General, first.Kind);
+        Assert.InRange(first.Translated, 1, first.Needed - 1);
+        Assert.Equal(first.Needed - first.Translated, first.Remaining);
+
+        var second = await Sync().RunAsync(CancellationToken.None, maxCostUsd: 10m);
+        var general = second.Single(s => s.Kind == TitleTranslationSync.General);
+        output.WriteLine($"2-й прогон: нужно {general.Needed}, переведено {general.Translated}; с учётом закона — {second[^1].Translated}");
+        Assert.Equal(first.Remaining, general.Needed);
+        Assert.Equal(0, general.Remaining);
+        Assert.False(general.StoppedByBudget);
+        var inLaw = second.Single(s => s.Kind == TitleTranslationSync.InLawContext);
+        Assert.Equal(0, inLaw.Remaining);
+        var sections = second.Single(s => s.Kind == TitleTranslationSync.Sections);
+        Assert.InRange(sections.Translated, 1, sections.Needed);   // тексты, совпавшие с заголовком нормы этого закона, — уже есть
+        Assert.Equal(inLaw.Translated + sections.Translated, await db.TitleTranslations.CountAsync(t => t.LanguageCode == "uk" && t.LawSlug != ""));
+        await transaction.RollbackAsync();
     }
 
     [Fact]

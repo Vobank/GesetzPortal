@@ -148,7 +148,8 @@
         if (!SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
         _page = await Reader.GetNormAsync(Slug, Segment, CancellationToken.None);
         if (_page is null) { Nav.NotFound(); return; }
-        _titles = await Titles.GetAsync(Lang, [_page.Title], CancellationToken.None);
+        _titles = await Titles.GetAsync(Lang, [_page.Title, .. _page.Breadcrumb.Select(c => c.Title)], CancellationToken.None,
+            lawSlug: _page.Law.Slug);
     }
 
     /// <summary>Оглавление закона на месте этой нормы (#p-573): человек возвращается туда, откуда пришёл.</summary>
@@ -160,7 +161,9 @@
         new(T["NavHome"], $"/{Lang}"),
         new(T["LawsHeading"], $"/{Lang}/gesetze"),
         new(norm.Law.Abbreviation, ContentsUrl(norm), "de", norm.Law.Title),
-        .. norm.Breadcrumb.Select(c => new TrailItem(c.Designation, null, "de", c.Title)),
+        // Раздел — подсказкой при наведении: немецкое название и автоматический перевод (решение владельца 03.11.2026)
+        .. norm.Breadcrumb.Select(c => new TrailItem(c.Designation, null, "de",
+            c.Title is { } t && _titles.GetValueOrDefault(t) is { } tr ? $"{t} — {tr}" : c.Title)),
         new(norm.Designation, null, "de", norm.Title),
     ];
 

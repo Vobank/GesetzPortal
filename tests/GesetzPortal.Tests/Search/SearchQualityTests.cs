@@ -178,7 +178,9 @@ public class SearchQualityTests(ITestOutputHelper output)
     [SearchQualityFact]
     public async Task Relevance_threshold_separates_legal_questions_from_unrelated()
     {
-        var (db, search) = CreateSearch(rewrite: true);
+        // GESETZPORTAL_REWRITE=0 — без переписывания, как на сервере без модели (решение владельца 03.11.2026): только замер
+        var rewrite = Environment.GetEnvironmentVariable("GESETZPORTAL_REWRITE") is not ("0" or "off");
+        var (db, search) = CreateSearch(rewrite);
         await using var _ = db;
         var threshold = new SearchOptions().MaxRelevantDistance;
         var rewrittenThreshold = new SearchOptions().MaxRelevantRewrittenDistance;
@@ -196,6 +198,7 @@ public class SearchQualityTests(ITestOutputHelper output)
 
         var failures = new List<string>();
         var unrelatedPassed = new List<string>();
+        var legalMarkedNotLegal = new List<string>();
         var minSlack = double.MaxValue;
         foreach (var (id, text, legal) in items)
         {
@@ -205,6 +208,7 @@ public class SearchQualityTests(ITestOutputHelper output)
             output.WriteLine(FormattableString.Invariant(
                 $"{id,-16} {(relevant ? "есть" : "нет "),-5} пять ближайших {result.MeaningCloseness:F3} переписанный {result.RewrittenCloseness:F3}{(result.RewriterSaysNotLegal ? " «не о праве»" : "")} ссылка {result.Hits.Any(h => h.ByCitation)} словарь {result.Terms.Count}"));
             if (legal && !relevant) failures.Add(id);
+            if (legal && result.RewriterSaysNotLegal) legalMarkedNotLegal.Add(id);
             if (!legal && relevant) unrelatedPassed.Add(id);
             // Бессмыслица (junk-*) не проходит никогда
             if (!legal && relevant && id.StartsWith("junk-")) failures.Add(id);
@@ -217,6 +221,8 @@ public class SearchQualityTests(ITestOutputHelper output)
         }
         output.WriteLine(FormattableString.Invariant(
             $"Вопросов: {items.Count(i => i.Legal)} правовых, {items.Count(i => !i.Legal)} посторонних. Пороги {threshold:F2} / {rewrittenThreshold:F2}; наименьший запас правового вопроса {minSlack:F3}; посторонних прошло: {unrelatedPassed.Count} ({string.Join(", ", unrelatedPassed)})"));
+        output.WriteLine($"Правовых не прошло: {failures.Count} ({string.Join(", ", failures)}); модель переписывания ответила «не правовой» на правовые: {legalMarkedNotLegal.Count} ({string.Join(", ", legalMarkedNotLegal)})");
+        if (!rewrite) return;
         Assert.True(failures.Count == 0, $"Порог {threshold}: не так у {string.Join(", ", failures)}");
     }
 

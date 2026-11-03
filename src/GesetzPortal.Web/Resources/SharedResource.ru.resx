@@ -222,4 +222,5 @@
   <data name="TopicDraft" xml:space="preserve"><value>Черновик — только для проверки, не опубликован</value></data>
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>немецкий текст — нужна проверка носителем</value></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>Нужна проверка: связанные нормы изменились</value></data>
+  <data name="SearchHowSearched" xml:space="preserve"><value>Как мы искали</value></data>
 </root>

@@ -553,6 +553,13 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)");
 
+                    b.Property<string>("LawSlug")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasDefaultValue("");
+
                     b.Property<string>("Model")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -574,7 +581,7 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("LanguageCode", "SourceHash")
+                    b.HasIndex("LanguageCode", "SourceHash", "LawSlug")
                         .IsUnique();
 
                     b.ToTable("TitleTranslations");

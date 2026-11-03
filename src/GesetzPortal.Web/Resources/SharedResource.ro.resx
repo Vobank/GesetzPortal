@@ -224,4 +224,5 @@
   <data name="TopicDraft" xml:space="preserve"><value>Ciornă – doar pentru verificare, nepublicată</value><comment>не проверено</comment></data>
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>text german – necesită verificare de un vorbitor nativ</value><comment>не проверено</comment></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>Necesită verificare: dispozițiile legate s-au schimbat</value><comment>не проверено</comment></data>
+  <data name="SearchHowSearched" xml:space="preserve"><value>Cum am căutat</value><comment>не проверено</comment></data>
 </root>

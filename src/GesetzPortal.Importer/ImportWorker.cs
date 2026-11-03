@@ -162,10 +162,18 @@ public sealed class ImportWorker(
         foreach (var s in await sync.RunAsync(ct))
         {
             logger.LogInformation(
-                "Перевод заголовков на {Lang}: нужно {Needed}, переведено {Done}, не прошло проверку {Failed}; токены {In} + {Out}, стоимость ${Cost:F4}{Budget}",
-                s.Language, s.Needed, s.Translated, s.Failed, s.InputTokens, s.OutputTokens, s.CostUsd,
-                s.StoppedByBudget ? " — ОСТАНОВЛЕНО: достигнут предел стоимости" : "");
-            if (s.Error is not null) logger.LogError("Перевод заголовков прерван: {Error}", s.Error);
+                "Перевод заголовков на {Lang} ({Kind}): нужно {Needed}, переведено {Done}, не прошло проверку {Failed}; токены {In} + {Out}, стоимость ${Cost:F4}",
+                s.Language, s.Kind, s.Needed, s.Translated, s.Failed, s.InputTokens, s.OutputTokens, s.CostUsd);
+            // Что не переведено — не теряется: в базе его нет, следующий прогон возьмёт его первым делом
+            if (s.StoppedByBudget)
+                logger.LogWarning(
+                    "Перевод заголовков ОСТАНОВЛЕН: достигнут предел ${Max} за прогон. Не переведено {Remaining} ({Kind}) — переведутся при следующем прогоне",
+                    s.MaxCostUsd, s.Remaining, s.Kind);
+            else if (s.Remaining > 0)
+                logger.LogInformation("Не переведено {Remaining} ({Kind}, не прошли проверку) — повторятся при следующем прогоне", s.Remaining, s.Kind);
+            if (s.Error is not null)
+                logger.LogError("Перевод заголовков прерван: {Error}. Не переведено {Remaining} ({Kind}) — переведутся при следующем прогоне",
+                    s.Error, s.Remaining, s.Kind);
         }
     }
 

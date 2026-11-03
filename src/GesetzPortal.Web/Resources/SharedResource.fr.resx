@@ -224,4 +224,5 @@
   <data name="TopicDraft" xml:space="preserve"><value>Brouillon – pour vérification, non publié</value><comment>не проверено</comment></data>
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>texte allemand – à vérifier par un locuteur natif</value><comment>не проверено</comment></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>À vérifier : les dispositions liées ont changé</value><comment>не проверено</comment></data>
+  <data name="SearchHowSearched" xml:space="preserve"><value>Comment nous avons cherché</value><comment>не проверено</comment></data>
 </root>

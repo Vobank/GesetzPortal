@@ -8,6 +8,14 @@ namespace GesetzPortal.Infrastructure.Search;
 /// </summary>
 public interface IQueryRewriter
 {
-    /// <summary>Немецкий поисковый запрос или null (выключено, сбой, пустой ответ).</summary>
-    Task<string?> RewriteAsync(string query, CancellationToken ct);
+    /// <summary>Ответ модели или null (выключено, сбой, пустой ответ) — тогда поиск только по исходному вопросу.</summary>
+    Task<QueryRewrite?> RewriteAsync(string query, CancellationToken ct);
 }
+
+/// <summary>
+/// Ответ модели переписывания: признак «это правовой вопрос» отдельным полем (решение владельца 03.11.2026 — не узнавать
+/// бессмыслицу по фразе в запросе) и немецкий поисковый запрос.
+/// </summary>
+/// <param name="IsLegal">Модель считает текст вопросом, на который может ответить право Германии.</param>
+/// <param name="Query">Немецкий поисковый запрос; null — не правовой вопрос (модели незачем его писать).</param>
+public sealed record QueryRewrite(bool IsLegal, string? Query);

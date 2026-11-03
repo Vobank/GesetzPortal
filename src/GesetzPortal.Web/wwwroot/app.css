@@ -1599,6 +1599,47 @@ html.gp-where .to-top { display: inline-flex; }
     .search-page .search-results__snippet { -webkit-line-clamp: 2; line-clamp: 2; }
 }
 
+/* Телефон: «Ответ на ваш вопрос» не дальше 1,3 экрана (решение владельца 03.11.2026) — поле вопроса в две строки с кнопкой
+   рядом, при нажатии раскрывается; словарь и плашки «Мы искали…» — под нормами, свёрнуто («Как мы искали») */
+@media (max-width: 40rem) {
+    .search-page .search-question { grid-template-columns: 1fr auto; align-items: start; gap: var(--space-2); margin-block-end: var(--space-3); }
+    .search-page .search-question textarea {
+        min-height: 0;
+        /* ровно две строки: нижнего отступа нет, иначе в нём видна обрезанная третья строка */
+        height: calc(2 * 1.45em + 0.5rem + 3px);
+        padding: 0.5rem var(--space-3) 0;
+        resize: none;
+        transition: height 0.15s ease;
+    }
+    .search-page .search-question textarea:focus { height: 8.5rem; padding-block-end: 0.5rem; }
+    .search-page .search-question .button {
+        min-height: calc(2 * 1.45 * 1.0625rem + 0.5rem + 3px);
+        max-width: 6.5rem;
+        padding-inline: var(--space-3);
+        white-space: normal;
+        line-height: 1.2;
+        text-align: center;
+    }
+    .search-page h1 { font-size: 1.375rem; margin-block-end: var(--space-2); }
+    .search-page .search-results__heading { margin-block-start: var(--space-4); }
+}
+.search-how { margin-block: var(--space-2) var(--space-3); font-size: 0.9375rem; color: var(--ink-soft); }
+.search-how > summary {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap);
+    cursor: pointer;
+    font-family: var(--font-ui);
+    color: var(--accent);
+}
+.search-how > summary:hover { text-decoration: underline; }
+.search-how > summary::-webkit-details-marker { display: none; }
+.search-how > summary::after { content: "▾"; margin-inline-start: 0.4em; font-size: 0.8em; }
+.search-how[open] > summary::after { content: "▴"; }
+.search-how[open] > summary { margin-block-end: var(--space-1); }
+.search-how .search-terms { margin-block: var(--space-1) var(--space-3); }
+@media (prefers-reduced-motion: reduce) { .search-page .search-question textarea { transition: none; } }
+
 /* Телефон: 3 нормы до «Ответ на ваш вопрос», 4-я и 5-я — под «Показать ещё нормы» (решение владельца 03.11.2026) */
 @media (max-width: 40rem) { .wide-only { display: none !important; } }
 @media (min-width: 40.0625rem) { .narrow-only { display: none !important; } }

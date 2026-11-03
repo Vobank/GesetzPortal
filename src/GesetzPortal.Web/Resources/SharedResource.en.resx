@@ -222,4 +222,5 @@
   <data name="TopicDraft" xml:space="preserve"><value>Draft – for review only, not published</value></data>
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>German text: needs checking by a native speaker</value></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>Needs review: related provisions have changed</value></data>
+  <data name="SearchHowSearched" xml:space="preserve"><value>How we searched</value></data>
 </root>

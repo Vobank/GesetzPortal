@@ -30,6 +30,18 @@ public sealed class TitleTranslationOptions
     /// <summary>Переводить и названия законов (для «Все законы»).</summary>
     public bool IncludeLawTitles { get; set; } = true;
 
+    /// <summary>
+    /// Законы, заголовки которых переводятся ещё и с учётом закона и раздела оглавления (свой перевод для каждого закона):
+    /// Core — 22 закона ядра (решение владельца 03.11.2026), None — не переводить так.
+    /// </summary>
+    public string ContextScope { get; set; } = "Core";
+
+    /// <summary>
+    /// Законы, у которых переводятся названия разделов оглавления («Buch 2 Recht der Schuldverhältnisse»), с учётом закона
+    /// и вышестоящих разделов (решение владельца 03.11.2026): All — все, Core, Main, None — не переводить.
+    /// </summary>
+    public string SectionScope { get; set; } = "All";
+
     public int BatchSize { get; set; } = 100;
     public int Parallelism { get; set; } = 4;
 
@@ -41,8 +53,15 @@ public sealed class TitleTranslationOptions
     public decimal OutputPricePerMTok { get; set; } = 0.50m;
 }
 
-/// <summary>Заголовок для перевода: немецкий текст и подсказка, откуда он (сокращение закона или «Gesetz»).</summary>
-public sealed record TitleSource(string Text, string Context);
+/// <summary>
+/// Заголовок для перевода: немецкий текст и подсказка, откуда он (сокращение закона, «Gesetz» или раздел оглавления).
+/// <paramref name="LawSlug"/> и <paramref name="Statute"/> — перевод для одного закона: в запросе первая строка — закон.
+/// </summary>
+public sealed record TitleSource(string Text, string Context, string? LawSlug = null, string? Statute = null)
+{
+    /// <summary>Ключ результата: немецкий текст (общий перевод) или закон + текст.</summary>
+    public string Id => LawSlug is null ? Text : $"{LawSlug}\n{Text}";
+}
 
 /// <summary>Учёт стоимости по ответам API (реальные токены) и жёсткий предел.</summary>
 public sealed class TranslationBudget(decimal maxUsd, decimal inputPerMTok, decimal outputPerMTok)
@@ -78,10 +97,15 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
         "for a legal information website for laypeople and lawyers. Translate precisely, using established terminology for " +
         "German law in that language; keep German legal concepts recognisable (do not localise them to another country's law). " +
         "No explanations and no German words in the output, except abbreviations that appear in the heading. " +
-        "Input: numbered lines 'N. context | heading'. Output exactly one line per input: 'N. translation' — " +
+        "Input: numbered lines 'N. context | heading'. The context is the statute's abbreviation or the part of the " +
+        "statute's table of contents the heading belongs to; if the input starts with a line 'Statute: …', all headings " +
+        "come from that statute. Use the statute and the context to choose the term that fits this area of law; " +
+        "give one translation, not alternatives. Translate only the heading itself: do not repeat the context and do not " +
+        "add a designation such as 'Buch 2', 'Abschnitt 3' or 'Titel 9' that is not part of the heading. " +
+        "Output exactly one line per input: 'N. translation' — " +
         "the translation of the heading only, without the context and without the '|' sign.";
 
-    /// <summary>Перевести заголовки; результат — немецкий текст → перевод (только прошедшие проверку).</summary>
+    /// <summary>Перевести заголовки; результат — <see cref="TitleSource.Id"/> → перевод (только прошедшие проверку).</summary>
     public async Task<TranslationRun> TranslateAsync(IReadOnlyList<TitleSource> sources, Language target, CancellationToken ct)
     {
         var done = new Dictionary<string, string>();
@@ -90,7 +114,8 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
         string? error = null;
         var rejections = new Rejections();
 
-        var batches = sources.Chunk(Math.Max(1, options.BatchSize)).ToList();
+        // Пакет — заголовки одного закона (для перевода с учётом закона) или общие
+        var batches = sources.GroupBy(s => s.Statute ?? "").SelectMany(g => g.Chunk(Math.Max(1, options.BatchSize))).ToList();
         using var gate = new SemaphoreSlim(Math.Max(1, options.Parallelism));
         var tasks = batches.Select(async batch =>
         {
@@ -112,7 +137,7 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
                 {
                     foreach (var kv in ok) done[kv.Key] = kv.Value;
                     foreach (var kv in retried) done[kv.Key] = kv.Value;
-                    failed.AddRange(bad.Select(b => b.Text).Where(t => !retried.ContainsKey(t)));
+                    failed.AddRange(bad.Select(b => b.Id).Where(id => !retried.ContainsKey(id)));
                 }
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
@@ -130,6 +155,9 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
         IReadOnlyList<TitleSource> batch, Language target, Rejections rejections, CancellationToken ct)
     {
         var user = new StringBuilder();
+        // С немецкой строкой «Statute: …» модель иногда отвечала по-немецки целым пакетом (прогон 03.11.2026) — язык явно
+        user.Append("Target language: ").Append(target.EnglishName).Append('\n');
+        if (batch[0].Statute is { } statute) user.Append("Statute: ").Append(OneLine(statute)).Append('\n');
         for (var i = 0; i < batch.Count; i++)
             user.Append(i + 1).Append(". ").Append(batch[i].Context).Append(" | ").Append(OneLine(batch[i].Text)).Append('\n');
 
@@ -146,7 +174,7 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
                 ? Check(batch[i].Text, text, target)
                 : reply.StopReason is { } stop && stop.Contains("max_tokens", StringComparison.OrdinalIgnoreCase)
                     ? "ответ обрезан (max_tokens)" : "нет строки в ответе";
-            if (reason is null) ok[batch[i].Text] = text!;
+            if (reason is null) ok[batch[i].Id] = text!;
             else
             {
                 bad.Add(batch[i]);
@@ -159,7 +187,7 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
     /// <summary>Грубая оценка стоимости пакета до запроса: ~10 токенов на 30 знаков входа, перевод — вдвое длиннее.</summary>
     private decimal EstimateUsd(IReadOnlyList<TitleSource> batch)
     {
-        var chars = batch.Sum(b => b.Text.Length + b.Context.Length + 6) + 900;
+        var chars = batch.Sum(b => b.Text.Length + b.Context.Length + 6) + (batch[0].Statute?.Length ?? 0) + 1100;
         long input = chars / 3, output = chars * 2 / 3 + batch.Count * 6;
         return budget.Cost(input, output);
     }
@@ -197,6 +225,12 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
         if (string.IsNullOrWhiteSpace(translation)) return "пусто";
         if (translation.Length > source.Length * 3 + 40) return "слишком длинно";
         if (translation.Contains('|')) return "служебный знак";
+        // «Компетенция / Подсудность» — модель дала два варианта (заголовок в двух разделах закона, прогон 03.11.2026)
+        if (translation.Contains(" / ") && !source.Contains('/')) return "два варианта";
+        // Повтор подсказки-пути «Глава 2 › Раздел 1 …» или обозначения раздела, которого нет в заголовке (прогон 03.11.2026)
+        if (translation.Contains('›') && !source.Contains('›')) return "повтор раздела";
+        if (target.Code is "ru" or "uk" && DesignationRegex().IsMatch(translation) && !SourceDesignationRegex().IsMatch(source))
+            return "повтор обозначения раздела";
         if (target.Code is "ru" or "uk")
         {
             foreach (Match w in LatinWordRegex().Matches(translation))
@@ -219,6 +253,12 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
 
     [GeneratedRegex(@"\s+")]
     private static partial Regex SpacesRegex();
+
+    [GeneratedRegex(@"^(книга|часть|раздел|глава|подраздел|подглава|титул|подтитул|отдел|розділ|частина|підрозділ)\s+[0-9IVXLCivxlcа-яіїє]+[a-zа-я]?\s*[.:—–-]\s", RegexOptions.IgnoreCase)]
+    private static partial Regex DesignationRegex();
+
+    [GeneratedRegex(@"^(buch|teil|abschnitt|unterabschnitt|kapitel|titel|untertitel|anlage|artikel)\s", RegexOptions.IgnoreCase)]
+    private static partial Regex SourceDesignationRegex();
 }
 
 /// <summary>

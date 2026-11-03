@@ -224,4 +224,5 @@
   <data name="TopicDraft" xml:space="preserve"><value>Taslak – yalnızca kontrol için, yayımlanmadı</value><comment>не проверено</comment></data>
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>Almanca metin: anadili konuşan biri kontrol etmeli</value><comment>не проверено</comment></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>Kontrol gerekli: ilgili hükümler değişti</value><comment>не проверено</comment></data>
+  <data name="SearchHowSearched" xml:space="preserve"><value>Nasıl aradık</value><comment>не проверено</comment></data>
 </root>

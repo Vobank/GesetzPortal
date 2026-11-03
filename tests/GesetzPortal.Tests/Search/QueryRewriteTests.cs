@@ -67,8 +67,8 @@ public class QueryRewriteTests
     {
         var model = new FakeModel(_ => "Mietsicherheit Rückzahlung");
         var rewriter = Rewriter(model, new FakeModel(_ => throw new InvalidOperationException()));
-        Assert.Equal("Mietsicherheit Rückzahlung", await rewriter.RewriteAsync("не вернули залог", CancellationToken.None));
-        Assert.Equal("Mietsicherheit Rückzahlung", await rewriter.RewriteAsync("не вернули залог", CancellationToken.None));
+        Assert.Equal("Mietsicherheit Rückzahlung", (await rewriter.RewriteAsync("не вернули залог", CancellationToken.None))?.Query);
+        Assert.Equal("Mietsicherheit Rückzahlung", (await rewriter.RewriteAsync("не вернули залог", CancellationToken.None))?.Query);
         Assert.Equal(1, model.Calls);
     }
 
@@ -79,12 +79,30 @@ public class QueryRewriteTests
         var failing = new FakeModel(_ => throw new HttpRequestException("token repeat limit reached"));
         var retry = new FakeModel(_ => "Aufenthaltserlaubnis Verlängerung vorübergehender Schutz");
         Assert.Equal("Aufenthaltserlaubnis Verlängerung vorübergehender Schutz",
-            await Rewriter(failing, retry).RewriteAsync("продлить вид на жительство", CancellationToken.None));
+            (await Rewriter(failing, retry).RewriteAsync("продлить вид на жительство", CancellationToken.None))?.Query);
 
         // Обе попытки не удались — null: поиск идёт только по исходному вопросу
         var empty = new FakeModel(_ => "");
         Assert.Null(await Rewriter(failing, empty).RewriteAsync("продлить вид на жительство", CancellationToken.None));
     }
+
+    /// <summary>Признак «правовой вопрос» — отдельной строкой (решение владельца 03.11.2026), не по фразе в запросе.</summary>
+    [Theory]
+    [InlineData("LEGAL: yes\nQUERY: Kündigung Eigenbedarf Vermieter", true, "Kündigung Eigenbedarf Vermieter")]
+    [InlineData("**LEGAL:** yes\n**QUERY:** Mietsicherheit Rückzahlung", true, "Mietsicherheit Rückzahlung")]
+    [InlineData("LEGAL: no\nQUERY:", false, null)]
+    [InlineData("LEGAL: No\nQUERY: Kochrezept", false, null)]
+    [InlineData("Mietsicherheit Rückzahlung", true, "Mietsicherheit Rückzahlung")]   // без строки LEGAL — правовой
+    [InlineData("LEGAL: yes\nQUERY: keine rechtliche Fragestellung", true, "keine rechtliche Fragestellung")]   // фразу больше не узнаём
+    public void Legal_flag_is_a_separate_field(string reply, bool legal, string? query)
+    {
+        var parsed = QueryRewritePrompt.Parse(reply)!;
+        Assert.Equal(legal, parsed.IsLegal);
+        Assert.Equal(query, parsed.Query);
+    }
+
+    [Fact]
+    public void Legal_yes_without_query_is_unusable() => Assert.Null(QueryRewritePrompt.Parse("LEGAL: yes\nQUERY:"));
 
     [Theory]
     [InlineData("Short", QueryRewritePrompt.Short)]

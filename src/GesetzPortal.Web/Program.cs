@@ -60,6 +60,15 @@ app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages:
 // На сервере — только https. Локально сайт работает по http (профиль "http"), перенаправление не нужно.
 if (!app.Environment.IsDevelopment()) app.UseHttpsRedirection();
 
+// Конфиденциальность поиска (решение владельца 03.11.2026): вопрос из адреса страницы (?q=…) не должен попадать в журналы.
+// Браузер передаёт прежний адрес в заголовке Referer при переходе со страницы поиска на норму, а журналы прокси-сервера
+// его записывают; strict-origin — только адрес сайта, без пути и вопроса (и для своих страниц, и для чужих).
+app.Use(async (context, next) =>
+{
+    context.Response.Headers["Referrer-Policy"] = "strict-origin";
+    await next();
+});
+
 // Адрес скрытого языка ("/uk/…") — та же страница по-немецки
 var visible = app.Services.GetRequiredService<VisibleLanguages>();
 app.Use(async (context, next) =>

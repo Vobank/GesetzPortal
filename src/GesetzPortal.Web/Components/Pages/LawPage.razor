@@ -134,6 +134,7 @@
         _outline = await Reader.GetOutlineAsync(Slug, CancellationToken.None);
         if (_outline is null) { Nav.NotFound(); return; }
         _ordinances = await Reader.GetOrdinancesBasedOnAsync(_outline.Law.Id, CancellationToken.None);
-        _titles = await Titles.GetAsync(Lang, [_outline.Law.Title, .. Flatten(_outline.Items).Select(i => i.Title)], CancellationToken.None);
+        _titles = await Titles.GetAsync(Lang, [_outline.Law.Title, .. Flatten(_outline.Items).Select(i => i.Title)], CancellationToken.None,
+            lawSlug: _outline.Law.Slug);
     }
 }

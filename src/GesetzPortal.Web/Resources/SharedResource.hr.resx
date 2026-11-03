@@ -224,4 +224,5 @@
   <data name="TopicDraft" xml:space="preserve"><value>Nacrt – samo za provjeru, nije objavljeno</value><comment>не проверено</comment></data>
   <data name="TopicGermanUnchecked" xml:space="preserve"><value>njemački tekst – potrebna provjera izvornog govornika</value><comment>не проверено</comment></data>
   <data name="TopicNeedsReview" xml:space="preserve"><value>Potrebna provjera: povezani propisi su se promijenili</value><comment>не проверено</comment></data>
+  <data name="SearchHowSearched" xml:space="preserve"><value>Kako smo tražili</value><comment>не проверено</comment></data>
 </root>

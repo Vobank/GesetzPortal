@@ -36,7 +36,7 @@
                 <details open="@(!Collapse)">
                     <summary>
                         <span class="outline__node-desig">@item.Designation</span>
-                        <span class="outline__node-title">@item.Title</span>
+                        <span class="outline__node-title">@item.Title@NodeTranslation(item)</span>
                         <span class="count">@item.NormCount</span>
                     </summary>
                     <OutlineList Items="item.Children" Lang="@Lang" Slug="@Slug" Depth="Depth + 1" Collapse="Collapse" Translations="Translations" />
@@ -48,7 +48,7 @@
             <li class="outline__node">
                 <div class="outline__node-head">
                     <span class="outline__node-desig">@item.Designation</span>
-                    <span class="outline__node-title">@item.Title</span>
+                    <span class="outline__node-title">@item.Title@NodeTranslation(item)</span>
                 </div>
                 <OutlineList Items="item.Children" Lang="@Lang" Slug="@Slug" Depth="Depth + 1" Collapse="Collapse" Translations="Translations" />
             </li>
@@ -64,6 +64,15 @@
     [Parameter] public int Depth { get; set; }
     [Parameter] public bool Collapse { get; set; }
 
-    /// <summary>Переводы заголовков норм (Q22): немецкий заголовок → перевод; null — без переводов.</summary>
+    /// <summary>Переводы заголовков норм и разделов (Q22): немецкий заголовок → перевод; null — без переводов.</summary>
     [Parameter] public IReadOnlyDictionary<string, string>? Translations { get; set; }
+
+    /// <summary>Перевод названия раздела под немецким (решение владельца 03.11.2026) — автоматический.</summary>
+    private RenderFragment NodeTranslation(OutlineItem item) => __builder =>
+    {
+        if (item.Title is { } title && Translations?.GetValueOrDefault(title) is { } translated)
+        {
+            <span class="title-translation" lang="@Lang" title="@T["TitleMachineTranslated"]">@translated</span>
+        }
+    };
 }

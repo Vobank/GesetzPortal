@@ -49,11 +49,21 @@ public sealed class QueryRewriteOptions
 /// <summary>Инструкции для модели и очистка её ответа.</summary>
 public static partial class QueryRewritePrompt
 {
+    /// <summary>
+    /// Формат ответа: признак «правовой вопрос» отдельной строкой (решение владельца 03.11.2026), затем запрос. Признак —
+    /// второй сигнал порога «подходящих норм» (S13a): ответ «no» — по переписанному не ищем и его не учитываем.
+    /// </summary>
+    public const string Format =
+        " Answer in exactly two lines. Line 1: 'LEGAL: yes' if the text is a question or a problem that German law can " +
+        "answer (rights and duties, contracts, rent, work, money, family, authorities, residence, asylum, taxes, fines, " +
+        "courts, also when badly written or in another language), otherwise 'LEGAL: no' (greetings, nonsense, recipes, " +
+        "weather, sports, trivia). Line 2: 'QUERY: ' followed by the search query; leave it empty if LEGAL is no.";
+
     public const string System =
         "You turn a layperson's question about German law (any language, may contain typos) into a short German search query " +
         "for a database of German federal statutes. Correct typos, identify what the person actually asks, and write 5-15 German " +
         "legal terms as they appear in statute texts (e.g. 'Kündigung Eigenbedarf Vermieter Familienangehörige'). " +
-        "Do not name paragraph numbers. Output only the query, one line.";
+        "Do not name paragraph numbers." + Format;
 
     /// <summary>Короткий вариант: 5–8 ключевых слов, без общих слов, подходящих к любому вопросу.</summary>
     public const string Short =
@@ -61,12 +71,27 @@ public static partial class QueryRewritePrompt
         "for a database of German federal statutes. Correct typos and identify what the person actually asks. Write only 5-8 " +
         "key German legal terms that are specific to this question, as they appear in statute texts (e.g. 'Mietminderung Mangel " +
         "Mietsache'). Leave out general words that fit almost any legal question (Anspruch, Voraussetzungen, Gesetz, Frist, Antrag, " +
-        "Recht, Regelung, Person) unless they are the core of the question. Do not name paragraph numbers. " +
-        "Output only the query, one line.";
+        "Recht, Regelung, Person) unless they are the core of the question. Do not name paragraph numbers." + Format;
 
     /// <summary>Инструкции по названию из настройки <see cref="QueryRewriteOptions.Prompt"/>.</summary>
     public static string For(string? name) =>
         string.Equals(name?.Trim(), "Short", StringComparison.OrdinalIgnoreCase) ? Short : System;
+
+    /// <summary>
+    /// Ответ модели → признак и запрос. Строки «LEGAL: yes/no» нет — считаем правовым (модель не ответила по формату,
+    /// судить не по чему). «no» — запрос не нужен. «yes» без пригодного запроса — null (ответ непригоден, повтор).
+    /// </summary>
+    public static QueryRewrite? Parse(string reply)
+    {
+        var legal = LegalRegex().Match(reply);
+        var isLegal = !legal.Success || legal.Groups[1].Value.ToLowerInvariant() is "yes" or "ja" or "true";
+        if (!isLegal) return new QueryRewrite(false, null);
+        var query = Clean(LegalRegex().Replace(reply, ""));
+        return query is null ? null : new QueryRewrite(true, query);
+    }
+
+    [GeneratedRegex(@"^[\s*#>-]*(?:legal|rechtsfrage|rechtlich)\s*:\s*\**\s*(yes|no|ja|nein|true|false)\b.*$", RegexOptions.IgnoreCase | RegexOptions.Multiline)]
+    private static partial Regex LegalRegex();
 
     /// <summary>Самый длинный допустимый запрос: дальше модель уже не перечисляет слова, а рассуждает.</summary>
     public const int MaxLength = 300;
@@ -123,13 +148,13 @@ public sealed class QueryRewriter(QueryRewriteOptions options, ILogger<QueryRewr
     Func<double, IChatModel>? createModel = null) : IQueryRewriter
 {
     private const int CacheSize = 2000;
-    private readonly ConcurrentDictionary<string, string> _cache = new(StringComparer.Ordinal);
+    private readonly ConcurrentDictionary<string, QueryRewrite> _cache = new(StringComparer.Ordinal);
     private readonly Lazy<IChatModel> _model = new(() => (createModel ?? (t => CreateModel(options, t)))(0));
     private readonly Lazy<IChatModel> _retryModel = new(() => (createModel ?? (t => CreateModel(options, t)))(0.4));
 
     public string ModelName => _model.Value.Name;
 
-    public async Task<string?> RewriteAsync(string query, CancellationToken ct)
+    public async Task<QueryRewrite?> RewriteAsync(string query, CancellationToken ct)
     {
         if (!options.Enabled) return null;
         if (_cache.TryGetValue(query, out var cached)) return cached;
@@ -147,14 +172,14 @@ public sealed class QueryRewriter(QueryRewriteOptions options, ILogger<QueryRewr
         return result;
     }
 
-    private async Task<string?> TryAsync(IChatModel model, string query, CancellationToken ct)
+    private async Task<QueryRewrite?> TryAsync(IChatModel model, string query, CancellationToken ct)
     {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
         timeout.CancelAfter(TimeSpan.FromSeconds(options.TimeoutSeconds));
         try
         {
             var reply = await model.CompleteAsync(QueryRewritePrompt.For(options.Prompt), query, timeout.Token);
-            return QueryRewritePrompt.Clean(reply.Text);
+            return QueryRewritePrompt.Parse(reply.Text);
         }
         catch (Exception ex) when (!ct.IsCancellationRequested)
         {
@@ -170,7 +195,7 @@ public sealed class QueryRewriter(QueryRewriteOptions options, ILogger<QueryRewr
             Model = options.Model,
             Endpoint = options.Endpoint,
             ContextTokens = 2048,
-            MaxAnswerTokens = 120,
+            MaxAnswerTokens = 140,
             Temperature = temperature,
             Think = "false",
             Effort = "low",

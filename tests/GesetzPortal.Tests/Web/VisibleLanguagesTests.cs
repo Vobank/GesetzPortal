@@ -51,6 +51,23 @@ public class VisibleLanguagesTests
         Assert.Equal(["de", "ru"], With(codes).All.Select(l => l.Code));
     }
 
+    /// <summary>
+    /// Запущенный сайт (решения владельца 03.11.2026): консультация и темы выключены; переписывание поиска выключено —
+    /// через Anthropic только после ответа юриста о передаче данных в США, gemma на сервере без видеокарты нет.
+    /// </summary>
+    [Fact]
+    public void Production_settings_turn_off_consultation_topics_and_rewriting()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "GesetzPortal.slnx"))) dir = dir.Parent;
+        var path = Path.Combine(dir!.FullName, "src", "GesetzPortal.Web", "appsettings.Production.json");
+        using var json = System.Text.Json.JsonDocument.Parse(File.ReadAllText(path),
+            new System.Text.Json.JsonDocumentOptions { CommentHandling = System.Text.Json.JsonCommentHandling.Skip });
+        Assert.False(json.RootElement.GetProperty("QuestionPage").GetProperty("Enabled").GetBoolean());
+        Assert.False(json.RootElement.GetProperty("Topics").GetProperty("Enabled").GetBoolean());
+        Assert.Equal("Off", json.RootElement.GetProperty("QueryRewrite").GetProperty("Provider").GetString());
+    }
+
     [Fact]
     public void Core_best_match_without_filter_is_unchanged() =>
         Assert.Equal("uk", SupportedLanguages.BestMatch("uk-UA,uk;q=0.9,ru;q=0.8")?.Code);
