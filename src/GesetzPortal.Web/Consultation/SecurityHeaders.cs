@@ -21,11 +21,11 @@ public static class SecurityHeaders
 
     public static void Use(WebApplication app)
     {
-        var https = !app.Environment.IsDevelopment();
         app.Use(async (context, next) =>
         {
             var h = context.Response.Headers;
-            h["Content-Security-Policy"] = https ? ContentSecurityPolicy + "; upgrade-insecure-requests" : ContentSecurityPolicy;
+            // upgrade-insecure-requests — только когда страница уже пришла по https (за Caddy: X-Forwarded-Proto)
+            h["Content-Security-Policy"] = context.Request.IsHttps ? ContentSecurityPolicy + "; upgrade-insecure-requests" : ContentSecurityPolicy;
             h["X-Content-Type-Options"] = "nosniff";
             h["X-Frame-Options"] = "DENY";
             h["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()";

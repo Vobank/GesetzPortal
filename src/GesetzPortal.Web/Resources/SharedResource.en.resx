@@ -235,4 +235,5 @@
   <data name="ReportErrorThanks" xml:space="preserve"><value>Thank you! Your report has been received.</value></data>
   <data name="ReportErrorTooMany" xml:space="preserve"><value>We are receiving too many reports right now. Please try again later.</value></data>
   <data name="ReportErrorBack" xml:space="preserve"><value>Back to the page</value></data>
+  <data name="NeighboursEnd" xml:space="preserve"><value>Neighbouring provisions – end of page</value></data>
 </root>

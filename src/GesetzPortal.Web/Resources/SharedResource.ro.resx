@@ -237,4 +237,5 @@
   <data name="ReportErrorThanks" xml:space="preserve"><value>Mulțumim! Mesajul a fost primit.</value><comment>не проверено</comment></data>
   <data name="ReportErrorTooMany" xml:space="preserve"><value>Acum sunt prea multe mesaje. Încercați mai târziu.</value><comment>не проверено</comment></data>
   <data name="ReportErrorBack" xml:space="preserve"><value>Înapoi la pagină</value><comment>не проверено</comment></data>
+  <data name="NeighboursEnd" xml:space="preserve"><value>Norme vecine – sfârșitul paginii</value><comment>не проверено</comment></data>
 </root>

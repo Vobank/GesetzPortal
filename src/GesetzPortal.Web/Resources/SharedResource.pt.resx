@@ -237,4 +237,5 @@
   <data name="ReportErrorThanks" xml:space="preserve"><value>Obrigado! A sua mensagem foi recebida.</value><comment>не проверено</comment></data>
   <data name="ReportErrorTooMany" xml:space="preserve"><value>Neste momento há demasiadas mensagens. Tente mais tarde.</value><comment>не проверено</comment></data>
   <data name="ReportErrorBack" xml:space="preserve"><value>Voltar à página</value><comment>не проверено</comment></data>
+  <data name="NeighboursEnd" xml:space="preserve"><value>Normas vizinhas – fim da página</value><comment>не проверено</comment></data>
 </root>

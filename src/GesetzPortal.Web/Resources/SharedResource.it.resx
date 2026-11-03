@@ -237,4 +237,5 @@
   <data name="ReportErrorThanks" xml:space="preserve"><value>Grazie! La segnalazione è arrivata.</value><comment>не проверено</comment></data>
   <data name="ReportErrorTooMany" xml:space="preserve"><value>Al momento arrivano troppe segnalazioni. Riprovi più tardi.</value><comment>не проверено</comment></data>
   <data name="ReportErrorBack" xml:space="preserve"><value>Torna alla pagina</value><comment>не проверено</comment></data>
+  <data name="NeighboursEnd" xml:space="preserve"><value>Norme vicine – fine pagina</value><comment>не проверено</comment></data>
 </root>

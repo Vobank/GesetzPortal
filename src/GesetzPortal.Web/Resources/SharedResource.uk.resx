@@ -237,4 +237,5 @@
   <data name="ReportErrorThanks" xml:space="preserve"><value>Дякуємо! Повідомлення отримано.</value><comment>не проверено</comment></data>
   <data name="ReportErrorTooMany" xml:space="preserve"><value>Зараз надто багато повідомлень. Спробуйте пізніше.</value><comment>не проверено</comment></data>
   <data name="ReportErrorBack" xml:space="preserve"><value>Повернутися на сторінку</value><comment>не проверено</comment></data>
+  <data name="NeighboursEnd" xml:space="preserve"><value>Сусідні норми — кінець сторінки</value><comment>не проверено</comment></data>
 </root>

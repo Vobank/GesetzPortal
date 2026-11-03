@@ -235,4 +235,5 @@
   <data name="ReportErrorThanks" xml:space="preserve"><value>Спасибо! Сообщение получено.</value></data>
   <data name="ReportErrorTooMany" xml:space="preserve"><value>Сейчас слишком много сообщений. Попробуйте позже.</value></data>
   <data name="ReportErrorBack" xml:space="preserve"><value>Вернуться на страницу</value></data>
+  <data name="NeighboursEnd" xml:space="preserve"><value>Соседние нормы — конец страницы</value></data>
 </root>

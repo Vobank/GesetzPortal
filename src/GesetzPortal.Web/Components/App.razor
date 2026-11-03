@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="@Language.Code" dir="@(Language.IsRightToLeft ? "rtl" : "ltr")">
 
 <head>
@@ -7,7 +7,7 @@
     <base href="/" />
     <ResourcePreloader />
     <link rel="icon" href="@Assets["favicon.svg"]" type="image/svg+xml" />
-    <link rel="preload" href="fonts/SourceSans3-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/GPSans3-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="@Assets["app.css"]" />
     <link rel="stylesheet" href="@Assets["GesetzPortal.Web.styles.css"]" />
     @* Карта модулей (ImportMap) не нужна: модули подключаются по адресу; её встроенный скрипт мешал бы строгой CSP (D30) *@
@@ -16,14 +16,23 @@
 
 <body>
     <Routes />
-    <ReconnectModal />
-    <script src="@Assets["_framework/blazor.web.js"]"></script>
+    @* blazor.web.js (~47 КБ) — только на странице ответа: там потоковый вывод (StreamRendering). Остальные страницы —
+       обычный HTML без интерактивных частей (D32); окно переподключения не нужно *@
+    @if (NeedsBlazorScript)
+    {
+        <script src="@Assets["_framework/blazor.web.js"]"></script>
+    }
     <script src="@Assets["reading.js"]"></script>
 </body>
 
 </html>
 
 @code {
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+
+    /// <summary>Страница ответа /{язык}/frage — единственная с потоковым выводом.</summary>
+    private bool NeedsBlazorScript => HttpContext?.Request.Path.Value?.Split('/', StringSplitOptions.RemoveEmptyEntries) is [_, "frage", ..];
+
     // Язык уже выставлен по адресу (PathCultureProvider); у страниц ошибок — немецкий
     private static Language Language => SiteLanguage.Current;
 }

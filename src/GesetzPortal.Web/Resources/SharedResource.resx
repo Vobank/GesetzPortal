@@ -235,4 +235,5 @@
   <data name="ReportErrorThanks" xml:space="preserve"><value>Danke! Ihre Meldung ist angekommen.</value></data>
   <data name="ReportErrorTooMany" xml:space="preserve"><value>Gerade gehen sehr viele Meldungen ein. Bitte versuchen Sie es später noch einmal.</value></data>
   <data name="ReportErrorBack" xml:space="preserve"><value>Zurück zur Seite</value></data>
+  <data name="NeighboursEnd" xml:space="preserve"><value>Benachbarte Vorschriften – Seitenende</value></data>
 </root>

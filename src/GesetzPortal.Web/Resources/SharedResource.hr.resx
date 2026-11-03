@@ -237,4 +237,5 @@
   <data name="ReportErrorThanks" xml:space="preserve"><value>Hvala! Prijava je zaprimljena.</value><comment>не проверено</comment></data>
   <data name="ReportErrorTooMany" xml:space="preserve"><value>Trenutačno ima previše prijava. Pokušajte kasnije.</value><comment>не проверено</comment></data>
   <data name="ReportErrorBack" xml:space="preserve"><value>Natrag na stranicu</value><comment>не проверено</comment></data>
+  <data name="NeighboursEnd" xml:space="preserve"><value>Susjedne odredbe – kraj stranice</value><comment>не проверено</comment></data>
 </root>

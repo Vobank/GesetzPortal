@@ -41,6 +41,15 @@ builder.Services.AddSingleton(new SearchQueryStore(new Microsoft.Extensions.Cach
 builder.Services.AddSingleton<ErrorReportLimiter>();
 // Защита от ботов (D30): ограничение частоты поиска и «Сообщить об ошибке» по IP — только счётчик в памяти
 SecurityHeaders.AddRateLimits(builder.Services);
+// Сжатие страниц (D32): оглавление BGB — 1 МБ HTML; на сервере сжимает и Caddy, здесь — на случай работы без него.
+// Секретов в страницах рядом с введённым текстом нет (форма консультации на сервере выключена) — риск BREACH не возникает.
+builder.Services.AddResponseCompression(options =>
+{
+    options.EnableForHttps = true;
+    options.Providers.Add<Microsoft.AspNetCore.ResponseCompression.BrotliCompressionProvider>();
+    options.Providers.Add<Microsoft.AspNetCore.ResponseCompression.GzipCompressionProvider>();
+});
+builder.Services.Configure<Microsoft.AspNetCore.ResponseCompression.BrotliCompressionProviderOptions>(o => o.Level = System.IO.Compression.CompressionLevel.Fastest);
 // HSTS: год, без поддоменов и без preload — домен ещё не выбран (D30, решил сам)
 builder.Services.AddHsts(options => { options.MaxAge = TimeSpan.FromDays(365); options.IncludeSubDomains = false; });
 builder.Services.AddSingleton<SiteFacts>();
@@ -67,6 +76,18 @@ if (!app.Environment.IsDevelopment())
 }
 // Заголовки безопасности: CSP, nosniff, запрет встраивания и др. (D30)
 SecurityHeaders.Use(app);
+app.UseResponseCompression();
+// Шрифты (D32): имя файла меняется вместе с содержимым — кэш на год
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path.StartsWithSegments("/fonts"))
+        context.Response.OnStarting(() =>
+        {
+            context.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
+            return Task.CompletedTask;
+        });
+    await next();
+});
 app.UseRateLimiter();
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
 

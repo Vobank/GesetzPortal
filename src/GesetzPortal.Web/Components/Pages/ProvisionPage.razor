@@ -87,7 +87,7 @@
         }
         <p class="report-link"><a href="@ErrorReports.LinkFor(Lang, $"/{Lang}/gesetze/{norm.Law.Slug}/{norm.Segment}")">@T["ReportError"]</a></p>
 
-        <nav class="pager" aria-label="@T["Neighbours"]">
+        <nav class="pager" aria-label="@T["NeighboursEnd"]">
             @if (norm.Previous is { } previous)
             {
                 <a class="pager__prev" rel="prev" href="@Citation.UrlFor(Lang, norm.Law.Slug, previous.Segment)">

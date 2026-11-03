@@ -237,4 +237,5 @@
   <data name="ReportErrorThanks" xml:space="preserve"><value>¡Gracias! Hemos recibido su aviso.</value><comment>не проверено</comment></data>
   <data name="ReportErrorTooMany" xml:space="preserve"><value>Ahora hay demasiados avisos. Inténtelo más tarde.</value><comment>не проверено</comment></data>
   <data name="ReportErrorBack" xml:space="preserve"><value>Volver a la página</value><comment>не проверено</comment></data>
+  <data name="NeighboursEnd" xml:space="preserve"><value>Normas contiguas – final de la página</value><comment>не проверено</comment></data>
 </root>
