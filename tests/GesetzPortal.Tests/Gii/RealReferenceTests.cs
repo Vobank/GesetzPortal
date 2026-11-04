@@ -235,6 +235,27 @@ public class RealReferenceTests
     public void Following_chain_needs_conjunction_and_preposition(string after, string? abbreviation, string? name) =>
         Assert.Equal(abbreviation is null && name is null ? null : (abbreviation, name), ReferenceExtractor.LawOfFollowingChain(after));
 
+    // Вводные формулы постановлений (D34, 04.11.2026, вечер): закон назван в конце длинной цепочки «in Verbindung mit … mit
+    // … und mit …». Тексты — из настоящих вводных формул (marketfachwbaprofv, hzazustv, tsevorsorgv, agrarfrostbeih2024v)
+    [Theory]
+    [InlineData(" in Verbindung mit Absatz 2, mit § 53a Absatz 1 Nummer 2 und mit § 53c des Berufsbildungsgesetzes in der Fassung der Bekanntmachung vom 4. Mai 2020",
+        "Berufsbildungsgesetzes")]
+    [InlineData(" und mit § 53c des Berufsbildungsgesetzes in der Fassung", "Berufsbildungsgesetzes")]
+    [InlineData(" sowie des § 409 Satz 2 in Verbindung mit § 387 Absatz 2 Satz 1 bis 3 der Abgabenordnung in der Fassung", "Abgabenordnung")]
+    [InlineData(" und des § 79a Abs. 2 Nr. 6 in Verbindung mit § 78 Nr. 1 Buchstabe a, jeweils auch in Verbindung mit § 79a Abs. 1 Satz 1 und § 79b, des Tierseuchengesetzes in der Fassung",
+        "Tierseuchengesetzes")]
+    [InlineData(" in Verbindung mit Absatz 4 Satz 1 und Satz 3 Nummer 1 und Absatz 5 Satz 2 sowie mit § 31 Absatz 2 Satz 1 Nummer 2 des Marktorganisationsgesetzes, von denen",
+        "Marktorganisationsgesetzes")]
+    public void Law_at_the_end_of_an_enabling_chain(string after, string name) =>
+        Assert.Equal(((string?)null, (string?)name), ReferenceExtractor.LawOfFollowingChain(after));
+
+    [Theory]
+    [InlineData(", nach § 15b des Berlinförderungsgesetzes")]                    // запятая + предлог — новое предложение
+    [InlineData(" zuletzt geändert durch Artikel 1 Nr. 13 des Gesetzes vom 1. Dezember 2003")] // поправка, не цепочка
+    [InlineData(" in Verbindung mit der Verordnung über …")]                        // дальше не ссылка на §
+    public void Enabling_chain_stops_at_other_words(string after) =>
+        Assert.Null(ReferenceExtractor.LawOfFollowingChain(after));
+
     [Fact]
     public void Chain_breaks_at_preposition_estg_39a()
     {

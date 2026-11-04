@@ -224,7 +224,7 @@ public sealed partial class ReferenceResolver(GesetzPortalDbContext db, ILogger<
         if (text is null) return null;
         var at = text.IndexOf(rawText, StringComparison.Ordinal);
         if (at < 0) return null;
-        var after = text.Substring(at + rawText.Length, Math.Min(400, text.Length - at - rawText.Length));
+        var after = text.Substring(at + rawText.Length, Math.Min(800, text.Length - at - rawText.Length));
         if (ReferenceExtractor.LawOfFollowingChain(after) is not { } law) return null;
 
         int lawId;

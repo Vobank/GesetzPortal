@@ -63,17 +63,43 @@ public static partial class ReferenceExtractor
     /// Такой оборот неоднозначен («nach § 802c oder nach § 284 der Abgabenordnung» — § 802c из своей ZPO), поэтому закон
     /// возвращается только как запасной: <c>ReferenceResolver</c> берёт его, если номера нет в своём законе.
     /// </summary>
+    /// <remarks>
+    /// Вводные формулы постановлений (04.11.2026, вечер): закон часто назван в конце длинной цепочки — «des § 53 Absatz 1
+    /// in Verbindung mit Absatz 2, mit § 53a … und mit § 53c des Berufsbildungsgesetzes». Цепочка проходится звено за звеном
+    /// (до 8): связка («oder nach», «in Verbindung mit», «mit», «und des», «sowie des», «jeweils auch in Verbindung mit»),
+    /// затем ссылка на § или голые «Absatz 2 Satz 1»; первая ссылка с законом даёт закон. Любое другое слово обрывает цепочку.
+    /// </remarks>
     public static (string? Abbreviation, string? Name)? LawOfFollowingChain(string after)
     {
-        var gap = ConjunctionPrepositionRegex().Match(after);
-        if (!gap.Success) return null;
-        var rest = after[gap.Length..];
-        var first = ReferenceRegex().Match(ToNfc(rest));
-        if (!first.Success || first.Index != 0) return null;
-        var tail = ResolveTail(first);
-        if (tail.IsExternal || !tail.HasLaw) return null;
-        return (tail.Abbreviation, tail.Name);
+        var rest = ToNfc(after);
+        for (var hop = 0; hop < 8; hop++)
+        {
+            var link = ConjunctionPrepositionRegex().Match(rest);
+            if (!link.Success) link = EnablingLinkRegex().Match(rest);
+            if (!link.Success) return null;
+            rest = rest[link.Length..];
+            if (BarePartsRegex().Match(rest) is { Success: true, Length: > 0 } bare)
+            {
+                rest = rest[bare.Length..];
+                continue;
+            }
+            var reference = ReferenceRegex().Match(rest);
+            if (!reference.Success || reference.Index != 0) return null;
+            var tail = ResolveTail(reference);
+            if (tail.IsExternal) return null;
+            if (tail.HasLaw) return (tail.Abbreviation, tail.Name);
+            rest = rest[reference.Length..];
+        }
+        return null;
     }
+
+    /// <summary>Связки вводных формул: «in Verbindung mit», «mit», «und des», «sowie des», с запятой и «jeweils auch».</summary>
+    [GeneratedRegex(@"^" + H + @"*,?" + H + @"*(?:jeweils" + H + @"+(?:auch" + H + @"+)?)?(?:(?:(?:und|sowie|oder|bzw\.)" + H + @"+)?(?:in" + H + @"+Verbindung" + H + @"+mit|i\." + H + @"?V\." + H + @"?m\.|mit)|und|sowie|oder|bzw\.)" + H + @"+(?:(?:des|der|den|dem)" + H + @"+)?")]
+    private static partial Regex EnablingLinkRegex();
+
+    /// <summary>Голые части нормы без «§» внутри цепочки: «Absatz 2», «Absatz 4 Satz 1 und Satz 3 Nummer 1».</summary>
+    [GeneratedRegex(@"^(?:(?:Absatz|Abs\.|Satz|Nummer|Nr\.|Buchstabe|Halbsatz)" + H + @"+[0-9]+[a-z]?(?:" + H + @"+(?:bis|und)" + H + @"+(?=[0-9]))?" + H + @"*)+(?=[,\s]|$)")]
+    private static partial Regex BarePartsRegex();
 
     [GeneratedRegex(@"^" + H + "*(?:und/oder|und|oder|sowie|bzw\\.|beziehungsweise)" + H + "+(?:nach|gemäß|aus)" + H + "+(?:(?:des|der|den|dem|die)" + H + "+)?")]
     private static partial Regex ConjunctionPrepositionRegex();
