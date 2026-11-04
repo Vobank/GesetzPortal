@@ -95,7 +95,11 @@ dotnet run --project src\GesetzPortal.Importer                                  
 dotnet run --project src\GesetzPortal.Importer -- --Import:ForceReparse=true    # переразобрать всё
 dotnet run --project src\GesetzPortal.Importer -- --Import:GlossaryOnly=true --Import:ExitAfterRun=true   # только словарь синонимов, глоссарий и отрасли (law-areas.json) в базу
 dotnet run --project src\GesetzPortal.Web                                       # сайт: http://localhost:5161
+git config core.hooksPath .githooks                                             # один раз в новом клоне: проверка документов перед коммитом (D38)
 ```
+Документы `docs/*.md` и CLAUDE.md проверяет `tools/check-docs.sh` (перед коммитом и в GitHub Actions): не удалены, не пусты,
+не короче 70 %. Осознанное сокращение — `$env:GESETZPORTAL_ALLOW_DOC_SHRINK="1"` перед `git commit`. Скрипты правки
+документов: сначала собрать весь новый текст, потом открывать файл на запись.
 Миграции: проект Infrastructure, стартовый Web, папка `Persistence/Migrations` (делает `db-migrate.ps1`).
 Строка подключения `ConnectionStrings:Default` — в `appsettings.Development.json` проектов Web
 и Importer, только для разработки. Режимы импорта `Import:Mode`: `Core`, `All` (~6500 законов), `List`. В `Import:Laws` и `LawCatalog` —
@@ -153,7 +157,10 @@ Qwen 27b отложена до своего сервера. Словарь си�
 День 04.11.2026 — `docs/reports/2026-11-04-day.md`: ключ API только из `GESETZPORTAL_ANTHROPIC_API_KEY` (D35), обновление
 законов раз в неделю (D36), тема вопроса над результатами поиска (D37), глоссарий 300 терминов de+ru (G2). Обучение (E1):
 первая аудитория — приехавшие, первый продукт — подготовка к Einbürgerungstest; план `docs/learning-einbuergerungstest-plan-2026-11.md`
-(E2, Q23) — **не делать до ответа владельца**; затем словарь писем ведомств; кейсы — после юриста.
+(E2, Q23) — **не делать до ответа владельца**; затем словарь писем ведомств; кейсы — после юриста. Вечер 04.11.2026:
+ответы теста — по актуальному каталогу BAMF, тексты не менять, источник указывать (E2); отличия базы от PDF BAMF —
+`docs/eval/einbuergerungstest-katalog-2026-11-04/`; PDF BAMF и картинки — юристу (раздел C); поиск 8 из 18 принят;
+проверка документов (D38).
 Запущенный сайт не обновлять до конца пункта 4.
 **Первоочередной открытый вопрос — Q8 (юрист).** К дальнейшему расширению глоссария (другие языки) и шагу 8 не переходить без
 указания владельца. Платный API — только с согласия (правило выше). Подробно — `docs/roadmap.md`.

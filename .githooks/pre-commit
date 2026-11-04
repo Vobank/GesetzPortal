@@ -1,0 +1,4 @@
+#!/bin/sh
+# Перед коммитом: документы не удалены, не пусты и не стали резко короче (D38).
+# Включается один раз в клоне: git config core.hooksPath .githooks
+exec sh "$(git rev-parse --show-toplevel)/tools/check-docs.sh"

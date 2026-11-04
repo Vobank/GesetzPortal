@@ -1,0 +1,3 @@
+# Скрипты для sh — всегда с LF, иначе sh в Git для Windows и на Linux спотыкается о \r (D38)
+*.sh text eol=lf
+.githooks/* text eol=lf

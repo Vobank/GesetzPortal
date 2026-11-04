@@ -1,12 +1,13 @@
 # GesetzPortal – Sachstand und Fragen für die rechtliche Prüfung
 
-Stand: 3. November 2026 (abends ergänzt). Erstellt von Claude Code (KI-Assistent des Betreibers) auf Grundlage des
+Stand: 3. November 2026 (abends ergänzt), 4. November 2026: Stufe C (Lernbereich). Erstellt von Claude Code (KI-Assistent des Betreibers) auf Grundlage des
 Quellcodes und der Projektdokumentation. **Dieses Dokument enthält nur Tatsachen über die Website und Fragen – keine
 rechtlichen Bewertungen.** Arbeitstitel der Website: „GesetzPortal“ (Name und Domain noch offen).
 
 > **Bitte an Sie:** Die Fragen in Abschnitt 6 sind in zwei Stufen geteilt. **Bitte prüfen Sie zuerst Stufe A** – sie
 > wird für den Start des kostenlosen Teils gebraucht (Gesetze lesen, Suche, Glossar). **Stufe B** betrifft die
-> kostenpflichtige Auskunft; sie ist ausgeschaltet und kann warten.
+> kostenpflichtige Auskunft; sie ist ausgeschaltet und kann warten. **Stufe C** betrifft den geplanten Lernbereich
+> (Einbürgerungstest) und wird vor dessen Start gebraucht.
 
 ## 1. Stand des Projekts
 
@@ -265,6 +266,46 @@ Zum Vergleich der Kosten: Das Umschreiben einer Suchfrage mit Haiku braucht eini
 - B12. **Ehrliche Absage:** Soll eine Auskunft vom Paket abgezogen werden, wenn die Website ehrlich sagt „keine Grundlage
   in den Gesetzen“ oder „Antwort nicht zuverlässig“ (erfundene Vorschrift)? Was ist zulässig und fair?
 
+### Stufe C – Lernbereich: Vorbereitung auf den Test „Leben in Deutschland“ / Einbürgerungstest (geplant, noch nicht gebaut)
+
+**Vorhaben:** kostenloser Bereich mit allen 460 Fragen (300 allgemeine, 16 × 10 Länderfragen), Lernen nach Themen und
+Probeprüfung wie im echten Test (33 Fragen, 60 Minuten, 17 richtig – § 1 EinbTestV). Zu jeder Frage eine Erläuterung in
+der Sprache der Oberfläche, wo möglich mit Verweis auf eine Norm (GG, StAG, BWahlG …). Fragen und Antworten **wörtlich,
+ohne Änderungen, mit Quellenangabe**. Hinweis „nicht amtlich, kein Angebot des BAMF“. Keine Registrierung; der
+Lernfortschritt bleibt im Browser.
+
+**Quellen und Stand (Vergleich vom 04.11.2026, `docs/eval/einbuergerungstest-katalog-2026-11-04/`):**
+- Anlage 1 der EinbTestV (Verordnung, BGBl. I 2008 Nr. 35 Anlageband; zuletzt geändert durch die 2. ÄndVO vom
+  21.06.2024, BGBl. 2024 I Nr. 211) – auf gesetze-im-internet.de.
+- BAMF-PDF „Gesamtfragenkatalog zum Test ‚Leben in Deutschland‘ und zum ‚Einbürgerungstest‘“, Stand 07.05.2025:
+  https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.pdf
+  Darin: „Die Formulierungen von einzelnen Fragen und Antworten können leicht von den verwendeten Originalfragen abweichen.“
+- Unterschiede: 134 Fragen, davon **2 mit anderer richtiger Antwort** (Nr. 72: „Olaf Scholz“ in der Anlage, „Friedrich
+  Merz“ im BAMF-PDF; Nr. 73: „CDU/CSU und SPD“ bzw. „CDU/CSU und AfD“); sonst Paarformen, Rechtschreibung, Bildnachweise.
+- Richtige Antworten sind weder in der Anlage noch im PDF markiert; nur der Online-Test des BAMF (oet.bamf.de) zeigt sie.
+- **Entscheidung des Betreibers:** Richtige Antworten nach dem aktuellen BAMF-Katalog (nach dem tatsächlich geprüft
+  wird), nicht nach der veralteten Anlage.
+
+**Fragen:**
+- C1. Dürfen Fragen und Antworten aus dem **BAMF-PDF** wörtlich auf der Website wiedergegeben werden – als anderes
+  amtliches Werk (§ 5 Abs. 2 UrhG, mit Änderungsverbot und Quellenangabe nach §§ 62, 63 UrhG)? Oder nur der Text der
+  Anlage 1 EinbTestV (§ 5 Abs. 1 UrhG)? Wie ist die Quelle anzugeben?
+- C2. Sind **Übersetzungen** der Fragen in die Sprachen der Website und **Erläuterungen** daneben zulässig (§ 62 Abs. 2
+  UrhG: Übersetzungen, „soweit der Benutzungszweck es erfordert“)?
+- C3. **Bilder in 44 Fragen:** Wappen des Bundes, der DDR und der 16 Länder, Landeskarten, EU-Flagge, Stimmzettel,
+  Karte der Besatzungszonen, Fotos (im BAMF-PDF z. B. „© Deutscher Bundestag/Achim Melde“, „© Bundesregierung/Richard
+  Schulze-Vorberg“; laut Impressum des BAMF gehören Bilder dem BAMF, soweit nicht anders angegeben; der Online-Test nennt
+  „Copyright © 2008 BAMF“ und Bilder vom IQB). Dürfen wir die Bilder aus dem PDF oder aus dem BGBl-Anlageband zeigen?
+  Gilt § 5 Abs. 1 UrhG auch für Fotos in der Anlage einer Verordnung? Ist das Zeigen von Wappen zu Lernzwecken eine
+  „Benutzung“ im Sinne von § 124 OWiG bzw. der Landeswappengesetze? Falls nein: Was ist die sichere Alternative (Bild
+  durch Beschreibung ersetzen, eigene Zeichnung, gemeinfreie Abbildungen)?
+- C4. Name und Hinweis: Ist „Vorbereitung auf den Test ‚Leben in Deutschland‘ / Einbürgerungstest – nicht amtlich, kein
+  Angebot des BAMF“ ausreichend gegen Verwechslung mit dem amtlichen Angebot (UWG)?
+- C5. Haftung, falls eine von uns ermittelte „richtige Antwort“ oder Erläuterung falsch ist – reichen ein Hinweis und
+  die Nutzungsbedingungen aus A8?
+- C6. Bestätigen Sie bitte, dass allgemeine Erläuterungen zu Testfragen (ohne Bezug auf einen Einzelfall) keine
+  Rechtsdienstleistung nach § 2 RDG sind.
+
 Steuerliche Fragen (Gewerbe, Umsatzsteuer/OSS, Kleinunternehmer) gehen an eine Steuerberaterin / einen Steuerberater:
 `Fragen-Steuerberater.md`.
 
@@ -272,5 +313,6 @@ Steuerliche Fragen (Gewerbe, Umsatzsteuer/OSS, Kleinunternehmer) gehen an eine S
 - `README-ru.md` – Kurzfassung für den Betreiber (Russisch).
 - `Fragen-Steuerberater.md` – Fragen an die Steuerberatung (für später, wenn die Auskunft kostenpflichtig wird).
 - Bildschirmfotos: `docs/design/` (siehe Abschnitt 4).
+- Vergleich Anlage 1 EinbTestV / BAMF-PDF: `docs/eval/einbuergerungstest-katalog-2026-11-04/README.md` (Stufe C).
 - Projektentscheidungen: `docs/decisions.md` (insbesondere D10, D11, D13, C2, C10, C11, T1), Kosten- und Preisvarianten:
   `docs/monetization-2026-11.md`.
