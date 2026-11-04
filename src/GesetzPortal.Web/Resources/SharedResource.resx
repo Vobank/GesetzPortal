@@ -236,4 +236,7 @@
   <data name="ReportErrorTooMany" xml:space="preserve"><value>Gerade gehen sehr viele Meldungen ein. Bitte versuchen Sie es später noch einmal.</value></data>
   <data name="ReportErrorBack" xml:space="preserve"><value>Zurück zur Seite</value></data>
   <data name="NeighboursEnd" xml:space="preserve"><value>Benachbarte Vorschriften – Seitenende</value></data>
+  <data name="SearchTopicGuess" xml:space="preserve"><value>Ihre Frage gehört wohl zum Thema</value></data>
+  <data name="SearchHintsTopics" xml:space="preserve"><value>Oder wählen Sie ein Thema:</value></data>
+  <data name="SearchHintsExamples" xml:space="preserve"><value>So können Sie fragen:</value></data>
 </root>

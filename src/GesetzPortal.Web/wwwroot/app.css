@@ -1624,6 +1624,12 @@ html.gp-where .to-top { display: inline-flex; }
     .search-page h1 { font-size: 1.375rem; margin-block-end: var(--space-2); }
     .search-page .search-results__heading { margin-block-start: var(--space-4); }
 }
+/* Тема вопроса по смыслу и подсказки при слабых результатах (D37) */
+.search-topic { margin-block: var(--space-2) 0; font-family: var(--font-ui); color: var(--ink-soft); }
+.search-hints__topics { margin-block-end: var(--space-3); }
+.search-hints__topics a { text-decoration: none; color: var(--ink); }
+.search-hints__examples { margin: 0 0 var(--space-2); padding-inline-start: 1.2rem; }
+.search-hints__examples li { margin-block: var(--space-1); }
 .search-how { margin-block: var(--space-2) var(--space-3); font-size: 0.9375rem; color: var(--ink-soft); }
 .search-how > summary {
     display: flex;

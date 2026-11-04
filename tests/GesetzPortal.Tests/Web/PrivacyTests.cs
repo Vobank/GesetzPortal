@@ -75,6 +75,8 @@ public class PrivacyTests
         "Гражданское уложение › Договор найма жилого помещения › Ординарное расторжение наймодателем")]
     [InlineData(null, "", "Залог", "Залог")]
     [InlineData("Закон о защите от увольнения", null, " Социально необоснованное увольнение ", "Закон о защите от увольнения › Социально необоснованное увольнение")]
+    [InlineData("Социальный кодекс (SGB) Двенадцатая книга (XII) – Социальная помощь – (статья 1 Закона от 27 декабря 2003 года, BGBl. I S. 3022)", "Право на пособия", "Получатели пособий",
+        "Социальный кодекс (SGB) Двенадцатая книга (XII) – Социальная помощь – › Право на пособия › Получатели пособий")]   // служебная приписка убрана, (SGB) и (XII) остаются
     public void Norm_passport_joins_law_section_and_title(string? law, string? section, string title, string expected) =>
         Assert.Equal(expected, TranslatedTitleIndexer.TextFor(law, section, title));
 }

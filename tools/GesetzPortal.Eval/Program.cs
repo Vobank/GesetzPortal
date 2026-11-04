@@ -621,7 +621,10 @@ async Task RewriteEvalAsync(string questionFile, IReadOnlyList<string> sources)
             // GESETZPORTAL_TRANSLATED_TITLES=0 — без «паспортов» норм на русском (S14a), для сравнения
             UseTranslatedTitles = Environment.GetEnvironmentVariable("GESETZPORTAL_TRANSLATED_TITLES") is not "0",
             // GESETZPORTAL_TYPOS=0 — без исправления опечаток (S14c), для сравнения
-            UseTypoCorrection = Environment.GetEnvironmentVariable("GESETZPORTAL_TYPOS") is not "0" },
+            UseTypoCorrection = Environment.GetEnvironmentVariable("GESETZPORTAL_TYPOS") is not "0",
+            // GESETZPORTAL_PASSPORT_WEIGHT — вес паспортов по смыслу (S14a), для подбора
+            TranslatedMeaningWeight = double.TryParse(Environment.GetEnvironmentVariable("GESETZPORTAL_PASSPORT_WEIGHT"),
+                System.Globalization.CultureInfo.InvariantCulture, out var pw) ? pw : new SearchOptions().TranslatedMeaningWeight },
         new SynonymDictionary(), NullLogger<LawSearch>.Instance, CreateRewriter(x[1])))).ToList();
     const int contextNorms = 6;
 

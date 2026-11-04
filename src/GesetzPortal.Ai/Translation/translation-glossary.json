@@ -4,10 +4,10 @@
 [
   {
     "id": "leistungen-sozialrecht",
-    "pattern": "\\bLeistung(en)?\\b",
+    "pattern": "\\bLeistung\\w*",
     "lawPrefixes": ["sgb", "asylblg", "bkgg", "wogg", "uvg", "beeg", "bafög", "bafoeg", "bvg"],
     "hint": {
-      "ru": "Leistungen = пособия, выплаты (в социальном праве; не «услуги»)",
+      "ru": "Leistungen = пособия, выплаты (в социальном праве; не «услуги»); Leistungsberechtigte = получатели пособий",
       "uk": "Leistungen = допомога, виплати (у соціальному праві; не «послуги»)"
     }
   },

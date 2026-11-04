@@ -238,4 +238,7 @@
   <data name="ReportErrorTooMany" xml:space="preserve"><value>Зараз надто багато повідомлень. Спробуйте пізніше.</value><comment>не проверено</comment></data>
   <data name="ReportErrorBack" xml:space="preserve"><value>Повернутися на сторінку</value><comment>не проверено</comment></data>
   <data name="NeighboursEnd" xml:space="preserve"><value>Сусідні норми — кінець сторінки</value><comment>не проверено</comment></data>
+  <data name="SearchTopicGuess" xml:space="preserve"><value>Схоже, ваше запитання стосується теми</value><comment>не проверено</comment></data>
+  <data name="SearchHintsTopics" xml:space="preserve"><value>Або оберіть тему:</value><comment>не проверено</comment></data>
+  <data name="SearchHintsExamples" xml:space="preserve"><value>Наприклад, можна запитати так:</value><comment>не проверено</comment></data>
 </root>

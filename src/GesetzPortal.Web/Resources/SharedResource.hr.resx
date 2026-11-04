@@ -238,4 +238,7 @@
   <data name="ReportErrorTooMany" xml:space="preserve"><value>Trenutačno ima previše prijava. Pokušajte kasnije.</value><comment>не проверено</comment></data>
   <data name="ReportErrorBack" xml:space="preserve"><value>Natrag na stranicu</value><comment>не проверено</comment></data>
   <data name="NeighboursEnd" xml:space="preserve"><value>Susjedne odredbe – kraj stranice</value><comment>не проверено</comment></data>
+  <data name="SearchTopicGuess" xml:space="preserve"><value>Čini se da je vaše pitanje o temi</value><comment>не проверено</comment></data>
+  <data name="SearchHintsTopics" xml:space="preserve"><value>Ili odaberite temu:</value><comment>не проверено</comment></data>
+  <data name="SearchHintsExamples" xml:space="preserve"><value>Na primjer, možete pitati ovako:</value><comment>не проверено</comment></data>
 </root>

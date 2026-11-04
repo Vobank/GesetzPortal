@@ -238,4 +238,7 @@
   <data name="ReportErrorTooMany" xml:space="preserve"><value>Al momento arrivano troppe segnalazioni. Riprovi più tardi.</value><comment>не проверено</comment></data>
   <data name="ReportErrorBack" xml:space="preserve"><value>Torna alla pagina</value><comment>не проверено</comment></data>
   <data name="NeighboursEnd" xml:space="preserve"><value>Norme vicine – fine pagina</value><comment>не проверено</comment></data>
+  <data name="SearchTopicGuess" xml:space="preserve"><value>Sembra che la domanda riguardi il tema</value><comment>не проверено</comment></data>
+  <data name="SearchHintsTopics" xml:space="preserve"><value>Oppure scelga un tema:</value><comment>не проверено</comment></data>
+  <data name="SearchHintsExamples" xml:space="preserve"><value>Ad esempio, può chiedere così:</value><comment>не проверено</comment></data>
 </root>

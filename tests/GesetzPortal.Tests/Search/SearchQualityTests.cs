@@ -228,7 +228,7 @@ public class SearchQualityTests(ITestOutputHelper output)
     }
 
     /// <summary>Вопросы с плиток тем (Topic_*_Q1–3; на главной — те же как примеры) на всех 12 языках, из файлов интерфейса.</summary>
-    private static IEnumerable<(string Id, string Text)> TopicQuestions()
+    internal static IEnumerable<(string Id, string Text)> TopicQuestions()
     {
         foreach (var file in Directory.GetFiles(Path.Combine(AppContext.BaseDirectory, "WebResources"), "SharedResource*.resx"))
         {

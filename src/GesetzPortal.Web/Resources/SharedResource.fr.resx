@@ -238,4 +238,7 @@
   <data name="ReportErrorTooMany" xml:space="preserve"><value>Trop de signalements en ce moment. Réessayez plus tard.</value><comment>не проверено</comment></data>
   <data name="ReportErrorBack" xml:space="preserve"><value>Retour à la page</value><comment>не проверено</comment></data>
   <data name="NeighboursEnd" xml:space="preserve"><value>Dispositions voisines – bas de page</value><comment>не проверено</comment></data>
+  <data name="SearchTopicGuess" xml:space="preserve"><value>Votre question semble porter sur le thème</value><comment>не проверено</comment></data>
+  <data name="SearchHintsTopics" xml:space="preserve"><value>Ou choisissez un thème :</value><comment>не проверено</comment></data>
+  <data name="SearchHintsExamples" xml:space="preserve"><value>Par exemple, vous pouvez demander :</value><comment>не проверено</comment></data>
 </root>

@@ -66,8 +66,10 @@ public enum SearchScope
 /// не переписывался.</param>
 public sealed record SearchResult(string Query, IReadOnlyList<SearchHit> Hits, bool MeaningUsed,
     IReadOnlyList<SynonymMatch>? Synonyms = null, string? Rewritten = null, IReadOnlyList<int>? DictionaryNormIds = null,
-    double? MeaningCloseness = null, double? RewrittenCloseness = null, bool RewriterSaysNotLegal = false)
+    double? MeaningCloseness = null, double? RewrittenCloseness = null, bool RewriterSaysNotLegal = false,
+    IReadOnlyList<float>? QueryEmbedding = null)
 {
+    // QueryEmbedding — вектор исходного вопроса (bge-m3, свой сервер): для определения темы (D37) без второго расчёта
     public IReadOnlyList<SynonymMatch> Terms => Synonyms ?? [];
 
     /// <summary>
@@ -145,8 +147,7 @@ public sealed partial class LawSearch(
     /// <summary>
     /// «Паспорта» норм на русском (S14a): по смыслу и по словам. Только для вопросов кириллицей — переводы есть на ru.
     /// </summary>
-    private const double TranslatedMeaningWeight = 1.0;
-    private const double TranslatedTextWeight = 0.5;
+
     private const string TranslatedLanguage = "ru";
 
     /// <summary>До какого времени не обращаться к Ollama после отказа (общий для всех запросов).</summary>
@@ -204,7 +205,7 @@ public sealed partial class LawSearch(
 
         var hits = await BuildHitsAsync(top, ranking.Subsections, ct);
         return new SearchResult(query, hits, ranking.MeaningUsed, matches, rewritten, dictionaryIds, Closeness(main),
-            rewrittenRanking is null ? null : Closeness(rewrittenRanking), notLegal);
+            rewrittenRanking is null ? null : Closeness(rewrittenRanking), notLegal, main.QueryVector);
     }
 
     /// <summary>Среднее расстояние пяти ближайших по смыслу норм до запроса (S13); null — по смыслу ничего не нашлось.</summary>
@@ -223,7 +224,8 @@ public sealed partial class LawSearch(
 
     private sealed record SubsectionRow(long Id, string? Number, string Text, int NormId);
 
-    private sealed record Ranking(List<(int NormId, Candidate Candidate)> Ordered, Dictionary<long, SubsectionRow> Subsections, bool MeaningUsed);
+    private sealed record Ranking(List<(int NormId, Candidate Candidate)> Ordered, Dictionary<long, SubsectionRow> Subsections, bool MeaningUsed,
+        float[]? QueryVector = null);
 
     /// <summary>
     /// Объединение двух списков (исходный и переписанный запрос): 1 / (60 + место) из каждого. Фрагмент текста —
@@ -251,7 +253,7 @@ public sealed partial class LawSearch(
         var subsections = new Dictionary<long, SubsectionRow>(a.Subsections);
         foreach (var (id, row) in b.Subsections) subsections.TryAdd(id, row);
         var ordered = merged.OrderByDescending(x => x.Value.Score).Select(x => (x.Key, x.Value)).ToList();
-        return new Ranking(ordered, subsections, a.MeaningUsed || b.MeaningUsed);
+        return new Ranking(ordered, subsections, a.MeaningUsed || b.MeaningUsed, a.QueryVector ?? b.QueryVector);
     }
 
     /// <summary>
@@ -357,13 +359,13 @@ public sealed partial class LawSearch(
         foreach (var normId in translatedMeaning)
         {
             var c = For(normId);
-            c.Score += TranslatedMeaningWeight / (RrfK + ++rank);
+            c.Score += searchOptions.TranslatedMeaningWeight / (RrfK + ++rank);
         }
         rank = 0;
         foreach (var normId in translatedText)
         {
             var c = For(normId);
-            c.Score += TranslatedTextWeight / (RrfK + ++rank);
+            c.Score += searchOptions.TranslatedTextWeight / (RrfK + ++rank);
         }
 
         foreach (var normId in cited)
@@ -374,7 +376,7 @@ public sealed partial class LawSearch(
         }
 
         var ordered = scores.OrderByDescending(s => s.Value.Score).Select(s => (s.Key, s.Value)).ToList();
-        return new Ranking(ordered, subsections, meaningUsed);
+        return new Ranking(ordered, subsections, meaningUsed, queryVector?.ToArray());
     }
 
     private async Task<List<SearchHit>> BuildHitsAsync(List<(int NormId, Candidate Candidate)> top,

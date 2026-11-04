@@ -10,6 +10,9 @@
 @inject SearchOptions SearchOptions
 @inject QuestionPageOptions QuestionPage
 @inject SearchQueryStore Store
+@inject GesetzPortal.Infrastructure.Topics.TopicMatcher TopicMatcher
+@inject GesetzPortal.Infrastructure.Topics.TopicCatalog TopicCatalog
+@inject TopicPageOptions TopicPages
 @inject NavigationManager Nav
 @inject IStringLocalizer<SharedResource> T
 
@@ -83,12 +86,36 @@
         var first = ordered.Take(FirstCount).ToList();
         var more = ordered.Skip(FirstCount).ToList();
 
+        @* Тема вопроса по смыслу (D37): только когда страницы тем включены *@
+        @if (_topic is { } guess)
+        {
+            <p class="search-topic">@T["SearchTopicGuess"] <a href="@($"/{Lang}/themen/{guess.Topic.Slug}")">«@T[$"Topic_{guess.Topic.Key}_Title"]»</a></p>
+        }
+
         @if (result.Hits.Count == 0 || !result.HasRelevantHits(SearchOptions.MaxRelevantDistance, SearchOptions.MaxRelevantRewrittenDistance))
         {
-            @* Подходящих норм нет (S13): платный ответ не предлагается — совет и где получить помощь (D13) *@
+            @* Подходящих норм нет (S13): платный ответ не предлагается — совет, темы, примеры вопросов (D37) и где помощь (D13) *@
             <section class="search-none" aria-labelledby="search-none">
                 <h2 id="search-none">@T["SearchNoneTitle"]</h2>
                 <p>@T["SearchNoneAdvice"]</p>
+                @if (TopicPages.Enabled)
+                {
+                    <p>@T["SearchHintsTopics"]</p>
+                    <ul class="term-chips search-hints__topics">
+                        @foreach (var topic in TopicCatalog.Topics)
+                        {
+                            <li><a href="@($"/{Lang}/themen/{topic.Slug}")">@T[$"Topic_{topic.Key}_Title"]</a></li>
+                        }
+                    </ul>
+                }
+                <p>@T["SearchHintsExamples"]</p>
+                <ul class="search-hints__examples">
+                    @foreach (var key in ExampleTopics)
+                    {
+                        var example = T[$"Topic_{key}_Q1"].Value;
+                        <li><a href="@($"/{Lang}/suche?q={Uri.EscapeDataString(example)}")">@example</a></li>
+                    }
+                </ul>
             </section>
             <HelpBlock />
             @if (result.Hits.Count > 0)
@@ -288,6 +315,12 @@
     private string? Q;
     private bool _expired;
 
+    /// <summary>Тема вопроса по смыслу (D37); null — не похоже ни на одну или темы выключены.</summary>
+    private GesetzPortal.Infrastructure.Topics.TopicMatcher.Match? _topic;
+
+    /// <summary>Примеры вопросов при слабых результатах — первые вопросы четырёх плиток (D37).</summary>
+    private static readonly string[] ExampleTopics = ["Housing", "Work", "Jobcenter", "Letter"];
+
     /// <summary>Похоже на название или сокращение закона: до 4 слов и 60 знаков.</summary>
     private static bool LooksLikeLawName(string? q) =>
         q is { Length: > 0 and <= 60 } && q.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length <= 4;
@@ -323,6 +356,8 @@
         if (!string.IsNullOrWhiteSpace(Q))
         {
             _result = await Search.SearchAsync(Q, limit: 20, CancellationToken.None);
+            // Тема — только если страницы тем включены (на сервере выключены — строка не показывается)
+            if (TopicPages.Enabled) _topic = await TopicMatcher.MatchAsync(_result.QueryEmbedding, CancellationToken.None);
             _lawsByName = await Reader.FindLawsByNameAsync(Q, 3, CancellationToken.None);
             _titles = await Titles.GetForLawsAsync(Lang, _result.Hits.Select(h => (h.LawSlug, h.NormTitle)), CancellationToken.None);
         }

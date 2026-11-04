@@ -238,4 +238,7 @@
   <data name="ReportErrorTooMany" xml:space="preserve"><value>Ahora hay demasiados avisos. Inténtelo más tarde.</value><comment>не проверено</comment></data>
   <data name="ReportErrorBack" xml:space="preserve"><value>Volver a la página</value><comment>не проверено</comment></data>
   <data name="NeighboursEnd" xml:space="preserve"><value>Normas contiguas – final de la página</value><comment>не проверено</comment></data>
+  <data name="SearchTopicGuess" xml:space="preserve"><value>Parece que su pregunta trata del tema</value><comment>не проверено</comment></data>
+  <data name="SearchHintsTopics" xml:space="preserve"><value>O elija un tema:</value><comment>не проверено</comment></data>
+  <data name="SearchHintsExamples" xml:space="preserve"><value>Por ejemplo, puede preguntar así:</value><comment>не проверено</comment></data>
 </root>

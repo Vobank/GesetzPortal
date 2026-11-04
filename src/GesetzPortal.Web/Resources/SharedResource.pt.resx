@@ -238,4 +238,7 @@
   <data name="ReportErrorTooMany" xml:space="preserve"><value>Neste momento há demasiadas mensagens. Tente mais tarde.</value><comment>не проверено</comment></data>
   <data name="ReportErrorBack" xml:space="preserve"><value>Voltar à página</value><comment>не проверено</comment></data>
   <data name="NeighboursEnd" xml:space="preserve"><value>Normas vizinhas – fim da página</value><comment>не проверено</comment></data>
+  <data name="SearchTopicGuess" xml:space="preserve"><value>Parece que a sua pergunta é sobre o tema</value><comment>не проверено</comment></data>
+  <data name="SearchHintsTopics" xml:space="preserve"><value>Ou escolha um tema:</value><comment>не проверено</comment></data>
+  <data name="SearchHintsExamples" xml:space="preserve"><value>Por exemplo, pode perguntar assim:</value><comment>не проверено</comment></data>
 </root>

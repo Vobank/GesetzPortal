@@ -17,7 +17,15 @@ public sealed class TranslatedTitleIndexer(GesetzPortalDbContext db, IEmbeddingC
 {
     /// <summary>Строка паспорта: непустые части через « › ».</summary>
     public static string TextFor(string? law, string? section, string title) =>
-        string.Join(" › ", new[] { law, section, title }.Where(p => !string.IsNullOrWhiteSpace(p)).Select(p => p!.Trim()));
+        string.Join(" › ", new[] { CleanLawName(law), section, title }.Where(p => !string.IsNullOrWhiteSpace(p)).Select(p => p!.Trim()));
+
+    /// <summary>
+    /// Название закона без служебных приписок: «Социальный кодекс … (статья 1 Закона от 27 декабря 2003 года, BGBl. I S.
+    /// 3022)» → без скобок с датой и BGBl — они только размывают смысл паспорта (замер 04.11.2026).
+    /// </summary>
+    public static string? CleanLawName(string? law) =>
+        law is null ? null : System.Text.RegularExpressions.Regex.Replace(law,
+            @"\s*\((?=[^()]*(?:BGBl|Закон[а-я]* от|стать[а-я]* \d|Artikel \d|\d{4} года))[^()]*\)", "").Trim();
 
     public async Task<(int Changed, int Removed, int Embedded)> IndexAsync(string languageCode, CancellationToken ct)
     {
@@ -36,17 +44,18 @@ public sealed class TranslatedTitleIndexer(GesetzPortalDbContext db, IEmbeddingC
         var laws = await db.Laws.AsNoTracking().Select(l => new { l.Id, l.Slug, l.Title }).ToDictionaryAsync(l => l.Id, ct);
         var nodes = await db.StructureNodes.AsNoTracking().Select(n => new { n.Id, n.Title }).ToDictionaryAsync(n => n.Id, ct);
         var norms = await db.Norms.AsNoTracking()
-            .Where(n => n.Title != null && n.Title != "" && n.Versions.Any(v => v.ValidTo == null && !v.IsRepealed))
-            .Select(n => new { n.Id, n.LawId, n.Title, n.StructureNodeId })
+            .Where(n => n.Versions.Any(v => v.ValidTo == null && !v.IsRepealed))
+            .Select(n => new { n.Id, n.LawId, n.Title, n.Designation, n.StructureNodeId })
             .ToListAsync(ct);
 
         var wanted = new Dictionary<int, string>();
         foreach (var n in norms)
         {
             if (!laws.TryGetValue(n.LawId, out var law)) continue;
-            var title = Translate(law.Slug, n.Title);
-            if (title is null) continue;
             var section = n.StructureNodeId is { } id && nodes.TryGetValue(id, out var node) ? Translate(law.Slug, node.Title) : null;
+            // Норма без заголовка (StAG § 10 — в законе заголовков нет): закон › раздел › обозначение
+            var title = Translate(law.Slug, n.Title) ?? (string.IsNullOrWhiteSpace(n.Title) && section is not null ? n.Designation : null);
+            if (title is null) continue;
             wanted[n.Id] = TextFor(Translate("", law.Title), section, title);
         }
 

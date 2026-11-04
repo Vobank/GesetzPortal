@@ -238,4 +238,7 @@
   <data name="ReportErrorTooMany" xml:space="preserve"><value>Teraz jest zbyt wiele zgłoszeń. Spróbuj później.</value><comment>не проверено</comment></data>
   <data name="ReportErrorBack" xml:space="preserve"><value>Wróć do strony</value><comment>не проверено</comment></data>
   <data name="NeighboursEnd" xml:space="preserve"><value>Sąsiednie przepisy – koniec strony</value><comment>не проверено</comment></data>
+  <data name="SearchTopicGuess" xml:space="preserve"><value>Wygląda na to, że pytanie dotyczy tematu</value><comment>не проверено</comment></data>
+  <data name="SearchHintsTopics" xml:space="preserve"><value>Albo wybierz temat:</value><comment>не проверено</comment></data>
+  <data name="SearchHintsExamples" xml:space="preserve"><value>Można zapytać na przykład tak:</value><comment>не проверено</comment></data>
 </root>

@@ -52,6 +52,10 @@ public sealed class SearchOptions
     /// </summary>
     public bool UseTranslatedTitles { get; set; } = true;
 
+    /// <summary>Вес списков по «паспортам» норм в общем рейтинге (RRF): по смыслу и по словам (S14a).</summary>
+    public double TranslatedMeaningWeight { get; set; } = 1.0;
+    public double TranslatedTextWeight { get; set; } = 0.5;
+
     /// <summary>
     /// Исправлять опечатки в вопросах кириллицей по словарю переводов и синонимов (S14c, без модели и без передачи
     /// данных); исправленный вопрос ищется дополнительно.

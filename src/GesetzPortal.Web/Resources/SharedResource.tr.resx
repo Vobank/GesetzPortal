@@ -238,4 +238,7 @@
   <data name="ReportErrorTooMany" xml:space="preserve"><value>Şu anda çok fazla bildirim var. Lütfen daha sonra tekrar deneyin.</value><comment>не проверено</comment></data>
   <data name="ReportErrorBack" xml:space="preserve"><value>Sayfaya dön</value><comment>не проверено</comment></data>
   <data name="NeighboursEnd" xml:space="preserve"><value>Komşu hükümler – sayfa sonu</value><comment>не проверено</comment></data>
+  <data name="SearchTopicGuess" xml:space="preserve"><value>Sorunuz şu konuyla ilgili görünüyor:</value><comment>не проверено</comment></data>
+  <data name="SearchHintsTopics" xml:space="preserve"><value>Ya da bir konu seçin:</value><comment>не проверено</comment></data>
+  <data name="SearchHintsExamples" xml:space="preserve"><value>Örneğin şöyle sorabilirsiniz:</value><comment>не проверено</comment></data>
 </root>

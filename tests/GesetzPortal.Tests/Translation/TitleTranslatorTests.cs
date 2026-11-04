@@ -170,6 +170,7 @@ public class TitleTranslatorTests(Xunit.Abstractions.ITestOutputHelper output)
     [Theory]
     [InlineData("Leistungen", "sgb-xii", "leistungen-sozialrecht", true)]
     [InlineData("Leistungen", "bgb", "leistungen-sozialrecht", false)]
+    [InlineData("Leistungsberechtigte", "sgb-xii", "leistungen-sozialrecht", true)]   // составное слово (замер 04.11.2026)
     [InlineData("Art der Leistung", "SGB II", "leistungen-sozialrecht", true)]   // общий перевод: закон — в подсказке
     [InlineData("Kostenerstattung auf Landesebene", "sgb-xii", "land", true)]
     [InlineData("Zuständigkeit der Länder", "gg", "land", true)]
