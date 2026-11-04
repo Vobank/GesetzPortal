@@ -1,0 +1,32 @@
+# Проверка рабочего режима НА КОМПЬЮТЕРЕ ВЛАДЕЛЬЦА (не для сервера, D39): те же образы и настройки, что на сервере
+# (docker-compose.prod.yml), но обычные журналы Docker (journald в Docker Desktop нет), свои тома и порты только на
+# 127.0.0.1, без ключа API. Рабочая база разработки не трогается — в проверочную кладётся её копия.
+#   docker compose -f deploy/docker-compose.prod.yml -f deploy/docker-compose.localtest.yml --env-file <файл> up -d --build
+# Сайт: https://localhost:8443 (сертификат Caddy — локальный, браузер предупредит), http://localhost:8088.
+name: gesetzportal-prodtest
+
+x-local-logging: &local-logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "2" }
+
+services:
+  db:
+    logging: *local-logging
+    ports: ["127.0.0.1:55432:5432"]
+
+  ollama:
+    logging: *local-logging
+
+  web:
+    logging: *local-logging
+
+  importer:
+    logging: *local-logging
+    environment:
+      GESETZPORTAL_ANTHROPIC_API_KEY: ""
+
+  caddy:
+    logging: *local-logging
+    ports: !override
+      - "127.0.0.1:8088:80"
+      - "127.0.0.1:8443:443"

@@ -6,11 +6,14 @@ COPY . .
 RUN dotnet publish src/GesetzPortal.Web/GesetzPortal.Web.csproj -c Release -o /app --no-self-contained
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
+# libgssapi-krb5-2: без неё Npgsql при каждом запуске пишет «Cannot load library libgssapi_krb5.so.2» (D39).
+# Каталог ключей ASP.NET (формы, cookies) — на томе dpkeys, чтобы ключи переживали пересоздание контейнера (D39).
+RUN apt-get update && apt-get install -y --no-install-recommends libgssapi-krb5-2 && rm -rf /var/lib/apt/lists/*     && mkdir -p /home/app/.aspnet/DataProtection-Keys && chown -R app:app /home/app/.aspnet
 WORKDIR /app
 COPY --from=build /app .
 # Рабочий режим: консультация, темы и переписывание выключены в appsettings.Production.json
 ENV ASPNETCORE_ENVIRONMENT=Production \
-    ASPNETCORE_URLS=http://+:8080 \
+    ASPNETCORE_HTTP_PORTS=8080 \
     DOTNET_gcServer=0
 EXPOSE 8080
 USER app

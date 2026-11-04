@@ -45,6 +45,9 @@ services:
       Embeddings__Endpoint: http://ollama:11434
     # Наружу — только через Caddy (https); сам сайт слушает внутри сети Docker
     expose: ["8080"]
+    # Ключи ASP.NET (формы «Сообщить об ошибке», cookies) переживают пересоздание контейнера (D39)
+    volumes:
+      - dpkeys:/home/app/.aspnet/DataProtection-Keys
 
   importer:
     build: { context: .., dockerfile: deploy/Dockerfile.importer }
@@ -75,6 +78,7 @@ services:
       - caddy_data:/data
 
 volumes:
+  dpkeys:
   pgdata:
   ollama:
   caddy_data:

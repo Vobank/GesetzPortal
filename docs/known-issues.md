@@ -282,6 +282,10 @@
 
 ## Безопасность и окружение
 
+- **Рабочий режим в Docker (D39):** в журнале сайта при запуске — «Failed to determine the https port for redirect»
+  (безвредно: на https перенаправляет Caddy, проверка /health идёт по http внутри контейнера). Ключи ASP.NET на томе
+  `dpkeys` — без шифрования (доступ к тому — только root сервера).
+
 - Пароль БД `dev_password_change_me` лежит в `docker-compose.yml` и `appsettings.Development.json`
   (только для разработки). Для продакшена нужны user-secrets / переменные окружения. **[долг]**
 - Часовой пояс «Europe/Berlin» по IANA-имени: на Windows работает через ICU (Windows 10 1903+).

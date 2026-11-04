@@ -1,0 +1,13 @@
+# Сборка образов (deploy/Dockerfile.*): в контекст — только исходники (D39). Без результатов сборки Windows (bin/obj —
+# в них пути Windows), истории git, документов, снимков и локальных настроек с секретами.
+**/bin/
+**/obj/
+.git/
+.vs/
+.vscode/
+.claude/
+docs/
+**/*.user
+deploy/production.env
+.env
+**/TestResults/

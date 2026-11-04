@@ -35,9 +35,24 @@ public static class SecurityHeaders
         });
     }
 
-    /// <summary>Адрес посетителя за прокси (Caddy на том же сервере): X-Forwarded-For только от localhost.</summary>
+    /// <summary>
+    /// Адрес посетителя за прокси: X-Forwarded-For принимается только от localhost и из частных сетей (Caddy в сети Docker,
+    /// D39). Раньше — только localhost: за Caddy в Docker все посетители получали адрес Caddy и делили один счётчик
+    /// ограничения поиска (найдено проверкой рабочего режима 04.11.2026). Сайт наружу не открыт (только через Caddy),
+    /// поэтому подставить чужой адрес извне нельзя.
+    /// </summary>
     public static void UseForwardedHeaders(WebApplication app) =>
-        app.UseForwardedHeaders(new ForwardedHeadersOptions { ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto });
+        app.UseForwardedHeaders(ForwardedOptions());
+
+    public static ForwardedHeadersOptions ForwardedOptions()
+    {
+        var options = new ForwardedHeadersOptions { ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto };
+        foreach (var network in PrivateNetworks) options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse(network));
+        return options;
+    }
+
+    /// <summary>Частные сети IPv4/IPv6 (RFC 1918, RFC 4193) — внутренние сети Docker.</summary>
+    public static readonly IReadOnlyList<string> PrivateNetworks = ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7"];
 
     /// <summary>Сколько поисков за минуту с одного адреса (форма и открытие результатов вместе).</summary>
     public const int SearchPerMinute = 30;
