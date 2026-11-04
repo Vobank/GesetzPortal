@@ -1,0 +1,45 @@
+@using GesetzPortal.Core.Learning
+@using GesetzPortal.Infrastructure.Learning
+@inject IStringLocalizer<SharedResource> T
+
+@* Текст вопроса теста дословно (по-немецки, как на экзамене, E2), пометка «по каталогу BAMF» и описания картинок BAMF
+   вместо картинок (до ответа юриста, Q24) *@
+<p class="learn-question__text" lang="de">@Question.Question</p>
+@if (Question.Source == TestQuestionSource.Bamf)
+{
+    <p class="learn-question__source">@T["LearnBamfVersion", Stand]</p>
+}
+@if (Question.Images is { Count: > 0 } images)
+{
+    <div class="learn-images">
+        <p class="learn-images__note">@T["LearnImageNote"]</p>
+        <dl lang="de">
+            @foreach (var image in images)
+            {
+                <dt>@(image.Label ?? T["LearnImage"].Value)</dt>
+                <dd>@Lines(image.Description)</dd>
+            }
+        </dl>
+        @if (Question.ImageCredit is { } credit)
+        {
+            <p class="learn-images__credit" lang="de">@credit</p>
+        }
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public TestQuestion Question { get; set; } = null!;
+
+    private static string Stand => EinbuergerungstestCatalog.Load().Meta.BamfStand;
+
+    /// <summary>Описание карты — пункты 1.–4. с новой строки (как в PDF).</summary>
+    private static RenderFragment Lines(string text) => __builder =>
+    {
+        var lines = text.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        for (var i = 0; i < lines.Length; i++)
+        {
+            if (i > 0) { <br /> }
+            @lines[i]
+        }
+    };
+}

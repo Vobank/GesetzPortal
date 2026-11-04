@@ -28,6 +28,11 @@
         <script src="@Assets["_framework/blazor.web.js"]"></script>
     }
     <script src="@Assets["reading.js"]"></script>
+    @if (IsLearning)
+    {
+        @* Прогресс и таймер пробного экзамена — только на страницах подготовки к тесту (E7) *@
+        <script src="@Assets["learning.js"]"></script>
+    }
 </body>
 
 </html>
@@ -38,6 +43,8 @@
 
     /// <summary>Страница ответа /{язык}/frage — единственная с потоковым выводом.</summary>
     private bool NeedsBlazorScript => HttpContext?.Request.Path.Value?.Split('/', StringSplitOptions.RemoveEmptyEntries) is [_, "frage", ..];
+
+    private bool IsLearning => HttpContext?.Request.Path.Value?.Split('/', StringSplitOptions.RemoveEmptyEntries) is [_, "lernen", ..];
 
     // Язык уже выставлен по адресу (PathCultureProvider); у страниц ошибок — немецкий
     private static Language Language => SiteLanguage.Current;

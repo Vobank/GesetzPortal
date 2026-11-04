@@ -1,0 +1,73 @@
+@page "/{Lang}/lernen/einbuergerungstest/pruefung/auswertung"
+@using GesetzPortal.Core.Learning
+@using GesetzPortal.Infrastructure.Learning
+@using GesetzPortal.Web.Learning
+@using Microsoft.AspNetCore.WebUtilities
+@inject LearningOptions Options
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Итог пробного экзамена (E7): сдан — не меньше 17 из 33 (§ 1 Abs. 3 EinbTestV); по каждому вопросу — ответ, верный
+   ответ и ссылка на вопрос с объяснением. Ответы записываются в прогресс браузера (data-learn-record). *@
+<PageTitle>@T["LearnExam"] – GesetzPortal</PageTitle>
+<HeadContent><meta name="robots" content="noindex, nofollow" /></HeadContent>
+
+<div class="page-reading learn learn-result">
+    <Trail UpHref="@LearnLinks.Home(Lang)" UpLabel="@T["LearnTitle"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["LearnTitle"], LearnLinks.Home(Lang)), new TrailItem(T["LearnExam"], null)])" />
+
+    <header class="page-head"><h1>@T["LearnExam"]</h1></header>
+
+    @if (_result is not { } result)
+    {
+        <p>@T["LearnExamBroken"]</p>
+        <StateForm Lang="@Lang" Selected="@Land" />
+    }
+    else
+    {
+        <p class="learn-verdict learn-verdict--exam @(result.Passed ? "is-correct" : "is-wrong")" role="status">
+            <strong>@(result.Passed
+                ? T["LearnPassed", result.Correct, result.Answers.Count]
+                : T["LearnFailed", result.Correct, result.Answers.Count, TestExamRules.PassMark])</strong>
+        </p>
+        <p><a class="button" href="@LearnLinks.Exam(Lang, Land)">@T["LearnNewExam"]</a></p>
+
+        <ol class="learn-review">
+            @foreach (var a in result.Answers)
+            {
+                var q = a.Question;
+                <li class="@(a.IsCorrect ? "is-correct" : "is-wrong")"
+                    data-learn-record="@(a.Chosen is null ? null : q.Id)" data-learn-correct="@(a.IsCorrect ? "1" : "0")">
+                    <a href="@LearnLinks.Question(Lang, q.Id, q.Topic, a.Chosen)" lang="de">@q.Question</a>
+                    <span class="learn-review__answer">
+                        @(a.IsCorrect ? "✓" : "✗") @T["LearnYourAnswer"]:
+                        <span lang="@(a.Chosen is null ? Lang : "de")">@(a.Chosen is { } c ? q.Options[c] : T["LearnNoAnswer"].Value)</span>
+                    </span>
+                    @if (!a.IsCorrect)
+                    {
+                        <span class="learn-review__right">@T["LearnRightAnswer"]: <span lang="de">@q.Options[q.Answer!.Value]</span></span>
+                    }
+                </li>
+            }
+        </ol>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "land")] public string? Land { get; set; }
+    [SupplyParameterFromQuery(Name = "blatt")] public string? Blatt { get; set; }
+
+    private ExamResult? _result;
+
+    protected override void OnInitialized()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        if (TestExam.Parse(EinbuergerungstestCatalog.Load().ById, Blatt) is not { } sheet) return;
+        var query = QueryHelpers.ParseQuery(new Uri(Nav.Uri).Query);
+        var chosen = Enumerable.Range(0, sheet.Count)
+            .Select(i => query.TryGetValue($"a{i}", out var v) && int.TryParse(v.ToString(), out var n) ? n : (int?)null)
+            .ToList();
+        _result = TestExam.Evaluate(sheet, chosen);
+    }
+}

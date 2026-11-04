@@ -1,0 +1,21 @@
+@using GesetzPortal.Infrastructure.Learning
+@using GesetzPortal.Web.Learning
+@inject IStringLocalizer<SharedResource> T
+
+@* Выбор земли для пробного экзамена: обычная форма GET, без JavaScript и без хранения на сервере *@
+<form class="learn-state-form" action="@LearnLinks.Exam(Lang)" method="get">
+    <label for="exam-land">@T["LearnChooseState"]</label>
+    <select id="exam-land" name="land" required>
+        <option value="">—</option>
+        @foreach (var (stateCode, name) in EinbuergerungstestCatalog.States)
+        {
+            <option value="@stateCode" selected="@(stateCode == Selected)" lang="de">@name</option>
+        }
+    </select>
+    <button class="button" type="submit">@T["LearnExamStart"]</button>
+</form>
+
+@code {
+    [Parameter, EditorRequired] public string Lang { get; set; } = "";
+    [Parameter] public string? Selected { get; set; }
+}

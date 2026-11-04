@@ -36,9 +36,25 @@ public sealed record TestQuestion(
     int? Answer = null,
     bool? AnswerCertain = null,
     IReadOnlyList<string>? Norms = null,
-    TestExplanation? Explanation = null)
+    TestExplanation? Explanation = null,
+    string? Topic = null)
 {
     public bool IsStateQuestion => State is not null;
+}
+
+/// <summary>
+/// Темы для «учить по темам» (шаг 5, E7): 9 тем общих вопросов — по трём полям учебного плана (Anlage 2 EinbTestV:
+/// «Leben in der Demokratie», «Geschichte und Verantwortung», «Mensch und Gesellschaft») — и «land» для вопросов о земле.
+/// Названия — строки интерфейса <c>LearnTopic_{ключ}</c>.
+/// </summary>
+public static class TestTopics
+{
+    public const string State = "land";
+
+    public static readonly IReadOnlyList<string> General =
+        ["grundrechte", "staat", "wahlen", "recht", "ns", "teilung", "juedisch", "europa", "gesellschaft"];
+
+    public static bool IsKnown(string key) => key == State || General.Contains(key);
 }
 
 /// <summary>

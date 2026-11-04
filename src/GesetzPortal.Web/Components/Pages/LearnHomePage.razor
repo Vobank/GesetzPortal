@@ -1,0 +1,82 @@
+@page "/{Lang}/lernen/einbuergerungstest"
+@using GesetzPortal.Core.Learning
+@using GesetzPortal.Infrastructure.Learning
+@using GesetzPortal.Web.Learning
+@inject LearningOptions Options
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Подготовка к тесту «Leben in Deutschland» (E1–E7): о тесте, темы с прогрессом (в браузере, learning.js), земля,
+   пробный экзамен. Неофициально — пометка сверху (Q24). *@
+<PageTitle>@T["LearnTitle"] – GesetzPortal</PageTitle>
+<HeadContent><meta name="robots" content="noindex, nofollow" /></HeadContent>
+
+<div class="page-reading learn">
+    <Trail UpHref="@($"/{Lang}")" UpLabel="@T["NavHome"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["LearnTitle"], null)])" />
+
+    <header class="page-head">
+        <h1>@T["LearnTitle"]</h1>
+        <p class="lede">@T["LearnLead"]</p>
+    </header>
+
+    <p class="learn-official">@T["LearnNotOfficial"]</p>
+
+    <section class="learn-section" aria-labelledby="rules">
+        <h2 id="rules" class="visually-hidden">@T["LearnExam"]</h2>
+        <p>@T["LearnRules"] <span class="learn-ref">@T["LearnRulesSource"] <a href="@Citation.UrlFor(Lang, "einbtestv", "1")">§ 1 EinbTestV</a></span></p>
+        <p class="note">@T["LearnGerman"] @T["LearnSource", Catalog.Meta.BamfStand] @T["LearnExplanationsStatus", Explained, Catalog.Questions.Count]</p>
+    </section>
+
+    <section class="learn-section" aria-labelledby="topics">
+        <h2 id="topics">@T["LearnTopics"]</h2>
+        <ul class="learn-topics">
+            @foreach (var topic in TestTopics.General)
+            {
+                var questions = Catalog.InTopic(topic);
+                <li>
+                    <a href="@LearnLinks.Topic(Lang, topic)">@T[$"LearnTopic_{topic}"]</a>
+                    <span class="learn-topics__count">@T["LearnQuestionsCount", questions.Count]</span>
+                    <span class="learn-progress" data-learn-progress="@Ids(questions)" data-template="@T["LearnProgress"]"></span>
+                </li>
+            }
+        </ul>
+    </section>
+
+    <section class="learn-section" aria-labelledby="state">
+        <h2 id="state">@T["LearnState"]</h2>
+        <p>@T["LearnChooseState"]:</p>
+        <ul class="chips learn-states">
+            @foreach (var (stateCode, name) in EinbuergerungstestCatalog.States)
+            {
+                <li><a href="@LearnLinks.Topic(Lang, TestTopics.State, stateCode)" lang="de">@name</a></li>
+            }
+        </ul>
+    </section>
+
+    <section class="learn-section" aria-labelledby="exam">
+        <h2 id="exam">@T["LearnExam"]</h2>
+        <p>@T["LearnExamLead"]</p>
+        <StateForm Lang="@Lang" />
+    </section>
+
+    <p class="learn-progress-note" hidden data-learn-reset-box>
+        @T["LearnProgressNote"]
+        <button type="button" class="button-secondary" data-learn-reset>@T["LearnProgressReset"]</button>
+    </p>
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+
+    private static EinbuergerungstestCatalogData Catalog => EinbuergerungstestCatalog.Load();
+
+    private static int Explained => Catalog.Questions.Count(q => q.Explanation is not null);
+
+    private static string Ids(IEnumerable<TestQuestion> questions) => string.Join(' ', questions.Select(q => q.Id));
+
+    protected override void OnInitialized()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) Nav.NotFound();
+    }
+}

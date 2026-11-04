@@ -31,7 +31,8 @@
    "explanation": {
     "de": "Das Grundgesetz garantiert jedem das Recht, seine Meinung frei zu äußern und zu verbreiten (Art. 5 Abs. 1 GG). Dazu gehört auch Kritik an der Regierung.",
     "ru": "Основной закон гарантирует каждому право свободно выражать и распространять своё мнение (Art. 5 Abs. 1 GG). Сюда относится и критика правительства."
-   }
+   },
+   "topic": "grundrechte"
   },
   {
    "id": "I-002",
@@ -48,7 +49,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-003",
@@ -65,7 +67,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-004",
@@ -82,7 +85,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-005",
@@ -99,7 +103,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-006",
@@ -116,7 +121,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-007",
@@ -133,7 +139,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-008",
@@ -150,7 +157,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-009",
@@ -174,7 +182,8 @@
    "explanation": {
     "de": "„Politisch Verfolgte genießen Asylrecht“ (Art. 16a Abs. 1 GG). Dieses Grundrecht betrifft Menschen, die in einem anderen Staat verfolgt werden – also Ausländerinnen und Ausländer. Die anderen genannten Grundrechte gelten für alle Menschen.",
     "ru": "«Политически преследуемые пользуются правом убежища» (Art. 16a Abs. 1 GG). Это основное право касается людей, которых преследуют в другом государстве, то есть иностранцев. Остальные названные права действуют для всех."
-   }
+   },
+   "topic": "grundrechte"
   },
   {
    "id": "I-010",
@@ -191,7 +200,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-011",
@@ -208,7 +218,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-012",
@@ -233,7 +244,8 @@
    "explanation": {
     "de": "Die Pressefreiheit ist ein Grundrecht (Art. 5 Abs. 1 Satz 2 GG). Ein Grundrecht darf in keinem Fall in seinem Wesensgehalt angetastet werden (Art. 19 Abs. 2 GG). Eine Partei kann die Pressefreiheit deshalb nicht durch eine Abstimmung abschaffen.",
     "ru": "Свобода печати — основное право (Art. 5 Abs. 1 Satz 2 GG). Сущность основного права не может быть затронута ни в коем случае (Art. 19 Abs. 2 GG). Поэтому партия не может отменить свободу печати голосованием."
-   }
+   },
+   "topic": "grundrechte"
   },
   {
    "id": "I-013",
@@ -250,7 +262,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-014",
@@ -267,7 +280,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-015",
@@ -284,7 +298,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-016",
@@ -301,7 +316,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-017",
@@ -318,7 +334,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-018",
@@ -335,7 +352,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-019",
@@ -352,7 +370,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-020",
@@ -376,7 +395,8 @@
    "explanation": {
     "de": "Parteien, die die freiheitliche demokratische Grundordnung beseitigen wollen, sind verfassungswidrig (Art. 21 Abs. 2 GG). Eine Diktatur widerspricht dieser Ordnung.",
     "ru": "Партии, которые стремятся устранить свободный демократический строй, противоречат конституции (Art. 21 Abs. 2 GG). Диктатура несовместима с этим строем."
-   }
+   },
+   "topic": "wahlen"
   },
   {
    "id": "I-021",
@@ -410,7 +430,8 @@
    ],
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-022",
@@ -427,7 +448,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-023",
@@ -444,7 +466,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-024",
@@ -461,7 +484,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-025",
@@ -478,7 +502,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-026",
@@ -495,7 +520,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-027",
@@ -512,7 +538,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-028",
@@ -529,7 +556,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-029",
@@ -546,7 +574,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-030",
@@ -563,7 +592,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-031",
@@ -580,7 +610,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-032",
@@ -597,7 +628,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-033",
@@ -614,7 +646,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-034",
@@ -631,7 +664,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-035",
@@ -648,7 +682,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-036",
@@ -665,7 +700,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-037",
@@ -682,7 +718,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-038",
@@ -699,7 +736,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-039",
@@ -716,7 +754,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-040",
@@ -733,7 +772,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-041",
@@ -750,7 +790,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-042",
@@ -767,7 +808,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-043",
@@ -791,7 +833,8 @@
    "explanation": {
     "de": "Eine Partei kann verboten werden, wenn sie die freiheitliche demokratische Grundordnung beeinträchtigen oder beseitigen will (Art. 21 Abs. 2 GG). Darüber entscheidet nur das Bundesverfassungsgericht (Art. 21 Abs. 4 GG).",
     "ru": "Партию можно запретить, если она стремится подорвать или устранить свободный демократический строй (Art. 21 Abs. 2 GG). Решает это только Федеральный конституционный суд (Art. 21 Abs. 4 GG)."
-   }
+   },
+   "topic": "wahlen"
   },
   {
    "id": "I-044",
@@ -808,7 +851,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-045",
@@ -825,7 +869,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-046",
@@ -842,7 +887,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-047",
@@ -859,7 +905,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-048",
@@ -876,7 +923,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-049",
@@ -893,7 +941,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-050",
@@ -910,7 +959,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-051",
@@ -927,7 +977,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-052",
@@ -944,7 +995,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-053",
@@ -961,7 +1013,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-054",
@@ -978,7 +1031,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-055",
@@ -1000,7 +1054,8 @@
    ],
    "imageCredit": "© Deutscher Bundestag/Achim Melde",
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-056",
@@ -1017,7 +1072,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-057",
@@ -1034,7 +1090,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-058",
@@ -1051,7 +1108,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-059",
@@ -1073,7 +1131,8 @@
    "explanation": {
     "de": "Ein Erlass des römischen Kaisers Konstantin aus dem Jahr 321 erwähnt eine jüdische Gemeinde in Köln. Das ist der älteste schriftliche Nachweis jüdischen Lebens auf dem Gebiet des heutigen Deutschlands; 2021 wurde daran mit dem Festjahr „1700 Jahre jüdisches Leben in Deutschland“ erinnert.",
     "ru": "Указ римского императора Константина 321 года упоминает еврейскую общину в Кёльне. Это самое раннее письменное свидетельство еврейской жизни на территории нынешней Германии; в 2021 году его отметили юбилейным годом «1700 лет еврейской жизни в Германии»."
-   }
+   },
+   "topic": "juedisch"
   },
   {
    "id": "I-060",
@@ -1090,7 +1149,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-061",
@@ -1107,7 +1167,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-062",
@@ -1124,7 +1185,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-063",
@@ -1141,7 +1203,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-064",
@@ -1158,7 +1221,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-065",
@@ -1175,7 +1239,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-066",
@@ -1192,7 +1257,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "juedisch"
   },
   {
    "id": "I-067",
@@ -1209,7 +1275,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-068",
@@ -1226,7 +1293,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-069",
@@ -1243,7 +1311,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-070",
@@ -1265,7 +1334,8 @@
    ],
    "imageCredit": "© Bundesregierung/Engelbert Reineke",
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-071",
@@ -1282,7 +1352,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-072",
@@ -1306,7 +1377,8 @@
    "explanation": {
     "de": "Der Bundeskanzler wird vom Bundestag gewählt (Art. 63 Abs. 1 GG). Nach der Bundestagswahl 2025 wurde Friedrich Merz im Mai 2025 zum Bundeskanzler gewählt (Stand des BAMF-Katalogs: 07.05.2025).",
     "ru": "Федерального канцлера избирает Бундестаг (Art. 63 Abs. 1 GG). После выборов в Бундестаг 2025 года в мае 2025 года канцлером избран Фридрих Мерц (по каталогу BAMF, Stand 07.05.2025)."
-   }
+   },
+   "topic": "staat"
   },
   {
    "id": "I-073",
@@ -1328,7 +1400,8 @@
    "explanation": {
     "de": "Nach der Bundestagswahl vom 23. Februar 2025 sind die Fraktionen von CDU/CSU und AfD die beiden größten Fraktionen im Bundestag (Stand des BAMF-Katalogs: 07.05.2025).",
     "ru": "После выборов в Бундестаг 23 февраля 2025 года две крупнейшие фракции — CDU/CSU и AfD (по каталогу BAMF, Stand 07.05.2025)."
-   }
+   },
+   "topic": "wahlen"
   },
   {
    "id": "I-074",
@@ -1345,7 +1418,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-075",
@@ -1362,7 +1436,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-076",
@@ -1379,7 +1454,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-077",
@@ -1396,7 +1472,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-078",
@@ -1413,7 +1490,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-079",
@@ -1430,7 +1508,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-080",
@@ -1447,7 +1526,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "recht"
   },
   {
    "id": "I-081",
@@ -1471,7 +1551,8 @@
    "explanation": {
     "de": "Der Bundeskanzler wird auf Vorschlag des Bundespräsidenten vom Bundestag gewählt (Art. 63 Abs. 1 GG) – nicht direkt vom Volk.",
     "ru": "Федерального канцлера по предложению Федерального президента избирает Бундестаг (Art. 63 Abs. 1 GG), а не напрямую народ."
-   }
+   },
+   "topic": "staat"
   },
   {
    "id": "I-082",
@@ -1488,7 +1569,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-083",
@@ -1505,7 +1587,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-084",
@@ -1522,7 +1605,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-085",
@@ -1539,7 +1623,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-086",
@@ -1556,7 +1641,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-087",
@@ -1573,7 +1659,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-088",
@@ -1590,7 +1677,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-089",
@@ -1607,7 +1695,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-090",
@@ -1631,7 +1720,8 @@
    "explanation": {
     "de": "„Durch den Bundesrat wirken die Länder bei der Gesetzgebung und Verwaltung des Bundes … mit“ (Art. 50 GG). Im Bundesrat sitzen Mitglieder der Landesregierungen.",
     "ru": "«Через Бундесрат земли участвуют в законодательстве и управлении Федерации» (Art. 50 GG). В Бундесрате заседают члены правительств земель."
-   }
+   },
+   "topic": "staat"
   },
   {
    "id": "I-091",
@@ -1648,7 +1738,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-092",
@@ -1665,7 +1756,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-093",
@@ -1682,7 +1774,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-094",
@@ -1699,7 +1792,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-095",
@@ -1716,7 +1810,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-096",
@@ -1740,7 +1835,8 @@
    "explanation": {
     "de": "Wer den Holocaust öffentlich oder in einer Versammlung leugnet, billigt oder verharmlost und dadurch den öffentlichen Frieden stören kann, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft (§ 130 Abs. 3 StGB).",
     "ru": "Кто публично или на собрании отрицает, одобряет или преуменьшает Холокост так, что это может нарушить общественный мир, наказывается лишением свободы на срок до пяти лет или денежным штрафом (§ 130 Abs. 3 StGB)."
-   }
+   },
+   "topic": "juedisch"
   },
   {
    "id": "I-097",
@@ -1757,7 +1853,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-098",
@@ -1774,7 +1871,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-099",
@@ -1791,7 +1889,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-100",
@@ -1808,7 +1907,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-101",
@@ -1825,7 +1925,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-102",
@@ -1842,7 +1943,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-103",
@@ -1859,7 +1961,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-104",
@@ -1876,7 +1979,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-105",
@@ -1893,7 +1997,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-106",
@@ -1910,7 +2015,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-107",
@@ -1927,7 +2033,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-108",
@@ -1944,7 +2051,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-109",
@@ -1961,7 +2069,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-110",
@@ -1978,7 +2087,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-111",
@@ -2003,7 +2113,8 @@
    "explanation": {
     "de": "Kritik an der Politik Israels und Diskussionen darüber sind von der Meinungsfreiheit gedeckt, ebenso das Aufhängen einer Flagge. Ein öffentlicher Aufruf zur Vernichtung eines Staates und seiner Bevölkerung ist dagegen strafbar, zum Beispiel als öffentliche Aufforderung zu Straftaten (§ 111 StGB) oder als Volksverhetzung (§ 130 StGB).",
     "ru": "Критика политики Израиля и обсуждение её защищены свободой мнений, как и вывешивание флага. Публичный же призыв к уничтожению государства и его населения наказуем — например, как публичный призыв к преступлениям (§ 111 StGB) или как разжигание ненависти (§ 130 StGB)."
-   }
+   },
+   "topic": "juedisch"
   },
   {
    "id": "I-112",
@@ -2020,7 +2131,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-113",
@@ -2037,7 +2149,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-114",
@@ -2054,7 +2167,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-115",
@@ -2071,7 +2185,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-116",
@@ -2088,7 +2203,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-117",
@@ -2112,7 +2228,8 @@
    "explanation": {
     "de": "Bei der Verteilung der Sitze im Bundestag werden Parteien nicht berücksichtigt, die weniger als 5 Prozent der gültigen Zweitstimmen erhalten haben (§ 4 BWahlG, „5%-Hürde“).",
     "ru": "При распределении мест в Бундестаге не учитываются партии, получившие меньше 5 % действительных вторых голосов (§ 4 BWahlG, «пятипроцентный барьер»)."
-   }
+   },
+   "topic": "wahlen"
   },
   {
    "id": "I-118",
@@ -2129,7 +2246,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "juedisch"
   },
   {
    "id": "I-119",
@@ -2146,7 +2264,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-120",
@@ -2163,7 +2282,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-121",
@@ -2180,7 +2300,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-122",
@@ -2197,7 +2318,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-123",
@@ -2214,7 +2336,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-124",
@@ -2231,7 +2354,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-125",
@@ -2248,7 +2372,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-126",
@@ -2265,7 +2390,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-127",
@@ -2282,7 +2408,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-128",
@@ -2299,7 +2426,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-129",
@@ -2316,7 +2444,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-130",
@@ -2345,7 +2474,8 @@
    "explanation": {
     "de": "Jede Wählerin und jeder Wähler hat eine Erststimme und eine Zweitstimme. Gültig ist ein Stimmzettel, auf dem je ein Kreuz bei der Erststimme und bei der Zweitstimme gesetzt ist (Bild 1). Lässt der Stimmzettel den Willen nicht zweifelsfrei erkennen, etwa bei zwei Kreuzen für dieselbe Stimme, ist die Stimme ungültig (§ 39 Abs. 1 BWahlG).",
     "ru": "У каждого избирателя есть первый и второй голос. Действителен бюллетень, где отмечено по одному крестику в графе первого и второго голоса (Bild 1). Если воля избирателя не ясна однозначно — например, два крестика за один и тот же голос, — этот голос недействителен (§ 39 Abs. 1 BWahlG)."
-   }
+   },
+   "topic": "wahlen"
   },
   {
    "id": "I-131",
@@ -2362,7 +2492,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-132",
@@ -2379,7 +2510,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-133",
@@ -2396,7 +2528,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "wahlen"
   },
   {
    "id": "I-134",
@@ -2413,7 +2546,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-135",
@@ -2430,7 +2564,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-136",
@@ -2447,7 +2582,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "recht"
   },
   {
    "id": "I-137",
@@ -2464,7 +2600,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "recht"
   },
   {
    "id": "I-138",
@@ -2488,7 +2625,8 @@
    "explanation": {
     "de": "Wer eine Kündigung für unwirksam hält, kann beim Arbeitsgericht Kündigungsschutzklage erheben – innerhalb von drei Wochen nach Zugang der schriftlichen Kündigung (§ 4 KSchG).",
     "ru": "Если увольнение кажется неправомерным, можно подать в суд по трудовым спорам иск о защите от увольнения — в течение трёх недель после получения письменного уведомления (§ 4 KSchG)."
-   }
+   },
+   "topic": "recht"
   },
   {
    "id": "I-139",
@@ -2505,7 +2643,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "recht"
   },
   {
    "id": "I-140",
@@ -2522,7 +2661,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "recht"
   },
   {
    "id": "I-141",
@@ -2539,7 +2679,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "recht"
   },
   {
    "id": "I-142",
@@ -2556,7 +2697,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "recht"
   },
   {
    "id": "I-143",
@@ -2573,7 +2715,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "recht"
   },
   {
    "id": "I-144",
@@ -2590,7 +2733,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "recht"
   },
   {
    "id": "I-145",
@@ -2607,7 +2751,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "recht"
   },
   {
    "id": "I-146",
@@ -2624,7 +2769,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "recht"
   },
   {
    "id": "I-147",
@@ -2641,7 +2787,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "recht"
   },
   {
    "id": "I-148",
@@ -2658,7 +2805,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "recht"
   },
   {
    "id": "I-149",
@@ -2682,7 +2830,8 @@
    "explanation": {
     "de": "Die Leugnung des Holocaust ist ein Beispiel für antisemitisches Verhalten und in Deutschland strafbar (§ 130 Abs. 3 StGB). Ein jüdisches Fest zu besuchen, Kritik an einer Regierung oder ein Fußballspiel sind es nicht.",
     "ru": "Отрицание Холокоста — пример антисемитского поведения; в Германии оно наказуемо (§ 130 Abs. 3 StGB). Посещение еврейского праздника, критика правительства или футбольный матч таковыми не являются."
-   }
+   },
+   "topic": "juedisch"
   },
   {
    "id": "I-150",
@@ -2699,7 +2848,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "recht"
   },
   {
    "id": "I-151",
@@ -2716,7 +2866,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-152",
@@ -2738,7 +2889,8 @@
    "explanation": {
     "de": "Adolf Hitler wurde am 30. Januar 1933 Reichskanzler. Die Herrschaft der Nationalsozialisten endete mit der bedingungslosen Kapitulation Deutschlands im Mai 1945.",
     "ru": "Адольф Гитлер стал рейхсканцлером 30 января 1933 года. Власть национал-социалистов закончилась безоговорочной капитуляцией Германии в мае 1945 года."
-   }
+   },
+   "topic": "ns"
   },
   {
    "id": "I-153",
@@ -2755,7 +2907,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "ns"
   },
   {
    "id": "I-154",
@@ -2772,7 +2925,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "ns"
   },
   {
    "id": "I-155",
@@ -2789,7 +2943,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "ns"
   },
   {
    "id": "I-156",
@@ -2806,7 +2961,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "ns"
   },
   {
    "id": "I-157",
@@ -2823,7 +2979,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "ns"
   },
   {
    "id": "I-158",
@@ -2840,7 +2997,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "ns"
   },
   {
    "id": "I-159",
@@ -2857,7 +3015,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "ns"
   },
   {
    "id": "I-160",
@@ -2874,7 +3033,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "ns"
   },
   {
    "id": "I-161",
@@ -2891,7 +3051,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "ns"
   },
   {
    "id": "I-162",
@@ -2908,7 +3069,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "ns"
   },
   {
    "id": "I-163",
@@ -2925,7 +3087,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "ns"
   },
   {
    "id": "I-164",
@@ -2947,7 +3110,8 @@
    "explanation": {
     "de": "In der Nacht vom 9. auf den 10. November 1938 zerstörten Nationalsozialisten und ihre Anhänger in ganz Deutschland Synagogen, jüdische Geschäfte und Wohnungen; viele Jüdinnen und Juden wurden ermordet oder verhaftet (Novemberpogrome).",
     "ru": "В ночь с 9 на 10 ноября 1938 года национал-социалисты и их сторонники по всей Германии разрушали синагоги, еврейские магазины и квартиры; многих евреев убили или арестовали (ноябрьские погромы)."
-   }
+   },
+   "topic": "ns"
   },
   {
    "id": "I-165",
@@ -2964,7 +3128,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-166",
@@ -2981,7 +3146,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-167",
@@ -2998,7 +3164,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-168",
@@ -3015,7 +3182,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-169",
@@ -3032,7 +3200,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-170",
@@ -3049,7 +3218,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "ns"
   },
   {
    "id": "I-171",
@@ -3066,7 +3236,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-172",
@@ -3083,7 +3254,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-173",
@@ -3100,7 +3272,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-174",
@@ -3117,7 +3290,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-175",
@@ -3134,7 +3308,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-176",
@@ -3161,7 +3336,8 @@
    "explanation": {
     "de": "Nach 1945 war Deutschland in vier Besatzungszonen geteilt: im Nordwesten die britische, im Nordosten die sowjetische, im Süden die amerikanische und im Südwesten die französische Zone (Zuordnung in Antwort 3).",
     "ru": "После 1945 года Германия была разделена на четыре оккупационные зоны: на северо-западе — британская, на северо-востоке — советская, на юге — американская, на юго-западе — французская (это ответ 3)."
-   }
+   },
+   "topic": "teilung"
   },
   {
    "id": "I-177",
@@ -3178,7 +3354,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-178",
@@ -3195,7 +3372,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-179",
@@ -3212,7 +3390,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "ns"
   },
   {
    "id": "I-180",
@@ -3229,7 +3408,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-181",
@@ -3256,7 +3436,8 @@
    "explanation": {
     "de": "Am 7. Dezember 1970 kniete Bundeskanzler Willy Brandt in Warschau vor dem Denkmal für die Opfer des Aufstands im jüdischen Ghetto nieder. Die Geste wird als Bitte um Vergebung für die deutschen Verbrechen an Polen und an den polnischen Juden verstanden.",
     "ru": "7 декабря 1970 года федеральный канцлер Вилли Брандт в Варшаве встал на колени перед памятником жертвам восстания в еврейском гетто. Этот жест понимают как просьбу о прощении за преступления Германии против Польши и польских евреев."
-   }
+   },
+   "topic": "teilung"
   },
   {
    "id": "I-182",
@@ -3273,7 +3454,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "juedisch"
   },
   {
    "id": "I-183",
@@ -3290,7 +3472,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-184",
@@ -3307,7 +3490,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "juedisch"
   },
   {
    "id": "I-185",
@@ -3324,7 +3508,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-186",
@@ -3341,7 +3526,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-187",
@@ -3363,7 +3549,8 @@
    ],
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-188",
@@ -3380,7 +3567,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-189",
@@ -3402,7 +3590,8 @@
    "explanation": {
     "de": "Die DDR begann am 13. August 1961 mit dem Bau der Mauer in Berlin. Die Mauer trennte Ost- und West-Berlin bis zum 9. November 1989.",
     "ru": "ГДР начала строить стену в Берлине 13 августа 1961 года. Стена разделяла Восточный и Западный Берлин до 9 ноября 1989 года."
-   }
+   },
+   "topic": "teilung"
   },
   {
    "id": "I-190",
@@ -3419,7 +3608,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-191",
@@ -3436,7 +3626,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-192",
@@ -3453,7 +3644,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-193",
@@ -3470,7 +3662,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-194",
@@ -3487,7 +3680,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-195",
@@ -3504,7 +3698,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-196",
@@ -3521,7 +3716,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-197",
@@ -3538,7 +3734,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-198",
@@ -3555,7 +3752,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-199",
@@ -3572,7 +3770,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-200",
@@ -3589,7 +3788,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-201",
@@ -3606,7 +3806,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-202",
@@ -3623,7 +3824,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-203",
@@ -3640,7 +3842,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-204",
@@ -3662,7 +3865,8 @@
    "explanation": {
     "de": "Am 3. Oktober 1990 traten die Länder der DDR – Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt und Thüringen – der Bundesrepublik Deutschland bei; Ost-Berlin wurde mit West-Berlin vereinigt. Grundlage war der damalige Art. 23 des Grundgesetzes.",
     "ru": "3 октября 1990 года земли ГДР — Бранденбург, Мекленбург — Передняя Померания, Саксония, Саксония-Анхальт и Тюрингия — вступили в Федеративную Республику Германия; Восточный Берлин объединился с Западным. Основанием была тогдашняя статья 23 Основного закона."
-   }
+   },
+   "topic": "teilung"
   },
   {
    "id": "I-205",
@@ -3679,7 +3883,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-206",
@@ -3696,7 +3901,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "ns"
   },
   {
    "id": "I-207",
@@ -3713,7 +3919,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-208",
@@ -3730,7 +3937,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-209",
@@ -3764,7 +3972,8 @@
    ],
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-210",
@@ -3781,7 +3990,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-211",
@@ -3798,7 +4008,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-212",
@@ -3815,7 +4026,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-213",
@@ -3832,7 +4044,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-214",
@@ -3849,7 +4062,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-215",
@@ -3866,7 +4080,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-216",
@@ -3888,7 +4103,8 @@
    ],
    "imageCredit": "© Deutscher Bundestag/Janine Schmitz",
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "staat"
   },
   {
    "id": "I-217",
@@ -3905,7 +4121,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-218",
@@ -3922,7 +4139,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-219",
@@ -3939,7 +4157,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-220",
@@ -3961,7 +4180,8 @@
    "explanation": {
     "de": "Am 27. Januar 1945 befreite die Rote Armee das Konzentrations- und Vernichtungslager Auschwitz. Seit 1996 ist der 27. Januar in Deutschland der Tag des Gedenkens an die Opfer des Nationalsozialismus.",
     "ru": "27 января 1945 года Красная армия освободила концентрационный лагерь и лагерь уничтожения Освенцим (Auschwitz). С 1996 года 27 января в Германии — день памяти жертв национал-социализма."
-   }
+   },
+   "topic": "ns"
   },
   {
    "id": "I-221",
@@ -3978,7 +4198,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-222",
@@ -3995,7 +4216,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-223",
@@ -4012,7 +4234,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-224",
@@ -4029,7 +4252,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-225",
@@ -4046,7 +4270,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-226",
@@ -4080,7 +4305,8 @@
    ],
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-227",
@@ -4097,7 +4323,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-228",
@@ -4114,7 +4341,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "teilung"
   },
   {
    "id": "I-229",
@@ -4131,7 +4359,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-230",
@@ -4148,7 +4377,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-231",
@@ -4165,7 +4395,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-232",
@@ -4182,7 +4413,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-233",
@@ -4199,7 +4431,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-234",
@@ -4216,7 +4449,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-235",
@@ -4238,7 +4472,8 @@
    ],
    "imageCredit": "© Bundesregierung/Richard Schulze-Vorberg",
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-236",
@@ -4260,7 +4495,8 @@
    "explanation": {
     "de": "Die Europäische Union hat 27 Mitgliedstaaten. Das Vereinigte Königreich ist am 31. Januar 2020 ausgetreten.",
     "ru": "В Европейском союзе 27 государств-членов. Великобритания вышла из ЕС 31 января 2020 года."
-   }
+   },
+   "topic": "europa"
   },
   {
    "id": "I-237",
@@ -4277,7 +4513,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-238",
@@ -4294,7 +4531,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-239",
@@ -4311,7 +4549,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-240",
@@ -4328,7 +4567,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "europa"
   },
   {
    "id": "I-241",
@@ -4345,7 +4585,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-242",
@@ -4362,7 +4603,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-243",
@@ -4379,7 +4621,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-244",
@@ -4396,7 +4639,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-245",
@@ -4420,7 +4664,8 @@
    "explanation": {
     "de": "Kinder unter 14 Jahren sind besonders geschützt: Sexuelle Handlungen mit ihnen sind strafbar (§ 176 StGB). Eine Paarbeziehung zwischen einer 13-Jährigen und einem Erwachsenen ist deshalb nicht erlaubt. Die übrigen Paare sind volljährig.",
     "ru": "Дети младше 14 лет находятся под особой защитой: сексуальные действия с ними наказуемы (§ 176 StGB). Поэтому отношения пары между 13-летней и взрослым недопустимы. Остальные пары — совершеннолетние."
-   }
+   },
+   "topic": "gesellschaft"
   },
   {
    "id": "I-246",
@@ -4437,7 +4682,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-247",
@@ -4454,7 +4700,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-248",
@@ -4471,7 +4718,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-249",
@@ -4488,7 +4736,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-250",
@@ -4505,7 +4754,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-251",
@@ -4529,7 +4779,8 @@
    "explanation": {
     "de": "Kinder haben ein Recht auf Erziehung ohne Gewalt und ohne körperliche Bestrafungen (§ 1631 Abs. 2 BGB). Wer ein Kind schlägt, kann sich strafbar machen, zum Beispiel wegen Körperverletzung.",
     "ru": "Дети имеют право на воспитание без насилия и телесных наказаний (§ 1631 Abs. 2 BGB). Кто бьёт ребёнка, может быть привлечён к уголовной ответственности, например за причинение телесных повреждений."
-   }
+   },
+   "topic": "gesellschaft"
   },
   {
    "id": "I-252",
@@ -4546,7 +4797,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-253",
@@ -4563,7 +4815,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-254",
@@ -4587,7 +4840,8 @@
    "explanation": {
     "de": "Eine Ehe kann geschieden werden, wenn sie gescheitert ist. Das wird vermutet, wenn die Ehegatten seit einem Jahr getrennt leben und beide die Scheidung beantragen oder einer zustimmt (§ 1566 Abs. 1 BGB).",
     "ru": "Брак можно расторгнуть, если он распался. Это предполагается, если супруги живут раздельно один год и оба подают на развод или один соглашается (§ 1566 Abs. 1 BGB)."
-   }
+   },
+   "topic": "gesellschaft"
   },
   {
    "id": "I-255",
@@ -4604,7 +4858,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-256",
@@ -4621,7 +4876,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-257",
@@ -4638,7 +4894,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-258",
@@ -4655,7 +4912,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-259",
@@ -4672,7 +4930,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-260",
@@ -4689,7 +4948,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-261",
@@ -4706,7 +4966,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-262",
@@ -4723,7 +4984,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-263",
@@ -4740,7 +5002,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "recht"
   },
   {
    "id": "I-264",
@@ -4757,7 +5020,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-265",
@@ -4774,7 +5038,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-266",
@@ -4791,7 +5056,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-267",
@@ -4808,7 +5074,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-268",
@@ -4825,7 +5092,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-269",
@@ -4842,7 +5110,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-270",
@@ -4859,7 +5128,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-271",
@@ -4876,7 +5146,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-272",
@@ -4893,7 +5164,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-273",
@@ -4910,7 +5182,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-274",
@@ -4927,7 +5200,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-275",
@@ -4944,7 +5218,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-276",
@@ -4961,7 +5236,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "recht"
   },
   {
    "id": "I-277",
@@ -4978,7 +5254,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-278",
@@ -4995,7 +5272,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-279",
@@ -5012,7 +5290,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-280",
@@ -5037,7 +5316,8 @@
    "explanation": {
     "de": "Gegen einen Steuerbescheid ist der Einspruch beim Finanzamt möglich (§ 347 AO). Er muss innerhalb eines Monats nach Bekanntgabe des Bescheids eingelegt werden (§ 355 AO).",
     "ru": "Против налогового решения можно подать возражение (Einspruch) в налоговую инспекцию (§ 347 AO). Срок — один месяц после того, как решение объявлено (§ 355 AO)."
-   }
+   },
+   "topic": "recht"
   },
   {
    "id": "I-281",
@@ -5054,7 +5334,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "grundrechte"
   },
   {
    "id": "I-282",
@@ -5071,7 +5352,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-283",
@@ -5088,7 +5370,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "recht"
   },
   {
    "id": "I-284",
@@ -5105,7 +5388,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-285",
@@ -5122,7 +5406,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-286",
@@ -5139,7 +5424,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-287",
@@ -5156,7 +5442,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-288",
@@ -5173,7 +5460,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "juedisch"
   },
   {
    "id": "I-289",
@@ -5190,7 +5478,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-290",
@@ -5207,7 +5496,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-291",
@@ -5224,7 +5514,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-292",
@@ -5241,7 +5532,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-293",
@@ -5258,7 +5550,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-294",
@@ -5275,7 +5568,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-295",
@@ -5292,7 +5586,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-296",
@@ -5309,7 +5604,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-297",
@@ -5326,7 +5622,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-298",
@@ -5343,7 +5640,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-299",
@@ -5360,7 +5658,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "I-300",
@@ -5377,7 +5676,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "gesellschaft"
   },
   {
    "id": "BW-01",
@@ -5411,7 +5711,8 @@
    ],
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BW-02",
@@ -5428,7 +5729,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BW-03",
@@ -5445,7 +5747,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BW-04",
@@ -5462,7 +5765,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BW-05",
@@ -5479,7 +5783,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BW-06",
@@ -5496,7 +5801,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BW-07",
@@ -5513,7 +5819,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BW-08",
@@ -5535,7 +5842,8 @@
    ],
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BW-09",
@@ -5552,7 +5860,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BW-10",
@@ -5569,7 +5878,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BY-01",
@@ -5603,7 +5913,8 @@
    ],
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BY-02",
@@ -5620,7 +5931,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BY-03",
@@ -5637,7 +5949,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BY-04",
@@ -5654,7 +5967,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BY-05",
@@ -5671,7 +5985,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BY-06",
@@ -5688,7 +6003,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BY-07",
@@ -5705,7 +6021,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BY-08",
@@ -5727,7 +6044,8 @@
    ],
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BY-09",
@@ -5744,7 +6062,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BY-10",
@@ -5761,7 +6080,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BE-01",
@@ -5795,7 +6115,8 @@
    ],
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BE-02",
@@ -5812,7 +6133,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BE-03",
@@ -5829,7 +6151,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BE-04",
@@ -5846,7 +6169,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BE-05",
@@ -5863,7 +6187,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BE-06",
@@ -5880,7 +6205,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BE-07",
@@ -5897,7 +6223,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BE-08",
@@ -5919,7 +6246,8 @@
    ],
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BE-09",
@@ -5941,7 +6269,8 @@
    "explanation": {
     "de": "Berlin ist ein Stadtstaat. Die Regierung heißt Senat, ihr Chef ist die Regierende Bürgermeisterin oder der Regierende Bürgermeister.",
     "ru": "Берлин — город-земля. Правительство называется Сенат, его глава — правящий бургомистр (Regierende Bürgermeisterin / Regierender Bürgermeister)."
-   }
+   },
+   "topic": "land"
   },
   {
    "id": "BE-10",
@@ -5958,7 +6287,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BB-01",
@@ -5992,7 +6322,8 @@
    ],
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BB-02",
@@ -6009,7 +6340,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BB-03",
@@ -6026,7 +6358,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BB-04",
@@ -6043,7 +6376,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BB-05",
@@ -6060,7 +6394,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BB-06",
@@ -6077,7 +6412,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BB-07",
@@ -6094,7 +6430,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BB-08",
@@ -6116,7 +6453,8 @@
    ],
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BB-09",
@@ -6133,7 +6471,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "BB-10",
@@ -6150,7 +6489,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HB-01",
@@ -6184,7 +6524,8 @@
    ],
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HB-02",
@@ -6201,7 +6542,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HB-03",
@@ -6218,7 +6560,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HB-04",
@@ -6235,7 +6578,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HB-05",
@@ -6252,7 +6596,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HB-06",
@@ -6269,7 +6614,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HB-07",
@@ -6286,7 +6632,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HB-08",
@@ -6308,7 +6655,8 @@
    ],
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HB-09",
@@ -6325,7 +6673,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HB-10",
@@ -6342,7 +6691,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HH-01",
@@ -6376,7 +6726,8 @@
    ],
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HH-02",
@@ -6393,7 +6744,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HH-03",
@@ -6410,7 +6762,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HH-04",
@@ -6427,7 +6780,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HH-05",
@@ -6444,7 +6798,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HH-06",
@@ -6461,7 +6816,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HH-07",
@@ -6478,7 +6834,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HH-08",
@@ -6500,7 +6857,8 @@
    ],
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HH-09",
@@ -6517,7 +6875,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HH-10",
@@ -6534,7 +6893,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HE-01",
@@ -6568,7 +6928,8 @@
    ],
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HE-02",
@@ -6585,7 +6946,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HE-03",
@@ -6602,7 +6964,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HE-04",
@@ -6619,7 +6982,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HE-05",
@@ -6636,7 +7000,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HE-06",
@@ -6653,7 +7018,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HE-07",
@@ -6670,7 +7036,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HE-08",
@@ -6692,7 +7059,8 @@
    ],
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HE-09",
@@ -6709,7 +7077,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "HE-10",
@@ -6726,7 +7095,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "MV-01",
@@ -6760,7 +7130,8 @@
    ],
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "MV-02",
@@ -6777,7 +7148,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "MV-03",
@@ -6794,7 +7166,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "MV-04",
@@ -6811,7 +7184,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "MV-05",
@@ -6828,7 +7202,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "MV-06",
@@ -6845,7 +7220,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "MV-07",
@@ -6862,7 +7238,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "MV-08",
@@ -6884,7 +7261,8 @@
    ],
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "MV-09",
@@ -6901,7 +7279,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "MV-10",
@@ -6918,7 +7297,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NI-01",
@@ -6952,7 +7332,8 @@
    ],
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NI-02",
@@ -6969,7 +7350,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NI-03",
@@ -6986,7 +7368,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NI-04",
@@ -7003,7 +7386,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NI-05",
@@ -7020,7 +7404,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NI-06",
@@ -7037,7 +7422,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NI-07",
@@ -7054,7 +7440,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NI-08",
@@ -7076,7 +7463,8 @@
    ],
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NI-09",
@@ -7093,7 +7481,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NI-10",
@@ -7110,7 +7499,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NW-01",
@@ -7149,7 +7539,8 @@
    "explanation": {
     "de": "Das Landeswappen von Nordrhein-Westfalen ist dreigeteilt: links der weiße Wellenbalken auf Grün (für das Rheinland), rechts das springende weiße Pferd auf Rot (für Westfalen), unten die rote Rose (für Lippe) – Bild 2.",
     "ru": "Герб земли Северный Рейн — Вестфалия состоит из трёх частей: слева белая волнистая полоса на зелёном (Рейнланд), справа белый скачущий конь на красном (Вестфалия), внизу красная роза (Липпе) — Bild 2."
-   }
+   },
+   "topic": "land"
   },
   {
    "id": "NW-02",
@@ -7166,7 +7557,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NW-03",
@@ -7183,7 +7575,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NW-04",
@@ -7200,7 +7593,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NW-05",
@@ -7217,7 +7611,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NW-06",
@@ -7234,7 +7629,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NW-07",
@@ -7251,7 +7647,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NW-08",
@@ -7273,7 +7670,8 @@
    ],
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NW-09",
@@ -7290,7 +7688,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "NW-10",
@@ -7307,7 +7706,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "RP-01",
@@ -7341,7 +7741,8 @@
    ],
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "RP-02",
@@ -7358,7 +7759,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "RP-03",
@@ -7375,7 +7777,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "RP-04",
@@ -7392,7 +7795,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": false
+   "answerCertain": false,
+   "topic": "land"
   },
   {
    "id": "RP-05",
@@ -7409,7 +7813,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "RP-06",
@@ -7426,7 +7831,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "RP-07",
@@ -7443,7 +7849,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "RP-08",
@@ -7465,7 +7872,8 @@
    ],
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "RP-09",
@@ -7482,7 +7890,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "RP-10",
@@ -7499,7 +7908,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SL-01",
@@ -7533,7 +7943,8 @@
    ],
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SL-02",
@@ -7550,7 +7961,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SL-03",
@@ -7567,7 +7979,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SL-04",
@@ -7584,7 +7997,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": false
+   "answerCertain": false,
+   "topic": "land"
   },
   {
    "id": "SL-05",
@@ -7601,7 +8015,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SL-06",
@@ -7618,7 +8033,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SL-07",
@@ -7635,7 +8051,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SL-08",
@@ -7657,7 +8074,8 @@
    ],
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SL-09",
@@ -7674,7 +8092,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SL-10",
@@ -7691,7 +8110,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SN-01",
@@ -7725,7 +8145,8 @@
    ],
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SN-02",
@@ -7742,7 +8163,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SN-03",
@@ -7759,7 +8181,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SN-04",
@@ -7776,7 +8199,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SN-05",
@@ -7793,7 +8217,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SN-06",
@@ -7810,7 +8235,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SN-07",
@@ -7827,7 +8253,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SN-08",
@@ -7849,7 +8276,8 @@
    ],
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SN-09",
@@ -7866,7 +8294,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SN-10",
@@ -7883,7 +8312,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "ST-01",
@@ -7917,7 +8347,8 @@
    ],
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "ST-02",
@@ -7934,7 +8365,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "ST-03",
@@ -7951,7 +8383,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "ST-04",
@@ -7968,7 +8401,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "ST-05",
@@ -7985,7 +8419,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "ST-06",
@@ -8002,7 +8437,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "ST-07",
@@ -8019,7 +8455,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "ST-08",
@@ -8041,7 +8478,8 @@
    ],
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "ST-09",
@@ -8058,7 +8496,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "ST-10",
@@ -8075,7 +8514,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SH-01",
@@ -8109,7 +8549,8 @@
    ],
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SH-02",
@@ -8126,7 +8567,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SH-03",
@@ -8143,7 +8585,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SH-04",
@@ -8160,7 +8603,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SH-05",
@@ -8177,7 +8621,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SH-06",
@@ -8194,7 +8639,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SH-07",
@@ -8211,7 +8657,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SH-08",
@@ -8233,7 +8680,8 @@
    ],
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SH-09",
@@ -8250,7 +8698,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "SH-10",
@@ -8267,7 +8716,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "TH-01",
@@ -8301,7 +8751,8 @@
    ],
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "TH-02",
@@ -8318,7 +8769,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "TH-03",
@@ -8335,7 +8787,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "TH-04",
@@ -8352,7 +8805,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "TH-05",
@@ -8369,7 +8823,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "TH-06",
@@ -8386,7 +8841,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "TH-07",
@@ -8403,7 +8859,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "TH-08",
@@ -8425,7 +8882,8 @@
    ],
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "TH-09",
@@ -8442,7 +8900,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   },
   {
    "id": "TH-10",
@@ -8459,7 +8918,8 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "topic": "land"
   }
  ]
 }

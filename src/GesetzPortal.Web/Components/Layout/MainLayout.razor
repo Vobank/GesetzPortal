@@ -3,6 +3,7 @@
 @inject NavigationManager Nav
 @inject VisibleLanguages Visible
 @inject SiteFacts Facts
+@inject GesetzPortal.Web.Learning.LearningOptions Learning
 
 <a class="skip-link" href="#main">@T["SkipToContent"]</a>
 
@@ -21,6 +22,10 @@
             <a href="@($"/{Lang.Code}#themen")">@T["NavTopics"]</a>
             <a href="@($"/{Lang.Code}/gesetze")" aria-current="@(Section == "laws" ? "page" : null)">@T["NavLaws"]</a>
             <a href="@($"/{Lang.Code}/glossar")" aria-current="@(Section == "glossary" ? "page" : null)">@T["NavGlossary"]</a>
+            @if (Learning.Enabled)
+            {
+                <a href="@GesetzPortal.Web.Learning.LearnLinks.Home(Lang.Code)" aria-current="@(Section == "learn" ? "page" : null)">@T["NavLearn"]</a>
+            }
         </nav>
 
         @* Поиск в шапке — тот же, что большое поле на главной: вопрос своими словами → найденные нормы (D13),
@@ -67,6 +72,10 @@
                     <li><a href="@($"/{Lang.Code}#themen")">@T["NavTopics"]</a></li>
                     <li><a href="@($"/{Lang.Code}/gesetze")" aria-current="@(Section == "laws" ? "page" : null)">@T["NavLaws"]</a></li>
                     <li><a href="@($"/{Lang.Code}/glossar")" aria-current="@(Section == "glossary" ? "page" : null)">@T["NavGlossary"]</a></li>
+                    @if (Learning.Enabled)
+                    {
+                        <li><a href="@GesetzPortal.Web.Learning.LearnLinks.Home(Lang.Code)" aria-current="@(Section == "learn" ? "page" : null)">@T["NavLearn"]</a></li>
+                    }
                 </ul>
                 <p class="menu-panel__label">@T["Language"]</p>
                 <ul class="menu-languages">
@@ -135,14 +144,14 @@
     /// <summary>На странице уже есть большое поле вопроса (главная, поиск) — поле в шапке не нужно.</summary>
     private bool HasOwnSearchField => Section is "home" or "search";
 
-    /// <summary>Раздел: "home", "laws", "glossary", "search" или null.</summary>
+    /// <summary>Раздел: "home", "laws", "glossary", "search", "learn" или null.</summary>
     private string? Section
     {
         get
         {
             var segments = Nav.ToBaseRelativePath(Nav.Uri).Split('?', '#')[0].Split('/', StringSplitOptions.RemoveEmptyEntries);
             if (segments.Length <= 1) return "home";
-            return segments[1] switch { "gesetze" => "laws", "glossar" => "glossary", "suche" => "search", _ => null };
+            return segments[1] switch { "gesetze" => "laws", "glossar" => "glossary", "suche" => "search", "lernen" => "learn", _ => null };
         }
     }
 

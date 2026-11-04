@@ -241,4 +241,58 @@
   <data name="SearchTopicGuess" xml:space="preserve"><value>Sorunuz şu konuyla ilgili görünüyor:</value><comment>не проверено</comment></data>
   <data name="SearchHintsTopics" xml:space="preserve"><value>Ya da bir konu seçin:</value><comment>не проверено</comment></data>
   <data name="SearchHintsExamples" xml:space="preserve"><value>Örneğin şöyle sorabilirsiniz:</value><comment>не проверено</comment></data>
+  <data name="NavLearn" xml:space="preserve"><value>Öğrenme</value><comment>не проверено</comment></data>
+  <data name="LearnTitle" xml:space="preserve"><value>„Leben in Deutschland“ testine hazırlık</value><comment>не проверено</comment></data>
+  <data name="LearnLead" xml:space="preserve"><value>Resmî katalogdaki 460 sorunun tamamı: konulara göre çalışın ya da gerçek sınav gibi bir deneme sınavına girin.</value><comment>не проверено</comment></data>
+  <data name="LearnNotOfficial" xml:space="preserve"><value>Resmî değildir – Federal Göç ve Mülteciler Dairesi (BAMF) hizmeti değildir.</value><comment>не проверено</comment></data>
+  <data name="LearnRules" xml:space="preserve"><value>Testte 33 soru vardır, bunların 3’ü eyaletinizle ilgilidir. Süre 60 dakikadır. En az 17 doğru cevapla test geçilir.</value><comment>не проверено</comment></data>
+  <data name="LearnRulesSource" xml:space="preserve"><value>Hukuki dayanak:</value><comment>не проверено</comment></data>
+  <data name="LearnSource" xml:space="preserve"><value>Sorular: Vatandaşlık Testi Yönetmeliği Ek 1. Güncel BAMF kataloğu farklı olduğunda onun metnini gösteriyoruz (Stand {0}).</value><comment>не проверено</comment></data>
+  <data name="LearnGerman" xml:space="preserve"><value>Sorular Almancadır – sınavdaki gibi.</value><comment>не проверено</comment></data>
+  <data name="LearnExplanationsStatus" xml:space="preserve"><value>Şimdilik {1} sorunun {0} tanesi için açıklama var; diğerleri gelecek.</value><comment>не проверено</comment></data>
+  <data name="LearnTopics" xml:space="preserve"><value>Konulara göre çalışın</value><comment>не проверено</comment></data>
+  <data name="LearnQuestionsCount" xml:space="preserve"><value>{0} soru</value><comment>не проверено</comment></data>
+  <data name="LearnProgress" xml:space="preserve"><value>{1} sorudan {0} tanesi doğru cevaplandı</value><comment>не проверено</comment></data>
+  <data name="LearnProgressNote" xml:space="preserve"><value>İlerlemeniz yalnızca bu tarayıcıda kaydedilir.</value><comment>не проверено</comment></data>
+  <data name="LearnProgressReset" xml:space="preserve"><value>İlerlemeyi sil</value><comment>не проверено</comment></data>
+  <data name="LearnState" xml:space="preserve"><value>Eyaletinizle ilgili sorular</value><comment>не проверено</comment></data>
+  <data name="LearnChooseState" xml:space="preserve"><value>Eyalet seçin</value><comment>не проверено</comment></data>
+  <data name="LearnExam" xml:space="preserve"><value>Deneme sınavı</value><comment>не проверено</comment></data>
+  <data name="LearnExamLead" xml:space="preserve"><value>Rastgele seçilmiş 33 soru, 60 dakika – gerçek sınavdaki gibi.</value><comment>не проверено</comment></data>
+  <data name="LearnExamStart" xml:space="preserve"><value>Sınavı başlat</value><comment>не проверено</comment></data>
+  <data name="LearnQuestionOf" xml:space="preserve"><value>Soru {0} / {1}</value><comment>не проверено</comment></data>
+  <data name="LearnBamfVersion" xml:space="preserve"><value>BAMF soru kataloğu metni, Stand {0}</value><comment>не проверено</comment></data>
+  <data name="LearnImageNote" xml:space="preserve"><value>Resimleri henüz göstermiyoruz. Burada BAMF kataloğundaki resim açıklaması var.</value><comment>не проверено</comment></data>
+  <data name="LearnImage" xml:space="preserve"><value>Resim açıklaması</value><comment>не проверено</comment></data>
+  <data name="LearnChoose" xml:space="preserve"><value>Bir cevap seçin.</value><comment>не проверено</comment></data>
+  <data name="LearnCorrect" xml:space="preserve"><value>Doğru.</value><comment>не проверено</comment></data>
+  <data name="LearnWrong" xml:space="preserve"><value>Maalesef yanlış. Doğru cevap:</value><comment>не проверено</comment></data>
+  <data name="LearnYourAnswer" xml:space="preserve"><value>Cevabınız</value><comment>не проверено</comment></data>
+  <data name="LearnRightAnswer" xml:space="preserve"><value>doğru cevap</value><comment>не проверено</comment></data>
+  <data name="LearnExplanation" xml:space="preserve"><value>Açıklama</value><comment>не проверено</comment></data>
+  <data name="LearnExplanationPending" xml:space="preserve"><value>Bu sorunun açıklaması daha sonra eklenecek.</value><comment>не проверено</comment></data>
+  <data name="LearnExplanationUnchecked" xml:space="preserve"><value>GesetzPortal açıklaması, henüz kontrol edilmedi. Yalnızca yasa metni hukuken bağlayıcıdır.</value><comment>не проверено</comment></data>
+  <data name="LearnNorms" xml:space="preserve"><value>Hükümler:</value><comment>не проверено</comment></data>
+  <data name="LearnNext" xml:space="preserve"><value>Sonraki soru</value><comment>не проверено</comment></data>
+  <data name="LearnPrevious" xml:space="preserve"><value>Önceki soru</value><comment>не проверено</comment></data>
+  <data name="LearnAllOfTopic" xml:space="preserve"><value>Konunun tüm soruları</value><comment>не проверено</comment></data>
+  <data name="LearnStart" xml:space="preserve"><value>İlk sorudan başla</value><comment>не проверено</comment></data>
+  <data name="LearnTimeLeft" xml:space="preserve"><value>Kalan süre</value><comment>не проверено</comment></data>
+  <data name="LearnTimeNote" xml:space="preserve"><value>60 dakika sonra sınav otomatik olarak teslim edilir.</value><comment>не проверено</comment></data>
+  <data name="LearnSubmit" xml:space="preserve"><value>Sınavı teslim et</value><comment>не проверено</comment></data>
+  <data name="LearnPassed" xml:space="preserve"><value>Geçtiniz: {1} sorudan {0} doğru.</value><comment>не проверено</comment></data>
+  <data name="LearnFailed" xml:space="preserve"><value>Geçemediniz: {1} sorudan {0} doğru, {2} gerekli.</value><comment>не проверено</comment></data>
+  <data name="LearnNoAnswer" xml:space="preserve"><value>cevap yok</value><comment>не проверено</comment></data>
+  <data name="LearnNewExam" xml:space="preserve"><value>Yeni deneme sınavı</value><comment>не проверено</comment></data>
+  <data name="LearnExamBroken" xml:space="preserve"><value>Bu sınav geçerli değil. Lütfen yeni bir sınav başlatın.</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_grundrechte" xml:space="preserve"><value>Anayasa ve temel haklar</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_staat" xml:space="preserve"><value>Devlet ve anayasal organlar</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_wahlen" xml:space="preserve"><value>Seçimler ve partiler</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_recht" xml:space="preserve"><value>Hukuk ve mahkemeler</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_ns" xml:space="preserve"><value>Nasyonal Sosyalizm ve İkinci Dünya Savaşı</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_teilung" xml:space="preserve"><value>Bölünme ve yeniden birleşme</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_juedisch" xml:space="preserve"><value>Yahudi yaşamı ve antisemitizm</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_europa" xml:space="preserve"><value>Avrupa’da Almanya</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_gesellschaft" xml:space="preserve"><value>İnsan ve toplum</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_land" xml:space="preserve"><value>Eyaletim</value><comment>не проверено</comment></data>
 </root>

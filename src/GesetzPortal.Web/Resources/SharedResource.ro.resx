@@ -241,4 +241,58 @@
   <data name="SearchTopicGuess" xml:space="preserve"><value>Se pare că întrebarea dvs. ține de tema</value><comment>не проверено</comment></data>
   <data name="SearchHintsTopics" xml:space="preserve"><value>Sau alegeți o temă:</value><comment>не проверено</comment></data>
   <data name="SearchHintsExamples" xml:space="preserve"><value>De exemplu, puteți întreba așa:</value><comment>не проверено</comment></data>
+  <data name="NavLearn" xml:space="preserve"><value>Învățare</value><comment>не проверено</comment></data>
+  <data name="LearnTitle" xml:space="preserve"><value>Pregătire pentru testul „Leben in Deutschland”</value><comment>не проверено</comment></data>
+  <data name="LearnLead" xml:space="preserve"><value>Toate cele 460 de întrebări din catalogul oficial: învățați pe teme sau dați un examen de probă ca cel real.</value><comment>не проверено</comment></data>
+  <data name="LearnNotOfficial" xml:space="preserve"><value>Neoficial – nu este un serviciu al Oficiului Federal pentru Migrație și Refugiați (BAMF).</value><comment>не проверено</comment></data>
+  <data name="LearnRules" xml:space="preserve"><value>La test primiți 33 de întrebări, dintre care 3 despre landul dvs. Aveți 60 de minute. Testul este promovat cu cel puțin 17 răspunsuri corecte.</value><comment>не проверено</comment></data>
+  <data name="LearnRulesSource" xml:space="preserve"><value>Temei legal:</value><comment>не проверено</comment></data>
+  <data name="LearnSource" xml:space="preserve"><value>Întrebări: anexa 1 la Regulamentul privind testul (EinbTestV). Unde catalogul actual BAMF diferă, afișăm versiunea acestuia (Stand {0}).</value><comment>не проверено</comment></data>
+  <data name="LearnGerman" xml:space="preserve"><value>Întrebările sunt în germană – ca la test.</value><comment>не проверено</comment></data>
+  <data name="LearnExplanationsStatus" xml:space="preserve"><value>Deocamdată există explicații pentru {0} din {1} întrebări; urmează și altele.</value><comment>не проверено</comment></data>
+  <data name="LearnTopics" xml:space="preserve"><value>Învățați pe teme</value><comment>не проверено</comment></data>
+  <data name="LearnQuestionsCount" xml:space="preserve"><value>{0} întrebări</value><comment>не проверено</comment></data>
+  <data name="LearnProgress" xml:space="preserve"><value>Corect: {0} din {1}</value><comment>не проверено</comment></data>
+  <data name="LearnProgressNote" xml:space="preserve"><value>Progresul se salvează doar în acest browser.</value><comment>не проверено</comment></data>
+  <data name="LearnProgressReset" xml:space="preserve"><value>Ștergeți progresul</value><comment>не проверено</comment></data>
+  <data name="LearnState" xml:space="preserve"><value>Întrebări despre landul dvs.</value><comment>не проверено</comment></data>
+  <data name="LearnChooseState" xml:space="preserve"><value>Alegeți landul</value><comment>не проверено</comment></data>
+  <data name="LearnExam" xml:space="preserve"><value>Examen de probă</value><comment>не проверено</comment></data>
+  <data name="LearnExamLead" xml:space="preserve"><value>33 de întrebări alese aleatoriu, 60 de minute – ca la testul real.</value><comment>не проверено</comment></data>
+  <data name="LearnExamStart" xml:space="preserve"><value>Începeți examenul</value><comment>не проверено</comment></data>
+  <data name="LearnQuestionOf" xml:space="preserve"><value>Întrebarea {0} din {1}</value><comment>не проверено</comment></data>
+  <data name="LearnBamfVersion" xml:space="preserve"><value>Versiunea catalogului BAMF, Stand {0}</value><comment>не проверено</comment></data>
+  <data name="LearnImageNote" xml:space="preserve"><value>Încă nu afișăm imaginile. Aici este descrierea imaginii din catalogul BAMF.</value><comment>не проверено</comment></data>
+  <data name="LearnImage" xml:space="preserve"><value>Descrierea imaginii</value><comment>не проверено</comment></data>
+  <data name="LearnChoose" xml:space="preserve"><value>Alegeți un răspuns.</value><comment>не проверено</comment></data>
+  <data name="LearnCorrect" xml:space="preserve"><value>Corect.</value><comment>не проверено</comment></data>
+  <data name="LearnWrong" xml:space="preserve"><value>Din păcate, greșit. Răspunsul corect:</value><comment>не проверено</comment></data>
+  <data name="LearnYourAnswer" xml:space="preserve"><value>Răspunsul dvs.</value><comment>не проверено</comment></data>
+  <data name="LearnRightAnswer" xml:space="preserve"><value>răspuns corect</value><comment>не проверено</comment></data>
+  <data name="LearnExplanation" xml:space="preserve"><value>Explicație</value><comment>не проверено</comment></data>
+  <data name="LearnExplanationPending" xml:space="preserve"><value>Explicația pentru această întrebare va urma.</value><comment>не проверено</comment></data>
+  <data name="LearnExplanationUnchecked" xml:space="preserve"><value>Explicație GesetzPortal, încă neverificată. Doar textul legii are valoare juridică.</value><comment>не проверено</comment></data>
+  <data name="LearnNorms" xml:space="preserve"><value>Prevederi:</value><comment>не проверено</comment></data>
+  <data name="LearnNext" xml:space="preserve"><value>Întrebarea următoare</value><comment>не проверено</comment></data>
+  <data name="LearnPrevious" xml:space="preserve"><value>Întrebarea anterioară</value><comment>не проверено</comment></data>
+  <data name="LearnAllOfTopic" xml:space="preserve"><value>Toate întrebările temei</value><comment>не проверено</comment></data>
+  <data name="LearnStart" xml:space="preserve"><value>Începeți cu prima întrebare</value><comment>не проверено</comment></data>
+  <data name="LearnTimeLeft" xml:space="preserve"><value>Timp rămas</value><comment>не проверено</comment></data>
+  <data name="LearnTimeNote" xml:space="preserve"><value>După 60 de minute examenul se predă automat.</value><comment>не проверено</comment></data>
+  <data name="LearnSubmit" xml:space="preserve"><value>Predați examenul</value><comment>не проверено</comment></data>
+  <data name="LearnPassed" xml:space="preserve"><value>Promovat: {0} din {1} corecte.</value><comment>не проверено</comment></data>
+  <data name="LearnFailed" xml:space="preserve"><value>Nepromovat: {0} din {1} corecte, sunt necesare {2}.</value><comment>не проверено</comment></data>
+  <data name="LearnNoAnswer" xml:space="preserve"><value>fără răspuns</value><comment>не проверено</comment></data>
+  <data name="LearnNewExam" xml:space="preserve"><value>Examen de probă nou</value><comment>не проверено</comment></data>
+  <data name="LearnExamBroken" xml:space="preserve"><value>Acest examen nu este valabil. Începeți unul nou.</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_grundrechte" xml:space="preserve"><value>Legea fundamentală și drepturile fundamentale</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_staat" xml:space="preserve"><value>Statul și organele constituționale</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_wahlen" xml:space="preserve"><value>Alegeri și partide</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_recht" xml:space="preserve"><value>Drept și instanțe</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_ns" xml:space="preserve"><value>Național-socialismul și Al Doilea Război Mondial</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_teilung" xml:space="preserve"><value>Divizarea și reunificarea</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_juedisch" xml:space="preserve"><value>Viața evreiască și antisemitismul</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_europa" xml:space="preserve"><value>Germania în Europa</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_gesellschaft" xml:space="preserve"><value>Omul și societatea</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_land" xml:space="preserve"><value>Landul meu</value><comment>не проверено</comment></data>
 </root>

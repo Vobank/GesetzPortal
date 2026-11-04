@@ -241,4 +241,58 @@
   <data name="SearchTopicGuess" xml:space="preserve"><value>Схоже, ваше запитання стосується теми</value><comment>не проверено</comment></data>
   <data name="SearchHintsTopics" xml:space="preserve"><value>Або оберіть тему:</value><comment>не проверено</comment></data>
   <data name="SearchHintsExamples" xml:space="preserve"><value>Наприклад, можна запитати так:</value><comment>не проверено</comment></data>
+  <data name="NavLearn" xml:space="preserve"><value>Навчання</value><comment>не проверено</comment></data>
+  <data name="LearnTitle" xml:space="preserve"><value>Підготовка до тесту «Leben in Deutschland»</value><comment>не проверено</comment></data>
+  <data name="LearnLead" xml:space="preserve"><value>Усі 460 питань офіційного каталогу: вчіть за темами або складіть пробний іспит, як справжній.</value><comment>не проверено</comment></data>
+  <data name="LearnNotOfficial" xml:space="preserve"><value>Неофіційно — це не сервіс Федерального відомства у справах міграції та біженців (BAMF).</value><comment>не проверено</comment></data>
+  <data name="LearnRules" xml:space="preserve"><value>На тесті 33 питання, з них 3 — про вашу федеральну землю. Час — 60 хвилин. Тест складено, якщо правильних відповідей не менше 17.</value><comment>не проверено</comment></data>
+  <data name="LearnRulesSource" xml:space="preserve"><value>Правова основа:</value><comment>не проверено</comment></data>
+  <data name="LearnSource" xml:space="preserve"><value>Питання — з додатка 1 до постанови про тест (EinbTestV). Де актуальний каталог BAMF відрізняється, показуємо його версію (Stand {0}).</value><comment>не проверено</comment></data>
+  <data name="LearnGerman" xml:space="preserve"><value>Питання німецькою — як на іспиті.</value><comment>не проверено</comment></data>
+  <data name="LearnExplanationsStatus" xml:space="preserve"><value>Пояснення поки є до {0} з {1} питань; решта з’явиться пізніше.</value><comment>не проверено</comment></data>
+  <data name="LearnTopics" xml:space="preserve"><value>Вчити за темами</value><comment>не проверено</comment></data>
+  <data name="LearnQuestionsCount" xml:space="preserve"><value>Питань: {0}</value><comment>не проверено</comment></data>
+  <data name="LearnProgress" xml:space="preserve"><value>Правильно відповіли: {0} з {1}</value><comment>не проверено</comment></data>
+  <data name="LearnProgressNote" xml:space="preserve"><value>Прогрес зберігається лише в цьому браузері.</value><comment>не проверено</comment></data>
+  <data name="LearnProgressReset" xml:space="preserve"><value>Видалити прогрес</value><comment>не проверено</comment></data>
+  <data name="LearnState" xml:space="preserve"><value>Питання про вашу федеральну землю</value><comment>не проверено</comment></data>
+  <data name="LearnChooseState" xml:space="preserve"><value>Оберіть федеральну землю</value><comment>не проверено</comment></data>
+  <data name="LearnExam" xml:space="preserve"><value>Пробний іспит</value><comment>не проверено</comment></data>
+  <data name="LearnExamLead" xml:space="preserve"><value>33 випадкові питання, 60 хвилин — як на справжньому іспиті.</value><comment>не проверено</comment></data>
+  <data name="LearnExamStart" xml:space="preserve"><value>Почати іспит</value><comment>не проверено</comment></data>
+  <data name="LearnQuestionOf" xml:space="preserve"><value>Питання {0} з {1}</value><comment>не проверено</comment></data>
+  <data name="LearnBamfVersion" xml:space="preserve"><value>За каталогом BAMF, Stand {0}</value><comment>не проверено</comment></data>
+  <data name="LearnImageNote" xml:space="preserve"><value>Зображення поки не показуємо. Тут опис зображення з каталогу BAMF.</value><comment>не проверено</comment></data>
+  <data name="LearnImage" xml:space="preserve"><value>Опис зображення</value><comment>не проверено</comment></data>
+  <data name="LearnChoose" xml:space="preserve"><value>Оберіть відповідь.</value><comment>не проверено</comment></data>
+  <data name="LearnCorrect" xml:space="preserve"><value>Правильно.</value><comment>не проверено</comment></data>
+  <data name="LearnWrong" xml:space="preserve"><value>На жаль, неправильно. Правильна відповідь:</value><comment>не проверено</comment></data>
+  <data name="LearnYourAnswer" xml:space="preserve"><value>Ваша відповідь</value><comment>не проверено</comment></data>
+  <data name="LearnRightAnswer" xml:space="preserve"><value>правильна відповідь</value><comment>не проверено</comment></data>
+  <data name="LearnExplanation" xml:space="preserve"><value>Пояснення</value><comment>не проверено</comment></data>
+  <data name="LearnExplanationPending" xml:space="preserve"><value>Пояснення до цього питання з’явиться пізніше.</value><comment>не проверено</comment></data>
+  <data name="LearnExplanationUnchecked" xml:space="preserve"><value>Пояснення GesetzPortal, ще не перевірене. Юридичну силу має лише текст закону.</value><comment>не проверено</comment></data>
+  <data name="LearnNorms" xml:space="preserve"><value>Норми:</value><comment>не проверено</comment></data>
+  <data name="LearnNext" xml:space="preserve"><value>Наступне питання</value><comment>не проверено</comment></data>
+  <data name="LearnPrevious" xml:space="preserve"><value>Попереднє питання</value><comment>не проверено</comment></data>
+  <data name="LearnAllOfTopic" xml:space="preserve"><value>Усі питання теми</value><comment>не проверено</comment></data>
+  <data name="LearnStart" xml:space="preserve"><value>Почати з першого питання</value><comment>не проверено</comment></data>
+  <data name="LearnTimeLeft" xml:space="preserve"><value>Залишилось часу</value><comment>не проверено</comment></data>
+  <data name="LearnTimeNote" xml:space="preserve"><value>Через 60 хвилин іспит здається автоматично.</value><comment>не проверено</comment></data>
+  <data name="LearnSubmit" xml:space="preserve"><value>Здати іспит</value><comment>не проверено</comment></data>
+  <data name="LearnPassed" xml:space="preserve"><value>Складено: правильно {0} з {1}.</value><comment>не проверено</comment></data>
+  <data name="LearnFailed" xml:space="preserve"><value>Не складено: правильно {0} з {1}, потрібно {2}.</value><comment>не проверено</comment></data>
+  <data name="LearnNoAnswer" xml:space="preserve"><value>немає відповіді</value><comment>не проверено</comment></data>
+  <data name="LearnNewExam" xml:space="preserve"><value>Новий пробний іспит</value><comment>не проверено</comment></data>
+  <data name="LearnExamBroken" xml:space="preserve"><value>Цей іспит недійсний. Почніть новий.</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_grundrechte" xml:space="preserve"><value>Основний закон і основні права</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_staat" xml:space="preserve"><value>Держава та її органи</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_wahlen" xml:space="preserve"><value>Вибори та партії</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_recht" xml:space="preserve"><value>Право і суди</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_ns" xml:space="preserve"><value>Націонал-соціалізм і Друга світова війна</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_teilung" xml:space="preserve"><value>Поділ Німеччини та об’єднання</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_juedisch" xml:space="preserve"><value>Єврейське життя та антисемітизм</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_europa" xml:space="preserve"><value>Німеччина в Європі</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_gesellschaft" xml:space="preserve"><value>Людина і суспільство</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_land" xml:space="preserve"><value>Моя федеральна земля</value><comment>не проверено</comment></data>
 </root>

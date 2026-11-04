@@ -1753,3 +1753,132 @@ html.gp-where .to-top { display: inline-flex; }
 .report-form__page { color: var(--ink-soft); margin: 0; }
 .report-page__thanks { font-size: 1.125rem; }
 .machine-note--head { margin-block: var(--space-1) 0; }
+
+/* ---------- Подготовка к тесту «Leben in Deutschland» (E7) ----------
+   Спокойно, как справочник: без пузырей и градиентов (D4). Верно — акцент, неверно — тот же красный, что у пометок. */
+.learn-official {
+    margin: 0 0 var(--space-5);
+    padding: var(--space-2) var(--space-3);
+    border-inline-start: 3px solid var(--deadline);
+    background: var(--deadline-soft);
+    color: var(--ink);
+    font-size: 0.9375rem;
+}
+.learn-section { margin-block: var(--space-6); }
+.learn-section h2 { font-size: 1.25rem; margin: 0 0 var(--space-3); }
+.learn-ref { color: var(--ink-soft); white-space: nowrap; }
+.learn-topics { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--rule); }
+.learn-topics li { padding-block: var(--space-3); border-block-end: 1px solid var(--rule); }
+.learn-topics a { font-weight: 600; font-size: 1.0625rem; }
+.learn-topics__count, .learn-progress { display: block; color: var(--ink-faint); font-size: 0.875rem; }
+.learn-topics .learn-progress { display: inline; }
+.learn-states { list-style: none; }
+.learn-state-form { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; }
+.learn-state-form label { width: 100%; font-weight: 600; }
+.learn-state-form select {
+    min-height: var(--tap);
+    padding: 0 var(--space-3);
+    font: inherit;
+    border: 1px solid var(--field-border);
+    border-radius: var(--radius);
+    background: var(--field-bg);
+    color: var(--ink);
+}
+.learn-progress-note { color: var(--ink-soft); font-size: 0.9375rem; display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.learn-progress-note[hidden] { display: none; }
+
+/* Список вопросов темы: номер слева, отметка верно/неверно (learning.js) */
+.learn-list { list-style: none; margin: var(--space-5) 0 0; padding: 0; border-block-start: 1px solid var(--rule); }
+.learn-list li { border-block-end: 1px solid var(--rule); border-inline-start: 3px solid transparent; }
+.learn-list li.is-correct { border-inline-start-color: var(--accent); }
+.learn-list li.is-wrong { border-inline-start-color: var(--danger); }
+.learn-list a {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-2);
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--font-text);
+}
+.learn-list a:hover { background: var(--surface); }
+.learn-list__number { color: var(--ink-faint); font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
+
+/* Вопрос */
+.learn-question__position { color: var(--ink-faint); font-size: 0.9375rem; margin: 0 0 var(--space-2); }
+.learn-question__text { font-family: var(--font-text); font-size: 1.375rem; line-height: 1.4; margin: 0 0 var(--space-3); }
+.learn-question__source { color: var(--deadline); font-size: 0.875rem; margin: 0 0 var(--space-3); }
+.learn-question__hint { color: var(--ink-soft); margin: var(--space-4) 0 var(--space-2); }
+.learn-images { margin: 0 0 var(--space-4); padding: var(--space-3); background: var(--surface); border-radius: var(--radius); }
+.learn-images__note { margin: 0 0 var(--space-2); font-size: 0.875rem; color: var(--ink-soft); }
+.learn-images dl { margin: 0; font-family: var(--font-text); }
+.learn-images dt { font-family: var(--font-ui); font-weight: 600; margin-block-start: var(--space-2); }
+.learn-images dd { margin: 0; }
+.learn-images__credit { margin: var(--space-2) 0 0; font-size: 0.8125rem; color: var(--ink-faint); }
+.learn-options { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-2); }
+.learn-option {
+    display: block;
+    min-height: var(--tap);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: 1.0625rem;
+    text-decoration: none;
+}
+a.learn-option:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.learn-option.is-correct { border: 2px solid var(--accent); background: var(--accent-soft); }
+.learn-option.is-wrong { border: 2px solid var(--danger); }
+.learn-option__mark { display: block; margin-block-start: var(--space-1); font-family: var(--font-ui); font-size: 0.875rem; font-weight: 600; }
+.learn-option.is-correct .learn-option__mark { color: var(--accent); }
+.learn-option.is-wrong .learn-option__mark { color: var(--danger); }
+.learn-verdict { margin: 0 0 var(--space-5); font-size: 1.125rem; }
+.learn-verdict.is-correct strong { color: var(--accent); }
+.learn-verdict.is-wrong strong { color: var(--danger); }
+.learn-explanation { margin-block: var(--space-5); padding-block-start: var(--space-4); border-block-start: 1px solid var(--rule); }
+.learn-explanation h2 { font-size: 1.125rem; margin: 0 0 var(--space-2); }
+.learn-explanation p:first-of-type { font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.55; }
+.learn-explanation__norms { font-size: 0.9375rem; }
+.learn-nav { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-block: var(--space-6) var(--space-4); }
+
+/* Пробный экзамен */
+.learn-timer {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-1));
+    z-index: 2;
+    margin: 0 0 var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    font-variant-numeric: tabular-nums;
+}
+.learn-timer.is-ending strong { color: var(--danger); }
+.learn-exam__question { margin: 0 0 var(--space-5); padding: var(--space-4) 0 0; border: 0; border-block-start: 1px solid var(--rule); }
+.learn-exam__question legend { padding: 0; color: var(--ink-faint); font-size: 0.875rem; margin-block-end: var(--space-2); }
+.learn-exam__options { display: grid; gap: var(--space-2); }
+.learn-choice {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    min-height: var(--tap);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    font-family: var(--font-text);
+    cursor: pointer;
+}
+.learn-choice input { margin-block-start: 0.3rem; width: 1.125rem; height: 1.125rem; accent-color: var(--accent); flex: none; }
+.learn-choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.learn-exam__form > .button { margin-block: var(--space-4); }
+
+/* Итог экзамена */
+.learn-verdict--exam { font-size: 1.25rem; }
+.learn-review { margin: var(--space-5) 0 0; padding-inline-start: 1.75rem; }
+.learn-review li { padding-block: var(--space-3); border-block-end: 1px solid var(--rule); }
+.learn-review li > a { font-family: var(--font-text); }
+.learn-review__answer, .learn-review__right { display: block; font-size: 0.9375rem; color: var(--ink-soft); }
+.learn-review li.is-correct .learn-review__answer { color: var(--accent); }
+.learn-review li.is-wrong .learn-review__answer { color: var(--danger); }

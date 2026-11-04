@@ -57,6 +57,7 @@
 
 ```
 src/GesetzPortal.Web             сайт (Blazor, static SSR). Есть: чтение законов (Pages/LawListPage — поиск по названию, фильтры, W10, QuestionPage — консультация, C11,
+                                 Learn*Page — подготовка к Einbürgerungstest, E7, Learning:Enabled,
                                  LawPage, ProvisionPage), поиск (SearchPage), локализация (Localization/,
                                  Resources/*.resx — 12 языков, 9 из них «не проверено», L1).
                                  План: поиск, консультация, обучение, юр. страницы

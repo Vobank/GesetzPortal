@@ -12,7 +12,20 @@ public sealed record EinbuergerungstestMeta(
     string Anlage,
     IReadOnlyList<string> Renumbered);
 
-public sealed record EinbuergerungstestCatalogData(EinbuergerungstestMeta Meta, IReadOnlyList<TestQuestion> Questions);
+public sealed record EinbuergerungstestCatalogData(EinbuergerungstestMeta Meta, IReadOnlyList<TestQuestion> Questions)
+{
+    private Dictionary<string, TestQuestion>? _byId;
+
+    public IReadOnlyDictionary<string, TestQuestion> ById => _byId ??= Questions.ToDictionary(q => q.Id);
+
+    /// <summary>Вопросы темы по порядку каталога; для «land» — вопросы выбранной земли (код «BY»), без земли — пусто.</summary>
+    public IReadOnlyList<TestQuestion> InTopic(string topic, string? stateCode = null)
+    {
+        if (topic != TestTopics.State) return [.. Questions.Where(q => q.Topic == topic)];
+        var state = EinbuergerungstestCatalog.States.FirstOrDefault(s => s.Code == stateCode).Name;
+        return state is null ? [] : [.. Questions.Where(q => q.State == state)];
+    }
+}
 
 /// <summary>
 /// Каталог вопросов теста «Leben in Deutschland» / Einbürgerungstest (E2): файл <c>Learning/einbuergerungstest.json</c>,

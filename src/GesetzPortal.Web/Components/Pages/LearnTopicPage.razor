@@ -1,0 +1,77 @@
+@page "/{Lang}/lernen/einbuergerungstest/thema/{Key}"
+@using GesetzPortal.Core.Learning
+@using GesetzPortal.Infrastructure.Learning
+@using GesetzPortal.Web.Learning
+@inject LearningOptions Options
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Тема: все вопросы по порядку каталога, прогресс (learning.js отмечает верно/неверно отвеченные), начало с первого.
+   «land» без выбранной земли — выбор земли. *@
+@if (_ok)
+{
+<PageTitle>@Title – GesetzPortal</PageTitle>
+<HeadContent><meta name="robots" content="noindex, nofollow" /></HeadContent>
+
+<div class="page-reading learn">
+    <Trail UpHref="@LearnLinks.Home(Lang)" UpLabel="@T["LearnTitle"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["LearnTitle"], LearnLinks.Home(Lang)), new TrailItem(Title, null)])" />
+
+    <header class="page-head">
+        <h1>@Title</h1>
+        @if (_questions.Count > 0)
+        {
+            <p class="lede">
+                @T["LearnQuestionsCount", _questions.Count]
+                <span class="learn-progress" data-learn-progress="@string.Join(' ', _questions.Select(q => q.Id))" data-template="@T["LearnProgress"]"></span>
+            </p>
+        }
+    </header>
+
+    @if (Key == TestTopics.State && _questions.Count == 0)
+    {
+        <p>@T["LearnChooseState"]:</p>
+        <ul class="chips learn-states">
+            @foreach (var (stateCode, name) in EinbuergerungstestCatalog.States)
+            {
+                <li><a href="@LearnLinks.Topic(Lang, TestTopics.State, stateCode)" lang="de">@name</a></li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p><a class="button" href="@LearnLinks.Question(Lang, _questions[0].Id, Key)">@T["LearnStart"]</a></p>
+        <ol class="learn-list">
+            @foreach (var q in _questions)
+            {
+                <li data-learn-id="@q.Id">
+                    <a href="@LearnLinks.Question(Lang, q.Id, Key)">
+                        <span class="learn-list__number">@(q.Number).</span>
+                        <span lang="de">@q.Question</span>
+                    </a>
+                </li>
+            }
+        </ol>
+    }
+</div>
+}
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [Parameter] public string Key { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "land")] public string? Land { get; set; }
+
+    private IReadOnlyList<TestQuestion> _questions = [];
+    private bool _ok;
+
+    private string Title => Key == TestTopics.State && StateName is { } state ? state : T[$"LearnTopic_{Key}"];
+
+    private string? StateName => EinbuergerungstestCatalog.States.FirstOrDefault(s => s.Code == Land).Name;
+
+    protected override void OnInitialized()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang) || !TestTopics.IsKnown(Key)) { Nav.NotFound(); return; }
+        _questions = EinbuergerungstestCatalog.Load().InTopic(Key, Land);
+        _ok = true;
+    }
+}

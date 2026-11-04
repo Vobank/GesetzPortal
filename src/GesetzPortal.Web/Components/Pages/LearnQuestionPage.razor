@@ -1,0 +1,153 @@
+@page "/{Lang}/lernen/einbuergerungstest/frage/{Id}"
+@using GesetzPortal.Core.Learning
+@using GesetzPortal.Infrastructure.Learning
+@using GesetzPortal.Infrastructure.Topics
+@using GesetzPortal.Web.Learning
+@inject LearningOptions Options
+@inject TopicNorms Norms
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Вопрос (E7): варианты — ссылки (ответ в адресе ?antwort=N, без форм и без хранения на сервере); после ответа — верно
+   или нет, объяснение на языке страницы (ru — русское, остальные — немецкое), нормы ссылками, следующий вопрос.
+   learning.js записывает результат в браузере (data-learn-record). *@
+@if (_question is { } q)
+{
+    <PageTitle>@T["LearnQuestionOf", _position + 1, _sequence.Count] – @TopicTitle – GesetzPortal</PageTitle>
+    <HeadContent><meta name="robots" content="noindex, nofollow" /></HeadContent>
+
+    <div class="page-reading learn learn-question">
+        <Trail UpHref="@TopicHref" UpLabel="@TopicTitle"
+               Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["LearnTitle"], LearnLinks.Home(Lang)), new TrailItem(TopicTitle, TopicHref), new TrailItem(T["LearnQuestionOf", _position + 1, _sequence.Count], null)])" />
+
+        <p class="learn-question__position">@T["LearnQuestionOf", _position + 1, _sequence.Count] · @TopicTitle</p>
+        <h1 class="visually-hidden">@T["LearnQuestionOf", _position + 1, _sequence.Count]</h1>
+
+        <LearnQuestionText Question="q" />
+
+        @if (Answer is not { } chosen)
+        {
+            <p class="learn-question__hint">@T["LearnChoose"]</p>
+            <ol class="learn-options" lang="de">
+                @for (var i = 0; i < q.Options.Count; i++)
+                {
+                    <li><a class="learn-option" href="@LearnLinks.Question(Lang, q.Id, _topic, i)" rel="nofollow">@q.Options[i]</a></li>
+                }
+            </ol>
+        }
+        else
+        {
+            var correct = chosen == q.Answer;
+            <ol class="learn-options learn-options--answered" lang="de">
+                @for (var i = 0; i < q.Options.Count; i++)
+                {
+                    var state = i == q.Answer ? "is-correct" : i == chosen ? "is-wrong" : null;
+                    <li class="learn-option @state">
+                        @q.Options[i]
+                        @if (i == q.Answer)
+                        {
+                            <span class="learn-option__mark" lang="@Lang">✓ @T["LearnRightAnswer"]</span>
+                        }
+                        else if (i == chosen)
+                        {
+                            <span class="learn-option__mark" lang="@Lang">✗ @T["LearnYourAnswer"]</span>
+                        }
+                    </li>
+                }
+            </ol>
+            <p class="learn-verdict @(correct ? "is-correct" : "is-wrong")" role="status"
+               data-learn-record="@q.Id" data-learn-correct="@(correct ? "1" : "0")">
+                @if (correct)
+                {
+                    <strong>@T["LearnCorrect"]</strong>
+                }
+                else
+                {
+                    <strong>@T["LearnWrong"]</strong> <span lang="de">@q.Options[q.Answer!.Value]</span>
+                }
+            </p>
+
+            <section class="learn-explanation" aria-labelledby="explanation">
+                <h2 id="explanation">@T["LearnExplanation"]</h2>
+                @if (q.Explanation is { } explanation)
+                {
+                    <p lang="@ContentLang">@explanation.For(ContentLang)</p>
+                    @if (_norms.Count > 0)
+                    {
+                        <p class="learn-explanation__norms">
+                            @T["LearnNorms"]
+                            @for (var i = 0; i < _norms.Count; i++)
+                            {
+                                var norm = _norms[i];
+                                @(i == 0 ? " " : ", ")<a href="@Citation.UrlFor(Lang, norm.LawSlug, norm.Segment)" lang="de">@norm.Label</a>
+                            }
+                        </p>
+                    }
+                    <p class="note">@T["LearnExplanationUnchecked"]</p>
+                }
+                else
+                {
+                    <p class="note">@T["LearnExplanationPending"]</p>
+                }
+            </section>
+        }
+
+        <nav class="learn-nav" aria-label="@T["LearnAllOfTopic"]">
+            @if (_position + 1 < _sequence.Count)
+            {
+                <a class="button" href="@LearnLinks.Question(Lang, _sequence[_position + 1].Id, _topic)">@T["LearnNext"] ›</a>
+            }
+            @if (_position > 0)
+            {
+                <a class="button-secondary" href="@LearnLinks.Question(Lang, _sequence[_position - 1].Id, _topic)">‹ @T["LearnPrevious"]</a>
+            }
+            <a href="@TopicHref">@T["LearnAllOfTopic"]</a>
+        </nav>
+    </div>
+}
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [Parameter] public string Id { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "thema")] public string? Thema { get; set; }
+    [SupplyParameterFromQuery(Name = "antwort")] public int? Antwort { get; set; }
+
+    private TestQuestion? _question;
+    private string _topic = "";
+    private string? _state;
+    private IReadOnlyList<TestQuestion> _sequence = [];
+    private int _position;
+    private IReadOnlyList<TopicNorm> _norms = [];
+
+    /// <summary>Объяснения пока на ru и de; остальные языки интерфейса показывают немецкое.</summary>
+    private string ContentLang => Lang == "ru" ? "ru" : "de";
+
+    private int? Answer => Antwort is >= 0 and < TestExamRules.Options ? Antwort : null;
+
+    private string TopicHref => LearnLinks.Topic(Lang, _topic, _state);
+
+    private string TopicTitle => _topic == TestTopics.State ? _question!.State! : T[$"LearnTopic_{_topic}"];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var catalog = EinbuergerungstestCatalog.Load();
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang) || !catalog.ById.TryGetValue(Id, out var q)) { Nav.NotFound(); return; }
+        _question = q;
+        if (q.IsStateQuestion)
+        {
+            _topic = TestTopics.State;
+            _state = EinbuergerungstestCatalog.States.Single(s => s.Name == q.State).Code;
+        }
+        else
+            _topic = Thema is { } t && TestTopics.General.Contains(t) && catalog.InTopic(t).Contains(q) ? t : q.Topic!;
+        _sequence = catalog.InTopic(_topic, _state);
+        _position = Math.Max(0, _sequence.ToList().IndexOf(q));
+
+        if (Answer is not null && q.Norms is { Count: > 0 } norms)
+        {
+            var refs = norms.Select(n => n.Replace('/', ' ')).ToList();
+            var found = await Norms.ResolveAsync(refs, CancellationToken.None);
+            _norms = [.. refs.Select(r => found.GetValueOrDefault(r)).OfType<TopicNorm>()];
+        }
+    }
+}

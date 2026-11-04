@@ -65,6 +65,8 @@ public class VisibleLanguagesTests
             new System.Text.Json.JsonDocumentOptions { CommentHandling = System.Text.Json.JsonCommentHandling.Skip });
         Assert.False(json.RootElement.GetProperty("QuestionPage").GetProperty("Enabled").GetBoolean());
         Assert.False(json.RootElement.GetProperty("Topics").GetProperty("Enabled").GetBoolean());
+        // Подготовка к тесту (E7) — только локально, пока владелец и юрист не проверили (Q24)
+        Assert.False(json.RootElement.GetProperty("Learning").GetProperty("Enabled").GetBoolean());
         Assert.Equal("Off", json.RootElement.GetProperty("QueryRewrite").GetProperty("Provider").GetString());
     }
 

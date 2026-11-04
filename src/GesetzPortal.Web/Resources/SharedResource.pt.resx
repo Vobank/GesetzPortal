@@ -241,4 +241,58 @@
   <data name="SearchTopicGuess" xml:space="preserve"><value>Parece que a sua pergunta é sobre o tema</value><comment>не проверено</comment></data>
   <data name="SearchHintsTopics" xml:space="preserve"><value>Ou escolha um tema:</value><comment>не проверено</comment></data>
   <data name="SearchHintsExamples" xml:space="preserve"><value>Por exemplo, pode perguntar assim:</value><comment>не проверено</comment></data>
+  <data name="NavLearn" xml:space="preserve"><value>Aprender</value><comment>не проверено</comment></data>
+  <data name="LearnTitle" xml:space="preserve"><value>Preparação para o teste «Leben in Deutschland»</value><comment>не проверено</comment></data>
+  <data name="LearnLead" xml:space="preserve"><value>As 460 perguntas do catálogo oficial: estude por temas ou faça um exame simulado como o real.</value><comment>не проверено</comment></data>
+  <data name="LearnNotOfficial" xml:space="preserve"><value>Não oficial – não é um serviço do Serviço Federal de Migração e Refugiados (BAMF).</value><comment>не проверено</comment></data>
+  <data name="LearnRules" xml:space="preserve"><value>No teste há 33 perguntas, 3 delas sobre o seu estado federado. Tem 60 minutos. Passa com pelo menos 17 respostas certas.</value><comment>не проверено</comment></data>
+  <data name="LearnRulesSource" xml:space="preserve"><value>Base jurídica:</value><comment>не проверено</comment></data>
+  <data name="LearnSource" xml:space="preserve"><value>Perguntas: anexo 1 do regulamento do teste (EinbTestV). Quando o catálogo atual do BAMF difere, mostramos a sua versão (Stand {0}).</value><comment>не проверено</comment></data>
+  <data name="LearnGerman" xml:space="preserve"><value>As perguntas estão em alemão, como no teste.</value><comment>не проверено</comment></data>
+  <data name="LearnExplanationsStatus" xml:space="preserve"><value>Por enquanto há explicações para {0} de {1} perguntas; seguir-se-ão mais.</value><comment>не проверено</comment></data>
+  <data name="LearnTopics" xml:space="preserve"><value>Estudar por temas</value><comment>не проверено</comment></data>
+  <data name="LearnQuestionsCount" xml:space="preserve"><value>{0} perguntas</value><comment>не проверено</comment></data>
+  <data name="LearnProgress" xml:space="preserve"><value>Certas: {0} de {1}</value><comment>не проверено</comment></data>
+  <data name="LearnProgressNote" xml:space="preserve"><value>O seu progresso é guardado apenas neste navegador.</value><comment>не проверено</comment></data>
+  <data name="LearnProgressReset" xml:space="preserve"><value>Apagar progresso</value><comment>не проверено</comment></data>
+  <data name="LearnState" xml:space="preserve"><value>Perguntas sobre o seu estado federado</value><comment>не проверено</comment></data>
+  <data name="LearnChooseState" xml:space="preserve"><value>Escolha o estado federado</value><comment>не проверено</comment></data>
+  <data name="LearnExam" xml:space="preserve"><value>Exame simulado</value><comment>не проверено</comment></data>
+  <data name="LearnExamLead" xml:space="preserve"><value>33 perguntas escolhidas ao acaso, 60 minutos, como no teste real.</value><comment>не проверено</comment></data>
+  <data name="LearnExamStart" xml:space="preserve"><value>Começar o exame</value><comment>не проверено</comment></data>
+  <data name="LearnQuestionOf" xml:space="preserve"><value>Pergunta {0} de {1}</value><comment>не проверено</comment></data>
+  <data name="LearnBamfVersion" xml:space="preserve"><value>Versão do catálogo do BAMF, Stand {0}</value><comment>не проверено</comment></data>
+  <data name="LearnImageNote" xml:space="preserve"><value>Ainda não mostramos imagens. Aqui está a descrição da imagem do catálogo do BAMF.</value><comment>не проверено</comment></data>
+  <data name="LearnImage" xml:space="preserve"><value>Descrição da imagem</value><comment>не проверено</comment></data>
+  <data name="LearnChoose" xml:space="preserve"><value>Escolha uma resposta.</value><comment>не проверено</comment></data>
+  <data name="LearnCorrect" xml:space="preserve"><value>Certo.</value><comment>не проверено</comment></data>
+  <data name="LearnWrong" xml:space="preserve"><value>Infelizmente errado. A resposta certa é:</value><comment>не проверено</comment></data>
+  <data name="LearnYourAnswer" xml:space="preserve"><value>A sua resposta</value><comment>не проверено</comment></data>
+  <data name="LearnRightAnswer" xml:space="preserve"><value>resposta certa</value><comment>не проверено</comment></data>
+  <data name="LearnExplanation" xml:space="preserve"><value>Explicação</value><comment>не проверено</comment></data>
+  <data name="LearnExplanationPending" xml:space="preserve"><value>A explicação desta pergunta será publicada mais tarde.</value><comment>не проверено</comment></data>
+  <data name="LearnExplanationUnchecked" xml:space="preserve"><value>Explicação do GesetzPortal, ainda não verificada. Só o texto da lei é juridicamente vinculativo.</value><comment>не проверено</comment></data>
+  <data name="LearnNorms" xml:space="preserve"><value>Normas:</value><comment>не проверено</comment></data>
+  <data name="LearnNext" xml:space="preserve"><value>Pergunta seguinte</value><comment>не проверено</comment></data>
+  <data name="LearnPrevious" xml:space="preserve"><value>Pergunta anterior</value><comment>не проверено</comment></data>
+  <data name="LearnAllOfTopic" xml:space="preserve"><value>Todas as perguntas do tema</value><comment>не проверено</comment></data>
+  <data name="LearnStart" xml:space="preserve"><value>Começar pela primeira pergunta</value><comment>не проверено</comment></data>
+  <data name="LearnTimeLeft" xml:space="preserve"><value>Tempo restante</value><comment>не проверено</comment></data>
+  <data name="LearnTimeNote" xml:space="preserve"><value>Após 60 minutos o exame é entregue automaticamente.</value><comment>не проверено</comment></data>
+  <data name="LearnSubmit" xml:space="preserve"><value>Entregar o exame</value><comment>не проверено</comment></data>
+  <data name="LearnPassed" xml:space="preserve"><value>Aprovado: {0} de {1} certas.</value><comment>не проверено</comment></data>
+  <data name="LearnFailed" xml:space="preserve"><value>Não aprovado: {0} de {1} certas, são necessárias {2}.</value><comment>не проверено</comment></data>
+  <data name="LearnNoAnswer" xml:space="preserve"><value>sem resposta</value><comment>не проверено</comment></data>
+  <data name="LearnNewExam" xml:space="preserve"><value>Novo exame simulado</value><comment>не проверено</comment></data>
+  <data name="LearnExamBroken" xml:space="preserve"><value>Este exame não é válido. Comece um novo.</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_grundrechte" xml:space="preserve"><value>Lei Fundamental e direitos fundamentais</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_staat" xml:space="preserve"><value>Estado e órgãos constitucionais</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_wahlen" xml:space="preserve"><value>Eleições e partidos</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_recht" xml:space="preserve"><value>Direito e tribunais</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_ns" xml:space="preserve"><value>Nacional-socialismo e Segunda Guerra Mundial</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_teilung" xml:space="preserve"><value>Divisão e reunificação</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_juedisch" xml:space="preserve"><value>Vida judaica e antissemitismo</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_europa" xml:space="preserve"><value>A Alemanha na Europa</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_gesellschaft" xml:space="preserve"><value>Pessoas e sociedade</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_land" xml:space="preserve"><value>O meu estado federado</value><comment>не проверено</comment></data>
 </root>

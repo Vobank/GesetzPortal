@@ -241,4 +241,58 @@
   <data name="SearchTopicGuess" xml:space="preserve"><value>Čini se da je vaše pitanje o temi</value><comment>не проверено</comment></data>
   <data name="SearchHintsTopics" xml:space="preserve"><value>Ili odaberite temu:</value><comment>не проверено</comment></data>
   <data name="SearchHintsExamples" xml:space="preserve"><value>Na primjer, možete pitati ovako:</value><comment>не проверено</comment></data>
+  <data name="NavLearn" xml:space="preserve"><value>Učenje</value><comment>не проверено</comment></data>
+  <data name="LearnTitle" xml:space="preserve"><value>Priprema za test „Leben in Deutschland”</value><comment>не проверено</comment></data>
+  <data name="LearnLead" xml:space="preserve"><value>Svih 460 pitanja iz službenog kataloga: učite po temama ili riješite probni ispit kao pravi.</value><comment>не проверено</comment></data>
+  <data name="LearnNotOfficial" xml:space="preserve"><value>Neslužbeno – nije usluga Saveznog ureda za migracije i izbjeglice (BAMF).</value><comment>не проверено</comment></data>
+  <data name="LearnRules" xml:space="preserve"><value>Na testu je 33 pitanja, od toga 3 o vašoj saveznoj zemlji. Imate 60 minuta. Test je položen s najmanje 17 točnih odgovora.</value><comment>не проверено</comment></data>
+  <data name="LearnRulesSource" xml:space="preserve"><value>Pravna osnova:</value><comment>не проверено</comment></data>
+  <data name="LearnSource" xml:space="preserve"><value>Pitanja: prilog 1. uredbe o testu (EinbTestV). Gdje se aktualni katalog BAMF-a razlikuje, prikazujemo njegovu verziju (Stand {0}).</value><comment>не проверено</comment></data>
+  <data name="LearnGerman" xml:space="preserve"><value>Pitanja su na njemačkom – kao na testu.</value><comment>не проверено</comment></data>
+  <data name="LearnExplanationsStatus" xml:space="preserve"><value>Objašnjenja zasad postoje za {0} od {1} pitanja; ostala slijede.</value><comment>не проверено</comment></data>
+  <data name="LearnTopics" xml:space="preserve"><value>Učite po temama</value><comment>не проверено</comment></data>
+  <data name="LearnQuestionsCount" xml:space="preserve"><value>Pitanja: {0}</value><comment>не проверено</comment></data>
+  <data name="LearnProgress" xml:space="preserve"><value>Točno: {0} od {1}</value><comment>не проверено</comment></data>
+  <data name="LearnProgressNote" xml:space="preserve"><value>Napredak se sprema samo u ovom pregledniku.</value><comment>не проверено</comment></data>
+  <data name="LearnProgressReset" xml:space="preserve"><value>Izbriši napredak</value><comment>не проверено</comment></data>
+  <data name="LearnState" xml:space="preserve"><value>Pitanja o vašoj saveznoj zemlji</value><comment>не проверено</comment></data>
+  <data name="LearnChooseState" xml:space="preserve"><value>Odaberite saveznu zemlju</value><comment>не проверено</comment></data>
+  <data name="LearnExam" xml:space="preserve"><value>Probni ispit</value><comment>не проверено</comment></data>
+  <data name="LearnExamLead" xml:space="preserve"><value>33 nasumično odabrana pitanja, 60 minuta – kao na pravom testu.</value><comment>не проверено</comment></data>
+  <data name="LearnExamStart" xml:space="preserve"><value>Započni ispit</value><comment>не проверено</comment></data>
+  <data name="LearnQuestionOf" xml:space="preserve"><value>Pitanje {0} od {1}</value><comment>не проверено</comment></data>
+  <data name="LearnBamfVersion" xml:space="preserve"><value>Verzija kataloga BAMF-a, Stand {0}</value><comment>не проверено</comment></data>
+  <data name="LearnImageNote" xml:space="preserve"><value>Slike još ne prikazujemo. Ovdje je opis slike iz kataloga BAMF-a.</value><comment>не проверено</comment></data>
+  <data name="LearnImage" xml:space="preserve"><value>Opis slike</value><comment>не проверено</comment></data>
+  <data name="LearnChoose" xml:space="preserve"><value>Odaberite odgovor.</value><comment>не проверено</comment></data>
+  <data name="LearnCorrect" xml:space="preserve"><value>Točno.</value><comment>не проверено</comment></data>
+  <data name="LearnWrong" xml:space="preserve"><value>Nažalost, netočno. Točan odgovor je:</value><comment>не проверено</comment></data>
+  <data name="LearnYourAnswer" xml:space="preserve"><value>Vaš odgovor</value><comment>не проверено</comment></data>
+  <data name="LearnRightAnswer" xml:space="preserve"><value>točan odgovor</value><comment>не проверено</comment></data>
+  <data name="LearnExplanation" xml:space="preserve"><value>Objašnjenje</value><comment>не проверено</comment></data>
+  <data name="LearnExplanationPending" xml:space="preserve"><value>Objašnjenje za ovo pitanje slijedi.</value><comment>не проверено</comment></data>
+  <data name="LearnExplanationUnchecked" xml:space="preserve"><value>Objašnjenje GesetzPortala, još nije provjereno. Pravno obvezujući je samo tekst zakona.</value><comment>не проверено</comment></data>
+  <data name="LearnNorms" xml:space="preserve"><value>Propisi:</value><comment>не проверено</comment></data>
+  <data name="LearnNext" xml:space="preserve"><value>Sljedeće pitanje</value><comment>не проверено</comment></data>
+  <data name="LearnPrevious" xml:space="preserve"><value>Prethodno pitanje</value><comment>не проверено</comment></data>
+  <data name="LearnAllOfTopic" xml:space="preserve"><value>Sva pitanja teme</value><comment>не проверено</comment></data>
+  <data name="LearnStart" xml:space="preserve"><value>Počnite od prvog pitanja</value><comment>не проверено</comment></data>
+  <data name="LearnTimeLeft" xml:space="preserve"><value>Preostalo vrijeme</value><comment>не проверено</comment></data>
+  <data name="LearnTimeNote" xml:space="preserve"><value>Nakon 60 minuta ispit se automatski predaje.</value><comment>не проверено</comment></data>
+  <data name="LearnSubmit" xml:space="preserve"><value>Predaj ispit</value><comment>не проверено</comment></data>
+  <data name="LearnPassed" xml:space="preserve"><value>Položeno: točno {0} od {1}.</value><comment>не проверено</comment></data>
+  <data name="LearnFailed" xml:space="preserve"><value>Nije položeno: točno {0} od {1}, potrebno je {2}.</value><comment>не проверено</comment></data>
+  <data name="LearnNoAnswer" xml:space="preserve"><value>nema odgovora</value><comment>не проверено</comment></data>
+  <data name="LearnNewExam" xml:space="preserve"><value>Novi probni ispit</value><comment>не проверено</comment></data>
+  <data name="LearnExamBroken" xml:space="preserve"><value>Ovaj ispit nije valjan. Započnite novi.</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_grundrechte" xml:space="preserve"><value>Temeljni zakon i temeljna prava</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_staat" xml:space="preserve"><value>Država i ustavna tijela</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_wahlen" xml:space="preserve"><value>Izbori i stranke</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_recht" xml:space="preserve"><value>Pravo i sudovi</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_ns" xml:space="preserve"><value>Nacionalsocijalizam i Drugi svjetski rat</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_teilung" xml:space="preserve"><value>Podjela i ponovno ujedinjenje</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_juedisch" xml:space="preserve"><value>Židovski život i antisemitizam</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_europa" xml:space="preserve"><value>Njemačka u Europi</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_gesellschaft" xml:space="preserve"><value>Čovjek i društvo</value><comment>не проверено</comment></data>
+  <data name="LearnTopic_land" xml:space="preserve"><value>Moja savezna zemlja</value><comment>не проверено</comment></data>
 </root>

@@ -1,0 +1,74 @@
+@page "/{Lang}/lernen/einbuergerungstest/pruefung"
+@using GesetzPortal.Core.Learning
+@using GesetzPortal.Infrastructure.Learning
+@using GesetzPortal.Web.Learning
+@inject LearningOptions Options
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Пробный экзамен (E7): 30 общих + 3 вопроса земли, случайно; одна форма GET — лист (идентификаторы) и ответы в адресе
+   страницы результата, на сервере ничего не хранится. Таймер 60 минут — learning.js (без JavaScript — только
+   пометка о времени). *@
+<PageTitle>@T["LearnExam"] – GesetzPortal</PageTitle>
+<HeadContent><meta name="robots" content="noindex, nofollow" /></HeadContent>
+
+<div class="page-reading learn learn-exam">
+    <Trail UpHref="@LearnLinks.Home(Lang)" UpLabel="@T["LearnTitle"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["LearnTitle"], LearnLinks.Home(Lang)), new TrailItem(T["LearnExam"], null)])" />
+
+    <header class="page-head">
+        <h1>@T["LearnExam"]@(_stateName is { } s ? $" – {s}" : "")</h1>
+        <p class="lede">@T["LearnExamLead"]</p>
+    </header>
+
+    @if (_sheet.Count == 0)
+    {
+        <StateForm Lang="@Lang" />
+    }
+    else
+    {
+        <p class="learn-timer" data-exam-timer data-minutes="@TestExamRules.Minutes" data-sheet="@TestExam.Sheet(_sheet)" hidden>
+            @T["LearnTimeLeft"]: <strong data-exam-clock>60:00</strong>
+        </p>
+        <p class="note">@T["LearnTimeNote"] @T["LearnGerman"]</p>
+
+        <form id="exam-form" class="learn-exam__form" action="@LearnLinks.ExamResult(Lang)" method="get">
+            <input type="hidden" name="land" value="@Land" />
+            <input type="hidden" name="blatt" value="@TestExam.Sheet(_sheet)" />
+            @for (var i = 0; i < _sheet.Count; i++)
+            {
+                var q = _sheet[i];
+                <fieldset class="learn-exam__question">
+                    <legend>@T["LearnQuestionOf", i + 1, _sheet.Count]</legend>
+                    <LearnQuestionText Question="q" />
+                    <div class="learn-exam__options" lang="de">
+                        @for (var o = 0; o < q.Options.Count; o++)
+                        {
+                            <label class="learn-choice">
+                                <input type="radio" name="@($"a{i}")" value="@o" />
+                                <span>@q.Options[o]</span>
+                            </label>
+                        }
+                    </div>
+                </fieldset>
+            }
+            <button class="button" type="submit">@T["LearnSubmit"]</button>
+        </form>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "land")] public string? Land { get; set; }
+
+    private IReadOnlyList<TestQuestion> _sheet = [];
+    private string? _stateName;
+
+    protected override void OnInitialized()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        _stateName = EinbuergerungstestCatalog.States.FirstOrDefault(s => s.Code == Land).Name;
+        if (_stateName is not null)
+            _sheet = TestExam.Create(EinbuergerungstestCatalog.Load().Questions, Land!, Random.Shared);
+    }
+}

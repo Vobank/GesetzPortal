@@ -239,4 +239,58 @@
   <data name="SearchTopicGuess" xml:space="preserve"><value>Your question seems to be about the topic</value></data>
   <data name="SearchHintsTopics" xml:space="preserve"><value>Or choose a topic:</value></data>
   <data name="SearchHintsExamples" xml:space="preserve"><value>You can ask like this:</value></data>
+  <data name="NavLearn" xml:space="preserve"><value>Learn</value></data>
+  <data name="LearnTitle" xml:space="preserve"><value>“Leben in Deutschland” test – preparation</value></data>
+  <data name="LearnLead" xml:space="preserve"><value>All 460 questions from the official catalogue: learn by topic or take a mock exam like the real test.</value></data>
+  <data name="LearnNotOfficial" xml:space="preserve"><value>Unofficial – not a service of the Federal Office for Migration and Refugees (BAMF).</value></data>
+  <data name="LearnRules" xml:space="preserve"><value>In the test you get 33 questions, 3 of them about your federal state. You have 60 minutes. You pass with at least 17 correct answers.</value></data>
+  <data name="LearnRulesSource" xml:space="preserve"><value>Legal basis:</value></data>
+  <data name="LearnSource" xml:space="preserve"><value>Questions: Annex 1 to the Naturalisation Test Ordinance. Where the current BAMF catalogue differs, we show its version (as of {0}).</value></data>
+  <data name="LearnGerman" xml:space="preserve"><value>The questions are in German – as in the test.</value></data>
+  <data name="LearnExplanationsStatus" xml:space="preserve"><value>Explanations so far for {0} of {1} questions; more will follow.</value></data>
+  <data name="LearnTopics" xml:space="preserve"><value>Learn by topic</value></data>
+  <data name="LearnQuestionsCount" xml:space="preserve"><value>{0} questions</value></data>
+  <data name="LearnProgress" xml:space="preserve"><value>{0} of {1} answered correctly</value></data>
+  <data name="LearnProgressNote" xml:space="preserve"><value>Your progress is saved only in this browser.</value></data>
+  <data name="LearnProgressReset" xml:space="preserve"><value>Delete progress</value></data>
+  <data name="LearnState" xml:space="preserve"><value>Questions about your federal state</value></data>
+  <data name="LearnChooseState" xml:space="preserve"><value>Choose federal state</value></data>
+  <data name="LearnExam" xml:space="preserve"><value>Mock exam</value></data>
+  <data name="LearnExamLead" xml:space="preserve"><value>33 randomly selected questions, 60 minutes – as in the real test.</value></data>
+  <data name="LearnExamStart" xml:space="preserve"><value>Start exam</value></data>
+  <data name="LearnQuestionOf" xml:space="preserve"><value>Question {0} of {1}</value></data>
+  <data name="LearnBamfVersion" xml:space="preserve"><value>Version of the BAMF question catalogue, as of {0}</value></data>
+  <data name="LearnImageNote" xml:space="preserve"><value>We do not show images yet. Here is the image description from the BAMF question catalogue.</value></data>
+  <data name="LearnImage" xml:space="preserve"><value>Image description</value></data>
+  <data name="LearnChoose" xml:space="preserve"><value>Choose an answer.</value></data>
+  <data name="LearnCorrect" xml:space="preserve"><value>Correct.</value></data>
+  <data name="LearnWrong" xml:space="preserve"><value>Unfortunately wrong. The correct answer is:</value></data>
+  <data name="LearnYourAnswer" xml:space="preserve"><value>Your answer</value></data>
+  <data name="LearnRightAnswer" xml:space="preserve"><value>correct answer</value></data>
+  <data name="LearnExplanation" xml:space="preserve"><value>Explanation</value></data>
+  <data name="LearnExplanationPending" xml:space="preserve"><value>The explanation for this question will follow.</value></data>
+  <data name="LearnExplanationUnchecked" xml:space="preserve"><value>Explanation by GesetzPortal, not yet reviewed. Only the text of the law is legally binding.</value></data>
+  <data name="LearnNorms" xml:space="preserve"><value>Provisions:</value></data>
+  <data name="LearnNext" xml:space="preserve"><value>Next question</value></data>
+  <data name="LearnPrevious" xml:space="preserve"><value>Previous question</value></data>
+  <data name="LearnAllOfTopic" xml:space="preserve"><value>All questions of the topic</value></data>
+  <data name="LearnStart" xml:space="preserve"><value>Start with the first question</value></data>
+  <data name="LearnTimeLeft" xml:space="preserve"><value>Time left</value></data>
+  <data name="LearnTimeNote" xml:space="preserve"><value>After 60 minutes the exam is submitted automatically.</value></data>
+  <data name="LearnSubmit" xml:space="preserve"><value>Submit exam</value></data>
+  <data name="LearnPassed" xml:space="preserve"><value>Passed: {0} of {1} questions correct.</value></data>
+  <data name="LearnFailed" xml:space="preserve"><value>Not passed: {0} of {1} questions correct, {2} are required.</value></data>
+  <data name="LearnNoAnswer" xml:space="preserve"><value>no answer</value></data>
+  <data name="LearnNewExam" xml:space="preserve"><value>New mock exam</value></data>
+  <data name="LearnExamBroken" xml:space="preserve"><value>This exam is not valid. Please start a new one.</value></data>
+  <data name="LearnTopic_grundrechte" xml:space="preserve"><value>Basic Law and fundamental rights</value></data>
+  <data name="LearnTopic_staat" xml:space="preserve"><value>State and constitutional bodies</value></data>
+  <data name="LearnTopic_wahlen" xml:space="preserve"><value>Elections and parties</value></data>
+  <data name="LearnTopic_recht" xml:space="preserve"><value>Law and courts</value></data>
+  <data name="LearnTopic_ns" xml:space="preserve"><value>National Socialism and World War II</value></data>
+  <data name="LearnTopic_teilung" xml:space="preserve"><value>Division and reunification</value></data>
+  <data name="LearnTopic_juedisch" xml:space="preserve"><value>Jewish life and antisemitism</value></data>
+  <data name="LearnTopic_europa" xml:space="preserve"><value>Germany in Europe</value></data>
+  <data name="LearnTopic_gesellschaft" xml:space="preserve"><value>People and society</value></data>
+  <data name="LearnTopic_land" xml:space="preserve"><value>My federal state</value></data>
 </root>
