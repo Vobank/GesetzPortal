@@ -1606,7 +1606,7 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "заслушивание (право высказаться до решения)",
+        "text": "запрос ваших объяснений (право высказаться)",
         "note": "ведомство спрашивает ваше мнение, прежде чем принять невыгодное для вас решение",
         "source": "draft"
       }
@@ -1758,7 +1758,7 @@
     "translations": {
       "ru": {
         "text": "приостанавливающее действие",
-        "note": "пока идёт обжалование, решение, как правило, не исполняется",
+        "note": "пока идёт обжалование, решение, как правило, не исполняется. Исключения — решение исполняется сразу: требования налогов, сборов и других платежей (§ 80 Abs. 2 Nr. 1 VwGO; по налогам — § 361 AO), многие решения Jobcenter — отмена, снижение пособия, обязанности по трудоустройству (§ 39 SGB II), а также если ведомство распорядилось о немедленном исполнении (§ 80 Abs. 2 Nr. 4 VwGO)",
         "source": "draft"
       }
     }
@@ -2362,12 +2362,13 @@
   },
   {
     "term": "Räumungsklage",
-    "norm": "zpo/721",
+    "norm": "bgb/546",
     "definition": "Klage des Vermieters auf Herausgabe der Wohnung.",
     "reviewed": false,
     "translations": {
       "ru": {
         "text": "иск о выселении",
+        "note": "иск арендодателя о возврате жилья после прекращения аренды (§ 546 BGB); рассматривает участковый суд (§ 23 Nr. 2 Buchst. a GVG); выселение проводит судебный исполнитель (§ 885 ZPO)",
         "source": "draft"
       }
     }
@@ -2526,6 +2527,7 @@
     "translations": {
       "ru": {
         "text": "выходное пособие",
+        "note": "по закону обязательного права на него обычно нет; исключения — работодатель в уведомлении об увольнении по производственным причинам указал на выходное пособие, а вы не подали иск (§ 1a KSchG), или его назначил суд (§§ 9, 10 KSchG); чаще всего — по договорённости",
         "source": "draft"
       }
     }
@@ -2538,6 +2540,7 @@
     "translations": {
       "ru": {
         "text": "соглашение о прекращении трудового договора",
+        "note": "возможна Sperrzeit — приостановка пособия по безработице, если договор подписан без важной причины (§ 159 SGB III)",
         "source": "draft"
       }
     }
@@ -2767,7 +2770,7 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "период блокировки пособия по безработице",
+        "text": "приостановка пособия по безработице",
         "source": "draft"
       }
     }
@@ -2971,7 +2974,7 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "необлагаемая часть заработка",
+        "text": "часть заработка, которая не вычитается из пособия",
         "source": "draft"
       }
     }
@@ -3169,13 +3172,14 @@
     }
   },
   {
-    "term": "Kostenerstattung",
-    "norm": "sgb-x/50",
-    "definition": "Pflicht, zu Unrecht erhaltene Leistungen zurückzuzahlen.",
+    "term": "Kostenerstattung im Widerspruchsverfahren",
+    "norm": "sgb-x/63",
+    "definition": "Erstattung der notwendigen Aufwendungen (z. B. Anwaltskosten), soweit ein Widerspruch gegen einen Verwaltungsakt des Sozialleistungsträgers erfolgreich ist.",
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "возврат расходов",
+        "text": "возмещение расходов на обжалование",
+        "note": "если возражение (Widerspruch) против решения о социальных выплатах удалось, ведомство возмещает необходимые расходы, расходы на адвоката — если он был нужен (§ 63 SGB X)",
         "source": "draft"
       }
     }
@@ -3222,8 +3226,8 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "фиктивное удостоверение (справка о продлении действия)",
-        "note": "выдаётся, если вы вовремя подали заявление о продлении",
+        "text": "справка о продолжении действия разрешения на пребывание",
+        "note": "выдаётся, если вы вовремя подали заявление о продлении: прежнее разрешение считается действующим до решения ведомства (§ 81 Abs. 4 и 5 AufenthG)",
         "source": "draft"
       }
     }
@@ -3332,7 +3336,8 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "выдворение (высылка)",
+        "text": "решение о лишении права на пребывание (выдворение)",
+        "note": "не путать с Abschiebung (депортация) — это уже принудительная отправка из страны",
         "source": "draft"
       }
     }
@@ -3412,11 +3417,12 @@
   {
     "term": "Chancen-Aufenthaltsrecht",
     "norm": "aufenthg/104c",
-    "definition": "Aufenthaltserlaubnis auf Probe für langjährig Geduldete.",
+    "definition": "Frühere Aufenthaltserlaubnis auf Probe für langjährig Geduldete. Sie wird nicht mehr neu erteilt; § 104c regelt nur noch, dass erteilte Erlaubnisse bis zum Ende ihrer Geltungsdauer gelten und nur nach § 25a oder § 25b verlängert werden.",
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "право на пребывание «на шанс»",
+        "text": "право на пребывание «на шанс» (больше не выдаётся)",
+        "note": "сейчас § 104c AufenthG — только переходное правило: выданные разрешения действуют до конца срока и продлеваются только по § 25a или § 25b AufenthG",
         "source": "draft"
       }
     }
@@ -3524,7 +3530,8 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "разрешение на пребывание на время процедуры убежища",
+        "text": "допуск к пребыванию на время процедуры убежища",
+        "note": "это не вид на жительство",
         "source": "draft"
       }
     }
@@ -3609,7 +3616,7 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "недопустимое заявление об убежище",
+        "text": "недопустимое ходатайство об убежище",
         "source": "draft"
       }
     }
@@ -3621,7 +3628,7 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "явно необоснованное заявление",
+        "text": "явно необоснованное ходатайство об убежище",
         "note": "срок для иска — одна неделя",
         "source": "draft"
       }
@@ -3634,7 +3641,7 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "повторное заявление об убежище",
+        "text": "повторное ходатайство об убежище",
         "source": "draft"
       }
     }
@@ -3780,7 +3787,7 @@
     "translations": {
       "ru": {
         "text": "анкета для объяснений (Anhörungsbogen)",
-        "note": "отвечать на вопросы о самом нарушении не обязательно",
+        "note": "имя, адрес и другие личные данные указать обязательно (§ 111 OWiG); отвечать на вопросы о самом нарушении не обязательно",
         "source": "draft"
       }
     }
@@ -3961,8 +3968,8 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "судебный приказ о наказании",
-        "note": "возражение — в течение двух недель",
+        "text": "приказ о наказании (без судебного заседания)",
+        "note": "выносит суд по ходатайству прокуратуры; возражение (Einspruch) — в течение двух недель после вручения (§ 410 StPO). Не путать с Mahnbescheid — приказом о взыскании долга",
         "source": "draft"
       }
     }
@@ -4167,7 +4174,7 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "необлагаемый взысканием минимум",
+        "text": "часть дохода, которую нельзя взыскать",
         "source": "draft"
       }
     }
