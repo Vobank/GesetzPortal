@@ -43,6 +43,8 @@ services:
     environment:
       ConnectionStrings__Default: Host=db;Port=5432;Database=gesetzportal;Username=gesetzportal;Password=${DB_PASSWORD}
       Embeddings__Endpoint: http://ollama:11434
+      # Потоки Ollama на один расчёт = ядра сервера (D40): иначе при квоте процессора поиск замедляется в сотни раз
+      Embeddings__NumThreads: ${EMBEDDINGS_THREADS:-4}
     # Наружу — только через Caddy (https); сам сайт слушает внутри сети Docker
     expose: ["8080"]
     # Ключи ASP.NET (формы «Сообщить об ошибке», cookies) переживают пересоздание контейнера (D39)
@@ -58,6 +60,7 @@ services:
     environment:
       ConnectionStrings__Default: Host=db;Port=5432;Database=gesetzportal;Username=gesetzportal;Password=${DB_PASSWORD}
       Embeddings__Endpoint: http://ollama:11434
+      Embeddings__NumThreads: ${EMBEDDINGS_THREADS:-4}
       # Ключ отдельного workspace сервера с месячным лимитом $5 (решение владельца 03.11.2026)
       GESETZPORTAL_ANTHROPIC_API_KEY: ${GESETZPORTAL_ANTHROPIC_API_KEY:-}
       Import__Mode: All

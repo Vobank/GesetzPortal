@@ -35,6 +35,13 @@ public sealed class EmbeddingOptions
     /// 40 — 73 %, 400 — 96 %, 1000 — 98 % при ~25 мс на запрос (точный перебор — 1,6 с). Решение S3a.
     /// </summary>
     public int EfSearch { get; set; } = 1000;
+
+    /// <summary>
+    /// Сколько потоков процессора даёт Ollama на один расчёт (<c>num_thread</c>); null — решает Ollama. Ollama берёт число
+    /// ядер из /proc/cpuinfo, а не из ограничения контейнера: при квоте 4 ядра на машине с 16 она запускает 16 потоков, и один
+    /// вектор считается 8,8 с вместо 0,04 с (замер 04.11.2026, D40). На сервере — число ядер, отданных Ollama.
+    /// </summary>
+    public int? NumThreads { get; set; }
 }
 
 /// <summary>Превращает тексты в векторы (эмбеддинги) для смыслового поиска.</summary>
@@ -66,7 +73,8 @@ public sealed class OllamaEmbeddingClient(HttpClient http, EmbeddingOptions opti
     {
         if (texts.Count == 0) return [];
 
-        using var response = await http.PostAsJsonAsync("api/embed", new EmbedRequest(options.Model, texts, Truncate: true), ct);
+        using var response = await http.PostAsJsonAsync("api/embed", new EmbedRequest(options.Model, texts, Truncate: true,
+            options.NumThreads is { } threads ? new EmbedRequestOptions(threads) : null), ct);
         if (!response.IsSuccessStatusCode)
         {
             var body = await response.Content.ReadAsStringAsync(ct);
@@ -87,7 +95,10 @@ public sealed class OllamaEmbeddingClient(HttpClient http, EmbeddingOptions opti
     private sealed record EmbedRequest(
         [property: JsonPropertyName("model")] string Model,
         [property: JsonPropertyName("input")] IReadOnlyList<string> Input,
-        [property: JsonPropertyName("truncate")] bool Truncate);
+        [property: JsonPropertyName("truncate")] bool Truncate,
+        [property: JsonPropertyName("options"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] EmbedRequestOptions? Options = null);
+
+    private sealed record EmbedRequestOptions([property: JsonPropertyName("num_thread")] int NumThread);
 
     private sealed record EmbedResponse([property: JsonPropertyName("embeddings")] List<float[]> Embeddings);
 }
