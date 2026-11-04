@@ -1,5 +1,6 @@
 // Юридический глоссарий (решение Q16, пилот 01.11.2026): немецкий термин, определение по-немецки, основная норма
-// и переводы на 11 языков сайта. Все записи составлены Claude Code и НЕ ПРОВЕРЕНЫ ("reviewed": false) — проверку
+// и переводы. Пилот (первые 30 терминов, 01.11.2026) — переводы на 11 языков сайта; расширение 04.11.2026 (ещё 270:
+// письма ведомств и 8 тем) — пока только русский перевод. Все записи составлены Claude Code и НЕ ПРОВЕРЕНЫ ("reviewed": false) — проверку
 // ставит человек (юрист, носитель языка). source: "BMJ" — английский перевод сверен с официальным переводом закона
 // на gesetze-im-internet.de; "draft" — черновик Claude Code (база терминов ЕС IATE в пилоте не сверялась).
 // Нормы — «закон/номер» по адресам сайта. Импортёр переносит файл в таблицы LegalTerms / LegalTermTranslations.
@@ -1581,6 +1582,3277 @@
       },
       "hr": {
         "text": "povećana cijena prijevoza bez karte",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Bescheid",
+    "norm": "vwvfg/35",
+    "definition": "Schriftliche Entscheidung einer Behörde in einem Einzelfall, meist ein Verwaltungsakt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "решение ведомства (бешайд)",
+        "note": "официальное письменное решение по вашему делу; с него обычно начинается срок обжалования",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Anhörung",
+    "norm": "vwvfg/28",
+    "definition": "Gelegenheit, sich vor einer belastenden Entscheidung der Behörde zu den erheblichen Tatsachen zu äußern.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "заслушивание (право высказаться до решения)",
+        "note": "ведомство спрашивает ваше мнение, прежде чем принять невыгодное для вас решение",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Frist",
+    "norm": "bgb/186",
+    "definition": "Bestimmter Zeitraum, innerhalb dessen eine Handlung vorgenommen werden muss.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "срок",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Fristende",
+    "norm": "bgb/188",
+    "definition": "Letzter Tag einer Frist; fällt er auf einen Sonnabend, Sonntag oder Feiertag, endet die Frist am nächsten Werktag.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "окончание срока",
+        "note": "если последний день — суббота, воскресенье или праздник, срок переносится на следующий рабочий день (§ 193 BGB)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Bekanntgabe",
+    "norm": "vwvfg/41",
+    "definition": "Mitteilung eines Verwaltungsakts an den Betroffenen; erst damit wird er wirksam.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "объявление (вручение) решения",
+        "note": "по почте решение обычно считается полученным на четвёртый день после отправки",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Zustellung",
+    "norm": "vwzg/2",
+    "definition": "Förmliche Übergabe eines Schriftstücks, die nachgewiesen wird (z. B. Postzustellungsurkunde).",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "официальное вручение",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Rechtsbehelf",
+    "norm": "vwgo/68",
+    "definition": "Mittel, mit dem man eine behördliche oder gerichtliche Entscheidung überprüfen lassen kann (z. B. Widerspruch, Einspruch, Klage).",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "средство правовой защиты",
+        "note": "возражение, обжалование или иск",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Widerspruchsfrist",
+    "norm": "vwgo/70",
+    "definition": "Frist von einem Monat nach Bekanntgabe des Verwaltungsakts, innerhalb der Widerspruch erhoben werden muss.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "срок подачи возражения",
+        "note": "обычно один месяц; без правильного разъяснения — один год (§ 58 VwGO)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Widerspruchsbescheid",
+    "norm": "vwgo/73",
+    "definition": "Entscheidung der Behörde über einen Widerspruch.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "решение по возражению",
+        "note": "после него можно подать иск в суд",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Klagefrist",
+    "norm": "vwgo/74",
+    "definition": "Frist von einem Monat nach Zustellung des Widerspruchsbescheids zur Erhebung der Klage.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "срок подачи иска",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Anfechtungsklage",
+    "norm": "vwgo/42",
+    "definition": "Klage auf Aufhebung eines belastenden Verwaltungsakts.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "иск об отмене административного акта",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Verpflichtungsklage",
+    "norm": "vwgo/42",
+    "definition": "Klage auf Erlass eines abgelehnten oder unterlassenen Verwaltungsakts.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "иск об обязании ведомства вынести решение",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Untätigkeitsklage",
+    "norm": "vwgo/75",
+    "definition": "Klage, wenn die Behörde ohne zureichenden Grund nicht in angemessener Frist entscheidet.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "иск о бездействии ведомства",
+        "note": "обычно не раньше трёх месяцев после заявления",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Aufschiebende Wirkung",
+    "norm": "vwgo/80",
+    "definition": "Wirkung von Widerspruch und Klage, dass der Verwaltungsakt vorerst nicht vollzogen werden darf.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "приостанавливающее действие",
+        "note": "пока идёт обжалование, решение, как правило, не исполняется",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Sofortige Vollziehung",
+    "norm": "vwgo/80",
+    "definition": "Anordnung der Behörde, dass ein Verwaltungsakt trotz Widerspruchs sofort vollzogen werden darf.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "немедленное исполнение",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Eilverfahren",
+    "norm": "vwgo/123",
+    "definition": "Gerichtliches Verfahren zur vorläufigen Regelung in dringenden Fällen (einstweilige Anordnung).",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "срочное (ускоренное) производство",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Wiedereinsetzung in den vorigen Stand",
+    "norm": "vwvfg/32",
+    "definition": "Nachholen einer versäumten Frist, wenn man sie ohne Verschulden versäumt hat.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "восстановление пропущенного срока",
+        "note": "заявление — в течение двух недель после того, как помеха отпала",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Akteneinsicht",
+    "norm": "vwvfg/29",
+    "definition": "Recht der Beteiligten, die Akten des Verfahrens einzusehen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "ознакомление с материалами дела",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Begründung",
+    "norm": "vwvfg/39",
+    "definition": "Mitteilung der wesentlichen Gründe einer schriftlichen Entscheidung.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "обоснование решения",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Nebenbestimmung",
+    "norm": "vwvfg/36",
+    "definition": "Zusatz zu einem Verwaltungsakt, z. B. Befristung, Bedingung oder Auflage.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "дополнительное условие к решению",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Rücknahme",
+    "norm": "vwvfg/48",
+    "definition": "Aufhebung eines rechtswidrigen Verwaltungsakts durch die Behörde.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "отмена незаконного решения",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Widerruf eines Verwaltungsakts",
+    "norm": "vwvfg/49",
+    "definition": "Aufhebung eines rechtmäßigen Verwaltungsakts durch die Behörde.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "отзыв законного решения",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Bestandskraft",
+    "norm": "vwvfg/43",
+    "definition": "Unanfechtbarkeit eines Verwaltungsakts, wenn die Rechtsbehelfsfristen abgelaufen sind.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "окончательность решения",
+        "note": "после истечения срока обжалования решение обжаловать уже нельзя",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Ermessen",
+    "norm": "vwvfg/40",
+    "definition": "Spielraum der Behörde, zwischen mehreren rechtmäßigen Entscheidungen zu wählen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "усмотрение ведомства",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Amtssprache",
+    "norm": "vwvfg/23",
+    "definition": "Sprache, in der das Verwaltungsverfahren geführt wird; in Deutschland Deutsch.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "официальный язык ведомства",
+        "note": "документы на другом языке ведомство может потребовать перевести",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Bevollmächtigter",
+    "norm": "vwvfg/14",
+    "definition": "Person, die einen Beteiligten im Verfahren vertritt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "представитель (по доверенности)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Untersuchungsgrundsatz",
+    "norm": "vwvfg/24",
+    "definition": "Pflicht der Behörde, den Sachverhalt von Amts wegen zu ermitteln.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "принцип расследования ведомством",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Fristverlängerung",
+    "norm": "vwvfg/31",
+    "definition": "Verlängerung einer von der Behörde gesetzten Frist.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "продление срока",
+        "note": "сроки, установленные ведомством, можно продлить; сроки закона — обычно нет",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Antrag",
+    "norm": "vwvfg/22",
+    "definition": "Erklärung, mit der ein Verwaltungsverfahren eingeleitet wird.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "заявление (ходатайство)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Mitwirkungspflicht",
+    "norm": "sgb-i/60",
+    "definition": "Pflicht, Tatsachen anzugeben und Nachweise vorzulegen, die für eine Sozialleistung erheblich sind.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "обязанность содействовать",
+        "note": "сообщать сведения и подавать документы, нужные для пособия",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Überprüfungsantrag",
+    "norm": "sgb-x/44",
+    "definition": "Antrag, einen bestandskräftigen rechtswidrigen Sozialleistungsbescheid zu überprüfen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "заявление о пересмотре решения",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Rückforderung",
+    "norm": "sgb-x/50",
+    "definition": "Verlangen der Behörde, zu Unrecht erbrachte Leistungen zu erstatten.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "требование вернуть выплаченное",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Aufhebungsbescheid",
+    "norm": "sgb-x/48",
+    "definition": "Bescheid, mit dem eine Bewilligung wegen geänderter Verhältnisse aufgehoben wird.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "решение об отмене назначения",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Verwaltungsvollstreckung",
+    "norm": "vwvg/1",
+    "definition": "Zwangsweise Durchsetzung von Geldforderungen oder Pflichten durch die Behörde.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "принудительное исполнение ведомством",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Zwangsgeld",
+    "norm": "vwvg/11",
+    "definition": "Geldbetrag, mit dem eine Behörde die Erfüllung einer Pflicht erzwingt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "принудительный штраф",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Mahnung",
+    "norm": "bgb/286",
+    "definition": "Aufforderung an den Schuldner, eine fällige Leistung zu erbringen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "напоминание (требование оплаты)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Säumniszuschlag",
+    "norm": "ao/240",
+    "definition": "Zuschlag für jeden angefangenen Monat, in dem eine Steuer nicht bis zum Fälligkeitstag gezahlt wird.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "пеня за просрочку налога",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Stundung",
+    "norm": "ao/222",
+    "definition": "Hinausschieben der Fälligkeit einer Steuer auf Antrag.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "отсрочка уплаты",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Erlass",
+    "norm": "ao/227",
+    "definition": "Verzicht auf eine Steuer oder andere Forderung aus Billigkeitsgründen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "списание (освобождение от уплаты)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Gebühr",
+    "norm": "bgebg/3",
+    "definition": "Geldleistung für eine individuell zurechenbare öffentliche Leistung.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "пошлина (сбор)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Meldepflicht",
+    "norm": "bmg/17",
+    "definition": "Pflicht, sich innerhalb von zwei Wochen nach dem Einzug bei der Meldebehörde anzumelden.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "обязанность регистрации по месту жительства",
+        "note": "в течение двух недель после переезда",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Wohnungsgeberbestätigung",
+    "norm": "bmg/19",
+    "definition": "Bestätigung des Vermieters über den Einzug, die für die Anmeldung nötig ist.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "подтверждение арендодателя о въезде",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Mietvertrag",
+    "norm": "bgb/535",
+    "definition": "Vertrag, durch den der Vermieter die Mietsache zum Gebrauch überlässt und der Mieter die Miete zahlt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "договор найма (аренды) жилья",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Vermieter",
+    "norm": "bgb/535",
+    "definition": "Person, die eine Sache, z. B. eine Wohnung, zum Gebrauch überlässt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "наймодатель (арендодатель)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Mieter",
+    "norm": "bgb/535",
+    "definition": "Person, die eine Sache, z. B. eine Wohnung, gegen Miete nutzt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "наниматель (арендатор)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Betriebskosten",
+    "norm": "bgb/556",
+    "definition": "Laufende Kosten des Gebäudes (z. B. Wasser, Müll, Hausreinigung), die auf den Mieter umgelegt werden können.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "эксплуатационные (коммунальные) расходы",
+        "note": "часто называют «Nebenkosten»",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Betriebskostenabrechnung",
+    "norm": "bgb/556",
+    "definition": "Jährliche Abrechnung der Vorauszahlungen für Betriebskosten.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "расчёт коммунальных расходов",
+        "note": "должна прийти не позже 12 месяцев после окончания расчётного периода",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Heizkostenabrechnung",
+    "norm": "heizkostenv/6",
+    "definition": "Abrechnung der Heiz- und Warmwasserkosten nach Verbrauch.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "расчёт расходов на отопление",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Mieterhöhung",
+    "norm": "bgb/558",
+    "definition": "Verlangen des Vermieters, die Miete zu erhöhen, z. B. bis zur ortsüblichen Vergleichsmiete.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "повышение арендной платы",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Ortsübliche Vergleichsmiete",
+    "norm": "bgb/558",
+    "definition": "Übliche Miete für vergleichbare Wohnungen in der Gemeinde.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "местная сравнительная арендная плата",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Mietspiegel",
+    "norm": "bgb/558c",
+    "definition": "Übersicht über die ortsübliche Vergleichsmiete.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "таблица средних арендных ставок",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Kappungsgrenze",
+    "norm": "bgb/558",
+    "definition": "Höchstgrenze für Mieterhöhungen innerhalb von drei Jahren.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "предел повышения арендной платы",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Staffelmiete",
+    "norm": "bgb/557a",
+    "definition": "Vereinbarung, nach der die Miete zu festgelegten Zeitpunkten um bestimmte Beträge steigt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "ступенчатая арендная плата",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Indexmiete",
+    "norm": "bgb/557b",
+    "definition": "Vereinbarung, nach der sich die Miete nach dem Verbraucherpreisindex richtet.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "индексируемая арендная плата",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Mietpreisbremse",
+    "norm": "bgb/556d",
+    "definition": "Begrenzung der Miete bei Neuvermietung in Gebieten mit angespanntem Wohnungsmarkt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "ограничение арендной платы при новой сдаче",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Untervermietung",
+    "norm": "bgb/540",
+    "definition": "Überlassung der gemieteten Wohnung oder eines Teils an Dritte; braucht meist die Erlaubnis des Vermieters.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "субаренда (поднайм)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Modernisierung",
+    "norm": "bgb/555b",
+    "definition": "Bauliche Veränderungen, die z. B. Energie sparen oder den Wohnwert erhöhen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "модернизация",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Mangelanzeige",
+    "norm": "bgb/536c",
+    "definition": "Pflicht des Mieters, einen Mangel der Wohnung dem Vermieter unverzüglich zu melden.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "уведомление о недостатке",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Zahlungsverzug des Mieters",
+    "norm": "bgb/543",
+    "definition": "Rückstand mit der Miete, der den Vermieter zur fristlosen Kündigung berechtigen kann.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "задолженность по аренде",
+        "note": "долг за два месяца может стать основанием для расторжения без срока",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Fristlose Kündigung",
+    "norm": "bgb/543",
+    "definition": "Kündigung ohne Einhaltung einer Kündigungsfrist aus wichtigem Grund.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "расторжение без соблюдения срока",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Abmahnung",
+    "norm": "bgb/543",
+    "definition": "Aufforderung, ein vertragswidriges Verhalten zu unterlassen, oft vor einer Kündigung.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "предупреждение (о нарушении)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Widerspruch gegen die Kündigung",
+    "norm": "bgb/574",
+    "definition": "Recht des Mieters, der Kündigung wegen besonderer Härte zu widersprechen (Sozialklausel).",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "возражение против расторжения (по причине тяжёлых последствий)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Räumung",
+    "norm": "zpo/885",
+    "definition": "Herausgabe der Wohnung, notfalls durch den Gerichtsvollzieher.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "освобождение жилья (выселение)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Räumungsklage",
+    "norm": "zpo/721",
+    "definition": "Klage des Vermieters auf Herausgabe der Wohnung.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "иск о выселении",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Schönheitsreparaturen",
+    "norm": "bgb/535",
+    "definition": "Malerarbeiten in der Wohnung; ob der Mieter sie schuldet, hängt vom Mietvertrag ab.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "косметический ремонт",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Wohnungsübergabe",
+    "norm": "bgb/546",
+    "definition": "Rückgabe der Wohnung an den Vermieter nach Ende des Mietverhältnisses.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "передача (сдача) квартиры",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Wohngeld",
+    "norm": "wogg/1",
+    "definition": "Zuschuss zur Miete oder zur Belastung bei selbst genutztem Wohneigentum.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "жилищная субсидия (Wohngeld)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Wohnberechtigungsschein",
+    "norm": "wobindg/5",
+    "definition": "Bescheinigung, die zum Bezug einer öffentlich geförderten Wohnung berechtigt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "справка о праве на социальное жильё",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Zeitmietvertrag",
+    "norm": "bgb/575",
+    "definition": "Mietvertrag, der nur für bestimmte Zeit und aus bestimmtem Grund geschlossen wird.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "срочный договор найма",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Arbeitsvertrag",
+    "norm": "bgb/611a",
+    "definition": "Vertrag, durch den sich der Arbeitnehmer zu weisungsgebundener Arbeit und der Arbeitgeber zur Vergütung verpflichtet.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "трудовой договор",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Arbeitnehmer",
+    "norm": "bgb/611a",
+    "definition": "Person, die aufgrund eines Arbeitsvertrags weisungsgebundene Arbeit leistet.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "работник",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Arbeitgeber",
+    "norm": "bgb/611a",
+    "definition": "Person oder Unternehmen, das Arbeitnehmer beschäftigt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "работодатель",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Mindestlohn",
+    "norm": "milog/1",
+    "definition": "Gesetzlich festgelegter Mindestbetrag je Arbeitsstunde.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "минимальная оплата труда",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Probezeit",
+    "norm": "bgb/622",
+    "definition": "Vereinbarte Erprobungszeit zu Beginn des Arbeitsverhältnisses, höchstens sechs Monate, mit Kündigungsfrist von zwei Wochen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "испытательный срок",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Kündigungsschutz",
+    "norm": "kschg/1",
+    "definition": "Schutz des Arbeitnehmers vor sozial ungerechtfertigten Kündigungen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "защита от увольнения",
+        "note": "действует после шести месяцев работы на предприятии с более чем десятью работниками",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Kündigungsschutzklage",
+    "norm": "kschg/4",
+    "definition": "Klage des Arbeitnehmers gegen eine Kündigung; Frist drei Wochen nach Zugang der Kündigung.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "иск об оспаривании увольнения",
+        "note": "срок — три недели со дня получения уведомления",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Abfindung",
+    "norm": "kschg/1a",
+    "definition": "Einmalige Geldzahlung des Arbeitgebers für den Verlust des Arbeitsplatzes.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "выходное пособие",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Aufhebungsvertrag",
+    "norm": "bgb/623",
+    "definition": "Vertrag, mit dem Arbeitgeber und Arbeitnehmer das Arbeitsverhältnis einvernehmlich beenden; bedarf der Schriftform.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "соглашение о прекращении трудового договора",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Schriftform",
+    "norm": "bgb/126",
+    "definition": "Form, bei der die Erklärung eigenhändig unterschrieben werden muss; E-Mail genügt nicht.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "письменная форма (с собственноручной подписью)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Arbeitszeugnis",
+    "norm": "gewo/109",
+    "definition": "Schriftliche Bescheinigung über Art und Dauer der Tätigkeit, auf Wunsch auch über Leistung und Verhalten.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "трудовая характеристика (отзыв работодателя)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Arbeitszeit",
+    "norm": "arbzg/3",
+    "definition": "Zeit vom Beginn bis zum Ende der Arbeit ohne Ruhepausen; werktäglich grundsätzlich höchstens acht Stunden.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "рабочее время",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Ruhepause",
+    "norm": "arbzg/4",
+    "definition": "Unterbrechung der Arbeit von mindestens 30 Minuten bei mehr als sechs Stunden Arbeit.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "перерыв в работе",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Ruhezeit",
+    "norm": "arbzg/5",
+    "definition": "Ununterbrochene Erholungszeit von mindestens elf Stunden nach Ende der täglichen Arbeitszeit.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "время отдыха между сменами",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Teilzeitarbeit",
+    "norm": "tzbfg/8",
+    "definition": "Arbeit mit kürzerer regelmäßiger Wochenarbeitszeit als vergleichbare Vollzeitbeschäftigte.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "работа на неполный рабочий день",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Urlaubsabgeltung",
+    "norm": "burlg/7",
+    "definition": "Auszahlung des nicht genommenen Urlaubs bei Ende des Arbeitsverhältnisses.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "денежная компенсация отпуска",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Entgeltfortzahlung im Krankheitsfall",
+    "norm": "entgfg/3",
+    "definition": "Weiterzahlung des Lohns bis zu sechs Wochen bei Arbeitsunfähigkeit wegen Krankheit.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "сохранение зарплаты при болезни",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Arbeitsunfähigkeit",
+    "norm": "entgfg/5",
+    "definition": "Unfähigkeit, wegen Krankheit die Arbeit zu leisten; ab dem vierten Tag ist eine ärztliche Bescheinigung vorzulegen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "нетрудоспособность",
+        "note": "больничный лист — обычно с четвёртого дня болезни",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Arbeitsunfähigkeitsbescheinigung",
+    "norm": "entgfg/5",
+    "definition": "Ärztliche Bescheinigung über Arbeitsunfähigkeit und ihre voraussichtliche Dauer.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "больничный лист",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Mutterschutz",
+    "norm": "muschg/3",
+    "definition": "Schutzfristen für Schwangere und Mütter vor und nach der Entbindung.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "охрана материнства (декретный отпуск)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Elternzeit",
+    "norm": "beeg/15",
+    "definition": "Anspruch auf unbezahlte Freistellung zur Betreuung eines Kindes bis zu drei Jahren.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "отпуск по уходу за ребёнком",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Elterngeld",
+    "norm": "beeg/1",
+    "definition": "Geldleistung für Eltern, die ihr Kind nach der Geburt selbst betreuen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "родительское пособие (Elterngeld)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Betriebsrat",
+    "norm": "betrvg/1",
+    "definition": "Gewählte Vertretung der Arbeitnehmer im Betrieb.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "производственный совет",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Geringfügige Beschäftigung",
+    "norm": "sgb-iv/8",
+    "definition": "Beschäftigung mit geringem Verdienst (Minijob) oder von kurzer Dauer.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "мини-работа (Minijob)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Arbeitsgericht",
+    "norm": "arbgg/2",
+    "definition": "Gericht für Streitigkeiten aus dem Arbeitsverhältnis.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "суд по трудовым спорам",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Güteverhandlung",
+    "norm": "arbgg/54",
+    "definition": "Erste Verhandlung vor dem Arbeitsgericht mit dem Ziel einer gütlichen Einigung.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "примирительное заседание",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Arbeitslosengeld",
+    "norm": "sgb-iii/136",
+    "definition": "Leistung der Arbeitslosenversicherung bei Arbeitslosigkeit.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "пособие по безработице (Arbeitslosengeld)",
+        "note": "от Agentur für Arbeit, не от Jobcenter",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Sperrzeit",
+    "norm": "sgb-iii/159",
+    "definition": "Zeit, in der der Anspruch auf Arbeitslosengeld ruht, z. B. nach eigener Kündigung ohne wichtigen Grund.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "период блокировки пособия по безработице",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Arbeitsuchendmeldung",
+    "norm": "sgb-iii/38",
+    "definition": "Pflicht, sich spätestens drei Monate vor Ende des Arbeitsverhältnisses arbeitsuchend zu melden.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "регистрация как ищущего работу",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Arbeitnehmerüberlassung",
+    "norm": "aueg/1",
+    "definition": "Überlassung von Arbeitnehmern an einen anderen Betrieb (Leiharbeit).",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "заёмный труд",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Schwarzarbeit",
+    "norm": "schwarzarbg/1",
+    "definition": "Arbeit unter Verstoß gegen Melde-, Steuer- oder sozialversicherungsrechtliche Pflichten.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "нелегальная работа",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Beschäftigungserlaubnis",
+    "norm": "aufenthg/4a",
+    "definition": "Erlaubnis für Ausländer, eine Beschäftigung auszuüben.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "разрешение на работу",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Lohnabrechnung",
+    "norm": "gewo/108",
+    "definition": "Abrechnung des Arbeitsentgelts mit Angaben zu Zusammensetzung und Abzügen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "расчётный лист по зарплате",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Betriebsbedingte Kündigung",
+    "norm": "kschg/1",
+    "definition": "Kündigung aufgrund dringender betrieblicher Erfordernisse.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "увольнение по производственным причинам",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Verhaltensbedingte Kündigung",
+    "norm": "kschg/1",
+    "definition": "Kündigung wegen eines vertragswidrigen Verhaltens des Arbeitnehmers.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "увольнение за нарушения",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Personenbedingte Kündigung",
+    "norm": "kschg/1",
+    "definition": "Kündigung aus Gründen in der Person des Arbeitnehmers, z. B. lange Krankheit.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "увольнение по причинам, связанным с личностью работника",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Regelbedarf",
+    "norm": "sgb-ii/20",
+    "definition": "Pauschaler Betrag für den laufenden Lebensunterhalt (Ernährung, Kleidung, Hausrat usw.).",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "базовая потребность (стандартная ставка)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Bedarfsgemeinschaft",
+    "norm": "sgb-ii/7",
+    "definition": "Personen, die zusammen leben und gemeinsam für ihren Lebensunterhalt einstehen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "сообщество потребностей (семья для расчёта пособия)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Erwerbsfähigkeit",
+    "norm": "sgb-ii/8",
+    "definition": "Fähigkeit, mindestens drei Stunden täglich unter den üblichen Bedingungen zu arbeiten.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "трудоспособность",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Leistungsberechtigter",
+    "norm": "sgb-ii/7",
+    "definition": "Person, die die Voraussetzungen für den Bezug einer Leistung erfüllt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "получатель пособия",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Kooperationsplan",
+    "norm": "sgb-ii/15",
+    "definition": "Gemeinsam mit dem Jobcenter erstellter Plan über Ziele und Schritte zur Eingliederung in Arbeit.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "план сотрудничества с Jobcenter",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Zumutbarkeit",
+    "norm": "sgb-ii/10",
+    "definition": "Regel, welche Arbeit einer leistungsberechtigten Person zugemutet werden kann.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "приемлемость (допустимость) работы",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Mehrbedarf",
+    "norm": "sgb-ii/21",
+    "definition": "Zusätzlicher Bedarf, z. B. bei Schwangerschaft, Alleinerziehung oder Behinderung.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "дополнительная потребность",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Einkommen",
+    "norm": "sgb-ii/11",
+    "definition": "Einnahmen in Geld, die auf die Leistung angerechnet werden.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "доход",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Freibetrag bei Erwerbstätigkeit",
+    "norm": "sgb-ii/11b",
+    "definition": "Teil des Arbeitseinkommens, der nicht auf die Leistung angerechnet wird.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "необлагаемая часть заработка",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Vermögen",
+    "norm": "sgb-ii/12",
+    "definition": "Verwertbare Vermögensgegenstände, die vor dem Leistungsbezug eingesetzt werden müssen, soweit sie nicht geschützt sind.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "имущество (сбережения)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Karenzzeit",
+    "norm": "sgb-ii/12",
+    "definition": "Erstes Jahr des Leistungsbezugs mit erleichterten Regeln für Vermögen und Unterkunftskosten.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "льготный период (первый год)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Angemessenheit der Unterkunftskosten",
+    "norm": "sgb-ii/22",
+    "definition": "Grenze, bis zu der Miete und Heizung vom Jobcenter übernommen werden.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "приемлемый размер расходов на жильё",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Kostensenkungsaufforderung",
+    "norm": "sgb-ii/22",
+    "definition": "Aufforderung des Jobcenters, zu hohe Unterkunftskosten zu senken.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "требование снизить расходы на жильё",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Meldeversäumnis",
+    "norm": "sgb-ii/32",
+    "definition": "Nichterscheinen zu einem Termin beim Jobcenter ohne wichtigen Grund.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "неявка на назначенную встречу",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Erstausstattung",
+    "norm": "sgb-ii/24",
+    "definition": "Leistung für die erste Einrichtung einer Wohnung oder Bekleidung, z. B. bei Schwangerschaft.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "первоначальное обустройство",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Darlehen des Jobcenters",
+    "norm": "sgb-ii/24",
+    "definition": "Leistung, die zurückgezahlt werden muss, z. B. bei unabweisbarem einmaligem Bedarf.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "заём от Jobcenter",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Bildung und Teilhabe",
+    "norm": "sgb-ii/28",
+    "definition": "Leistungen für Kinder, z. B. Schulbedarf, Klassenfahrten, Mittagessen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "пособия на образование и участие (для детей)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Bewilligungszeitraum",
+    "norm": "sgb-ii/41",
+    "definition": "Zeitraum, für den die Leistung bewilligt wird, in der Regel zwölf Monate.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "период назначения пособия",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Weiterbewilligungsantrag",
+    "norm": "sgb-ii/37",
+    "definition": "Antrag auf Fortzahlung der Leistung nach Ablauf des Bewilligungszeitraums.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "заявление о продлении пособия",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Sozialhilfe",
+    "norm": "sgb-xii/8",
+    "definition": "Leistungen für Menschen, die ihren Lebensunterhalt nicht selbst decken können und nicht erwerbsfähig sind.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "социальная помощь",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Hilfe zum Lebensunterhalt",
+    "norm": "sgb-xii/27",
+    "definition": "Sozialhilfe für den notwendigen Lebensunterhalt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "помощь на жизнеобеспечение",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Grundsicherung im Alter",
+    "norm": "sgb-xii/41",
+    "definition": "Leistung für Menschen ab der Regelaltersgrenze oder dauerhaft voll Erwerbsgeminderte.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "базовое обеспечение в старости",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Krankenversicherung",
+    "norm": "sgb-v/5",
+    "definition": "Gesetzliche Versicherung, die die Kosten der Krankenbehandlung trägt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "медицинское страхование",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Unterhaltsvorschuss",
+    "norm": "uhvorschg/1",
+    "definition": "Leistung für Kinder Alleinerziehender, wenn der andere Elternteil keinen oder zu wenig Unterhalt zahlt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "аванс на алименты",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Kinderzuschlag",
+    "norm": "bkgg/6a",
+    "definition": "Zusätzliche Leistung zum Kindergeld für Familien mit geringem Einkommen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "доплата на ребёнка (Kinderzuschlag)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Kostenerstattung",
+    "norm": "sgb-x/50",
+    "definition": "Pflicht, zu Unrecht erhaltene Leistungen zurückzuzahlen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "возврат расходов",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Sozialgeheimnis",
+    "norm": "sgb-i/35",
+    "definition": "Schutz der Sozialdaten vor unbefugter Erhebung, Verarbeitung und Nutzung.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "социальная тайна (защита данных)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Sozialgericht",
+    "definition": "Gericht für Streitigkeiten in Angelegenheiten der Sozialversicherung und Grundsicherung.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "социальный суд",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Visum",
+    "norm": "aufenthg/6",
+    "definition": "Aufenthaltstitel für die Einreise, der vor der Einreise bei der Auslandsvertretung beantragt wird.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "виза",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Fiktionsbescheinigung",
+    "norm": "aufenthg/81",
+    "definition": "Bescheinigung, dass der bisherige Aufenthaltstitel bis zur Entscheidung über den Verlängerungsantrag fortgilt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "фиктивное удостоверение (справка о продлении действия)",
+        "note": "выдаётся, если вы вовремя подали заявление о продлении",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Ausländerbehörde",
+    "norm": "aufenthg/71",
+    "definition": "Behörde, die für aufenthaltsrechtliche Maßnahmen und Entscheidungen zuständig ist.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "ведомство по делам иностранцев",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Blaue Karte EU",
+    "norm": "aufenthg/18g",
+    "definition": "Aufenthaltstitel für Fachkräfte mit Hochschulabschluss und bestimmtem Mindestgehalt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "голубая карта ЕС",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Familiennachzug",
+    "norm": "aufenthg/27",
+    "definition": "Aufenthalt zum Zweck des Zusammenlebens mit Familienangehörigen in Deutschland.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "воссоединение семьи",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Ehegattennachzug",
+    "norm": "aufenthg/30",
+    "definition": "Nachzug des Ehegatten zu einem in Deutschland lebenden Ausländer.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "воссоединение с супругом",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Integrationskurs",
+    "norm": "aufenthg/43",
+    "definition": "Kurs aus Sprachkurs und Orientierungskurs zur Integration.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "интеграционный курс",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Orientierungskurs",
+    "norm": "intv/12",
+    "definition": "Teil des Integrationskurses über Rechtsordnung, Kultur und Geschichte Deutschlands.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "ориентационный курс",
+        "note": "завершается тестом «Leben in Deutschland»",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Lebensunterhalt sichern",
+    "norm": "aufenthg/2",
+    "definition": "Fähigkeit, den Lebensunterhalt ohne Inanspruchnahme öffentlicher Mittel zu bestreiten.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "обеспечение средств к существованию",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Ausreisepflicht",
+    "norm": "aufenthg/50",
+    "definition": "Pflicht eines Ausländers, Deutschland zu verlassen, wenn er keinen erforderlichen Aufenthaltstitel besitzt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "обязанность выезда",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Ausweisung",
+    "norm": "aufenthg/53",
+    "definition": "Behördliche Entscheidung, die den Aufenthalt beendet, wenn der Aufenthalt die öffentliche Sicherheit gefährdet.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "выдворение (высылка)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Einreise- und Aufenthaltsverbot",
+    "norm": "aufenthg/11",
+    "definition": "Verbot, nach einer Ausweisung oder Abschiebung erneut einzureisen und sich aufzuhalten.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "запрет на въезд и пребывание",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Passpflicht",
+    "norm": "aufenthg/3",
+    "definition": "Pflicht von Ausländern, einen gültigen Pass zu besitzen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "обязанность иметь паспорт",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Ausweisersatz",
+    "norm": "aufenthg/48",
+    "definition": "Dokument, das statt eines Passes zum Nachweis der Identität ausgestellt wird.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "документ, заменяющий удостоверение личности",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Wohnsitzauflage",
+    "norm": "aufenthg/12a",
+    "definition": "Verpflichtung, den Wohnsitz in einem bestimmten Land oder Ort zu nehmen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "обязанность проживать в определённом месте",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Ausbildungsduldung",
+    "norm": "aufenthg/60c",
+    "definition": "Duldung für die Dauer einer qualifizierten Berufsausbildung.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "отсрочка депортации на время обучения",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Beschäftigungsduldung",
+    "norm": "aufenthg/60d",
+    "definition": "Duldung für geduldete Ausländer mit nachhaltiger Beschäftigung.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "отсрочка депортации при работе",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Chancen-Aufenthaltsrecht",
+    "norm": "aufenthg/104c",
+    "definition": "Aufenthaltserlaubnis auf Probe für langjährig Geduldete.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "право на пребывание «на шанс»",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Daueraufenthalt-EU",
+    "norm": "aufenthg/9a",
+    "definition": "Unbefristeter Aufenthaltstitel nach fünf Jahren rechtmäßigem Aufenthalt, der in der EU gilt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "долгосрочное пребывание в ЕС",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Abschiebungsverbot",
+    "norm": "aufenthg/60",
+    "definition": "Verbot, einen Ausländer in einen Staat abzuschieben, in dem ihm Gefahren drohen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "запрет депортации",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Härtefallkommission",
+    "norm": "aufenthg/23a",
+    "definition": "Kommission eines Landes, die in besonderen Härtefällen einen Aufenthalt empfehlen kann.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "комиссия по особо тяжёлым случаям",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Freizügigkeit",
+    "norm": "freizuegg-eu/2",
+    "definition": "Recht von Unionsbürgern und ihren Familienangehörigen, sich in Deutschland aufzuhalten.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "свобода передвижения (для граждан ЕС)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Aufenthaltskarte",
+    "norm": "freizuegg-eu/5",
+    "definition": "Bescheinigung über das Aufenthaltsrecht für Familienangehörige von Unionsbürgern aus Drittstaaten.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "вид на жительство члена семьи гражданина ЕС",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Staatsangehörigkeit",
+    "norm": "stag/1",
+    "definition": "Rechtliche Zugehörigkeit zu einem Staat.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "гражданство",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Einbürgerungstest",
+    "norm": "stag/10",
+    "definition": "Test über Kenntnisse der Rechts- und Gesellschaftsordnung und der Lebensverhältnisse in Deutschland.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "тест для получения гражданства",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Mehrstaatigkeit",
+    "norm": "stag/10",
+    "definition": "Besitz mehrerer Staatsangehörigkeiten; bei der Einbürgerung ist die Aufgabe der bisherigen nicht mehr erforderlich.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "множественное гражданство",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Aufenthaltsgestattung",
+    "norm": "asylg/55",
+    "definition": "Recht, sich während des Asylverfahrens in Deutschland aufzuhalten.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "разрешение на пребывание на время процедуры убежища",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Ankunftsnachweis",
+    "norm": "asylg/63a",
+    "definition": "Bescheinigung über die Meldung als Asylsuchender bis zur Asylantragstellung.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "справка о прибытии (Ankunftsnachweis)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Anhörung im Asylverfahren",
+    "norm": "asylg/25",
+    "definition": "Persönliche Befragung durch das Bundesamt zu den Gründen der Flucht.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "собеседование в процедуре убежища",
+        "note": "самый важный этап: расскажите всё, что важно",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Flüchtlingsschutz",
+    "norm": "asylg/3",
+    "definition": "Schutzstatus für Personen, die wegen Rasse, Religion, Nationalität, politischer Überzeugung oder sozialer Gruppe verfolgt werden.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "статус беженца",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Subsidiärer Schutz",
+    "norm": "asylg/3",
+    "definition": "Schutzstatus bei drohendem ernsthaftem Schaden im Herkunftsland, z. B. durch Krieg.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "дополнительная защита",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Asylberechtigung",
+    "norm": "gg/16a",
+    "definition": "Schutz politisch Verfolgter nach dem Grundgesetz.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "право на политическое убежище",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Dublin-Verfahren",
+    "norm": "asylg/29",
+    "definition": "Prüfung, welcher EU-Staat für den Asylantrag zuständig ist.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "дублинская процедура",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Unzulässiger Asylantrag",
+    "norm": "asylg/29",
+    "definition": "Asylantrag, der ohne inhaltliche Prüfung abgelehnt wird, z. B. weil ein anderer Staat zuständig ist.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "недопустимое заявление об убежище",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Offensichtlich unbegründeter Asylantrag",
+    "norm": "asylg/30",
+    "definition": "Ablehnung, bei der die Ausreisefrist und die Klagefrist besonders kurz sind.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "явно необоснованное заявление",
+        "note": "срок для иска — одна неделя",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Folgeantrag",
+    "norm": "asylg/71",
+    "definition": "Erneuter Asylantrag nach Rücknahme oder unanfechtbarer Ablehnung eines früheren Antrags.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "повторное заявление об убежище",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Aufnahmeeinrichtung",
+    "norm": "asylg/47",
+    "definition": "Einrichtung, in der Asylsuchende zu Beginn des Verfahrens wohnen müssen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "центр первичного приёма",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Räumliche Beschränkung",
+    "norm": "asylg/56",
+    "definition": "Verpflichtung, sich nur in einem bestimmten Bezirk aufzuhalten.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "территориальное ограничение",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Sicherer Herkunftsstaat",
+    "norm": "asylg/29a",
+    "definition": "Staat, bei dem vermutet wird, dass dort keine Verfolgung stattfindet.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "безопасная страна происхождения",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Widerruf des Schutzstatus",
+    "norm": "asylg/73b",
+    "definition": "Aufhebung der Anerkennung, wenn die Voraussetzungen nicht mehr vorliegen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "отзыв защитного статуса",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Asylbewerberleistungen",
+    "norm": "asylblg/1",
+    "definition": "Leistungen zum Lebensunterhalt für Asylsuchende und bestimmte andere Ausländer.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "пособие для просителей убежища",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Grundleistungen",
+    "norm": "asylblg/3",
+    "definition": "Leistungen für den notwendigen Bedarf nach dem Asylbewerberleistungsgesetz.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "базовые выплаты (AsylbLG)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Analogleistungen",
+    "norm": "asylblg/2",
+    "definition": "Leistungen in Höhe der Sozialhilfe nach längerem Aufenthalt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "выплаты на уровне социальной помощи",
+        "note": "после 36 месяцев пребывания",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Gesundheitsversorgung für Asylsuchende",
+    "norm": "asylblg/4",
+    "definition": "Behandlung bei akuten Erkrankungen und Schmerzen sowie bei Schwangerschaft.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "медицинская помощь просителям убежища",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Bundesamt für Migration und Flüchtlinge",
+    "norm": "asylg/5",
+    "definition": "Bundesbehörde, die über Asylanträge entscheidet (BAMF).",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "Федеральное ведомство по делам миграции и беженцев (BAMF)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Bußgeld",
+    "norm": "owig/17",
+    "definition": "Geldbuße für eine Ordnungswidrigkeit.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "денежный штраф (за правонарушение)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Verwarnungsgeld",
+    "norm": "owig/56",
+    "definition": "Geldbetrag bei geringfügigen Ordnungswidrigkeiten (bis 55 Euro).",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "предупредительный штраф",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Anhörungsbogen",
+    "norm": "owig/55",
+    "definition": "Schreiben, mit dem der Betroffene vor einem Bußgeldbescheid Gelegenheit zur Äußerung erhält.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "анкета для объяснений (Anhörungsbogen)",
+        "note": "отвечать на вопросы о самом нарушении не обязательно",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Fahrverbot",
+    "norm": "stvg/25",
+    "definition": "Verbot, für ein bis drei Monate Kraftfahrzeuge zu führen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "запрет на управление автомобилем",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Fahreignungsregister",
+    "norm": "stvg/4",
+    "definition": "Register beim Kraftfahrt-Bundesamt, in dem Punkte für Verkehrsverstöße eingetragen werden.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "реестр водителей («пункты во Фленсбурге»)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Punkte",
+    "norm": "stvg/4",
+    "definition": "Bewertung von Verkehrsverstößen im Fahreignungsregister; bei acht Punkten wird die Fahrerlaubnis entzogen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "штрафные баллы",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Fahrerlaubnis",
+    "norm": "stvg/2",
+    "definition": "Behördliche Erlaubnis zum Führen von Kraftfahrzeugen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "водительские права",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Fahren ohne Fahrerlaubnis",
+    "norm": "stvg/21",
+    "definition": "Führen eines Kraftfahrzeugs ohne die erforderliche Fahrerlaubnis; Straftat.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "вождение без прав",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Verjährung der Ordnungswidrigkeit",
+    "norm": "owig/31",
+    "definition": "Ablauf der Frist, nach der eine Ordnungswidrigkeit nicht mehr verfolgt werden kann.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "давность правонарушения",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Strafanzeige",
+    "norm": "stpo/158",
+    "definition": "Mitteilung einer möglichen Straftat an Polizei oder Staatsanwaltschaft.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "заявление о преступлении",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Strafantrag",
+    "norm": "stgb/77",
+    "definition": "Erklärung des Verletzten, dass er die Strafverfolgung bestimmter Taten wünscht.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "заявление потерпевшего о привлечении к ответственности",
+        "note": "срок — три месяца",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Ermittlungsverfahren",
+    "norm": "stpo/160",
+    "definition": "Vorverfahren der Staatsanwaltschaft zur Aufklärung einer Straftat.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "следственное производство",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Zeuge",
+    "norm": "stpo/48",
+    "definition": "Person, die über eigene Wahrnehmungen aussagen soll.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "свидетель",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Zeugnisverweigerungsrecht",
+    "norm": "stpo/52",
+    "definition": "Recht naher Angehöriger, als Zeuge nicht auszusagen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "право отказаться от показаний",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Aussageverweigerungsrecht",
+    "norm": "stpo/136",
+    "definition": "Recht des Beschuldigten, nicht zur Sache auszusagen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "право не давать показаний",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Pflichtverteidiger",
+    "norm": "stpo/140",
+    "definition": "Vom Gericht bestellter Verteidiger in Fällen notwendiger Verteidigung.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "назначенный защитник",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Hauptverhandlung",
+    "norm": "stpo/226",
+    "definition": "Mündliche Verhandlung vor dem Strafgericht.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "судебное разбирательство",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Strafbefehl",
+    "norm": "stpo/407",
+    "definition": "Schriftliche Verurteilung ohne Hauptverhandlung auf Antrag der Staatsanwaltschaft.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "судебный приказ о наказании",
+        "note": "возражение — в течение двух недель",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Einstellung des Verfahrens",
+    "norm": "stpo/170",
+    "definition": "Beendigung des Ermittlungsverfahrens ohne Anklage.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "прекращение производства",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Geldstrafe",
+    "norm": "stgb/40",
+    "definition": "Strafe in Tagessätzen, deren Höhe sich nach dem Einkommen richtet.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "денежное наказание (штраф по приговору)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Tagessatz",
+    "norm": "stgb/40",
+    "definition": "Einheit der Geldstrafe, bemessen nach dem Nettoeinkommen eines Tages.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "дневная ставка",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Strafaussetzung zur Bewährung",
+    "norm": "stgb/56",
+    "definition": "Aussetzung der Vollstreckung einer Freiheitsstrafe unter Bewährungsauflagen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "условное наказание",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Führungszeugnis",
+    "norm": "bzrg/30",
+    "definition": "Auszug aus dem Bundeszentralregister über Verurteilungen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "справка об отсутствии судимости",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Diebstahl",
+    "norm": "stgb/242",
+    "definition": "Wegnahme einer fremden beweglichen Sache in Zueignungsabsicht.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "кража",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Körperverletzung",
+    "norm": "stgb/223",
+    "definition": "Körperliche Misshandlung oder Gesundheitsschädigung eines anderen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "причинение телесных повреждений",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Beleidigung",
+    "norm": "stgb/185",
+    "definition": "Kundgabe der Missachtung oder Nichtachtung einer anderen Person.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "оскорбление",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Hausfriedensbruch",
+    "norm": "stgb/123",
+    "definition": "Unbefugtes Eindringen in eine Wohnung oder ein befriedetes Besitztum.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "нарушение неприкосновенности жилища",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Unerlaubtes Entfernen vom Unfallort",
+    "norm": "stgb/142",
+    "definition": "Verlassen des Unfallorts, ohne die Feststellungen zu ermöglichen (Unfallflucht).",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "оставление места ДТП",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Trunkenheit im Verkehr",
+    "norm": "stgb/316",
+    "definition": "Führen eines Fahrzeugs trotz alkoholbedingter Fahruntüchtigkeit.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "вождение в нетрезвом виде",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Mahnbescheid",
+    "norm": "zpo/688",
+    "definition": "Gerichtliche Zahlungsaufforderung im vereinfachten Mahnverfahren.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "судебный приказ о взыскании",
+        "note": "возражение — в течение двух недель",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Widerspruch gegen den Mahnbescheid",
+    "norm": "zpo/694",
+    "definition": "Erklärung, mit der der Schuldner den Anspruch aus dem Mahnbescheid bestreitet.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "возражение против судебного приказа",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Vollstreckungsbescheid",
+    "norm": "zpo/699",
+    "definition": "Vollstreckbarer Titel, wenn gegen den Mahnbescheid kein Widerspruch erhoben wurde.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "исполнительный приказ",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Gerichtsvollzieher",
+    "norm": "zpo/753",
+    "definition": "Beamter, der Zwangsvollstreckungen durchführt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "судебный исполнитель",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Pfändung",
+    "norm": "zpo/803",
+    "definition": "Beschlagnahme von Vermögen des Schuldners zur Befriedigung des Gläubigers.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "арест имущества (взыскание)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Pfändungsfreigrenze",
+    "norm": "zpo/850c",
+    "definition": "Teil des Arbeitseinkommens, der nicht gepfändet werden darf.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "необлагаемый взысканием минимум",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Pfändungsschutzkonto",
+    "norm": "zpo/850k",
+    "definition": "Girokonto, auf dem ein Grundfreibetrag vor Pfändung geschützt ist (P-Konto).",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "счёт с защитой от ареста (P-Konto)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Vermögensauskunft",
+    "norm": "zpo/802c",
+    "definition": "Pflicht des Schuldners, Auskunft über sein Vermögen zu geben.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "декларация об имуществе должника",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Prozesskostenhilfe",
+    "norm": "zpo/114",
+    "definition": "Staatliche Unterstützung für Gerichtskosten bei geringem Einkommen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "помощь в оплате судебных расходов",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Beratungshilfe",
+    "norm": "berhg/1",
+    "definition": "Hilfe für die Rechtsberatung außerhalb eines Gerichtsverfahrens bei geringem Einkommen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "помощь в оплате юридической консультации",
+        "note": "направление выдаёт участковый суд (Amtsgericht)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Klage",
+    "norm": "zpo/253",
+    "definition": "Antrag an das Gericht, über einen Anspruch zu entscheiden.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "иск",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Berufung",
+    "norm": "zpo/511",
+    "definition": "Rechtsmittel gegen ein Urteil der ersten Instanz.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "апелляция",
+        "note": "срок — один месяц",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Versäumnisurteil",
+    "norm": "zpo/331",
+    "definition": "Urteil gegen eine Partei, die nicht zum Termin erscheint.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "заочное решение",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Rechtskraft",
+    "norm": "zpo/705",
+    "definition": "Unanfechtbarkeit einer gerichtlichen Entscheidung.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "вступление в законную силу",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Einkommensteuer",
+    "norm": "estg/2",
+    "definition": "Steuer auf das Einkommen natürlicher Personen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "подоходный налог",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Steuererklärung",
+    "norm": "estg/25",
+    "definition": "Erklärung über die Einkünfte eines Jahres an das Finanzamt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "налоговая декларация",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Steuerliche Identifikationsnummer",
+    "norm": "ao/139b",
+    "definition": "Lebenslang gültige Nummer zur Identifikation im Besteuerungsverfahren (Steuer-ID).",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "налоговый идентификационный номер",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Lohnsteuer",
+    "norm": "estg/38",
+    "definition": "Einkommensteuer auf Arbeitslohn, die der Arbeitgeber einbehält.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "налог на заработную плату",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Steuerklasse",
+    "norm": "estg/38b",
+    "definition": "Einteilung für den Lohnsteuerabzug, z. B. nach Familienstand.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "налоговый класс",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Werbungskosten",
+    "norm": "estg/9",
+    "definition": "Aufwendungen zur Erwerbung, Sicherung und Erhaltung der Einnahmen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "расходы, связанные с получением дохода",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Entfernungspauschale",
+    "norm": "estg/9",
+    "definition": "Pauschale für Wege zwischen Wohnung und erster Tätigkeitsstätte.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "вычет за дорогу на работу",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Arbeitnehmer-Pauschbetrag",
+    "norm": "estg/9a",
+    "definition": "Pauschaler Abzug für Werbungskosten bei Arbeitnehmern.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "стандартный вычет работника",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Sonderausgaben",
+    "norm": "estg/10",
+    "definition": "Bestimmte private Aufwendungen, die vom Einkommen abgezogen werden dürfen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "особые расходы (налоговый вычет)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Außergewöhnliche Belastungen",
+    "norm": "estg/33",
+    "definition": "Zwangsläufige größere Aufwendungen, z. B. Krankheitskosten.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "чрезвычайные расходы",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Grundfreibetrag",
+    "norm": "estg/32a",
+    "definition": "Teil des Einkommens, der steuerfrei bleibt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "необлагаемый минимум",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Ehegattensplitting",
+    "norm": "estg/32a",
+    "definition": "Verfahren, bei dem das gemeinsame Einkommen von Ehegatten halbiert besteuert und verdoppelt wird.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "сплиттинг для супругов",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Steuerbescheid",
+    "norm": "ao/155",
+    "definition": "Bescheid, mit dem das Finanzamt die Steuer festsetzt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "налоговое уведомление (решение)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Einspruch",
+    "norm": "ao/347",
+    "definition": "Rechtsbehelf gegen einen Steuerbescheid.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "возражение (против налогового решения)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Einspruchsfrist",
+    "norm": "ao/355",
+    "definition": "Frist von einem Monat nach Bekanntgabe des Steuerbescheids.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "срок подачи возражения",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Festsetzungsfrist",
+    "norm": "ao/169",
+    "definition": "Frist, nach deren Ablauf eine Steuer nicht mehr festgesetzt werden darf.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "срок давности налогообложения",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Finanzamt",
+    "norm": "ao/17",
+    "definition": "Örtliche Steuerbehörde.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "налоговая инспекция",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Familienkasse",
+    "norm": "estg/70",
+    "definition": "Stelle, die über das Kindergeld entscheidet und es auszahlt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "семейная касса (выплата Kindergeld)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Rückwirkende Kindergeldzahlung",
+    "norm": "estg/70",
+    "definition": "Nachzahlung des Kindergeldes nur für die letzten sechs Monate vor dem Antragsmonat.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "выплата Kindergeld задним числом",
+        "note": "только за шесть месяцев до подачи заявления",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Kirchensteuer",
+    "norm": "estg/51a",
+    "definition": "Steuer der Mitglieder bestimmter Religionsgemeinschaften, erhoben als Zuschlag zur Einkommensteuer.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "церковный налог",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Kleinunternehmer",
+    "norm": "ustg/19",
+    "definition": "Unternehmer mit geringem Umsatz, der keine Umsatzsteuer berechnen muss.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "малый предприниматель",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Gewerbeanmeldung",
+    "norm": "gewo/14",
+    "definition": "Anzeige des Beginns eines Gewerbes bei der zuständigen Behörde.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "регистрация промысла (бизнеса)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Verspätungszuschlag",
+    "norm": "ao/152",
+    "definition": "Zuschlag bei verspäteter Abgabe der Steuererklärung.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "надбавка за просрочку декларации",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Abgabefrist",
+    "norm": "ao/149",
+    "definition": "Frist für die Abgabe der Steuererklärung.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "срок подачи декларации",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Kinderbetreuungskosten",
+    "norm": "estg/10",
+    "definition": "Kosten für die Betreuung von Kindern, die als Sonderausgaben abziehbar sind.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "расходы на присмотр за детьми",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Entlastungsbetrag für Alleinerziehende",
+    "norm": "estg/24b",
+    "definition": "Steuerlicher Freibetrag für Alleinerziehende.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "налоговая льгота для одиноких родителей",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Verjährung",
+    "norm": "bgb/195",
+    "definition": "Ablauf der Zeit, nach der ein Anspruch nicht mehr durchgesetzt werden kann; regelmäßig drei Jahre.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "исковая давность",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Schadensersatz",
+    "norm": "bgb/280",
+    "definition": "Ausgleich eines Schadens durch den Verantwortlichen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "возмещение ущерба",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Gewährleistung",
+    "norm": "bgb/437",
+    "definition": "Rechte des Käufers bei Mängeln der Kaufsache.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "гарантийные права покупателя",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Widerrufsrecht",
+    "norm": "bgb/355",
+    "definition": "Recht des Verbrauchers, einen Vertrag innerhalb einer Frist ohne Begründung zu widerrufen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "право отказа от договора",
+        "note": "обычно 14 дней",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Vollmacht",
+    "norm": "bgb/167",
+    "definition": "Befugnis, im Namen eines anderen zu handeln.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "доверенность",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Textform",
+    "norm": "bgb/126b",
+    "definition": "Form, bei der eine lesbare Erklärung auf einem dauerhaften Datenträger genügt, z. B. E-Mail.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "текстовая форма (например, e-mail)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Zugang",
+    "norm": "bgb/130",
+    "definition": "Zeitpunkt, zu dem eine Erklärung in den Machtbereich des Empfängers gelangt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "получение (доставка) заявления",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Unterhalt",
+    "norm": "bgb/1601",
+    "definition": "Pflicht von Verwandten in gerader Linie, einander Unterhalt zu gewähren.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "алименты (содержание)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Sorgerecht",
+    "norm": "bgb/1626",
+    "definition": "Pflicht und Recht der Eltern, für das minderjährige Kind zu sorgen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "родительская забота (опека)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Kaufvertrag",
+    "norm": "bgb/433",
+    "definition": "Vertrag über die Übertragung einer Sache gegen Zahlung des Kaufpreises.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "договор купли-продажи",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Grundrechte",
+    "norm": "gg/1",
+    "definition": "Im Grundgesetz garantierte Rechte jedes Menschen gegenüber dem Staat.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "основные права",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Menschenwürde",
+    "norm": "gg/1",
+    "definition": "Unantastbarer Wert jedes Menschen, den der Staat achten und schützen muss.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "человеческое достоинство",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Rechtsanwalt",
+    "definition": "Unabhängiger Berater und Vertreter in allen Rechtsangelegenheiten.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "адвокат",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Rechtsberatung",
+    "definition": "Prüfung und Beratung in einer konkreten fremden Rechtsangelegenheit (Rechtsdienstleistung).",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "юридическая консультация",
+        "note": "сайт её не оказывает: здесь — правовая информация",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Amtsgericht",
+    "norm": "gvg/23",
+    "definition": "Gericht der ersten Instanz für viele Zivil- und Strafsachen.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "участковый суд",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Verwaltungsgericht",
+    "norm": "vwgo/45",
+    "definition": "Gericht der ersten Instanz für öffentlich-rechtliche Streitigkeiten.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "административный суд",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Gerichtskosten",
+    "norm": "gkg/1",
+    "definition": "Gebühren und Auslagen, die für ein Gerichtsverfahren erhoben werden.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "судебные расходы",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Anwaltsgebühren",
+    "norm": "rvg/1",
+    "definition": "Vergütung der Rechtsanwälte nach dem Rechtsanwaltsvergütungsgesetz.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "гонорар адвоката",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Beglaubigung",
+    "norm": "bgb/129",
+    "definition": "Bestätigung, dass eine Unterschrift von der benannten Person stammt.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "засвидетельствование подписи",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Ordnungsamt",
+    "definition": "Kommunale Behörde für öffentliche Sicherheit und Ordnung, z. B. Parkverstöße.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "ведомство по общественному порядку",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Jugendamt",
+    "norm": "sgb-viii/69",
+    "definition": "Behörde für Kinder- und Jugendhilfe.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "ведомство по делам молодёжи",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Kindeswohl",
+    "norm": "bgb/1666",
+    "definition": "Wohl des Kindes als Maßstab für Entscheidungen von Eltern, Gerichten und Behörden.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "благо ребёнка",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Standesamt",
+    "definition": "Behörde für Geburten, Eheschließungen und Sterbefälle.",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "ЗАГС (Standesamt)",
         "source": "draft"
       }
     }

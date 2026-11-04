@@ -11,22 +11,35 @@ public class GlossaryTests
 
     private static readonly string[] Translated = [.. SupportedLanguages.All.Where(l => l != SupportedLanguages.German).Select(l => l.Code)];
 
+    /// <summary>Пилот 01.11.2026 — первые 30 терминов, переводы на 11 языков; расширение 04.11.2026 — пока только русский.</summary>
+    private const int PilotCount = 30;
+
     [Fact]
-    public void Pilot_has_thirty_terms_without_repeats()
+    public void Glossary_has_three_hundred_terms_without_repeats()
     {
-        Assert.Equal(30, File.Count);
+        Assert.Equal(300, File.Count);
         Assert.Equal(File.Count, File.Select(e => GlossarySync.Slugify(e.Term)).Distinct().Count());
     }
 
     [Fact]
-    public void Every_term_has_definition_and_all_eleven_translations() =>
+    public void Every_term_has_definition_norm_format_and_russian_translation() =>
         Assert.All(File, e =>
         {
             Assert.False(string.IsNullOrWhiteSpace(e.Definition), e.Term);
-            Assert.Equal(Translated.Order(), e.Translations.Keys.Order());
+            Assert.True(e.Translations.ContainsKey("ru"), e.Term);
+            Assert.All(e.Translations.Keys, k => Assert.Contains(k, Translated));
             Assert.All(e.Translations.Values, t => Assert.False(string.IsNullOrWhiteSpace(t.Text), e.Term));
             if (e.Norm is not null) Assert.Matches(@"^[a-z0-9-]+/[0-9]+[a-z]*$", e.Norm);
         });
+
+    [Fact]
+    public void Pilot_terms_keep_all_eleven_translations() =>
+        Assert.All(File.Take(PilotCount), e => Assert.Equal(Translated.Order(), e.Translations.Keys.Order()));
+
+    [Fact]
+    public void Expansion_covers_authority_letter_words() =>
+        Assert.All(new[] { "Bescheid", "Widerspruch", "Frist", "Anhörung", "Bekanntgabe", "Zustellung", "Widerspruchsfrist" },
+            w => Assert.Contains(File, e => e.Term == w));
 
     // Переводы составлены Claude Code; «проверено» ставит только человек
     [Fact]
