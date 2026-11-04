@@ -219,10 +219,10 @@ public class TitleTranslatorTests(Xunit.Abstractions.ITestOutputHelper output)
     [Fact]
     public async Task Api_error_stops_without_exception()
     {
-        var model = new FakeModel(fail: new InvalidOperationException("ANTHROPIC_API_KEY не задан"));
+        var model = new FakeModel(fail: new InvalidOperationException("GESETZPORTAL_ANTHROPIC_API_KEY не задан"));
         var run = await Translator(model).TranslateAsync([new("Kaution", "BGB")], Ru, CancellationToken.None);
         Assert.Empty(run.Translations);
-        Assert.Contains("ANTHROPIC_API_KEY", run.Error);
+        Assert.Contains("GESETZPORTAL_ANTHROPIC_API_KEY", run.Error);
     }
 
     [Fact]

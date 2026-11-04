@@ -5,7 +5,7 @@ using Anthropic.Models.Messages;
 namespace GesetzPortal.Ai.Consultation;
 
 /// <summary>
-/// Claude через Anthropic API (платно). Ключ — переменная окружения ANTHROPIC_API_KEY (или user-secrets),
+/// Claude через Anthropic API (платно). Ключ — только переменная окружения GESETZPORTAL_ANTHROPIC_API_KEY (D35),
 /// не в репозитории. Включается настройкой Consultation:Provider = "Anthropic" — только с согласия владельца.
 /// </summary>
 /// <remarks>
@@ -16,7 +16,8 @@ namespace GesetzPortal.Ai.Consultation;
 public sealed class AnthropicChatModel(ConsultationOptions options) : IChatModel
 {
     // Клиент создаётся при первом вызове: без ключа сайт и проба на Ollama работают
-    private readonly Lazy<AnthropicClient> _client = new(() => new AnthropicClient());
+    // Ключ передаётся явно — тогда SDK не читает ANTHROPIC_API_KEY и другие переменные окружения (D35)
+    private readonly Lazy<AnthropicClient> _client = new(() => new AnthropicClient { ApiKey = AnthropicApiKey.Require() });
 
     public string Name => $"anthropic:{options.Model}";
 

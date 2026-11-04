@@ -10,7 +10,8 @@ using Microsoft.Extensions.Options;
 namespace GesetzPortal.Importer;
 
 /// <summary>
-/// Фоновый сервис: импортирует законы при старте, а затем каждый день в заданное время.
+/// Фоновый сервис: обновляет законы по расписанию (<see cref="ImportOptions.Schedule"/>: каждый день или раз в неделю, D36);
+/// при запуске — сразу, если с прошлого обновления прошло больше интервала. Ручной запуск (ExitAfterRun) — сразу.
 /// Ошибка в одном законе не останавливает весь прогон.
 /// </summary>
 public sealed class ImportWorker(
@@ -34,18 +35,32 @@ public sealed class ImportWorker(
             return;
         }
 
-        if (o.RunOnStartup) await RunOnceAsync(o, ct);
-
         if (o.ExitAfterRun)
         {
+            // Ручной запуск (в т. ч. TranslateOnly, GlossaryOnly …) — сразу
+            if (o.RunOnStartup) await RunOnceAsync(o, ct);
             lifetime.StopApplication();
             return;
         }
 
+        // Служба: при запуске — только если обновление просрочено (компьютер был выключен)
+        DateTimeOffset? lastUpdate;
+        using (var scope = scopes.CreateScope())
+            lastUpdate = await scope.ServiceProvider.GetRequiredService<GesetzPortal.Infrastructure.Reading.LawReader>().GetLastUpdateAsync(ct);
+        if (o.RunOnStartup && UpdateSchedule.IsOverdue(lastUpdate, time.GetUtcNow(), o.Schedule))
+        {
+            logger.LogInformation("Прошлое обновление — {Last}; прошло больше интервала ({Schedule}) — обновляю сейчас",
+                lastUpdate?.ToString("dd.MM.yyyy HH:mm") ?? "не было", o.Schedule);
+            await RunOnceAsync(o, ct);
+        }
+
         while (!ct.IsCancellationRequested)
         {
-            var delay = DelayUntilNextRun(o.DailyAt);
-            logger.LogInformation("Следующее обновление через {Hours:F1} ч", delay.TotalHours);
+            var nowBerlin = TimeZoneInfo.ConvertTime(time.GetUtcNow(), Berlin);
+            var next = UpdateSchedule.NextRun(nowBerlin, o.Schedule, o.WeeklyOn, o.DailyAt);
+            var delay = next - nowBerlin;
+            if (delay < TimeSpan.FromMinutes(1)) delay = TimeSpan.FromMinutes(1);
+            logger.LogInformation("Следующее обновление — {Next} (через {Hours:F1} ч)", next.ToString("dd.MM.yyyy HH:mm"), delay.TotalHours);
             await Task.Delay(delay, time, ct);
             await RunOnceAsync(o, ct);
         }
@@ -306,12 +321,4 @@ public sealed class ImportWorker(
         }
     }
 
-    private TimeSpan DelayUntilNextRun(TimeSpan dailyAt)
-    {
-        var nowBerlin = TimeZoneInfo.ConvertTime(time.GetUtcNow(), Berlin);
-        var next = new DateTimeOffset(nowBerlin.Date + dailyAt, nowBerlin.Offset);
-        if (next <= nowBerlin) next = next.AddDays(1);
-        var delay = next - nowBerlin;
-        return delay < TimeSpan.FromMinutes(1) ? TimeSpan.FromMinutes(1) : delay;
-    }
 }

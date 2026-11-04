@@ -11,7 +11,7 @@ public static class DependencyInjection
 {
     /// <summary>
     /// Консультация. Модель — по настройке <see cref="ConsultationOptions.Provider"/>: "Ollama" (локально,
-    /// бесплатно) или "Anthropic" (платный API, ключ ANTHROPIC_API_KEY — только с согласия владельца).
+    /// бесплатно) или "Anthropic" (платный API, ключ GESETZPORTAL_ANTHROPIC_API_KEY — только с согласия владельца).
     /// Нужны AddInfrastructure и AddLawSearch.
     /// </summary>
     public static IServiceCollection AddConsultation(this IServiceCollection services, ConsultationOptions? options,

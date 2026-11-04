@@ -1,3 +1,4 @@
+using GesetzPortal.Infrastructure.Import;
 namespace GesetzPortal.Importer;
 
 public enum ImportMode
@@ -57,8 +58,19 @@ public sealed class ImportOptions
     /// </summary>
     public bool ResolveOnly { get; set; }
 
-    /// <summary>Время ежедневного обновления по Берлину.</summary>
+    /// <summary>Время обновления по Берлину (и для ежедневного, и для еженедельного).</summary>
     public TimeSpan DailyAt { get; set; } = new(4, 0, 0);
+
+    /// <summary>
+    /// Как часто обновлять законы (решение владельца 04.11.2026, D36): на этом компьютере — раз в неделю
+    /// (<see cref="WeeklyOn"/> в <see cref="DailyAt"/>), на сервере можно вернуть <see cref="ImportSchedule.Daily"/>.
+    /// Если программа запустилась, а с прошлого обновления прошло больше интервала (компьютер был выключен), обновление
+    /// начинается сразу.
+    /// </summary>
+    public ImportSchedule Schedule { get; set; } = ImportSchedule.Daily;
+
+    /// <summary>День недели для еженедельного обновления.</summary>
+    public DayOfWeek WeeklyOn { get; set; } = DayOfWeek.Monday;
 
     /// <summary>Пауза между законами, чтобы не перегружать сайт-источник.</summary>
     public int DelayBetweenLawsMs { get; set; } = 300;

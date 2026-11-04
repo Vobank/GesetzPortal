@@ -5,7 +5,7 @@ namespace GesetzPortal.Ai.Consultation;
 /// <list type="bullet">
 /// <item><c>Provider = "Ollama"</c> — открытая модель локально (бесплатно), <c>Model</c> — имя в Ollama;</item>
 /// <item><c>Provider = "Anthropic"</c> — Claude через платный API. Ключ — только в переменной окружения
-///   ANTHROPIC_API_KEY или user-secrets, не в репозитории; включать только с согласия владельца.</item>
+///   GESETZPORTAL_ANTHROPIC_API_KEY (D35), не в репозитории; включать только с согласия владельца.</item>
 /// </list>
 /// </summary>
 public sealed class ConsultationOptions

@@ -56,9 +56,11 @@ services:
       ConnectionStrings__Default: Host=db;Port=5432;Database=gesetzportal;Username=gesetzportal;Password=${DB_PASSWORD}
       Embeddings__Endpoint: http://ollama:11434
       # Ключ отдельного workspace сервера с месячным лимитом $5 (решение владельца 03.11.2026)
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GESETZPORTAL_ANTHROPIC_API_KEY: ${GESETZPORTAL_ANTHROPIC_API_KEY:-}
       Import__Mode: All
-      Import__RunOnStartup: "false"
+      # Расписание (D36): Weekly — понедельник 04:00 (как сейчас у владельца); для ежедневного — Daily.
+      # При запуске контейнера обновление идёт сразу, только если с прошлого прошло больше интервала.
+      Import__Schedule: ${IMPORT_SCHEDULE:-Weekly}
 
   caddy:
     image: caddy:2.10
