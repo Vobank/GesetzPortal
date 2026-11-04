@@ -292,7 +292,7 @@ Lernfortschritt bleibt im Browser.
   Anlage 1 EinbTestV (§ 5 Abs. 1 UrhG)? Wie ist die Quelle anzugeben?
 - C2. Sind **Übersetzungen** der Fragen in die Sprachen der Website und **Erläuterungen** daneben zulässig (§ 62 Abs. 2
   UrhG: Übersetzungen, „soweit der Benutzungszweck es erfordert“)?
-- C3. **Bilder in 44 Fragen:** Wappen des Bundes, der DDR und der 16 Länder, Landeskarten, EU-Flagge, Stimmzettel,
+- C3. **Bilder in 43 Fragen:** Wappen des Bundes, der DDR und der 16 Länder, Landeskarten, EU-Flagge, Stimmzettel,
   Karte der Besatzungszonen, Fotos (im BAMF-PDF z. B. „© Deutscher Bundestag/Achim Melde“, „© Bundesregierung/Richard
   Schulze-Vorberg“; laut Impressum des BAMF gehören Bilder dem BAMF, soweit nicht anders angegeben; der Online-Test nennt
   „Copyright © 2008 BAMF“ und Bilder vom IQB). Dürfen wir die Bilder aus dem PDF oder aus dem BGBl-Anlageband zeigen?

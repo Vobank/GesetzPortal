@@ -1,0 +1,55 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using GesetzPortal.Core.Learning;
+
+namespace GesetzPortal.Infrastructure.Learning;
+
+/// <summary>Откуда и когда собран каталог: адрес и дата PDF BAMF, его SHA-256 (для ежемесячной проверки), Anlage 1.</summary>
+public sealed record EinbuergerungstestMeta(
+    string BamfUrl,
+    string BamfStand,
+    string BamfSha256,
+    string Anlage,
+    IReadOnlyList<string> Renumbered);
+
+public sealed record EinbuergerungstestCatalogData(EinbuergerungstestMeta Meta, IReadOnlyList<TestQuestion> Questions);
+
+/// <summary>
+/// Каталог вопросов теста «Leben in Deutschland» / Einbürgerungstest (E2): файл <c>Learning/einbuergerungstest.json</c>,
+/// встроен в сборку. Собирается разовым инструментом <c>tools/einbtest/build-catalog.py</c> из Anlage 1 EinbTestV (база) и
+/// PDF BAMF; файл — источник истины (ответы, темы и объяснения дописываются в него и проверяются тестами).
+/// </summary>
+public static class EinbuergerungstestCatalog
+{
+    private static readonly JsonSerializerOptions Json = new()
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) },
+    };
+
+    private static readonly Lazy<EinbuergerungstestCatalogData> Embedded = new(() =>
+    {
+        var assembly = typeof(EinbuergerungstestCatalog).Assembly;
+        var name = assembly.GetManifestResourceNames().Single(n => n.EndsWith("einbuergerungstest.json", StringComparison.Ordinal));
+        using var stream = assembly.GetManifestResourceStream(name)!;
+        return Parse(stream);
+    });
+
+    public static EinbuergerungstestCatalogData Load() => Embedded.Value;
+
+    public static EinbuergerungstestCatalogData Parse(Stream json) =>
+        JsonSerializer.Deserialize<EinbuergerungstestCatalogData>(json, Json)
+        ?? throw new InvalidDataException("Каталог Einbürgerungstest пуст.");
+
+    /// <summary>Коды земель в адресах вопросов («BY-01») — порядок как в каталоге.</summary>
+    public static readonly IReadOnlyList<(string Code, string Name)> States =
+    [
+        ("BW", "Baden-Württemberg"), ("BY", "Bayern"), ("BE", "Berlin"), ("BB", "Brandenburg"), ("HB", "Bremen"),
+        ("HH", "Hamburg"), ("HE", "Hessen"), ("MV", "Mecklenburg-Vorpommern"), ("NI", "Niedersachsen"),
+        ("NW", "Nordrhein-Westfalen"), ("RP", "Rheinland-Pfalz"), ("SL", "Saarland"), ("SN", "Sachsen"),
+        ("ST", "Sachsen-Anhalt"), ("SH", "Schleswig-Holstein"), ("TH", "Thüringen"),
+    ];
+
+    public static string IdFor(string? state, int number) =>
+        state is null ? $"I-{number:000}" : $"{States.Single(s => s.Name == state).Code}-{number:00}";
+}

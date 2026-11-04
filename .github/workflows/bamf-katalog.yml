@@ -1,0 +1,51 @@
+# Раз в месяц: не вышла ли новая версия PDF BAMF с каталогом вопросов Einbürgerungstest (решение владельца 04.11.2026, E2).
+# Если файл изменился — задача (issue) с отчётом об отличиях от каталога сайта; GitHub пришлёт владельцу письмо.
+# Ничего не меняет в репозитории. Запустить вручную: вкладка Actions → bamf-katalog → Run workflow.
+name: bamf-katalog
+
+on:
+  schedule:
+    - cron: '17 5 3 * *'      # 3-го числа каждого месяца, 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CATALOG: src/GesetzPortal.Infrastructure/Learning/einbuergerungstest.json
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Скачать PDF и сравнить
+        id: pdf
+        run: |
+          url=$(jq -r .meta.bamfUrl "$CATALOG")
+          old=$(jq -r .meta.bamfSha256 "$CATALOG")
+          curl -fsSL -A "GesetzPortal catalog check" -o bamf.pdf "$url"
+          new=$(sha256sum bamf.pdf | cut -d' ' -f1)
+          echo "SHA-256 в каталоге: $old"
+          echo "SHA-256 сейчас:     $new"
+          if [ "$new" = "$old" ]; then echo "PDF BAMF не изменился"; echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-dotnet@v4
+        if: steps.pdf.outputs.changed == 'true'
+        with:
+          dotnet-version: 10.0.x
+      - name: Отличия от каталога и задача для владельца
+        if: steps.pdf.outputs.changed == 'true'
+        run: |
+          sudo apt-get install -y -qq poppler-utils > /dev/null
+          pdftotext -enc UTF-8 bamf.pdf bamf.txt
+          dotnet run --project tools/GesetzPortal.Eval -c Release -- einbtest-check bamf.pdf bamf.txt report.md || true
+          { echo "@Vobank — новая версия PDF BAMF (проверка $(date -u +%d.%m.%Y))."; echo; head -c 60000 report.md; } > body.md
+          gh label create bamf-katalog --color 0E7C86 --description "Новая версия каталога BAMF" 2>/dev/null || true
+          open=$(gh issue list --label bamf-katalog --state open --json number --jq '.[0].number')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file body.md
+          else
+            gh issue create --title "PDF BAMF «Gesamtfragenkatalog» изменился" --label bamf-katalog --body-file body.md
+          fi

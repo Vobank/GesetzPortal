@@ -1,0 +1,48 @@
+namespace GesetzPortal.Core.Learning;
+
+/// <summary>Откуда текст вопроса (решение владельца 04.11.2026, E2).</summary>
+public enum TestQuestionSource
+{
+    /// <summary>Anlage 1 EinbTestV (gesetze-im-internet.de) — совпадает с каталогом BAMF.</summary>
+    Anlage,
+
+    /// <summary>Каталог BAMF (PDF, Stand 07.05.2025) — там, где он расходится с Anlage 1; показывается с пометкой.</summary>
+    Bamf,
+}
+
+/// <summary>Картинка вопроса, заменённая описанием словами из PDF BAMF (до ответа юриста картинки не показываются, Q24).</summary>
+/// <param name="Label">«Bild 1» … «Bild 4» — если картинки и есть варианты ответа; null — одна картинка к вопросу.</param>
+public sealed record TestImage(string? Label, string Description);
+
+/// <summary>
+/// Вопрос теста «Leben in Deutschland» / Einbürgerungstest (E1, E2): 300 общих (Id «I-001» … «I-300») и по 10 о каждой
+/// земле («BY-01» …). Тексты вопроса и вариантов — дословно из источника, не меняются.
+/// </summary>
+/// <param name="State">Федеральная земля для вопросов части II; null — общий вопрос.</param>
+/// <param name="ImageCredit">Подпись к картинке из PDF BAMF («© Bundesregierung/…»).</param>
+/// <param name="Answer">Номер верного варианта 0–3 по каталогу BAMF; null — ещё не определён (шаг 3 плана).</param>
+/// <param name="AnswerCertain">false — ответ Claude Code не уверен, его проверяет владелец на oet.bamf.de.</param>
+public sealed record TestQuestion(
+    string Id,
+    string? State,
+    int Number,
+    string Question,
+    IReadOnlyList<string> Options,
+    TestQuestionSource Source,
+    IReadOnlyList<TestImage>? Images = null,
+    string? ImageCredit = null,
+    int? Answer = null,
+    bool? AnswerCertain = null)
+{
+    public bool IsStateQuestion => State is not null;
+}
+
+/// <summary>Правила настоящего теста — § 1 EinbTestV.</summary>
+public static class TestExamRules
+{
+    public const int Questions = 33;
+    public const int StateQuestions = 3;
+    public const int Minutes = 60;
+    public const int PassMark = 17;
+    public const int Options = 4;
+}
