@@ -58,6 +58,27 @@ public static partial class ReferenceExtractor
     }
 
     /// <summary>
+    /// Закон следующего звена «… oder nach § 172 … des Sechsten Buches Sozialgesetzbuch» (D34, 04.11.2026): текст сразу после
+    /// ссылки начинается с союза и предлога («oder nach», «und gemäß», «sowie aus»), за ними — ссылка с названным законом.
+    /// Такой оборот неоднозначен («nach § 802c oder nach § 284 der Abgabenordnung» — § 802c из своей ZPO), поэтому закон
+    /// возвращается только как запасной: <c>ReferenceResolver</c> берёт его, если номера нет в своём законе.
+    /// </summary>
+    public static (string? Abbreviation, string? Name)? LawOfFollowingChain(string after)
+    {
+        var gap = ConjunctionPrepositionRegex().Match(after);
+        if (!gap.Success) return null;
+        var rest = after[gap.Length..];
+        var first = ReferenceRegex().Match(ToNfc(rest));
+        if (!first.Success || first.Index != 0) return null;
+        var tail = ResolveTail(first);
+        if (tail.IsExternal || !tail.HasLaw) return null;
+        return (tail.Abbreviation, tail.Name);
+    }
+
+    [GeneratedRegex(@"^" + H + "*(?:und/oder|und|oder|sowie|bzw\\.|beziehungsweise)" + H + "+(?:nach|gemäß|aus)" + H + "+(?:(?:des|der|den|dem|die)" + H + "+)?")]
+    private static partial Regex ConjunctionPrepositionRegex();
+
+    /// <summary>
     /// Номер книги SGB из названия без слова "Sozialgesetzbuch": "Dritten Buches" → 3.
     /// null — это не название книги.
     /// </summary>

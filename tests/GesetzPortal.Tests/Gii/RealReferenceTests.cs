@@ -208,6 +208,33 @@ public class RealReferenceTests
         AssertName(refs, "§ 284", "284", "Abgabenordnung");
     }
 
+    /// <summary>
+    /// «Beiträge nach § 168 Absatz 1 Nummer 1b oder 1c oder nach § 172 Absatz 3 oder 3a des Sechsten Buches
+    /// Sozialgesetzbuch» (§ 10 Abs. 1 EStG): закон следующего звена (союз + предлог) — запасной закон для первой ссылки
+    /// (D34). Разбор её закона не меняет: в ZPO § 802d тот же оборот, а § 802c — своя норма; выбирает распознаватель —
+    /// своего номера нет (в EStG нет § 168) → закон следующего звена.
+    /// </summary>
+    [Fact]
+    public void Law_of_following_chain_link_is_a_fallback_estg_10()
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "Gii", "Real", "estg-10.xml");
+        var content = XElement.Load(path, LoadOptions.PreserveWhitespace).Descendants("Content").First();
+        var text = string.Join("\n", ContentRenderer.Render(content).Select(s => s.Text));
+        const string raw = "§ 168 Absatz 1 Nummer 1b oder 1c";
+        var at = text.IndexOf(raw, StringComparison.Ordinal);
+        Assert.True(at >= 0);
+        Assert.Equal(("SGB 6", (string?)null), ReferenceExtractor.LawOfFollowingChain(text[(at + raw.Length)..]));
+        // Сама ссылка остаётся «без закона» — как и в ZPO § 802d
+        Assert.Contains(RefsOf("estg-10"), r => r.NormNumber == "168" && r.IsInternal);
+    }
+
+    [Theory]
+    [InlineData(" oder nach § 284 der Abgabenordnung nicht verpflichtet", null, "Abgabenordnung")]
+    [InlineData(", nach § 15b des Berlinförderungsgesetzes", null, null)]     // запятая + предлог — не цепочка
+    [InlineData(" dieses Gesetzes oder nach § 284 der Abgabenordnung", null, null)]
+    public void Following_chain_needs_conjunction_and_preposition(string after, string? abbreviation, string? name) =>
+        Assert.Equal(abbreviation is null && name is null ? null : (abbreviation, name), ReferenceExtractor.LawOfFollowingChain(after));
+
     [Fact]
     public void Chain_breaks_at_preposition_estg_39a()
     {

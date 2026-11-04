@@ -68,6 +68,7 @@ public sealed partial class ReferenceResolver(GesetzPortalDbContext db, ILogger<
             var members = new List<CrossReference>();        // нормы внутри диапазонов
             var trimmed = new List<(long Id, string RawText, string Name)>(); // «Gesetz über …»: лишние слова после названия
             var foreign = new List<long>();                                   // «Artikel N» из закона без статей (D34)
+            var chained = new List<(long Id, string? Abbreviation, string? Name)>(); // «… oder nach § N des X» (D34)
             foreach (var r in batch)
             {
                 int targetLawId;
@@ -119,7 +120,19 @@ public sealed partial class ReferenceResolver(GesetzPortalDbContext db, ILogger<
                     foreign.Add(r.Id);
                     continue;
                 }
-                if (!norms.ByNumber.TryGetValue((kind, r.TargetNormNumber), out var target)) continue;
+                if (!norms.ByNumber.TryGetValue((kind, r.TargetNormNumber), out var target))
+                {
+                    // Нет в своём законе, а дальше «oder nach § … des X» — ищем в законе X (D34)
+                    if (r.TargetLawAbbreviation is null && r.TargetLawName is null
+                        && await ChainedTargetAsync(r.SourceSubsectionId, r.RawText, kind, r.TargetNormNumber, byAbbreviation, byName, sgbLaws,
+                            r.SourceLawId, normsByLaw, ct) is { } chainedTarget)
+                    {
+                        if (!targets.TryGetValue(chainedTarget.NormId, out var chainedList)) targets[chainedTarget.NormId] = chainedList = [];
+                        chainedList.Add(r.Id);
+                        chained.Add((r.Id, chainedTarget.Abbreviation, chainedTarget.Name));
+                    }
+                    continue;
+                }
 
                 if (!targets.TryGetValue(target.Id, out var list)) targets[target.Id] = list = [];
                 list.Add(r.Id);
@@ -167,6 +180,11 @@ public sealed partial class ReferenceResolver(GesetzPortalDbContext db, ILogger<
                     .ExecuteUpdateAsync(s => s.SetProperty(c => c.RawText, raw).SetProperty(c => c.TargetLawName, trimmedName), ct);
             }
 
+            // Ссылка из цепочки получает закон следующего звена — на сайте видно, куда она ведёт
+            foreach (var (refId, abbreviation, name) in chained)
+                await db.CrossReferences.Where(c => c.Id == refId)
+                    .ExecuteUpdateAsync(s => s.SetProperty(c => c.TargetLawAbbreviation, abbreviation).SetProperty(c => c.TargetLawName, name), ct);
+
             foreach (var chunk in foreign.Chunk(2000))
                 external += await db.CrossReferences.Where(c => chunk.Contains(c.Id))
                     .ExecuteUpdateAsync(s => s.SetProperty(c => c.IsExternal, true), ct);
@@ -193,6 +211,45 @@ public sealed partial class ReferenceResolver(GesetzPortalDbContext db, ILogger<
     /// </summary>
     public static bool IsForeignArticle(NormKind kind, bool withoutLaw, bool lawHasArticles) =>
         kind == NormKind.Article && withoutLaw && !lawHasArticles;
+
+    /// <summary>
+    /// Норма из закона следующего звена цепочки (D34): текст абзаца после ссылки — «oder nach § 172 … des Sechsten Buches
+    /// Sozialgesetzbuch» → закон SGB 6, номер ищется там. null — оборота нет, закон не найден или номера в нём нет.
+    /// </summary>
+    private async Task<(int NormId, string? Abbreviation, string? Name)?> ChainedTargetAsync(long subsectionId, string rawText, NormKind kind,
+        string number, Dictionary<string, int> byAbbreviation, Dictionary<string, int> byName, HashSet<int> sgbLaws, int sourceLawId,
+        Dictionary<int, LawNorms> normsByLaw, CancellationToken ct)
+    {
+        var text = await db.Subsections.Where(s => s.Id == subsectionId).Select(s => s.Text).FirstOrDefaultAsync(ct);
+        if (text is null) return null;
+        var at = text.IndexOf(rawText, StringComparison.Ordinal);
+        if (at < 0) return null;
+        var after = text.Substring(at + rawText.Length, Math.Min(400, text.Length - at - rawText.Length));
+        if (ReferenceExtractor.LawOfFollowingChain(after) is not { } law) return null;
+
+        int lawId;
+        if (law.Abbreviation is { } abbreviation)
+        {
+            if (!byAbbreviation.TryGetValue(ReferenceExtractor.NormalizeAbbreviation(abbreviation), out lawId)) return null;
+        }
+        else if (law.Name is { } name)
+        {
+            if (ReferenceExtractor.SgbBookNumber(name) is { } book)
+            {
+                if (!sgbLaws.Contains(sourceLawId) || !byAbbreviation.TryGetValue($"SGB{book}", out lawId)) return null;
+            }
+            else if (!byName.TryGetValue(ReferenceExtractor.LawNameKey(name), out lawId)) return null;
+        }
+        else return null;
+        if (lawId == sourceLawId) return null;
+
+        if (!normsByLaw.TryGetValue(lawId, out var norms))
+        {
+            norms = await LoadNormNumbersAsync(lawId, ct);
+            normsByLaw[lawId] = norms;
+        }
+        return norms.ByNumber.TryGetValue((kind, number), out var target) ? (target.Id, law.Abbreviation, law.Name) : null;
+    }
 
     /// <summary>Сокращения актов ЕС и международных договоров — не федеральное право Германии (D34).</summary>
     private static readonly HashSet<string> ForeignAbbreviations =
