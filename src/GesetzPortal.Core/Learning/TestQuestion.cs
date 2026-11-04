@@ -22,6 +22,8 @@ public sealed record TestImage(string? Label, string Description);
 /// <param name="ImageCredit">Подпись к картинке из PDF BAMF («© Bundesregierung/…»).</param>
 /// <param name="Answer">Номер верного варианта 0–3 по каталогу BAMF; null — ещё не определён (шаг 3 плана).</param>
 /// <param name="AnswerCertain">false — ответ Claude Code не уверен, его проверяет владелец на oet.bamf.de.</param>
+/// <param name="Norms">Нормы к объяснению «закон/номер» по адресам сайта («gg/5»); пусто — вопрос о фактах без нормы.</param>
+/// <param name="Explanation">Объяснение верного ответа (шаг 4); null — ещё не написано.</param>
 public sealed record TestQuestion(
     string Id,
     string? State,
@@ -32,9 +34,21 @@ public sealed record TestQuestion(
     IReadOnlyList<TestImage>? Images = null,
     string? ImageCredit = null,
     int? Answer = null,
-    bool? AnswerCertain = null)
+    bool? AnswerCertain = null,
+    IReadOnlyList<string>? Norms = null,
+    TestExplanation? Explanation = null)
 {
     public bool IsStateQuestion => State is not null;
+}
+
+/// <summary>
+/// Объяснение к вопросу (E3): немецкий и русский, остальные языки — позже. Политика и история — только факты, без оценок
+/// партий и политиков. Составлено Claude Code, не проверено.
+/// </summary>
+public sealed record TestExplanation(string De, string Ru)
+{
+    /// <summary>Текст на языке страницы: русский — для ru, для остальных пока немецкий.</summary>
+    public string For(string lang) => lang == "ru" ? Ru : De;
 }
 
 /// <summary>Правила настоящего теста — § 1 EinbTestV.</summary>

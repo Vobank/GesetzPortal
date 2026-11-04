@@ -24,7 +24,14 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [
+    "gg/5"
+   ],
+   "explanation": {
+    "de": "Das Grundgesetz garantiert jedem das Recht, seine Meinung frei zu äußern und zu verbreiten (Art. 5 Abs. 1 GG). Dazu gehört auch Kritik an der Regierung.",
+    "ru": "Основной закон гарантирует каждому право свободно выражать и распространять своё мнение (Art. 5 Abs. 1 GG). Сюда относится и критика правительства."
+   }
   },
   {
    "id": "I-002",
@@ -160,7 +167,14 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [
+    "gg/16a"
+   ],
+   "explanation": {
+    "de": "„Politisch Verfolgte genießen Asylrecht“ (Art. 16a Abs. 1 GG). Dieses Grundrecht betrifft Menschen, die in einem anderen Staat verfolgt werden – also Ausländerinnen und Ausländer. Die anderen genannten Grundrechte gelten für alle Menschen.",
+    "ru": "«Политически преследуемые пользуются правом убежища» (Art. 16a Abs. 1 GG). Это основное право касается людей, которых преследуют в другом государстве, то есть иностранцев. Остальные названные права действуют для всех."
+   }
   },
   {
    "id": "I-010",
@@ -211,7 +225,15 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [
+    "gg/5",
+    "gg/19"
+   ],
+   "explanation": {
+    "de": "Die Pressefreiheit ist ein Grundrecht (Art. 5 Abs. 1 Satz 2 GG). Ein Grundrecht darf in keinem Fall in seinem Wesensgehalt angetastet werden (Art. 19 Abs. 2 GG). Eine Partei kann die Pressefreiheit deshalb nicht durch eine Abstimmung abschaffen.",
+    "ru": "Свобода печати — основное право (Art. 5 Abs. 1 Satz 2 GG). Сущность основного права не может быть затронута ни в коем случае (Art. 19 Abs. 2 GG). Поэтому партия не может отменить свободу печати голосованием."
+   }
   },
   {
    "id": "I-013",
@@ -347,7 +369,14 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [
+    "gg/21"
+   ],
+   "explanation": {
+    "de": "Parteien, die die freiheitliche demokratische Grundordnung beseitigen wollen, sind verfassungswidrig (Art. 21 Abs. 2 GG). Eine Diktatur widerspricht dieser Ordnung.",
+    "ru": "Партии, которые стремятся устранить свободный демократический строй, противоречат конституции (Art. 21 Abs. 2 GG). Диктатура несовместима с этим строем."
+   }
   },
   {
    "id": "I-021",
@@ -755,7 +784,14 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [
+    "gg/21"
+   ],
+   "explanation": {
+    "de": "Eine Partei kann verboten werden, wenn sie die freiheitliche demokratische Grundordnung beeinträchtigen oder beseitigen will (Art. 21 Abs. 2 GG). Darüber entscheidet nur das Bundesverfassungsgericht (Art. 21 Abs. 4 GG).",
+    "ru": "Партию можно запретить, если она стремится подорвать или устранить свободный демократический строй (Art. 21 Abs. 2 GG). Решает это только Федеральный конституционный суд (Art. 21 Abs. 4 GG)."
+   }
   },
   {
    "id": "I-044",
@@ -1032,7 +1068,12 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [],
+   "explanation": {
+    "de": "Ein Erlass des römischen Kaisers Konstantin aus dem Jahr 321 erwähnt eine jüdische Gemeinde in Köln. Das ist der älteste schriftliche Nachweis jüdischen Lebens auf dem Gebiet des heutigen Deutschlands; 2021 wurde daran mit dem Festjahr „1700 Jahre jüdisches Leben in Deutschland“ erinnert.",
+    "ru": "Указ римского императора Константина 321 года упоминает еврейскую общину в Кёльне. Это самое раннее письменное свидетельство еврейской жизни на территории нынешней Германии; в 2021 году его отметили юбилейным годом «1700 лет еврейской жизни в Германии»."
+   }
   },
   {
    "id": "I-060",
@@ -1258,7 +1299,14 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [
+    "gg/63"
+   ],
+   "explanation": {
+    "de": "Der Bundeskanzler wird vom Bundestag gewählt (Art. 63 Abs. 1 GG). Nach der Bundestagswahl 2025 wurde Friedrich Merz im Mai 2025 zum Bundeskanzler gewählt (Stand des BAMF-Katalogs: 07.05.2025).",
+    "ru": "Федерального канцлера избирает Бундестаг (Art. 63 Abs. 1 GG). После выборов в Бундестаг 2025 года в мае 2025 года канцлером избран Фридрих Мерц (по каталогу BAMF, Stand 07.05.2025)."
+   }
   },
   {
    "id": "I-073",
@@ -1275,7 +1323,12 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [],
+   "explanation": {
+    "de": "Nach der Bundestagswahl vom 23. Februar 2025 sind die Fraktionen von CDU/CSU und AfD die beiden größten Fraktionen im Bundestag (Stand des BAMF-Katalogs: 07.05.2025).",
+    "ru": "После выборов в Бундестаг 23 февраля 2025 года две крупнейшие фракции — CDU/CSU и AfD (по каталогу BAMF, Stand 07.05.2025)."
+   }
   },
   {
    "id": "I-074",
@@ -1411,7 +1464,14 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [
+    "gg/63"
+   ],
+   "explanation": {
+    "de": "Der Bundeskanzler wird auf Vorschlag des Bundespräsidenten vom Bundestag gewählt (Art. 63 Abs. 1 GG) – nicht direkt vom Volk.",
+    "ru": "Федерального канцлера по предложению Федерального президента избирает Бундестаг (Art. 63 Abs. 1 GG), а не напрямую народ."
+   }
   },
   {
    "id": "I-082",
@@ -1564,7 +1624,14 @@
    "images": null,
    "imageCredit": null,
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [
+    "gg/50"
+   ],
+   "explanation": {
+    "de": "„Durch den Bundesrat wirken die Länder bei der Gesetzgebung und Verwaltung des Bundes … mit“ (Art. 50 GG). Im Bundesrat sitzen Mitglieder der Landesregierungen.",
+    "ru": "«Через Бундесрат земли участвуют в законодательстве и управлении Федерации» (Art. 50 GG). В Бундесрате заседают члены правительств земель."
+   }
   },
   {
    "id": "I-091",
@@ -1666,7 +1733,14 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [
+    "stgb/130"
+   ],
+   "explanation": {
+    "de": "Wer den Holocaust öffentlich oder in einer Versammlung leugnet, billigt oder verharmlost und dadurch den öffentlichen Frieden stören kann, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft (§ 130 Abs. 3 StGB).",
+    "ru": "Кто публично или на собрании отрицает, одобряет или преуменьшает Холокост так, что это может нарушить общественный мир, наказывается лишением свободы на срок до пяти лет или денежным штрафом (§ 130 Abs. 3 StGB)."
+   }
   },
   {
    "id": "I-097",
@@ -1921,7 +1995,15 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [
+    "stgb/111",
+    "stgb/130"
+   ],
+   "explanation": {
+    "de": "Kritik an der Politik Israels und Diskussionen darüber sind von der Meinungsfreiheit gedeckt, ebenso das Aufhängen einer Flagge. Ein öffentlicher Aufruf zur Vernichtung eines Staates und seiner Bevölkerung ist dagegen strafbar, zum Beispiel als öffentliche Aufforderung zu Straftaten (§ 111 StGB) oder als Volksverhetzung (§ 130 StGB).",
+    "ru": "Критика политики Израиля и обсуждение её защищены свободой мнений, как и вывешивание флага. Публичный же призыв к уничтожению государства и его населения наказуем — например, как публичный призыв к преступлениям (§ 111 StGB) или как разжигание ненависти (§ 130 StGB)."
+   }
   },
   {
    "id": "I-112",
@@ -2023,7 +2105,14 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [
+    "bwahlg/4"
+   ],
+   "explanation": {
+    "de": "Bei der Verteilung der Sitze im Bundestag werden Parteien nicht berücksichtigt, die weniger als 5 Prozent der gültigen Zweitstimmen erhalten haben (§ 4 BWahlG, „5%-Hürde“).",
+    "ru": "При распределении мест в Бундестаге не учитываются партии, получившие меньше 5 % действительных вторых голосов (§ 4 BWahlG, «пятипроцентный барьер»)."
+   }
   },
   {
    "id": "I-118",
@@ -2249,7 +2338,14 @@
    ],
    "imageCredit": "In Anlehnung an Bundeswahlordnung (BWO), Anlage 26",
    "answer": 0,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [
+    "bwahlg/39"
+   ],
+   "explanation": {
+    "de": "Jede Wählerin und jeder Wähler hat eine Erststimme und eine Zweitstimme. Gültig ist ein Stimmzettel, auf dem je ein Kreuz bei der Erststimme und bei der Zweitstimme gesetzt ist (Bild 1). Lässt der Stimmzettel den Willen nicht zweifelsfrei erkennen, etwa bei zwei Kreuzen für dieselbe Stimme, ist die Stimme ungültig (§ 39 Abs. 1 BWahlG).",
+    "ru": "У каждого избирателя есть первый и второй голос. Действителен бюллетень, где отмечено по одному крестику в графе первого и второго голоса (Bild 1). Если воля избирателя не ясна однозначно — например, два крестика за один и тот же голос, — этот голос недействителен (§ 39 Abs. 1 BWahlG)."
+   }
   },
   {
    "id": "I-131",
@@ -2385,7 +2481,14 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [
+    "kschg/4"
+   ],
+   "explanation": {
+    "de": "Wer eine Kündigung für unwirksam hält, kann beim Arbeitsgericht Kündigungsschutzklage erheben – innerhalb von drei Wochen nach Zugang der schriftlichen Kündigung (§ 4 KSchG).",
+    "ru": "Если увольнение кажется неправомерным, можно подать в суд по трудовым спорам иск о защите от увольнения — в течение трёх недель после получения письменного уведомления (§ 4 KSchG)."
+   }
   },
   {
    "id": "I-139",
@@ -2572,7 +2675,14 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [
+    "stgb/130"
+   ],
+   "explanation": {
+    "de": "Die Leugnung des Holocaust ist ein Beispiel für antisemitisches Verhalten und in Deutschland strafbar (§ 130 Abs. 3 StGB). Ein jüdisches Fest zu besuchen, Kritik an einer Regierung oder ein Fußballspiel sind es nicht.",
+    "ru": "Отрицание Холокоста — пример антисемитского поведения; в Германии оно наказуемо (§ 130 Abs. 3 StGB). Посещение еврейского праздника, критика правительства или футбольный матч таковыми не являются."
+   }
   },
   {
    "id": "I-150",
@@ -2623,7 +2733,12 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [],
+   "explanation": {
+    "de": "Adolf Hitler wurde am 30. Januar 1933 Reichskanzler. Die Herrschaft der Nationalsozialisten endete mit der bedingungslosen Kapitulation Deutschlands im Mai 1945.",
+    "ru": "Адольф Гитлер стал рейхсканцлером 30 января 1933 года. Власть национал-социалистов закончилась безоговорочной капитуляцией Германии в мае 1945 года."
+   }
   },
   {
    "id": "I-153",
@@ -2827,7 +2942,12 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [],
+   "explanation": {
+    "de": "In der Nacht vom 9. auf den 10. November 1938 zerstörten Nationalsozialisten und ihre Anhänger in ganz Deutschland Synagogen, jüdische Geschäfte und Wohnungen; viele Jüdinnen und Juden wurden ermordet oder verhaftet (Novemberpogrome).",
+    "ru": "В ночь с 9 на 10 ноября 1938 года национал-социалисты и их сторонники по всей Германии разрушали синагоги, еврейские магазины и квартиры; многих евреев убили или арестовали (ноябрьские погромы)."
+   }
   },
   {
    "id": "I-165",
@@ -3036,7 +3156,12 @@
    ],
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [],
+   "explanation": {
+    "de": "Nach 1945 war Deutschland in vier Besatzungszonen geteilt: im Nordwesten die britische, im Nordosten die sowjetische, im Süden die amerikanische und im Südwesten die französische Zone (Zuordnung in Antwort 3).",
+    "ru": "После 1945 года Германия была разделена на четыре оккупационные зоны: на северо-западе — британская, на северо-востоке — советская, на юге — американская, на юго-западе — французская (это ответ 3)."
+   }
   },
   {
    "id": "I-177",
@@ -3126,7 +3251,12 @@
    ],
    "imageCredit": "© Bundesregierung/Engelbert Reineke",
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [],
+   "explanation": {
+    "de": "Am 7. Dezember 1970 kniete Bundeskanzler Willy Brandt in Warschau vor dem Denkmal für die Opfer des Aufstands im jüdischen Ghetto nieder. Die Geste wird als Bitte um Vergebung für die deutschen Verbrechen an Polen und an den polnischen Juden verstanden.",
+    "ru": "7 декабря 1970 года федеральный канцлер Вилли Брандт в Варшаве встал на колени перед памятником жертвам восстания в еврейском гетто. Этот жест понимают как просьбу о прощении за преступления Германии против Польши и польских евреев."
+   }
   },
   {
    "id": "I-182",
@@ -3267,7 +3397,12 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [],
+   "explanation": {
+    "de": "Die DDR begann am 13. August 1961 mit dem Bau der Mauer in Berlin. Die Mauer trennte Ost- und West-Berlin bis zum 9. November 1989.",
+    "ru": "ГДР начала строить стену в Берлине 13 августа 1961 года. Стена разделяла Восточный и Западный Берлин до 9 ноября 1989 года."
+   }
   },
   {
    "id": "I-190",
@@ -3522,7 +3657,12 @@
    "images": null,
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [],
+   "explanation": {
+    "de": "Am 3. Oktober 1990 traten die Länder der DDR – Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt und Thüringen – der Bundesrepublik Deutschland bei; Ost-Berlin wurde mit West-Berlin vereinigt. Grundlage war der damalige Art. 23 des Grundgesetzes.",
+    "ru": "3 октября 1990 года земли ГДР — Бранденбург, Мекленбург — Передняя Померания, Саксония, Саксония-Анхальт и Тюрингия — вступили в Федеративную Республику Германия; Восточный Берлин объединился с Западным. Основанием была тогдашняя статья 23 Основного закона."
+   }
   },
   {
    "id": "I-205",
@@ -3816,7 +3956,12 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [],
+   "explanation": {
+    "de": "Am 27. Januar 1945 befreite die Rote Armee das Konzentrations- und Vernichtungslager Auschwitz. Seit 1996 ist der 27. Januar in Deutschland der Tag des Gedenkens an die Opfer des Nationalsozialismus.",
+    "ru": "27 января 1945 года Красная армия освободила концентрационный лагерь и лагерь уничтожения Освенцим (Auschwitz). С 1996 года 27 января в Германии — день памяти жертв национал-социализма."
+   }
   },
   {
    "id": "I-221",
@@ -4110,7 +4255,12 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [],
+   "explanation": {
+    "de": "Die Europäische Union hat 27 Mitgliedstaaten. Das Vereinigte Königreich ist am 31. Januar 2020 ausgetreten.",
+    "ru": "В Европейском союзе 27 государств-членов. Великобритания вышла из ЕС 31 января 2020 года."
+   }
   },
   {
    "id": "I-237",
@@ -4263,7 +4413,14 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [
+    "stgb/176"
+   ],
+   "explanation": {
+    "de": "Kinder unter 14 Jahren sind besonders geschützt: Sexuelle Handlungen mit ihnen sind strafbar (§ 176 StGB). Eine Paarbeziehung zwischen einer 13-Jährigen und einem Erwachsenen ist deshalb nicht erlaubt. Die übrigen Paare sind volljährig.",
+    "ru": "Дети младше 14 лет находятся под особой защитой: сексуальные действия с ними наказуемы (§ 176 StGB). Поэтому отношения пары между 13-летней и взрослым недопустимы. Остальные пары — совершеннолетние."
+   }
   },
   {
    "id": "I-246",
@@ -4365,7 +4522,14 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [
+    "bgb/1631"
+   ],
+   "explanation": {
+    "de": "Kinder haben ein Recht auf Erziehung ohne Gewalt und ohne körperliche Bestrafungen (§ 1631 Abs. 2 BGB). Wer ein Kind schlägt, kann sich strafbar machen, zum Beispiel wegen Körperverletzung.",
+    "ru": "Дети имеют право на воспитание без насилия и телесных наказаний (§ 1631 Abs. 2 BGB). Кто бьёт ребёнка, может быть привлечён к уголовной ответственности, например за причинение телесных повреждений."
+   }
   },
   {
    "id": "I-252",
@@ -4416,7 +4580,14 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [
+    "bgb/1566"
+   ],
+   "explanation": {
+    "de": "Eine Ehe kann geschieden werden, wenn sie gescheitert ist. Das wird vermutet, wenn die Ehegatten seit einem Jahr getrennt leben und beide die Scheidung beantragen oder einer zustimmt (§ 1566 Abs. 1 BGB).",
+    "ru": "Брак можно расторгнуть, если он распался. Это предполагается, если супруги живут раздельно один год и оба подают на развод или один соглашается (§ 1566 Abs. 1 BGB)."
+   }
   },
   {
    "id": "I-255",
@@ -4858,7 +5029,15 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [
+    "ao/347",
+    "ao/355"
+   ],
+   "explanation": {
+    "de": "Gegen einen Steuerbescheid ist der Einspruch beim Finanzamt möglich (§ 347 AO). Er muss innerhalb eines Monats nach Bekanntgabe des Bescheids eingelegt werden (§ 355 AO).",
+    "ru": "Против налогового решения можно подать возражение (Einspruch) в налоговую инспекцию (§ 347 AO). Срок — один месяц после того, как решение объявлено (§ 355 AO)."
+   }
   },
   {
    "id": "I-281",
@@ -5757,7 +5936,12 @@
    "images": null,
    "imageCredit": null,
    "answer": 3,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [],
+   "explanation": {
+    "de": "Berlin ist ein Stadtstaat. Die Regierung heißt Senat, ihr Chef ist die Regierende Bürgermeisterin oder der Regierende Bürgermeister.",
+    "ru": "Берлин — город-земля. Правительство называется Сенат, его глава — правящий бургомистр (Regierende Bürgermeisterin / Regierender Bürgermeister)."
+   }
   },
   {
    "id": "BE-10",
@@ -6960,7 +7144,12 @@
    ],
    "imageCredit": null,
    "answer": 1,
-   "answerCertain": true
+   "answerCertain": true,
+   "norms": [],
+   "explanation": {
+    "de": "Das Landeswappen von Nordrhein-Westfalen ist dreigeteilt: links der weiße Wellenbalken auf Grün (für das Rheinland), rechts das springende weiße Pferd auf Rot (für Westfalen), unten die rote Rose (für Lippe) – Bild 2.",
+    "ru": "Герб земли Северный Рейн — Вестфалия состоит из трёх частей: слева белая волнистая полоса на зелёном (Рейнланд), справа белый скачущий конь на красном (Вестфалия), внизу красная роза (Липпе) — Bild 2."
+   }
   },
   {
    "id": "NW-02",

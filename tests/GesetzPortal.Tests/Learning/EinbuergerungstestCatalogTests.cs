@@ -104,6 +104,23 @@ public class EinbuergerungstestCatalogTests
 
     private static string Answer(string id) => ById[id].Options[ById[id].Answer!.Value];
 
+    // Шаг 4: объяснения de и ru; нормы — в формате адресов сайта (проверены по базе при записи)
+    [Fact]
+    public void Explanations_have_both_languages_and_valid_norm_keys()
+    {
+        var explained = Catalog.Questions.Where(q => q.Explanation is not null).ToList();
+        Assert.True(explained.Count >= 30, $"объяснений {explained.Count}");
+        Assert.All(explained, q =>
+        {
+            Assert.True(q.Explanation!.De.Length > 40 && q.Explanation.Ru.Length > 40, q.Id);
+            Assert.NotNull(q.Norms);
+            Assert.All(q.Norms!, n => Assert.Matches(@"^[a-z0-9-]+/[0-9]+[a-z]*$", n));
+        });
+        // Вопросы по каталогу BAMF, зависящие от текущих событий, ссылаются на дату каталога
+        Assert.Contains("07.05.2025", ById["I-072"].Explanation!.De);
+        Assert.Contains("07.05.2025", ById["I-073"].Explanation!.Ru);
+    }
+
     [Fact]
     public void Meta_names_the_bamf_source()
     {
