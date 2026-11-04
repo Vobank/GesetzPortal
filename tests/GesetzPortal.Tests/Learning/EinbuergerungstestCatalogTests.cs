@@ -68,6 +68,42 @@ public class EinbuergerungstestCatalogTests
         Assert.Equal("© Deutscher Bundestag/Achim Melde", ById["I-055"].ImageCredit);
     }
 
+    // Шаг 3: ответы по каталогу BAMF; сомнительные (answerCertain = false) проверяет владелец на oet.bamf.de
+    [Fact]
+    public void Every_question_has_an_answer_and_few_are_uncertain()
+    {
+        Assert.All(Catalog.Questions, q => Assert.InRange(q.Answer ?? -1, 0, 3));
+        Assert.All(Catalog.Questions, q => Assert.NotNull(q.AnswerCertain));
+        Assert.InRange(Catalog.Questions.Count(q => q.AnswerCertain == false), 0, 20);
+        Assert.Equal("Friedrich Merz", Answer("I-072"));
+        Assert.Equal("CDU/CSU und AfD.", Answer("I-073"));
+    }
+
+    // Одинаковые по смыслу вопросы каталога должны иметь один и тот же ответ
+    [Theory]
+    [InlineData("I-107", "I-110", "Jahre")]
+    [InlineData("I-105", "I-106", "Sie zählen die Stimmen nach dem Ende der Wahl.")]
+    [InlineData("I-257", "I-261", "einem Abendgymnasium.")]
+    [InlineData("I-152", "I-155", "1933 bis 1945")]
+    [InlineData("I-165", "I-180", "Konrad Adenauer")]
+    public void Repeated_questions_have_the_same_answer(string a, string b, string expectedPart)
+    {
+        Assert.Contains(expectedPart, Answer(a));
+        Assert.Equal(Answer(a).TrimEnd('.'), Answer(b).TrimEnd('.'));   // «Konrad Adenauer» / «Konrad Adenauer.»
+    }
+
+    // Гербы и карты: в каждой земле — своё описание, ответы земель на одинаковые наборы картинок не совпадают
+    [Fact]
+    public void State_coats_of_arms_and_maps_are_all_different()
+    {
+        var coats = EinbuergerungstestCatalog.States.Select(s => ById[$"{s.Code}-01"]).Select(q => q.Images![q.Answer!.Value].Description);
+        Assert.Equal(16, coats.Distinct().Count());
+        foreach (var group in EinbuergerungstestCatalog.States.Select(s => ById[$"{s.Code}-08"]).GroupBy(q => q.Images![0].Description))
+            Assert.Equal(group.Count(), group.Select(q => q.Answer).Distinct().Count());
+    }
+
+    private static string Answer(string id) => ById[id].Options[ById[id].Answer!.Value];
+
     [Fact]
     public void Meta_names_the_bamf_source()
     {

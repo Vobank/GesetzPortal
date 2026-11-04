@@ -22,7 +22,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-002",
@@ -37,7 +39,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-003",
@@ -52,7 +56,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-004",
@@ -67,7 +73,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-005",
@@ -82,7 +90,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-006",
@@ -97,7 +107,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-007",
@@ -112,7 +124,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-008",
@@ -127,7 +141,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-009",
@@ -142,7 +158,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-010",
@@ -157,7 +175,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-011",
@@ -172,7 +192,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-012",
@@ -187,7 +209,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-013",
@@ -202,7 +226,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-014",
@@ -217,7 +243,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-015",
@@ -232,7 +260,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-016",
@@ -247,7 +277,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-017",
@@ -262,7 +294,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-018",
@@ -277,7 +311,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-019",
@@ -292,7 +328,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-020",
@@ -307,7 +345,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-021",
@@ -339,7 +379,9 @@
      "description": "Das Wappen besteht aus einem goldenen Ährenkranz, in dem sich auf roten Hintergrund ein Hammer und ein Zirkel in goldener Farbe befinden. Der Ährenkranz ist im unteren Teil mit einem schwarz-rot-goldenen Band umschlungen."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-022",
@@ -354,7 +396,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-023",
@@ -369,7 +413,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-024",
@@ -384,7 +430,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-025",
@@ -399,7 +447,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-026",
@@ -414,7 +464,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-027",
@@ -429,7 +481,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-028",
@@ -444,7 +498,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-029",
@@ -459,7 +515,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-030",
@@ -474,7 +532,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-031",
@@ -489,7 +549,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-032",
@@ -504,7 +566,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-033",
@@ -519,7 +583,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-034",
@@ -534,7 +600,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-035",
@@ -549,7 +617,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-036",
@@ -564,7 +634,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-037",
@@ -579,7 +651,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-038",
@@ -594,7 +668,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-039",
@@ -609,7 +685,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-040",
@@ -624,7 +702,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-041",
@@ -639,7 +719,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-042",
@@ -654,7 +736,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-043",
@@ -669,7 +753,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-044",
@@ -684,7 +770,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-045",
@@ -699,7 +787,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-046",
@@ -714,7 +804,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-047",
@@ -729,7 +821,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-048",
@@ -744,7 +838,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-049",
@@ -759,7 +855,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-050",
@@ -774,7 +872,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-051",
@@ -789,7 +889,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-052",
@@ -804,7 +906,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-053",
@@ -819,7 +923,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-054",
@@ -834,7 +940,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-055",
@@ -854,7 +962,9 @@
      "description": "Abgebildet ist ein großes, quaderförmiges Gebäude. Die Fassade kombiniert Elemente aus Renaissance, Barock und Klassizismus. Das Gebäude hat zahlreiche Fenster, links und rechts kleine Türme, auf denen eine schwarz-rot-goldene Flagge weht. In der Mitte befindet sich der säulenreiche Eingang, auf den Treppen zulaufen. Auf dem Dach befindet sich mittig das Wahrzeichen des Gebäudes: eine große Glaskuppel."
     }
    ],
-   "imageCredit": "© Deutscher Bundestag/Achim Melde"
+   "imageCredit": "© Deutscher Bundestag/Achim Melde",
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-056",
@@ -869,7 +979,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-057",
@@ -884,7 +996,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-058",
@@ -899,7 +1013,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-059",
@@ -914,7 +1030,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-060",
@@ -929,7 +1047,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-061",
@@ -944,7 +1064,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-062",
@@ -959,7 +1081,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-063",
@@ -974,7 +1098,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-064",
@@ -989,7 +1115,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-065",
@@ -1004,7 +1132,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-066",
@@ -1019,7 +1149,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-067",
@@ -1034,7 +1166,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-068",
@@ -1049,7 +1183,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-069",
@@ -1064,7 +1200,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-070",
@@ -1084,7 +1222,9 @@
      "description": "Ein Foto aus dem Jahr 1974 zeigt folgende Situation: Der damalige deutsche Bundespräsident Gustav Heinemann gibt Helmut Schmidt die Ernennungsurkunde zum deutschen Bundeskanzler."
     }
    ],
-   "imageCredit": "© Bundesregierung/Engelbert Reineke"
+   "imageCredit": "© Bundesregierung/Engelbert Reineke",
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-071",
@@ -1099,7 +1239,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-072",
@@ -1114,7 +1256,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-073",
@@ -1129,7 +1273,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-074",
@@ -1144,7 +1290,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-075",
@@ -1159,7 +1307,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-076",
@@ -1174,7 +1324,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-077",
@@ -1189,7 +1341,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-078",
@@ -1204,7 +1358,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-079",
@@ -1219,7 +1375,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-080",
@@ -1234,7 +1392,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-081",
@@ -1249,7 +1409,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-082",
@@ -1264,7 +1426,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-083",
@@ -1279,7 +1443,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-084",
@@ -1294,7 +1460,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-085",
@@ -1309,7 +1477,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-086",
@@ -1324,7 +1494,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-087",
@@ -1339,7 +1511,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-088",
@@ -1354,7 +1528,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-089",
@@ -1369,7 +1545,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-090",
@@ -1384,7 +1562,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-091",
@@ -1399,7 +1579,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-092",
@@ -1414,7 +1596,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-093",
@@ -1429,7 +1613,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-094",
@@ -1444,7 +1630,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-095",
@@ -1459,7 +1647,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-096",
@@ -1474,7 +1664,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-097",
@@ -1489,7 +1681,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-098",
@@ -1504,7 +1698,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-099",
@@ -1519,7 +1715,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-100",
@@ -1534,7 +1732,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-101",
@@ -1549,7 +1749,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-102",
@@ -1564,7 +1766,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-103",
@@ -1579,7 +1783,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-104",
@@ -1594,7 +1800,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-105",
@@ -1609,7 +1817,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-106",
@@ -1624,7 +1834,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-107",
@@ -1639,7 +1851,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-108",
@@ -1654,7 +1868,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-109",
@@ -1669,7 +1885,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-110",
@@ -1684,7 +1902,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-111",
@@ -1699,7 +1919,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-112",
@@ -1714,7 +1936,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-113",
@@ -1729,7 +1953,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-114",
@@ -1744,7 +1970,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-115",
@@ -1759,7 +1987,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-116",
@@ -1774,7 +2004,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-117",
@@ -1789,7 +2021,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-118",
@@ -1804,7 +2038,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-119",
@@ -1819,7 +2055,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-120",
@@ -1834,7 +2072,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-121",
@@ -1849,7 +2089,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-122",
@@ -1864,7 +2106,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-123",
@@ -1879,7 +2123,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-124",
@@ -1894,7 +2140,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-125",
@@ -1909,7 +2157,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-126",
@@ -1924,7 +2174,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-127",
@@ -1939,7 +2191,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-128",
@@ -1954,7 +2208,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-129",
@@ -1969,7 +2225,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-130",
@@ -1989,7 +2247,9 @@
      "description": "1. Auf dem Stimmzettel dürfen zwei Stimmen abgegeben werden: eine Erststimme und eine Zweitstimme. Eine Stimme wurde als Erststimme angekreuzt, die zweite Stimme wurde als Zweitstimme angekreuzt.\n2. Auf dem Stimmzettel dürfen zwei Stimmen abgegeben werden: eine Erststimme und eine Zweitstimme. Es wurden zwei Stimmen als Zweitstimme angekreuzt.\n3. Auf dem Stimmzettel dürfen zwei Stimmen abgegeben werden: eine Erststimme und eine Zweitstimme. Es wurden zwei Stimmen als Erststimme angekreuzt.\n4. Auf dem Stimmzettel dürfen zwei Stimmen abgegeben werden: eine Erststimme und eine Zweitstimme. Es wurden drei Stimmen als Erststimme angekreuzt."
     }
    ],
-   "imageCredit": "In Anlehnung an Bundeswahlordnung (BWO), Anlage 26"
+   "imageCredit": "In Anlehnung an Bundeswahlordnung (BWO), Anlage 26",
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-131",
@@ -2004,7 +2264,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-132",
@@ -2019,7 +2281,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-133",
@@ -2034,7 +2298,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-134",
@@ -2049,7 +2315,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-135",
@@ -2064,7 +2332,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-136",
@@ -2079,7 +2349,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-137",
@@ -2094,7 +2366,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-138",
@@ -2109,7 +2383,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-139",
@@ -2124,7 +2400,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-140",
@@ -2139,7 +2417,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-141",
@@ -2154,7 +2434,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-142",
@@ -2169,7 +2451,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-143",
@@ -2184,7 +2468,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-144",
@@ -2199,7 +2485,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-145",
@@ -2214,7 +2502,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-146",
@@ -2229,7 +2519,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-147",
@@ -2244,7 +2536,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-148",
@@ -2259,7 +2553,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-149",
@@ -2274,7 +2570,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-150",
@@ -2289,7 +2587,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-151",
@@ -2304,7 +2604,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-152",
@@ -2319,7 +2621,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-153",
@@ -2334,7 +2638,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-154",
@@ -2349,7 +2655,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-155",
@@ -2364,7 +2672,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-156",
@@ -2379,7 +2689,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-157",
@@ -2394,7 +2706,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-158",
@@ -2409,7 +2723,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-159",
@@ -2424,7 +2740,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-160",
@@ -2439,7 +2757,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-161",
@@ -2454,7 +2774,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-162",
@@ -2469,7 +2791,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-163",
@@ -2484,7 +2808,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-164",
@@ -2499,7 +2825,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-165",
@@ -2514,7 +2842,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-166",
@@ -2529,7 +2859,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-167",
@@ -2544,7 +2876,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-168",
@@ -2559,7 +2893,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-169",
@@ -2574,7 +2910,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-170",
@@ -2589,7 +2927,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-171",
@@ -2604,7 +2944,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-172",
@@ -2619,7 +2961,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-173",
@@ -2634,7 +2978,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-174",
@@ -2649,7 +2995,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-175",
@@ -2664,7 +3012,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-176",
@@ -2684,7 +3034,9 @@
      "description": "1. Nordwestliche Besatzungszone: Schleswig-Holstein, Niedersachsen, Nordrhein-Westfalen, Hamburg, Westteil Berlins\n2. Nordöstliche Besatzungszone: Mecklenburg-Vorpommern, Brandenburg, Sachsen-Anhalt, Sachsen, Thüringen, Ostteil Berlins\n3. Südöstliche Besatzungszone: Bayern, Hessen, Nordteil Württembergs, Nordteil Badens, Bremen, Südwestteil Berlins\n4. Südwestliche Besatzungszone: Rheinland-Pfalz, Saarland, Südteil Württembergs, Südteil Badens, Nordwestteil Berlins"
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-177",
@@ -2699,7 +3051,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-178",
@@ -2714,7 +3068,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-179",
@@ -2729,7 +3085,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-180",
@@ -2744,7 +3102,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-181",
@@ -2764,7 +3124,9 @@
      "description": "Abgebildet ist ein Foto, auf welchem der damalige Bundeskanzler Willy Brandt 1970 auf einem Platz niederkniet. Er blickt betroffen. Seine Hände sind vor dem Körper gefaltet. Im Hintergrund sind viele Menschen zu sehen."
     }
    ],
-   "imageCredit": "© Bundesregierung/Engelbert Reineke"
+   "imageCredit": "© Bundesregierung/Engelbert Reineke",
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-182",
@@ -2779,7 +3141,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-183",
@@ -2794,7 +3158,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-184",
@@ -2809,7 +3175,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-185",
@@ -2824,7 +3192,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-186",
@@ -2839,7 +3209,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-187",
@@ -2859,7 +3231,9 @@
      "description": "Abgebildet ist eine schwarz-rot-goldene Flagge. In der Mitte ist ein goldener Ährenkranz, in dem sich auf roten Hintergrund ein Hammer und ein Zirkel in goldener Farbe befinden. Der Ährenkranz ist im unteren Teil mit einem schwarz-rot-goldenen Band umschlungen."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-188",
@@ -2874,7 +3248,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-189",
@@ -2889,7 +3265,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-190",
@@ -2904,7 +3282,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-191",
@@ -2919,7 +3299,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-192",
@@ -2934,7 +3316,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-193",
@@ -2949,7 +3333,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-194",
@@ -2964,7 +3350,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-195",
@@ -2979,7 +3367,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-196",
@@ -2994,7 +3384,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-197",
@@ -3009,7 +3401,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-198",
@@ -3024,7 +3418,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-199",
@@ -3039,7 +3435,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-200",
@@ -3054,7 +3452,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-201",
@@ -3069,7 +3469,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-202",
@@ -3084,7 +3486,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-203",
@@ -3099,7 +3503,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-204",
@@ -3114,7 +3520,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-205",
@@ -3129,7 +3537,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-206",
@@ -3144,7 +3554,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-207",
@@ -3159,7 +3571,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-208",
@@ -3174,7 +3588,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-209",
@@ -3206,7 +3622,9 @@
      "description": "Das Wappen besteht aus einem goldenen Ährenkranz, in dem sich auf roten Hintergrund ein Hammer und ein Zirkel in goldener Farbe befinden. Der Ährenkranz ist im unteren Teil mit einem schwarz-rot-goldenen Band umschlungen."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-210",
@@ -3221,7 +3639,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-211",
@@ -3236,7 +3656,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-212",
@@ -3251,7 +3673,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-213",
@@ -3266,7 +3690,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-214",
@@ -3281,7 +3707,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-215",
@@ -3296,7 +3724,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-216",
@@ -3316,7 +3746,9 @@
      "description": "Abgebildet ist ein Foto des Plenarsaals des Deutschen Bundestages. Im Halbkreis sind blaue Sitze angeordnet. Auf einer höheren Ebene sind ebenfalls im Halbkreis schwarze Bankreihen angeordnet. Vor den blauen Sitzen ist im Zentrum des Halb-kreises das Rednerpult zu sehen, zudem weitere blaue Sitze. An der Frontseite des Halbkreises wird der Raum verziert durch eine Glasfassade, vier hohe Säulen, das Wappen eines Adlers in großer Ausführung sowie zwei Flaggen: links eine schwarz-rot-goldene Flagge, rechts eine blaue Flagge mit Sternen. An der linken und rechten Seite des Raumes sind große Fenster. Im Plenarsaal befinden sich viele Menschen: Abgeordnete, Besucher, Fotografen."
     }
    ],
-   "imageCredit": "© Deutscher Bundestag/Janine Schmitz"
+   "imageCredit": "© Deutscher Bundestag/Janine Schmitz",
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-217",
@@ -3331,7 +3763,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-218",
@@ -3346,7 +3780,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-219",
@@ -3361,7 +3797,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-220",
@@ -3376,7 +3814,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-221",
@@ -3391,7 +3831,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-222",
@@ -3406,7 +3848,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-223",
@@ -3421,7 +3865,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-224",
@@ -3436,7 +3882,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-225",
@@ -3451,7 +3899,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-226",
@@ -3483,7 +3933,9 @@
      "description": "Die Flagge hat einen blauen Hintergrund. In der Mitte ist ein gelbes Symbol abgebildet. Es besteht aus einem großen Buchstaben C, der von mehreren Punkten, kleinen Quadraten und unterschiedlich langen Strichen umgeben ist. In diesem großen Buchstaben C befindet sich ein weiterer kleiner Buchstaben C."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-227",
@@ -3498,7 +3950,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-228",
@@ -3513,7 +3967,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-229",
@@ -3528,7 +3984,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-230",
@@ -3543,7 +4001,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-231",
@@ -3558,7 +4018,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-232",
@@ -3573,7 +4035,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-233",
@@ -3588,7 +4052,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-234",
@@ -3603,7 +4069,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-235",
@@ -3623,7 +4091,9 @@
      "description": "Das Foto zeigt den damaligen französischen Staatspräsidenten François Mitterrand und den damaligen deutschen Bundeskanzler Helmut Kohl. Beide halten sich an der Hand, blicken betroffen. Vor ihnen stehen zwei Trauerkränze sowie ein Sarg, der mit einer schwarz-rot-goldenen Flagge und einer blau-weiß-roten Flagge bedeckt ist. Im Hintergrund sind viele Menschen versammelt, die ebenso andächtig blicken."
     }
    ],
-   "imageCredit": "© Bundesregierung/Richard Schulze-Vorberg"
+   "imageCredit": "© Bundesregierung/Richard Schulze-Vorberg",
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-236",
@@ -3638,7 +4108,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-237",
@@ -3653,7 +4125,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-238",
@@ -3668,7 +4142,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-239",
@@ -3683,7 +4159,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-240",
@@ -3698,7 +4176,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-241",
@@ -3713,7 +4193,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-242",
@@ -3728,7 +4210,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-243",
@@ -3743,7 +4227,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-244",
@@ -3758,7 +4244,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-245",
@@ -3773,7 +4261,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-246",
@@ -3788,7 +4278,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-247",
@@ -3803,7 +4295,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-248",
@@ -3818,7 +4312,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-249",
@@ -3833,7 +4329,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-250",
@@ -3848,7 +4346,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-251",
@@ -3863,7 +4363,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-252",
@@ -3878,7 +4380,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-253",
@@ -3893,7 +4397,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-254",
@@ -3908,7 +4414,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-255",
@@ -3923,7 +4431,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-256",
@@ -3938,7 +4448,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-257",
@@ -3953,7 +4465,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-258",
@@ -3968,7 +4482,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-259",
@@ -3983,7 +4499,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-260",
@@ -3998,7 +4516,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-261",
@@ -4013,7 +4533,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-262",
@@ -4028,7 +4550,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-263",
@@ -4043,7 +4567,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-264",
@@ -4058,7 +4584,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-265",
@@ -4073,7 +4601,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-266",
@@ -4088,7 +4618,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-267",
@@ -4103,7 +4635,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-268",
@@ -4118,7 +4652,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-269",
@@ -4133,7 +4669,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-270",
@@ -4148,7 +4686,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-271",
@@ -4163,7 +4703,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-272",
@@ -4178,7 +4720,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-273",
@@ -4193,7 +4737,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-274",
@@ -4208,7 +4754,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-275",
@@ -4223,7 +4771,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-276",
@@ -4238,7 +4788,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-277",
@@ -4253,7 +4805,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-278",
@@ -4268,7 +4822,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-279",
@@ -4283,7 +4839,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-280",
@@ -4298,7 +4856,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-281",
@@ -4313,7 +4873,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-282",
@@ -4328,7 +4890,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-283",
@@ -4343,7 +4907,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-284",
@@ -4358,7 +4924,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-285",
@@ -4373,7 +4941,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-286",
@@ -4388,7 +4958,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-287",
@@ -4403,7 +4975,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-288",
@@ -4418,7 +4992,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-289",
@@ -4433,7 +5009,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-290",
@@ -4448,7 +5026,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-291",
@@ -4463,7 +5043,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-292",
@@ -4478,7 +5060,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-293",
@@ -4493,7 +5077,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-294",
@@ -4508,7 +5094,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-295",
@@ -4523,7 +5111,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-296",
@@ -4538,7 +5128,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "I-297",
@@ -4553,7 +5145,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "I-298",
@@ -4568,7 +5162,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "I-299",
@@ -4583,7 +5179,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "I-300",
@@ -4598,7 +5196,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "BW-01",
@@ -4630,7 +5230,9 @@
      "description": "Das Wappen zeigt in Weiß eine Burg mit drei Türmen auf rotem Hintergrund. Das Tor ist geschlossen. Der mittlere Turm hat eine Kuppel und ist höher als die beiden äußeren Türme. Oben auf dem mittleren Turm ist ein Kreuz. Über den beiden äußeren Türmen schwebt jeweils ein weißer Stern."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "BW-02",
@@ -4645,7 +5247,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "BW-03",
@@ -4660,7 +5264,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "BW-04",
@@ -4675,7 +5281,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "BW-05",
@@ -4690,7 +5298,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "BW-06",
@@ -4705,7 +5315,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "BW-07",
@@ -4720,7 +5332,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "BW-08",
@@ -4740,7 +5354,9 @@
      "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt im Südwesten Deutschlands an der westlichen Staatsgrenze. Es grenzt an vier Bundesländer.\n\n2. Das Bundesland liegt im Süden Deutschlands an der südwestlichen Staatsgrenze. Es grenzt an drei Bundesländer.\n\n3. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland im westlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an sechs Bundesländer.\n\n4. Das Bundesland liegt im Süden Deutschlands an der südöstlichen Staatsgrenze. Es grenzt an vier Bundesländer."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "BW-09",
@@ -4755,7 +5371,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "BW-10",
@@ -4770,7 +5388,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "BY-01",
@@ -4802,7 +5422,9 @@
      "description": "Das Wappen ist zweigeteilt. In der linken Hälfte befindet sich vor gelbem Hintergrund ein gold gekrönter schwarzer Stierkopf mit aufgerissenem Maul, weißen Zähnen, roter Zunge und weißen Hörnern. In der rechten Hälfte befindet sich vor weißem Hintergrund ein roter Greif mit gelbem Schnabel und Krallen."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "BY-02",
@@ -4817,7 +5439,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "BY-03",
@@ -4832,7 +5456,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "BY-04",
@@ -4847,7 +5473,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "BY-05",
@@ -4862,7 +5490,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "BY-06",
@@ -4877,7 +5507,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "BY-07",
@@ -4892,7 +5524,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "BY-08",
@@ -4912,7 +5546,9 @@
      "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland im westlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an sechs Bundesländer.\n\n2. Das Bundesland liegt im Süden Deutschlands an der südwestlichen Staatsgrenze. Es grenzt an drei Bundesländer.\n\n3. Das Bundesland liegt in der Mitte Deutschlands an keiner Staatsgrenze. Es grenzt an fünf Bundesländer.\n\n4. Das Bundesland liegt im Süden Deutschlands an der südöstlichen Staatsgrenze. Es grenzt an vier Bundesländer."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "BY-09",
@@ -4927,7 +5563,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "BY-10",
@@ -4942,7 +5580,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "BE-01",
@@ -4974,7 +5614,9 @@
      "description": "Das Wappen besteht aus einem nach links gewandten aufrechtstehenden schwarzen Bären mit roter Zunge und roten Krallen. Der Hintergrund des Wappens ist weiß. Auf dem Wappen ruht eine goldene Krone."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "BE-02",
@@ -4989,7 +5631,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "BE-03",
@@ -5004,7 +5648,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "BE-04",
@@ -5019,7 +5665,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "BE-05",
@@ -5034,7 +5682,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "BE-06",
@@ -5049,7 +5699,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "BE-07",
@@ -5064,7 +5716,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "BE-08",
@@ -5084,7 +5738,9 @@
      "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland ist klein und liegt im nordwestlichen Teil Deutschlands. Es grenzt an ein Bundesland.\n\n2. Das Bundesland ist klein und liegt im Südwesten Deutschlands an der Staatsgrenze. Es grenzt an ein Bundesland.\n\n3. Das Bundesland ist klein und liegt in Ost-West-Ausrichtung mittig in Deutschland im Norden, aber an keiner Staatsgrenze. Es grenzt an zwei Bundesländer.\n\n4. Das Bundesland ist klein und liegt in Deutschland im östlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an ein Bundesland."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "BE-09",
@@ -5099,7 +5755,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "BE-10",
@@ -5114,7 +5772,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "BB-01",
@@ -5146,7 +5806,9 @@
      "description": "Das Wappen zeigt drei nach links schreitende schwarze Löwen mit roten Zungen. Der Hintergrund des Wappens ist gold. Oben auf dem Wappen ruht eine goldene Krone."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "BB-02",
@@ -5161,7 +5823,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "BB-03",
@@ -5176,7 +5840,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "BB-04",
@@ -5191,7 +5857,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "BB-05",
@@ -5206,7 +5874,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "BB-06",
@@ -5221,7 +5891,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "BB-07",
@@ -5236,7 +5908,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "BB-08",
@@ -5256,7 +5930,9 @@
      "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt an der nordwestlichen Staatsgrenze Deutschlands. Es grenzt an neun Bundesländer.\n\n2. Das Bundesland liegt in Ost-West-Ausrichtung mittig in Deutschland im nordöstlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an vier Bundesländer.\n\n3. Das Bundesland liegt an der nordöstlichen Staatsgrenze Deutschlands. Es grenzt an drei Bundesländer.\n\n4. Das Bundesland liegt an der östlichen Staatsgrenze Deutschlands. Es grenzt an fünf Bundesländer."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "BB-09",
@@ -5271,7 +5947,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "BB-10",
@@ -5286,7 +5964,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "HB-01",
@@ -5318,7 +5998,9 @@
      "description": "Das Wappen besteht aus schrägen Rauten in den Farben Weiß und Blau. Auf dem Wappen ruht eine goldene Krone."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "HB-02",
@@ -5333,7 +6015,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "HB-03",
@@ -5348,7 +6032,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "HB-04",
@@ -5363,7 +6049,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "HB-05",
@@ -5378,7 +6066,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "HB-06",
@@ -5393,7 +6083,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "HB-07",
@@ -5408,7 +6100,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "HB-08",
@@ -5428,7 +6122,9 @@
      "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland ist klein und liegt im nordwestlichen Teil Deutschlands. Es grenzt an ein Bundesland.\n\n2. Das Bundesland ist klein und liegt im Südwesten Deutschlands an der Staatsgrenze. Es grenzt an ein Bundesland.\n\n3. Das Bundesland ist klein und liegt in Ost-West-Ausrichtung mittig in Deutschland im Norden, aber an keiner Staatsgrenze. Es grenzt an zwei Bundesländer.\n\n4. Das Bundesland ist klein und liegt in Deutschland im östlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an ein Bundesland."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "HB-09",
@@ -5443,7 +6139,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "HB-10",
@@ -5458,7 +6156,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "HH-01",
@@ -5490,7 +6190,9 @@
      "description": "Das Wappen ist zweigeteilt. Das obere Feld ist jeweils fünffach schwarz und gelb gestreift. Darüber liegt von rechts unten nach links oben ein grüner Rautenkranz. In der oberen rechten Ecke befindet sich ein weißes Feld mit einem schwarzen zur linken Seite blickenden Adler. Die Fänge und der Schnabel sind gelb, die Zunge rot. Das untere Feld ist weiß und zeigt einen nach links schreitenden schwarzen Bären auf einer schwarzgefugten, roten Zinnenmauer mit offenem Tor."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "HH-02",
@@ -5505,7 +6207,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "HH-03",
@@ -5520,7 +6224,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "HH-04",
@@ -5535,7 +6241,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "HH-05",
@@ -5550,7 +6258,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "HH-06",
@@ -5565,7 +6275,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "HH-07",
@@ -5580,7 +6292,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "HH-08",
@@ -5600,7 +6314,9 @@
      "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland ist klein und liegt im nordwestlichen Teil Deutschlands. Es grenzt an ein Bundesland.\n\n2. Das Bundesland ist klein und liegt im Südwesten Deutschlands an der Staatsgrenze. Es grenzt an ein Bundesland.\n\n3. Das Bundesland ist klein und liegt in Ost-West-Ausrichtung mittig in Deutschland im Norden, aber an keiner Staatsgrenze. Es grenzt an zwei Bundesländer.\n\n4. Das Bundesland ist klein und liegt in Deutschland im östlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an ein Bundesland."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "HH-09",
@@ -5615,7 +6331,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "HH-10",
@@ -5630,7 +6348,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "HE-01",
@@ -5662,7 +6382,9 @@
      "description": "Das Wappen ist jeweils fünffach schwarz und gelb gestreift. Darüber liegt von rechts unten nach links oben ein grüner Rautenkranz."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "HE-02",
@@ -5677,7 +6399,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "HE-03",
@@ -5692,7 +6416,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "HE-04",
@@ -5707,7 +6433,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "HE-05",
@@ -5722,7 +6450,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "HE-06",
@@ -5737,7 +6467,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "HE-07",
@@ -5752,7 +6484,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "HE-08",
@@ -5772,7 +6506,9 @@
      "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland an der westlichen Staatsgrenze. Es grenzt an drei Bundesländer.\n\n2. Das Bundesland liegt im Südwesten Deutschlands an der westlichen Staatsgrenze. Es grenzt an vier Bundesländer.\n\n3. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland im westlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an sechs Bundesländer.\n\n4. Das Bundesland liegt in der Mitte Deutschlands an keiner Staatsgrenze. Es grenzt an fünf Bundesländer."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "HE-09",
@@ -5787,7 +6523,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "HE-10",
@@ -5802,7 +6540,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "MV-01",
@@ -5834,7 +6574,9 @@
      "description": "Das Wappen zeigt ein nach links springendes weißes Pferd vor rotem Hintergrund."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "MV-02",
@@ -5849,7 +6591,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "MV-03",
@@ -5864,7 +6608,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "MV-04",
@@ -5879,7 +6625,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "MV-05",
@@ -5894,7 +6642,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "MV-06",
@@ -5909,7 +6659,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "MV-07",
@@ -5924,7 +6676,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "MV-08",
@@ -5944,7 +6698,9 @@
      "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt an der nördlichen Staatsgrenze Deutschlands. Es grenzt an drei Bundesländer.\n\n2. Das Bundesland liegt in Ost-West-Ausrichtung mittig in Deutschland im nordöstlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an vier Bundesländer.\n\n3. Das Bundesland liegt an der nordöstlichen Staatsgrenze Deutschlands. Es grenzt an drei Bundesländer.\n\n4. Das Bundesland liegt an der östlichen Staatsgrenze Deutschlands. Es grenzt an fünf Bundesländer."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "MV-09",
@@ -5959,7 +6715,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "MV-10",
@@ -5974,7 +6732,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "NI-01",
@@ -6006,7 +6766,9 @@
      "description": "Das Wappen ist jeweils fünffach schwarz und gelb gestreift. Darüber liegt von rechts unten nach links oben ein grüner Rautenkranz."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "NI-02",
@@ -6021,7 +6783,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "NI-03",
@@ -6036,7 +6800,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "NI-04",
@@ -6051,7 +6817,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "NI-05",
@@ -6066,7 +6834,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "NI-06",
@@ -6081,7 +6851,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "NI-07",
@@ -6096,7 +6868,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "NI-08",
@@ -6116,7 +6890,9 @@
      "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt an der nordwestlichen Staatsgrenze Deutschlands. Es grenzt an neun Bundesländer.\n\n2. Das Bundesland liegt in der Mitte Deutschlands an keiner Staatsgrenze. Es grenzt an fünf Bundesländer.\n\n3. Das Bundesland liegt in Ost-West-Ausrichtung mittig in Deutschland im nordöstlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an vier Bundesländer.\n\n4. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland an der östlichen Staatsgrenze. Es grenzt an vier Bundesländer."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "NI-09",
@@ -6131,7 +6907,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "NI-10",
@@ -6146,7 +6924,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "NW-01",
@@ -6178,7 +6958,9 @@
      "description": "Das Wappen zeigt drei nach links schreitende schwarze Löwen mit roten Zungen. Der Hintergrund des Wappens ist gold. Oben auf dem Wappen ruht eine goldene Krone."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "NW-02",
@@ -6193,7 +6975,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "NW-03",
@@ -6208,7 +6992,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "NW-04",
@@ -6223,7 +7009,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "NW-05",
@@ -6238,7 +7026,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "NW-06",
@@ -6253,7 +7043,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "NW-07",
@@ -6268,7 +7060,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "NW-08",
@@ -6288,7 +7082,9 @@
      "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt an der nordwestlichen Staatsgrenze Deutschlands. Es grenzt an neun Bundesländer.\n\n2. Das Bundesland liegt im Südwesten Deutschlands an der westlichen Staatsgrenze. Es grenzt an vier Bundesländer.\n\n3. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland an der westlichen Staatsgrenze. Es grenzt an drei Bundesländer.\n\n4. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland im westlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an sechs Bundesländer."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "NW-09",
@@ -6303,7 +7099,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "NW-10",
@@ -6318,7 +7116,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "RP-01",
@@ -6350,7 +7150,9 @@
      "description": "Das Wappen ist zweigeteilt. In der linken Hälfte befinden sich übereinander zwei nach rechts schreitende blaue Löwen mit roter Zunge und roten Krallen. Der Hintergrund ist gelb. Die rechte Hälfte zeigt ein weißes gezacktes Blatt. Der Hintergrund ist rot."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "RP-02",
@@ -6365,7 +7167,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "RP-03",
@@ -6380,7 +7184,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "RP-04",
@@ -6395,7 +7201,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": false
   },
   {
    "id": "RP-05",
@@ -6410,7 +7218,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "RP-06",
@@ -6425,7 +7235,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "RP-07",
@@ -6440,7 +7252,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "RP-08",
@@ -6460,7 +7274,9 @@
      "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt im Südwesten Deutschlands an der westlichen Staatsgrenze. Es grenzt an vier Bundesländer.\n\n2. Das Bundesland liegt im Süden Deutschlands an der südwestlichen Staatsgrenze. Es grenzt an drei Bundesländer.\n\n3. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland im westlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an sechs Bundesländer.\n\n4. Das Bundesland liegt im Süden Deutschlands an der südöstlichen Staatsgrenze. Es grenzt an vier Bundesländer."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "RP-09",
@@ -6475,7 +7291,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "RP-10",
@@ -6490,7 +7308,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "SL-01",
@@ -6522,7 +7342,9 @@
      "description": "Das Wappen ist viergeteilt. Das Feld links oben zeigt einen aufrechtstehenden weißen Löwen mit roter Zunge und goldener Krone. Der Löwe ist von weißen Kreuzen umgeben. Der Hintergrund ist blau. Das Feld rechts oben besteht aus einem roten Kreuz vor weißem Hintergrund. Das Feld links unten zeigt einen roten Schrägbalken, der von rechts unten nach links oben zeigt. Auf ihm sind drei weiße Adler abgebildet. Der Hintergrund ist golden. Das Feld rechts unten zeigt einen aufrechtstehenden goldenen Löwen mit roter Krone, roter Zunge und roten Krallen. Der Hintergrund ist schwarz."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "SL-02",
@@ -6537,7 +7359,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "SL-03",
@@ -6552,7 +7376,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "SL-04",
@@ -6567,7 +7393,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": false
   },
   {
    "id": "SL-05",
@@ -6582,7 +7410,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "SL-06",
@@ -6597,7 +7427,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "SL-07",
@@ -6612,7 +7444,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "SL-08",
@@ -6632,7 +7466,9 @@
      "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland ist klein und liegt im nordwestlichen Teil Deutschlands. Es grenzt an ein Bundesland.\n\n2. Das Bundesland ist klein und liegt im Südwesten Deutschlands an der Staatsgrenze. Es grenzt an ein Bundesland.\n\n3. Das Bundesland ist klein und liegt in Ost-West-Ausrichtung mittig in Deutschland im Norden, aber an keiner Staatsgrenze. Es grenzt an zwei Bundesländer.\n\n4. Das Bundesland ist klein und liegt in Deutschland im östlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an ein Bundesland."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "SL-09",
@@ -6647,7 +7483,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "SL-10",
@@ -6662,7 +7500,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "SN-01",
@@ -6694,7 +7534,9 @@
      "description": "Das Wappen ist jeweils fünffach schwarz und gelb gestreift. Darüber liegt von rechts unten nach links oben ein grüner Rautenkranz."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "SN-02",
@@ -6709,7 +7551,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "SN-03",
@@ -6724,7 +7568,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "SN-04",
@@ -6739,7 +7585,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "SN-05",
@@ -6754,7 +7602,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "SN-06",
@@ -6769,7 +7619,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "SN-07",
@@ -6784,7 +7636,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "SN-08",
@@ -6804,7 +7658,9 @@
      "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt an der nordwestlichen Staatsgrenze Deutschlands. Es grenzt an neun Bundesländer.\n\n2. Das Bundesland liegt in der Mitte Deutschlands an keiner Staatsgrenze. Es grenzt an fünf Bundesländer.\n\n3. Das Bundesland liegt in Ost-West-Ausrichtung mittig in Deutschland im nordöstlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an vier Bundesländer.\n\n4. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland an der östlichen Staatsgrenze. Es grenzt an vier Bundesländer."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "SN-09",
@@ -6819,7 +7675,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "SN-10",
@@ -6834,7 +7692,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "ST-01",
@@ -6866,7 +7726,9 @@
      "description": "Das Wappen ist zweigeteilt. Das obere Feld ist jeweils fünffach schwarz und gelb gestreift. Darüber liegt von rechts unten nach links oben ein grüner Rautenkranz. In der oberen rechten Ecke befindet sich ein weißes Feld mit einem schwarzen zur linken Seite blickenden Adler. Die Fänge und der Schnabel sind gelb, die Zunge rot. Das untere Feld ist weiß und zeigt einen nach links schreitenden schwarzen Bären auf einer schwarzgefugten, roten Zinnenmauer mit offenem Tor."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "ST-02",
@@ -6881,7 +7743,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "ST-03",
@@ -6896,7 +7760,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "ST-04",
@@ -6911,7 +7777,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "ST-05",
@@ -6926,7 +7794,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "ST-06",
@@ -6941,7 +7811,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "ST-07",
@@ -6956,7 +7828,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "ST-08",
@@ -6976,7 +7850,9 @@
      "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt an der nordwestlichen Staatsgrenze Deutschlands. Es grenzt an neun Bundesländer.\n\n2. Das Bundesland liegt in der Mitte Deutschlands an keiner Staatsgrenze. Es grenzt an fünf Bundesländer.\n\n3. Das Bundesland liegt in Ost-West-Ausrichtung mittig in Deutschland im nordöstlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an vier Bundesländer.\n\n4. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland an der östlichen Staatsgrenze. Es grenzt an vier Bundesländer."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "ST-09",
@@ -6991,7 +7867,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "ST-10",
@@ -7006,7 +7884,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "SH-01",
@@ -7038,7 +7918,9 @@
      "description": "Das Wappen besteht aus einem nach links gewandten aufrechtstehenden Löwen, der achtfach rot und silbern gestreift ist. Er hat goldene Krallen und eine goldene Krone. Der Löwe wird von acht weißen Sternen umgeben. Der Hintergrund ist blau."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "SH-02",
@@ -7053,7 +7935,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "SH-03",
@@ -7068,7 +7952,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "SH-04",
@@ -7083,7 +7969,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "SH-05",
@@ -7098,7 +7986,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "SH-06",
@@ -7113,7 +8003,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "SH-07",
@@ -7128,7 +8020,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "SH-08",
@@ -7148,7 +8042,9 @@
      "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt an der nördlichen Staatsgrenze Deutschlands. Es grenzt an drei Bundesländer.\n\n2. Das Bundesland liegt an der nordwestlichen Staatsgrenze Deutschlands. Es grenzt an neun Bundesländer.\n\n3. Das Bundesland liegt an der nordöstlichen Staatsgrenze Deutschlands. Es grenzt an drei Bundesländer.\n\n4. Das Bundesland liegt an der östlichen Staatsgrenze Deutschlands. Es grenzt an fünf Bundesländer."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 0,
+   "answerCertain": true
   },
   {
    "id": "SH-09",
@@ -7163,7 +8059,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "SH-10",
@@ -7178,7 +8076,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "TH-01",
@@ -7210,7 +8110,9 @@
      "description": "Das Wappen besteht aus einem nach links gewandten aufrechtstehenden Löwen, der achtfach rot und silbern gestreift ist. Er hat goldene Krallen und eine goldene Krone. Der Löwe wird von acht weißen Sternen umgeben. Der Hintergrund ist blau."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "TH-02",
@@ -7225,7 +8127,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "TH-03",
@@ -7240,7 +8144,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "TH-04",
@@ -7255,7 +8161,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "TH-05",
@@ -7270,7 +8178,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "TH-06",
@@ -7285,7 +8195,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 2,
+   "answerCertain": true
   },
   {
    "id": "TH-07",
@@ -7300,7 +8212,9 @@
    ],
    "source": "anlage",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "TH-08",
@@ -7320,7 +8234,9 @@
      "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt an der nordwestlichen Staatsgrenze Deutschlands. Es grenzt an neun Bundesländer.\n\n2. Das Bundesland liegt in der Mitte Deutschlands an keiner Staatsgrenze. Es grenzt an fünf Bundesländer.\n\n3. Das Bundesland liegt in Ost-West-Ausrichtung mittig in Deutschland im nordöstlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an vier Bundesländer.\n\n4. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland an der östlichen Staatsgrenze. Es grenzt an vier Bundesländer."
     }
    ],
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   },
   {
    "id": "TH-09",
@@ -7335,7 +8251,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 3,
+   "answerCertain": true
   },
   {
    "id": "TH-10",
@@ -7350,7 +8268,9 @@
    ],
    "source": "bamf",
    "images": null,
-   "imageCredit": null
+   "imageCredit": null,
+   "answer": 1,
+   "answerCertain": true
   }
  ]
 }
