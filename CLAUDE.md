@@ -97,7 +97,7 @@ dotnet run --project src\GesetzPortal.Importer                                  
 dotnet run --project src\GesetzPortal.Importer -- --Import:ForceReparse=true    # переразобрать всё
 dotnet run --project src\GesetzPortal.Importer -- --Import:GlossaryOnly=true --Import:ExitAfterRun=true   # только словарь синонимов, глоссарий и отрасли (law-areas.json) в базу
 dotnet run --project src\GesetzPortal.Importer -- --Import:ExportTranslations=data\title-translations.jsonl.gz --Import:ExitAfterRun=true   # резервная копия платных переводов (D41; RestoreTranslations — вернуть недостающие)
-dotnet run --project src\GesetzPortal.Importer -- --Import:EurLex=32024R1347,32024R1348,32024R1351 --Embeddings:AllLaws=true --Import:ExitAfterRun=true   # акты ЕС из Cellar/EUR-Lex (D45)
+dotnet run --project src\GesetzPortal.Importer -- --Import:EurLex=32024L1346,32024R1347,32024R1348,32024R1349,32024R1351,32024R1356,32024R1358 --Embeddings:AllLaws=true --Import:ExitAfterRun=true   # акты ЕС из Cellar/EUR-Lex (D45, список — D45a)
 dotnet run --project src\GesetzPortal.Web                                       # сайт: http://localhost:5161
 git config core.hooksPath .githooks                                             # один раз в новом клоне: проверка документов перед коммитом (D38)
 ```
