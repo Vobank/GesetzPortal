@@ -324,4 +324,6 @@
   <data name="LearnCardsLead" xml:space="preserve"><value>Begriffe aus Gesetzen und Briefen von Behörden – mit Wiederholung in Abständen.</value></data>
   <data name="EurLexSource" xml:space="preserve"><value>Quelle</value></data>
   <data name="EurLexSourceNote" xml:space="preserve"><value>© Europäische Union, https://eur-lex.europa.eu. Rechtsverbindlich ist nur die im Amtsblatt der Europäischen Union veröffentlichte Fassung.</value></data>
+  <data name="SafeCountriesOtherEu" xml:space="preserve"><value>Es gibt auch eine Liste sicherer Herkunftsstaaten nach EU-Recht:</value></data>
+  <data name="SafeCountriesOtherDe" xml:space="preserve"><value>Es gibt auch eine Liste sicherer Herkunftsstaaten nach deutschem Recht:</value></data>
 </root>

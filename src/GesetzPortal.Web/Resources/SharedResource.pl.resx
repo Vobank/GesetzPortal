@@ -326,4 +326,6 @@
   <data name="LearnCardsLead" xml:space="preserve"><value>Terminy z ustaw i pism urzędowych – z powtórkami w odstępach.</value><comment>не проверено</comment></data>
   <data name="EurLexSource" xml:space="preserve"><value>Źródło</value><comment>не проверено</comment></data>
   <data name="EurLexSourceNote" xml:space="preserve"><value>© Unia Europejska, https://eur-lex.europa.eu. Moc prawną ma wyłącznie wersja opublikowana w Dzienniku Urzędowym Unii Europejskiej.</value><comment>не проверено</comment></data>
+  <data name="SafeCountriesOtherEu" xml:space="preserve"><value>Istnieje także lista bezpiecznych krajów pochodzenia według prawa UE:</value><comment>не проверено</comment></data>
+  <data name="SafeCountriesOtherDe" xml:space="preserve"><value>Istnieje także lista bezpiecznych krajów pochodzenia według prawa niemieckiego:</value><comment>не проверено</comment></data>
 </root>

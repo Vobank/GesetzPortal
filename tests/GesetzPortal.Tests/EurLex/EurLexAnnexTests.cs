@@ -59,3 +59,17 @@ public class EurLexAnnexTests
         Assert.Contains(Norm("78").Subsections.SelectMany(s => s.References), r => r.Kind == NormKind.Annex && r.NormNumber == "anhang-i");
     }
 }
+
+/// <summary>Перекрёстные строки между списками безопасных стран (D45d): в обе стороны, нейтрально, строки на всех языках.</summary>
+public class RelatedNormsTests
+{
+    [Fact]
+    public void Safe_country_lists_point_to_each_other()
+    {
+        var eu = GesetzPortal.Infrastructure.Reading.RelatedNorms.For("vo-eu-2024-1348", "anhang-ii");
+        var de = GesetzPortal.Infrastructure.Reading.RelatedNorms.For("asylg", "anlage-ii");
+        Assert.Equal(("asylg", "anlage-ii", "SafeCountriesOtherDe"), (eu!.LawSlug, eu.Segment, eu.TextKey));
+        Assert.Equal(("vo-eu-2024-1348", "anhang-ii", "SafeCountriesOtherEu"), (de!.LawSlug, de.Segment, de.TextKey));
+        Assert.Null(GesetzPortal.Infrastructure.Reading.RelatedNorms.For("asylg", "anlage-i"));
+    }
+}

@@ -326,4 +326,6 @@
   <data name="LearnCardsLead" xml:space="preserve"><value>Termes des lois et des courriers administratifs – avec répétition espacée.</value><comment>не проверено</comment></data>
   <data name="EurLexSource" xml:space="preserve"><value>Source</value><comment>не проверено</comment></data>
   <data name="EurLexSourceNote" xml:space="preserve"><value>© Union européenne, https://eur-lex.europa.eu. Seule la version publiée au Journal officiel de l’Union européenne fait foi.</value><comment>не проверено</comment></data>
+  <data name="SafeCountriesOtherEu" xml:space="preserve"><value>Il existe également une liste de pays d’origine sûrs en vertu du droit de l’Union :</value><comment>не проверено</comment></data>
+  <data name="SafeCountriesOtherDe" xml:space="preserve"><value>Il existe également une liste de pays d’origine sûrs en vertu du droit allemand :</value><comment>не проверено</comment></data>
 </root>

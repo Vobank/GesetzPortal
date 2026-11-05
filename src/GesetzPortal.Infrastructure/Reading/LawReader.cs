@@ -273,6 +273,11 @@ public sealed class LawReader(GesetzPortalDbContext db)
         return new LawOutline(law, Build(top), norms.Count);
     }
 
+    /// <summary>Есть ли в базе действующая норма закона с таким адресом (для перекрёстных строк, <see cref="RelatedNorms"/>).</summary>
+    public async Task<bool> NormExistsAsync(string slug, string segment, CancellationToken ct) =>
+        await db.Laws.AsNoTracking().Where(l => l.Slug == slug)
+            .AnyAsync(l => l.Norms.Any(n => (n.Number == segment || n.SourceId == segment) && n.Versions.Any(v => v.ValidTo == null)), ct);
+
     /// <summary>Норма с абзацами, ссылками и соседями. null — закона или нормы нет.</summary>
     public async Task<NormPage?> GetNormAsync(string slug, string segment, CancellationToken ct)
     {

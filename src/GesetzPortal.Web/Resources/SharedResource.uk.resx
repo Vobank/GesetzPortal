@@ -326,4 +326,6 @@
   <data name="LearnCardsLead" xml:space="preserve"><value>Терміни із законів і листів установ — з повторенням через проміжки.</value><comment>не проверено</comment></data>
   <data name="EurLexSource" xml:space="preserve"><value>Джерело</value><comment>не проверено</comment></data>
   <data name="EurLexSourceNote" xml:space="preserve"><value>© Європейський Союз, https://eur-lex.europa.eu. Юридичну силу має лише текст, опублікований в Офіційному віснику ЄС.</value><comment>не проверено</comment></data>
+  <data name="SafeCountriesOtherEu" xml:space="preserve"><value>Є також перелік безпечних країн походження за правом ЄС:</value><comment>не проверено</comment></data>
+  <data name="SafeCountriesOtherDe" xml:space="preserve"><value>Є також перелік безпечних країн походження за німецьким правом:</value><comment>не проверено</comment></data>
 </root>

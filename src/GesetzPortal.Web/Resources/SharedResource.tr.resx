@@ -326,4 +326,6 @@
   <data name="LearnCardsLead" xml:space="preserve"><value>Kanunlardan ve resmî mektuplardan terimler – aralıklı tekrar ile.</value><comment>не проверено</comment></data>
   <data name="EurLexSource" xml:space="preserve"><value>Kaynak</value><comment>не проверено</comment></data>
   <data name="EurLexSourceNote" xml:space="preserve"><value>© Avrupa Birliği, https://eur-lex.europa.eu. Yalnızca Avrupa Birliği Resmî Gazetesi’nde yayımlanan metin bağlayıcıdır.</value><comment>не проверено</comment></data>
+  <data name="SafeCountriesOtherEu" xml:space="preserve"><value>AB hukukuna göre de bir güvenli menşe ülkeleri listesi vardır:</value><comment>не проверено</comment></data>
+  <data name="SafeCountriesOtherDe" xml:space="preserve"><value>Alman hukukuna göre de bir güvenli menşe ülkeleri listesi vardır:</value><comment>не проверено</comment></data>
 </root>

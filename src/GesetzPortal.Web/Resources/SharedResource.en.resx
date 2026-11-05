@@ -324,4 +324,6 @@
   <data name="LearnCardsLead" xml:space="preserve"><value>Terms from laws and official letters – with spaced repetition.</value></data>
   <data name="EurLexSource" xml:space="preserve"><value>Source</value></data>
   <data name="EurLexSourceNote" xml:space="preserve"><value>© European Union, https://eur-lex.europa.eu. Only the version published in the Official Journal of the European Union is legally binding.</value></data>
+  <data name="SafeCountriesOtherEu" xml:space="preserve"><value>There is also a list of safe countries of origin under EU law:</value></data>
+  <data name="SafeCountriesOtherDe" xml:space="preserve"><value>There is also a list of safe countries of origin under German law:</value></data>
 </root>

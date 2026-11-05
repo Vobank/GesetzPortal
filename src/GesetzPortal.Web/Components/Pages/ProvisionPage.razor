@@ -92,6 +92,12 @@
             </div>
         </article>
 
+        @* Нейтральная строка о связанном списке (D45d): только текст и ссылка, без пояснений *@
+        @if (_related is { } related)
+        {
+            <p class="related-norm">@T[related.TextKey] <a href="@Citation.UrlFor(Lang, related.LawSlug, related.Segment)" lang="de">@related.Label</a></p>
+        }
+
         @if (T["GermanTextNote"].Value is { Length: > 0 } note)
         {
             <p class="note">@note</p>
@@ -154,6 +160,9 @@
 
     private NormPage? _page;
 
+    /// <summary>Связанная норма (D45d) — только если она есть в базе.</summary>
+    private RelatedNorm? _related;
+
     /// <summary>Перевод заголовка нормы (Q22).</summary>
     private IReadOnlyDictionary<string, string> _titles = new Dictionary<string, string>();
 
@@ -162,6 +171,9 @@
         if (!SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
         _page = await Reader.GetNormAsync(Slug, Segment, CancellationToken.None);
         if (_page is null) { Nav.NotFound(); return; }
+        if (RelatedNorms.For(_page.Law.Slug, Segment) is { } related
+            && await Reader.NormExistsAsync(related.LawSlug, related.Segment, CancellationToken.None))
+            _related = related;
         _titles = await Titles.GetAsync(Lang, [_page.Title, .. _page.Breadcrumb.Select(c => c.Title)], CancellationToken.None,
             lawSlug: _page.Law.Slug);
     }

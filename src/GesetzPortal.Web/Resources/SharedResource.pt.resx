@@ -326,4 +326,6 @@
   <data name="LearnCardsLead" xml:space="preserve"><value>Termos de leis e cartas oficiais – com repetição espaçada.</value><comment>не проверено</comment></data>
   <data name="EurLexSource" xml:space="preserve"><value>Fonte</value><comment>не проверено</comment></data>
   <data name="EurLexSourceNote" xml:space="preserve"><value>© União Europeia, https://eur-lex.europa.eu. Só a versão publicada no Jornal Oficial da União Europeia tem valor jurídico.</value><comment>не проверено</comment></data>
+  <data name="SafeCountriesOtherEu" xml:space="preserve"><value>Existe também uma lista de países de origem seguros segundo o direito da UE:</value><comment>не проверено</comment></data>
+  <data name="SafeCountriesOtherDe" xml:space="preserve"><value>Existe também uma lista de países de origem seguros segundo o direito alemão:</value><comment>не проверено</comment></data>
 </root>

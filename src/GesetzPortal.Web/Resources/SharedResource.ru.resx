@@ -324,4 +324,6 @@
   <data name="LearnCardsLead" xml:space="preserve"><value>Термины из законов и писем ведомств — с повторением через промежутки.</value></data>
   <data name="EurLexSource" xml:space="preserve"><value>Источник</value></data>
   <data name="EurLexSourceNote" xml:space="preserve"><value>© Европейский союз, https://eur-lex.europa.eu. Юридическую силу имеет только текст, опубликованный в Официальном журнале ЕС.</value></data>
+  <data name="SafeCountriesOtherEu" xml:space="preserve"><value>Есть также список безопасных стран происхождения по праву ЕС:</value></data>
+  <data name="SafeCountriesOtherDe" xml:space="preserve"><value>Есть также список безопасных стран происхождения по немецкому праву:</value></data>
 </root>
