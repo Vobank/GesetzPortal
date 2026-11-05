@@ -313,4 +313,15 @@
   <data name="LettersActions" xml:space="preserve"><value>Neler yapabilirsiniz</value><comment>не проверено</comment></data>
   <data name="LettersTerms" xml:space="preserve"><value>Mektuptaki kelimeler</value><comment>не проверено</comment></data>
   <data name="LettersNotAdvice" xml:space="preserve"><value>Genel açıklamadır, sizin durumunuz için danışmanlık değildir. Kendi mektubunuzu bir danışma merkezine gösterin.</value><comment>не проверено</comment></data>
+  <data name="CardsTitle" xml:space="preserve"><value>Kartlar: kanunlardan ve mektuplardan kelimeler</value><comment>не проверено</comment></data>
+  <data name="CardsLead" xml:space="preserve"><value>Önde Almanca terim, arkada çeviri ve açıklama var. Bilip bilmediğinizi işaretleyin: zor kelimeler daha sık, bildikleriniz daha seyrek gelir.</value><comment>не проверено</comment></data>
+  <data name="CardsLocal" xml:space="preserve"><value>İlerlemeniz yalnızca bu tarayıcıda kalır. Kayıt gerekmez.</value><comment>не проверено</comment></data>
+  <data name="CardsShow" xml:space="preserve"><value>Cevabı göster</value><comment>не проверено</comment></data>
+  <data name="CardsKnew" xml:space="preserve"><value>Biliyordum</value><comment>не проверено</comment></data>
+  <data name="CardsDidNotKnow" xml:space="preserve"><value>Henüz değil</value><comment>не проверено</comment></data>
+  <data name="CardsStats" xml:space="preserve"><value>Şimdi çalışılacak: {0} · Öğrenilen: {1} / {2}</value><comment>не проверено</comment></data>
+  <data name="CardsDone" xml:space="preserve"><value>Bugünlük bu kadar. Sonraki kartlar önümüzdeki günlerde yeniden gelecek.</value><comment>не проверено</comment></data>
+  <data name="CardsReset" xml:space="preserve"><value>Baştan başla</value><comment>не проверено</comment></data>
+  <data name="CardsInGlossary" xml:space="preserve"><value>Sözlükte</value><comment>не проверено</comment></data>
+  <data name="LearnCardsLead" xml:space="preserve"><value>Kanunlardan ve resmî mektuplardan terimler – aralıklı tekrar ile.</value><comment>не проверено</comment></data>
 </root>

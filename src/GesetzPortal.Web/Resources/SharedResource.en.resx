@@ -311,4 +311,15 @@
   <data name="LettersActions" xml:space="preserve"><value>What you can do</value></data>
   <data name="LettersTerms" xml:space="preserve"><value>Words from the letter</value></data>
   <data name="LettersNotAdvice" xml:space="preserve"><value>General explanation, not advice on your case. Have your own letter checked at an advice centre.</value></data>
+  <data name="CardsTitle" xml:space="preserve"><value>Flashcards: words from laws and letters</value></data>
+  <data name="CardsLead" xml:space="preserve"><value>The German term is on the front, the translation and explanation on the back. Mark whether you knew it: hard words come back more often, known ones less often.</value></data>
+  <data name="CardsLocal" xml:space="preserve"><value>Your progress stays only in this browser. No registration needed.</value></data>
+  <data name="CardsShow" xml:space="preserve"><value>Show answer</value></data>
+  <data name="CardsKnew" xml:space="preserve"><value>I knew it</value></data>
+  <data name="CardsDidNotKnow" xml:space="preserve"><value>Not yet</value></data>
+  <data name="CardsStats" xml:space="preserve"><value>To study now: {0} · Learned: {1} of {2}</value></data>
+  <data name="CardsDone" xml:space="preserve"><value>Done for today. The next cards will come back in the coming days.</value></data>
+  <data name="CardsReset" xml:space="preserve"><value>Start over</value></data>
+  <data name="CardsInGlossary" xml:space="preserve"><value>In the glossary</value></data>
+  <data name="LearnCardsLead" xml:space="preserve"><value>Terms from laws and official letters – with spaced repetition.</value></data>
 </root>

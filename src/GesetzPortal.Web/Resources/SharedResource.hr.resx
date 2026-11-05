@@ -313,4 +313,15 @@
   <data name="LettersActions" xml:space="preserve"><value>Što možete učiniti</value><comment>не проверено</comment></data>
   <data name="LettersTerms" xml:space="preserve"><value>Riječi iz pisma</value><comment>не проверено</comment></data>
   <data name="LettersNotAdvice" xml:space="preserve"><value>Opće objašnjenje, a ne savjet za vaš slučaj. Svoje pismo dajte provjeriti u savjetovalištu.</value><comment>не проверено</comment></data>
+  <data name="CardsTitle" xml:space="preserve"><value>Kartice: riječi iz zakona i pisama</value><comment>не проверено</comment></data>
+  <data name="CardsLead" xml:space="preserve"><value>Sprijeda je njemački pojam, straga prijevod i objašnjenje. Označite jeste li znali: teške riječi dolaze češće, poznate rjeđe.</value><comment>не проверено</comment></data>
+  <data name="CardsLocal" xml:space="preserve"><value>Vaš napredak ostaje samo u ovom pregledniku. Registracija nije potrebna.</value><comment>не проверено</comment></data>
+  <data name="CardsShow" xml:space="preserve"><value>Prikaži odgovor</value><comment>не проверено</comment></data>
+  <data name="CardsKnew" xml:space="preserve"><value>Znao/znala sam</value><comment>не проверено</comment></data>
+  <data name="CardsDidNotKnow" xml:space="preserve"><value>Još ne</value><comment>не проверено</comment></data>
+  <data name="CardsStats" xml:space="preserve"><value>Sada za učenje: {0} · Naučeno: {1} od {2}</value><comment>не проверено</comment></data>
+  <data name="CardsDone" xml:space="preserve"><value>Za danas je gotovo. Sljedeće kartice vratit će se idućih dana.</value><comment>не проверено</comment></data>
+  <data name="CardsReset" xml:space="preserve"><value>Počni ispočetka</value><comment>не проверено</comment></data>
+  <data name="CardsInGlossary" xml:space="preserve"><value>U pojmovniku</value><comment>не проверено</comment></data>
+  <data name="LearnCardsLead" xml:space="preserve"><value>Pojmovi iz zakona i službenih pisama – s ponavljanjem u razmacima.</value><comment>не проверено</comment></data>
 </root>

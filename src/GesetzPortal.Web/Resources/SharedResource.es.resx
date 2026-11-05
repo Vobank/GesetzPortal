@@ -313,4 +313,15 @@
   <data name="LettersActions" xml:space="preserve"><value>Qué puede hacer</value><comment>не проверено</comment></data>
   <data name="LettersTerms" xml:space="preserve"><value>Palabras de la carta</value><comment>не проверено</comment></data>
   <data name="LettersNotAdvice" xml:space="preserve"><value>Explicación general, no asesoramiento sobre su caso. Haga revisar su carta en un servicio de asesoramiento.</value><comment>не проверено</comment></data>
+  <data name="CardsTitle" xml:space="preserve"><value>Tarjetas: palabras de leyes y cartas</value><comment>не проверено</comment></data>
+  <data name="CardsLead" xml:space="preserve"><value>Delante, el término alemán; detrás, la traducción y la explicación. Indique si lo sabía: las palabras difíciles aparecen más a menudo y las conocidas, menos.</value><comment>не проверено</comment></data>
+  <data name="CardsLocal" xml:space="preserve"><value>Su progreso se guarda solo en este navegador. No hace falta registrarse.</value><comment>не проверено</comment></data>
+  <data name="CardsShow" xml:space="preserve"><value>Mostrar respuesta</value><comment>не проверено</comment></data>
+  <data name="CardsKnew" xml:space="preserve"><value>Lo sabía</value><comment>не проверено</comment></data>
+  <data name="CardsDidNotKnow" xml:space="preserve"><value>Todavía no</value><comment>не проверено</comment></data>
+  <data name="CardsStats" xml:space="preserve"><value>Para estudiar ahora: {0} · Aprendidas: {1} de {2}</value><comment>не проверено</comment></data>
+  <data name="CardsDone" xml:space="preserve"><value>Terminado por hoy. Las próximas tarjetas volverán en los próximos días.</value><comment>не проверено</comment></data>
+  <data name="CardsReset" xml:space="preserve"><value>Empezar de nuevo</value><comment>не проверено</comment></data>
+  <data name="CardsInGlossary" xml:space="preserve"><value>En el glosario</value><comment>не проверено</comment></data>
+  <data name="LearnCardsLead" xml:space="preserve"><value>Términos de leyes y cartas oficiales, con repetición espaciada.</value><comment>не проверено</comment></data>
 </root>

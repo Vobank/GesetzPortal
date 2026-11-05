@@ -1800,6 +1800,29 @@ html.gp-where .to-top { display: inline-flex; }
     color: var(--ink);
     font-size: 0.9375rem;
 }
+/* Карточки терминов (пункт 7): без JavaScript — список раскрывающихся карточек; с JavaScript — одна карточка за раз */
+.cards { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+.term-card details { border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--field-bg); }
+.term-card summary {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2);
+    min-height: var(--tap); padding: var(--space-3) var(--space-4); cursor: pointer; list-style: none;
+}
+.term-card summary::-webkit-details-marker { display: none; }
+.term-card__term { font-family: var(--font-text); font-size: 1.25rem; font-weight: 600; }
+.term-card__show { font-size: 0.875rem; color: var(--accent); }
+.term-card details[open] .term-card__show { display: none; }
+.term-card__back { padding: 0 var(--space-4) var(--space-4); border-block-start: 1px solid var(--rule); }
+.term-card__back p { margin: var(--space-3) 0 0; line-height: 1.5; }
+.term-card__translation { font-weight: 600; font-size: 1.0625rem; }
+.term-card__definition { color: var(--ink-soft); font-family: var(--font-text); }
+.term-card__links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font-size: 0.9375rem; }
+.term-card__rate { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.term-card__rate[hidden] { display: none; }
+.term-card__rate button { flex: 1 1 10rem; min-height: var(--tap); }
+.cards.is-deck .term-card__term { font-size: 1.5rem; }
+.cards.is-deck .term-card summary { padding-block: var(--space-5); }
+.cards-stats { font-family: var(--font-ui); color: var(--ink-soft); margin: var(--space-3) 0 0; }
+.cards-done { padding: var(--space-3) var(--space-4); background: var(--accent-soft); border-radius: var(--radius); }
 .learn-section { margin-block: var(--space-6); }
 .learn-section h2 { font-size: 1.25rem; margin: 0 0 var(--space-3); }
 .learn-ref { color: var(--ink-soft); white-space: nowrap; }

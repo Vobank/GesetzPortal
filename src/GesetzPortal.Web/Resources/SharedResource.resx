@@ -311,4 +311,15 @@
   <data name="LettersActions" xml:space="preserve"><value>Was Sie tun können</value></data>
   <data name="LettersTerms" xml:space="preserve"><value>Wörter aus dem Brief</value></data>
   <data name="LettersNotAdvice" xml:space="preserve"><value>Allgemeine Erklärung, keine Beratung im Einzelfall. Lassen Sie Ihren eigenen Brief bei einer Beratungsstelle prüfen.</value></data>
+  <data name="CardsTitle" xml:space="preserve"><value>Lernkarten: Wörter aus Gesetzen und Briefen</value></data>
+  <data name="CardsLead" xml:space="preserve"><value>Vorne steht der deutsche Begriff, hinten Übersetzung und Erklärung. Sagen Sie, ob Sie es wussten: schwierige Wörter kommen öfter, bekannte seltener.</value></data>
+  <data name="CardsLocal" xml:space="preserve"><value>Ihr Fortschritt bleibt nur in diesem Browser. Keine Anmeldung nötig.</value></data>
+  <data name="CardsShow" xml:space="preserve"><value>Antwort zeigen</value></data>
+  <data name="CardsKnew" xml:space="preserve"><value>Wusste ich</value></data>
+  <data name="CardsDidNotKnow" xml:space="preserve"><value>Noch nicht</value></data>
+  <data name="CardsStats" xml:space="preserve"><value>Jetzt zu lernen: {0} · Gelernt: {1} von {2}</value></data>
+  <data name="CardsDone" xml:space="preserve"><value>Für heute geschafft. Die nächsten Karten kommen in den nächsten Tagen wieder.</value></data>
+  <data name="CardsReset" xml:space="preserve"><value>Neu beginnen</value></data>
+  <data name="CardsInGlossary" xml:space="preserve"><value>Im Glossar</value></data>
+  <data name="LearnCardsLead" xml:space="preserve"><value>Begriffe aus Gesetzen und Briefen von Behörden – mit Wiederholung in Abständen.</value></data>
 </root>

@@ -313,4 +313,15 @@
   <data name="LettersActions" xml:space="preserve"><value>Ce puteți face</value><comment>не проверено</comment></data>
   <data name="LettersTerms" xml:space="preserve"><value>Cuvinte din scrisoare</value><comment>не проверено</comment></data>
   <data name="LettersNotAdvice" xml:space="preserve"><value>Explicație generală, nu consiliere pentru cazul dumneavoastră. Arătați scrisoarea proprie la un centru de consiliere.</value><comment>не проверено</comment></data>
+  <data name="CardsTitle" xml:space="preserve"><value>Fișe: cuvinte din legi și scrisori</value><comment>не проверено</comment></data>
+  <data name="CardsLead" xml:space="preserve"><value>În față este termenul german, în spate traducerea și explicația. Marcați dacă l-ați știut: cuvintele grele revin mai des, cele cunoscute mai rar.</value><comment>не проверено</comment></data>
+  <data name="CardsLocal" xml:space="preserve"><value>Progresul rămâne doar în acest browser. Fără înregistrare.</value><comment>не проверено</comment></data>
+  <data name="CardsShow" xml:space="preserve"><value>Arată răspunsul</value><comment>не проверено</comment></data>
+  <data name="CardsKnew" xml:space="preserve"><value>Știam</value><comment>не проверено</comment></data>
+  <data name="CardsDidNotKnow" xml:space="preserve"><value>Încă nu</value><comment>не проверено</comment></data>
+  <data name="CardsStats" xml:space="preserve"><value>De învățat acum: {0} · Învățate: {1} din {2}</value><comment>не проверено</comment></data>
+  <data name="CardsDone" xml:space="preserve"><value>Gata pentru azi. Următoarele fișe revin în zilele următoare.</value><comment>не проверено</comment></data>
+  <data name="CardsReset" xml:space="preserve"><value>Începeți din nou</value><comment>не проверено</comment></data>
+  <data name="CardsInGlossary" xml:space="preserve"><value>În glosar</value><comment>не проверено</comment></data>
+  <data name="LearnCardsLead" xml:space="preserve"><value>Termeni din legi și scrisori oficiale – cu repetare la intervale.</value><comment>не проверено</comment></data>
 </root>

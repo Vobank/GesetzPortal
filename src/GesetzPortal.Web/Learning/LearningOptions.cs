@@ -41,4 +41,7 @@ public static class LearnLinks
     public static string Exam(string lang, string? state = null) => $"{Home(lang)}/pruefung" + (state is null ? "" : $"?land={state}");
 
     public static string ExamResult(string lang) => $"{Home(lang)}/pruefung/auswertung";
+
+    /// <summary>Карточки терминов из глоссария (пункт 7, 05.11.2026).</summary>
+    public static string Cards(string lang) => $"/{lang}/lernen/karten";
 }

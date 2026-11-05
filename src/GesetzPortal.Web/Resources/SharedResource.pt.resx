@@ -313,4 +313,15 @@
   <data name="LettersActions" xml:space="preserve"><value>O que pode fazer</value><comment>не проверено</comment></data>
   <data name="LettersTerms" xml:space="preserve"><value>Palavras da carta</value><comment>не проверено</comment></data>
   <data name="LettersNotAdvice" xml:space="preserve"><value>Explicação geral, não aconselhamento sobre o seu caso. Peça a um serviço de aconselhamento que verifique a sua carta.</value><comment>не проверено</comment></data>
+  <data name="CardsTitle" xml:space="preserve"><value>Cartões: palavras de leis e cartas</value><comment>не проверено</comment></data>
+  <data name="CardsLead" xml:space="preserve"><value>À frente está o termo alemão, atrás a tradução e a explicação. Indique se sabia: as palavras difíceis voltam mais vezes, as conhecidas menos.</value><comment>не проверено</comment></data>
+  <data name="CardsLocal" xml:space="preserve"><value>O seu progresso fica apenas neste navegador. Sem registo.</value><comment>не проверено</comment></data>
+  <data name="CardsShow" xml:space="preserve"><value>Mostrar resposta</value><comment>не проверено</comment></data>
+  <data name="CardsKnew" xml:space="preserve"><value>Sabia</value><comment>не проверено</comment></data>
+  <data name="CardsDidNotKnow" xml:space="preserve"><value>Ainda não</value><comment>не проверено</comment></data>
+  <data name="CardsStats" xml:space="preserve"><value>Para estudar agora: {0} · Aprendidas: {1} de {2}</value><comment>не проверено</comment></data>
+  <data name="CardsDone" xml:space="preserve"><value>Terminado por hoje. Os próximos cartões voltam nos próximos dias.</value><comment>не проверено</comment></data>
+  <data name="CardsReset" xml:space="preserve"><value>Recomeçar</value><comment>не проверено</comment></data>
+  <data name="CardsInGlossary" xml:space="preserve"><value>No glossário</value><comment>не проверено</comment></data>
+  <data name="LearnCardsLead" xml:space="preserve"><value>Termos de leis e cartas oficiais – com repetição espaçada.</value><comment>не проверено</comment></data>
 </root>

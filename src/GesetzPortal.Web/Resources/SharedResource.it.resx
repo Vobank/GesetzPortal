@@ -313,4 +313,15 @@
   <data name="LettersActions" xml:space="preserve"><value>Cosa può fare</value><comment>не проверено</comment></data>
   <data name="LettersTerms" xml:space="preserve"><value>Parole della lettera</value><comment>не проверено</comment></data>
   <data name="LettersNotAdvice" xml:space="preserve"><value>Spiegazione generale, non consulenza sul suo caso. Faccia controllare la sua lettera da un servizio di consulenza.</value><comment>не проверено</comment></data>
+  <data name="CardsTitle" xml:space="preserve"><value>Schede: parole di leggi e lettere</value><comment>не проверено</comment></data>
+  <data name="CardsLead" xml:space="preserve"><value>Davanti c’è il termine tedesco, dietro traduzione e spiegazione. Indichi se lo sapeva: le parole difficili tornano più spesso, quelle note più di rado.</value><comment>не проверено</comment></data>
+  <data name="CardsLocal" xml:space="preserve"><value>I suoi progressi restano solo in questo browser. Nessuna registrazione.</value><comment>не проверено</comment></data>
+  <data name="CardsShow" xml:space="preserve"><value>Mostra risposta</value><comment>не проверено</comment></data>
+  <data name="CardsKnew" xml:space="preserve"><value>Lo sapevo</value><comment>не проверено</comment></data>
+  <data name="CardsDidNotKnow" xml:space="preserve"><value>Non ancora</value><comment>не проверено</comment></data>
+  <data name="CardsStats" xml:space="preserve"><value>Da studiare ora: {0} · Imparate: {1} su {2}</value><comment>не проверено</comment></data>
+  <data name="CardsDone" xml:space="preserve"><value>Per oggi è tutto. Le prossime schede torneranno nei prossimi giorni.</value><comment>не проверено</comment></data>
+  <data name="CardsReset" xml:space="preserve"><value>Ricomincia</value><comment>не проверено</comment></data>
+  <data name="CardsInGlossary" xml:space="preserve"><value>Nel glossario</value><comment>не проверено</comment></data>
+  <data name="LearnCardsLead" xml:space="preserve"><value>Termini di leggi e lettere ufficiali – con ripetizione dilazionata.</value><comment>не проверено</comment></data>
 </root>

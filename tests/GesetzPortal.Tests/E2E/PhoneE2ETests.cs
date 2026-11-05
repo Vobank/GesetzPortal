@@ -178,6 +178,33 @@ public class PhoneE2ETests(SiteFixture site)
     }
 
     [E2EFact]
+    public async Task Term_cards_one_at_a_time_and_progress_kept_in_the_browser()
+    {
+        var page = await site.PhoneAsync();
+        await page.GotoAsync(Url("/ru/lernen/karten"));
+        await Assertions.Expect(page.Locator("[data-card]:visible")).ToHaveCountAsync(1);
+        var stats = page.Locator("[data-cards-stats]");
+        await Assertions.Expect(stats).ToBeVisibleAsync();
+        var first = await page.Locator("[data-card]:visible").GetAttributeAsync("data-card");
+        await page.Locator("[data-card]:visible summary").ClickAsync();
+        await page.Locator("[data-card]:visible [data-card-answer='1']").ClickAsync();
+        var second = await page.Locator("[data-card]:visible").GetAttributeAsync("data-card");
+        Assert.NotEqual(first, second);
+        // «Ещё не знаю» — карточка уходит в конец очереди этого же раза
+        await page.Locator("[data-card]:visible summary").ClickAsync();
+        await page.Locator("[data-card]:visible [data-card-answer='0']").ClickAsync();
+        await AssertNoHorizontalScrollAsync(page);
+
+        await page.ReloadAsync();
+        await Assertions.Expect(page.Locator("[data-card]:visible")).ToHaveCountAsync(1);   // learning.js собрал колоду
+        var third = await page.Locator("[data-card]:visible").GetAttributeAsync("data-card");
+        Assert.NotEqual(first, third);   // «Знаю» — снова через день, не сегодня
+        var saved = await page.EvaluateAsync<string>("() => localStorage.getItem('gp-cards-v1')");
+        Assert.Contains(first!, saved);
+        Assert.Contains(second!, saved);
+    }
+
+    [E2EFact]
     public async Task Letter_page_from_the_list_to_a_norm()
     {
         var page = await site.PhoneAsync();

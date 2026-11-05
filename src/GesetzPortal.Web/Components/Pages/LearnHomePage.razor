@@ -60,6 +60,11 @@
         <StateForm Lang="@Lang" />
     </section>
 
+    <section class="learn-section" aria-labelledby="cards">
+        <h2 id="cards"><a href="@LearnLinks.Cards(Lang)">@T["CardsTitle"]</a></h2>
+        <p>@T["LearnCardsLead"]</p>
+    </section>
+
     <p class="learn-progress-note" hidden data-learn-reset-box>
         @T["LearnProgressNote"]
         <button type="button" class="button-secondary" data-learn-reset>@T["LearnProgressReset"]</button>

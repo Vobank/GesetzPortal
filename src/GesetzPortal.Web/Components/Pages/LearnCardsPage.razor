@@ -1,0 +1,85 @@
+@page "/{Lang}/lernen/karten"
+@using GesetzPortal.Web.Learning
+@inject LearningOptions Options
+@inject LawReader Reader
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Карточки терминов из глоссария (задание владельца 05.11.2026, пункт 7): спереди — немецкий термин, сзади — перевод,
+   пояснение, немецкое определение и основная норма. Интервальное повторение по ящикам (learning.js): «Ещё не знаю» —
+   карточка вернётся сегодня же, «Знаю» — через 1, 3, 7, 14 дней. Прогресс — только в этом браузере, без регистрации.
+   Без JavaScript — список раскрывающихся карточек. На запущенном сайте выключено вместе с обучением (Learning:Enabled). *@
+
+<PageTitle>@T["CardsTitle"] – GesetzPortal</PageTitle>
+<HeadContent><meta name="robots" content="noindex, nofollow" /></HeadContent>
+
+<div class="page-reading learn cards-page">
+    <Trail UpHref="@LearnLinks.Home(Lang)" UpLabel="@T["LearnTitle"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["LearnTitle"], LearnLinks.Home(Lang)), new TrailItem(T["CardsTitle"])])" />
+
+    <header class="page-head">
+        <h1>@T["CardsTitle"]</h1>
+        <p class="lede">@T["CardsLead"]</p>
+    </header>
+    <p class="note">@T["CardsLocal"]</p>
+
+    <p class="cards-stats" data-cards-stats data-template="@T["CardsStats"]" aria-live="polite" hidden></p>
+    <p class="cards-done" data-cards-done hidden>@T["CardsDone"]</p>
+
+    <ol class="cards" data-cards>
+        @foreach (var e in _entries)
+        {
+            <li class="term-card" data-card="@e.Slug">
+                <details>
+                    <summary>
+                        <span class="term-card__term" lang="de">@e.Term</span>
+                        <span class="term-card__show">@T["CardsShow"]</span>
+                    </summary>
+                    <div class="term-card__back">
+                        @if (e.Translation is { } translation)
+                        {
+                            <p class="term-card__translation">@translation</p>
+                            @if (e.Explanation is { } explanation)
+                            {
+                                <p>@explanation</p>
+                            }
+                        }
+                        @if (e.Definition is { } definition)
+                        {
+                            <p class="term-card__definition" lang="de">@definition</p>
+                        }
+                        <p class="term-card__links">
+                            @if (e.NormLawSlug is { } law && e.NormSegment is { } segment)
+                            {
+                                <span>@T["GlossaryMainNorm"] <a href="@Citation.UrlFor(Lang, law, segment)" lang="de">@e.NormCitation</a></span>
+                            }
+                            <a href="@($"/{Lang}/glossar#{e.Slug}")">@T["CardsInGlossary"]</a>
+                        </p>
+                        <p class="term-card__rate" data-card-rate hidden>
+                            <button type="button" class="button-secondary" data-card-answer="0">@T["CardsDidNotKnow"]</button>
+                            <button type="button" class="button" data-card-answer="1">@T["CardsKnew"]</button>
+                        </p>
+                    </div>
+                </details>
+            </li>
+        }
+    </ol>
+
+    <p class="learn-progress-note" hidden data-cards-reset-box>
+        <button type="button" class="button-secondary" data-cards-reset>@T["CardsReset"]</button>
+    </p>
+    <p class="ai-notice">@T["GlossaryAiNote"]</p>
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+
+    private IReadOnlyList<GlossaryEntry> _entries = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        // Карточка нужна, если есть что показать сзади: перевод на язык страницы или немецкое определение
+        _entries = [.. (await Reader.GetGlossaryAsync(Lang, CancellationToken.None)).Where(e => e.Translation is not null || e.Definition is not null)];
+    }
+}
