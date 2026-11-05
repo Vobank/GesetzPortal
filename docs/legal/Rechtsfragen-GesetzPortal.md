@@ -265,6 +265,14 @@ Zum Vergleich der Kosten: Das Umschreiben einer Suchfrage mit Haiku braucht eini
 - B11. Widerrufsrecht bei digitalen Leistungen (Pakete), Preisangaben (PAngV), Gestaltung des Bestellknopfs (§ 312j BGB).
 - B12. **Ehrliche Absage:** Soll eine Auskunft vom Paket abgezogen werden, wenn die Website ehrlich sagt „keine Grundlage
   in den Gesetzen“ oder „Antwort nicht zuverlässig“ (erfundene Vorschrift)? Was ist zulässig und fair?
+- B13. **§ 6 RDG – kostenlose Auskünfte neben kostenpflichtigen Paketen** (Ergänzung 05.11.2026): Nach § 6 Abs. 1 RDG
+  sind nur Rechtsdienstleistungen erlaubt, „die nicht im Zusammenhang mit einer entgeltlichen Tätigkeit stehen“. Wenn
+  es kostenpflichtige Pakete gibt: Sind dann auch einzelne **kostenlose** Auskünfte (z. B. „drei Fragen gratis“ oder
+  eine kostenlose Auskunftsstufe vor dem Start der Pakete) „im Zusammenhang mit einer entgeltlichen Tätigkeit“ – also
+  nicht nach § 6 RDG erlaubt? Und falls § 6 RDG überhaupt greift: Wie wäre die Anforderung des § 6 Abs. 2 RDG (Person
+  mit Befähigung zum Richteramt oder Anleitung durch sie) bei automatisch erzeugten Auskünften zu erfüllen? Hinweis:
+  Die Zulässigkeit hängt zuerst an B1 (ist die Auskunft überhaupt eine Rechtsdienstleistung nach § 2 Abs. 1 RDG?).
+  Betreiberentscheidung bisher (D29): die Auskunft bleibt ausgeschaltet, bis Ihre Antwort vorliegt.
 
 ### Stufe C – Lernbereich: Vorbereitung auf den Test „Leben in Deutschland“ / Einbürgerungstest (geplant, noch nicht gebaut)
 
@@ -283,8 +291,9 @@ Lernfortschritt bleibt im Browser.
 - Unterschiede: 134 Fragen, davon **2 mit anderer richtiger Antwort** (Nr. 72: „Olaf Scholz“ in der Anlage, „Friedrich
   Merz“ im BAMF-PDF; Nr. 73: „CDU/CSU und SPD“ bzw. „CDU/CSU und AfD“); sonst Paarformen, Rechtschreibung, Bildnachweise.
 - Richtige Antworten sind weder in der Anlage noch im PDF markiert; nur der Online-Test des BAMF (oet.bamf.de) zeigt sie.
-- **Entscheidung des Betreibers:** Richtige Antworten nach dem aktuellen BAMF-Katalog (nach dem tatsächlich geprüft
-  wird), nicht nach der veralteten Anlage.
+- **Entscheidung des Betreibers (04.11.2026):** Richtige Antworten nach dem aktuellen BAMF-Katalog (nach dem tatsächlich
+  geprüft wird), nicht nach der veralteten Anlage. **Geändert am 05.11.2026:** Text der Fragen nach der Anlage, aus dem
+  BAMF-PDF nur geänderte Tatsachen (Nr. 72, 73) – siehe C7.
 
 **Fragen:**
 - C1. Dürfen Fragen und Antworten aus dem **BAMF-PDF** wörtlich auf der Website wiedergegeben werden – als anderes
@@ -304,7 +313,68 @@ Lernfortschritt bleibt im Browser.
 - C5. Haftung, falls eine von uns ermittelte „richtige Antwort“ oder Erläuterung falsch ist – reichen ein Hinweis und
   die Nutzungsbedingungen aus A8?
 - C6. Bestätigen Sie bitte, dass allgemeine Erläuterungen zu Testfragen (ohne Bezug auf einen Einzelfall) keine
-  Rechtsdienstleistung nach § 2 RDG sind.
+  Rechtsdienstleistung nach § 2 RDG sind (vgl. § 2 Abs. 3 Nr. 5 RDG: „an die Allgemeinheit gerichtete Darstellung und
+  Erörterung von Rechtsfragen … in den Medien“ – gilt das auch für Themenseiten und den Briefe-Ratgeber?).
+- C7. **Datenbankrecht (§§ 87a–87c UrhG)** (Ergänzung 05.11.2026): Kann der BAMF-Fragenkatalog (PDF und Online-Test
+  oet.bamf.de) als **Datenbank** des BAMF geschützt sein (§ 87a Abs. 1 UrhG: wesentliche Investition in Beschaffung,
+  Überprüfung oder Darstellung) – auch wenn die Fragen selbst als amtliche Werke frei sind? Wäre die Übernahme aller 460
+  Fragen in der BAMF-Fassung eine Vervielfältigung/öffentliche Wiedergabe eines „wesentlichen Teils“ (§ 87b Abs. 1 UrhG)?
+  Gilt § 5 UrhG für Datenbanken einer Behörde entsprechend? **Unser Vorgehen bis zu Ihrer Antwort (Betreiberentscheidung
+  05.11.2026, D43/E12):**
+  - **Variante 1 (eingestellt):** Grundlage ist der Text der **Anlage 1 EinbTestV** (Verordnung, § 5 Abs. 1 UrhG). Aus dem
+    BAMF-PDF übernehmen wir nur die geänderten **Tatsachen** in zwei Fragen (Nr. 72 „Friedrich Merz“, Nr. 73 „CDU/CSU und
+    AfD“), weil sonst die richtige Antwort falsch wäre. Die übrigen rein sprachlichen Abweichungen des PDF (Paarformen,
+    Rechtschreibung) übernehmen wir nicht. Für die monatliche Prüfung auf eine neue PDF-Fassung speichern wir nur
+    **Prüfsummen** (Hashwerte) der BAMF-Fragen, nicht deren Text.
+  - **Variante 2 (vorbereitet, ausgeschaltet):** die BAMF-Fassung aller 128 abweichenden Fragen wie im PDF. Der Text liegt
+    nur im nicht öffentlichen Projektarchiv und wird auf der Website nur bei dieser Einstellung gezeigt.
+  - Bitte sagen Sie, ob Variante 1 unbedenklich ist, ob Variante 2 zulässig wäre und ob schon das Speichern der
+    BAMF-Fassung im nicht öffentlichen Archiv ein Problem ist.
+- C8. **Bildbeschreibungen** (Ergänzung 05.11.2026): Statt der 43 Bilder zeigen wir bisher die **Bildbeschreibungen aus
+  dem BAMF-PDF** (Alternativtexte für Barrierefreiheit, 100 Texte, z. B. Beschreibung eines Wappens) und die Bildnachweise.
+  Fallen diese Beschreibungen unter § 5 UrhG bzw. unter C7? Alternative: eigene kurze Beschreibungen (entscheidet der
+  Betreiber).
+
+### KI-Verordnung: Kennzeichnung (Ergänzung 05.11.2026, für Stufe A und C)
+
+**Was wir tun (D42):** Erläuterungen zu den Testfragen, Themenseiten, Erläuterungen im Glossar und (künftig) der
+Briefe-Ratgeber werden mit Hilfe von KI erstellt. Jede dieser Seiten trägt den Satz „Erstellt mit Hilfe von KI.“
+(in der Sprache der Seite). Für jeden Text halten wir fest, ob und wann der Betreiber ihn geprüft hat; geprüfte Texte
+tragen „Erstellt mit Hilfe von KI, redaktionell geprüft am <Datum>.“ Ändert sich ein geprüfter Text, entfällt der
+Vermerk automatisch. Überschriften-Übersetzungen tragen „automatische Übersetzung“ (A14).
+
+**Rechtsstand nach unserer Recherche (bitte bestätigen):**
+- Verordnung (EU) 2024/1689 (KI-Verordnung), **Art. 50 gilt ab 02.08.2026** (Art. 113).
+  - Art. 50 Abs. 2: Anbieter von KI-Systemen, die synthetische Text-, Bild-, Audio- oder Videoinhalte erzeugen, sorgen
+    dafür, dass die Ausgaben in maschinenlesbarem Format gekennzeichnet und als künstlich erzeugt erkennbar sind.
+  - Art. 50 Abs. 4 UAbs. 2: Betreiber eines KI-Systems, das Text erzeugt oder manipuliert, der veröffentlicht wird, um
+    die Öffentlichkeit über Angelegenheiten von öffentlichem Interesse zu informieren, legen offen, dass der Text künstlich
+    erzeugt oder manipuliert wurde – **außer** der Text wurde einer menschlichen Überprüfung oder redaktionellen Kontrolle
+    unterzogen **und** eine natürliche oder juristische Person trägt die redaktionelle Verantwortung für die
+    Veröffentlichung. Eine Übergangsfrist für Abs. 4 haben wir nicht gefunden.
+- **Verordnung (EU) 2026/1744** vom 8. Juli 2026 („Digital-Omnibus“ zur KI; ändert u. a. die Verordnung (EU) 2024/1689),
+  ABl. L 2026/1744 vom 24.07.2026, in Kraft seit 27.07.2026 – **auf EUR-Lex gefunden und bestätigt**:
+  https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32026R1744 (ELI: http://data.europa.eu/eli/reg/2026/1744/oj).
+  Nach unserer Lesart: Art. 50 Abs. 1–6 unverändert; neuer **Art. 111 Abs. 4**: KI-Systeme, die vor dem 02.08.2026 in
+  Verkehr gebracht wurden, müssen Art. 50 Abs. 2 erst **bis 02.12.2026** erfüllen; Hochrisiko-Pflichten nach Anhang III
+  ab 02.12.2027, nach Anhang I ab 02.08.2028; Art. 4 (KI-Kompetenz) abgeschwächt.
+- Leitlinien der Kommission zu Art. 50 (20.07.2026; förmlicher Status nicht bestätigt) und Verhaltenskodex zur
+  Kennzeichnung KI-erzeugter Inhalte (Endfassung 10.06.2026).
+- Deutschland: Gesetz zur Durchführung der KI-Verordnung (KI-MIG), BGBl. 2026 I Nr. 223 vom 28.07.2026
+  (https://www.recht.bund.de/bgbl/1/2026/223/VO.html); die Zuständigkeit der Bundesnetzagentur als Marktüberwachung haben
+  wir aus dem amtlichen Text nicht bestätigt.
+
+**Fragen:**
+- C9. Sind wir für unsere Texte **Betreiber** im Sinne von Art. 50 Abs. 4 (wir nutzen fremde Modelle: Claude über die
+  Anthropic-API, lokal gemma)? Fallen Themenseiten, Test-Erläuterungen, Glossar und Briefe-Ratgeber unter „Angelegenheiten
+  von öffentlichem Interesse“? Reicht der Satz „Erstellt mit Hilfe von KI“ unter dem Text als Offenlegung (Art. 50 Abs. 5:
+  „klar und eindeutig“, spätestens bei der ersten Interaktion oder Aussetzung)?
+- C10. Reicht die Prüfung durch den Betreiber mit Vermerk „redaktionell geprüft am …“ für die **Ausnahme** in Art. 50
+  Abs. 4 UAbs. 2 – und sollten wir den Vermerk trotzdem behalten? Muss die redaktionelle Verantwortung im Impressum
+  genannt werden (Verbindung zu § 18 Abs. 2 MStV, siehe Impressum-Entwurf)?
+- C11. **Art. 50 Abs. 2:** Trifft uns die Pflicht zur maschinenlesbaren Kennzeichnung (wir sind nicht Anbieter des
+  Modells, aber die Website gibt KI-Text aus – künftig auch die Auskunft, Stufe B)? Wenn ja: Gilt für uns die Frist
+  02.12.2026 (Art. 111 Abs. 4 n. F.) oder 02.08.2026, und genügt z. B. ein Kennzeichen im HTML (Attribut/Metadaten)?
 
 Steuerliche Fragen (Gewerbe, Umsatzsteuer/OSS, Kleinunternehmer) gehen an eine Steuerberaterin / einen Steuerberater:
 `Fragen-Steuerberater.md`.
