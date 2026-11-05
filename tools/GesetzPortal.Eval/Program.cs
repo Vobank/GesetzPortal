@@ -673,6 +673,9 @@ async Task RewriteEvalAsync(string questionFile, IReadOnlyList<string> sources)
             for (var i = 0; i < 3; i++) totals[name][i] += marks[i] ? 1 : 0;
             cells.Add(string.Join(" / ", marks.Select(m => m ? "да" : "нет")));
             if (r.Rewritten is { } rw) queries.AppendLine($"- {q.Id} {name}: {rw}");
+            // GESETZPORTAL_EVAL_HITS=1 — какие нормы найдены (для разбора промахов)
+            if (Environment.GetEnvironmentVariable("GESETZPORTAL_EVAL_HITS") is "1")
+                queries.AppendLine($"- {q.Id} {name} найдено: " + string.Join(", ", found.Take(contextNorms).Select(h => $"{h.LawSlug}/{h.Segment}")));
         }
         table.AppendLine($"| {q.Id} | {q.Question} | {string.Join(", ", q.Expected)} | {string.Join(" | ", cells)} |");
     }
