@@ -50,7 +50,8 @@
 - **Портал.** Европейский портал правосудия описывает эти базы так: решения «anonymisiert», публикуются «grundsätzlich
   ungekürzt», «in allen angebotenen Formaten zur freien Nutzung und Weiterverwendung». Страницу условий самого портала
   программа открыть не смогла — **владельцу открыть её в браузере** и сверить.
-- **Вопросы юристу** (добавить в `docs/legal/Rechtsfragen-GesetzPortal.md` перед началом работ):
+- **Вопросы юристу** (добавлены 06.11.2026 в `docs/legal/Rechtsfragen-GesetzPortal.md`, блок D «на потом — не для
+  этапа A»):
   1. Заголовок (`titelzeile`) и другие тексты документационных отделов — «amtlich verfasst» ли они (§ 5 Abs. 1) или это
      отдельные произведения?
   2. Охраняется ли сама подборка как база данных (§§ 87a ff. UrhG — как вопрос C7 о каталоге BAMF)?
@@ -150,39 +151,38 @@
   (`rii-dok.dtd`) на нескольких решениях, которые вы сами сохраните из браузера, и страницы — но без настоящих
   данных качество связей не проверить. Предлагаю ждать ответа оператора.
 
-### Черновик письма оператору (на немецком; отправляет владелец)
+### Письмо по решениям судов — одно вместо двух (решение владельца 06.11.2026, ночь)
 
-> Betreff: Automatisierter Abruf von rii-toc.xml und XML-Dokumenten — Anfrage
+**Адресат:** Bundesamt für Justiz, Kompetenzzentrum Rechtsinformationssystem des Bundes,
+kompetenzzentrum-ris@bfj.bund.de (адрес — из Impressum gesetze-im-internet.de). **Адрес сверить с Impressum**
+rechtsprechung-im-internet.de — владелец проверяет сам в браузере (сайт программой не открываем).
+
+Владелец объединил оба прежних черновика (оператору портала и по NeuRIS) в одно письмо и убрал слово
+«nichtkommerziell»: позже возможны платные функции, и разрешение для некоммерческого сайта могло бы перестать действовать.
+
+> **Внимание (Claude Code, ночь 06.11.2026):** текст владельца до меня дошёл обрезанным — сообщение обрывается на
+> «Betreff: Anfrage: automatisierter Abruf von G…». Ниже — **мой черновик** по смыслу двух прежних писем, без
+> «nichtkommerziell»; конец темы я дописал сам. **Заменить его текстом владельца дословно** (или взять этот, если подходит).
+> Отправляет владелец; программа никому не пишет.
+
+> Betreff: Anfrage: automatisierter Abruf von Gerichtsentscheidungen (rechtsprechung-im-internet.de / NeuRIS)
 >
 > Sehr geehrte Damen und Herren,
 >
-> ich betreibe das nichtkommerzielle Informationsangebot „GesetzPortal" (Bundesrecht in mehreren Sprachen, derzeit im
-> Aufbau). Ich möchte zu den Vorschriften des Bundesrechts die zugehörigen Entscheidungen der Bundesgerichte verlinken und
-> anzeigen — unverändert, mit Quellenangabe „rechtsprechung-im-internet.de".
+> ich baue das Informationsangebot „GesetzPortal" auf (Bundesrecht in mehreren Sprachen, derzeit nicht öffentlich). Zu
+> den Vorschriften des Bundesrechts möchte ich die zugehörigen Entscheidungen der Bundesgerichte verlinken und anzeigen —
+> unverändert, mit Quellenangabe.
 >
-> Ihre robots.txt untersagt automatisierte Zugriffe („Disallow: /"). Deshalb frage ich: Ist der automatisierte Abruf der
-> Datei rii-toc.xml und der dort verlinkten XML-Dokumente (ZIP) gestattet — einmalig für den Bestand (ca. 85 000 Dokumente,
-> mit Pause zwischen den Anfragen, nachts) und danach wöchentlich nur geänderte Dokumente? Gibt es dafür einen bevorzugten
-> Weg, eine Kennung (User-Agent) oder Bedingungen (Quellenangabe, Häufigkeit)?
+> Die robots.txt von rechtsprechung-im-internet.de und von testphase.rechtsinformationen.bund.de untersagen automatisierte
+> Zugriffe („Disallow: /"). Deshalb frage ich:
 >
-> Mit freundlichen Grüßen
-> [Name, E-Mail]
-
-### Черновик письма по NeuRIS (на немецком; отправляет владелец — DigitalService GmbH des Bundes / BMJ)
-
-> Betreff: Nutzung der API von rechtsinformationen.bund.de (Rechtsprechung) — Anfrage
->
-> Sehr geehrte Damen und Herren,
->
-> ich betreibe das nichtkommerzielle Informationsangebot „GesetzPortal" (Bundesrecht in mehreren Sprachen, derzeit im
-> Aufbau). Ich möchte zu den Vorschriften des Bundesrechts die zugehörigen Entscheidungen der Bundesgerichte verlinken und
-> anzeigen — unverändert, mit Quellenangabe.
->
-> Die robots.txt von testphase.rechtsinformationen.bund.de untersagt automatisierte Zugriffe („Disallow: /"). Deshalb frage
-> ich: Darf ich die API (/v1/rechtsprechung, Dokumente als XML) für diesen Zweck nutzen — einmalig für den Bestand (ca.
-> 85 000 Entscheidungen, mit Pause zwischen den Anfragen) und danach wöchentlich nur neue oder geänderte Entscheidungen?
-> Gibt es Nutzungsbedingungen, eine Begrenzung der Anfragen, eine Kennung (User-Agent) oder einen Zeitplan für den
-> Regelbetrieb nach der Testphase?
+> 1. Ist der automatisierte Abruf der Datei rii-toc.xml und der dort verlinkten XML-Dokumente (ZIP) gestattet — einmalig
+>    für den Bestand (ca. 85 000 Dokumente, mit Pause zwischen den Anfragen, nachts) und danach wöchentlich nur geänderte
+>    Dokumente?
+> 2. Oder ist dafür künftig die API von rechtsinformationen.bund.de (/v1/rechtsprechung) vorgesehen? Gibt es einen
+>    Zeitplan für den Regelbetrieb nach der Testphase?
+> 3. Gibt es Nutzungsbedingungen, eine Begrenzung der Anfragen, eine Kennung (User-Agent) oder Vorgaben zur
+>    Quellenangabe? Gilt die Erlaubnis auch, wenn das Angebot später kostenpflichtige Funktionen enthält?
 >
 > Mit freundlichen Grüßen
 > [Name, E-Mail]
@@ -192,5 +192,6 @@
 - Скачанные при подготовке плана список и решения — **удалены** из временной папки, не используются (в репозитории и его
   истории их не было — проверено).
 - Путь 1 (письмо оператору rechtsprechung-im-internet.de) и путь 2 (письмо по NeuRIS) — **владелец отправляет сам**.
+  **06.11.2026:** оба письма объединены в одно — адресат BfJ (см. выше).
   Путь 3 (открытые наборы третьих лиц) — пока нет.
 - **Решения судов — на паузе до ответа** оператора или NeuRIS.

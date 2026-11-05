@@ -376,6 +376,27 @@ Vermerk automatisch. Überschriften-Übersetzungen tragen „automatische Übers
   Modells, aber die Website gibt KI-Text aus – künftig auch die Auskunft, Stufe B)? Wenn ja: Gilt für uns die Frist
   02.12.2026 (Art. 111 Abs. 4 n. F.) oder 02.08.2026, und genügt z. B. ein Kennzeichen im HTML (Attribut/Metadaten)?
 
+### Stufe D – später, nicht für Stufe A: Entscheidungen der Bundesgerichte (Ergänzung 06.11.2026)
+
+> **Bitte erst später prüfen** – nicht Teil des ersten Auftrags (Stufe A). Das Vorhaben ruht, bis das Bundesamt für
+> Justiz auf unsere Anfrage zum automatisierten Abruf antwortet (die robots.txt von rechtsprechung-im-internet.de und
+> von NeuRIS untersagen ihn derzeit).
+
+**Vorhaben:** Zu den Vorschriften der 22 Kerngesetze sollen die zugehörigen Entscheidungen der sieben Bundesgerichte
+verlinkt und angezeigt werden – unverändert, mit Quellenangabe, ohne Zusammenfassung oder Bewertung durch KI. Die
+Zuordnung erfolgt über das Feld „Normen" der amtlichen Dokumente. § 5 Abs. 1 UrhG (Wortlaut aus unserer Datenbank):
+„Gesetze, Verordnungen, amtliche Erlasse und Bekanntmachungen sowie Entscheidungen und amtlich verfaßte Leitsätze zu
+Entscheidungen genießen keinen urheberrechtlichen Schutz."
+
+**Fragen:**
+- D1. Sind die Titelzeile und andere Texte der Dokumentationsstellen der Gerichte „amtlich verfasst" im Sinne von § 5
+  Abs. 1 UrhG – oder eigene geschützte Werke?
+- D2. Ist die Sammlung als Datenbank geschützt (§§ 87a ff. UrhG, vgl. Frage C7 zum BAMF-Katalog)?
+- D3. DSGVO: Die Entscheidungen sind von den Gerichten anonymisiert; wir ändern sie nicht. Brauchen wir ein Verfahren,
+  um eine Entscheidung auf Wunsch einer Person zu entfernen oder auszublenden, wenn die Anonymisierung unvollständig ist?
+- D4. RDG: Ist die Anzeige von Entscheidungen neben einer Vorschrift – ohne Bewertung, als allgemeine Information, nicht
+  zum Fall einer bestimmten Person – unbedenklich?
+
 Steuerliche Fragen (Gewerbe, Umsatzsteuer/OSS, Kleinunternehmer) gehen an eine Steuerberaterin / einen Steuerberater:
 `Fragen-Steuerberater.md`.
 
