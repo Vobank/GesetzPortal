@@ -9,12 +9,16 @@ public partial class LetterCatalogTests
 {
     private static readonly LetterCatalogData Catalog = LetterCatalog.Load();
 
+    // E11: первые 5 писем (3 от арендодателя); E13 (05.11.2026): остальные письма плана — всего 37 в 9 группах
     [Fact]
-    public void First_five_letters_including_three_from_the_landlord()
+    public void All_letters_of_the_plan_in_nine_groups()
     {
-        Assert.Equal(["mieterhoehung", "betriebskostenabrechnung", "kuendigung-vermieter", "jobcenter-einladung", "anhoerung"],
-            Catalog.Letters.Select(l => l.Key));
-        Assert.Equal(3, Catalog.Letters.Count(l => l.Sender.De == "Vermieter"));
+        Assert.Equal(37, Catalog.Letters.Count);
+        Assert.Equal(Catalog.Letters.Count, Catalog.Letters.Select(l => l.Key).Distinct().Count());
+        Assert.All(new[] { "mieterhoehung", "betriebskostenabrechnung", "kuendigung-vermieter", "jobcenter-einladung", "anhoerung" },
+            key => Assert.Contains(Catalog.Letters, l => l.Key == key));
+        Assert.Equal(["mieterhoehung", "betriebskostenabrechnung", "kuendigung-vermieter"], Catalog.Letters.Take(3).Select(l => l.Key));
+        Assert.Equal(9, Catalog.Letters.Select(l => l.Group.De).Distinct().Count());
         Assert.StartsWith("ENTWURF", Catalog.Status);
     }
 

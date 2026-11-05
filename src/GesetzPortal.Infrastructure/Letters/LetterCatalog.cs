@@ -24,6 +24,7 @@ public sealed record LetterPart(
 /// </summary>
 public sealed record Letter(
     [property: JsonPropertyName("key")] string Key,
+    [property: JsonPropertyName("group")] LetterText Group,
     [property: JsonPropertyName("sender")] LetterText Sender,
     [property: JsonPropertyName("title")] LetterText Title,
     [property: JsonPropertyName("short")] LetterText Short,

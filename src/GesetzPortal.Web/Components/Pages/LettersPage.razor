@@ -49,9 +49,9 @@
 
     private string ContentLang => Lang == "ru" ? "ru" : "de";
 
-    /// <summary>Письма по отправителям в порядке файла.</summary>
+    /// <summary>Письма по группам отправителей (арендодатель, любое ведомство, Jobcenter …) в порядке файла.</summary>
     private IEnumerable<(int Index, string Sender, List<Letter> Letters)> Groups =>
-        LetterCatalog.Load().Letters.GroupBy(l => l.Sender.For(ContentLang))
+        LetterCatalog.Load().Letters.GroupBy(l => l.Group.For(ContentLang))
             .Select((g, i) => (i, g.Key, g.ToList()));
 
     protected override void OnInitialized()
