@@ -1901,6 +1901,8 @@ a.learn-option:hover { border-color: var(--accent); color: var(--accent); text-d
 .learn-explanation p:first-of-type { font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.55; }
 .learn-explanation__norms { font-size: 0.9375rem; }
 .learn-nav { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-block: var(--space-6) var(--space-4); }
+/* Простая ссылка «Все вопросы темы» — тоже цель нажатия 44 px (проверка 360 px, 05.11.2026) */
+.learn-nav > a:not(.button):not(.button-secondary) { display: inline-flex; align-items: center; min-height: var(--tap); }
 
 /* Пробный экзамен */
 .learn-timer {

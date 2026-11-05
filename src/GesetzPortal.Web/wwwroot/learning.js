@@ -98,7 +98,7 @@
         // Очередь: сначала просроченные повторения, потом новые карточки (по порядку глоссария)
         const due = items.filter(li => { const s = state[li.dataset.card]; return s && s.due <= now; })
             .sort((a, b) => state[a.dataset.card].due - state[b.dataset.card].due);
-        const fresh = items.filter(li => !state[li.dataset.card]);
+        const fresh = items.filter(li => !state[li.dataset.card]).slice(0, 20);   // новых — не больше 20 за раз
         const queue = [...due, ...fresh];
         list.classList.add('is-deck');
 

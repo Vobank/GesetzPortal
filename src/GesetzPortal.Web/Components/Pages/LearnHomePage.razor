@@ -22,11 +22,12 @@
 
     <p class="learn-official">@T["LearnNotOfficial"]</p>
 
-    <section class="learn-section" aria-labelledby="rules">
-        <h2 id="rules" class="visually-hidden">@T["LearnExam"]</h2>
+    @* Правила теста — вводный текст без своего заголовка: секция с тем же именем «Пробный экзамен», что и ниже, давала
+       две одинаковые области для программ чтения с экрана (axe: landmark-unique, 05.11.2026) *@
+    <div class="learn-section">
         <p>@T["LearnRules"] <span class="learn-ref">@T["LearnRulesSource"] <a href="@Citation.UrlFor(Lang, "einbtestv", "1")">§ 1 EinbTestV</a></span></p>
         <p class="note">@T["LearnGerman"] @T["LearnSource", Catalog.Meta.BamfStand] @T["LearnExplanationsStatus", Explained, Catalog.Questions.Count]</p>
-    </section>
+    </div>
 
     <section class="learn-section" aria-labelledby="topics">
         <h2 id="topics">@T["LearnTopics"]</h2>
