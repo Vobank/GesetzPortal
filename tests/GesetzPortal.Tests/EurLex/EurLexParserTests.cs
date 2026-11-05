@@ -34,6 +34,7 @@ public class EurLexParserTests
         Assert.Equal(["1", "2", "3", "36"], norms.Select(n => n.Number));
         Assert.All(norms, n => Assert.Equal(NormKind.Article, n.Kind));
         Assert.Equal("Art. 36", norms[3].Designation);
+        Assert.Equal("VO-EU-2024-1348/art_36", norms[3].SourceId);   // уникален во всей базе (Norms.SourceId)
         Assert.Equal("Entscheidungen über Anträge", norms[3].Title);
         Assert.Equal("Gegenstand", norms[0].Title);
     }
@@ -88,4 +89,20 @@ public class EurLexParserTests
     [InlineData("Entscheidungen über Anträge", "Entscheidungen über Anträge")]
     public void Upper_case_titles_are_normalized(string input, string expected) =>
         Assert.Equal(expected, EurLexParser.NormalizeCase(input));
+}
+
+/// <summary>Источник закона по адресу источника (D45).</summary>
+public class LawSourcesTests
+{
+    [Fact]
+    public void EurLex_source_slug_round_trip()
+    {
+        var slug = LawSources.EurLexSourceSlug("32024R1348");
+        Assert.Equal("eurlex-32024r1348", slug);
+        Assert.True(LawSources.IsEurLex(slug));
+        Assert.Equal("32024R1348", LawSources.Celex(slug));
+        Assert.Equal("https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R1348", LawSources.EurLexUrl(slug));
+        Assert.False(LawSources.IsEurLex("aufenthg_2004"));
+        Assert.Null(LawSources.Celex("aufenthg_2004"));
+    }
 }

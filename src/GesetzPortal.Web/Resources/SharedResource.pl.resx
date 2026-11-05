@@ -324,4 +324,6 @@
   <data name="CardsReset" xml:space="preserve"><value>Zacznij od nowa</value><comment>не проверено</comment></data>
   <data name="CardsInGlossary" xml:space="preserve"><value>W słowniczku</value><comment>не проверено</comment></data>
   <data name="LearnCardsLead" xml:space="preserve"><value>Terminy z ustaw i pism urzędowych – z powtórkami w odstępach.</value><comment>не проверено</comment></data>
+  <data name="EurLexSource" xml:space="preserve"><value>Źródło</value><comment>не проверено</comment></data>
+  <data name="EurLexSourceNote" xml:space="preserve"><value>© Unia Europejska. Moc prawną ma wyłącznie wersja opublikowana w Dzienniku Urzędowym Unii Europejskiej.</value><comment>не проверено</comment></data>
 </root>

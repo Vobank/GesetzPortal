@@ -68,6 +68,12 @@
                     <dt>@T["Status"]</dt>
                     <dd lang="de">@status</dd>
                 }
+                @if (law.EurLexUrl is { } eurLex)
+                {
+                    @* Акт ЕС (D45): источник и условия повторного использования EUR-Lex *@
+                    <dt>@T["EurLexSource"]</dt>
+                    <dd><a href="@eurLex" rel="noopener">EUR-Lex</a> · @T["EurLexSourceNote"]</dd>
+                }
                 @if (law.CheckedAt is { } checkedAt)
                 {
                     <dt>@T["LastChecked"]</dt>

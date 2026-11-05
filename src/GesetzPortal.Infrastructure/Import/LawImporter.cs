@@ -47,7 +47,21 @@ public sealed class LawImporter(
     {
         var xml = await gii.DownloadLawXmlAsync(slug, ct);
         if (xml is null) return new(slug, LawImportStatus.NotFound);
+        return await ImportSourceAsync(slug, xml, reparse, bytes =>
+        {
+            using var stream = new MemoryStream(bytes);
+            return GiiXmlParser.Parse(stream);
+        }, null, ct);
+    }
 
+    /// <summary>
+    /// Импорт из уже скачанного источника — gesetze-im-internet.de или EUR-Lex (D45): тот же порядок редакций, оглавления
+    /// и ссылок. <paramref name="area"/> — отрасль из справочника для актов, которых нет в <see cref="LawCatalog"/>.
+    /// </summary>
+    public async Task<LawImportResult> ImportSourceAsync(string slug, byte[] source, bool reparse, Func<byte[], GiiLaw> parse,
+        LegalArea? area, CancellationToken ct)
+    {
+        var xml = source;
         var sourceHash = Sha256Hex(xml);
         var law = await db.Laws.SingleOrDefaultAsync(l => l.SourceSlug == slug, ct);
         if (law is not null && law.SourceHash == sourceHash && !reparse)
@@ -57,9 +71,7 @@ public sealed class LawImporter(
             return new(slug, LawImportStatus.Unchanged, law.Id);
         }
 
-        GiiLaw parsed;
-        using (var stream = new MemoryStream(xml))
-            parsed = GiiXmlParser.Parse(stream);
+        var parsed = parse(xml);
 
         var now = time.GetUtcNow();
         var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(now, Berlin).DateTime);
@@ -91,6 +103,7 @@ public sealed class LawImporter(
         law.Kind = GuessKind(parsed);
         // Отрасль из справочника — всегда (ручная разметка); остальные — из law-areas.json после импорта (LawAreaSync, Q18)
         var catalogArea = LawCatalog.AreaFor(parsed.OfficialAbbreviation, parsed.Abbreviation);
+        if (area is { } given && catalogArea == LegalArea.Unclassified) catalogArea = given;
         if (catalogArea != LegalArea.Unclassified)
         {
             law.Area = catalogArea;

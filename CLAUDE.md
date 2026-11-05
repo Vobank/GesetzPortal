@@ -90,13 +90,14 @@ docker exec gesetzportal-ollama ollama pull bge-m3      # модель для п
 dotnet build GesetzPortal.slnx
 dotnet test GesetzPortal.slnx
 $env:GESETZPORTAL_SEARCH_EVAL="1"; dotnet test GesetzPortal.slnx --filter Category=SearchQuality   # 30 + 10 вопросов, нужны база и Ollama ($env:GESETZPORTAL_SEARCH_SCOPE="core" — как консультация, только ядро; $env:GESETZPORTAL_IMPORTANCE="0" — без «веса» законов; GESETZPORTAL_MAIN_BLOCK, GESETZPORTAL_SEARCH_LIMIT — вариант S12)
-$env:GESETZPORTAL_E2E="1"; dotnet test GesetzPortal.slnx --filter Category=E2E   # 6 проверок в Chrome на ширине телефона (сайт поднимается в тесте; нужны база и Ollama)
+$env:GESETZPORTAL_E2E="1"; dotnet test GesetzPortal.slnx --filter Category=E2E   # 7 проверок в Chrome на ширине телефона (сайт поднимается в тесте; нужны база и Ollama)
 powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1 -Name <ИмяМиграции>   # создать и применить
 powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1                       # только применить
 dotnet run --project src\GesetzPortal.Importer                                  # импорт ядра (22 закона)
 dotnet run --project src\GesetzPortal.Importer -- --Import:ForceReparse=true    # переразобрать всё
 dotnet run --project src\GesetzPortal.Importer -- --Import:GlossaryOnly=true --Import:ExitAfterRun=true   # только словарь синонимов, глоссарий и отрасли (law-areas.json) в базу
 dotnet run --project src\GesetzPortal.Importer -- --Import:ExportTranslations=data\title-translations.jsonl.gz --Import:ExitAfterRun=true   # резервная копия платных переводов (D41; RestoreTranslations — вернуть недостающие)
+dotnet run --project src\GesetzPortal.Importer -- --Import:EurLex=32024R1347,32024R1348,32024R1351 --Embeddings:AllLaws=true --Import:ExitAfterRun=true   # акты ЕС из Cellar/EUR-Lex (D45)
 dotnet run --project src\GesetzPortal.Web                                       # сайт: http://localhost:5161
 git config core.hooksPath .githooks                                             # один раз в новом клоне: проверка документов перед коммитом (D38)
 ```

@@ -79,6 +79,11 @@ public sealed class ImportWorker(
                 logger.LogInformation("Выгружено переводов заголовков в {File}: {Count}", to, await backup.ExportAsync(to, ct));
             return;
         }
+        if (o.EurLex is { Length: > 0 } celexList)
+        {
+            await ImportEurLexAsync(celexList, o.ForceReparse, ct);
+            return;
+        }
         // Словарь синонимов (Q14) — из файла в базу при каждом прогоне: файл короткий, это секунды.
         // Обычно — после законов: нормы словаря из только что загруженных законов уже есть в базе
         if (o.GlossaryOnly)
@@ -177,6 +182,28 @@ public sealed class ImportWorker(
     /// Темы (пункт 4.4): если у нормы, на которой основан текст темы, появилась новая редакция — тема «нужна проверка»
     /// (страница темы показывает это сама; здесь — запись в журнал для отчёта владельцу).
     /// </summary>
+    /// <summary>Акты ЕС с EUR-Lex (D45): скачать, разобрать, сохранить; затем ссылки на них из немецких законов.</summary>
+    private async Task ImportEurLexAsync(string celexList, bool reparse, CancellationToken ct)
+    {
+        foreach (var celex in celexList.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            using var scope = scopes.CreateScope();
+            var client = scope.ServiceProvider.GetRequiredService<GesetzPortal.Infrastructure.EurLex.EurLexClient>();
+            var xhtml = await client.DownloadXhtmlAsync(celex, ct);
+            if (xhtml is null) { logger.LogWarning("Акт ЕС {Celex} не найден", celex); continue; }
+            var importer = scope.ServiceProvider.GetRequiredService<LawImporter>();
+            var result = await importer.ImportSourceAsync(GesetzPortal.Core.Laws.LawSources.EurLexSourceSlug(celex), xhtml, reparse, bytes =>
+            {
+                using var stream = new MemoryStream(bytes);
+                return GesetzPortal.Infrastructure.EurLex.EurLexParser.Parse(stream);
+            }, null, ct);
+            logger.LogInformation("Акт ЕС {Celex}: {Result}", celex, result);
+        }
+        using (var scope = scopes.CreateScope())
+            await scope.ServiceProvider.GetRequiredService<ReferenceResolver>().ResolveAsync(null, ct);
+        await IndexEmbeddingsAsync(ct);   // поиск по смыслу — локально (Ollama), бесплатно
+    }
+
     private async Task CheckTopicsAsync(CancellationToken ct)
     {
         using var scope = scopes.CreateScope();

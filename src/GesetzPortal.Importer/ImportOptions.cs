@@ -60,6 +60,13 @@ public sealed class ImportOptions
     public string? RestoreTranslations { get; set; }
 
     /// <summary>
+    /// Акты ЕС с EUR-Lex (номера CELEX через запятую), проба импорта D45 — только чтение, источник указывается на сайте:
+    /// dotnet run --project src\GesetzPortal.Importer -- --Import:EurLex=32024R1347,32024R1348,32024R1351 --Import:ExitAfterRun=true
+    /// Адрес закона в базе — «eurlex-32024r1348» (SourceSlug); после импорта — распознавание ссылок из немецких законов.
+    /// </summary>
+    public string? EurLex { get; set; }
+
+    /// <summary>
     /// Только «паспорта» норм на языке перевода для поиска (S14a): из переводов заголовков, векторы — локально (Ollama).
     /// Бесплатно. dotnet run --project src\GesetzPortal.Importer -- --Import:TitleIndexOnly=true --Import:ExitAfterRun=true
     /// </summary>

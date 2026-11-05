@@ -60,6 +60,11 @@
                         <dt>@T["NormStatus"]</dt>
                         <dd lang="de">@string.Join("; ", notes)</dd>
                     }
+                    @if (norm.Law.EurLexUrl is { } eurLex)
+                    {
+                        <dt>@T["EurLexSource"]</dt>
+                        <dd><a href="@eurLex" rel="noopener">EUR-Lex</a> · @T["EurLexSourceNote"]</dd>
+                    }
                     @if (norm.Law.CheckedAt is { } checkedAt)
                     {
                         <dt>@T["LastChecked"]</dt>

@@ -80,6 +80,7 @@ public static class DependencyInjection
     {
         services.TryAddSingleton(TimeProvider.System);
         services.AddSingleton(_ => new GiiClient(GiiClient.CreateHttpClient()));
+        services.AddSingleton(_ => new GesetzPortal.Infrastructure.EurLex.EurLexClient(GesetzPortal.Infrastructure.EurLex.EurLexClient.CreateHttpClient()));
         services.AddScoped<LawImporter>();
         services.AddScoped<ReferenceResolver>();
         services.AddScoped<LawImportance>();

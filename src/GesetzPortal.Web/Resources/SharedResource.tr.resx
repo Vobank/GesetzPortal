@@ -324,4 +324,6 @@
   <data name="CardsReset" xml:space="preserve"><value>Baştan başla</value><comment>не проверено</comment></data>
   <data name="CardsInGlossary" xml:space="preserve"><value>Sözlükte</value><comment>не проверено</comment></data>
   <data name="LearnCardsLead" xml:space="preserve"><value>Kanunlardan ve resmî mektuplardan terimler – aralıklı tekrar ile.</value><comment>не проверено</comment></data>
+  <data name="EurLexSource" xml:space="preserve"><value>Kaynak</value><comment>не проверено</comment></data>
+  <data name="EurLexSourceNote" xml:space="preserve"><value>© Avrupa Birliği. Yalnızca Avrupa Birliği Resmî Gazetesi’nde yayımlanan metin bağlayıcıdır.</value><comment>не проверено</comment></data>
 </root>

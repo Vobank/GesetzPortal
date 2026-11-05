@@ -17,7 +17,13 @@ public sealed record LawHeader(
     string? PublicationReference,
     string? StatusNote,
     /// <summary>Когда импорт последний раз сверял закон с gesetze-im-internet.de.</summary>
-    DateTimeOffset? CheckedAt);
+    DateTimeOffset? CheckedAt,
+    /// <summary>Источник (D45): папка на gesetze-im-internet.de или «eurlex-…» для актов ЕС.</summary>
+    string SourceSlug = "")
+{
+    /// <summary>Адрес акта ЕС на EUR-Lex; null — немецкий закон.</summary>
+    public string? EurLexUrl => LawSources.EurLexUrl(SourceSlug);
+}
 
 /// <summary>Строка оглавления: раздел (Buch, Abschnitt …) с вложенными строками или норма.</summary>
 /// <param name="Segment">Адрес нормы; null — это раздел, а не норма.</param>

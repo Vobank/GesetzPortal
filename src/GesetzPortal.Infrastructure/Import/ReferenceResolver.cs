@@ -198,10 +198,38 @@ public sealed partial class ReferenceResolver(GesetzPortalDbContext db, ILogger<
             }
         }
 
+        resolved += await ResolveEuActsAsync(sourceLawId, byAbbreviation, ct);
+
         if (resolved > 0)
             logger.LogInformation("Распознано ссылок между нормами: {Count}, из диапазонов добавлено: {Members}", resolved, rangeMembers);
         if (external > 0)
             logger.LogInformation("Ссылок помечено внешними («Artikel N» из законов без статей, акты ЕС и договоры по сокращению): {Count}", external);
+        return resolved;
+    }
+
+    /// <summary>
+    /// Ссылки на регламенты ЕС с номером акта («Artikel 36 der Verordnung (EU) 2024/1348», D45): остаются внешними
+    /// (<see cref="CrossReference.IsExternal"/> — не немецкое право; проверка консультации их пропускает), но если акт
+    /// загружен с EUR-Lex, ссылка связывается с его статьёй. Акта или статьи нет — ссылка остаётся без цели.
+    /// </summary>
+    private async Task<int> ResolveEuActsAsync(int? sourceLawId, Dictionary<string, int> byAbbreviation, CancellationToken ct)
+    {
+        var query = db.CrossReferences.Where(r => r.TargetNormId == null && r.IsExternal && r.TargetLawAbbreviation != null);
+        if (sourceLawId is { } id) query = query.Where(r => r.SourceSubsection.NormVersion.Norm.LawId == id);
+        var refs = await query.Select(r => new { r.Id, r.TargetLawAbbreviation, r.TargetNormNumber }).ToListAsync(ct);
+        var resolved = 0;
+        foreach (var group in refs.GroupBy(r => ReferenceExtractor.NormalizeAbbreviation(r.TargetLawAbbreviation!)))
+        {
+            if (!byAbbreviation.TryGetValue(group.Key, out var lawId)) continue;
+            var norms = await LoadNormNumbersAsync(lawId, ct);
+            foreach (var byTarget in group.GroupBy(r => r.TargetNormNumber))
+            {
+                if (!norms.ByNumber.TryGetValue((NormKind.Article, byTarget.Key), out var target)) continue;
+                var ids = byTarget.Select(r => r.Id).ToList();
+                resolved += await db.CrossReferences.Where(c => ids.Contains(c.Id))
+                    .ExecuteUpdateAsync(s => s.SetProperty(c => c.TargetNormId, target.Id), ct);
+            }
+        }
         return resolved;
     }
 

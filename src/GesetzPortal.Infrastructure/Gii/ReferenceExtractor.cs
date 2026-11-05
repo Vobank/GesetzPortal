@@ -172,11 +172,28 @@ public static partial class ReferenceExtractor
 
     private static Tail ResolveTail(Match m)
     {
-        if (m.Groups["external"].Success) return new(null, null, true);
+        if (m.Groups["external"].Success) return new(EuActAbbreviation(m), null, true);
         if (m.Groups["law"].Success) return new(m.Groups["law"].Value, null, false);
         if (m.Groups["book"].Success) return new(null, WhitespaceRegex().Replace(m.Groups["book"].Value, " "), false);
         if (m.Groups["name"].Success) return FromName(m.Groups["name"].Value);
         return default;
+    }
+
+    /// <summary>
+    /// Сокращение регламента ЕС, как у закона, загруженного с EUR-Lex (D45): «VO (EU) 2024/1348», «DVO (EU) 2019/1234»,
+    /// «Delegierte VO (EU) 2019/…», «VO (EG) 883/2004». Директивы и решения — null (их пока не загружаем).
+    /// </summary>
+    private static string? EuActAbbreviation(Match m)
+    {
+        if (!m.Groups["act"].Success) return null;
+        var type = m.Groups["acttype"].Value switch
+        {
+            "Verordnung" when m.Groups["delegated"].Success => "Delegierte VO",
+            "Verordnung" => "VO",
+            "Durchführungsverordnung" => "DVO",
+            _ => null,
+        };
+        return type is null ? null : $"{type} ({m.Groups["org"].Value}) {m.Groups["act"].Value}";
     }
 
     private static Tail FromName(string rawName)
@@ -329,7 +346,9 @@ public static partial class ReferenceExtractor
         @"(?<items>" + Item + "(?:" + H + @"*(?:,|und|oder|bis|sowie|bzw\.)" + H + "*" + Item + ")*)" +
         "(?:" +
             // Регламент, директива, решение ЕС: внешний акт
-            "(?<external>,?" + H + "+(?:der|des)" + H + "+(?:Delegierten" + H + "+)?(?:Durchführungsverordnung|Verordnung|Durchführungsrichtlinie|Richtlinie|Beschlusses|Beschluss|Rahmenbeschlusses)" + H + @"*(?:\((?:EU|EG|EWG|Euratom)\)|\d+/\d+/(?:EU|EG|EWG)|Nr\.))" +
+            // С номером регламента («(EU) 2024/1348», «(EG) Nr. 883/2004») — номер сохраняется (D45): если акт загружен с
+            // EUR-Lex, ReferenceResolver связывает ссылку с его статьёй
+            "(?<external>,?" + H + "+(?:der|des)" + H + "+(?<delegated>Delegierten" + H + "+)?(?<acttype>Durchführungsverordnung|Verordnung|Durchführungsrichtlinie|Richtlinie|Beschlusses|Beschluss|Rahmenbeschlusses)" + H + @"*(?:\((?<org>EU|EG|EWG|Euratom)\)(?:" + H + @"+(?:Nr\." + H + @"*)?(?<act>\d+/\d+)(?![/\d]))?|\d+/\d+/(?:EU|EG|EWG)|Nr\.))" +
             // Книга SGB без слова "Sozialgesetzbuch": "des Dritten Buches"
             "|" + H + "+des" + H + "+(?<book>" + BookOrdinal + H + @"+Buch(?:es|s)?)(?!" + H + @"+Sozialgesetzbuch)(?![\wäöüß])" +
             // Название вида «Gesetz über …»: "des Gesetzes über Ordnungswidrigkeiten", "der Verordnung über die Arbeitszeit …",

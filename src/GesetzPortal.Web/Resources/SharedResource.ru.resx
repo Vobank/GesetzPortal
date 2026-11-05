@@ -322,4 +322,6 @@
   <data name="CardsReset" xml:space="preserve"><value>Начать заново</value></data>
   <data name="CardsInGlossary" xml:space="preserve"><value>В глоссарии</value></data>
   <data name="LearnCardsLead" xml:space="preserve"><value>Термины из законов и писем ведомств — с повторением через промежутки.</value></data>
+  <data name="EurLexSource" xml:space="preserve"><value>Источник</value></data>
+  <data name="EurLexSourceNote" xml:space="preserve"><value>© Европейский союз. Юридическую силу имеет только текст, опубликованный в Официальном журнале ЕС.</value></data>
 </root>

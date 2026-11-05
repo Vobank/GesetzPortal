@@ -39,6 +39,7 @@ public static partial class EurLexParser
         if (docTitles.Count < 2) throw new FormatException("В документе ЕС нет заголовка акта (oj-doc-ti).");
         var number = ActNumberRegex().Match(docTitles[0]) is { Success: true } m ? m.Value : throw new FormatException($"Не найден номер акта: «{docTitles[0]}».");
         var actType = ActTypeName(docTitles[0]);
+        var sourcePrefix = $"{actType.Abbreviation.Replace(' ', '-')}-EU-{number.Replace('/', '-')}";
         var title = string.Join(" ", docTitles.TakeWhile(t => !t.StartsWith("ANHANG", StringComparison.Ordinal)).Take(3).Select(NormalizeCase));
 
         var header = (string cls) => body.Descendants(X + "p").FirstOrDefault(p => HasClass(p, cls)) is { } p ? TextOf(p) : null;
@@ -71,7 +72,8 @@ public static partial class EurLexParser
             var articleTitle = div.Elements(X + "div").FirstOrDefault(e => HasClass(e, "eli-title")) is { } at ? TextOf(at) : null;
             var structureCode = div.Ancestors(X + "div").Select(a => codes.GetValueOrDefault(a)).FirstOrDefault(c => c is not null);
             norms.Add(new GiiNorm(
-                SourceId: id,
+                // Номер источника нормы уникален во всей базе: «art_36» есть в каждом акте ЕС → «VO-EU-2024-1348/art_36»
+                SourceId: $"{sourcePrefix}/{id}",
                 Kind: NormKind.Article,
                 Designation: $"Art. {articleNumber}",
                 Number: articleNumber,

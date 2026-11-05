@@ -324,4 +324,6 @@
   <data name="CardsReset" xml:space="preserve"><value>Recomeçar</value><comment>не проверено</comment></data>
   <data name="CardsInGlossary" xml:space="preserve"><value>No glossário</value><comment>не проверено</comment></data>
   <data name="LearnCardsLead" xml:space="preserve"><value>Termos de leis e cartas oficiais – com repetição espaçada.</value><comment>не проверено</comment></data>
+  <data name="EurLexSource" xml:space="preserve"><value>Fonte</value><comment>не проверено</comment></data>
+  <data name="EurLexSourceNote" xml:space="preserve"><value>© União Europeia. Só a versão publicada no Jornal Oficial da União Europeia tem valor jurídico.</value><comment>не проверено</comment></data>
 </root>

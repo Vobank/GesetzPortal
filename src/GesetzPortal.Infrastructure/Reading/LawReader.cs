@@ -191,7 +191,7 @@ public sealed class LawReader(GesetzPortalDbContext db)
             .Where(l => l.Slug == slug)
             .Select(l => new LawHeader(l.Id, l.Slug, LawNames.DisplayAbbreviation(l.OfficialAbbreviation, l.Abbreviation),
                 LawNames.DisplayTitle(l.Title), l.ShortTitle,
-                l.Area, l.AreaSource, l.EnactedOn, l.PublicationReference, l.StatusNote, l.LastCheckedAt ?? l.LastImportedAt))
+                l.Area, l.AreaSource, l.EnactedOn, l.PublicationReference, l.StatusNote, l.LastCheckedAt ?? l.LastImportedAt, l.SourceSlug))
             .SingleOrDefaultAsync(ct);
 
     /// <summary>

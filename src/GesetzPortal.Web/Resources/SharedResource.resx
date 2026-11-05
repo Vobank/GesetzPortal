@@ -322,4 +322,6 @@
   <data name="CardsReset" xml:space="preserve"><value>Neu beginnen</value></data>
   <data name="CardsInGlossary" xml:space="preserve"><value>Im Glossar</value></data>
   <data name="LearnCardsLead" xml:space="preserve"><value>Begriffe aus Gesetzen und Briefen von Behörden – mit Wiederholung in Abständen.</value></data>
+  <data name="EurLexSource" xml:space="preserve"><value>Quelle</value></data>
+  <data name="EurLexSourceNote" xml:space="preserve"><value>© Europäische Union. Rechtsverbindlich ist nur die im Amtsblatt der Europäischen Union veröffentlichte Fassung.</value></data>
 </root>

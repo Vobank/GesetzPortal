@@ -324,4 +324,6 @@
   <data name="CardsReset" xml:space="preserve"><value>Počni ispočetka</value><comment>не проверено</comment></data>
   <data name="CardsInGlossary" xml:space="preserve"><value>U pojmovniku</value><comment>не проверено</comment></data>
   <data name="LearnCardsLead" xml:space="preserve"><value>Pojmovi iz zakona i službenih pisama – s ponavljanjem u razmacima.</value><comment>не проверено</comment></data>
+  <data name="EurLexSource" xml:space="preserve"><value>Izvor</value><comment>не проверено</comment></data>
+  <data name="EurLexSourceNote" xml:space="preserve"><value>© Europska unija. Pravno je obvezujuća samo verzija objavljena u Službenom listu Europske unije.</value><comment>не проверено</comment></data>
 </root>
