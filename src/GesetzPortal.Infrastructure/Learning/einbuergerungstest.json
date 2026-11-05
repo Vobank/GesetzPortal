@@ -4181,7 +4181,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Die Bundesrepublik Deutschland wurde 1949 gegründet. Am 23. Mai 1949 trat das Grundgesetz in Kraft.",
+    "ru": "Федеративная Республика Германия основана в 1949 году. 23 мая 1949 года вступил в силу Основной закон."
+   }
   },
   {
    "id": "I-170",
@@ -4199,7 +4204,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "ns"
+   "topic": "ns",
+   "norms": [],
+   "explanation": {
+    "de": "Im Nationalsozialismus wurden alle Parteien außer der NSDAP verboten. Menschenwürde, Pressefreiheit und freie Entfaltung der Persönlichkeit gab es nicht. Sie stehen heute im Grundgesetz.",
+    "ru": "При национал-социализме все партии, кроме NSDAP, были запрещены. Человеческого достоинства, свободы печати и свободного развития личности не было. Сегодня они закреплены в Основном законе."
+   }
   },
   {
    "id": "I-171",
@@ -4217,7 +4227,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [],
+   "explanation": {
+    "de": "Soziale Marktwirtschaft heißt: Angebot und Nachfrage bestimmen die Wirtschaft. Der Staat sorgt aber für sozialen Ausgleich, zum Beispiel mit der Sozialversicherung. Eine Planwirtschaft ohne Markt gab es in der DDR.",
+    "ru": "Социальная рыночная экономика: экономику определяют спрос и предложение, а государство обеспечивает социальное выравнивание — например, через социальное страхование. Плановая экономика без рынка была в ГДР."
+   }
   },
   {
    "id": "I-172",
@@ -4235,7 +4250,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Die DDR wurde 1949 in der sowjetischen Besatzungszone gegründet. Die Bundesrepublik entstand aus den drei westlichen Zonen.",
+    "ru": "ГДР была основана в 1949 году в советской оккупационной зоне. ФРГ возникла из трёх западных зон."
+   }
   },
   {
    "id": "I-173",
@@ -4253,7 +4273,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [
+    "gg/23"
+   ],
+   "explanation": {
+    "de": "Die Bundesrepublik gehört zu den Gründern der europäischen Gemeinschaft, aus der die EU wurde. 1957 unterschrieb sie die Römischen Verträge. Der NATO trat sie 1955 bei, den Vereinten Nationen 1973.",
+    "ru": "ФРГ — среди основателей европейского сообщества, из которого вырос ЕС: в 1957 году она подписала Римские договоры. В НАТО она вступила в 1955 году, в ООН — в 1973-м."
+   }
   },
   {
    "id": "I-174",
@@ -4271,7 +4298,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Die DDR wurde am 7. Oktober 1949 gegründet. Sie bestand bis 1990.",
+    "ru": "ГДР была основана 7 октября 1949 года и существовала до 1990 года."
+   }
   },
   {
    "id": "I-175",
@@ -4289,7 +4321,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Nach dem Zweiten Weltkrieg gab es vier Besatzungszonen: eine amerikanische, eine britische, eine französische und eine sowjetische.",
+    "ru": "После Второй мировой войны было четыре оккупационные зоны: американская, британская, французская и советская."
+   }
   },
   {
    "id": "I-176",
@@ -4335,7 +4372,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Berlin wurde nach 1945 in vier Sektoren geteilt, einen für jede Besatzungsmacht.",
+    "ru": "Берлин после 1945 года был разделён на четыре сектора — по одному на каждую оккупационную державу."
+   }
   },
   {
    "id": "I-178",
@@ -4353,7 +4395,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "1948 sperrte die Sowjetunion alle Wege über Land nach West-Berlin. Darum versorgten die Westalliierten die Stadt fast ein Jahr lang mit Flugzeugen. Das war die Berliner Luftbrücke.",
+    "ru": "В 1948 году Советский Союз перекрыл все сухопутные пути в Западный Берлин. Поэтому западные союзники почти год снабжали город самолётами. Это был Берлинский воздушный мост."
+   }
   },
   {
    "id": "I-179",
@@ -4371,7 +4418,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "ns"
+   "topic": "ns",
+   "norms": [],
+   "explanation": {
+    "de": "Der Krieg in Europa endete offiziell mit der bedingungslosen Kapitulation Deutschlands am 8. Mai 1945. Hitlers Tod Ende April 1945 beendete den Krieg noch nicht.",
+    "ru": "Война в Европе официально закончилась безоговорочной капитуляцией Германии 8 мая 1945 года. Смерть Гитлера в конце апреля 1945 года войну ещё не закончила."
+   }
   },
   {
    "id": "I-180",
@@ -4389,7 +4441,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Der erste Bundeskanzler war Konrad Adenauer (1949 bis 1963). Ludwig Erhard war der zweite Bundeskanzler.",
+    "ru": "Первым федеральным канцлером был Конрад Аденауэр (1949–1963). Людвиг Эрхард был вторым."
+   }
   },
   {
    "id": "I-181",
@@ -4435,7 +4492,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "juedisch"
+   "topic": "juedisch",
+   "norms": [],
+   "explanation": {
+    "de": "Das jüdische Gebetshaus heißt Synagoge. Christen beten in einer Kirche, Muslime in einer Moschee.",
+    "ru": "Еврейский молитвенный дом называется синагогой. Христиане молятся в церкви, мусульмане — в мечети."
+   }
   },
   {
    "id": "I-183",
@@ -4453,7 +4515,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "In den 50er Jahren wuchs die Wirtschaft der Bundesrepublik sehr schnell. Viele Menschen bekamen Arbeit und mehr Wohlstand. Das nennt man Wirtschaftswunder.",
+    "ru": "В 1950-е годы экономика ФРГ росла очень быстро: многие получили работу и стали жить лучше. Это называют экономическим чудом."
+   }
   },
   {
    "id": "I-184",
@@ -4471,7 +4538,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "juedisch"
+   "topic": "juedisch",
+   "norms": [],
+   "explanation": {
+    "de": "1947 beschlossen die Vereinten Nationen einen Teilungsplan für Palästina (Resolution 181). Auf dieser Grundlage wurde 1948 der Staat Israel gegründet. Die Bundesrepublik gab es damals noch nicht.",
+    "ru": "В 1947 году ООН приняла план раздела Палестины (резолюция 181). На этой основе в 1948 году было основано государство Израиль. ФРГ тогда ещё не существовало."
+   }
   },
   {
    "id": "I-185",
@@ -4489,7 +4561,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "„Eiserner Vorhang“ nannte man die Grenze zwischen Ost und West im Kalten Krieg. Die Staaten des Warschauer Pakts schlossen sich damit vom Westen ab. Diese Grenze ging auch durch Deutschland.",
+    "ru": "«Железным занавесом» называли границу между Востоком и Западом во время холодной войны. Государства Варшавского договора отгородились ею от Запада. Эта граница проходила и через Германию."
+   }
   },
   {
    "id": "I-186",
@@ -4507,7 +4584,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Am 17. Juni 1953 gab es in der DDR einen Volksaufstand. Sowjetische Panzer schlugen ihn nieder. In der Bundesrepublik war der 17. Juni bis 1990 ein Feiertag.",
+    "ru": "17 июня 1953 года в ГДР было народное восстание. Его подавили советские танки. В ФРГ 17 июня до 1990 года было праздничным днём."
+   }
   },
   {
    "id": "I-187",
@@ -4530,7 +4612,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Die Flagge mit Hammer, Zirkel und Ährenkranz war die Flagge der DDR. Die Flagge der Bundesrepublik ist schwarz-rot-gold ohne Wappen.",
+    "ru": "Флаг с молотом, циркулем и венком из колосьев — флаг ГДР. Флаг ФРГ — чёрно-красно-золотой без герба."
+   }
   },
   {
    "id": "I-188",
@@ -4548,7 +4635,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Die Mauer in Berlin wurde 1961 gebaut, ab dem 13. August.",
+    "ru": "Стену в Берлине начали строить 13 августа 1961 года."
+   }
   },
   {
    "id": "I-189",
@@ -4589,7 +4681,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "DDR ist die Abkürzung für Deutsche Demokratische Republik. Trotz des Namens war die DDR keine Demokratie, sondern eine Diktatur der SED.",
+    "ru": "ГДР — Германская Демократическая Республика. Несмотря на название, ГДР была не демократией, а диктатурой партии СЕПГ."
+   }
   },
   {
    "id": "I-191",
@@ -4607,7 +4704,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Am 9. November 1989 wurde die Mauer in Berlin geöffnet. Menschen aus Ost und West konnten wieder frei reisen.",
+    "ru": "9 ноября 1989 года стену в Берлине открыли. Люди с Востока и Запада снова могли свободно ездить."
+   }
   },
   {
    "id": "I-192",
@@ -4625,7 +4727,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Brandenburg gehörte zur DDR. Die anderen früheren DDR-Länder sind Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt und Thüringen. Bayern, Hessen und das Saarland gehörten zur Bundesrepublik.",
+    "ru": "Бранденбург входил в ГДР. Другие бывшие земли ГДР — Мекленбург — Передняя Померания, Саксония, Саксония-Анхальт и Тюрингия. Бавария, Гессен и Саар были в ФРГ."
+   }
   },
   {
    "id": "I-193",
@@ -4643,7 +4750,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Von 1961 bis 1989 war Berlin durch eine Mauer in Ost und West geteilt. West-Berlin war auch auf dem Landweg erreichbar, zum Beispiel über Transitstraßen.",
+    "ru": "С 1961 по 1989 год Берлин был разделён стеной на Восточный и Западный. В Западный Берлин можно было попасть и по земле — например, по транзитным дорогам."
+   }
   },
   {
    "id": "I-194",
@@ -4661,7 +4773,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Der 3. Oktober ist der Tag der Deutschen Einheit. An diesem Tag im Jahr 1990 wurde Deutschland wiedervereinigt. Er ist ein gesetzlicher Feiertag.",
+    "ru": "3 октября — День германского единства. В этот день в 1990 году Германия воссоединилась. Это государственный праздник."
+   }
   },
   {
    "id": "I-195",
@@ -4679,7 +4796,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Sachsen-Anhalt gehörte zur DDR. Hessen, Nordrhein-Westfalen und das Saarland gehörten zur Bundesrepublik.",
+    "ru": "Саксония-Анхальт входила в ГДР. Гессен, Северный Рейн — Вестфалия и Саар были в ФРГ."
+   }
   },
   {
    "id": "I-196",
@@ -4697,7 +4819,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Im Herbst 1989 demonstrierten viele Menschen in der DDR friedlich. Die Regierung musste nachgeben. Die DDR wurde von einer Diktatur zu einer Demokratie. Das nennt man die Wende.",
+    "ru": "Осенью 1989 года многие люди в ГДР мирно вышли на демонстрации, и власти пришлось уступить. ГДР превратилась из диктатуры в демократию. Это называют «поворотом» (Wende)."
+   }
   },
   {
    "id": "I-197",
@@ -4715,7 +4842,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Thüringen gehörte zur DDR. Hessen, Bayern und Bremen gehörten zur Bundesrepublik.",
+    "ru": "Тюрингия входила в ГДР. Гессен, Бавария и Бремен были в ФРГ."
+   }
   },
   {
    "id": "I-198",
@@ -4733,7 +4865,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Sachsen gehörte zur DDR. Bayern, Niedersachsen und Baden-Württemberg gehörten zur Bundesrepublik.",
+    "ru": "Саксония входила в ГДР. Бавария, Нижняя Саксония и Баден-Вюртемберг были в ФРГ."
+   }
   },
   {
    "id": "I-199",
@@ -4751,7 +4888,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "„Stasi“ ist die Abkürzung für das Ministerium für Staatssicherheit der DDR. Es überwachte und verfolgte Menschen, die gegen die Regierung waren.",
+    "ru": "«Штази» — сокращение от Министерства государственной безопасности ГДР. Оно следило за людьми, несогласными с властью, и преследовало их."
+   }
   },
   {
    "id": "I-200",
@@ -4769,7 +4911,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Mecklenburg-Vorpommern gehörte zur DDR. Hessen, Schleswig-Holstein und das Saarland gehörten zur Bundesrepublik.",
+    "ru": "Мекленбург — Передняя Померания входила в ГДР. Гессен, Шлезвиг-Гольштейн и Саар были в ФРГ."
+   }
   },
   {
    "id": "I-201",
@@ -4787,7 +4934,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Die fünf Länder der früheren DDR sind Mecklenburg-Vorpommern, Brandenburg, Sachsen, Sachsen-Anhalt und Thüringen. In den anderen Listen stehen auch westdeutsche Länder wie Hessen oder Bayern.",
+    "ru": "Пять земель бывшей ГДР — Мекленбург — Передняя Померания, Бранденбург, Саксония, Саксония-Анхальт и Тюрингия. В других списках есть и западногерманские земли — например, Гессен или Бавария."
+   }
   },
   {
    "id": "I-202",
@@ -4805,7 +4957,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Im Kalten Krieg gehörte die DDR zum Warschauer Pakt, also zum Ostblock unter Führung der Sowjetunion. Die Bundesrepublik gehörte zur NATO.",
+    "ru": "Во время холодной войны ГДР входила в Варшавский договор — восточный блок во главе с СССР. ФРГ была в НАТО."
+   }
   },
   {
    "id": "I-203",
@@ -4823,7 +4980,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Die DDR hatte eine Planwirtschaft. Der Staat plante, was produziert wird und was es kostet. In der Bundesrepublik gibt es die soziale Marktwirtschaft.",
+    "ru": "В ГДР была плановая экономика: государство планировало, что производить и сколько это стоит. В ФРГ — социальная рыночная экономика."
+   }
   },
   {
    "id": "I-204",
@@ -4864,7 +5026,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [
+    "gg/23"
+   ],
+   "explanation": {
+    "de": "Mit dem Beitritt 1990 wurden die neuen Bundesländer Teil der Bundesrepublik. Deshalb gehören sie auch zur Europäischen Union. Den Warschauer Pakt gab es ab 1991 nicht mehr.",
+    "ru": "Со вступлением в 1990 году новые земли стали частью ФРГ, а значит, и Европейского союза. Варшавского договора с 1991 года больше не было."
+   }
   },
   {
    "id": "I-206",
@@ -4882,7 +5051,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "ns"
+   "topic": "ns",
+   "norms": [],
+   "explanation": {
+    "de": "Stolpersteine sind kleine Messingtafeln im Gehweg vor Häusern. Sie erinnern an Menschen, die dort lebten und von den Nationalsozialisten verfolgt oder ermordet wurden.",
+    "ru": "«Камни преткновения» — маленькие латунные таблички в тротуаре перед домами. Они напоминают о людях, которые там жили и которых национал-социалисты преследовали или убили."
+   }
   },
   {
    "id": "I-207",
@@ -4900,7 +5074,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Die DDR war Mitglied im Warschauer Pakt, dem Militärbündnis des Ostblocks. Die Bundesrepublik ist Mitglied der NATO.",
+    "ru": "ГДР входила в Варшавский договор — военный союз восточного блока. ФРГ — член НАТО."
+   }
   },
   {
    "id": "I-208",
@@ -4918,7 +5097,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Die Stasi war der Geheimdienst der DDR. Sie überwachte viele Menschen und verfolgte Kritiker. Heute kann man Stasi-Akten im Bundesarchiv einsehen.",
+    "ru": "Штази — спецслужба ГДР. Она следила за многими людьми и преследовала критиков. Сегодня документы Штази можно посмотреть в Федеральном архиве."
+   }
   },
   {
    "id": "I-209",
@@ -4953,7 +5137,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Das Wappen der DDR zeigte einen Hammer und einen Zirkel in einem Ährenkranz. Der schwarze Adler auf Gold ist das Wappen der Bundesrepublik.",
+    "ru": "Герб ГДР — молот и циркуль в венке из колосьев. Чёрный орёл на золотом фоне — герб ФРГ."
+   }
   },
   {
    "id": "I-210",
@@ -4971,7 +5160,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Am 17. Juni 1953 streikten und demonstrierten in der ganzen DDR viele Menschen. Es war ein Volksaufstand. Sowjetische Truppen schlugen ihn nieder.",
+    "ru": "17 июня 1953 года по всей ГДР многие люди бастовали и выходили на демонстрации. Это было народное восстание. Советские войска его подавили."
+   }
   },
   {
    "id": "I-211",
@@ -4989,7 +5183,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Bundeskanzler Willy Brandt schloss Anfang der 70er Jahre Verträge mit Staaten im Osten, zum Beispiel mit Polen und der Sowjetunion. Man nennt sie Ostverträge.",
+    "ru": "Федеральный канцлер Вилли Брандт в начале 1970-х заключил договоры с восточными государствами — например, с Польшей и СССР. Их называют Восточными договорами."
+   }
   },
   {
    "id": "I-212",
@@ -5007,7 +5206,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/20"
+   ],
+   "explanation": {
+    "de": "Der volle Name ist Bundesrepublik Deutschland (Art. 20 GG).",
+    "ru": "Полное название страны — Федеративная Республика Германия (Art. 20 GG)."
+   }
   },
   {
    "id": "I-213",
@@ -5025,7 +5231,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [],
+   "explanation": {
+    "de": "In Deutschland leben etwa 84 Millionen Menschen. So steht es im Fragenkatalog des BAMF (Stand 07.05.2025).",
+    "ru": "В Германии живёт около 84 миллионов человек. Так в каталоге BAMF (Stand 07.05.2025)."
+   }
   },
   {
    "id": "I-214",
@@ -5043,7 +5254,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/22"
+   ],
+   "explanation": {
+    "de": "Die Bundesflagge ist schwarz-rot-gold (Art. 22 GG).",
+    "ru": "Федеральный флаг — чёрно-красно-золотой (Art. 22 GG)."
+   }
   },
   {
    "id": "I-215",
@@ -5061,7 +5279,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Helmut Kohl war Bundeskanzler, als Deutschland 1990 wiedervereinigt wurde. Darum nennt man ihn „Kanzler der Deutschen Einheit“.",
+    "ru": "Гельмут Коль был федеральным канцлером, когда в 1990 году Германия воссоединилась. Поэтому его называют «канцлером германского единства»."
+   }
   },
   {
    "id": "I-216",
@@ -5084,7 +5307,12 @@
    "imageCredit": "© Deutscher Bundestag/Janine Schmitz",
    "answer": 0,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [],
+   "explanation": {
+    "de": "Im Plenarsaal des Bundestages hängt ein großer Bundesadler. Er ist das Zeichen der Bundesrepublik. Reichsadler und Reichskrone sind Symbole aus früheren Zeiten.",
+    "ru": "В зале пленарных заседаний Бундестага висит большой федеральный орёл — символ ФРГ. Имперский орёл и имперская корона — символы прошлых времён."
+   }
   },
   {
    "id": "I-217",
@@ -5102,7 +5330,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Die DDR gab es von 1949 bis 1990. Am 3. Oktober 1990 trat sie der Bundesrepublik bei.",
+    "ru": "ГДР существовала с 1949 по 1990 год. 3 октября 1990 года она вступила в ФРГ."
+   }
   },
   {
    "id": "I-218",
@@ -5120,7 +5353,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "1990 kamen fünf neue Bundesländer dazu: Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt und Thüringen. Berlin wurde ein Land aus Ost- und West-Berlin.",
+    "ru": "В 1990 году добавились пять новых земель: Бранденбург, Мекленбург — Передняя Померания, Саксония, Саксония-Анхальт и Тюрингия. Берлин стал единой землёй из Восточного и Западного."
+   }
   },
   {
    "id": "I-219",
@@ -5138,7 +5376,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Die heutigen Grenzen hat Deutschland seit der Wiedervereinigung 1990. Damals wurden sie auch international festgelegt.",
+    "ru": "Нынешние границы у Германии с объединения 1990 года. Тогда они были закреплены и на международном уровне."
+   }
   },
   {
    "id": "I-220",
@@ -5179,7 +5422,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [],
+   "explanation": {
+    "de": "Im Schengen-Raum gibt es normalerweise keine Passkontrollen an den Grenzen. Deutsche können so in viele Länder Europas reisen. Den Euro gibt es nicht in jedem Land.",
+    "ru": "В Шенгенской зоне на границах обычно нет паспортного контроля, поэтому граждане Германии могут ездить во многие страны Европы. Евро есть не в каждой стране."
+   }
   },
   {
    "id": "I-222",
@@ -5197,7 +5445,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [],
+   "explanation": {
+    "de": "Die Schweiz ist ein Nachbarland von Deutschland. Ungarn, Portugal und Spanien haben keine gemeinsame Grenze mit Deutschland.",
+    "ru": "Швейцария — соседняя с Германией страна. У Венгрии, Португалии и Испании нет общей границы с Германией."
+   }
   },
   {
    "id": "I-223",
@@ -5215,7 +5468,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [],
+   "explanation": {
+    "de": "Polen ist ein Nachbarland von Deutschland, im Osten. Rumänien, Bulgarien und Griechenland grenzen nicht an Deutschland.",
+    "ru": "Польша — соседка Германии на востоке. Румыния, Болгария и Греция с Германией не граничат."
+   }
   },
   {
    "id": "I-224",
@@ -5233,7 +5491,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [],
+   "explanation": {
+    "de": "EU ist die Abkürzung für Europäische Union. Deutschland ist Mitglied.",
+    "ru": "ЕС — Европейский союз. Германия — его член."
+   }
   },
   {
    "id": "I-225",
@@ -5251,7 +5514,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [],
+   "explanation": {
+    "de": "In Österreich spricht man Deutsch. Auch in Teilen der Schweiz, in Liechtenstein und in Luxemburg spricht man Deutsch.",
+    "ru": "В Австрии говорят по-немецки. Также по-немецки говорят в части Швейцарии, в Лихтенштейне и в Люксембурге."
+   }
   },
   {
    "id": "I-226",
@@ -5286,7 +5554,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [],
+   "explanation": {
+    "de": "Die Flagge der EU ist dunkelblau mit einem Kreis aus zwölf goldenen Sternen. Die Flagge mit Streifen und 50 Sternen ist die Flagge der USA.",
+    "ru": "Флаг ЕС — тёмно-синий с кругом из двенадцати золотых звёзд. Флаг с полосами и 50 звёздами — флаг США."
+   }
   },
   {
    "id": "I-227",
@@ -5304,7 +5577,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [],
+   "explanation": {
+    "de": "Dänemark ist der nördliche Nachbar von Deutschland. Finnland, Norwegen und Schweden grenzen nicht an Deutschland.",
+    "ru": "Дания — северная соседка Германии. Финляндия, Норвегия и Швеция с Германией не граничат."
+   }
   },
   {
    "id": "I-228",
@@ -5322,7 +5600,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Den Beitritt der DDR zur Bundesrepublik 1990 nennt man Deutsche Wiedervereinigung.",
+    "ru": "Вступление ГДР в ФРГ в 1990 году называют воссоединением Германии."
+   }
   },
   {
    "id": "I-229",
@@ -5340,7 +5623,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [],
+   "explanation": {
+    "de": "Luxemburg ist ein Nachbarland von Deutschland, im Westen. Spanien, Bulgarien und Norwegen grenzen nicht an Deutschland.",
+    "ru": "Люксембург — соседка Германии на западе. Испания, Болгария и Норвегия с Германией не граничат."
+   }
   },
   {
    "id": "I-230",
@@ -5358,7 +5646,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [],
+   "explanation": {
+    "de": "Das Europäische Parlament wird alle fünf Jahre gewählt. Die letzte Europawahl war im Juni 2024.",
+    "ru": "Европейский парламент избирается каждые пять лет. Последние выборы были в июне 2024 года."
+   }
   },
   {
    "id": "I-231",
@@ -5376,7 +5669,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [
+    "gg/23"
+   ],
+   "explanation": {
+    "de": "Europäische Integration bedeutet, dass sich europäische Staaten zur EU zusammenschließen und eng zusammenarbeiten. Deutschland wirkt dabei mit (Art. 23 GG).",
+    "ru": "Европейская интеграция — объединение европейских государств в ЕС и тесное сотрудничество между ними. Германия в этом участвует (Art. 23 GG)."
+   }
   },
   {
    "id": "I-232",
@@ -5394,7 +5694,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [
+    "euwg/2"
+   ],
+   "explanation": {
+    "de": "Bei der Europawahl wählt man die Abgeordneten des Europäischen Parlaments (§ 2 EuWG). Die Europäische Kommission wird nicht direkt gewählt.",
+    "ru": "На европейских выборах выбирают депутатов Европейского парламента (§ 2 EuWG). Европейскую комиссию напрямую не выбирают."
+   }
   },
   {
    "id": "I-233",
@@ -5412,7 +5719,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [],
+   "explanation": {
+    "de": "Tschechien ist ein Nachbarland von Deutschland, im Südosten. Bulgarien, Griechenland und Portugal grenzen nicht an Deutschland.",
+    "ru": "Чехия — соседка Германии на юго-востоке. Болгария, Греция и Португалия с Германией не граничат."
+   }
   },
   {
    "id": "I-234",
@@ -5430,7 +5742,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [],
+   "explanation": {
+    "de": "Das Europäische Parlament hat seinen Sitz in Straßburg in Frankreich. Es arbeitet auch in Brüssel und Luxemburg.",
+    "ru": "Европейский парламент находится в Страсбурге (Франция). Работает он также в Брюсселе и Люксембурге."
+   }
   },
   {
    "id": "I-235",
@@ -5453,7 +5770,12 @@
    "imageCredit": "© Bundesregierung/Richard Schulze-Vorberg",
    "answer": 2,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [],
+   "explanation": {
+    "de": "Frankreich und Deutschland waren in zwei Weltkriegen Feinde. Mitterrand und Kohl erinnerten gemeinsam an die Toten. Das zeigt ein wichtiges Ziel der EU: Frieden und Sicherheit in Europa.",
+    "ru": "Франция и Германия были врагами в двух мировых войнах. Миттеран и Коль вместе почтили память погибших. Это показывает важную цель ЕС — мир и безопасность в Европе."
+   }
   },
   {
    "id": "I-236",
@@ -5494,7 +5816,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [],
+   "explanation": {
+    "de": "Mit den Römischen Verträgen von 1957 wurde die Europäische Wirtschaftsgemeinschaft (EWG) gegründet. Aus ihr ist später die EU entstanden.",
+    "ru": "Римскими договорами 1957 года было основано Европейское экономическое сообщество (ЕЭС). Позже из него вырос ЕС."
+   }
   },
   {
    "id": "I-238",
@@ -5512,7 +5839,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [],
+   "explanation": {
+    "de": "Das Europäische Parlament arbeitet in Straßburg, Brüssel und Luxemburg.",
+    "ru": "Европейский парламент работает в Страсбурге, Брюсселе и Люксембурге."
+   }
   },
   {
    "id": "I-239",
@@ -5530,7 +5862,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [],
+   "explanation": {
+    "de": "Die Europäische Wirtschaftsgemeinschaft entstand 1957 durch die Römischen Verträge. Sie wurden in Rom unterschrieben.",
+    "ru": "Европейское экономическое сообщество возникло в 1957 году по Римским договорам, подписанным в Риме."
+   }
   },
   {
    "id": "I-240",
@@ -5548,7 +5885,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "europa"
+   "topic": "europa",
+   "norms": [],
+   "explanation": {
+    "de": "Seit dem 1. Januar 2002 bezahlt man in Deutschland mit Euro-Münzen und Euro-Scheinen. Vorher gab es die D-Mark.",
+    "ru": "С 1 января 2002 года в Германии расплачиваются монетами и банкнотами евро. До этого была немецкая марка."
+   }
   },
   {
    "id": "I-241",
@@ -5566,7 +5908,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "beeg/7"
+   ],
+   "explanation": {
+    "de": "Elterngeld bekommt man nicht automatisch. Man muss einen schriftlichen Antrag bei der Elterngeldstelle stellen (§ 7 BEEG).",
+    "ru": "Родительское пособие (Elterngeld) автоматически не платят. Нужно подать письменное заявление в службу родительских пособий (§ 7 BEEG)."
+   }
   },
   {
    "id": "I-242",
@@ -5584,7 +5933,15 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "gg/6",
+    "sgb-viii/24"
+   ],
+   "explanation": {
+    "de": "Die Eltern entscheiden, ob ihr Kind in den Kindergarten geht (Art. 6 GG). Ab einem Jahr hat ein Kind einen Anspruch auf einen Platz (§ 24 SGB VIII). Eine Pflicht gibt es nicht.",
+    "ru": "Ходить ли ребёнку в детский сад, решают родители (Art. 6 GG). С одного года у ребёнка есть право на место (§ 24 SGB VIII), но обязанности ходить нет."
+   }
   },
   {
    "id": "I-243",
@@ -5602,7 +5959,15 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "gg/8",
+    "versammlg/14"
+   ],
+   "explanation": {
+    "de": "Friedliche Demonstrationen sind erlaubt (Art. 8 GG). Eine Demonstration unter freiem Himmel muss man aber vorher bei der Behörde anmelden, normalerweise 48 Stunden vorher (§ 14 VersammlG). Einen Verein braucht man dafür nicht.",
+    "ru": "Мирные демонстрации разрешены (Art. 8 GG). Но демонстрацию под открытым небом нужно заранее заявить в ведомстве, обычно за 48 часов (§ 14 VersammlG). Создавать для этого объединение не нужно."
+   }
   },
   {
    "id": "I-244",
@@ -5620,7 +5985,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Für ein Studium an einer Universität braucht man normalerweise das Abitur. Ein Diplom bekommt man erst am Ende eines Studiums.",
+    "ru": "Для учёбы в университете обычно нужен аттестат Abitur. Диплом получают уже в конце учёбы."
+   }
   },
   {
    "id": "I-245",
@@ -5663,7 +6033,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "bgb/2"
+   ],
+   "explanation": {
+    "de": "Volljährig ist man in Deutschland ab 18 Jahren (§ 2 BGB).",
+    "ru": "Совершеннолетие в Германии наступает в 18 лет (§ 2 BGB)."
+   }
   },
   {
    "id": "I-247",
@@ -5681,7 +6058,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "muschg/3"
+   ],
+   "explanation": {
+    "de": "Der besondere Schutz kurz vor und nach der Geburt heißt Mutterschutz (§ 3 MuSchG). Meistens gilt er sechs Wochen vor und acht Wochen nach der Geburt. Elternzeit kann man danach nehmen, um das Kind zu betreuen.",
+    "ru": "Особая защита незадолго до и после родов называется охраной материнства (Mutterschutz, § 3 MuSchG). Обычно — шесть недель до и восемь недель после родов. Отпуск по уходу за ребёнком (Elternzeit) можно взять потом."
+   }
   },
   {
    "id": "I-248",
@@ -5699,7 +6083,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "gg/6"
+   ],
+   "explanation": {
+    "de": "Die Erziehung der Kinder ist zuerst das Recht und die Pflicht der Eltern (Art. 6 Abs. 2 GG). Der Staat achtet darauf, dass es den Kindern gut geht.",
+    "ru": "Воспитание детей — прежде всего право и обязанность родителей (Art. 6 Abs. 2 GG). Государство следит, чтобы детям было хорошо."
+   }
   },
   {
    "id": "I-249",
@@ -5717,7 +6108,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "gg/6",
+    "bgb/1626"
+   ],
+   "explanation": {
+    "de": "Hauptsächlich verantwortlich für die Erziehung sind die Eltern (Art. 6 Abs. 2 GG, § 1626 BGB). Schulen helfen dabei, ersetzen die Eltern aber nicht.",
+    "ru": "Главную ответственность за воспитание несут родители (Art. 6 Abs. 2 GG, § 1626 BGB). Школы помогают, но не заменяют родителей."
+   }
   },
   {
    "id": "I-250",
@@ -5735,7 +6134,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "agg/1"
+   ],
+   "explanation": {
+    "de": "Gute Ausbildung bringt die besten Chancen auf eine gut bezahlte Arbeit. Religion, Geschlecht oder Parteimitgliedschaft dürfen bei der Stellenvergabe keine Rolle spielen (§ 1 AGG).",
+    "ru": "Лучшие шансы на хорошо оплачиваемую работу даёт хорошее образование. Религия, пол или членство в партии не должны влиять на приём на работу (§ 1 AGG)."
+   }
   },
   {
    "id": "I-251",
@@ -5778,7 +6184,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "bgb/1306"
+   ],
+   "explanation": {
+    "de": "In Deutschland darf man nur mit einer Person zur gleichen Zeit verheiratet sein (§ 1306 BGB). Nach einer Scheidung oder dem Tod des Partners darf man wieder heiraten.",
+    "ru": "В Германии можно состоять в браке только с одним человеком одновременно (§ 1306 BGB). После развода или смерти супруга можно снова вступить в брак."
+   }
   },
   {
    "id": "I-253",
@@ -5796,7 +6209,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "bmg/17"
+   ],
+   "explanation": {
+    "de": "Nach einem Umzug muss man sich innerhalb von zwei Wochen beim Einwohnermeldeamt (Bürgeramt) anmelden (§ 17 BMG). Das Standesamt ist für Ehe, Geburt und Tod zuständig.",
+    "ru": "После переезда нужно в течение двух недель зарегистрироваться в паспортном столе (Einwohnermeldeamt, Bürgeramt) (§ 17 BMG). ЗАГС (Standesamt) занимается браками, рождениями и смертями."
+   }
   },
   {
    "id": "I-254",
@@ -5841,7 +6261,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "sgb-viii/27"
+   ],
+   "explanation": {
+    "de": "Bei Problemen mit der Erziehung hilft das Jugendamt (§ 27 SGB VIII). Es berät Eltern und Kinder. Das Ordnungsamt und das Gesundheitsamt haben andere Aufgaben.",
+    "ru": "При проблемах с воспитанием помогает ведомство по делам молодёжи — Jugendamt (§ 27 SGB VIII). Оно консультирует родителей и детей. У Ordnungsamt и Gesundheitsamt другие задачи."
+   }
   },
   {
    "id": "I-256",
@@ -5859,7 +6286,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "gastg/2"
+   ],
+   "explanation": {
+    "de": "Wer ein Restaurant eröffnet und Alkohol verkauft, braucht meistens eine Gaststättenerlaubnis (§ 2 GastG). Die Erlaubnis gibt die zuständige Behörde der Stadt. Einige Bundesländer haben dafür eigene Gesetze.",
+    "ru": "Кто открывает ресторан и продаёт алкоголь, обычно должен получить разрешение на заведение (Gaststättenerlaubnis, § 2 GastG). Его выдаёт компетентное ведомство города. В некоторых землях для этого свои законы."
+   }
   },
   {
    "id": "I-257",
@@ -5877,7 +6311,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Erwachsene können das Abitur an einem Abendgymnasium nachholen. Dort lernt man meistens am Abend, neben der Arbeit. An einer Hochschule studiert man erst nach dem Abitur.",
+    "ru": "Взрослые могут получить аттестат Abitur в вечерней гимназии. Там учатся обычно вечером, параллельно с работой. В высшей школе учатся уже после Abitur."
+   }
   },
   {
    "id": "I-258",
@@ -5895,7 +6334,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "sgb-viii/42",
+    "bgb/1666"
+   ],
+   "explanation": {
+    "de": "Manchmal ist ein Kind in Gefahr, zum Beispiel weil es geschlagen wird oder hungern muss. Dann kann das Jugendamt das Kind aus der Familie nehmen (§ 42 SGB VIII). Darüber entscheidet dann auch das Familiengericht (§ 1666 BGB). Kindergeld zahlt die Familienkasse.",
+    "ru": "Если ребёнку угрожает опасность — например, его бьют или он голодает, — Jugendamt может забрать его из семьи (§ 42 SGB VIII). Решение затем принимает и семейный суд (§ 1666 BGB). Kindergeld платит семейная касса."
+   }
   },
   {
    "id": "I-259",
@@ -5913,7 +6360,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Das Berufsinformationszentrum (BIZ) der Bundesagentur für Arbeit informiert über Berufe und Ausbildung. Es hilft bei der Suche nach einer Lehrstelle.",
+    "ru": "Центр профессиональной информации (BIZ) Федерального агентства по труду рассказывает о профессиях и обучении. Он помогает искать место ученика (Lehrstelle)."
+   }
   },
   {
    "id": "I-260",
@@ -5931,7 +6383,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "In Deutschland gilt die Schulpflicht. Kinder müssen deshalb am Unterricht teilnehmen. Das nennt man Anwesenheitspflicht. Staatliche Schulen kosten kein Schulgeld.",
+    "ru": "В Германии действует обязательное школьное обучение, поэтому дети обязаны присутствовать на уроках. Государственные школы бесплатны."
+   }
   },
   {
    "id": "I-261",
@@ -5949,7 +6406,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Auch mit 30 Jahren kann man das Abitur nachholen, zum Beispiel an einem Abendgymnasium. Eine Hauptschule ist für Kinder und Jugendliche.",
+    "ru": "И в 30 лет можно получить Abitur — например, в вечерней гимназии. Основная школа (Hauptschule) — для детей и подростков."
+   }
   },
   {
    "id": "I-262",
@@ -5967,7 +6429,15 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/3",
+    "agg/1"
+   ],
+   "explanation": {
+    "de": "Gleichbehandlung heißt: Niemand darf benachteiligt werden, zum Beispiel wegen einer Behinderung (Art. 3 Abs. 3 GG). Auch im Arbeitsleben ist Diskriminierung verboten (§ 1 AGG). Wer benachteiligt wird, kann sich wehren.",
+    "ru": "Равное обращение означает: никого нельзя ставить в худшее положение, например из-за инвалидности (Art. 3 Abs. 3 GG). Дискриминация запрещена и в трудовой жизни (§ 1 AGG). Кого дискриминируют, тот может защищаться."
+   }
   },
   {
    "id": "I-263",
@@ -5985,7 +6455,16 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "recht"
+   "topic": "recht",
+   "norms": [
+    "stgb/19",
+    "jgg/1",
+    "jgg/3"
+   ],
+   "explanation": {
+    "de": "Ab 14 Jahren können Jugendliche für Straftaten bestraft werden (§ 19 StGB). Für sie gilt aber das Jugendstrafrecht (§ 1 JGG). Es setzt vor allem auf Erziehung. Jugendliche werden also nicht wie Erwachsene behandelt.",
+    "ru": "С 14 лет подростков можно наказать за преступления (§ 19 StGB). Но для них действует ювенальное уголовное право (§ 1 JGG), которое делает упор на воспитании. Поэтому с подростками обращаются не так, как со взрослыми."
+   }
   },
   {
    "id": "I-264",
@@ -6003,7 +6482,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Am Rosenmontag, im Karneval oder Fasching, tragen viele Menschen bunte Kostüme und Masken. Besonders bekannt sind die Umzüge im Rheinland, zum Beispiel in Köln.",
+    "ru": "В Розовый понедельник (Rosenmontag), во время карнавала, многие люди надевают яркие костюмы и маски. Особенно известны шествия в Рейнской области, например в Кёльне."
+   }
   },
   {
    "id": "I-265",
@@ -6021,7 +6505,15 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "bgb/1310",
+    "pstg/12"
+   ],
+   "explanation": {
+    "de": "Wer heiraten möchte, meldet die Eheschließung beim Standesamt an (§ 12 PStG). Die Ehe wird vor dem Standesbeamten geschlossen (§ 1310 BGB).",
+    "ru": "Кто хочет пожениться, подаёт заявление о заключении брака в ЗАГС — Standesamt (§ 12 PStG). Брак заключается перед сотрудником ЗАГСа (§ 1310 BGB)."
+   }
   },
   {
    "id": "I-266",
@@ -6039,7 +6531,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Die Nachtruhe beginnt in Deutschland meistens um 22 Uhr und dauert bis 6 Uhr. Dann soll man leise sein. Die genauen Regeln stehen in Landesgesetzen und in der Hausordnung.",
+    "ru": "Ночной покой в Германии обычно начинается в 22 часа и длится до 6 утра. В это время нужно соблюдать тишину. Точные правила — в законах земель и в правилах дома (Hausordnung)."
+   }
   },
   {
    "id": "I-267",
@@ -6057,7 +6554,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "bgb/2"
+   ],
+   "explanation": {
+    "de": "Mit 18 Jahren ist man volljährig (§ 2 BGB). Eine 22-jährige Frau entscheidet selbst, mit wem sie lebt. Die Eltern müssen das respektieren.",
+    "ru": "С 18 лет человек совершеннолетний (§ 2 BGB). 22-летняя женщина сама решает, с кем ей жить, и родители должны это уважать."
+   }
   },
   {
    "id": "I-268",
@@ -6075,7 +6579,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Die theoretische Führerscheinprüfung kann man in Deutschland in vielen Sprachen machen. Es gibt mehr als zehn Sprachen zur Auswahl. Wie lange man in Deutschland lebt, spielt dafür keine Rolle.",
+    "ru": "Теоретический экзамен на водительские права в Германии можно сдать на многих языках — их больше десяти. Сколько лет вы живёте в Германии, значения не имеет."
+   }
   },
   {
    "id": "I-269",
@@ -6093,7 +6602,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "sgb-viii/24"
+   ],
+   "explanation": {
+    "de": "Kinder ab drei Jahren haben bis zur Einschulung einen Anspruch auf einen Platz im Kindergarten (§ 24 Abs. 3 SGB VIII).",
+    "ru": "Дети с трёх лет и до школы имеют право на место в детском саду (§ 24 Abs. 3 SGB VIII)."
+   }
   },
   {
    "id": "I-270",
@@ -6111,7 +6627,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Die Volkshochschule ist eine Einrichtung zur Weiterbildung für Erwachsene. Dort gibt es zum Beispiel Sprachkurse, Computerkurse und Integrationskurse. Alle Altersgruppen können teilnehmen.",
+    "ru": "Народный университет (Volkshochschule) — учреждение для дальнейшего образования взрослых. Там есть, например, языковые и компьютерные курсы, интеграционные курсы. Участвовать могут люди любого возраста."
+   }
   },
   {
    "id": "I-271",
@@ -6129,7 +6650,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Zu Weihnachten schmücken viele Familien einen Tannenbaum. Eier versteckt man zu Ostern, Masken trägt man im Karneval.",
+    "ru": "На Рождество многие семьи наряжают ёлку. Яйца прячут на Пасху, маски носят на карнавал."
+   }
   },
   {
    "id": "I-272",
@@ -6147,7 +6673,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "bgb/1306"
+   ],
+   "explanation": {
+    "de": "Man darf nicht mit zwei Personen gleichzeitig verheiratet sein (§ 1306 BGB). Erlaubt sind dagegen zum Beispiel: neue Partner nach einer Scheidung, zwei Frauen als Paar und Alleinerziehende mit Kindern.",
+    "ru": "Нельзя состоять в браке с двумя людьми одновременно (§ 1306 BGB). А, например, новые партнёры после развода, пара из двух женщин и родитель-одиночка с детьми — это допустимо."
+   }
   },
   {
    "id": "I-273",
@@ -6165,7 +6698,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "sgb-viii/27"
+   ],
+   "explanation": {
+    "de": "Bei Erziehungsproblemen ist das Jugendamt die richtige Stelle (§ 27 SGB VIII). Dort bekommen Eltern Beratung und Hilfe.",
+    "ru": "При проблемах с воспитанием обращаются в Jugendamt (§ 27 SGB VIII). Там родители получают консультацию и помощь."
+   }
   },
   {
    "id": "I-274",
@@ -6183,7 +6723,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/10",
+    "stgb/202"
+   ],
+   "explanation": {
+    "de": "Das Briefgeheimnis schützt Briefe vor fremden Augen (Art. 10 GG). Wer absichtlich einen fremden Brief öffnet, kann sich strafbar machen (§ 202 StGB).",
+    "ru": "Тайна переписки защищает письма от посторонних (Art. 10 GG). Кто намеренно открывает чужое письмо, может быть наказан (§ 202 StGB)."
+   }
   },
   {
    "id": "I-275",
@@ -6201,7 +6749,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "famfg/114"
+   ],
+   "explanation": {
+    "de": "Den Antrag auf Scheidung muss ein Rechtsanwalt beim Familiengericht stellen (§ 114 FamFG). Die Zustimmung der Eltern oder der Kinder braucht man nicht.",
+    "ru": "Заявление о разводе в семейный суд должен подать адвокат (§ 114 FamFG). Согласие родителей или детей не нужно."
+   }
   },
   {
    "id": "I-276",
@@ -6219,7 +6774,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "recht"
+   "topic": "recht",
+   "norms": [],
+   "explanation": {
+    "de": "Wer in einer Behörde schlecht behandelt wird, kann sich bei der Leitung der Behörde beschweren. Das nennt man Dienstaufsichtsbeschwerde. Drohen ist dagegen verboten.",
+    "ru": "Если в ведомстве с вами плохо обращаются, можно пожаловаться руководству ведомства. Это называется жалобой в порядке служебного надзора (Dienstaufsichtsbeschwerde). Угрожать нельзя."
+   }
   },
   {
    "id": "I-277",
@@ -6237,7 +6797,15 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "agg/1",
+    "agg/7"
+   ],
+   "explanation": {
+    "de": "Eine Frau darf eine Stelle nicht nur deshalb nicht bekommen, weil sie Mutter ist. Das wäre eine Benachteiligung wegen des Geschlechts (§ 1, § 7 AGG). Fehlende Erfahrung oder Englischkenntnisse können dagegen sachliche Gründe sein.",
+    "ru": "Женщине нельзя отказать в работе только потому, что она мать: это дискриминация по признаку пола (§ 1, § 7 AGG). А нехватка опыта или английского может быть объективной причиной."
+   }
   },
   {
    "id": "I-278",
@@ -6255,7 +6823,15 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "agg/1",
+    "agg/7"
+   ],
+   "explanation": {
+    "de": "Einen Bewerber nur wegen seiner Behinderung abzulehnen ist Diskriminierung (§ 1, § 7 AGG). Ein Rollstuhl spielt für die Arbeit als Buchhalter keine Rolle.",
+    "ru": "Отказать кандидату только из-за инвалидности — дискриминация (§ 1, § 7 AGG). Для работы бухгалтером инвалидная коляска не важна."
+   }
   },
   {
    "id": "I-279",
@@ -6273,7 +6849,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Die Hausordnung enthält Regeln für alle Bewohner eines Hauses. Zum Beispiel: Ruhezeiten, Treppenhaus putzen, Müll trennen.",
+    "ru": "В правилах дома (Hausordnung) — правила для всех жильцов. Например: часы тишины, уборка лестницы, сортировка мусора."
+   }
   },
   {
    "id": "I-280",
@@ -6317,7 +6898,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/3",
+    "agg/1"
+   ],
+   "explanation": {
+    "de": "Niemand darf wegen seiner Hautfarbe oder Herkunft benachteiligt werden (Art. 3 Abs. 3 GG, § 1 AGG). Hier wird also das Recht auf Gleichbehandlung verletzt.",
+    "ru": "Никого нельзя ставить в худшее положение из-за цвета кожи или происхождения (Art. 3 Abs. 3 GG, § 1 AGG). Здесь нарушено право на равное обращение."
+   }
   },
   {
    "id": "I-282",
@@ -6335,7 +6924,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "bwahlg/11"
+   ],
+   "explanation": {
+    "de": "Wahlhelfer ist ein Ehrenamt. Wenn man dazu aufgefordert wird, muss man es grundsätzlich übernehmen (§ 11 BWahlG). Absagen darf man nur aus wichtigen Gründen.",
+    "ru": "Помощник на выборах — почётная (общественная) обязанность. Если вас назначили, в принципе нужно согласиться (§ 11 BWahlG). Отказаться можно только по уважительной причине."
+   }
   },
   {
    "id": "I-283",
@@ -6353,7 +6949,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "recht"
+   "topic": "recht",
+   "norms": [
+    "vwgo/68",
+    "vwgo/70"
+   ],
+   "explanation": {
+    "de": "Gegen eine falsche Rechnung oder einen falschen Bescheid einer Behörde legt man Widerspruch ein (§ 68 VwGO). Dafür hat man meistens einen Monat Zeit (§ 70 VwGO). Die Rechnung einfach liegen zu lassen hilft nicht.",
+    "ru": "Против неверного счёта или решения ведомства подают возражение — Widerspruch (§ 68 VwGO). Срок обычно один месяц (§ 70 VwGO). Просто игнорировать счёт не поможет."
+   }
   },
   {
    "id": "I-284",
@@ -6371,7 +6975,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Die Arbeitswelt ändert sich schnell. Darum ist es wichtig, auch als Erwachsener weiter zu lernen. Das nennt man Weiterbildung oder lebenslanges Lernen.",
+    "ru": "Мир работы быстро меняется, поэтому важно учиться и во взрослом возрасте. Это называют повышением квалификации или обучением всю жизнь."
+   }
   },
   {
    "id": "I-285",
@@ -6389,7 +6998,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Vom Gehalt werden Lohnsteuer und Beiträge zur Sozialversicherung abgezogen. Die Umsatzsteuer zahlt man nicht vom Gehalt. Sie ist im Preis von Waren enthalten.",
+    "ru": "Из зарплаты удерживают налог на заработную плату и взносы в социальное страхование. Налог с оборота (НДС) из зарплаты не платят — он входит в цену товаров."
+   }
   },
   {
    "id": "I-286",
@@ -6407,7 +7021,15 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "betrvg/1",
+    "betrvg/80"
+   ],
+   "explanation": {
+    "de": "Der Betriebsrat vertritt die Arbeitnehmer in einer Firma (§ 1 BetrVG). Er hilft bei Problemen mit dem Arbeitgeber (§ 80 BetrVG). Die Mitarbeiter wählen ihn.",
+    "ru": "Производственный совет (Betriebsrat) представляет работников фирмы (§ 1 BetrVG) и помогает при проблемах с работодателем (§ 80 BetrVG). Его выбирают сами работники."
+   }
   },
   {
    "id": "I-287",
@@ -6425,7 +7047,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "bgb/622"
+   ],
+   "explanation": {
+    "de": "Wer selbst kündigen will, muss die Kündigungsfrist beachten. Nach dem Gesetz sind das meistens vier Wochen (§ 622 BGB). Im Arbeitsvertrag kann eine andere Frist stehen.",
+    "ru": "Кто хочет уволиться сам, должен соблюдать срок предупреждения. По закону обычно это четыре недели (§ 622 BGB). В трудовом договоре может быть указан другой срок."
+   }
   },
   {
    "id": "I-288",
@@ -6443,7 +7072,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "juedisch"
+   "topic": "juedisch",
+   "norms": [],
+   "explanation": {
+    "de": "Deutschland hat eine besondere Verantwortung für Israel. Der Grund sind die Verbrechen der Nationalsozialisten an den Juden, vor allem der Holocaust.",
+    "ru": "У Германии особая ответственность перед Израилем. Причина — преступления национал-социалистов против евреев, прежде всего Холокост."
+   }
   },
   {
    "id": "I-289",
@@ -6461,7 +7095,15 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "gg/3",
+    "agg/1"
+   ],
+   "explanation": {
+    "de": "Einen Bewerber wegen seiner Hautfarbe abzulehnen ist Diskriminierung (Art. 3 Abs. 3 GG, § 1 AGG). Zu wenig Deutschkenntnisse oder zu hohe Gehaltswünsche können dagegen sachliche Gründe sein.",
+    "ru": "Отказать кандидату из-за цвета кожи — дискриминация (Art. 3 Abs. 3 GG, § 1 AGG). А слабый немецкий или слишком высокие требования к зарплате могут быть объективными причинами."
+   }
   },
   {
    "id": "I-290",
@@ -6479,7 +7121,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "bgb/437",
+    "bgb/439"
+   ],
+   "explanation": {
+    "de": "Ist eine gekaufte Sache kaputt, kann man sie beim Verkäufer reklamieren (§ 437 BGB). Der Verkäufer muss sie dann reparieren oder eine neue Sache liefern (§ 439 BGB). Selbst einfach austauschen darf man sie nicht.",
+    "ru": "Если купленная вещь сломана, можно предъявить претензию продавцу (§ 437 BGB). Он должен её отремонтировать или заменить (§ 439 BGB). Самовольно обменять её нельзя."
+   }
   },
   {
    "id": "I-291",
@@ -6497,7 +7147,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "estg/51a"
+   ],
+   "explanation": {
+    "de": "Mitglieder bestimmter Kirchen zahlen Kirchensteuer. Sie wird mit der Lohn- und Einkommensteuer erhoben (§ 51a EStG). Darum fragt das Finanzamt nach der Kirchenzugehörigkeit.",
+    "ru": "Члены определённых церквей платят церковный налог. Его взимают вместе с налогом на заработную плату и подоходным налогом (§ 51a EStG). Поэтому налоговая спрашивает о принадлежности к церкви."
+   }
   },
   {
    "id": "I-292",
@@ -6515,7 +7172,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "gg/4"
+   ],
+   "explanation": {
+    "de": "Religiöse Toleranz heißt: Jeder darf glauben, was er möchte, oder gar nicht glauben (Art. 4 GG). Der Staat schreibt keine Religion vor. Auch Moscheen dürfen gebaut werden.",
+    "ru": "Религиозная терпимость означает: каждый может верить во что хочет или не верить вовсе (Art. 4 GG). Государство не предписывает религию. Мечети строить тоже можно."
+   }
   },
   {
    "id": "I-293",
@@ -6533,7 +7197,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Zu Ostern bemalen viele Menschen Eier und verstecken sie für Kinder. Einen Tannenbaum schmückt man zu Weihnachten, Raketen schießt man an Silvester.",
+    "ru": "На Пасху многие раскрашивают яйца и прячут их для детей. Ёлку наряжают на Рождество, ракеты запускают в Новый год."
+   }
   },
   {
    "id": "I-294",
@@ -6551,7 +7220,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Pfingsten ist ein christlicher Feiertag. Er ist 50 Tage nach Ostern. Der Pfingstmontag ist in ganz Deutschland ein gesetzlicher Feiertag.",
+    "ru": "Пятидесятница (Pfingsten) — христианский праздник через 50 дней после Пасхи. Понедельник после Пятидесятницы — государственный выходной по всей Германии."
+   }
   },
   {
    "id": "I-295",
@@ -6569,7 +7243,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Das Christentum hat die Kultur in Europa und in Deutschland stark geprägt. Das sieht man zum Beispiel an Feiertagen wie Weihnachten und Ostern.",
+    "ru": "Христианство сильно повлияло на культуру Европы и Германии. Это видно, например, по праздникам — Рождеству и Пасхе."
+   }
   },
   {
    "id": "I-296",
@@ -6587,7 +7266,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Die vier Wochen vor Weihnachten heißen Adventszeit. Viele Menschen haben einen Adventskranz mit vier Kerzen.",
+    "ru": "Четыре недели перед Рождеством называются Адвентом. У многих дома — рождественский венок с четырьмя свечами."
+   }
   },
   {
    "id": "I-297",
@@ -6605,7 +7289,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Die meisten Migranten in Deutschland stammen aus der Türkei. Viele kamen ab den 60er Jahren als Gastarbeiter.",
+    "ru": "Больше всего мигрантов в Германии — выходцы из Турции. Многие приехали начиная с 1960-х годов как гастарбайтеры."
+   }
   },
   {
    "id": "I-298",
@@ -6623,7 +7312,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Die DDR holte Arbeitskräfte vor allem aus Vietnam, Polen und Mosambik. Diese Länder waren mit der DDR verbündet.",
+    "ru": "ГДР привлекала рабочую силу прежде всего из Вьетнама, Польши и Мозамбика — стран, союзных ГДР."
+   }
   },
   {
    "id": "I-299",
@@ -6641,7 +7335,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "In den 50er und 60er Jahren holte die Bundesrepublik ausländische Arbeitskräfte. Man nannte sie Gastarbeiter, weil man dachte, dass sie nur für kurze Zeit bleiben.",
+    "ru": "В 1950–60-е годы ФРГ приглашала иностранных работников. Их называли гастарбайтерами («рабочими-гостями»), потому что думали, что они приехали ненадолго."
+   }
   },
   {
    "id": "I-300",
@@ -6659,7 +7358,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Die ersten Gastarbeiter kamen aus Italien. Das erste Abkommen dafür schloss die Bundesrepublik 1955 mit Italien. Später kamen Abkommen mit Spanien, der Türkei und anderen Ländern.",
+    "ru": "Первые гастарбайтеры приехали из Италии: первое соглашение об этом ФРГ заключила с Италией в 1955 году. Позже были соглашения с Испанией, Турцией и другими странами."
+   }
   },
   {
    "id": "BW-01",
@@ -6694,7 +7398,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Das Wappen von Baden-Württemberg zeigt drei schwarze Löwen auf Gold mit einer Krone.",
+    "ru": "На гербе земли Баден-Вюртемберг — три чёрных льва на золотом фоне с короной."
+   }
   },
   {
    "id": "BW-02",
@@ -6712,7 +7421,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Neckar-Odenwald-Kreis ist ein Landkreis in Baden-Württemberg. Die anderen liegen in anderen Ländern: Mecklenburgische Seenplatte in Mecklenburg-Vorpommern, Nordfriesland in Schleswig-Holstein, Altötting in Bayern.",
+    "ru": "Neckar-Odenwald-Kreis — район (Landkreis) в земле Баден-Вюртемберг. Остальные находятся в других землях: Mecklenburgische Seenplatte — Мекленбург — Передняя Померания, Nordfriesland — Шлезвиг-Гольштейн, Altötting — Бавария."
+   }
   },
   {
    "id": "BW-03",
@@ -6730,7 +7444,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Landtag ist das Parlament von Baden-Württemberg. Es wird für fünf Jahre gewählt.",
+    "ru": "Ландтаг — парламент земли Баден-Вюртемберг — избирают на пять лет."
+   }
   },
   {
    "id": "BW-04",
@@ -6748,7 +7467,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "In Baden-Württemberg darf man bei Kommunalwahlen ab 16 Jahren wählen. Bei der Bundestagswahl wählt man in ganz Deutschland ab 18 Jahren.",
+    "ru": "В земле Баден-Вюртемберг на коммунальных выборах голосуют с 16 лет. На выборах в Бундестаг по всей Германии — с 18."
+   }
   },
   {
    "id": "BW-05",
@@ -6766,7 +7490,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landesflagge von Baden-Württemberg ist Schwarz-Gold. Man sieht sie oft an Gebäuden des Landes.",
+    "ru": "Флаг земли Баден-Вюртемберг — чёрно-золотой. Его цвета часто видны на зданиях ведомств земли."
+   }
   },
   {
    "id": "BW-06",
@@ -6784,7 +7513,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Baden-Württemberg. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
+    "ru": "О политике рассказывает Центр политического образования земли Баден-Вюртемберг. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+   }
   },
   {
    "id": "BW-07",
@@ -6802,7 +7536,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landeshauptstadt von Baden-Württemberg ist Stuttgart. Dort sitzen der Landtag und die Landesregierung.",
+    "ru": "Столица земли Баден-Вюртемберг — Stuttgart. Там находятся парламент и правительство земли."
+   }
   },
   {
    "id": "BW-08",
@@ -6825,7 +7564,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Baden-Württemberg grenzt an 3 Bundesländer: Bayern, Hessen, Rheinland-Pfalz.",
+    "ru": "Баден-Вюртемберг находится на юго-западе у границы и граничит с 3 землями: Бавария, Гессен, Рейнланд-Пфальц."
+   }
   },
   {
    "id": "BW-09",
@@ -6843,7 +7587,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Chef der Landesregierung in Baden-Württemberg heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "ru": "Глава правительства земли Баден-Вюртемберг называется министр-президент. Так он называется во всех землях, кроме городов-земель."
+   }
   },
   {
    "id": "BW-10",
@@ -6861,7 +7610,15 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [
+    "gg/32",
+    "gg/73"
+   ],
+   "explanation": {
+    "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Baden-Württemberg keinen Außenminister. Finanzen, Justiz und Inneres haben eigene Landesminister.",
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в земле Баден-Вюртемберг нет министра иностранных дел. Финансы, юстиция и внутренние дела — у своих министров земли."
+   }
   },
   {
    "id": "BY-01",
@@ -6896,7 +7653,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Das Wappen von Bayern zeigt weiß-blaue Rauten mit einer goldenen Krone.",
+    "ru": "На гербе земли Бавария — бело-голубые ромбы с золотой короной."
+   }
   },
   {
    "id": "BY-02",
@@ -6914,7 +7676,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Altötting ist ein Landkreis in Bayern. Die anderen liegen in anderen Ländern: Prignitz in Brandenburg, Rhein-Sieg-Kreis in Nordrhein-Westfalen, Nordfriesland in Schleswig-Holstein.",
+    "ru": "Altötting — район (Landkreis) в земле Бавария. Остальные находятся в других землях: Prignitz — Бранденбург, Rhein-Sieg-Kreis — Северный Рейн — Вестфалия, Nordfriesland — Шлезвиг-Гольштейн."
+   }
   },
   {
    "id": "BY-03",
@@ -6932,7 +7699,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Landtag ist das Parlament von Bayern. Es wird für fünf Jahre gewählt.",
+    "ru": "Ландтаг — парламент земли Бавария — избирают на пять лет."
+   }
   },
   {
    "id": "BY-04",
@@ -6950,7 +7722,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "In Bayern darf man bei Kommunalwahlen ab 18 Jahren wählen. Bei der Bundestagswahl wählt man in ganz Deutschland ab 18 Jahren.",
+    "ru": "В земле Бавария на коммунальных выборах голосуют с 18 лет. На выборах в Бундестаг по всей Германии — с 18."
+   }
   },
   {
    "id": "BY-05",
@@ -6968,7 +7745,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landesflagge von Bayern ist Weiß-Blau. Man sieht sie oft an Gebäuden des Landes.",
+    "ru": "Флаг земли Бавария — бело-голубой. Его цвета часто видны на зданиях ведомств земли."
+   }
   },
   {
    "id": "BY-06",
@@ -6986,7 +7768,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Bayern. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
+    "ru": "О политике рассказывает Центр политического образования земли Бавария. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+   }
   },
   {
    "id": "BY-07",
@@ -7004,7 +7791,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landeshauptstadt von Bayern ist München. Dort sitzen der Landtag und die Landesregierung.",
+    "ru": "Столица земли Бавария — München. Там находятся парламент и правительство земли."
+   }
   },
   {
    "id": "BY-08",
@@ -7027,7 +7819,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Bayern grenzt an 4 Bundesländer: Baden-Württemberg, Hessen, Thüringen, Sachsen.",
+    "ru": "Бавария находится на юго-востоке у границы и граничит с 4 землями: Баден-Вюртемберг, Гессен, Тюрингия, Саксония."
+   }
   },
   {
    "id": "BY-09",
@@ -7045,7 +7842,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Chef der Landesregierung in Bayern heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "ru": "Глава правительства земли Бавария называется министр-президент. Так он называется во всех землях, кроме городов-земель."
+   }
   },
   {
    "id": "BY-10",
@@ -7063,7 +7865,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [
+    "gg/32",
+    "gg/73"
+   ],
+   "explanation": {
+    "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Bayern keinen Außenminister. Finanzen, Justiz und Inneres haben eigene Landesminister.",
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в земле Бавария нет министра иностранных дел. Финансы, юстиция и внутренние дела — у своих министров земли."
+   }
   },
   {
    "id": "BE-01",
@@ -7098,7 +7908,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Das Wappen von Berlin zeigt einen schwarzen Bären auf Weiß mit einer Krone.",
+    "ru": "На гербе земли Берлин — чёрного медведя на белом фоне с короной."
+   }
   },
   {
    "id": "BE-02",
@@ -7116,7 +7931,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Pankow ist ein Bezirk in Berlin. Die anderen liegen in anderen Ländern: Altona in Hamburg, Prignitz in Brandenburg, Mecklenburgische Seenplatte in Mecklenburg-Vorpommern.",
+    "ru": "Pankow — район в земле Берлин. Остальные находятся в других землях: Altona — Гамбург, Prignitz — Бранденбург, Mecklenburgische Seenplatte — Мекленбург — Передняя Померания."
+   }
   },
   {
    "id": "BE-03",
@@ -7134,7 +7954,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Das Abgeordnetenhaus ist das Parlament von Berlin. Es wird für fünf Jahre gewählt.",
+    "ru": "Палату депутатов — парламент земли Берлин — избирают на пять лет."
+   }
   },
   {
    "id": "BE-04",
@@ -7152,7 +7977,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "In Berlin darf man bei der Wahl der Bezirksverordnetenversammlungen ab 16 Jahren wählen. Bei der Bundestagswahl wählt man in ganz Deutschland ab 18 Jahren.",
+    "ru": "В земле Берлин на выборах в окружные собрания голосуют с 16 лет. На выборах в Бундестаг по всей Германии — с 18."
+   }
   },
   {
    "id": "BE-05",
@@ -7170,7 +8000,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landesflagge von Berlin ist Weiß-Rot. Man sieht sie oft an Gebäuden des Landes.",
+    "ru": "Флаг земли Берлин — бело-красный. Его цвета часто видны на зданиях ведомств земли."
+   }
   },
   {
    "id": "BE-06",
@@ -7188,7 +8023,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Berlin. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
+    "ru": "О политике рассказывает Центр политического образования земли Берлин. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+   }
   },
   {
    "id": "BE-07",
@@ -7206,7 +8046,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Berlin ist ein Stadtstaat: Die Stadt ist zugleich ein Bundesland. Die drei Stadtstaaten sind Berlin, Hamburg und Bremen.",
+    "ru": "Берлин — город-земля: город одновременно является федеральной землёй. Три города-земли — Берлин, Гамбург и Бремен."
+   }
   },
   {
    "id": "BE-08",
@@ -7229,7 +8074,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Berlin grenzt an 1 Bundesland: Brandenburg.",
+    "ru": "Берлин находится на востоке, внутри Бранденбурга и граничит с 1 землёй: Бранденбург."
+   }
   },
   {
    "id": "BE-09",
@@ -7270,7 +8120,15 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [
+    "gg/32",
+    "gg/73"
+   ],
+   "explanation": {
+    "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Berlin keinen Senator für Außenbeziehungen. Finanzen, Justiz und Inneres haben eigene Senatoren.",
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в Берлин нет сенатора по внешним связям. Финансы, юстиция и внутренние дела — у своих сенаторов."
+   }
   },
   {
    "id": "BB-01",
@@ -7305,7 +8163,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Das Wappen von Brandenburg zeigt einen roten Adler auf Weiß.",
+    "ru": "На гербе земли Бранденбург — красного орла на белом фоне."
+   }
   },
   {
    "id": "BB-02",
@@ -7323,7 +8186,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Prignitz ist ein Landkreis in Brandenburg. Die anderen liegen in anderen Ländern: Rhein-Sieg-Kreis in Nordrhein-Westfalen, Vogtlandkreis in Sachsen, Amberg-Sulzbach in Bayern.",
+    "ru": "Prignitz — район (Landkreis) в земле Бранденбург. Остальные находятся в других землях: Rhein-Sieg-Kreis — Северный Рейн — Вестфалия, Vogtlandkreis — Саксония, Amberg-Sulzbach — Бавария."
+   }
   },
   {
    "id": "BB-03",
@@ -7341,7 +8209,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Landtag ist das Parlament von Brandenburg. Es wird für fünf Jahre gewählt.",
+    "ru": "Ландтаг — парламент земли Бранденбург — избирают на пять лет."
+   }
   },
   {
    "id": "BB-04",
@@ -7359,7 +8232,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "In Brandenburg darf man bei Kommunalwahlen ab 16 Jahren wählen. Bei der Bundestagswahl wählt man in ganz Deutschland ab 18 Jahren.",
+    "ru": "В земле Бранденбург на коммунальных выборах голосуют с 16 лет. На выборах в Бундестаг по всей Германии — с 18."
+   }
   },
   {
    "id": "BB-05",
@@ -7377,7 +8255,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landesflagge von Brandenburg ist Rot-Weiß. Man sieht sie oft an Gebäuden des Landes.",
+    "ru": "Флаг земли Бранденбург — красно-белый. Его цвета часто видны на зданиях ведомств земли."
+   }
   },
   {
    "id": "BB-06",
@@ -7395,7 +8278,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Brandenburg. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
+    "ru": "О политике рассказывает Центр политического образования земли Бранденбург. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+   }
   },
   {
    "id": "BB-07",
@@ -7413,7 +8301,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landeshauptstadt von Brandenburg ist Potsdam. Dort sitzen der Landtag und die Landesregierung.",
+    "ru": "Столица земли Бранденбург — Potsdam. Там находятся парламент и правительство земли."
+   }
   },
   {
    "id": "BB-08",
@@ -7436,7 +8329,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Brandenburg grenzt an 5 Bundesländer: Mecklenburg-Vorpommern, Niedersachsen, Sachsen-Anhalt, Sachsen, Berlin.",
+    "ru": "Бранденбург находится на востоке у границы с Польшей и граничит с 5 землями: Мекленбург — Передняя Померания, Нижняя Саксония, Саксония-Анхальт, Саксония, Берлин."
+   }
   },
   {
    "id": "BB-09",
@@ -7454,7 +8352,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Chef der Landesregierung in Brandenburg heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "ru": "Глава правительства земли Бранденбург называется министр-президент. Так он называется во всех землях, кроме городов-земель."
+   }
   },
   {
    "id": "BB-10",
@@ -7472,7 +8375,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [
+    "gg/32",
+    "gg/73"
+   ],
+   "explanation": {
+    "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Brandenburg keinen Außenminister. Finanzen, Justiz und Inneres haben eigene Landesminister.",
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в земле Бранденбург нет министра иностранных дел. Финансы, юстиция и внутренние дела — у своих министров земли."
+   }
   },
   {
    "id": "HB-01",
@@ -7507,7 +8418,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Das Wappen von Bremen zeigt einen weißen Schlüssel auf Rot mit einer Krone.",
+    "ru": "На гербе земли Бремен — белый ключ на красном фоне с короной."
+   }
   },
   {
    "id": "HB-02",
@@ -7525,7 +8441,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Hemelingen ist ein Stadtteil in Bremen. Die anderen liegen in anderen Ländern: Altona in Hamburg, Pankow in Berlin, Babelsberg in Brandenburg.",
+    "ru": "Hemelingen — район города в земле Бремен. Остальные находятся в других землях: Altona — Гамбург, Pankow — Берлин, Babelsberg — Бранденбург."
+   }
   },
   {
    "id": "HB-03",
@@ -7543,7 +8464,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Bürgerschaft ist das Parlament von Bremen. Es wird für vier Jahre gewählt.",
+    "ru": "Бюргершафт — парламент земли Бремен — избирают на четыре лет."
+   }
   },
   {
    "id": "HB-04",
@@ -7561,7 +8487,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "In Bremen darf man bei der Wahl der Bürgerschaft ab 16 Jahren wählen. Bei der Bundestagswahl wählt man in ganz Deutschland ab 18 Jahren.",
+    "ru": "В земле Бремен на выборах в Бюргершафт голосуют с 16 лет. На выборах в Бундестаг по всей Германии — с 18."
+   }
   },
   {
    "id": "HB-05",
@@ -7579,7 +8510,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landesflagge von Bremen ist Rot-Weiß. Man sieht sie oft an Gebäuden des Landes.",
+    "ru": "Флаг земли Бремен — красно-белый. Его цвета часто видны на зданиях ведомств земли."
+   }
   },
   {
    "id": "HB-06",
@@ -7597,7 +8533,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Bremen. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
+    "ru": "О политике рассказывает Центр политического образования земли Бремен. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+   }
   },
   {
    "id": "HB-07",
@@ -7615,7 +8556,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Bremen ist ein Stadtstaat: Die Stadt ist zugleich ein Bundesland. Die drei Stadtstaaten sind Berlin, Hamburg und Bremen.",
+    "ru": "Бремен — город-земля: город одновременно является федеральной землёй. Три города-земли — Берлин, Гамбург и Бремен."
+   }
   },
   {
    "id": "HB-08",
@@ -7638,7 +8584,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Bremen grenzt an 1 Bundesland: Niedersachsen.",
+    "ru": "Бремен находится на северо-западе, внутри Нижней Саксонии и граничит с 1 землёй: Нижняя Саксония."
+   }
   },
   {
    "id": "HB-09",
@@ -7656,7 +8607,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Bremen ist ein Stadtstaat. Der Chef der Landesregierung heißt Präsident oder Präsidentin des Senats und ist zugleich Bürgermeister.",
+    "ru": "Бремен — город-земля. Глава правительства называется председателем Сената (Präsident des Senats) и одновременно является бургомистром."
+   }
   },
   {
    "id": "HB-10",
@@ -7674,7 +8630,15 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [
+    "gg/32",
+    "gg/73"
+   ],
+   "explanation": {
+    "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Bremen keinen Senator für Außenbeziehungen. Finanzen, Justiz und Inneres haben eigene Senatoren.",
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в Бремен нет сенатора по внешним связям. Финансы, юстиция и внутренние дела — у своих сенаторов."
+   }
   },
   {
    "id": "HH-01",
@@ -7709,7 +8673,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Das Wappen von Hamburg zeigt eine weiße Burg mit drei Türmen auf Rot.",
+    "ru": "На гербе земли Гамбург — белую крепость с тремя башнями на красном фоне."
+   }
   },
   {
    "id": "HH-02",
@@ -7727,7 +8696,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Altona ist ein Bezirk in Hamburg. Die anderen liegen in anderen Ländern: Hemelingen in Bremen, Pankow in Berlin, Mecklenburgische Seenplatte in Mecklenburg-Vorpommern.",
+    "ru": "Altona — район в земле Гамбург. Остальные находятся в других землях: Hemelingen — Бремен, Pankow — Берлин, Mecklenburgische Seenplatte — Мекленбург — Передняя Померания."
+   }
   },
   {
    "id": "HH-03",
@@ -7745,7 +8719,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Bürgerschaft ist das Parlament von Hamburg. Es wird für fünf Jahre gewählt.",
+    "ru": "Бюргершафт — парламент земли Гамбург — избирают на пять лет."
+   }
   },
   {
    "id": "HH-04",
@@ -7763,7 +8742,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "In Hamburg darf man bei der Wahl der Bezirksversammlungen ab 16 Jahren wählen. Bei der Bundestagswahl wählt man in ganz Deutschland ab 18 Jahren.",
+    "ru": "В земле Гамбург на выборах в окружные собрания голосуют с 16 лет. На выборах в Бундестаг по всей Германии — с 18."
+   }
   },
   {
    "id": "HH-05",
@@ -7781,7 +8765,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landesflagge von Hamburg ist Weiß-Rot. Man sieht sie oft an Gebäuden des Landes.",
+    "ru": "Флаг земли Гамбург — бело-красный. Его цвета часто видны на зданиях ведомств земли."
+   }
   },
   {
    "id": "HH-06",
@@ -7799,7 +8788,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Hamburg. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
+    "ru": "О политике рассказывает Центр политического образования земли Гамбург. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+   }
   },
   {
    "id": "HH-07",
@@ -7817,7 +8811,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Hamburg ist ein Stadtstaat: Die Stadt ist zugleich ein Bundesland. Die drei Stadtstaaten sind Berlin, Hamburg und Bremen.",
+    "ru": "Гамбург — город-земля: город одновременно является федеральной землёй. Три города-земли — Берлин, Гамбург и Бремен."
+   }
   },
   {
    "id": "HH-08",
@@ -7840,7 +8839,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Hamburg grenzt an 2 Bundesländer: Schleswig-Holstein, Niedersachsen.",
+    "ru": "Гамбург находится на севере, не у границы и граничит с 2 землями: Шлезвиг-Гольштейн, Нижняя Саксония."
+   }
   },
   {
    "id": "HH-09",
@@ -7858,7 +8862,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Hamburg ist ein Stadtstaat. Der Chef der Landesregierung heißt Erster Bürgermeister oder Erste Bürgermeisterin.",
+    "ru": "Гамбург — город-земля. Глава правительства земли называется первым бургомистром (Erster Bürgermeister / Erste Bürgermeisterin)."
+   }
   },
   {
    "id": "HH-10",
@@ -7876,7 +8885,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [
+    "gg/32",
+    "gg/73"
+   ],
+   "explanation": {
+    "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Hamburg keinen Senator für Außenbeziehungen. Finanzen, Justiz und Inneres haben eigene Senatoren.",
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в Гамбург нет сенатора по внешним связям. Финансы, юстиция и внутренние дела — у своих сенаторов."
+   }
   },
   {
    "id": "HE-01",
@@ -7911,7 +8928,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Das Wappen von Hessen zeigt einen rot-weiß gestreiften Löwen auf Blau mit einer Krone.",
+    "ru": "На гербе земли Гессен — красно-белого полосатого льва на синем фоне с короной."
+   }
   },
   {
    "id": "HE-02",
@@ -7929,7 +8951,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Main-Taunus-Kreis ist ein Landkreis in Hessen. Die anderen liegen in anderen Ländern: Ammerland in Niedersachsen, Altötting in Bayern, Prignitz in Brandenburg.",
+    "ru": "Main-Taunus-Kreis — район (Landkreis) в земле Гессен. Остальные находятся в других землях: Ammerland — Нижняя Саксония, Altötting — Бавария, Prignitz — Бранденбург."
+   }
   },
   {
    "id": "HE-03",
@@ -7947,7 +8974,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Landtag ist das Parlament von Hessen. Es wird für fünf Jahre gewählt.",
+    "ru": "Ландтаг — парламент земли Гессен — избирают на пять лет."
+   }
   },
   {
    "id": "HE-04",
@@ -7965,7 +8997,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "In Hessen darf man bei Kommunalwahlen ab 18 Jahren wählen. Bei der Bundestagswahl wählt man in ganz Deutschland ab 18 Jahren.",
+    "ru": "В земле Гессен на коммунальных выборах голосуют с 18 лет. На выборах в Бундестаг по всей Германии — с 18."
+   }
   },
   {
    "id": "HE-05",
@@ -7983,7 +9020,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landesflagge von Hessen ist Rot-Weiß. Man sieht sie oft an Gebäuden des Landes.",
+    "ru": "Флаг земли Гессен — красно-белый. Его цвета часто видны на зданиях ведомств земли."
+   }
   },
   {
    "id": "HE-06",
@@ -8001,7 +9043,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Hessen. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
+    "ru": "О политике рассказывает Центр политического образования земли Гессен. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+   }
   },
   {
    "id": "HE-07",
@@ -8019,7 +9066,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landeshauptstadt von Hessen ist Wiesbaden. Dort sitzen der Landtag und die Landesregierung.",
+    "ru": "Столица земли Гессен — Wiesbaden. Там находятся парламент и правительство земли."
+   }
   },
   {
    "id": "HE-08",
@@ -8042,7 +9094,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Hessen grenzt an 6 Bundesländer: Nordrhein-Westfalen, Niedersachsen, Thüringen, Bayern, Baden-Württemberg, Rheinland-Pfalz.",
+    "ru": "Гессен находится в середине на западе, не у границы и граничит с 6 землями: Северный Рейн — Вестфалия, Нижняя Саксония, Тюрингия, Бавария, Баден-Вюртемберг, Рейнланд-Пфальц."
+   }
   },
   {
    "id": "HE-09",
@@ -8060,7 +9117,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Chef der Landesregierung in Hessen heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "ru": "Глава правительства земли Гессен называется министр-президент. Так он называется во всех землях, кроме городов-земель."
+   }
   },
   {
    "id": "HE-10",
@@ -8078,7 +9140,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [
+    "gg/32",
+    "gg/73"
+   ],
+   "explanation": {
+    "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Hessen keinen Außenminister. Finanzen, Justiz und Inneres haben eigene Landesminister.",
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в земле Гессен нет министра иностранных дел. Финансы, юстиция и внутренние дела — у своих министров земли."
+   }
   },
   {
    "id": "MV-01",
@@ -8113,7 +9183,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Das Wappen von Mecklenburg-Vorpommern zeigt einen schwarzen Stierkopf und einen roten Greif.",
+    "ru": "На гербе земли Мекленбург — Передняя Померания — чёрную голову быка и красного грифона."
+   }
   },
   {
    "id": "MV-02",
@@ -8131,7 +9206,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Mecklenburgische Seenplatte ist ein Landkreis in Mecklenburg-Vorpommern. Die anderen liegen in anderen Ländern: Prignitz in Brandenburg, Vogtlandkreis in Sachsen, Rhein-Sieg-Kreis in Nordrhein-Westfalen.",
+    "ru": "Mecklenburgische Seenplatte — район (Landkreis) в земле Мекленбург — Передняя Померания. Остальные находятся в других землях: Prignitz — Бранденбург, Vogtlandkreis — Саксония, Rhein-Sieg-Kreis — Северный Рейн — Вестфалия."
+   }
   },
   {
    "id": "MV-03",
@@ -8149,7 +9229,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Landtag ist das Parlament von Mecklenburg-Vorpommern. Es wird für fünf Jahre gewählt.",
+    "ru": "Ландтаг — парламент земли Мекленбург — Передняя Померания — избирают на пять лет."
+   }
   },
   {
    "id": "MV-04",
@@ -8167,7 +9252,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "In Mecklenburg-Vorpommern darf man bei Kommunalwahlen ab 16 Jahren wählen. Bei der Bundestagswahl wählt man in ganz Deutschland ab 18 Jahren.",
+    "ru": "В земле Мекленбург — Передняя Померания на коммунальных выборах голосуют с 16 лет. На выборах в Бундестаг по всей Германии — с 18."
+   }
   },
   {
    "id": "MV-05",
@@ -8185,7 +9275,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landesflagge von Mecklenburg-Vorpommern ist Blau-Weiß-Gelb-Rot. Man sieht sie oft an Gebäuden des Landes.",
+    "ru": "Флаг земли Мекленбург — Передняя Померания — сине-бело-жёлто-красный. Его цвета часто видны на зданиях ведомств земли."
+   }
   },
   {
    "id": "MV-06",
@@ -8203,7 +9298,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Mecklenburg-Vorpommern. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
+    "ru": "О политике рассказывает Центр политического образования земли Мекленбург — Передняя Померания. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+   }
   },
   {
    "id": "MV-07",
@@ -8221,7 +9321,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landeshauptstadt von Mecklenburg-Vorpommern ist Schwerin. Dort sitzen der Landtag und die Landesregierung.",
+    "ru": "Столица земли Мекленбург — Передняя Померания — Schwerin. Там находятся парламент и правительство земли."
+   }
   },
   {
    "id": "MV-08",
@@ -8244,7 +9349,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Mecklenburg-Vorpommern grenzt an 3 Bundesländer: Schleswig-Holstein, Niedersachsen, Brandenburg.",
+    "ru": "Мекленбург — Передняя Померания находится на северо-востоке у границы и граничит с 3 землями: Шлезвиг-Гольштейн, Нижняя Саксония, Бранденбург."
+   }
   },
   {
    "id": "MV-09",
@@ -8262,7 +9372,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Chef der Landesregierung in Mecklenburg-Vorpommern heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "ru": "Глава правительства земли Мекленбург — Передняя Померания называется министр-президент. Так он называется во всех землях, кроме городов-земель."
+   }
   },
   {
    "id": "MV-10",
@@ -8280,7 +9395,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [
+    "gg/32",
+    "gg/73"
+   ],
+   "explanation": {
+    "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Mecklenburg-Vorpommern keinen Außenminister. Finanzen, Justiz und Inneres haben eigene Landesminister.",
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в земле Мекленбург — Передняя Померания нет министра иностранных дел. Финансы, юстиция и внутренние дела — у своих министров земли."
+   }
   },
   {
    "id": "NI-01",
@@ -8315,7 +9438,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Das Wappen von Niedersachsen zeigt ein weißes Pferd auf Rot.",
+    "ru": "На гербе земли Нижняя Саксония — белого коня на красном фоне."
+   }
   },
   {
    "id": "NI-02",
@@ -8333,7 +9461,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Ammerland ist ein Landkreis in Niedersachsen. Die anderen liegen in anderen Ländern: Rhein-Sieg-Kreis in Nordrhein-Westfalen, Nordfriesland in Schleswig-Holstein, Vogtlandkreis in Sachsen.",
+    "ru": "Ammerland — район (Landkreis) в земле Нижняя Саксония. Остальные находятся в других землях: Rhein-Sieg-Kreis — Северный Рейн — Вестфалия, Nordfriesland — Шлезвиг-Гольштейн, Vogtlandkreis — Саксония."
+   }
   },
   {
    "id": "NI-03",
@@ -8351,7 +9484,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Landtag ist das Parlament von Niedersachsen. Es wird für fünf Jahre gewählt.",
+    "ru": "Ландтаг — парламент земли Нижняя Саксония — избирают на пять лет."
+   }
   },
   {
    "id": "NI-04",
@@ -8369,7 +9507,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "In Niedersachsen darf man bei Kommunalwahlen ab 16 Jahren wählen. Bei der Bundestagswahl wählt man in ganz Deutschland ab 18 Jahren.",
+    "ru": "В земле Нижняя Саксония на коммунальных выборах голосуют с 16 лет. На выборах в Бундестаг по всей Германии — с 18."
+   }
   },
   {
    "id": "NI-05",
@@ -8387,7 +9530,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landesflagge von Niedersachsen ist Schwarz-Rot-Gold mit dem Landeswappen. Man sieht sie oft an Gebäuden des Landes.",
+    "ru": "Флаг земли Нижняя Саксония — чёрно-красно-золотой с гербом земли. Его цвета часто видны на зданиях ведомств земли."
+   }
   },
   {
    "id": "NI-06",
@@ -8405,7 +9553,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Niedersachsen. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
+    "ru": "О политике рассказывает Центр политического образования земли Нижняя Саксония. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+   }
   },
   {
    "id": "NI-07",
@@ -8423,7 +9576,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landeshauptstadt von Niedersachsen ist Hannover. Dort sitzen der Landtag und die Landesregierung.",
+    "ru": "Столица земли Нижняя Саксония — Hannover. Там находятся парламент и правительство земли."
+   }
   },
   {
    "id": "NI-08",
@@ -8446,7 +9604,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Niedersachsen grenzt an 9 Bundesländer: Schleswig-Holstein, Hamburg, Mecklenburg-Vorpommern, Brandenburg, Sachsen-Anhalt, Thüringen, Hessen, Nordrhein-Westfalen, Bremen.",
+    "ru": "Нижняя Саксония находится на северо-западе у границы и граничит с 9 землями: Шлезвиг-Гольштейн, Гамбург, Мекленбург — Передняя Померания, Бранденбург, Саксония-Анхальт, Тюрингия, Гессен, Северный Рейн — Вестфалия, Бремен."
+   }
   },
   {
    "id": "NI-09",
@@ -8464,7 +9627,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Chef der Landesregierung in Niedersachsen heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "ru": "Глава правительства земли Нижняя Саксония называется министр-президент. Так он называется во всех землях, кроме городов-земель."
+   }
   },
   {
    "id": "NI-10",
@@ -8482,7 +9650,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [
+    "gg/32",
+    "gg/73"
+   ],
+   "explanation": {
+    "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Niedersachsen keinen Außenminister. Finanzen, Justiz und Inneres haben eigene Landesminister.",
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в земле Нижняя Саксония нет министра иностранных дел. Финансы, юстиция и внутренние дела — у своих министров земли."
+   }
   },
   {
    "id": "NW-01",
@@ -8540,7 +9716,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Rhein-Sieg-Kreis ist ein Landkreis in Nordrhein-Westfalen. Die anderen liegen in anderen Ländern: Ammerland in Niedersachsen, Nordfriesland in Schleswig-Holstein, Vogtlandkreis in Sachsen.",
+    "ru": "Rhein-Sieg-Kreis — район (Landkreis) в земле Северный Рейн — Вестфалия. Остальные находятся в других землях: Ammerland — Нижняя Саксония, Nordfriesland — Шлезвиг-Гольштейн, Vogtlandkreis — Саксония."
+   }
   },
   {
    "id": "NW-03",
@@ -8558,7 +9739,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Landtag ist das Parlament von Nordrhein-Westfalen. Es wird für fünf Jahre gewählt.",
+    "ru": "Ландтаг — парламент земли Северный Рейн — Вестфалия — избирают на пять лет."
+   }
   },
   {
    "id": "NW-04",
@@ -8576,7 +9762,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "In Nordrhein-Westfalen darf man bei Kommunalwahlen ab 16 Jahren wählen. Bei der Bundestagswahl wählt man in ganz Deutschland ab 18 Jahren.",
+    "ru": "В земле Северный Рейн — Вестфалия на коммунальных выборах голосуют с 16 лет. На выборах в Бундестаг по всей Германии — с 18."
+   }
   },
   {
    "id": "NW-05",
@@ -8594,7 +9785,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landesflagge von Nordrhein-Westfalen ist Grün-Weiß-Rot. Man sieht sie oft an Gebäuden des Landes.",
+    "ru": "Флаг земли Северный Рейн — Вестфалия — зелёно-бело-красный. Его цвета часто видны на зданиях ведомств земли."
+   }
   },
   {
    "id": "NW-06",
@@ -8612,7 +9808,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Nordrhein-Westfalen. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
+    "ru": "О политике рассказывает Центр политического образования земли Северный Рейн — Вестфалия. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+   }
   },
   {
    "id": "NW-07",
@@ -8630,7 +9831,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landeshauptstadt von Nordrhein-Westfalen ist Düsseldorf. Dort sitzen der Landtag und die Landesregierung.",
+    "ru": "Столица земли Северный Рейн — Вестфалия — Düsseldorf. Там находятся парламент и правительство земли."
+   }
   },
   {
    "id": "NW-08",
@@ -8653,7 +9859,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Nordrhein-Westfalen grenzt an 3 Bundesländer: Niedersachsen, Hessen, Rheinland-Pfalz.",
+    "ru": "Северный Рейн — Вестфалия находится на западе у границы и граничит с 3 землями: Нижняя Саксония, Гессен, Рейнланд-Пфальц."
+   }
   },
   {
    "id": "NW-09",
@@ -8671,7 +9882,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Chef der Landesregierung in Nordrhein-Westfalen heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "ru": "Глава правительства земли Северный Рейн — Вестфалия называется министр-президент. Так он называется во всех землях, кроме городов-земель."
+   }
   },
   {
    "id": "NW-10",
@@ -8689,7 +9905,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [
+    "gg/32",
+    "gg/73"
+   ],
+   "explanation": {
+    "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Nordrhein-Westfalen keinen Außenminister. Finanzen, Justiz und Inneres haben eigene Landesminister.",
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в земле Северный Рейн — Вестфалия нет министра иностранных дел. Финансы, юстиция и внутренние дела — у своих министров земли."
+   }
   },
   {
    "id": "RP-01",
@@ -8724,7 +9948,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Das Wappen von Rheinland-Pfalz zeigt ein rotes Kreuz, ein weißes Rad und einen goldenen Löwen.",
+    "ru": "На гербе земли Рейнланд-Пфальц — красный крест, белое колесо и золотого льва."
+   }
   },
   {
    "id": "RP-02",
@@ -8742,7 +9971,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Westerwaldkreis ist ein Landkreis in Rheinland-Pfalz. Die anderen liegen in anderen Ländern: Altötting in Bayern, Emsland in Niedersachsen, Prignitz in Brandenburg.",
+    "ru": "Westerwaldkreis — район (Landkreis) в земле Рейнланд-Пфальц. Остальные находятся в других землях: Altötting — Бавария, Emsland — Нижняя Саксония, Prignitz — Бранденбург."
+   }
   },
   {
    "id": "RP-03",
@@ -8760,7 +9994,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Landtag ist das Parlament von Rheinland-Pfalz. Es wird für fünf Jahre gewählt.",
+    "ru": "Ландтаг — парламент земли Рейнланд-Пфальц — избирают на пять лет."
+   }
   },
   {
    "id": "RP-04",
@@ -8777,8 +10016,13 @@
    "images": null,
    "imageCredit": null,
    "answer": 2,
-   "answerCertain": false,
-   "topic": "land"
+   "answerCertain": true,
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "In Rheinland-Pfalz darf man bei Kommunalwahlen ab 18 Jahren wählen. Bei der Bundestagswahl wählt man in ganz Deutschland ab 18 Jahren.",
+    "ru": "В земле Рейнланд-Пфальц на коммунальных выборах голосуют с 18 лет. На выборах в Бундестаг по всей Германии — с 18."
+   }
   },
   {
    "id": "RP-05",
@@ -8796,7 +10040,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landesflagge von Rheinland-Pfalz ist Schwarz-Rot-Gold mit dem Landeswappen. Man sieht sie oft an Gebäuden des Landes.",
+    "ru": "Флаг земли Рейнланд-Пфальц — чёрно-красно-золотой с гербом земли. Его цвета часто видны на зданиях ведомств земли."
+   }
   },
   {
    "id": "RP-06",
@@ -8814,7 +10063,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Rheinland-Pfalz. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
+    "ru": "О политике рассказывает Центр политического образования земли Рейнланд-Пфальц. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+   }
   },
   {
    "id": "RP-07",
@@ -8832,7 +10086,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landeshauptstadt von Rheinland-Pfalz ist Mainz. Dort sitzen der Landtag und die Landesregierung.",
+    "ru": "Столица земли Рейнланд-Пфальц — Mainz. Там находятся парламент и правительство земли."
+   }
   },
   {
    "id": "RP-08",
@@ -8855,7 +10114,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Rheinland-Pfalz grenzt an 4 Bundesländer: Nordrhein-Westfalen, Hessen, Baden-Württemberg, Saarland.",
+    "ru": "Рейнланд-Пфальц находится на юго-западе у границы и граничит с 4 землями: Северный Рейн — Вестфалия, Гессен, Баден-Вюртемберг, Саар."
+   }
   },
   {
    "id": "RP-09",
@@ -8873,7 +10137,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Chef der Landesregierung in Rheinland-Pfalz heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "ru": "Глава правительства земли Рейнланд-Пфальц называется министр-президент. Так он называется во всех землях, кроме городов-земель."
+   }
   },
   {
    "id": "RP-10",
@@ -8891,7 +10160,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [
+    "gg/32",
+    "gg/73"
+   ],
+   "explanation": {
+    "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Rheinland-Pfalz keinen Außenminister. Finanzen, Justiz und Inneres haben eigene Landesminister.",
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в земле Рейнланд-Пфальц нет министра иностранных дел. Финансы, юстиция и внутренние дела — у своих министров земли."
+   }
   },
   {
    "id": "SL-01",
@@ -8926,7 +10203,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Das Wappen von Saarland zeigt vier Felder mit Löwen, Kreuz und Adlern.",
+    "ru": "На гербе земли Саар — четыре поля со львами, крестом и орлами."
+   }
   },
   {
    "id": "SL-02",
@@ -8944,7 +10226,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Neunkirchen ist ein Landkreis in Saarland. Die anderen liegen in anderen Ländern: Mecklenburgische Seenplatte in Mecklenburg-Vorpommern, Altötting in Bayern, Rhein-Sieg-Kreis in Nordrhein-Westfalen.",
+    "ru": "Neunkirchen — район (Landkreis) в земле Саар. Остальные находятся в других землях: Mecklenburgische Seenplatte — Мекленбург — Передняя Померания, Altötting — Бавария, Rhein-Sieg-Kreis — Северный Рейн — Вестфалия."
+   }
   },
   {
    "id": "SL-03",
@@ -8962,7 +10249,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Landtag ist das Parlament von Saarland. Es wird für fünf Jahre gewählt.",
+    "ru": "Ландтаг — парламент земли Саар — избирают на пять лет."
+   }
   },
   {
    "id": "SL-04",
@@ -8978,9 +10270,14 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
-   "answer": 1,
-   "answerCertain": false,
-   "topic": "land"
+   "answer": 2,
+   "answerCertain": true,
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "In Saarland darf man bei Kommunalwahlen ab 18 Jahren wählen. Bei der Bundestagswahl wählt man in ganz Deutschland ab 18 Jahren.",
+    "ru": "В земле Саар на коммунальных выборах голосуют с 18 лет. На выборах в Бундестаг по всей Германии — с 18."
+   }
   },
   {
    "id": "SL-05",
@@ -8998,7 +10295,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landesflagge von Saarland ist Schwarz-Rot-Gold mit dem Landeswappen. Man sieht sie oft an Gebäuden des Landes.",
+    "ru": "Флаг земли Саар — чёрно-красно-золотой с гербом земли. Его цвета часто видны на зданиях ведомств земли."
+   }
   },
   {
    "id": "SL-06",
@@ -9016,7 +10318,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Saarland. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
+    "ru": "О политике рассказывает Центр политического образования земли Саар. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+   }
   },
   {
    "id": "SL-07",
@@ -9034,7 +10341,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landeshauptstadt von Saarland ist Saarbrücken. Dort sitzen der Landtag und die Landesregierung.",
+    "ru": "Столица земли Саар — Saarbrücken. Там находятся парламент и правительство земли."
+   }
   },
   {
    "id": "SL-08",
@@ -9057,7 +10369,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Saarland grenzt an 1 Bundesland: Rheinland-Pfalz.",
+    "ru": "Саар находится на юго-западе у границы и граничит с 1 землёй: Рейнланд-Пфальц."
+   }
   },
   {
    "id": "SL-09",
@@ -9075,7 +10392,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Chef der Landesregierung in Saarland heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "ru": "Глава правительства земли Саар называется министр-президент. Так он называется во всех землях, кроме городов-земель."
+   }
   },
   {
    "id": "SL-10",
@@ -9093,7 +10415,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [
+    "gg/32",
+    "gg/73"
+   ],
+   "explanation": {
+    "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Saarland keinen Außenminister. Finanzen, Justiz und Inneres haben eigene Landesminister.",
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в земле Саар нет министра иностранных дел. Финансы, юстиция и внутренние дела — у своих министров земли."
+   }
   },
   {
    "id": "SN-01",
@@ -9128,7 +10458,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Das Wappen von Sachsen zeigt schwarze und gelbe Streifen mit einem grünen Rautenkranz.",
+    "ru": "На гербе земли Саксония — чёрные и жёлтые полосы с зелёным венком из ромбов."
+   }
   },
   {
    "id": "SN-02",
@@ -9146,7 +10481,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Vogtlandkreis ist ein Landkreis in Sachsen. Die anderen liegen in anderen Ländern: Altötting in Bayern, Uckermark in Brandenburg, Nordfriesland in Schleswig-Holstein.",
+    "ru": "Vogtlandkreis — район (Landkreis) в земле Саксония. Остальные находятся в других землях: Altötting — Бавария, Uckermark — Бранденбург, Nordfriesland — Шлезвиг-Гольштейн."
+   }
   },
   {
    "id": "SN-03",
@@ -9164,7 +10504,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Landtag ist das Parlament von Sachsen. Es wird für fünf Jahre gewählt.",
+    "ru": "Ландтаг — парламент земли Саксония — избирают на пять лет."
+   }
   },
   {
    "id": "SN-04",
@@ -9182,7 +10527,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "In Sachsen darf man bei Kommunalwahlen ab 18 Jahren wählen. Bei der Bundestagswahl wählt man in ganz Deutschland ab 18 Jahren.",
+    "ru": "В земле Саксония на коммунальных выборах голосуют с 18 лет. На выборах в Бундестаг по всей Германии — с 18."
+   }
   },
   {
    "id": "SN-05",
@@ -9200,7 +10550,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landesflagge von Sachsen ist Weiß-Grün. Man sieht sie oft an Gebäuden des Landes.",
+    "ru": "Флаг земли Саксония — бело-зелёный. Его цвета часто видны на зданиях ведомств земли."
+   }
   },
   {
    "id": "SN-06",
@@ -9218,7 +10573,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Sachsen. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
+    "ru": "О политике рассказывает Центр политического образования земли Саксония. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+   }
   },
   {
    "id": "SN-07",
@@ -9236,7 +10596,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landeshauptstadt von Sachsen ist Dresden. Dort sitzen der Landtag und die Landesregierung.",
+    "ru": "Столица земли Саксония — Dresden. Там находятся парламент и правительство земли."
+   }
   },
   {
    "id": "SN-08",
@@ -9259,7 +10624,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Sachsen grenzt an 4 Bundesländer: Bayern, Thüringen, Sachsen-Anhalt, Brandenburg.",
+    "ru": "Саксония находится на востоке у границы и граничит с 4 землями: Бавария, Тюрингия, Саксония-Анхальт, Бранденбург."
+   }
   },
   {
    "id": "SN-09",
@@ -9277,7 +10647,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Chef der Landesregierung in Sachsen heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "ru": "Глава правительства земли Саксония называется министр-президент. Так он называется во всех землях, кроме городов-земель."
+   }
   },
   {
    "id": "SN-10",
@@ -9295,7 +10670,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [
+    "gg/32",
+    "gg/73"
+   ],
+   "explanation": {
+    "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Sachsen keinen Außenminister. Finanzen, Justiz und Inneres haben eigene Landesminister.",
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в земле Саксония нет министра иностранных дел. Финансы, юстиция и внутренние дела — у своих министров земли."
+   }
   },
   {
    "id": "ST-01",
@@ -9330,7 +10713,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Das Wappen von Sachsen-Anhalt zeigt oben schwarz-gelbe Streifen mit Rautenkranz und Adler, unten einen Bären auf einer Mauer.",
+    "ru": "На гербе земли Саксония-Анхальт — сверху чёрно-жёлтые полосы с венком из ромбов и орлом, снизу медведя на стене."
+   }
   },
   {
    "id": "ST-02",
@@ -9348,7 +10736,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Börde ist ein Landkreis in Sachsen-Anhalt. Die anderen liegen in anderen Ländern: Ammerland in Niedersachsen, Altötting in Bayern, Uckermark in Brandenburg.",
+    "ru": "Börde — район (Landkreis) в земле Саксония-Анхальт. Остальные находятся в других землях: Ammerland — Нижняя Саксония, Altötting — Бавария, Uckermark — Бранденбург."
+   }
   },
   {
    "id": "ST-03",
@@ -9366,7 +10759,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Landtag ist das Parlament von Sachsen-Anhalt. Es wird für fünf Jahre gewählt.",
+    "ru": "Ландтаг — парламент земли Саксония-Анхальт — избирают на пять лет."
+   }
   },
   {
    "id": "ST-04",
@@ -9384,7 +10782,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "In Sachsen-Anhalt darf man bei Kommunalwahlen ab 16 Jahren wählen. Bei der Bundestagswahl wählt man in ganz Deutschland ab 18 Jahren.",
+    "ru": "В земле Саксония-Анхальт на коммунальных выборах голосуют с 16 лет. На выборах в Бундестаг по всей Германии — с 18."
+   }
   },
   {
    "id": "ST-05",
@@ -9402,7 +10805,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landesflagge von Sachsen-Anhalt ist Gelb-Schwarz. Man sieht sie oft an Gebäuden des Landes.",
+    "ru": "Флаг земли Саксония-Анхальт — жёлто-чёрный. Его цвета часто видны на зданиях ведомств земли."
+   }
   },
   {
    "id": "ST-06",
@@ -9420,7 +10828,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Sachsen-Anhalt. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
+    "ru": "О политике рассказывает Центр политического образования земли Саксония-Анхальт. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+   }
   },
   {
    "id": "ST-07",
@@ -9438,7 +10851,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landeshauptstadt von Sachsen-Anhalt ist Magdeburg. Dort sitzen der Landtag und die Landesregierung.",
+    "ru": "Столица земли Саксония-Анхальт — Magdeburg. Там находятся парламент и правительство земли."
+   }
   },
   {
    "id": "ST-08",
@@ -9461,7 +10879,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Sachsen-Anhalt grenzt an 4 Bundesländer: Niedersachsen, Brandenburg, Sachsen, Thüringen.",
+    "ru": "Саксония-Анхальт находится в середине на северо-востоке, не у границы и граничит с 4 землями: Нижняя Саксония, Бранденбург, Саксония, Тюрингия."
+   }
   },
   {
    "id": "ST-09",
@@ -9479,7 +10902,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Chef der Landesregierung in Sachsen-Anhalt heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "ru": "Глава правительства земли Саксония-Анхальт называется министр-президент. Так он называется во всех землях, кроме городов-земель."
+   }
   },
   {
    "id": "ST-10",
@@ -9497,7 +10925,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [
+    "gg/32",
+    "gg/73"
+   ],
+   "explanation": {
+    "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Sachsen-Anhalt keinen Außenminister. Finanzen, Justiz und Inneres haben eigene Landesminister.",
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в земле Саксония-Анхальт нет министра иностранных дел. Финансы, юстиция и внутренние дела — у своих министров земли."
+   }
   },
   {
    "id": "SH-01",
@@ -9532,7 +10968,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Das Wappen von Schleswig-Holstein zeigt zwei blaue Löwen und ein weißes Nesselblatt.",
+    "ru": "На гербе земли Шлезвиг-Гольштейн — двух синих львов и белый лист крапивы."
+   }
   },
   {
    "id": "SH-02",
@@ -9550,7 +10991,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Nordfriesland ist ein Landkreis in Schleswig-Holstein. Die anderen liegen in anderen Ländern: Ammerland in Niedersachsen, Mecklenburgische Seenplatte in Mecklenburg-Vorpommern, Rhein-Sieg-Kreis in Nordrhein-Westfalen.",
+    "ru": "Nordfriesland — район (Landkreis) в земле Шлезвиг-Гольштейн. Остальные находятся в других землях: Ammerland — Нижняя Саксония, Mecklenburgische Seenplatte — Мекленбург — Передняя Померания, Rhein-Sieg-Kreis — Северный Рейн — Вестфалия."
+   }
   },
   {
    "id": "SH-03",
@@ -9568,7 +11014,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Landtag ist das Parlament von Schleswig-Holstein. Es wird für fünf Jahre gewählt.",
+    "ru": "Ландтаг — парламент земли Шлезвиг-Гольштейн — избирают на пять лет."
+   }
   },
   {
    "id": "SH-04",
@@ -9586,7 +11037,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "In Schleswig-Holstein darf man bei Kommunalwahlen ab 16 Jahren wählen. Bei der Bundestagswahl wählt man in ganz Deutschland ab 18 Jahren.",
+    "ru": "В земле Шлезвиг-Гольштейн на коммунальных выборах голосуют с 16 лет. На выборах в Бундестаг по всей Германии — с 18."
+   }
   },
   {
    "id": "SH-05",
@@ -9604,7 +11060,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landesflagge von Schleswig-Holstein ist Blau-Weiß-Rot. Man sieht sie oft an Gebäuden des Landes.",
+    "ru": "Флаг земли Шлезвиг-Гольштейн — сине-бело-красный. Его цвета часто видны на зданиях ведомств земли."
+   }
   },
   {
    "id": "SH-06",
@@ -9622,7 +11083,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "In Schleswig-Holstein informiert der oder die Landesbeauftragte für politische Bildung über Politik. Diese Stelle ist neutral und gehört zu keiner Partei.",
+    "ru": "В Шлезвиг-Гольштейне о политике рассказывает уполномоченный земли по политическому образованию. Это нейтральная служба, не связанная с партиями."
+   }
   },
   {
    "id": "SH-07",
@@ -9640,7 +11106,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landeshauptstadt von Schleswig-Holstein ist Kiel. Dort sitzen der Landtag und die Landesregierung.",
+    "ru": "Столица земли Шлезвиг-Гольштейн — Kiel. Там находятся парламент и правительство земли."
+   }
   },
   {
    "id": "SH-08",
@@ -9663,7 +11134,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Schleswig-Holstein grenzt an 3 Bundesländer: Niedersachsen, Hamburg, Mecklenburg-Vorpommern.",
+    "ru": "Шлезвиг-Гольштейн находится на севере у границы с Данией и граничит с 3 землями: Нижняя Саксония, Гамбург, Мекленбург — Передняя Померания."
+   }
   },
   {
    "id": "SH-09",
@@ -9681,7 +11157,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Chef der Landesregierung in Schleswig-Holstein heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "ru": "Глава правительства земли Шлезвиг-Гольштейн называется министр-президент. Так он называется во всех землях, кроме городов-земель."
+   }
   },
   {
    "id": "SH-10",
@@ -9699,7 +11180,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [
+    "gg/32",
+    "gg/73"
+   ],
+   "explanation": {
+    "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Schleswig-Holstein keinen Außenminister. Finanzen, Justiz und Inneres haben eigene Landesminister.",
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в земле Шлезвиг-Гольштейн нет министра иностранных дел. Финансы, юстиция и внутренние дела — у своих министров земли."
+   }
   },
   {
    "id": "TH-01",
@@ -9734,7 +11223,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Das Wappen von Thüringen zeigt einen rot-weiß gestreiften Löwen mit acht Sternen auf Blau.",
+    "ru": "На гербе земли Тюрингия — красно-белого полосатого льва с восемью звёздами на синем фоне."
+   }
   },
   {
    "id": "TH-02",
@@ -9752,7 +11246,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Wartburgkreis ist ein Landkreis in Thüringen. Die anderen liegen in anderen Ländern: Ammerland in Niedersachsen, Altötting in Bayern, Nordfriesland in Schleswig-Holstein.",
+    "ru": "Wartburgkreis — район (Landkreis) в земле Тюрингия. Остальные находятся в других землях: Ammerland — Нижняя Саксония, Altötting — Бавария, Nordfriesland — Шлезвиг-Гольштейн."
+   }
   },
   {
    "id": "TH-03",
@@ -9770,7 +11269,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Landtag ist das Parlament von Thüringen. Es wird für fünf Jahre gewählt.",
+    "ru": "Ландтаг — парламент земли Тюрингия — избирают на пять лет."
+   }
   },
   {
    "id": "TH-04",
@@ -9788,7 +11292,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "In Thüringen darf man bei Kommunalwahlen ab 16 Jahren wählen. Bei der Bundestagswahl wählt man in ganz Deutschland ab 18 Jahren.",
+    "ru": "В земле Тюрингия на коммунальных выборах голосуют с 16 лет. На выборах в Бундестаг по всей Германии — с 18."
+   }
   },
   {
    "id": "TH-05",
@@ -9806,7 +11315,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landesflagge von Thüringen ist Weiß-Rot. Man sieht sie oft an Gebäuden des Landes.",
+    "ru": "Флаг земли Тюрингия — бело-красный. Его цвета часто видны на зданиях ведомств земли."
+   }
   },
   {
    "id": "TH-06",
@@ -9824,7 +11338,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Thüringen. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
+    "ru": "О политике рассказывает Центр политического образования земли Тюрингия. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+   }
   },
   {
    "id": "TH-07",
@@ -9842,7 +11361,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Die Landeshauptstadt von Thüringen ist Erfurt. Dort sitzen der Landtag und die Landesregierung.",
+    "ru": "Столица земли Тюрингия — Erfurt. Там находятся парламент и правительство земли."
+   }
   },
   {
    "id": "TH-08",
@@ -9865,7 +11389,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Thüringen grenzt an 5 Bundesländer: Bayern, Hessen, Niedersachsen, Sachsen-Anhalt, Sachsen.",
+    "ru": "Тюрингия находится в середине, не у границы и граничит с 5 землями: Бавария, Гессен, Нижняя Саксония, Саксония-Анхальт, Саксония."
+   }
   },
   {
    "id": "TH-09",
@@ -9883,7 +11412,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [],
+   "explanation": {
+    "de": "Der Chef der Landesregierung in Thüringen heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "ru": "Глава правительства земли Тюрингия называется министр-президент. Так он называется во всех землях, кроме городов-земель."
+   }
   },
   {
    "id": "TH-10",
@@ -9901,7 +11435,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "land"
+   "topic": "land",
+   "norms": [
+    "gg/32",
+    "gg/73"
+   ],
+   "explanation": {
+    "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Thüringen keinen Außenminister. Finanzen, Justiz und Inneres haben eigene Landesminister.",
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в земле Тюрингия нет министра иностранных дел. Финансы, юстиция и внутренние дела — у своих министров земли."
+   }
   }
  ]
 }

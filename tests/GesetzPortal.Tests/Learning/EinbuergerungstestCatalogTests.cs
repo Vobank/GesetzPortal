@@ -77,6 +77,24 @@ public class EinbuergerungstestCatalogTests
         Assert.InRange(Catalog.Questions.Count(q => q.AnswerCertain == false), 0, 20);
         Assert.Equal("Friedrich Merz", Answer("I-072"));
         Assert.Equal("CDU/CSU und AfD.", Answer("I-073"));
+        // Проверено владельцем на oet.bamf.de 05.11.2026
+        Assert.Equal("18", Answer("SL-04"));
+        Assert.Equal("18", Answer("RP-04"));
+    }
+
+    // Немецкие объяснения — уровень B1 (замечание владельца 05.11.2026): короткие предложения, без номеров вариантов
+    [Fact]
+    public void German_explanations_use_short_sentences()
+    {
+        Assert.All(Catalog.Questions, q =>
+        {
+            foreach (var sentence in System.Text.RegularExpressions.Regex.Split(q.Explanation!.De, @"(?<=[.!?])\s+"))
+            {
+                var withoutRefs = System.Text.RegularExpressions.Regex.Replace(sentence, @"\([^)]*\)", "");
+                Assert.True(System.Text.RegularExpressions.Regex.Matches(withoutRefs, @"\w+").Count <= 22, $"{q.Id}: {sentence}");
+            }
+            Assert.DoesNotMatch(@"\((?:это )?ответ \d\)", q.Explanation.Ru);
+        });
     }
 
     // Одинаковые по смыслу вопросы каталога должны иметь один и тот же ответ
@@ -109,7 +127,7 @@ public class EinbuergerungstestCatalogTests
     public void Explanations_have_both_languages_and_valid_norm_keys()
     {
         var explained = Catalog.Questions.Where(q => q.Explanation is not null).ToList();
-        Assert.True(explained.Count >= 30, $"объяснений {explained.Count}");
+        Assert.Equal(Catalog.Questions.Count, explained.Count);                    // все 460 (E9)
         Assert.All(explained, q =>
         {
             Assert.True(q.Explanation!.De.Length > 40 && q.Explanation.Ru.Length > 40, q.Id);

@@ -23,8 +23,9 @@
 | **Суд и долги** | Mahnbescheid; Vollstreckungsbescheid; Strafbefehl; Ankündigung des Gerichtsvollziehers | ZPO §§ 688, 692, 694, 699, 700, 802c; StPO §§ 407, 410 |
 | **Другие частые** | Rundfunkbeitrag (Beitragsservice); Krankenkasse (Beitrag, Mitgliedschaft); Meldebehörde | — (уточнить: часть — право земель, его в базе нет) |
 
-Письма арендодателя (Mieterhöhung, Kündigung, Betriebskostenabrechnung) — не ведомства, но их тоже часто спрашивают;
-предлагаю отдельным блоком позже (вопрос владельцу, раздел 8).
+**Письма арендодателя — решение владельца 05.11.2026:** сразу 3 самых частых — повышение аренды (Mieterhöhungsverlangen,
+§§ 558, 558a BGB), расчёт коммунальных расходов (Betriebskostenabrechnung, § 556 BGB), расторжение договора (Kündigung,
+§§ 568, 573, 573c BGB); остальные позже. План в целом принят.
 
 ## 3. Что объясняем на странице письма
 
