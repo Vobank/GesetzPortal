@@ -52,6 +52,24 @@ public partial class LetterCatalogTests
                 Assert.True(Regex.Matches(Regex.Replace(sentence, @"\([^)]*\)", ""), @"\w+").Count <= 22, sentence);
         });
 
+    // Замечания владельца 05.11.2026 (E13): в начале — «Коротко» (что это и главный срок, 1–2 предложения);
+    // Beratungshilfe — только в «Где помощь», не в «Что можно сделать»
+    [Fact]
+    public void Short_block_and_beratungshilfe_only_in_help()
+    {
+        Assert.All(Catalog.Letters, l =>
+        {
+            Assert.InRange(Regex.Split(l.Short.De.Trim(), @"(?<=[.!?])\s+").Length, 1, 2);
+            Assert.InRange(Regex.Split(l.Short.Ru.Trim(), @"(?<=[.!?])\s+").Length, 1, 2);
+            Assert.All(l.Actions, a =>
+            {
+                Assert.DoesNotContain("Beratungshilfe", a.De);
+                Assert.DoesNotContain("berhg 1 1", a.Refs ?? []);
+            });
+            Assert.Contains(l.Help, h => h.StartsWith("Beratungshilfe"));
+        });
+    }
+
     [Fact]
     public void Terms_link_to_the_glossary()
     {

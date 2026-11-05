@@ -19,13 +19,14 @@ public sealed record LetterPart(
     [property: JsonPropertyName("note")] LetterText Note);
 
 /// <summary>
-/// Вид письма из словаря писем (E8): как узнать, образец по частям, сроки, что можно сделать, где помощь, слова из
+/// Вид письма из словаря писем (E8): «Коротко» (что это и главный срок, E13), как узнать, образец по частям, сроки, что можно сделать, где помощь, слова из
 /// глоссария. Каждое утверждение — со ссылкой на норму из базы (решение владельца 05.11.2026).
 /// </summary>
 public sealed record Letter(
     [property: JsonPropertyName("key")] string Key,
     [property: JsonPropertyName("sender")] LetterText Sender,
     [property: JsonPropertyName("title")] LetterText Title,
+    [property: JsonPropertyName("short")] LetterText Short,
     [property: JsonPropertyName("recognize")] IReadOnlyList<LetterText> Recognize,
     [property: JsonPropertyName("sample")] IReadOnlyList<LetterPart> Sample,
     [property: JsonPropertyName("deadlines")] IReadOnlyList<LetterText> Deadlines,
@@ -35,7 +36,7 @@ public sealed record Letter(
 {
     /// <summary>Все утверждения письма (без самих выдуманных образцов): у каждого должна быть норма.</summary>
     public IEnumerable<LetterText> Statements =>
-        Recognize.Concat(Sample.Select(p => p.Note)).Concat(Deadlines).Concat(Actions);
+        new[] { Short }.Concat(Recognize).Concat(Sample.Select(p => p.Note)).Concat(Deadlines).Concat(Actions);
 }
 
 public sealed record LetterCatalogData(

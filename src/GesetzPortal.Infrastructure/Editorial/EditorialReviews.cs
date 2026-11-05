@@ -109,6 +109,7 @@ public static class AiContentParts
         lang = TextLang(lang);
         yield return l.Sender.For(lang);
         yield return l.Title.For(lang);
+        yield return l.Short.For(lang);
         foreach (var t in l.Recognize) yield return t.For(lang);
         foreach (var p in l.Sample) { yield return p.Part.For(lang); yield return p.Text; yield return p.Note.For(lang); }
         foreach (var t in l.Deadlines) yield return t.For(lang);
