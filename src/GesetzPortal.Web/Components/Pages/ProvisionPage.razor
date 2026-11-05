@@ -69,11 +69,14 @@
             </header>
 
             <div class="norm__body@(norm.IsRepealed ? " is-repealed" : null)">
-                @foreach (var s in norm.Subsections)
+                @* Якоря уникальны, даже если номер абзаца повторяется в официальном тексте (§ 31 AsylG, приложения) *@
+                @{ var anchors = SubsectionAnchors.For(norm.Subsections.Select(x => x.Number)); }
+                @for (var i = 0; i < norm.Subsections.Count; i++)
                 {
+                    var s = norm.Subsections[i];
                     @* Номер абзаца — отдельно: на компьютере на левом поле, на телефоне в начале текста (D12) *@
                     var (number, html) = ParagraphNumber.Split(ReferenceLinker.Link(s.Html, s.Links, Href), s.Number);
-                    <div class="absatz@(number is null ? null : " has-nr")" id="@(s.Number is { } n ? $"abs-{n}" : null)">
+                    <div class="absatz@(number is null ? null : " has-nr")" id="@anchors[i]">
                         @if (number is not null)
                         {
                             <span class="absatz__nr">@number</span>
