@@ -4,6 +4,7 @@
 @using GesetzPortal.Infrastructure.Topics
 @using GesetzPortal.Web.Consultation
 @using GesetzPortal.Web.Learning
+@inject GesetzPortal.Web.Editorial.EditorialRepository EditorialRegistry
 @inject LettersOptions Options
 @inject TopicNorms Norms
 @inject LawReader Reader
@@ -115,7 +116,7 @@
             </section>
         }
 
-        <AiNotice ReviewedOn="@EditorialReviews.Load().ReviewedOn(AiContentKind.Letter, letter.Key, lang, AiContentParts.Letter(letter, lang))"
+        <AiNotice ReviewedOn="@EditorialRegistry.Reviews().ReviewedOn(AiContentKind.Letter, letter.Key, lang, AiContentParts.Letter(letter, lang))"
                   LawTextBinding="true" />
         <p class="report-link"><a href="@ErrorReports.LinkFor(Lang, LetterLinks.Letter(Lang, letter.Key))">@T["ReportError"]</a></p>
     </div>

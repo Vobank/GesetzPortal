@@ -38,6 +38,14 @@ builder.Services.AddSingleton(builder.Configuration.GetSection(GesetzPortal.Web.
     ?? new GesetzPortal.Web.Learning.LearningOptions());
 builder.Services.AddSingleton(builder.Configuration.GetSection(GesetzPortal.Web.Learning.LettersOptions.Section).Get<GesetzPortal.Web.Learning.LettersOptions>()
     ?? new GesetzPortal.Web.Learning.LettersOptions());
+// Редакционная проверка и сообщения об ошибках для владельца (D46) — только локально, файлы репозитория
+var editorialOptions = builder.Configuration.GetSection(GesetzPortal.Web.Editorial.EditorialOptions.Section).Get<GesetzPortal.Web.Editorial.EditorialOptions>()
+    ?? new GesetzPortal.Web.Editorial.EditorialOptions();
+builder.Services.AddSingleton(editorialOptions);
+builder.Services.AddSingleton(new GesetzPortal.Web.Editorial.EditorialRepository(
+    (editorialOptions.RepositoryPath is { Length: > 0 } configuredRoot ? configuredRoot
+        : GesetzPortal.Infrastructure.Editorial.EditorialStore.FindRepositoryRoot(builder.Environment.ContentRootPath)) is { } repoRoot
+        ? new GesetzPortal.Infrastructure.Editorial.EditorialStore(repoRoot) : null));
 builder.Services.AddSingleton<QuestionRateLimiter>();
 // Поиск по короткой ссылке (D24): вопрос — только в памяти сервера, недолго; отдельный кэш с пределом размера
 builder.Services.AddSingleton(new SearchQueryStore(new Microsoft.Extensions.Caching.Memory.MemoryCache(
@@ -192,6 +200,7 @@ app.MapPost("/{lang}/suchen", async (string lang, HttpContext context, SearchQue
 
 // «Сообщить об ошибке»: адрес страницы и текст человека
 ErrorReports.Map(app);
+GesetzPortal.Web.Editorial.EditorialAccess.Map(app);
 
 // Проверка здоровья (D31): 200 — сайт и база работают, 503 — база недоступна. Для Docker и мониторинга; без подробностей.
 app.MapGet("/health", async (GesetzPortal.Infrastructure.Reading.SiteHealth health, HttpContext context) =>

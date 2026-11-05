@@ -19,4 +19,7 @@ public sealed class ErrorReport
     public required string Text { get; set; }
 
     public DateTimeOffset CreatedAt { get; set; }
+
+    /// <summary>Когда владелец отметил сообщение «разобрано» (страница сообщений, D46); null — не разобрано.</summary>
+    public DateTimeOffset? ResolvedAt { get; set; }
 }

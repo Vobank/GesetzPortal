@@ -35,12 +35,20 @@ public sealed class SiteFixture : IAsyncLifetime
     private IPlaywright? _playwright;
 
     public IBrowser Browser { get; private set; } = null!;
+    public string EditorialRoot { get; private set; } = "";
     public string BaseUrl { get; private set; } = "";
 
     public async Task InitializeAsync()
     {
         if (Environment.GetEnvironmentVariable("GESETZPORTAL_E2E") != "1") return;
-        _factory = new WebApplicationFactory<Program>().WithWebHostBuilder(b => b.UseEnvironment("Development"));
+        // Редакционная проверка пишет файлы репозитория — в проверках вместо него временная папка с пустым реестром (D46)
+        EditorialRoot = Path.Combine(Path.GetTempPath(), "gp-e2e-editorial-" + Guid.NewGuid().ToString("N"));
+        var registry = Path.Combine(EditorialRoot, "src", "GesetzPortal.Infrastructure", "Editorial");
+        Directory.CreateDirectory(registry);
+        File.WriteAllText(Path.Combine(registry, "editorial-reviews.json"), "{ \"reviews\": [] }");
+        _factory = new WebApplicationFactory<Program>().WithWebHostBuilder(b => b
+            .UseEnvironment("Development")
+            .UseSetting("Editorial:RepositoryPath", EditorialRoot));
         _factory.UseKestrel(0);
         _factory.StartServer();
         var addresses = _factory.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses;
@@ -65,6 +73,7 @@ public sealed class SiteFixture : IAsyncLifetime
         if (Browser is not null) await Browser.CloseAsync();
         _playwright?.Dispose();
         if (_factory is not null) await _factory.DisposeAsync();
+        if (Directory.Exists(EditorialRoot)) Directory.Delete(EditorialRoot, recursive: true);
     }
 }
 
@@ -202,6 +211,48 @@ public class PhoneE2ETests(SiteFixture site)
         var saved = await page.EvaluateAsync<string>("() => localStorage.getItem('gp-cards-v1')");
         Assert.Contains(first!, saved);
         Assert.Contains(second!, saved);
+    }
+
+    [E2EFact]
+    public async Task Editorial_review_mark_reviewed_and_remark()
+    {
+        var page = await site.PhoneAsync();
+        await page.GotoAsync(Url("/ru/redaktion?art=letter&status=offen"));
+        await page.Locator(".editorial-list a").First.ClickAsync();
+        await page.WaitForURLAsync(new Regex("/ru/redaktion/text"));
+        await Assertions.Expect(page.Locator(".editorial-state-line")).ToContainTextAsync("Не проверено");
+        await page.ClickAsync("form[action$='/redaktion/pruefen'] button");
+        await Assertions.Expect(page.Locator(".editorial-ok")).ToContainTextAsync("проверено");
+        await Assertions.Expect(page.Locator(".editorial-state-line")).ToContainTextAsync("Проверено редакцией");
+        // На странице письма — сразу «проверено редакцией <дата>» (локально реестр читается из файла)
+        var reviewUrl = page.Url;
+        await page.ClickAsync("a:text-is('открыть на сайте')");
+        await Assertions.Expect(page.Locator(".ai-notice")).ToContainTextAsync("проверено редакцией");
+        await page.GotoAsync(reviewUrl);
+        await page.FillAsync("#remark", "Проверка E2E: замечание");
+        await page.ClickAsync("form[action$='/redaktion/bemerkung'] button");
+        await Assertions.Expect(page.Locator(".editorial-remarks")).ToContainTextAsync("Проверка E2E: замечание");
+        // Записано во временный реестр и файл замечаний, а не в репозиторий
+        Assert.Contains("\"kind\": \"letter\"", File.ReadAllText(Path.Combine(site.EditorialRoot, "src", "GesetzPortal.Infrastructure", "Editorial", "editorial-reviews.json")));
+        Assert.Contains("Проверка E2E", File.ReadAllText(Path.Combine(site.EditorialRoot, "docs", "editorial", "remarks.json")));
+        await AssertNoHorizontalScrollAsync(page);
+    }
+
+    [E2EFact]
+    public async Task Error_reports_filter_by_page_and_mark_resolved()
+    {
+        var page = await site.PhoneAsync();
+        var marker = "[E2E] " + Guid.NewGuid().ToString("N")[..8];
+        await page.GotoAsync(Url("/ru/fehler?seite=%2Fru%2Fgesetze%2Fbgb%2F573"));
+        await page.FillAsync("textarea[name=text]", marker);
+        await page.ClickAsync(".report-form button[type=submit]");
+        await page.GotoAsync(Url("/ru/redaktion/fehler?seite=%2Fru%2Fgesetze%2Fbgb%2F573&status=offen"));
+        var item = page.Locator(".editorial-reports li", new() { HasText = marker });
+        await Assertions.Expect(item).ToBeVisibleAsync();
+        await item.Locator("button").ClickAsync();
+        await Assertions.Expect(page.Locator(".editorial-reports li", new() { HasText = marker })).ToHaveCountAsync(0);
+        await page.GotoAsync(Url("/ru/redaktion/fehler?seite=%2Fru%2Fgesetze%2Fbgb%2F573&status=erledigt"));
+        await Assertions.Expect(page.Locator(".editorial-reports li", new() { HasText = marker })).ToContainTextAsync("разобрано");
     }
 
     [E2EFact]

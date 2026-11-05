@@ -3,6 +3,7 @@
 @using GesetzPortal.Infrastructure.Learning
 @using GesetzPortal.Infrastructure.Topics
 @using GesetzPortal.Web.Learning
+@inject GesetzPortal.Web.Editorial.EditorialRepository EditorialRegistry
 @inject LearningOptions Options
 @inject TopicNorms Norms
 @inject NavigationManager Nav
@@ -83,7 +84,7 @@
                             }
                         </p>
                     }
-                    <AiNotice ReviewedOn="@GesetzPortal.Infrastructure.Editorial.EditorialReviews.Load().ReviewedOn(
+                    <AiNotice ReviewedOn="@EditorialRegistry.Reviews().ReviewedOn(
                         GesetzPortal.Infrastructure.Editorial.AiContentKind.TestExplanation, q.Id, ContentLang,
                         GesetzPortal.Infrastructure.Editorial.AiContentParts.Explanation(q, ContentLang))" LawTextBinding="true" />
                 }

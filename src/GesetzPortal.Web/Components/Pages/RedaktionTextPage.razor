@@ -1,0 +1,127 @@
+@page "/{Lang}/redaktion/text"
+@using GesetzPortal.Infrastructure.Editorial
+@using GesetzPortal.Web.Editorial
+@inject EditorialOptions Options
+@inject EditorialRepository Repository
+@inject NavigationManager Nav
+
+@* Один текст ИИ для редакционной проверки (D46): строки текста, кнопки «Проверено» и «Замечание», прежние замечания.
+   «Проверено» пишет в реестр D42 отпечаток именно этого текста: изменится текст — отметка снимется сама. *@
+
+<PageTitle>Проверка: @(_text?.Title) – GesetzPortal</PageTitle>
+<HeadContent><meta name="robots" content="noindex, nofollow" /></HeadContent>
+
+@if (_text is { } text)
+{
+    <div class="page-reading editorial" lang="ru">
+        <p class="trail-simple"><a href="@($"/{Lang}/redaktion?art={text.Kind}&sprache={text.Lang}")">‹ Редакционная проверка</a></p>
+        <header class="page-head">
+            <h1>@text.Title</h1>
+            <p class="editorial-meta">
+                @KindLabel(text.Kind) · текст на языке «@text.Lang» ·
+                <a href="@text.PublicPath">открыть на сайте</a>
+            </p>
+        </header>
+
+        @if (Ok == "geprueft") { <p class="editorial-ok" role="status">Отмечено: проверено @_reviewedOn?.ToString("dd.MM.yyyy").</p> }
+        @if (Ok == "bemerkung") { <p class="editorial-ok" role="status">Замечание сохранено — Claude Code его увидит.</p> }
+
+        <p class="editorial-state-line">
+            @if (_entry is null) { <span>Не проверено.</span> }
+            else if (_entry.Hash == text.Hash) { <span>Проверено редакцией @_entry.Date.ToString("dd.MM.yyyy").</span> }
+            else { <span>Текст изменился после проверки @_entry.Date.ToString("dd.MM.yyyy") — нужно проверить снова.</span> }
+        </p>
+
+        <dl class="editorial-lines">
+            @foreach (var line in text.Lines)
+            {
+                <dt>@line.Label</dt>
+                <dd lang="@(line.Lang ?? text.Lang)">@line.Text</dd>
+            }
+        </dl>
+
+        <div class="editorial-actions">
+            <form method="post" action="@($"/{Lang}/redaktion/pruefen")">
+                <AntiforgeryToken />
+                <input type="hidden" name="art" value="@text.Kind" />
+                <input type="hidden" name="id" value="@text.Id" />
+                <input type="hidden" name="sprache" value="@text.Lang" />
+                <button class="button" type="submit" disabled="@(_entry?.Hash == text.Hash)">Проверено</button>
+            </form>
+            @if (_next is { } next)
+            {
+                <a class="button-secondary" href="@EditorialAccess.TextUrl(Lang, next.Kind, next.Id, next.Lang)">Следующий непроверенный ›</a>
+            }
+        </div>
+
+        <form class="editorial-remark" method="post" action="@($"/{Lang}/redaktion/bemerkung")">
+            <AntiforgeryToken />
+            <input type="hidden" name="art" value="@text.Kind" />
+            <input type="hidden" name="id" value="@text.Id" />
+            <input type="hidden" name="sprache" value="@text.Lang" />
+            <label for="remark">Замечание</label>
+            <textarea id="remark" name="text" rows="4" maxlength="4000" required></textarea>
+            <button class="button-secondary" type="submit">Сохранить замечание</button>
+        </form>
+
+        @if (_remarks.Count > 0)
+        {
+            <section aria-labelledby="remarks">
+                <h2 id="remarks">Замечания</h2>
+                <ul class="editorial-remarks">
+                    @foreach (var r in _remarks)
+                    {
+                        <li>
+                            <span class="editorial-meta">@r.Date.ToString("dd.MM.yyyy") · @(r.Done ? "учтено" : "открыто")@(r.TextHash != text.Hash ? " · текст с тех пор изменён" : "")</span>
+                            <p>@r.Text</p>
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+    [SupplyParameterFromQuery(Name = "art")] public string? Art { get; set; }
+    [SupplyParameterFromQuery(Name = "id")] public string? Id { get; set; }
+    [SupplyParameterFromQuery(Name = "sprache")] public string? Sprache { get; set; }
+    [SupplyParameterFromQuery(Name = "ok")] public string? Ok { get; set; }
+
+    private EditorialText? _text;
+    private EditorialReview? _entry;
+    private DateOnly? _reviewedOn;
+    private EditorialText? _next;
+    private List<EditorialRemark> _remarks = [];
+
+    private static string KindLabel(string kind) => kind switch
+    {
+        AiContentKind.Letter => "письмо",
+        AiContentKind.TestExplanation => "объяснение теста",
+        AiContentKind.Glossary => "глоссарий",
+        _ => "тема",
+    };
+
+    protected override void OnInitialized()
+    {
+        if (!SupportedLanguages.IsSupported(Lang) || !EditorialAccess.Allowed(HttpContext, Options, Repository)
+            || Art is null || Id is null || EditorialTexts.Find(Art, Id, Sprache == "de" ? "de" : "ru") is not { } text)
+        {
+            Nav.NotFound();
+            return;
+        }
+        _text = text;
+        var store = Repository.Store!;
+        var reviews = store.Reviews();
+        _entry = reviews.Find(text.Kind, text.Id, text.Lang);
+        _reviewedOn = _entry?.Date;
+        _remarks = [.. store.Remarks().Where(r => r.Kind == text.Kind && r.TextId == text.Id && r.Lang == text.Lang).OrderByDescending(r => r.Date)];
+        // Следующий непроверенный того же вида и языка — по порядку каталога
+        var all = EditorialTexts.Of(text.Kind, text.Lang).ToList();
+        var index = all.FindIndex(t => t.Id == text.Id);
+        _next = all.Skip(index + 1).Concat(all.Take(index))
+            .FirstOrDefault(t => reviews.Find(t.Kind, t.Id, t.Lang) is not { } e || e.Hash != t.Hash);
+    }
+}

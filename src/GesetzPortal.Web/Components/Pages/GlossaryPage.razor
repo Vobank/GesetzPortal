@@ -1,4 +1,5 @@
 @page "/{Lang}/glossar"
+@inject GesetzPortal.Web.Editorial.EditorialRepository EditorialRegistry
 @inject LawReader Reader
 @inject NavigationManager Nav
 @inject IStringLocalizer<SharedResource> T
@@ -103,7 +104,7 @@
 
     /// <summary>Дата проверки редакцией того, что видно у термина на этой странице (D42): перевод, пояснение, определение.</summary>
     private DateOnly? ReviewedOn(GlossaryEntry e) =>
-        GesetzPortal.Infrastructure.Editorial.EditorialReviews.Load().ReviewedOn(
+        EditorialRegistry.Reviews().ReviewedOn(
             GesetzPortal.Infrastructure.Editorial.AiContentKind.Glossary, e.Term, Lang,
             GesetzPortal.Infrastructure.Editorial.AiContentParts.Glossary(e.Term, e.Translation, e.Explanation, e.Definition));
 

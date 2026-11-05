@@ -1,6 +1,7 @@
 @page "/{Lang}/themen/{Slug}"
 @using GesetzPortal.Infrastructure.Topics
 @using GesetzPortal.Web.Consultation
+@inject GesetzPortal.Web.Editorial.EditorialRepository EditorialRegistry
 @inject TopicCatalog Catalog
 @inject TopicNorms Norms
 @inject TopicPageOptions Options
@@ -110,7 +111,7 @@
         </section>
 
         <p class="topic-footer">@T["TopicFooter", Catalog.CheckedOn.ToString("dd.MM.yyyy")]</p>
-        <AiNotice ReviewedOn="@GesetzPortal.Infrastructure.Editorial.EditorialReviews.Load().ReviewedOn(
+        <AiNotice ReviewedOn="@EditorialRegistry.Reviews().ReviewedOn(
             GesetzPortal.Infrastructure.Editorial.AiContentKind.Topic, topic.Slug, lang,
             GesetzPortal.Infrastructure.Editorial.AiContentParts.Topic(topic, lang))" />
         <p class="report-link"><a href="@ErrorReports.LinkFor(Lang, $"/{Lang}/themen/{Slug}")">@T["ReportError"]</a></p>

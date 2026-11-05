@@ -1,0 +1,92 @@
+@page "/{Lang}/redaktion/fehler"
+@using GesetzPortal.Core.Feedback
+@using GesetzPortal.Web.Editorial
+@inject EditorialOptions Options
+@inject EditorialRepository Repository
+@inject ErrorReportStore Reports
+@inject NavigationManager Nav
+
+@* Сообщения «Сообщить об ошибке» для владельца (D46): список, фильтр по странице и состоянию, отметка «разобрано».
+   Только локально (как редакционная проверка). *@
+
+<PageTitle>Сообщения об ошибках – GesetzPortal</PageTitle>
+<HeadContent><meta name="robots" content="noindex, nofollow" /></HeadContent>
+
+@if (_ok)
+{
+    <div class="page-reading editorial" lang="ru">
+        <p class="trail-simple"><a href="@($"/{Lang}/redaktion")">‹ Редакционная проверка</a></p>
+        <header class="page-head">
+            <h1>Сообщения об ошибках</h1>
+            <p class="lede">Что посетители написали через «Сообщить об ошибке». Хранятся полгода; без имени, e-mail и IP.</p>
+        </header>
+
+        <form class="editorial-filter" method="get" action="@($"/{Lang}/redaktion/fehler")">
+            <label>Страница
+                <select name="seite">
+                    <option value="" selected="@string.IsNullOrEmpty(Seite)">все страницы</option>
+                    @foreach (var p in _pages)
+                    {
+                        <option value="@p.PagePath" selected="@(Seite == p.PagePath)">@p.PagePath (@p.Open из @p.Total)</option>
+                    }
+                </select>
+            </label>
+            <label>Состояние
+                <select name="status">
+                    <option value="offen" selected="@(StatusValue == "offen")">не разобрано</option>
+                    <option value="erledigt" selected="@(StatusValue == "erledigt")">разобрано</option>
+                    <option value="alle" selected="@(StatusValue == "alle")">все</option>
+                </select>
+            </label>
+            <button class="button" type="submit">Показать</button>
+        </form>
+
+        @if (_reports.Count == 0)
+        {
+            <p class="note">Сообщений нет.</p>
+        }
+        <ol class="editorial-reports">
+            @foreach (var r in _reports)
+            {
+                <li class="@(r.ResolvedAt is null ? null : "is-resolved")">
+                    <p class="editorial-meta">
+                        @SiteLanguage.BerlinDate(r.CreatedAt) · язык @r.LanguageCode ·
+                        <a href="@r.PagePath">@(string.IsNullOrEmpty(r.PagePath) ? "(без страницы)" : r.PagePath)</a>
+                        @if (r.ResolvedAt is { } resolved) { <span> · разобрано @SiteLanguage.BerlinDate(resolved)</span> }
+                    </p>
+                    <p class="editorial-report-text">@r.Text</p>
+                    <form method="post" action="@($"/{Lang}/redaktion/fehler-erledigt")">
+                        <AntiforgeryToken />
+                        <input type="hidden" name="id" value="@r.Id" />
+                        <input type="hidden" name="erledigt" value="@(r.ResolvedAt is null ? "1" : "0")" />
+                        <input type="hidden" name="zurueck" value="@Back" />
+                        <button class="button-secondary" type="submit">@(r.ResolvedAt is null ? "Разобрано" : "Вернуть в неразобранные")</button>
+                    </form>
+                </li>
+            }
+        </ol>
+    </div>
+}
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+    [SupplyParameterFromQuery(Name = "seite")] public string? Seite { get; set; }
+    [SupplyParameterFromQuery(Name = "status")] public string? Status { get; set; }
+
+    private bool _ok;
+    private IReadOnlyList<ErrorReport> _reports = [];
+    private IReadOnlyList<GesetzPortal.Infrastructure.Reading.ErrorReportPageCount> _pages = [];
+
+    private string StatusValue => Status is "erledigt" or "alle" ? Status : "offen";
+
+    private string Back => $"/{Lang}/redaktion/fehler?seite={Uri.EscapeDataString(Seite ?? "")}&status={StatusValue}";
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!SupportedLanguages.IsSupported(Lang) || !EditorialAccess.Allowed(HttpContext, Options, Repository)) { Nav.NotFound(); return; }
+        _ok = true;
+        _pages = await Reports.PagesAsync(CancellationToken.None);
+        _reports = await Reports.ListAsync(Seite, StatusValue switch { "offen" => true, "erledigt" => false, _ => null }, 500, CancellationToken.None);
+    }
+}

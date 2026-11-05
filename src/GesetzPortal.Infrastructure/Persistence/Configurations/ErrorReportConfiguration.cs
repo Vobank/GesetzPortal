@@ -15,5 +15,6 @@ public sealed class ErrorReportConfiguration : IEntityTypeConfiguration<ErrorRep
         b.Property(x => x.PagePath).HasMaxLength(MaxPathLength);
         b.Property(x => x.Text).HasMaxLength(MaxTextLength);
         b.HasIndex(x => x.CreatedAt);
+        b.HasIndex(x => x.PagePath);
     }
 }

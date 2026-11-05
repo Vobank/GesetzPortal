@@ -71,6 +71,8 @@ public class VisibleLanguagesTests
         Assert.Equal("Anlage", json.RootElement.GetProperty("Learning").GetProperty("CatalogSource").GetString());
         // Словарь писем (E11) — черновик, только локально
         Assert.False(json.RootElement.GetProperty("Letters").GetProperty("Enabled").GetBoolean());
+        // Редакционная проверка и сообщения об ошибках (D46) — только локально у владельца
+        Assert.False(json.RootElement.GetProperty("Editorial").GetProperty("Enabled").GetBoolean());
         Assert.Equal("Off", json.RootElement.GetProperty("QueryRewrite").GetProperty("Provider").GetString());
     }
 

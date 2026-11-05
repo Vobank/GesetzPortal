@@ -1,0 +1,147 @@
+@page "/{Lang}/redaktion"
+@using GesetzPortal.Infrastructure.Editorial
+@using GesetzPortal.Web.Editorial
+@inject EditorialOptions Options
+@inject EditorialRepository Repository
+@inject ErrorReportStore Reports
+@inject NavigationManager Nav
+
+@* Редакционная проверка (D46): список текстов ИИ с фильтром «не проверено». Только для владельца, только локально —
+   поэтому без перевода на 12 языков (русский). Отметка «проверено» — реестр D42. *@
+
+<PageTitle>Редакционная проверка – GesetzPortal</PageTitle>
+<HeadContent><meta name="robots" content="noindex, nofollow" /></HeadContent>
+
+@if (_ok)
+{
+    <div class="page-reading editorial" lang="ru">
+        <header class="page-head">
+            <h1>Редакционная проверка</h1>
+            <p class="lede">Тексты, подготовленные с помощью ИИ: письма, объяснения теста, глоссарий, темы. Отметка «проверено» и
+                замечания сохраняются в репозитории — Claude Code их видит и учитывает.</p>
+        </header>
+        <p class="note">Только на этом компьютере; на рабочем сайте выключено. Сообщения «Сообщить об ошибке» —
+            <a href="@($"/{Lang}/redaktion/fehler")">отдельная страница</a> (не разобрано: @_openReports).</p>
+
+        <table class="editorial-summary">
+            <thead><tr><th>Вид</th><th>Всего</th><th>Проверено</th><th>Изменено после проверки</th><th>Не проверено</th><th>Замечаний открыто</th></tr></thead>
+            <tbody>
+                @foreach (var (kind, label) in Kinds)
+                {
+                    var items = _rows.Where(r => r.Text.Kind == kind).ToList();
+                    <tr>
+                        <th scope="row">@label</th>
+                        <td>@items.Count</td>
+                        <td>@items.Count(r => r.State == State.Reviewed)</td>
+                        <td>@items.Count(r => r.State == State.Changed)</td>
+                        <td>@items.Count(r => r.State == State.Open)</td>
+                        <td>@items.Sum(r => r.OpenRemarks)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <form class="editorial-filter" method="get" action="@($"/{Lang}/redaktion")">
+            <label>Вид
+                <select name="art">
+                    <option value="alle" selected="@(Art == "alle")">все</option>
+                    @foreach (var (kind, label) in Kinds) { <option value="@kind" selected="@(Art == kind)">@label</option> }
+                </select>
+            </label>
+            <label>Язык текста
+                <select name="sprache">
+                    <option value="ru" selected="@(Sprache == "ru")">русский</option>
+                    <option value="de" selected="@(Sprache == "de")">немецкий</option>
+                </select>
+            </label>
+            <label>Состояние
+                <select name="status">
+                    <option value="offen" selected="@(Status == "offen")">не проверено</option>
+                    <option value="geaendert" selected="@(Status == "geaendert")">изменено после проверки</option>
+                    <option value="geprueft" selected="@(Status == "geprueft")">проверено</option>
+                    <option value="bemerkung" selected="@(Status == "bemerkung")">с открытыми замечаниями</option>
+                    <option value="alle" selected="@(Status == "alle")">все</option>
+                </select>
+            </label>
+            <button class="button" type="submit">Показать</button>
+        </form>
+
+        <p>Найдено: @_filtered.Count@(_filtered.Count > PageSize ? $" (показаны {Page * PageSize + 1}–{Math.Min((Page + 1) * PageSize, _filtered.Count)})" : "").</p>
+        <ol class="editorial-list" start="@(Page * PageSize + 1)">
+            @foreach (var row in _filtered.Skip(Page * PageSize).Take(PageSize))
+            {
+                <li>
+                    <a href="@EditorialAccess.TextUrl(Lang, row.Text.Kind, row.Text.Id, row.Text.Lang)">@row.Text.Title</a>
+                    <span class="editorial-tag">@KindLabel(row.Text.Kind)</span>
+                    <span class="editorial-state editorial-state--@row.State.ToString().ToLowerInvariant()">@StateLabel(row)</span>
+                    @if (row.OpenRemarks > 0) { <span class="editorial-tag">замечаний: @row.OpenRemarks</span> }
+                </li>
+            }
+        </ol>
+        @if (_filtered.Count > (Page + 1) * PageSize)
+        {
+            <p><a href="@($"/{Lang}/redaktion?art={Art}&sprache={Sprache}&status={Status}&blatt={Page + 1}")">Следующие @PageSize ›</a></p>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+    [SupplyParameterFromQuery(Name = "art")] public string? ArtQuery { get; set; }
+    [SupplyParameterFromQuery(Name = "sprache")] public string? SpracheQuery { get; set; }
+    [SupplyParameterFromQuery(Name = "status")] public string? StatusQuery { get; set; }
+    [SupplyParameterFromQuery(Name = "blatt")] public int? Blatt { get; set; }
+
+    private const int PageSize = 100;
+
+    internal enum State { Open, Changed, Reviewed }
+
+    private sealed record Row(EditorialText Text, State State, DateOnly? ReviewedOn, int OpenRemarks);
+
+    private static readonly (string Kind, string Label)[] Kinds =
+        [(AiContentKind.Letter, "письма"), (AiContentKind.TestExplanation, "объяснения теста"), (AiContentKind.Glossary, "глоссарий"), (AiContentKind.Topic, "темы")];
+
+    private bool _ok;
+    private List<Row> _rows = [];
+    private List<Row> _filtered = [];
+    private int _openReports;
+
+    private string Art => ArtQuery is "letter" or "test" or "glossary" or "topic" ? ArtQuery : "alle";
+    private string Sprache => SpracheQuery == "de" ? "de" : "ru";
+    private string Status => StatusQuery is "geaendert" or "geprueft" or "bemerkung" or "alle" ? StatusQuery : "offen";
+    private int Page => Math.Max(Blatt ?? 0, 0);
+
+    private static string KindLabel(string kind) => Kinds.FirstOrDefault(k => k.Kind == kind).Label ?? kind;
+
+    private static string StateLabel(Row row) => row.State switch
+    {
+        State.Reviewed => $"проверено {row.ReviewedOn:dd.MM.yyyy}",
+        State.Changed => $"изменено после проверки {row.ReviewedOn:dd.MM.yyyy}",
+        _ => "не проверено",
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!SupportedLanguages.IsSupported(Lang) || !EditorialAccess.Allowed(HttpContext, Options, Repository)) { Nav.NotFound(); return; }
+        _ok = true;
+        var store = Repository.Store!;
+        var reviews = store.Reviews();
+        var remarks = store.Remarks().Where(r => !r.Done).ToList();
+        _rows = [.. EditorialTexts.All().Where(t => t.Lang == Sprache).Select(t =>
+        {
+            var entry = reviews.Find(t.Kind, t.Id, t.Lang);
+            var state = entry is null ? State.Open : entry.Hash == t.Hash ? State.Reviewed : State.Changed;
+            return new Row(t, state, entry?.Date, remarks.Count(r => r.Kind == t.Kind && r.TextId == t.Id && r.Lang == t.Lang));
+        })];
+        _filtered = [.. _rows.Where(r => Art == "alle" || r.Text.Kind == Art).Where(r => Status switch
+        {
+            "offen" => r.State == State.Open,
+            "geaendert" => r.State == State.Changed,
+            "geprueft" => r.State == State.Reviewed,
+            "bemerkung" => r.OpenRemarks > 0,
+            _ => true,
+        })];
+        _openReports = (await Reports.PagesAsync(CancellationToken.None)).Sum(p => p.Open);
+    }
+}
