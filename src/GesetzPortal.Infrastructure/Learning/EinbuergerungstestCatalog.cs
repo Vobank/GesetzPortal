@@ -10,7 +10,11 @@ public sealed record EinbuergerungstestMeta(
     string BamfStand,
     string BamfSha256,
     string Anlage,
-    IReadOnlyList<string> Renumbered);
+    IReadOnlyList<string> Renumbered,
+    IReadOnlyList<OwnerCheck>? OwnerChecked = null);
+
+/// <summary>Ответы, которые владелец сверил с официальным онлайн-тестом BAMF (oet.bamf.de): дата и вопросы.</summary>
+public sealed record OwnerCheck(string Date, string Source, IReadOnlyList<string> Ids);
 
 public sealed record EinbuergerungstestCatalogData(EinbuergerungstestMeta Meta, IReadOnlyList<TestQuestion> Questions)
 {

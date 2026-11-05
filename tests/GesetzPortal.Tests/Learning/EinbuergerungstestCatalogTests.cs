@@ -82,6 +82,20 @@ public class EinbuergerungstestCatalogTests
         Assert.Equal("18", Answer("RP-04"));
     }
 
+    // Владелец сверил 16 ответов с официальным онлайн-тестом BAMF (05.11.2026): все совпали (SL-04 — после исправления)
+    [Fact]
+    public void Owner_checked_answers_are_recorded_and_certain()
+    {
+        var checkedIds = Catalog.Meta.OwnerChecked!.SelectMany(c => c.Ids).ToList();
+        Assert.Equal(16, checkedIds.Distinct().Count());
+        Assert.All(checkedIds, id => Assert.True(ById[id].AnswerCertain, id));
+        Assert.All(Catalog.Meta.OwnerChecked!, c => Assert.Equal("oet.bamf.de", c.Source));
+        Assert.Equal(["16", "16", "16", "16", "16", "16", "16"],
+            new[] { "BW-04", "MV-04", "NI-04", "NW-04", "ST-04", "SH-04", "TH-04" }.Select(Answer));
+        Assert.Equal(("5", "5", "rot-weiß"), (Answer("MV-03"), Answer("NW-03"), Answer("HB-05")));
+        Assert.DoesNotContain(Catalog.Questions, q => q.AnswerCertain == false);   // спорных больше нет
+    }
+
     // Немецкие объяснения — уровень B1 (замечание владельца 05.11.2026): короткие предложения, без номеров вариантов
     [Fact]
     public void German_explanations_use_short_sentences()

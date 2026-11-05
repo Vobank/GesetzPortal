@@ -131,9 +131,11 @@ for a in alts:
     by_page.setdefault(a['page'], []).append(a['alt'].strip())
 
 # ---------- прежний выход: ответы, темы, объяснения ----------
-previous = {}
+previous, previous_meta = {}, {}
 try:
-    for q in json.load(io.open(OUT, encoding='utf-8-sig'))['questions']:
+    old_catalog = json.load(io.open(OUT, encoding='utf-8-sig'))
+    previous_meta = old_catalog.get('meta', {})
+    for q in old_catalog['questions']:
         previous[q['id']] = q
 except FileNotFoundError:
     pass
@@ -179,6 +181,8 @@ meta = {
     'anlage': 'Anlage 1 EinbTestV (gesetze-im-internet.de, einbtestv), zuletzt geändert durch die 2. ÄndVO vom 21.06.2024',
     'renumbered': renumbered,
 }
+if 'ownerChecked' in previous_meta:          # проверки владельца на oet.bamf.de переносятся
+    meta['ownerChecked'] = previous_meta['ownerChecked']
 io.open(OUT, 'w', encoding='utf-8', newline='\n').write(
     json.dumps({'meta': meta, 'questions': questions}, ensure_ascii=False, indent=1) + '\n')
 print('вопросов', len(questions), 'из BAMF', sum(q['source'] == 'bamf' for q in questions),

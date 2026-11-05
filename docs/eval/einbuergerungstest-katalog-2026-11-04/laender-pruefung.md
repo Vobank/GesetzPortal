@@ -36,7 +36,9 @@ Kinderhilfswerk «Wahlalter Kommunalwahlen» (июль 2025) и поиск из�
 | SH | 16 ✓ | 5 ✓ | Blau-Weiß-Rot ✓ | MP ✓ | DKHW (§ 3 GKWG); [Verf SH](https://www.landtag.ltsh.de/export/sites/ltsh/service/downloadgallery/kurzinfos/06_Landesverfassung.pdf); [schleswig-holstein.de](https://www.schleswig-holstein.de/DE/landesregierung/themen/kultur/landeskunde/landeskunde-flagge) |
 | TH | 16 ✓ | 5 ✓ | Weiß-Rot ✓ | MP ✓ | DKHW (§ 1 ThürKWG); [ThürVerf](https://www.thueringer-landtag.de/fileadmin/Redaktion/1-Hauptmenue/6-Service_und_Kontakt/8-Publikationen/Dokumente/Verfassung_DIN_A_6_Internet.pdf) |
 
-## Всё ещё не до конца уверен — владельцу проверить на oet.bamf.de
+## Проверено владельцем на oet.bamf.de (05.11.2026) — все 10 совпали
+
+Ранее помечены как «не до конца уверен»; владелец сверил их с официальным онлайн-тестом BAMF — ответы верны.
 
 1. **HB-05 (флаг Бремена, «rot-weiß»)** — в конституции Бремена цвета не названы; официального описания флага не нашли.
 2. **Возраст 16 на коммунальных выборах в BW, MV, NI, NW, ST, SH, TH** (BW-04, MV-04, NI-04, NW-04, ST-04, SH-04, TH-04) —

@@ -6,6 +6,30 @@
   "anlage": "Anlage 1 EinbTestV (gesetze-im-internet.de, einbtestv), zuletzt geändert durch die 2. ÄndVO vom 21.06.2024",
   "renumbered": [
    "Brandenburg 2→3"
+  ],
+  "ownerChecked": [
+   {
+    "date": "2026-11-05",
+    "source": "oet.bamf.de",
+    "ids": [
+     "I-072",
+     "I-073",
+     "I-075",
+     "I-213",
+     "RP-04",
+     "SL-04",
+     "HB-05",
+     "BW-04",
+     "MV-03",
+     "MV-04",
+     "NI-04",
+     "NW-03",
+     "NW-04",
+     "ST-04",
+     "SH-04",
+     "TH-04"
+    ]
+   }
   ]
  },
  "questions": [
