@@ -658,8 +658,8 @@
    "topic": "grundrechte",
    "norms": [],
    "explanation": {
-    "de": "Die deutsche Verfassung heißt Grundgesetz. Es gilt seit dem 23. Mai 1949. Es enthält die Grundrechte und die Regeln für den Staat.",
-    "ru": "Конституция Германии называется Основной закон (Grundgesetz). Он действует с 23 мая 1949 года. В нём — основные права и правила устройства государства."
+    "de": "Die deutsche Verfassung heißt Grundgesetz. Es gilt seit dem 23. Mai 1949. Es enthält die Grundrechte, zum Beispiel die Menschenwürde und die Meinungsfreiheit. Es regelt auch, was Bundestag, Bundesrat, Bundesregierung, Bundespräsident und Bundesverfassungsgericht tun.",
+    "ru": "Конституция Германии называется Основной закон (Grundgesetz). Он действует с 23 мая 1949 года. В нём — основные права, например человеческое достоинство и свобода мнений. Он также определяет, чем занимаются Бундестаг, Бундесрат, федеральное правительство, Федеральный президент и Федеральный конституционный суд."
    }
   },
   {
@@ -1292,8 +1292,8 @@
    "topic": "staat",
    "norms": [],
    "explanation": {
-    "de": "Das Wappentier der Bundesrepublik ist der Adler. Man sieht ihn zum Beispiel im Bundeswappen und im Bundestag. Löwe, Bär und Pferd findet man in Wappen einiger Bundesländer.",
-    "ru": "Геральдическое животное ФРГ — орёл. Его видно, например, на федеральном гербе и в Бундестаге. Льва, медведя и коня можно найти на гербах некоторых земель."
+    "de": "Das Wappentier der Bundesrepublik ist der Adler. Man sieht ihn zum Beispiel im Bundeswappen und im Bundestag. Die anderen Tiere sieht man in Wappen von Bundesländern. Den Bären hat Berlin, das Pferd hat Niedersachsen, einen Löwen hat zum Beispiel Hessen.",
+    "ru": "Геральдическое животное ФРГ — орёл. Его видно, например, на федеральном гербе и в Бундестаге. Остальные животные есть на гербах земель: медведь — на гербе Берлина, конь — на гербе Нижней Саксонии, лев — например, на гербе Гессена."
    }
   },
   {
@@ -1365,8 +1365,8 @@
     "gg/20"
    ],
    "explanation": {
-    "de": "Es gibt drei staatliche Gewalten: Gesetzgebung, Regierung und Verwaltung, Rechtsprechung (Art. 20 Abs. 2 GG). Die Presse ist frei und keine staatliche Gewalt. Sie kontrolliert aber oft die Politik.",
-    "ru": "Есть три ветви государственной власти: законодательная, исполнительная (правительство и администрация) и судебная (Art. 20 Abs. 2 GG). Пресса свободна и не является государственной властью, хотя часто контролирует политику."
+    "de": "Es gibt drei staatliche Gewalten: Gesetzgebung, Regierung und Verwaltung, Rechtsprechung (Art. 20 Abs. 2 GG). Die Presse ist frei und keine staatliche Gewalt. Sie berichtet aber über die Politik und macht Fehler und Skandale öffentlich. So hilft sie, die Politik zu kontrollieren.",
+    "ru": "Есть три ветви государственной власти: законодательная, исполнительная (правительство и администрация) и судебная (Art. 20 Abs. 2 GG). Пресса свободна и не является государственной властью. Но она рассказывает о политике и делает публичными ошибки и скандалы. Так она помогает контролировать политику."
    }
   },
   {
@@ -1509,8 +1509,8 @@
     "gg/28"
    ],
    "explanation": {
-    "de": "In den meisten Bundesländern heißt der Regierungschef Ministerpräsident oder Ministerpräsidentin. In den Stadtstaaten Berlin, Hamburg und Bremen heißt er Bürgermeister.",
-    "ru": "В большинстве земель глава правительства называется министр-президент. В городах-землях Берлине, Гамбурге и Бремене — бургомистр."
+    "de": "In den meisten Bundesländern heißt der Regierungschef Ministerpräsident oder Ministerpräsidentin. Anders ist es in den Stadtstaaten: In Berlin heißt er Regierender Bürgermeister, in Hamburg Erster Bürgermeister und in Bremen Präsident des Senats.",
+    "ru": "В большинстве земель глава правительства называется министр-президент. В городах-землях иначе: в Берлине — правящий бургомистр (Regierender Bürgermeister), в Гамбурге — первый бургомистр (Erster Bürgermeister), в Бремене — председатель Сената (Präsident des Senats)."
    }
   },
   {
@@ -1649,11 +1649,12 @@
    "answerCertain": true,
    "topic": "staat",
    "norms": [
-    "gg/77"
+    "gg/77",
+    "gg/78"
    ],
    "explanation": {
-    "de": "Bundesgesetze beschließt das Parlament, also der Bundestag (Art. 77 GG). Der Bundesrat wirkt mit. Die Regierung kann Gesetze nur vorschlagen. Gerichte und Polizei wenden die Gesetze an.",
-    "ru": "Федеральные законы принимает парламент — Бундестаг (Art. 77 GG). Бундесрат участвует в этом. Правительство может законы только предлагать. Суды и полиция законы применяют."
+    "de": "Bundesgesetze beschließt das Parlament, also der Bundestag (Art. 77 GG). Der Bundesrat wirkt mit: Manche Gesetze brauchen seine Zustimmung, gegen andere kann er Einspruch einlegen (Art. 77, Art. 78 GG). Die Regierung kann Gesetze nur vorschlagen. Gerichte und Polizei wenden die Gesetze an.",
+    "ru": "Федеральные законы принимает парламент — Бундестаг (Art. 77 GG). Бундесрат участвует: одним законам нужно его согласие, против других он может заявить возражение (Art. 77, Art. 78 GG). Правительство может законы только предлагать. Суды и полиция законы применяют."
    }
   },
   {
@@ -1892,8 +1893,8 @@
    "topic": "staat",
    "norms": [],
    "explanation": {
-    "de": "Die Wirtschaftsform in Deutschland heißt soziale Marktwirtschaft. Angebot und Nachfrage bestimmen den Markt. Der Staat sorgt für sozialen Ausgleich. Planwirtschaft gab es in der DDR.",
-    "ru": "Экономическая система Германии — социальная рыночная экономика. Рынок определяют спрос и предложение, а государство обеспечивает социальную справедливость. Плановая экономика была в ГДР."
+    "de": "Die Wirtschaftsform in Deutschland heißt soziale Marktwirtschaft. Angebot und Nachfrage bestimmen den Markt. Der Staat sorgt aber für sozialen Ausgleich, zum Beispiel mit der Sozialversicherung, dem Kindergeld und dem Wohngeld. Planwirtschaft gab es in der DDR.",
+    "ru": "Экономическая система Германии — социальная рыночная экономика. Рынок определяют спрос и предложение. Но государство смягчает социальные различия — например, через социальное страхование, детское пособие (Kindergeld) и пособие на жильё (Wohngeld). Плановая экономика была в ГДР."
    }
   },
   {
@@ -2236,8 +2237,8 @@
    "topic": "wahlen",
    "norms": [],
    "explanation": {
-    "de": "Das Parlament eines Bundeslandes heißt Landtag. Seine Wahl heißt Landtagswahl. In Berlin, Hamburg und Bremen heißt das Parlament Abgeordnetenhaus oder Bürgerschaft.",
-    "ru": "Парламент федеральной земли называется ландтаг, а его выборы — Landtagswahl. В Берлине, Гамбурге и Бремене парламент называется палатой депутатов или бюргершафтом."
+    "de": "Das Parlament eines Bundeslandes heißt Landtag. Seine Wahl heißt Landtagswahl. In den Stadtstaaten ist der Name anders: In Berlin heißt das Parlament Abgeordnetenhaus, in Hamburg und Bremen Bürgerschaft.",
+    "ru": "Парламент федеральной земли называется ландтаг, а его выборы — Landtagswahl. В городах-землях название другое: в Берлине парламент называется палатой депутатов (Abgeordnetenhaus), в Гамбурге и Бремене — бюргершафт (Bürgerschaft)."
    }
   },
   {
@@ -2428,11 +2429,12 @@
    "answerCertain": true,
    "topic": "staat",
    "norms": [
-    "gg/28"
+    "gg/28",
+    "baugb/2"
    ],
    "explanation": {
-    "de": "Die unterste politische Ebene sind die Gemeinden (Art. 28 Abs. 2 GG). Sie regeln die Angelegenheiten vor Ort selbst. Darüber stehen die Länder und der Bund.",
-    "ru": "Самый нижний политический уровень — общины (Art. 28 Abs. 2 GG). Они сами решают местные дела. Над ними — земли и Федерация."
+    "de": "Die unterste politische Ebene sind die Gemeinden. Sie regeln die Angelegenheiten vor Ort selbst (Art. 28 Abs. 2 GG). Dazu gehören zum Beispiel Straßen im Ort, Friedhöfe, Schwimmbäder und Pläne für neue Baugebiete (§ 2 BauGB). Darüber stehen die Länder und der Bund.",
+    "ru": "Самый нижний политический уровень — общины (Gemeinden). Они сами решают местные дела (Art. 28 Abs. 2 GG). Это, например, улицы в населённом пункте, кладбища, бассейны и планы новых участков застройки (§ 2 BauGB). Над общинами — земли и Федерация."
    }
   },
   {
@@ -2859,11 +2861,12 @@
    "answerCertain": true,
    "topic": "staat",
    "norms": [
-    "gg/59"
+    "gg/59",
+    "gg/82"
    ],
    "explanation": {
-    "de": "Der Bundespräsident vertritt Deutschland nach außen (Art. 59 GG). Er hat vor allem repräsentative Aufgaben. Regieren ist die Aufgabe der Bundesregierung.",
-    "ru": "Федеральный президент представляет Германию в отношениях с другими странами (Art. 59 GG). У него прежде всего представительские задачи. Управлять страной — задача правительства."
+    "de": "Der Bundespräsident vertritt Deutschland gegenüber anderen Staaten (Art. 59 GG). Er besucht zum Beispiel andere Länder, empfängt Staatsgäste und schließt Verträge mit anderen Staaten. Er unterschreibt auch die Bundesgesetze (Art. 82 GG). Regieren ist die Aufgabe der Bundesregierung.",
+    "ru": "Федеральный президент представляет Германию в отношениях с другими государствами (Art. 59 GG). Например, он ездит с визитами в другие страны, принимает иностранных гостей и заключает договоры с другими государствами. Он также подписывает федеральные законы (Art. 82 GG). Управлять страной — задача федерального правительства."
    }
   },
   {
@@ -3140,11 +3143,12 @@
    "answerCertain": true,
    "topic": "wahlen",
    "norms": [
-    "gg/38"
+    "gg/38",
+    "euwg/6"
    ],
    "explanation": {
-    "de": "Bei der Bundestagswahl darf man ab 18 Jahren wählen (Art. 38 Abs. 2 GG). Bei manchen Kommunal- und Landtagswahlen darf man schon ab 16 wählen.",
-    "ru": "На выборах в Бундестаг голосуют с 18 лет (Art. 38 Abs. 2 GG). На некоторых коммунальных и земельных выборах — уже с 16."
+    "de": "Bei der Bundestagswahl darf man ab 18 Jahren wählen (Art. 38 Abs. 2 GG). Bei der Europawahl darf man in Deutschland schon ab 16 wählen (§ 6 EuWG). Auch bei Kommunalwahlen gilt in vielen Ländern 16, zum Beispiel in Niedersachsen und Nordrhein-Westfalen. In einigen Ländern wählt man auch den Landtag ab 16, zum Beispiel in Bremen und Hamburg.",
+    "ru": "На выборах в Бундестаг голосуют с 18 лет (Art. 38 Abs. 2 GG). На выборах в Европейский парламент в Германии голосуют уже с 16 (§ 6 EuWG). На коммунальных выборах во многих землях тоже с 16 — например, в Нижней Саксонии и Северном Рейне — Вестфалии. В некоторых землях с 16 лет выбирают и парламент земли — например, в Бремене и Гамбурге."
    }
   },
   {
@@ -3433,8 +3437,8 @@
     "muschg/17"
    ],
    "explanation": {
-    "de": "Einer schwangeren Frau darf der Arbeitgeber grundsätzlich nicht kündigen, wenn er von der Schwangerschaft weiß (§ 17 MuSchG). Der Schutz gilt auch noch einige Zeit nach der Geburt. Häufiges Zuspätkommen kann dagegen ein Grund für eine Kündigung sein.",
-    "ru": "Беременную работницу работодатель в принципе не может уволить, если знает о беременности (§ 17 MuSchG). Защита действует и некоторое время после родов. А частые опоздания могут быть причиной увольнения."
+    "de": "Einer schwangeren Frau darf der Arbeitgeber grundsätzlich nicht kündigen, wenn er von der Schwangerschaft weiß (§ 17 MuSchG). Der Schutz gilt auch nach der Geburt, mindestens vier Monate lang. Häufiges Zuspätkommen kann dagegen ein Grund für eine Kündigung sein.",
+    "ru": "Беременную работницу работодатель в принципе не может уволить, если знает о беременности (§ 17 MuSchG). Защита действует и после родов — как минимум четыре месяца. А частые опоздания могут быть причиной увольнения."
    }
   },
   {
@@ -3814,8 +3818,8 @@
     "bwahlg/4"
    ],
    "explanation": {
-    "de": "Eine Partei bekommt in der Regel nur Sitze im Bundestag, wenn sie mindestens 5 Prozent der Zweitstimmen hat (§ 4 BWahlG). Das nennt man 5%-Hürde. Für Parteien nationaler Minderheiten gilt sie nicht.",
-    "ru": "Партия, как правило, получает места в Бундестаге, только если набрала не меньше 5 % вторых голосов (§ 4 BWahlG). Это называют пятипроцентным барьером. Для партий национальных меньшинств он не действует."
+    "de": "Eine Partei bekommt in der Regel nur Sitze im Bundestag, wenn sie mindestens 5 Prozent der Zweitstimmen hat (§ 4 BWahlG). Das nennt man 5%-Hürde. Für Parteien nationaler Minderheiten gilt sie nicht, zum Beispiel für den SSW der dänischen Minderheit.",
+    "ru": "Партия, как правило, получает места в Бундестаге, только если набрала не меньше 5 % вторых голосов (§ 4 BWahlG). Это называют пятипроцентным барьером. Для партий национальных меньшинств он не действует — например, для SSW, партии датского меньшинства."
    }
   },
   {
@@ -3930,8 +3934,8 @@
     "bwahlg/4"
    ],
    "explanation": {
-    "de": "Die Mindestgrenze heißt 5%-Hürde (§ 4 BWahlG). Eine Partei braucht mindestens 5 Prozent der Zweitstimmen, um in den Bundestag zu kommen. Für Parteien nationaler Minderheiten gilt sie nicht.",
-    "ru": "Этот минимум называется пятипроцентным барьером (§ 4 BWahlG). Чтобы пройти в Бундестаг, партии нужно не меньше 5 % вторых голосов. Для партий национальных меньшинств он не действует."
+    "de": "Die Mindestgrenze heißt 5%-Hürde (§ 4 BWahlG). Eine Partei braucht mindestens 5 Prozent der Zweitstimmen, um in den Bundestag zu kommen. Für Parteien nationaler Minderheiten gilt sie nicht, zum Beispiel für den SSW der dänischen Minderheit.",
+    "ru": "Этот минимум называется пятипроцентным барьером (§ 4 BWahlG). Чтобы пройти в Бундестаг, партии нужно не меньше 5 % вторых голосов. Для партий национальных меньшинств он не действует — например, для SSW, партии датского меньшинства."
    }
   },
   {
@@ -4416,11 +4420,12 @@
    "topic": "recht",
    "norms": [
     "arbgg/2",
-    "kschg/4"
+    "kschg/4",
+    "gvg/23"
    ],
    "explanation": {
-    "de": "Das Arbeitsgericht ist für Streit zwischen Arbeitnehmer und Arbeitgeber zuständig (§ 2 ArbGG). Gegen eine ungerechte Kündigung kann man dort klagen (§ 4 KSchG). Streit um Nebenkosten oder mit Nachbarn gehört vor andere Gerichte.",
-    "ru": "Суд по трудовым спорам рассматривает споры между работником и работодателем (§ 2 ArbGG). Там можно оспорить несправедливое увольнение (§ 4 KSchG). Споры о коммунальных расходах или с соседями рассматривают другие суды."
+    "de": "Das Arbeitsgericht ist für Streit zwischen Arbeitnehmer und Arbeitgeber zuständig (§ 2 ArbGG). Gegen eine ungerechte Kündigung kann man dort klagen (§ 4 KSchG). Streit um Nebenkosten der Wohnung oder mit Nachbarn kommt meistens vor das Amtsgericht (§ 23 GVG).",
+    "ru": "Суд по трудовым спорам рассматривает споры между работником и работодателем (§ 2 ArbGG). Там можно оспорить несправедливое увольнение (§ 4 KSchG). Споры о коммунальных расходах за квартиру или с соседями обычно рассматривает участковый суд — Amtsgericht (§ 23 GVG)."
    }
   },
   {
@@ -5118,8 +5123,8 @@
    "topic": "ns",
    "norms": [],
    "explanation": {
-    "de": "Der NS-Staat machte Rassismus zur Politik des Staates. Juden, Sinti und Roma und andere Gruppen wurden verfolgt und ermordet. Meinungs- und Religionsfreiheit gab es nicht.",
-    "ru": "Национал-социалистическое государство сделало расизм государственной политикой. Евреев, синти и рома и другие группы преследовали и убивали. Свободы мнений и вероисповедания не было."
+    "de": "Der NS-Staat machte Rassismus zur Politik des Staates. Juden, Sinti und Roma wurden verfolgt und ermordet. Verfolgt wurden zum Beispiel auch Menschen mit Behinderungen, Homosexuelle und politische Gegner. Meinungs- und Religionsfreiheit gab es nicht.",
+    "ru": "Национал-социалистическое государство сделало расизм государственной политикой. Евреев, синти и рома преследовали и убивали. Преследовали также, например, людей с инвалидностью, гомосексуалов и политических противников. Свободы мнений и вероисповедания не было."
    }
   },
   {
@@ -5949,8 +5954,8 @@
    "topic": "teilung",
    "norms": [],
    "explanation": {
-    "de": "Im Herbst 1989 demonstrierten viele Menschen in der DDR friedlich. Die Regierung musste nachgeben. Die DDR wurde von einer Diktatur zu einer Demokratie. Das nennt man die Wende.",
-    "ru": "Осенью 1989 года многие люди в ГДР мирно вышли на демонстрации, и власти пришлось уступить. ГДР превратилась из диктатуры в демократию. Это называют «поворотом» (Wende)."
+    "de": "Im Herbst 1989 demonstrierten viele Menschen in der DDR friedlich. Am 9. November 1989 wurde die Mauer geöffnet. Im März 1990 gab es in der DDR die erste freie Wahl. So wurde die DDR von einer Diktatur zu einer Demokratie. Das nennt man die Wende.",
+    "ru": "Осенью 1989 года многие люди в ГДР мирно вышли на демонстрации. 9 ноября 1989 года открыли Берлинскую стену. В марте 1990 года в ГДР прошли первые свободные выборы. Так ГДР превратилась из диктатуры в демократию. Это называют «поворотом» (Wende)."
    }
   },
   {
@@ -6533,8 +6538,8 @@
    "topic": "teilung",
    "norms": [],
    "explanation": {
-    "de": "Die heutigen Grenzen hat Deutschland seit der Wiedervereinigung 1990. Damals wurden sie auch international festgelegt.",
-    "ru": "Нынешние границы у Германии с объединения 1990 года. Тогда они были закреплены и на международном уровне."
+    "de": "Die heutigen Grenzen hat Deutschland seit der Wiedervereinigung 1990. Sie stehen im Zwei-plus-Vier-Vertrag von 1990. Diesen Vertrag schlossen die beiden deutschen Staaten mit den USA, der Sowjetunion, Großbritannien und Frankreich. Darin wurde auch die Grenze zu Polen an Oder und Neiße endgültig bestätigt.",
+    "ru": "Нынешние границы у Германии с объединения 1990 года. Они закреплены в Договоре «Два плюс четыре» 1990 года. Его заключили оба германских государства с США, СССР, Великобританией и Францией. В нём же окончательно подтверждена граница с Польшей по Одеру и Нейсе."
    }
   },
   {
@@ -6837,8 +6842,8 @@
     "gg/23"
    ],
    "explanation": {
-    "de": "Europäische Integration bedeutet, dass sich europäische Staaten zur EU zusammenschließen und eng zusammenarbeiten. Deutschland wirkt dabei mit (Art. 23 GG).",
-    "ru": "Европейская интеграция — объединение европейских государств в ЕС и тесное сотрудничество между ними. Германия в этом участвует (Art. 23 GG)."
+    "de": "Europäische Integration bedeutet, dass sich europäische Staaten zur EU zusammenschließen und eng zusammenarbeiten. Deutschland wirkt dabei mit (Art. 23 GG). Die EU-Staaten haben zum Beispiel einen gemeinsamen Markt, viele haben den Euro als gemeinsames Geld.",
+    "ru": "Европейская интеграция — объединение европейских государств в ЕС и тесное сотрудничество между ними. Германия в этом участвует (Art. 23 GG). Например, у стран ЕС общий рынок, а у многих — общая валюта евро."
    }
   },
   {
@@ -7137,8 +7142,8 @@
     "versammlg/14"
    ],
    "explanation": {
-    "de": "Friedliche Demonstrationen sind erlaubt (Art. 8 GG). Eine Demonstration unter freiem Himmel muss man aber vorher bei der Behörde anmelden, normalerweise 48 Stunden vorher (§ 14 VersammlG). Einen Verein braucht man dafür nicht.",
-    "ru": "Мирные демонстрации разрешены (Art. 8 GG). Но демонстрацию под открытым небом нужно заранее заявить в ведомстве, обычно за 48 часов (§ 14 VersammlG). Создавать для этого объединение не нужно."
+    "de": "Friedliche Demonstrationen sind erlaubt (Art. 8 GG). Eine Demonstration unter freiem Himmel muss man aber bei der Versammlungsbehörde anmelden. Das ist je nach Ort zum Beispiel die Stadt oder die Polizei. Man meldet sie spätestens 48 Stunden an, bevor man öffentlich zur Demonstration einlädt (§ 14 VersammlG). Einen Verein braucht man dafür nicht.",
+    "ru": "Мирные демонстрации разрешены (Art. 8 GG). Но демонстрацию под открытым небом нужно заявить в ведомство по собраниям (Versammlungsbehörde). В зависимости от места это, например, администрация города или полиция. Заявить нужно не позже чем за 48 часов до того, как публично пригласить людей на демонстрацию (§ 14 VersammlG). Создавать для этого объединение не нужно."
    }
   },
   {
@@ -7235,8 +7240,8 @@
     "muschg/3"
    ],
    "explanation": {
-    "de": "Der besondere Schutz kurz vor und nach der Geburt heißt Mutterschutz (§ 3 MuSchG). Meistens gilt er sechs Wochen vor und acht Wochen nach der Geburt. Elternzeit kann man danach nehmen, um das Kind zu betreuen.",
-    "ru": "Особая защита незадолго до и после родов называется охраной материнства (Mutterschutz, § 3 MuSchG). Обычно — шесть недель до и восемь недель после родов. Отпуск по уходу за ребёнком (Elternzeit) можно взять потом."
+    "de": "Der besondere Schutz kurz vor und nach der Geburt heißt Mutterschutz (§ 3 MuSchG). Er gilt sechs Wochen vor und acht Wochen nach der Geburt. Bei Frühgeburten und bei Zwillingen oder Drillingen sind es zwölf Wochen nach der Geburt. Elternzeit kann man danach nehmen, um das Kind zu betreuen.",
+    "ru": "Особая защита незадолго до и после родов называется охраной материнства (Mutterschutz, § 3 MuSchG). Она действует шесть недель до и восемь недель после родов. При преждевременных родах и рождении двойни или тройни — двенадцать недель после родов. Отпуск по уходу за ребёнком (Elternzeit) можно взять потом."
    }
   },
   {
@@ -7257,11 +7262,12 @@
    "answerCertain": true,
    "topic": "gesellschaft",
    "norms": [
-    "gg/6"
+    "gg/6",
+    "bgb/1666"
    ],
    "explanation": {
-    "de": "Die Erziehung der Kinder ist zuerst das Recht und die Pflicht der Eltern (Art. 6 Abs. 2 GG). Der Staat achtet darauf, dass es den Kindern gut geht.",
-    "ru": "Воспитание детей — прежде всего право и обязанность родителей (Art. 6 Abs. 2 GG). Государство следит, чтобы детям было хорошо."
+    "de": "Die Erziehung der Kinder ist zuerst das Recht und die Pflicht der Eltern (Art. 6 Abs. 2 GG). Der Staat passt aber auf. Wenn ein Kind in Gefahr ist, helfen das Jugendamt und das Familiengericht (§ 1666 BGB).",
+    "ru": "Воспитание детей — прежде всего право и обязанность родителей (Art. 6 Abs. 2 GG). Но государство за этим следит. Если ребёнку угрожает опасность, вмешиваются ведомство по делам молодёжи (Jugendamt) и семейный суд (§ 1666 BGB)."
    }
   },
   {
@@ -7333,11 +7339,12 @@
    "answerCertain": true,
    "topic": "gesellschaft",
    "norms": [
-    "bgb/1631"
+    "bgb/1631",
+    "stgb/223"
    ],
    "explanation": {
-    "de": "Kinder haben ein Recht auf Erziehung ohne Gewalt (§ 1631 Abs. 2 BGB). Wer ein Kind schlägt, kann bestraft werden. Das ist keine private Sache der Familie.",
-    "ru": "Дети имеют право на воспитание без насилия (§ 1631 Abs. 2 BGB). Кто бьёт ребёнка, может быть наказан. Это не частное дело семьи."
+    "de": "Kinder haben ein Recht auf Erziehung ohne Gewalt (§ 1631 Abs. 2 BGB). Wer ein Kind schlägt, begeht eine Körperverletzung und kann bestraft werden (§ 223 StGB). Das ist keine private Sache der Familie.",
+    "ru": "Дети имеют право на воспитание без насилия (§ 1631 Abs. 2 BGB). Кто бьёт ребёнка, причиняет телесные повреждения и может быть наказан (§ 223 StGB). Это не частное дело семьи."
    }
   },
   {
@@ -7431,8 +7438,8 @@
     "bgb/1567"
    ],
    "explanation": {
-    "de": "Das Trennungsjahr ist ein Jahr, in dem die Ehepartner getrennt leben. Erst danach ist eine Scheidung normalerweise möglich (§ 1565, § 1566 BGB). Getrennt leben kann man auch in derselben Wohnung (§ 1567 BGB). Eine Scheidung vor Ablauf des Jahres gibt es nur in besonders schweren Fällen.",
-    "ru": "Год раздельной жизни (Trennungsjahr) — это год, когда супруги живут отдельно друг от друга. Только после него развод обычно возможен (§ 1565, § 1566 BGB). Жить раздельно можно и в одной квартире (§ 1567 BGB). Развод раньше — только в особо тяжёлых случаях."
+    "de": "Das Trennungsjahr ist ein Jahr, in dem die Ehepartner getrennt leben. Erst danach ist eine Scheidung normalerweise möglich (§ 1565, § 1566 BGB). Getrennt leben kann man auch in derselben Wohnung (§ 1567 BGB). Früher geht es nur, wenn die Ehe für einen Partner unzumutbar ist, zum Beispiel bei Gewalt (§ 1565 Abs. 2 BGB).",
+    "ru": "Год раздельной жизни (Trennungsjahr) — это год, когда супруги живут отдельно друг от друга. Только после него развод обычно возможен (§ 1565, § 1566 BGB). Жить раздельно можно и в одной квартире (§ 1567 BGB). Раньше — только если продолжать брак для одного из супругов невыносимо, например при насилии (§ 1565 Abs. 2 BGB)."
    }
   },
   {
@@ -7456,8 +7463,8 @@
     "sgb-viii/27"
    ],
    "explanation": {
-    "de": "Bei Problemen mit der Erziehung hilft das Jugendamt (§ 27 SGB VIII). Es berät Eltern und Kinder. Das Ordnungsamt und das Gesundheitsamt haben andere Aufgaben.",
-    "ru": "При проблемах с воспитанием помогает ведомство по делам молодёжи — Jugendamt (§ 27 SGB VIII). Оно консультирует родителей и детей. У Ordnungsamt и Gesundheitsamt другие задачи."
+    "de": "Bei Problemen mit der Erziehung hilft das Jugendamt (§ 27 SGB VIII). Es berät Eltern und Kinder. Das Ordnungsamt kontrolliert zum Beispiel Falschparker und Lärm. Das Gesundheitsamt kümmert sich zum Beispiel um ansteckende Krankheiten und untersucht Kinder vor der Einschulung.",
+    "ru": "При проблемах с воспитанием помогает ведомство по делам молодёжи — Jugendamt (§ 27 SGB VIII). Оно консультирует родителей и детей. Ordnungsamt, например, штрафует за неправильную парковку и следит за тишиной. Gesundheitsamt занимается, например, инфекционными болезнями и осматривает детей перед школой."
    }
   },
   {
@@ -7649,11 +7656,12 @@
    "topic": "grundrechte",
    "norms": [
     "gg/3",
-    "agg/1"
+    "agg/1",
+    "agg/15"
    ],
    "explanation": {
-    "de": "Gleichbehandlung heißt: Niemand darf benachteiligt werden, zum Beispiel wegen einer Behinderung (Art. 3 Abs. 3 GG). Auch im Arbeitsleben ist Diskriminierung verboten (§ 1 AGG). Wer benachteiligt wird, kann sich wehren.",
-    "ru": "Равное обращение означает: никого нельзя ставить в худшее положение, например из-за инвалидности (Art. 3 Abs. 3 GG). Дискриминация запрещена и в трудовой жизни (§ 1 AGG). Кого дискриминируют, тот может защищаться."
+    "de": "Gleichbehandlung heißt: Niemand darf benachteiligt werden, zum Beispiel wegen einer Behinderung (Art. 3 Abs. 3 GG). Auch im Arbeitsleben ist Diskriminierung verboten (§ 1 AGG). Wer bei der Arbeit benachteiligt wird, kann zum Beispiel Schadensersatz vom Arbeitgeber verlangen. Dafür hat man zwei Monate Zeit (§ 15 AGG).",
+    "ru": "Равное обращение означает: никого нельзя ставить в худшее положение, например из-за инвалидности (Art. 3 Abs. 3 GG). Дискриминация запрещена и в трудовой жизни (§ 1 AGG). Кого дискриминируют на работе, тот может, например, потребовать от работодателя возмещения ущерба. На это есть два месяца (§ 15 AGG)."
    }
   },
   {
@@ -7676,11 +7684,13 @@
    "norms": [
     "stgb/19",
     "jgg/1",
-    "jgg/3"
+    "jgg/5",
+    "jgg/10",
+    "jgg/13"
    ],
    "explanation": {
-    "de": "Ab 14 Jahren können Jugendliche für Straftaten bestraft werden (§ 19 StGB). Für sie gilt aber das Jugendstrafrecht (§ 1 JGG). Es setzt vor allem auf Erziehung. Jugendliche werden also nicht wie Erwachsene behandelt.",
-    "ru": "С 14 лет подростков можно наказать за преступления (§ 19 StGB). Но для них действует ювенальное уголовное право (§ 1 JGG), которое делает упор на воспитании. Поэтому с подростками обращаются не так, как со взрослыми."
+    "de": "Ab 14 Jahren können Jugendliche für Straftaten bestraft werden (§ 19 StGB). Für sie gilt aber das Jugendstrafrecht (§ 1 JGG). Es setzt vor allem auf Erziehung. Der Richter kann zum Beispiel Arbeitsstunden, einen sozialen Trainingskurs oder Jugendarrest anordnen (§ 10, § 13 JGG). Jugendstrafe gibt es erst, wenn das nicht reicht (§ 5 JGG).",
+    "ru": "С 14 лет подростков можно наказать за преступления (§ 19 StGB). Но для них действует ювенальное уголовное право (§ 1 JGG), которое делает упор на воспитании. Судья может, например, назначить общественные работы, социальный тренинг или краткий арест для подростков — Jugendarrest (§ 10, § 13 JGG). Лишение свободы для подростков (Jugendstrafe) — только если этого недостаточно (§ 5 JGG)."
    }
   },
   {
@@ -7944,11 +7954,13 @@
    "answerCertain": true,
    "topic": "gesellschaft",
    "norms": [
-    "sgb-viii/27"
+    "sgb-viii/27",
+    "sgb-viii/28",
+    "sgb-viii/31"
    ],
    "explanation": {
-    "de": "Bei Erziehungsproblemen ist das Jugendamt die richtige Stelle (§ 27 SGB VIII). Dort bekommen Eltern Beratung und Hilfe.",
-    "ru": "При проблемах с воспитанием обращаются в Jugendamt (§ 27 SGB VIII). Там родители получают консультацию и помощь."
+    "de": "Bei Erziehungsproblemen ist das Jugendamt die richtige Stelle (§ 27 SGB VIII). Eltern bekommen dort zum Beispiel eine Erziehungsberatung (§ 28 SGB VIII). Manchmal kommt auch eine Fachkraft regelmäßig in die Familie und hilft im Alltag (§ 31 SGB VIII).",
+    "ru": "При проблемах с воспитанием обращаются в Jugendamt (§ 27 SGB VIII). Там родители получают, например, консультацию по воспитанию (§ 28 SGB VIII). Иногда в семью регулярно приходит специалист и помогает в повседневной жизни (§ 31 SGB VIII)."
    }
   },
   {
@@ -8206,11 +8218,12 @@
    "answerCertain": true,
    "topic": "gesellschaft",
    "norms": [
-    "bwahlg/11"
+    "bwahlg/11",
+    "bwo/9"
    ],
    "explanation": {
-    "de": "Wahlhelfer ist ein Ehrenamt. Wenn man dazu aufgefordert wird, muss man es grundsätzlich übernehmen (§ 11 BWahlG). Absagen darf man nur aus wichtigen Gründen.",
-    "ru": "Помощник на выборах — почётная (общественная) обязанность. Если вас назначили, в принципе нужно согласиться (§ 11 BWahlG). Отказаться можно только по уважительной причине."
+    "de": "Wahlhelfer ist ein Ehrenamt. Wenn man dazu aufgefordert wird, muss man es grundsätzlich übernehmen (§ 11 BWahlG). Absagen darf man nur aus wichtigen Gründen, zum Beispiel ab 67 Jahren, bei Krankheit oder wegen der Sorge für die Familie (§ 9 BWO).",
+    "ru": "Помощник на выборах — почётная (общественная) обязанность. Если вас назначили, в принципе нужно согласиться (§ 11 BWahlG). Отказаться можно только по уважительной причине — например, с 67 лет, из-за болезни или из-за заботы о семье (§ 9 BWO)."
    }
   },
   {
@@ -8350,8 +8363,8 @@
     "bgb/622"
    ],
    "explanation": {
-    "de": "Wer selbst kündigen will, muss die Kündigungsfrist beachten. Nach dem Gesetz sind das meistens vier Wochen (§ 622 BGB). Im Arbeitsvertrag kann eine andere Frist stehen.",
-    "ru": "Кто хочет уволиться сам, должен соблюдать срок предупреждения. По закону обычно это четыре недели (§ 622 BGB). В трудовом договоре может быть указан другой срок."
+    "de": "Wer selbst kündigen will, muss die Kündigungsfrist beachten. Nach dem Gesetz sind das vier Wochen, zum 15. oder zum Ende eines Monats (§ 622 Abs. 1 BGB). In der Probezeit sind es zwei Wochen (§ 622 Abs. 3 BGB). Im Arbeitsvertrag kann eine andere Frist stehen.",
+    "ru": "Кто хочет уволиться сам, должен соблюдать срок предупреждения. По закону это четыре недели — к 15-му числу или к концу месяца (§ 622 Abs. 1 BGB). Во время испытательного срока — две недели (§ 622 Abs. 3 BGB). В трудовом договоре может быть указан другой срок."
    }
   },
   {
@@ -8450,8 +8463,8 @@
     "estg/51a"
    ],
    "explanation": {
-    "de": "Mitglieder bestimmter Kirchen zahlen Kirchensteuer. Sie wird mit der Lohn- und Einkommensteuer erhoben (§ 51a EStG). Darum fragt das Finanzamt nach der Kirchenzugehörigkeit.",
-    "ru": "Члены определённых церквей платят церковный налог. Его взимают вместе с налогом на заработную плату и подоходным налогом (§ 51a EStG). Поэтому налоговая спрашивает о принадлежности к церкви."
+    "de": "Mitglieder bestimmter Religionsgemeinschaften zahlen Kirchensteuer, zum Beispiel Mitglieder der katholischen und der evangelischen Kirche. Sie wird mit der Lohn- und Einkommensteuer erhoben (§ 51a EStG). Darum fragt das Finanzamt nach der Kirchenzugehörigkeit.",
+    "ru": "Члены некоторых религиозных общин платят церковный налог — например, члены католической и евангелической церкви. Его взимают вместе с налогом на заработную плату и подоходным налогом (§ 51a EStG). Поэтому налоговая спрашивает о принадлежности к церкви."
    }
   },
   {
@@ -8704,8 +8717,8 @@
    "topic": "gesellschaft",
    "norms": [],
    "explanation": {
-    "de": "Die ersten Gastarbeiter kamen aus Italien. Das erste Abkommen dafür schloss die Bundesrepublik 1955 mit Italien. Später kamen Abkommen mit Spanien, der Türkei und anderen Ländern.",
-    "ru": "Первые гастарбайтеры приехали из Италии: первое соглашение об этом ФРГ заключила с Италией в 1955 году. Позже были соглашения с Испанией, Турцией и другими странами."
+    "de": "Die ersten Gastarbeiter kamen aus Italien. Das erste Abkommen dafür schloss die Bundesrepublik 1955 mit Italien. Später folgten Abkommen zum Beispiel mit Spanien und Griechenland (1960), der Türkei (1961), Portugal (1964) und Jugoslawien (1968).",
+    "ru": "Первые гастарбайтеры приехали из Италии: первое соглашение об этом ФРГ заключила с Италией в 1955 году. Позже были соглашения, например, с Испанией и Грецией (1960), Турцией (1961), Португалией (1964) и Югославией (1968)."
    }
   },
   {
@@ -8859,8 +8872,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Über Politik informiert die Landeszentrale für politische Bildung Baden-Württemberg. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
-    "ru": "О политике рассказывает Центр политического образования земли Баден-Вюртемберг. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Baden-Württemberg. Sie ist neutral und gehört zu keiner Partei. Man bekommt dort zum Beispiel Broschüren und Bücher über Politik. Sie bietet auch Seminare und Vorträge an. Vieles davon ist kostenlos.",
+    "ru": "О политике рассказывает Центр политического образования земли Баден-Вюртемберг. Он нейтрален и не связан с партиями. Там можно получить, например, брошюры и книги о политике, а также прийти на семинары и лекции. Многое из этого бесплатно."
    }
   },
   {
@@ -8942,7 +8955,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Der Chef der Landesregierung in Baden-Württemberg heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "de": "Der Chef der Landesregierung in Baden-Württemberg heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Bundesländern außer den Stadtstaaten Berlin, Hamburg und Bremen.",
     "ru": "Глава правительства земли Баден-Вюртемберг называется министр-президент. Так он называется во всех землях, кроме городов-земель."
    }
   },
@@ -9132,8 +9145,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Über Politik informiert die Landeszentrale für politische Bildung Bayern. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
-    "ru": "О политике рассказывает Центр политического образования земли Бавария. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Bayern. Sie ist neutral und gehört zu keiner Partei. Man bekommt dort zum Beispiel Broschüren und Bücher über Politik. Sie bietet auch Seminare und Vorträge an. Vieles davon ist kostenlos.",
+    "ru": "О политике рассказывает Центр политического образования земли Бавария. Он нейтрален и не связан с партиями. Там можно получить, например, брошюры и книги о политике, а также прийти на семинары и лекции. Многое из этого бесплатно."
    }
   },
   {
@@ -9215,7 +9228,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Der Chef der Landesregierung in Bayern heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "de": "Der Chef der Landesregierung in Bayern heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Bundesländern außer den Stadtstaaten Berlin, Hamburg und Bremen.",
     "ru": "Глава правительства земли Бавария называется министр-президент. Так он называется во всех землях, кроме городов-земель."
    }
   },
@@ -9291,7 +9304,7 @@
    "norms": [],
    "explanation": {
     "de": "Das Wappen von Berlin zeigt einen schwarzen Bären auf Weiß mit einer Krone.",
-    "ru": "На гербе земли Берлин — чёрного медведя на белом фоне с короной."
+    "ru": "На гербе земли Берлин — чёрный медведь на белом фоне с короной."
    }
   },
   {
@@ -9405,8 +9418,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Über Politik informiert die Landeszentrale für politische Bildung Berlin. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
-    "ru": "О политике рассказывает Центр политического образования земли Берлин. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Berlin. Sie ist neutral und gehört zu keiner Partei. Man bekommt dort zum Beispiel Broschüren und Bücher über Politik. Sie bietet auch Seminare und Vorträge an. Vieles davon ist kostenlos.",
+    "ru": "О политике рассказывает Центр политического образования земли Берлин. Он нейтрален и не связан с партиями. Там можно получить, например, брошюры и книги о политике, а также прийти на семинары и лекции. Многое из этого бесплатно."
    }
   },
   {
@@ -9524,7 +9537,7 @@
    ],
    "explanation": {
     "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Berlin keinen Senator für Außenbeziehungen. Finanzen, Justiz und Inneres haben eigene Senatoren.",
-    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в Берлин нет сенатора по внешним связям. Финансы, юстиция и внутренние дела — у своих сенаторов."
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в Берлине нет сенатора по внешним связям. Финансы, юстиция и внутренние дела — у своих сенаторов."
    }
   },
   {
@@ -9564,7 +9577,7 @@
    "norms": [],
    "explanation": {
     "de": "Das Wappen von Brandenburg zeigt einen roten Adler auf Weiß.",
-    "ru": "На гербе земли Бранденбург — красного орла на белом фоне."
+    "ru": "На гербе земли Бранденбург — красный орёл на белом фоне."
    }
   },
   {
@@ -9678,8 +9691,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Über Politik informiert die Landeszentrale für politische Bildung Brandenburg. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
-    "ru": "О политике рассказывает Центр политического образования земли Бранденбург. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Brandenburg. Sie ist neutral und gehört zu keiner Partei. Man bekommt dort zum Beispiel Broschüren und Bücher über Politik. Sie bietet auch Seminare und Vorträge an. Vieles davon ist kostenlos.",
+    "ru": "О политике рассказывает Центр политического образования земли Бранденбург. Он нейтрален и не связан с партиями. Там можно получить, например, брошюры и книги о политике, а также прийти на семинары и лекции. Многое из этого бесплатно."
    }
   },
   {
@@ -9761,7 +9774,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Der Chef der Landesregierung in Brandenburg heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "de": "Der Chef der Landesregierung in Brandenburg heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Bundesländern außer den Stadtstaaten Berlin, Hamburg und Bremen.",
     "ru": "Глава правительства земли Бранденбург называется министр-президент. Так он называется во всех землях, кроме городов-земель."
    }
   },
@@ -9951,8 +9964,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Über Politik informiert die Landeszentrale für politische Bildung Bremen. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
-    "ru": "О политике рассказывает Центр политического образования земли Бремен. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Bremen. Sie ist neutral und gehört zu keiner Partei. Man bekommt dort zum Beispiel Broschüren und Bücher über Politik. Sie bietet auch Seminare und Vorträge an. Vieles davon ist kostenlos.",
+    "ru": "О политике рассказывает Центр политического образования земли Бремен. Он нейтрален и не связан с партиями. Там можно получить, например, брошюры и книги о политике, а также прийти на семинары и лекции. Многое из этого бесплатно."
    }
   },
   {
@@ -10070,7 +10083,7 @@
    ],
    "explanation": {
     "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Bremen keinen Senator für Außenbeziehungen. Finanzen, Justiz und Inneres haben eigene Senatoren.",
-    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в Бремен нет сенатора по внешним связям. Финансы, юстиция и внутренние дела — у своих сенаторов."
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в Бремене нет сенатора по внешним связям. Финансы, юстиция и внутренние дела — у своих сенаторов."
    }
   },
   {
@@ -10110,7 +10123,7 @@
    "norms": [],
    "explanation": {
     "de": "Das Wappen von Hamburg zeigt eine weiße Burg mit drei Türmen auf Rot.",
-    "ru": "На гербе земли Гамбург — белую крепость с тремя башнями на красном фоне."
+    "ru": "На гербе земли Гамбург — белая крепость с тремя башнями на красном фоне."
    }
   },
   {
@@ -10224,8 +10237,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Über Politik informiert die Landeszentrale für politische Bildung Hamburg. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
-    "ru": "О политике рассказывает Центр политического образования земли Гамбург. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Hamburg. Sie ist neutral und gehört zu keiner Partei. Man bekommt dort zum Beispiel Broschüren und Bücher über Politik. Sie bietet auch Seminare und Vorträge an. Vieles davon ist kostenlos.",
+    "ru": "О политике рассказывает Центр политического образования земли Гамбург. Он нейтрален и не связан с партиями. Там можно получить, например, брошюры и книги о политике, а также прийти на семинары и лекции. Многое из этого бесплатно."
    }
   },
   {
@@ -10343,7 +10356,7 @@
    ],
    "explanation": {
     "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Hamburg keinen Senator für Außenbeziehungen. Finanzen, Justiz und Inneres haben eigene Senatoren.",
-    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в Гамбург нет сенатора по внешним связям. Финансы, юстиция и внутренние дела — у своих сенаторов."
+    "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в Гамбурге нет сенатора по внешним связям. Финансы, юстиция и внутренние дела — у своих сенаторов."
    }
   },
   {
@@ -10383,7 +10396,7 @@
    "norms": [],
    "explanation": {
     "de": "Das Wappen von Hessen zeigt einen rot-weiß gestreiften Löwen auf Blau mit einer Krone.",
-    "ru": "На гербе земли Гессен — красно-белого полосатого льва на синем фоне с короной."
+    "ru": "На гербе земли Гессен — красно-белый полосатый лев на синем фоне с короной."
    }
   },
   {
@@ -10497,8 +10510,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Über Politik informiert die Landeszentrale für politische Bildung Hessen. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
-    "ru": "О политике рассказывает Центр политического образования земли Гессен. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Hessen. Sie ist neutral und gehört zu keiner Partei. Man bekommt dort zum Beispiel Broschüren und Bücher über Politik. Sie bietet auch Seminare und Vorträge an. Vieles davon ist kostenlos.",
+    "ru": "О политике рассказывает Центр политического образования земли Гессен. Он нейтрален и не связан с партиями. Там можно получить, например, брошюры и книги о политике, а также прийти на семинары и лекции. Многое из этого бесплатно."
    }
   },
   {
@@ -10580,7 +10593,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Der Chef der Landesregierung in Hessen heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "de": "Der Chef der Landesregierung in Hessen heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Bundesländern außer den Stadtstaaten Berlin, Hamburg und Bremen.",
     "ru": "Глава правительства земли Гессен называется министр-президент. Так он называется во всех землях, кроме городов-земель."
    }
   },
@@ -10656,7 +10669,7 @@
    "norms": [],
    "explanation": {
     "de": "Das Wappen von Mecklenburg-Vorpommern zeigt einen schwarzen Stierkopf und einen roten Greif.",
-    "ru": "На гербе земли Мекленбург — Передняя Померания — чёрную голову быка и красного грифона."
+    "ru": "На гербе земли Мекленбург — Передняя Померания — чёрная голова быка и красный грифон."
    }
   },
   {
@@ -10770,8 +10783,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Über Politik informiert die Landeszentrale für politische Bildung Mecklenburg-Vorpommern. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
-    "ru": "О политике рассказывает Центр политического образования земли Мекленбург — Передняя Померания. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Mecklenburg-Vorpommern. Sie ist neutral und gehört zu keiner Partei. Man bekommt dort zum Beispiel Broschüren und Bücher über Politik. Sie bietet auch Seminare und Vorträge an. Vieles davon ist kostenlos.",
+    "ru": "О политике рассказывает Центр политического образования земли Мекленбург — Передняя Померания. Он нейтрален и не связан с партиями. Там можно получить, например, брошюры и книги о политике, а также прийти на семинары и лекции. Многое из этого бесплатно."
    }
   },
   {
@@ -10853,7 +10866,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Der Chef der Landesregierung in Mecklenburg-Vorpommern heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "de": "Der Chef der Landesregierung in Mecklenburg-Vorpommern heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Bundesländern außer den Stadtstaaten Berlin, Hamburg und Bremen.",
     "ru": "Глава правительства земли Мекленбург — Передняя Померания называется министр-президент. Так он называется во всех землях, кроме городов-земель."
    }
   },
@@ -10929,7 +10942,7 @@
    "norms": [],
    "explanation": {
     "de": "Das Wappen von Niedersachsen zeigt ein weißes Pferd auf Rot.",
-    "ru": "На гербе земли Нижняя Саксония — белого коня на красном фоне."
+    "ru": "На гербе земли Нижняя Саксония — белый конь на красном фоне."
    }
   },
   {
@@ -11043,8 +11056,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Über Politik informiert die Landeszentrale für politische Bildung Niedersachsen. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
-    "ru": "О политике рассказывает Центр политического образования земли Нижняя Саксония. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Niedersachsen. Sie ist neutral und gehört zu keiner Partei. Man bekommt dort zum Beispiel Broschüren und Bücher über Politik. Sie bietet auch Seminare und Vorträge an. Vieles davon ist kostenlos.",
+    "ru": "О политике рассказывает Центр политического образования земли Нижняя Саксония. Он нейтрален и не связан с партиями. Там можно получить, например, брошюры и книги о политике, а также прийти на семинары и лекции. Многое из этого бесплатно."
    }
   },
   {
@@ -11126,7 +11139,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Der Chef der Landesregierung in Niedersachsen heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "de": "Der Chef der Landesregierung in Niedersachsen heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Bundesländern außer den Stadtstaaten Berlin, Hamburg und Bremen.",
     "ru": "Глава правительства земли Нижняя Саксония называется министр-президент. Так он называется во всех землях, кроме городов-земель."
    }
   },
@@ -11316,8 +11329,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Über Politik informiert die Landeszentrale für politische Bildung Nordrhein-Westfalen. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
-    "ru": "О политике рассказывает Центр политического образования земли Северный Рейн — Вестфалия. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Nordrhein-Westfalen. Sie ist neutral und gehört zu keiner Partei. Man bekommt dort zum Beispiel Broschüren und Bücher über Politik. Sie bietet auch Seminare und Vorträge an. Vieles davon ist kostenlos.",
+    "ru": "О политике рассказывает Центр политического образования земли Северный Рейн — Вестфалия. Он нейтрален и не связан с партиями. Там можно получить, например, брошюры и книги о политике, а также прийти на семинары и лекции. Многое из этого бесплатно."
    }
   },
   {
@@ -11399,7 +11412,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Der Chef der Landesregierung in Nordrhein-Westfalen heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "de": "Der Chef der Landesregierung in Nordrhein-Westfalen heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Bundesländern außer den Stadtstaaten Berlin, Hamburg und Bremen.",
     "ru": "Глава правительства земли Северный Рейн — Вестфалия называется министр-президент. Так он называется во всех землях, кроме городов-земель."
    }
   },
@@ -11475,7 +11488,7 @@
    "norms": [],
    "explanation": {
     "de": "Das Wappen von Rheinland-Pfalz zeigt ein rotes Kreuz, ein weißes Rad und einen goldenen Löwen.",
-    "ru": "На гербе земли Рейнланд-Пфальц — красный крест, белое колесо и золотого льва."
+    "ru": "На гербе земли Рейнланд-Пфальц — красный крест, белое колесо и золотой лев."
    }
   },
   {
@@ -11589,8 +11602,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Über Politik informiert die Landeszentrale für politische Bildung Rheinland-Pfalz. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
-    "ru": "О политике рассказывает Центр политического образования земли Рейнланд-Пфальц. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Rheinland-Pfalz. Sie ist neutral und gehört zu keiner Partei. Man bekommt dort zum Beispiel Broschüren und Bücher über Politik. Sie bietet auch Seminare und Vorträge an. Vieles davon ist kostenlos.",
+    "ru": "О политике рассказывает Центр политического образования земли Рейнланд-Пфальц. Он нейтрален и не связан с партиями. Там можно получить, например, брошюры и книги о политике, а также прийти на семинары и лекции. Многое из этого бесплатно."
    }
   },
   {
@@ -11640,7 +11653,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Rheinland-Pfalz liegt im Westen. Es grenzt an Belgien, Luxemburg und Frankreich. In Deutschland grenzt es an vier Bundesländer: Nordrhein-Westfalen, Hessen, Baden-Württemberg und Saarland.",
+    "de": "Rheinland-Pfalz liegt im Westen. Es grenzt an Belgien, Luxemburg und Frankreich. In Deutschland grenzt es an vier Bundesländer: Nordrhein-Westfalen, Hessen, Baden-Württemberg und das Saarland.",
     "ru": "Рейнланд-Пфальц находится на западе Германии. Граничит с Бельгией, Люксембургом и Францией. Внутри Германии граничит с четырьмя землями: Северный Рейн — Вестфалия, Гессен, Баден-Вюртемберг и Саар."
    }
   },
@@ -11672,7 +11685,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Der Chef der Landesregierung in Rheinland-Pfalz heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "de": "Der Chef der Landesregierung in Rheinland-Pfalz heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Bundesländern außer den Stadtstaaten Berlin, Hamburg und Bremen.",
     "ru": "Глава правительства земли Рейнланд-Пфальц называется министр-президент. Так он называется во всех землях, кроме городов-земель."
    }
   },
@@ -11747,7 +11760,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Das Wappen von Saarland zeigt vier Felder mit Löwen, Kreuz und Adlern.",
+    "de": "Das Wappen des Saarlandes zeigt vier Felder mit Löwen, Kreuz und Adlern.",
     "ru": "На гербе земли Саар — четыре поля со львами, крестом и орлами."
    }
   },
@@ -11770,7 +11783,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Neunkirchen ist ein Landkreis in Saarland. Die anderen liegen in anderen Ländern: Mecklenburgische Seenplatte in Mecklenburg-Vorpommern, Altötting in Bayern, Rhein-Sieg-Kreis in Nordrhein-Westfalen.",
+    "de": "Neunkirchen ist ein Landkreis im Saarland. Die anderen liegen in anderen Ländern: Mecklenburgische Seenplatte in Mecklenburg-Vorpommern, Altötting in Bayern, Rhein-Sieg-Kreis in Nordrhein-Westfalen.",
     "ru": "Neunkirchen — район (Landkreis) в земле Саар. Остальные находятся в других землях: Mecklenburgische Seenplatte — Мекленбург — Передняя Померания, Altötting — Бавария, Rhein-Sieg-Kreis — Северный Рейн — Вестфалия."
    }
   },
@@ -11793,7 +11806,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Der Landtag ist das Parlament von Saarland. Es wird für fünf Jahre gewählt.",
+    "de": "Der Landtag ist das Parlament des Saarlandes. Es wird für fünf Jahre gewählt.",
     "ru": "Ландтаг — парламент земли Саар — избирают на пять лет."
    }
   },
@@ -11816,7 +11829,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "In Saarland darf man bei Kommunalwahlen ab 18 Jahren wählen. Bei der Bundestagswahl wählt man in ganz Deutschland ab 18 Jahren.",
+    "de": "Im Saarland darf man bei Kommunalwahlen ab 18 Jahren wählen. Bei der Bundestagswahl wählt man in ganz Deutschland ab 18 Jahren.",
     "ru": "В земле Саар на коммунальных выборах голосуют с 18 лет. На выборах в Бундестаг по всей Германии — с 18."
    }
   },
@@ -11862,8 +11875,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Über Politik informiert die Landeszentrale für politische Bildung Saarland. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
-    "ru": "О политике рассказывает Центр политического образования земли Саар. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Saarland. Sie ist neutral und gehört zu keiner Partei. Man bekommt dort zum Beispiel Broschüren und Bücher über Politik. Sie bietet auch Seminare und Vorträge an. Vieles davon ist kostenlos.",
+    "ru": "О политике рассказывает Центр политического образования земли Саар. Он нейтрален и не связан с партиями. Там можно получить, например, брошюры и книги о политике, а также прийти на семинары и лекции. Многое из этого бесплатно."
    }
   },
   {
@@ -11885,7 +11898,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Die Landeshauptstadt von Saarland ist Saarbrücken. Dort sitzen der Landtag und die Landesregierung.",
+    "de": "Die Landeshauptstadt des Saarlandes ist Saarbrücken. Dort sitzen der Landtag und die Landesregierung.",
     "ru": "Столица земли Саар — Saarbrücken. Там находятся парламент и правительство земли."
    }
   },
@@ -11913,7 +11926,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Saarland liegt im Südwesten. Es ist das kleinste Flächenland. Es grenzt an Frankreich und Luxemburg. In Deutschland grenzt es nur an Rheinland-Pfalz.",
+    "de": "Das Saarland liegt im Südwesten. Es ist das kleinste Bundesland, wenn man die Stadtstaaten Berlin, Hamburg und Bremen nicht mitzählt. Es grenzt an Frankreich und Luxemburg. In Deutschland grenzt es nur an Rheinland-Pfalz.",
     "ru": "Саар находится на юго-западе Германии. Это самая маленькая земля, не считая городов-земель. Граничит с Францией и Люксембургом. Внутри Германии граничит только с одной землёй: Рейнланд-Пфальц."
    }
   },
@@ -11945,7 +11958,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Der Chef der Landesregierung in Saarland heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "de": "Der Chef der Landesregierung im Saarland heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Bundesländern außer den Stadtstaaten Berlin, Hamburg und Bremen.",
     "ru": "Глава правительства земли Саар называется министр-президент. Так он называется во всех землях, кроме городов-земель."
    }
   },
@@ -11980,7 +11993,7 @@
     "gg/73"
    ],
    "explanation": {
-    "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat Saarland keinen Außenminister. Finanzen, Justiz und Inneres haben eigene Landesminister.",
+    "de": "Außenpolitik ist Sache des Bundes (Art. 32, Art. 73 GG). Deshalb hat das Saarland keinen Außenminister. Finanzen, Justiz und Inneres haben eigene Landesminister.",
     "ru": "Внешняя политика — дело Федерации (Art. 32, Art. 73 GG). Поэтому в земле Саар нет министра иностранных дел. Финансы, юстиция и внутренние дела — у своих министров земли."
    }
   },
@@ -12135,8 +12148,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Über Politik informiert die Landeszentrale für politische Bildung Sachsen. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
-    "ru": "О политике рассказывает Центр политического образования земли Саксония. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Sachsen. Sie ist neutral und gehört zu keiner Partei. Man bekommt dort zum Beispiel Broschüren und Bücher über Politik. Sie bietet auch Seminare und Vorträge an. Vieles davon ist kostenlos.",
+    "ru": "О политике рассказывает Центр политического образования земли Саксония. Он нейтрален и не связан с партиями. Там можно получить, например, брошюры и книги о политике, а также прийти на семинары и лекции. Многое из этого бесплатно."
    }
   },
   {
@@ -12218,7 +12231,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Der Chef der Landesregierung in Sachsen heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "de": "Der Chef der Landesregierung in Sachsen heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Bundesländern außer den Stadtstaaten Berlin, Hamburg und Bremen.",
     "ru": "Глава правительства земли Саксония называется министр-президент. Так он называется во всех землях, кроме городов-земель."
    }
   },
@@ -12294,7 +12307,7 @@
    "norms": [],
    "explanation": {
     "de": "Das Wappen von Sachsen-Anhalt zeigt oben schwarz-gelbe Streifen mit Rautenkranz und Adler, unten einen Bären auf einer Mauer.",
-    "ru": "На гербе земли Саксония-Анхальт — сверху чёрно-жёлтые полосы с венком из ромбов и орлом, снизу медведя на стене."
+    "ru": "На гербе земли Саксония-Анхальт — сверху чёрно-жёлтые полосы с венком из ромбов и орлом, снизу медведь на стене."
    }
   },
   {
@@ -12408,8 +12421,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Über Politik informiert die Landeszentrale für politische Bildung Sachsen-Anhalt. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
-    "ru": "О политике рассказывает Центр политического образования земли Саксония-Анхальт. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Sachsen-Anhalt. Sie ist neutral und gehört zu keiner Partei. Man bekommt dort zum Beispiel Broschüren und Bücher über Politik. Sie bietet auch Seminare und Vorträge an. Vieles davon ist kostenlos.",
+    "ru": "О политике рассказывает Центр политического образования земли Саксония-Анхальт. Он нейтрален и не связан с партиями. Там можно получить, например, брошюры и книги о политике, а также прийти на семинары и лекции. Многое из этого бесплатно."
    }
   },
   {
@@ -12491,7 +12504,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Der Chef der Landesregierung in Sachsen-Anhalt heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "de": "Der Chef der Landesregierung in Sachsen-Anhalt heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Bundesländern außer den Stadtstaaten Berlin, Hamburg und Bremen.",
     "ru": "Глава правительства земли Саксония-Анхальт называется министр-президент. Так он называется во всех землях, кроме городов-земель."
    }
   },
@@ -12567,7 +12580,7 @@
    "norms": [],
    "explanation": {
     "de": "Das Wappen von Schleswig-Holstein zeigt zwei blaue Löwen und ein weißes Nesselblatt.",
-    "ru": "На гербе земли Шлезвиг-Гольштейн — двух синих львов и белый лист крапивы."
+    "ru": "На гербе земли Шлезвиг-Гольштейн — два синих льва и белый лист крапивы."
    }
   },
   {
@@ -12773,7 +12786,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Der Chef der Landesregierung in Schleswig-Holstein heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "de": "Der Chef der Landesregierung in Schleswig-Holstein heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Bundesländern außer den Stadtstaaten Berlin, Hamburg und Bremen.",
     "ru": "Глава правительства земли Шлезвиг-Гольштейн называется министр-президент. Так он называется во всех землях, кроме городов-земель."
    }
   },
@@ -12849,7 +12862,7 @@
    "norms": [],
    "explanation": {
     "de": "Das Wappen von Thüringen zeigt einen rot-weiß gestreiften Löwen mit acht Sternen auf Blau.",
-    "ru": "На гербе земли Тюрингия — красно-белого полосатого льва с восемью звёздами на синем фоне."
+    "ru": "На гербе земли Тюрингия — красно-белый полосатый лев с восемью звёздами на синем фоне."
    }
   },
   {
@@ -12963,8 +12976,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Über Politik informiert die Landeszentrale für politische Bildung Thüringen. Sie ist neutral und gehört zu keiner Partei. Sie hat viele kostenlose Angebote.",
-    "ru": "О политике рассказывает Центр политического образования земли Тюрингия. Он нейтрален, не связан с партиями и предлагает много бесплатных материалов."
+    "de": "Über Politik informiert die Landeszentrale für politische Bildung Thüringen. Sie ist neutral und gehört zu keiner Partei. Man bekommt dort zum Beispiel Broschüren und Bücher über Politik. Sie bietet auch Seminare und Vorträge an. Vieles davon ist kostenlos.",
+    "ru": "О политике рассказывает Центр политического образования земли Тюрингия. Он нейтрален и не связан с партиями. Там можно получить, например, брошюры и книги о политике, а также прийти на семинары и лекции. Многое из этого бесплатно."
    }
   },
   {
@@ -13046,7 +13059,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Der Chef der Landesregierung in Thüringen heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Flächenländern.",
+    "de": "Der Chef der Landesregierung in Thüringen heißt Ministerpräsident oder Ministerpräsidentin. So heißt er in allen Bundesländern außer den Stadtstaaten Berlin, Hamburg und Bremen.",
     "ru": "Глава правительства земли Тюрингия называется министр-президент. Так он называется во всех землях, кроме городов-земель."
    }
   },
