@@ -1704,11 +1704,12 @@
   {
     "term": "Klagefrist",
     "norm": "vwgo/74",
-    "definition": "Frist von einem Monat nach Zustellung des Widerspruchsbescheids zur Erhebung der Klage.",
+    "definition": "Frist, um vor Gericht zu klagen. Meist ein Monat nach Bekanntgabe des Bescheids oder nach Zustellung des Widerspruchsbescheids (§ 74 VwGO, § 87 SGG). Im Asylverfahren kürzer: zwei Wochen, in bestimmten Fällen eine Woche (§ 74 AsylG). Maßgeblich ist die Rechtsbehelfsbelehrung im Bescheid.",
     "reviewed": false,
     "translations": {
       "ru": {
         "text": "срок подачи иска",
+        "note": "обычно месяц; по делам об убежище — две недели, иногда одна неделя; точный срок — в разъяснении о праве на обжалование в решении",
         "source": "draft"
       }
     }
@@ -3685,11 +3686,12 @@
   {
     "term": "Widerruf des Schutzstatus",
     "norm": "asylg/73b",
-    "definition": "Aufhebung der Anerkennung, wenn die Voraussetzungen nicht mehr vorliegen.",
+    "definition": "Das BAMF hebt den Schutz wieder auf, zum Beispiel weil die Voraussetzungen nicht mehr vorliegen. Bei Asylberechtigung und internationalem Schutz heißt das im Asylgesetz heute „Entzug“, bei einem Abschiebungsverbot „Widerruf“ oder „Rücknahme“ (§ 73b AsylG).",
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "отзыв защитного статуса",
+        "text": "отзыв (лишение) защитного статуса",
+        "note": "в действующем законе об убежище — Entzug (лишение) для убежища и международной защиты; Widerruf и Rücknahme — для запрета депортации",
         "source": "draft"
       }
     }
