@@ -25,6 +25,12 @@ public static partial class EurLexParser
 {
     private static readonly XNamespace X = "http://www.w3.org/1999/xhtml";
 
+    /// <summary>
+    /// Разбор приложения (D45c): сноски не убираются, а нумеруются — их текст встаёт в конец приложения (официальная сноска
+    /// к «Kosovo» в списке безопасных стран — часть текста закона); таблицы — таблицами; картинки — пометкой «[Abbildung]».
+    /// </summary>
+    [ThreadStatic] private static List<string>? _annexNotes;
+
     public static GiiLaw Parse(Stream xhtml) => ParseDocument(xhtml).Law;
 
     public static GiiLaw Parse(XDocument document) => ParseDocument(document).Law;
@@ -117,6 +123,14 @@ public static partial class EurLexParser
                 Subsections: Subsections(div)));
         }
 
+        // Приложения (D45c): только текст, после статей
+        foreach (var div in body.Descendants(X + "div"))
+        {
+            if ((string?)div.Attribute("id") is not { } aid || AnnexIdRegex().Match(aid.Replace('\u00a0', ' ')) is not { Success: true }) continue;
+            if (Annex(div, body, $"{sourcePrefix}/{aid.Replace('\u00a0', '_')}", norms.Count + 1) is { } annex) norms.Add(annex);
+        }
+        LinkAnnexReferences(norms);
+
         var law = new GiiLaw(
             Abbreviation: $"{actType.Abbreviation} (EU) {number}",
             OfficialAbbreviation: null,
@@ -130,6 +144,74 @@ public static partial class EurLexParser
             StructureNodes: structure,
             Norms: norms);
         return new EurLexDocument(law, consolidated, consolidationDate, modifiers);
+    }
+
+    /// <summary>Приложение: «ANHANG II» → норма вида Annex «Anhang II», номер «anhang-ii», весь текст — один абзац без номера.</summary>
+    private static GiiNorm? Annex(XElement div, XElement body, string sourceId, int order)
+    {
+        var heads = div.Descendants(X + "p").Where(p => HasClass(p, "title-annex-1") || HasClass(p, "oj-doc-ti")).ToList();
+        if (heads.Count == 0 || !TextOf(heads[0]).StartsWith("ANHANG", StringComparison.OrdinalIgnoreCase)) return null;
+        var designation = NormalizeCase(TextOf(heads[0]));
+        var titleParts = div.Descendants(X + "p").Where(p => HasClass(p, "title-annex-2") || (HasClass(p, "oj-doc-ti") && p != heads[0]))
+            .Select(TextOf).Where(t => t.Length > 0).ToList();
+        var skip = heads.Concat(div.Descendants(X + "p").Where(p => HasClass(p, "title-annex-2") || HasClass(p, "oj-doc-ti"))).ToHashSet();
+        var blocks = div.Elements().Where(e => !skip.Contains(e)).ToList();
+
+        _annexNotes = [];
+        try
+        {
+            var built = Build(null, blocks);
+            var text = new StringBuilder(built.Text);
+            var html = new StringBuilder(built.Html);
+            for (var i = 0; i < _annexNotes.Count; i++)
+            {
+                // Сноска: <p class="footnote">(<a id="E0004">…</a>) Diese Bestimmung …</p> (журнал — <p class="oj-note"> с id="ntr…")
+                var id = _annexNotes[i];
+                var note = body.Descendants(X + "p").FirstOrDefault(p => (HasClass(p, "footnote") || HasClass(p, "oj-note"))
+                    && p.Descendants(X + "a").Any(a => (string?)a.Attribute("id") == id));
+                if (note is null) continue;
+                var saved = _annexNotes;
+                _annexNotes = null;
+                var noteText = Inline(note);
+                _annexNotes = saved;
+                text.Append($"\n({i + 1}) {noteText.Text}");
+                html.Append($"<p class=\"gp-note\">({i + 1}) {noteText.Html}</p>");
+            }
+            var plain = text.ToString();
+            return new GiiNorm(sourceId, NormKind.Annex, designation, GiiXmlParser.Slugify(designation),
+                titleParts.Count > 0 ? NormalizeCase(string.Join(" ", titleParts)) : null, order, null, false,
+                [new GiiSubsection(null, plain, html.ToString(), ReferenceExtractor.Extract(plain))]);
+        }
+        finally { _annexNotes = null; }
+    }
+
+    /// <summary>
+    /// Ссылки «Anhang II» из статей на приложения своего акта (D45c). Не связываются: ссылки на приложения других актов
+    /// («Anhang III der Verordnung (EU) 2021/1060», «Anhang V Teil B … der Verordnung …») и ссылки в статьях, которые
+    /// изменяют другие акты («Änderung der Verordnung …»: «In Anhang II Nummer 1 wird … angefügt»).
+    /// </summary>
+    private static void LinkAnnexReferences(List<GiiNorm> norms)
+    {
+        var annexes = norms.Where(n => n.Kind == NormKind.Annex).Select(n => n.Number).OfType<string>().ToHashSet(StringComparer.Ordinal);
+        if (annexes.Count == 0) return;
+        for (var i = 0; i < norms.Count; i++)
+        {
+            var norm = norms[i];
+            if (norm.Kind != NormKind.Article || norm.Title?.StartsWith("Änderung", StringComparison.Ordinal) == true) continue;
+            var subsections = norm.Subsections.Select(s =>
+            {
+                var added = new List<GiiReference>();
+                foreach (Match m in AnnexReferenceRegex().Matches(s.Text))
+                {
+                    if (OtherActAfterRegex().IsMatch(s.Text[(m.Index + m.Length)..])) continue;
+                    var number = GiiXmlParser.Slugify("Anhang " + m.Groups[1].Value);
+                    if (number is null || !annexes.Contains(number) || added.Any(r => r.NormNumber == number)) continue;
+                    added.Add(new GiiReference(m.Value, NormKind.Annex, number, null));
+                }
+                return added.Count == 0 ? s : s with { References = [.. s.References, .. added] };
+            }).ToList();
+            norms[i] = norm with { Subsections = subsections };
+        }
     }
 
     /// <summary>Абзацы статьи: «(1)» → номер «1»; текст без номера (вступление, статья без абзацев) — абзац без номера.</summary>
@@ -202,6 +284,18 @@ public static partial class EurLexParser
             text.Append(inline.Text).Append('\n');
             html.Append("<p>").Append(inline.Html).Append("</p>");
         }
+        else if (e.Name == X + "table" && _annexNotes is not null)
+        {
+            // Таблица в приложении (Entsprechungstabelle) — таблицей, как у немецких законов (gp-table)
+            html.Append("<div class=\"gp-table\"><table><tbody>");
+            foreach (var row in e.Descendants(X + "tr").Where(r => r.Ancestors(X + "table").First() == e))
+            {
+                var cells = row.Elements(X + "td").Select(c => Inline(c)).ToList();
+                text.Append(string.Join(" | ", cells.Select(c => c.Text))).Append('\n');
+                html.Append("<tr>").Append(string.Concat(cells.Select(c => $"<td>{c.Html}</td>"))).Append("</tr>");
+            }
+            html.Append("</tbody></table></div>");
+        }
         else if (e.Name == X + "table")
         {
             html.Append("<dl class=\"gp-list\">");
@@ -255,12 +349,32 @@ public static partial class EurLexParser
                     break;
                 // Сноски: «<a href="#ntr…">(1)</a>» в журнале, «(<a href="#E0001">1</a>)» в сводной редакции
                 case XElement el when el.Name == X + "a" && ((string?)el.Attribute("href"))?.StartsWith('#') == true:
+                    if (_annexNotes is not null)
+                    {
+                        // В приложении сноска сохраняется: «Kosovo (1)»; текст сноски — в конце приложения
+                        var target = ((string)el.Attribute("href")!)[1..];
+                        if (!_annexNotes.Contains(target)) _annexNotes.Add(target);
+                        var n = (_annexNotes.IndexOf(target) + 1).ToString(CultureInfo.InvariantCulture);
+                        var mark = el.Value.Contains('(') ? $"({n})" : n;
+                        text.Append(mark);
+                        html.Append(mark);
+                    }
+                    break;
+                case XElement el when el.Name == X + "img":
+                    text.Append("[Abbildung]");
+                    html.Append("<span class=\"gp-figure\">[Abbildung]</span>");
                     break;
                 // Метки сводной редакции внутри текста: «►C1 Unionsebene ◄» → «Unionsebene»
                 case XElement el when IsMarker(el.Value):
                     break;
                 case XElement el when el.Name == X + "span" && HasClass(el, "italics"):
                     html.Append("<em>"); foreach (var c in el.Nodes()) Walk(c); html.Append("</em>");
+                    break;
+                case XElement el when el.Name == X + "span" && HasClass(el, "subscript"):
+                    html.Append("<sub>"); foreach (var c in el.Nodes()) Walk(c); html.Append("</sub>");
+                    break;
+                case XElement el when el.Name == X + "span" && HasClass(el, "superscript"):
+                    html.Append("<sup>"); foreach (var c in el.Nodes()) Walk(c); html.Append("</sup>");
                     break;
                 case XElement el when el.Name == X + "span" && HasClass(el, "boldface"):
                     html.Append("<strong>"); foreach (var c in el.Nodes()) Walk(c); html.Append("</strong>");
@@ -333,6 +447,16 @@ public static partial class EurLexParser
 
     [GeneratedRegex(@"\d{4}/\d+")]
     private static partial Regex ActNumberRegex();
+
+    [GeneratedRegex(@"^anx_\s*([IVXLC]+|\d+)$")]
+    private static partial Regex AnnexIdRegex();
+
+    [GeneratedRegex(@"\bAnhang(?:es)?\s+([IVX]+|\d+)\b")]
+    private static partial Regex AnnexReferenceRegex();
+
+    /// <summary>После «Anhang II» сразу (через «Nummer …», «Teil …») назван другой акт: «der Verordnung (EU) 2021/1060».</summary>
+    [GeneratedRegex(@"^(?:\s+(?:Nummer|Nummern|Teil|Tabelle|Abschnitt|Buchstabe|Buchstaben|Punkt|Spalte)\s+[\w.]+(?:\s*(?:,|und|bis)\s*[\w.]+)*)*\s+(?:der|des|zur)\s+(?!vorliegenden)(?:Delegierten\s+)?(?:Verordnung|Richtlinie|Beschlusses|Beschluss|Durchführungsverordnung)\b")]
+    private static partial Regex OtherActAfterRegex();
 
     [GeneratedRegex(@"vom ([\d.]+), S\.")]
     private static partial Regex OjReferenceRegex();

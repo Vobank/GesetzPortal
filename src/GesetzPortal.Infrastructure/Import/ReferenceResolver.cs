@@ -114,7 +114,7 @@ public sealed partial class ReferenceResolver(GesetzPortalDbContext db, ILogger<
                     normsByLaw[targetLawId] = norms;
                 }
 
-                var kind = r.TargetKind == NormKind.Article ? NormKind.Article : NormKind.Section;
+                var kind = r.TargetKind is NormKind.Article or NormKind.Annex ? r.TargetKind : NormKind.Section;   // приложения — D45c
                 if (IsForeignArticle(kind, r.TargetLawAbbreviation is null && r.TargetLawName is null, norms.InOrder(NormKind.Article).Any()))
                 {
                     foreign.Add(r.Id);
@@ -374,7 +374,7 @@ public sealed partial class ReferenceResolver(GesetzPortalDbContext db, ILogger<
     {
         var norms = await db.Norms
             .Where(n => n.LawId == lawId && n.Number != null
-                && (n.Kind == NormKind.Section || n.Kind == NormKind.Article))
+                && (n.Kind == NormKind.Section || n.Kind == NormKind.Article || n.Kind == NormKind.Annex))
             .OrderBy(n => n.Order)
             .Select(n => new NormEntry(n.Id, n.Kind, n.Number!, n.Order))
             .ToListAsync(ct);
