@@ -30,7 +30,469 @@
      "TH-04"
     ]
    }
-  ]
+  ],
+  "bamfFingerprints": {
+   "BB-01": "97f2362b44c6658b",
+   "BB-02": "ff24d869a8d8eac5",
+   "BB-03": "afcbf355afb4fee6",
+   "BB-04": "57ee945f955c60ad",
+   "BB-05": "f1ed3f8b10ce87b9",
+   "BB-06": "fc0db7bcdb01915f",
+   "BB-07": "56c463b11e98582e",
+   "BB-08": "a4763147a05206a2",
+   "BB-09": "80f9e64790a51796",
+   "BB-10": "7dcbfea9ba0ac62a",
+   "BE-01": "ee5718a30c26a914",
+   "BE-02": "bb84fe2f4d41304c",
+   "BE-03": "11b082c8c2a3a65f",
+   "BE-04": "5f2b501fb62a4575",
+   "BE-05": "9906c3444a618533",
+   "BE-06": "fa03184670fbfd34",
+   "BE-07": "e04440f3ddd60cb3",
+   "BE-08": "2d3231c628109bb7",
+   "BE-09": "f0a172c1e14470fb",
+   "BE-10": "e30fc244801c43de",
+   "BW-01": "06be8968a39691a4",
+   "BW-02": "e8e73e25c071bd7f",
+   "BW-03": "4502b7f9de2bd373",
+   "BW-04": "31ef913c572b61da",
+   "BW-05": "1061143e99e8da03",
+   "BW-06": "e28a9f6c4fb8e5a4",
+   "BW-07": "dee102c68d5c20d9",
+   "BW-08": "29a3ade3c00d1ebd",
+   "BW-09": "570a7a1274916df3",
+   "BW-10": "86a4e6c9237cb9ae",
+   "BY-01": "667a761dcb3a1d1a",
+   "BY-02": "4eaa68adfd6ef894",
+   "BY-03": "ba60541feaa4985e",
+   "BY-04": "c18cb075b5400290",
+   "BY-05": "957ae6c23d521f27",
+   "BY-06": "85cb448ee1ef3ae1",
+   "BY-07": "0eedd17eb4a68db4",
+   "BY-08": "27dd32051da0d865",
+   "BY-09": "54fa09b66f161d11",
+   "BY-10": "e7c9a2f6409c419c",
+   "HB-01": "35cb4d7d40f26175",
+   "HB-02": "9a3d98a9cf284970",
+   "HB-03": "773958fa14766b48",
+   "HB-04": "8318153538486cdb",
+   "HB-05": "a4639da45530e64d",
+   "HB-06": "dc5f42fb15bc1cf6",
+   "HB-07": "2f9519338c3b6c9b",
+   "HB-08": "37727ee203f1b15a",
+   "HB-09": "620e24d073e8a807",
+   "HB-10": "8f5026fe5891149b",
+   "HE-01": "695e20334b53b1e3",
+   "HE-02": "c543f2165bf52fac",
+   "HE-03": "f11449847ad33f29",
+   "HE-04": "0924f8d2cd364a42",
+   "HE-05": "b8c0c9ecaceec574",
+   "HE-06": "98637ae0ee450ded",
+   "HE-07": "7f7e9b40cb4c3410",
+   "HE-08": "0d29de8273760983",
+   "HE-09": "323fc00d785a2aab",
+   "HE-10": "ecc2e78fc39505f9",
+   "HH-01": "0ad153b4918be9e7",
+   "HH-02": "5f5b9e6c92fc380e",
+   "HH-03": "71b0f6a9a8c87ebb",
+   "HH-04": "da9470868fc151c0",
+   "HH-05": "22ad3cd8e92dd0c8",
+   "HH-06": "ff48d2a8ddca02ae",
+   "HH-07": "e124ae2bb03b548e",
+   "HH-08": "e09a6201be460cc1",
+   "HH-09": "73a8d1e5d4192082",
+   "HH-10": "2acc769456fba3b2",
+   "I-001": "ec38051a086713ae",
+   "I-002": "54627fe684feaa27",
+   "I-003": "72bffede8742e678",
+   "I-004": "cba5f525ab8f30f9",
+   "I-005": "86a510ef42c42528",
+   "I-006": "ef4d8f50c85eacba",
+   "I-007": "858cb2f421b0e40e",
+   "I-008": "12dbd8fd3c6c25f0",
+   "I-009": "de60fa417b537c70",
+   "I-010": "a1b0f14f224c4677",
+   "I-011": "dc04d69eac165670",
+   "I-012": "0b97a2999dd93b16",
+   "I-013": "ac37b5b335b67587",
+   "I-014": "248182fc2d73421a",
+   "I-015": "16038d0feca11965",
+   "I-016": "cf31ecbb522a73a0",
+   "I-017": "3fb06c151f24a88c",
+   "I-018": "659afae77832a230",
+   "I-019": "f3ec7828187d4ee8",
+   "I-020": "93b56d1299d2ab4d",
+   "I-021": "1525737db660171e",
+   "I-022": "d390ce14df4f5bdb",
+   "I-023": "df1dc6f25522598a",
+   "I-024": "e23a350998fcfaeb",
+   "I-025": "3033daa578a648b4",
+   "I-026": "eebd53dfcbad1085",
+   "I-027": "2d5d8430bff47868",
+   "I-028": "88c92fc99ddbe8f0",
+   "I-029": "4b80cbc1b905df76",
+   "I-030": "c42b17e8f80c850f",
+   "I-031": "c4104d5318214c7a",
+   "I-032": "76fb7ef6184d4b23",
+   "I-033": "c7374c2b6a56dacc",
+   "I-034": "8ed077db25100720",
+   "I-035": "3e329e9881417675",
+   "I-036": "4935358042ae597b",
+   "I-037": "f9a9f4c8972cb206",
+   "I-038": "fa9cecf61089f6b8",
+   "I-039": "d188bad55fd5cf50",
+   "I-040": "a14af9b6e045baa4",
+   "I-041": "90a9b829b657b42f",
+   "I-042": "2417c410477a40ae",
+   "I-043": "dd5e40131d0ac9cf",
+   "I-044": "a5abb6bac881e467",
+   "I-045": "f4796a1d8f50ca4a",
+   "I-046": "073215e1ae1727ff",
+   "I-047": "9eb9bf655f53bee4",
+   "I-048": "2aed9b8bb22dbacf",
+   "I-049": "00875320627238de",
+   "I-050": "638c1250f947dfbb",
+   "I-051": "bcdddfa2462404cc",
+   "I-052": "eba9f92e9946b746",
+   "I-053": "a78f895cede214ee",
+   "I-054": "44d4b20bcb2a576c",
+   "I-055": "426554cabda76b09",
+   "I-056": "38d29fb3a60bf0bf",
+   "I-057": "68a1f1d66926b5b2",
+   "I-058": "2b8f8919f6bca0ce",
+   "I-059": "3c90e01cd5f82184",
+   "I-060": "6577e1d7675478c5",
+   "I-061": "c6116d1b76c73d5c",
+   "I-062": "5222e6ee8dfa9526",
+   "I-063": "055cb75c4fd72965",
+   "I-064": "6046d87e56833a76",
+   "I-065": "4708426c2bdb2596",
+   "I-066": "f41ee8b13e0b58aa",
+   "I-067": "1cf46acfd018ca84",
+   "I-068": "c03d018c00a41de6",
+   "I-069": "19895f2ed3b26997",
+   "I-070": "0b314e4390774b52",
+   "I-071": "a20e95ea996c2183",
+   "I-072": "280b4be97c96f895",
+   "I-073": "f9554071f419d144",
+   "I-074": "0f575ab8504d6bb8",
+   "I-075": "e18ef582e46b9db9",
+   "I-076": "9570383debb3a72b",
+   "I-077": "3cdcabb8e7225a24",
+   "I-078": "bd4fe65188623548",
+   "I-079": "8179098a7f5e55f7",
+   "I-080": "f386fae59d8a5656",
+   "I-081": "89a82f03daac70d2",
+   "I-082": "263cfaf44c6ecca3",
+   "I-083": "f2f72d1e9ed69a6f",
+   "I-084": "c10c7f2b4f07eb8c",
+   "I-085": "f065e9af856554a1",
+   "I-086": "7fbecac9d478e54b",
+   "I-087": "528d38285dc4f26b",
+   "I-088": "4e32ba63bbbdf400",
+   "I-089": "6ccffc3d00745a5e",
+   "I-090": "1b9d21ad27596d93",
+   "I-091": "8de1b89fbb79ddc8",
+   "I-092": "06db6efabad26cb3",
+   "I-093": "fe7bcc10768ccde4",
+   "I-094": "2665c52c674b12cc",
+   "I-095": "d24c4c4a9a9cbc11",
+   "I-096": "cbb52ece8e107bf5",
+   "I-097": "823c6136647f4070",
+   "I-098": "02541bd9e4e4de04",
+   "I-099": "726bc8a7525c2fcc",
+   "I-100": "bfce1548ffae1135",
+   "I-101": "092f00a99d1ab6ec",
+   "I-102": "c650636f94d831bc",
+   "I-103": "12b0a4323a11b656",
+   "I-104": "55c801e34ddac989",
+   "I-105": "70a9da181af7c1d8",
+   "I-106": "2ce838d547699a72",
+   "I-107": "6f1d9de50d2b8663",
+   "I-108": "ae08c24178143052",
+   "I-109": "5e7ba09b5b6d1124",
+   "I-110": "426bd904989fac0e",
+   "I-111": "62274a1d849afbd5",
+   "I-112": "b8f010c1bd620a61",
+   "I-113": "bd7883170d64130a",
+   "I-114": "ae4d89f1c2ecd14f",
+   "I-115": "ea1eb7f2a5b9c06b",
+   "I-116": "664ad1f1440fbdab",
+   "I-117": "d6bf4419cafe4dfb",
+   "I-118": "770651ca859fdd8b",
+   "I-119": "318c949129e921f6",
+   "I-120": "ce26982574d1a965",
+   "I-121": "6adc37e10262c4e1",
+   "I-122": "005752e9b85e7440",
+   "I-123": "4376af34e880076b",
+   "I-124": "1ef67cdfac6c1db0",
+   "I-125": "e285d4ad9e1296bd",
+   "I-126": "57b09b92795778af",
+   "I-127": "131e6dc395c20f88",
+   "I-128": "d413b4b289d706c8",
+   "I-129": "b8b0cc55a806e316",
+   "I-130": "f8ef8b260f88e586",
+   "I-131": "e761fbb336774afc",
+   "I-132": "aeb3375031be881e",
+   "I-133": "f505542cdb1c5374",
+   "I-134": "55ef105187ecaf7c",
+   "I-135": "bd36eaa21ce98465",
+   "I-136": "2564f3a9ab9d9b34",
+   "I-137": "94941442bce07b11",
+   "I-138": "84f675013f4c6cfa",
+   "I-139": "6232f7b5d5d4cf0a",
+   "I-140": "bf5b3b480a1f4ad4",
+   "I-141": "3da143fe91f6fcf7",
+   "I-142": "c11948fc9fc2d163",
+   "I-143": "d90d718dca436527",
+   "I-144": "73f0a6dda84f009e",
+   "I-145": "319bc6334e33afbb",
+   "I-146": "e98f75d8cd0c4804",
+   "I-147": "1866cb474ffe9f30",
+   "I-148": "db3d9060dcfeac57",
+   "I-149": "d2aa3ebdf5e0b39c",
+   "I-150": "35595866cd41e89f",
+   "I-151": "a8097223da2d9009",
+   "I-152": "5f477a375d50c03a",
+   "I-153": "87a39dde4479d099",
+   "I-154": "4976043a5c12880e",
+   "I-155": "e731429fa5c0fc32",
+   "I-156": "2f74312771ba0238",
+   "I-157": "6ca9837acc295fbf",
+   "I-158": "d4f92408169b845c",
+   "I-159": "3fe300ede7ed7975",
+   "I-160": "9fc3ce79f0a1be0b",
+   "I-161": "d6bcf811a366ed3a",
+   "I-162": "e9866b7ec461d885",
+   "I-163": "46fc157074dd568b",
+   "I-164": "c82f6e2fcbfa310b",
+   "I-165": "50a5bec68bab5440",
+   "I-166": "7264c8382769866c",
+   "I-167": "ca2feae426a6f136",
+   "I-168": "6b363350549b0687",
+   "I-169": "0fd5dbb8304f0075",
+   "I-170": "e9cabab6ff3e087f",
+   "I-171": "a229cdde0e003cad",
+   "I-172": "4d9ee6666c39daf6",
+   "I-173": "6dabc1fe036d8833",
+   "I-174": "755d1bb2fd07f5d5",
+   "I-175": "7a445047a982d805",
+   "I-176": "c82f1cfa2bf40775",
+   "I-177": "afc6bbe30dce2d9c",
+   "I-178": "28d8ee0d0e96747f",
+   "I-179": "eeec560b1329c21c",
+   "I-180": "6f45145813f4dc51",
+   "I-181": "88c86354bce639e9",
+   "I-182": "83ab9d4d2e9b3285",
+   "I-183": "6156bb799cf192cd",
+   "I-184": "7eceb28c6dde8bdc",
+   "I-185": "82f8f22f152540cd",
+   "I-186": "cbddade42d091631",
+   "I-187": "6283ac978202d974",
+   "I-188": "cb81b3226075c6c7",
+   "I-189": "ce4355ada3e5eb70",
+   "I-190": "88eb40d428c66ec1",
+   "I-191": "81bc544f11467fce",
+   "I-192": "a4deb4c42be22490",
+   "I-193": "a0739d70b93a8371",
+   "I-194": "72b72234772c838a",
+   "I-195": "2ca2f965e07c0754",
+   "I-196": "e6c29dafb4de18a1",
+   "I-197": "7680a85be6f5bead",
+   "I-198": "8ff63588a5cf5655",
+   "I-199": "e3d95323bedcfbfe",
+   "I-200": "29ab86ef2fc0781c",
+   "I-201": "5302079bb515c626",
+   "I-202": "95b9c9d4710c3f98",
+   "I-203": "2569b7f46bd4a3d6",
+   "I-204": "28cef44f4e228f55",
+   "I-205": "d586048bc0666ee6",
+   "I-206": "bd7c559c0ee3857f",
+   "I-207": "dca1a8e0fdffdb41",
+   "I-208": "cc62abadaf6ff5a9",
+   "I-209": "3bfe8566b80b60ed",
+   "I-210": "3c6a13143c2b63df",
+   "I-211": "56f51619f893257d",
+   "I-212": "c77a665b566754af",
+   "I-213": "ed06a149925819fc",
+   "I-214": "a05f073b3b821d83",
+   "I-215": "8da7f3870dd9dddb",
+   "I-216": "efcbd4e353ddc8bf",
+   "I-217": "fbc28a6998f6e9bd",
+   "I-218": "e38b9cc11e1f8087",
+   "I-219": "449e0b93671feae9",
+   "I-220": "3849732e67585e8e",
+   "I-221": "de1f70efd40c1f26",
+   "I-222": "172bee95a1ef97e7",
+   "I-223": "ee8502e19956a11f",
+   "I-224": "b4cedf0b0d70ed0b",
+   "I-225": "a5e6ea167b6ee1a7",
+   "I-226": "4e050927a77c8cca",
+   "I-227": "2b79ac6bc399e1ac",
+   "I-228": "eabfd81c51a58b8d",
+   "I-229": "98c3b6b67fe9ff31",
+   "I-230": "fe03898ac7b0de89",
+   "I-231": "1e11acb33f70e56f",
+   "I-232": "0f325db8d58d93a7",
+   "I-233": "48450ad783186767",
+   "I-234": "ffbc59fbb5ef6578",
+   "I-235": "feb7bf5f4540a786",
+   "I-236": "b138b90491466ecc",
+   "I-237": "f048e17adf645260",
+   "I-238": "79275bf61f846ce5",
+   "I-239": "bcfd06718d9ca93f",
+   "I-240": "138e35acfdb70c4f",
+   "I-241": "d0ed1ab7c82930f4",
+   "I-242": "f3560117c7031715",
+   "I-243": "28752a8cf45b14f6",
+   "I-244": "eda569b5d7de53b7",
+   "I-245": "13e3a5f27002030c",
+   "I-246": "ad077a78604cabba",
+   "I-247": "ac29430d93ecad5c",
+   "I-248": "eb9285f39e80b434",
+   "I-249": "dadcb1e4404cdc5d",
+   "I-250": "6b816c316b50ad1c",
+   "I-251": "98a41c7d87d77c29",
+   "I-252": "c0fda4fa2f13e5c3",
+   "I-253": "3b0044b5a3e35ac7",
+   "I-254": "5d3ee6b3c2eac0e0",
+   "I-255": "17997028fd76fe54",
+   "I-256": "7a0ae5795acafb10",
+   "I-257": "ab2ec5795f836ef6",
+   "I-258": "6d52b0abeae96c74",
+   "I-259": "e7415c370b93691d",
+   "I-260": "5b9b897769db56f6",
+   "I-261": "572cdceb636d6e2c",
+   "I-262": "d74212b9d747d88c",
+   "I-263": "b876bff36f9c56b6",
+   "I-264": "2bfc2d6252ff489b",
+   "I-265": "2951ef012a6f3381",
+   "I-266": "6e3b25718338be07",
+   "I-267": "a3e0515694b8db55",
+   "I-268": "bc9f7262db87c78b",
+   "I-269": "845c31eafddce7f1",
+   "I-270": "3d5d05f7d40bab8f",
+   "I-271": "df3dcdf4ac53b210",
+   "I-272": "03e6af10580081fb",
+   "I-273": "6c921971d2804d34",
+   "I-274": "8fb343fdc24a4a71",
+   "I-275": "2b4a0a094bf08ae5",
+   "I-276": "4b73fb547c7d2746",
+   "I-277": "cbf5b48d05195025",
+   "I-278": "75903538d240d408",
+   "I-279": "9c6e91ae8438888b",
+   "I-280": "6b9b3d49d8745171",
+   "I-281": "8400d5cb24e19c05",
+   "I-282": "e84a0468b7b02995",
+   "I-283": "acca9f15c1710e88",
+   "I-284": "cd9d05809a848fc5",
+   "I-285": "ce60e9784428bbc8",
+   "I-286": "c512a98405eb3e0a",
+   "I-287": "a8bb20423c0c8ebe",
+   "I-288": "9ab2888362ed7de6",
+   "I-289": "64cf1f2bc09bb178",
+   "I-290": "86f13801cb3d2caa",
+   "I-291": "08e55211194807e3",
+   "I-292": "57bd6e349b3d394f",
+   "I-293": "dd65ad95314206aa",
+   "I-294": "4aa32374641ce4bc",
+   "I-295": "b54b16c8994027a1",
+   "I-296": "ceb00a6338c23976",
+   "I-297": "a0fbe981c850db14",
+   "I-298": "d71cfbef1cf1a028",
+   "I-299": "979ebe8b64622be6",
+   "I-300": "f81e2844b3191271",
+   "MV-01": "92fcf6b805bbda19",
+   "MV-02": "3479a0fa23f300bd",
+   "MV-03": "d3f491c82721dde4",
+   "MV-04": "f15055977b380dc1",
+   "MV-05": "4f1329c4da1bebc9",
+   "MV-06": "dc59105f2d0241b3",
+   "MV-07": "f236f76bf2b6666d",
+   "MV-08": "65bb944b7f72afc3",
+   "MV-09": "f2e69d0c7d270785",
+   "MV-10": "8ee46c08705f5114",
+   "NI-01": "7a48faeed6e56462",
+   "NI-02": "34d8ef1aa6b2f74e",
+   "NI-03": "d5ca4889d14a85bf",
+   "NI-04": "ca7a307982ee40da",
+   "NI-05": "7e2115f83a7ff916",
+   "NI-06": "e96abc773923010f",
+   "NI-07": "e1ec36ba028715e9",
+   "NI-08": "afde1c3063a63227",
+   "NI-09": "880f61293c34889a",
+   "NI-10": "12459eaf18196065",
+   "NW-01": "23f4ea9ed0f74133",
+   "NW-02": "a036202dac21452c",
+   "NW-03": "d3470d0f052ec9eb",
+   "NW-04": "17b2caee92962265",
+   "NW-05": "30023c42b2090f2f",
+   "NW-06": "51a5f0e890fd976c",
+   "NW-07": "96a8fda63837059c",
+   "NW-08": "4f0704cbea29847c",
+   "NW-09": "90cdb08cbabdd7d1",
+   "NW-10": "fdcdd55b79036bb1",
+   "RP-01": "b2a2a2baffded8b9",
+   "RP-02": "1a0545451ad00191",
+   "RP-03": "a84c8709f3d5966b",
+   "RP-04": "569465629c013d70",
+   "RP-05": "3fcdcbff535cda67",
+   "RP-06": "b9a2a9253e2097dd",
+   "RP-07": "cbff89967725434d",
+   "RP-08": "0ca38c0c1d5b55b9",
+   "RP-09": "dd4ddec4e4e66cd6",
+   "RP-10": "bb345a043f867971",
+   "SH-01": "06a395e5d785fe57",
+   "SH-02": "997a22a7e71f650c",
+   "SH-03": "0ca83243b30a9dcc",
+   "SH-04": "53f1f982c4cda6db",
+   "SH-05": "72a817e385c012d0",
+   "SH-06": "236b51003bc0475f",
+   "SH-07": "9491c9a5960eb38f",
+   "SH-08": "3a7ec9cbe6bf594b",
+   "SH-09": "c29d03b35fb4c156",
+   "SH-10": "a5c5885b735fa904",
+   "SL-01": "e153aed6c1a6ef95",
+   "SL-02": "7dda63a9cad95e41",
+   "SL-03": "72556968b21b686b",
+   "SL-04": "4662ac4b6ef14a2f",
+   "SL-05": "2b05fdb819eed3c1",
+   "SL-06": "c528f28aed2c4bda",
+   "SL-07": "cb507d59fd95a1e7",
+   "SL-08": "5a8879f8e9198ee3",
+   "SL-09": "8403e2dbe5e3f77d",
+   "SL-10": "aae2c2f92357da52",
+   "SN-01": "cc1bf9137ac38d28",
+   "SN-02": "16b98f871427aaf3",
+   "SN-03": "441a53143e4927e6",
+   "SN-04": "90ed7dd7bd2f7241",
+   "SN-05": "ac6c6b16bad8ad49",
+   "SN-06": "bd5d44e1ff2a6e44",
+   "SN-07": "e81f7a409f52c081",
+   "SN-08": "b87b2d323adba544",
+   "SN-09": "3cb7ad1c9836e9dc",
+   "SN-10": "c6b489848be44bee",
+   "ST-01": "0a08ecac93300346",
+   "ST-02": "007c08c7951efc97",
+   "ST-03": "92a635c5965293bb",
+   "ST-04": "9312dcdae1542afc",
+   "ST-05": "753e299e68bc565b",
+   "ST-06": "a26e20a41d9c5c86",
+   "ST-07": "49a8cd3b9b1b00a5",
+   "ST-08": "c567ff9893a9025b",
+   "ST-09": "56be554931c03dcb",
+   "ST-10": "0955cc5f0ea17422",
+   "TH-01": "f28a257f6fa52cf8",
+   "TH-02": "e9fda970babea311",
+   "TH-03": "9caae0faef69a1a3",
+   "TH-04": "224cf2fe43fb49f9",
+   "TH-05": "9a08ae40905bd2e6",
+   "TH-06": "f0a2920f2d320e34",
+   "TH-07": "63b70f6adb1f62a9",
+   "TH-08": "58b8de675e2a0280",
+   "TH-09": "150e3bee915029de",
+   "TH-10": "78fb426d00a30d6d"
+  }
  },
  "questions": [
   {
@@ -49,14 +511,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
+   "topic": "grundrechte",
    "norms": [
     "gg/5"
    ],
    "explanation": {
     "de": "In Deutschland gilt die Meinungsfreiheit (Art. 5 GG). Jeder darf seine Meinung frei sagen und schreiben. Man darf auch die Regierung kritisieren.",
     "ru": "В Германии действует свобода мнений (Art. 5 GG). Каждый может свободно высказывать и писать своё мнение. Критиковать правительство тоже можно."
-   },
-   "topic": "grundrechte"
+   }
   },
   {
    "id": "I-002",
@@ -90,12 +552,12 @@
    "number": 3,
    "question": "Deutschland ist ein Rechtsstaat. Was ist damit gemeint?",
    "options": [
-    "Alle Einwohnerinnen/Einwohner und der Staat müssen sich an die Gesetze halten.",
+    "Alle Einwohner / Einwohnerinnen und der Staat müssen sich an die Gesetze halten.",
     "Der Staat muss sich nicht an die Gesetze halten.",
     "Nur Deutsche müssen die Gesetze befolgen.",
     "Die Gerichte machen die Gesetze."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -140,12 +602,12 @@
    "number": 5,
    "question": "Wahlen in Deutschland sind frei. Was bedeutet das?",
    "options": [
-    "Man darf Geld annehmen, wenn man dafür eine bestimmte Kandidatin/einen bestimmten Kandidaten wählt.",
+    "Man darf Geld annehmen, wenn man dafür einen bestimmten Kandidaten/eine bestimmte Kandidatin wählt.",
     "Nur Personen, die noch nie im Gefängnis waren, dürfen wählen.",
-    "Die Wählerin/der Wähler darf bei der Wahl weder beeinflusst noch zu einer bestimmten Stimmabgabe gezwungen werden und keine Nachteile durch die Wahl haben.",
+    "Der Wähler darf bei der Wahl weder beeinflusst noch zu einer bestimmten Stimmabgabe gezwungen werden und keine Nachteile durch die Wahl haben.",
     "Alle wahlberechtigten Personen müssen wählen."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
@@ -238,26 +700,26 @@
    "id": "I-009",
    "state": null,
    "number": 9,
-   "question": "Welches Grundrecht gilt in Deutschland nur für Ausländerinnen/Ausländer? Das Grundrecht auf …",
+   "question": "Welches Grundrecht gilt in Deutschland nur für Ausländer / Ausländerinnen? Das Grundrecht auf …",
    "options": [
     "Schutz der Familie",
     "Menschenwürde",
     "Asyl",
     "Meinungsfreiheit"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
+   "topic": "grundrechte",
    "norms": [
     "gg/16a"
    ],
    "explanation": {
     "de": "Das Grundgesetz sagt: „Politisch Verfolgte genießen Asylrecht“ (Art. 16a GG). Dieses Recht ist für Menschen, die in einem anderen Staat verfolgt werden. Die anderen Grundrechte gelten für alle Menschen, nicht nur für Ausländer.",
     "ru": "Основной закон говорит: «Политически преследуемые пользуются правом убежища» (Art. 16a GG). Это право — для людей, которых преследуют в другом государстве. Остальные названные права действуют для всех, не только для иностранцев."
-   },
-   "topic": "grundrechte"
+   }
   },
   {
    "id": "I-010",
@@ -325,6 +787,7 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
+   "topic": "grundrechte",
    "norms": [
     "gg/5",
     "gg/19"
@@ -332,21 +795,20 @@
    "explanation": {
     "de": "Die Pressefreiheit ist ein Grundrecht (Art. 5 GG). Den Kern eines Grundrechts darf man nie abschaffen (Art. 19 Abs. 2 GG). Auch eine große Mehrheit im Bundestag kann die Pressefreiheit deshalb nicht abschaffen.",
     "ru": "Свобода печати — основное право (Art. 5 GG). Суть основного права нельзя отменить ни в коем случае (Art. 19 Abs. 2 GG). Поэтому даже большое большинство в Бундестаге не может отменить свободу печати."
-   },
-   "topic": "grundrechte"
+   }
   },
   {
    "id": "I-013",
    "state": null,
    "number": 13,
-   "question": "Im Parlament steht der Begriff \"Opposition\" für …",
+   "question": "Im Parlament steht der Begriff „Opposition“ für ...",
    "options": [
     "die regierenden Parteien.",
     "die Fraktion mit den meisten Abgeordneten.",
-    "alle Parteien, die bei der letzten Wahl die 5%-Hürde erreichen konnten.",
+    "alle Parteien, die bei der letzten Wahl die 5 %-Hürde erreichen konnten.",
     "alle Abgeordneten, die nicht zu der Regierungspartei/den Regierungsparteien gehören."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -362,14 +824,14 @@
    "id": "I-014",
    "state": null,
    "number": 14,
-   "question": "Meinungsfreiheit in Deutschland heißt, dass ich …",
+   "question": "Meinungsfreiheit in Deutschland heißt zum Beispiel, dass ich",
    "options": [
-    "Passanten auf der Straße beschimpfen darf.",
-    "meine Meinung im Internet äußern kann.",
-    "Nazi-, Hamas- oder Islamischer Staat-Symbole öffentlich tragen darf.",
-    "meine Meinung nur dann äußern darf, solange ich der Regierung nicht widerspreche."
+    "Passanten auf der Straße beschimpfen darf",
+    "meine Meinung im Internet äußern kann",
+    "Nazi-, Hamas- oder Islamischer Staat-Symbole öffentlich tragen darf",
+    "meine Meinung nur dann äußern darf, solange ich der Regierung nicht widerspreche"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -443,12 +905,12 @@
    "number": 17,
    "question": "Die deutschen Gesetze verbieten …",
    "options": [
-    "Meinungsfreiheit der Einwohnerinnen und Einwohner.",
-    "Petitionen der Bürgerinnen und Bürger.",
-    "Versammlungsfreiheit der Einwohnerinnen und Einwohner.",
-    "Ungleichbehandlung der Bürgerinnen und Bürger durch den Staat."
+    "Meinungsfreiheit der Einwohner und Einwohnerinnen.",
+    "Petitionen der Bürger und Bürgerinnen.",
+    "Versammlungsfreiheit der Einwohner und Einwohnerinnen.",
+    "Ungleichbehandlung der Bürger und Bürgerinnen durch den Staat."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -528,14 +990,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
+   "topic": "wahlen",
    "norms": [
     "gg/21"
    ],
    "explanation": {
     "de": "Eine Partei, die die Demokratie abschaffen will, ist verfassungswidrig (Art. 21 Abs. 2 GG). Eine Diktatur ist das Gegenteil von Demokratie.",
     "ru": "Партия, которая хочет уничтожить демократию, противоречит конституции (Art. 21 Abs. 2 GG). Диктатура — противоположность демократии."
-   },
-   "topic": "wahlen"
+   }
   },
   {
    "id": "I-021",
@@ -612,10 +1074,10 @@
    "options": [
     "in kleinen Familienunternehmen beschäftigt.",
     "ehrenamtlich für ein Bundesland tätig.",
-    "selbstständig mit einer eigenen Firma tätig.",
+    "selbständig mit einer eigenen Firma tätig.",
     "bei einer Firma oder Behörde beschäftigt."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -901,12 +1363,12 @@
    "number": 35,
    "question": "Womit finanziert der deutsche Staat die Sozialversicherung?",
    "options": [
-    "Kirchensteuer",
+    "Kirchensteuern",
     "Sozialabgaben",
     "Spendengeldern",
     "Vereinsbeiträgen"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -949,14 +1411,14 @@
    "id": "I-037",
    "state": null,
    "number": 37,
-   "question": "Wie werden die Regierungschefinnen/Regierungschefs der meisten Bundesländer in Deutschland genannt?",
+   "question": "Wie werden die Regierungschefs / Regierungschefinnen der meisten Bundesländer in Deutschland genannt?",
    "options": [
-    "Erste Ministerin/Erster Minister",
-    "Premierministerin/Premierminister",
-    "Senatorin/Senator",
-    "Ministerpräsidentin/Ministerpräsident"
+    "Erster Minister / Erste Ministerin",
+    "Premierminister / Premierministerin",
+    "Senator / Senatorin",
+    "Ministerpräsident / Ministerpräsidentin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -1001,12 +1463,12 @@
    "number": 39,
    "question": "Was hat jedes deutsche Bundesland?",
    "options": [
-    "eine eigene Außenministerin/einen eigenen Außenminister",
+    "einen eigenen Außenminister / eine eigene Außenministerin",
     "eine eigene Währung",
     "eine eigene Armee",
     "eine eigene Regierung"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -1051,12 +1513,12 @@
    "number": 41,
    "question": "Warum gibt es in einer Demokratie mehr als eine Partei?",
    "options": [
-    "weil dadurch die unterschiedlichen Meinungen der Bürgerinnen und Bürger vertreten werden",
+    "weil dadurch die unterschiedlichen Meinungen der Bürger und Bürgerinnen vertreten werden",
     "damit Bestechung in der Politik begrenzt wird",
     "um politische Demonstrationen zu verhindern",
     "um wirtschaftlichen Wettbewerb anzuregen"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -1111,27 +1573,27 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
+   "topic": "wahlen",
    "norms": [
     "gg/21"
    ],
    "explanation": {
     "de": "Eine Partei kann verboten werden, wenn sie gegen die demokratische Ordnung kämpft (Art. 21 Abs. 2 GG). Das entscheidet nur das Bundesverfassungsgericht. Kritik am Staat oder neue Ideen sind kein Grund für ein Verbot.",
     "ru": "Партию можно запретить, если она борется против демократического строя (Art. 21 Abs. 2 GG). Решает это только Федеральный конституционный суд. Критика государства или новые идеи — не причина для запрета."
-   },
-   "topic": "wahlen"
+   }
   },
   {
    "id": "I-044",
    "state": null,
    "number": 44,
-   "question": "Wen kann man als Bürgerin/Bürger in Deutschland nicht direkt wählen?",
+   "question": "Wen kann man als Bürger / Bürgerin in Deutschland nicht direkt wählen?",
    "options": [
     "Abgeordnete des EU-Parlaments",
-    "Die Bundespräsidentin/den Bundespräsidenten",
+    "den Bundespräsidenten / die Bundespräsidentin",
     "Landtagsabgeordnete",
     "Bundestagsabgeordnete"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -1153,10 +1615,10 @@
    "options": [
     "Sozialversicherung",
     "Unfallversicherung",
-    "Hausratsversicherung",
+    "Hausratversicherung",
     "Haftpflicht- und Feuerversicherung"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -1178,10 +1640,10 @@
    "options": [
     "Er baut Straßen und Schulen.",
     "Er verkauft Lebensmittel und Kleidung.",
-    "Er versorgt alle Einwohnerinnen und Einwohner kostenlos mit Zeitungen.",
+    "Er versorgt alle Einwohner und Einwohnerinnen kostenlos mit Zeitungen.",
     "Er produziert Autos und Busse."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -1202,9 +1664,9 @@
     "Er bezahlt für alle Staatsangehörigen Urlaubsreisen.",
     "Er zahlt Kindergeld.",
     "Er unterstützt Museen.",
-    "Er fördert Sportlerinnen und Sportler."
+    "Er fördert Sportler und Sportlerinnen."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -1225,11 +1687,11 @@
    "question": "Welches Organ gehört nicht zu den Verfassungsorganen Deutschlands?",
    "options": [
     "der Bundesrat",
-    "die Bundespräsidentin/der Bundespräsident",
+    "der Bundespräsident / die Bundespräsidentin",
     "die Bürgerversammlung",
     "die Regierung"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
@@ -1344,14 +1806,14 @@
    "id": "I-053",
    "state": null,
    "number": 53,
-   "question": "Was bedeutet \"Rechtsstaat\" in Deutschland?",
+   "question": "Was bedeutet „Rechtsstaat“ in Deutschland?",
    "options": [
     "Der Staat hat Recht.",
     "Es gibt nur rechte Parteien.",
-    "Die Bürgerinnen und Bürger entscheiden über Gesetze.",
+    "Die Bürger und Bürgerinnen entscheiden über Gesetze.",
     "Der Staat muss die Gesetze einhalten."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -1445,14 +1907,14 @@
    "id": "I-057",
    "state": null,
    "number": 57,
-   "question": "Wer wird meistens zur Präsidentin/zum Präsidenten des Deutschen Bundestages gewählt?",
+   "question": "Wer wird meistens zum Präsidenten/zur Präsidentin des Deutschen Bundestages gewählt?",
    "options": [
-    "die/der älteste Abgeordnete im Parlament",
-    "die Ministerpräsidentin/der Ministerpräsident des größten Bundeslandes",
-    "eine ehemalige Bundeskanzlerin/ein ehemaliger Bundeskanzler",
-    "eine Abgeordnete/ein Abgeordneter der stärksten Fraktion"
+    "der/die älteste Abgeordnete im Parlament",
+    "der Ministerpräsident/die Ministerpräsidentin des größten Bundeslandes",
+    "ein ehemaliger Bundeskanzler/eine ehemalige Bundeskanzlerin",
+    "ein Abgeordneter/eine Abgeordnete der stärksten Fraktion"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -1470,14 +1932,14 @@
    "id": "I-058",
    "state": null,
    "number": 58,
-   "question": "Wer ernennt in Deutschland die Ministerinnen/die Minister der Bundesregierung?",
+   "question": "Wer ernennt in Deutschland die Minister / die Ministerinnen der Bundesregierung?",
    "options": [
-    "die Präsidentin/der Präsident des Bundesverfassungsgerichtes",
-    "die Bundespräsidentin/der Bundespräsident",
-    "die Bundesratspräsidentin/der Bundesratspräsident",
-    "die Bundestagspräsidentin/der Bundestagspräsident"
+    "der Präsident / die Präsidentin des Bundesverfassungsgerichtes",
+    "der Bundespräsident / die Bundespräsidentin",
+    "der Bundesratspräsident / die Bundesratspräsidentin",
+    "der Bundestagspräsident / die Bundestagspräsidentin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -1507,12 +1969,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
+   "topic": "juedisch",
    "norms": [],
    "explanation": {
     "de": "Ein Gesetz des römischen Kaisers Konstantin aus dem Jahr 321 nennt eine jüdische Gemeinde in Köln. Das ist der älteste Beweis für jüdisches Leben im heutigen Deutschland. 2021 feierte man deshalb „1700 Jahre jüdisches Leben in Deutschland“.",
     "ru": "Указ римского императора Константина 321 года упоминает еврейскую общину в Кёльне. Это самое раннее свидетельство еврейской жизни на территории нынешней Германии. Поэтому в 2021 году отмечали «1700 лет еврейской жизни в Германии»."
-   },
-   "topic": "juedisch"
+   }
   },
   {
    "id": "I-060",
@@ -1543,14 +2005,14 @@
    "id": "I-061",
    "state": null,
    "number": 61,
-   "question": "Was bedeutet \"Volkssouveränität\"?",
+   "question": "Was bedeutet „Volkssouveränität“?",
    "options": [
-    "Die Königin/der König herrscht über das Volk.",
+    "Der König / die Königin herrscht über das Volk.",
     "Das Bundesverfassungsgericht steht über der Verfassung.",
     "Die Interessenverbände üben die Souveränität zusammen mit der Regierung aus.",
     "Die Staatsgewalt geht vom Volke aus."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -1570,12 +2032,12 @@
    "number": 62,
    "question": "Wenn das Parlament eines deutschen Bundeslandes gewählt wird, nennt man das …",
    "options": [
-    "Kommunalwahl",
-    "Landtagswahl",
-    "Europawahl",
-    "Bundestagswahl"
+    "Kommunalwahl.",
+    "Landtagswahl.",
+    "Europawahl.",
+    "Bundestagswahl."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -1647,10 +2109,10 @@
    "options": [
     "Gesetze zu entwerfen.",
     "die Bundesregierung zu kontrollieren.",
-    "die Bundeskanzlerin/den Bundeskanzler zu wählen.",
+    "den Bundeskanzler / die Bundeskanzlerin zu wählen.",
     "das Bundeskabinett zu bilden."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -1721,11 +2183,11 @@
    "question": "Warum kontrolliert der Staat in Deutschland das Schulwesen?",
    "options": [
     "weil es in Deutschland nur staatliche Schulen gibt",
-    "weil alle Schülerinnen und Schüler einen Schulabschluss haben müssen",
+    "weil alle Schüler und Schülerinnen einen Schulabschluss haben müssen",
     "weil es in den Bundesländern verschiedene Schulen gibt",
     "weil es nach dem Grundgesetz seine Aufgabe ist"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -1768,14 +2230,14 @@
    "id": "I-070",
    "state": null,
    "number": 70,
-   "question": "Der deutsche Bundespräsident Gustav Heinemann gibt Helmut Schmidt 1974 die Ernennungsurkunde zum deutschen Bundeskanzler. Was gehört zu den Aufgaben der deutschen Bundespräsidentin/des deutschen Bundespräsidenten?",
+   "question": "Der deutsche Bundespräsident Gustav Heinemann gibt Helmut Schmidt 1974 die Ernennungsurkunde zum deutschen Bundeskanzler. Was gehört zu den Aufgaben des deutschen Bundespräsidenten / der deutschen Bundespräsidentin?",
    "options": [
-    "Sie/Er führt die Regierungsgeschäfte.",
-    "Sie/Er kontrolliert die Regierungspartei.",
-    "Sie/Er wählt die Ministerinnen/Minister aus.",
-    "Sie/Er schlägt die Kanzlerin/den Kanzler zur Wahl vor."
+    "Er / Sie führt die Regierungsgeschäfte.",
+    "Er / Sie kontrolliert die Regierungspartei.",
+    "Er / Sie wählt die Minister / Ministerinnen aus.",
+    "Er / Sie schlägt den Kanzler / die Kanzlerin zur Wahl vor."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": [
     {
      "label": null,
@@ -1798,14 +2260,14 @@
    "id": "I-071",
    "state": null,
    "number": 71,
-   "question": "Wo hält sich die deutsche Bundeskanzlerin/der deutsche Bundeskanzler am häufigsten auf? Am häufigsten ist sie/er …",
+   "question": "Wo hält sich der deutsche Bundeskanzler/die deutsche Bundeskanzlerin am häufigsten auf? Am häufigsten ist er/sie ...",
    "options": [
     "in Bonn, weil sich dort das Bundeskanzleramt und der Bundestag befinden.",
     "auf Schloss Meseberg, dem Gästehaus der Bundesregierung, um Staatsgäste zu empfangen.",
-    "auf Schloss Bellevue, dem Amtssitz der Bundespräsidentin/des Bundespräsidenten, um Staatsgäste zu empfangen.",
+    "auf Schloss Bellevue, dem Amtssitz des Bundespräsidenten/der Bundespräsidentin, um Staatsgäste zu empfangen.",
     "in Berlin, weil sich dort das Bundeskanzleramt und der Bundestag befinden."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -1821,7 +2283,7 @@
    "id": "I-072",
    "state": null,
    "number": 72,
-   "question": "Wie heißt die jetzige Bundeskanzlerin/der jetzige Bundeskanzler von Deutschland?",
+   "question": "Wie heißt der jetzige Bundeskanzler/die jetzige Bundeskanzlerin von Deutschland?",
    "options": [
     "Gerhard Schröder",
     "Angela Merkel",
@@ -1833,14 +2295,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
+   "topic": "staat",
    "norms": [
     "gg/63"
    ],
    "explanation": {
     "de": "Der Bundestag wählt den Bundeskanzler (Art. 63 GG). Seit Mai 2025 ist Friedrich Merz Bundeskanzler. So steht es auch im Fragenkatalog des BAMF (Stand 07.05.2025).",
     "ru": "Федерального канцлера избирает Бундестаг (Art. 63 GG). С мая 2025 года канцлер — Фридрих Мерц. Так и в каталоге BAMF (Stand 07.05.2025)."
-   },
-   "topic": "staat"
+   }
   },
   {
    "id": "I-073",
@@ -1858,12 +2320,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
+   "topic": "wahlen",
    "norms": [],
    "explanation": {
     "de": "Die letzte Bundestagswahl war am 23. Februar 2025. Danach sind CDU/CSU und AfD die zwei größten Fraktionen im Bundestag. So steht es im Fragenkatalog des BAMF (Stand 07.05.2025).",
     "ru": "Последние выборы в Бундестаг прошли 23 февраля 2025 года. После них две крупнейшие фракции — CDU/CSU и AfD. Так и в каталоге BAMF (Stand 07.05.2025)."
-   },
-   "topic": "wahlen"
+   }
   },
   {
    "id": "I-074",
@@ -2036,26 +2498,26 @@
    "id": "I-081",
    "state": null,
    "number": 81,
-   "question": "Wer wählt die Bundeskanzlerin/den Bundeskanzler in Deutschland?",
+   "question": "Wer wählt den Bundeskanzler / die Bundeskanzlerin in Deutschland?",
    "options": [
     "der Bundesrat",
     "die Bundesversammlung",
     "das Volk",
     "der Bundestag"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
+   "topic": "staat",
    "norms": [
     "gg/63"
    ],
    "explanation": {
     "de": "Der Bundeskanzler wird vom Bundestag gewählt (Art. 63 GG). Das Volk wählt ihn nicht direkt. Das Volk wählt den Bundestag.",
     "ru": "Федерального канцлера избирает Бундестаг (Art. 63 GG). Народ не выбирает его напрямую — народ выбирает Бундестаг."
-   },
-   "topic": "staat"
+   }
   },
   {
    "id": "I-082",
@@ -2063,12 +2525,12 @@
    "number": 82,
    "question": "Wer leitet das deutsche Bundeskabinett?",
    "options": [
-    "die Bundestagspräsidentin/der Bundestagspräsident",
-    "die Bundespräsidentin/der Bundespräsident",
-    "die Bundesratspräsidentin/der Bundesratspräsident",
-    "die Bundeskanzlerin/der Bundeskanzler"
+    "der Bundestagspräsident/die Bundestagspräsidentin",
+    "der Bundespräsident/die Bundespräsidentin",
+    "der Bundesratspräsident/die Bundesratspräsidentin",
+    "der Bundeskanzler/die Bundeskanzlerin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -2086,14 +2548,14 @@
    "id": "I-083",
    "state": null,
    "number": 83,
-   "question": "Wer wählt die deutsche Bundeskanzlerin/den deutschen Bundeskanzler?",
+   "question": "Wer wählt den deutschen Bundeskanzler / die deutsche Bundeskanzlerin?",
    "options": [
     "das Volk",
     "die Bundesversammlung",
     "der Bundestag",
     "die Bundesregierung"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
@@ -2111,14 +2573,14 @@
    "id": "I-084",
    "state": null,
    "number": 84,
-   "question": "Welche Hauptaufgabe hat die deutsche Bundespräsidentin/der deutsche Bundespräsident? Sie/Er …",
+   "question": "Welche Hauptaufgabe hat der deutsche Bundespräsident / die deutsche Bundespräsidentin? Er / Sie …",
    "options": [
     "regiert das Land.",
     "entwirft die Gesetze.",
     "repräsentiert das Land.",
     "überwacht die Einhaltung der Gesetze."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
@@ -2139,11 +2601,11 @@
    "question": "Wer bildet den deutschen Bundesrat?",
    "options": [
     "die Abgeordneten des Bundestages",
-    "die Ministerinnen und Minister der Bundesregierung",
+    "die Minister und Ministerinnen der Bundesregierung",
     "die Regierungsvertreter der Bundesländer",
     "die Parteimitglieder"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
@@ -2161,14 +2623,14 @@
    "id": "I-086",
    "state": null,
    "number": 86,
-   "question": "Wer wählt in Deutschland die Bundespräsidentin/den Bundespräsidenten?",
+   "question": "Wer wählt in Deutschland den Bundespräsidenten / die Bundespräsidentin?",
    "options": [
     "die Bundesversammlung",
     "der Bundesrat",
     "das Bundesparlament",
     "das Bundesverfassungsgericht"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -2188,12 +2650,12 @@
    "number": 87,
    "question": "Wer ist das Staatsoberhaupt der Bundesrepublik Deutschland?",
    "options": [
-    "die Bundeskanzlerin/der Bundeskanzler",
-    "die Bundespräsidentin/der Bundespräsident",
-    "die Bundesratspräsidentin/der Bundesratspräsident",
-    "die Bundestagspräsidentin/der Bundestagspräsident"
+    "der Bundeskanzler / die Bundeskanzlerin",
+    "der Bundespräsident / die Bundespräsidentin",
+    "der Bundesratspräsident / die Bundesratspräsidentin",
+    "der Bundestagspräsident / die Bundestagspräsidentin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -2214,11 +2676,11 @@
    "question": "Die parlamentarische Opposition im Deutschen Bundestag …",
    "options": [
     "kontrolliert die Regierung.",
-    "entscheidet, wer Bundesministerin/Bundesminister wird.",
+    "entscheidet, wer Bundesminister / Bundesministerin wird.",
     "bestimmt, wer im Bundesrat sitzt.",
-    "schlägt die Regierungschefinnen/Regierungschefs der Länder vor."
+    "schlägt die Regierungschefs / Regierungschefinnen der Länder vor."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -2269,14 +2731,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
+   "topic": "staat",
    "norms": [
     "gg/50"
    ],
    "explanation": {
     "de": "Die Bundesländer wirken über den Bundesrat bei Bundesgesetzen mit (Art. 50 GG). Im Bundesrat sitzen Mitglieder der Landesregierungen.",
     "ru": "Федеральные земли участвуют в принятии федеральных законов через Бундесрат (Art. 50 GG). В Бундесрате заседают члены правительств земель."
-   },
-   "topic": "staat"
+   }
   },
   {
    "id": "I-091",
@@ -2416,14 +2878,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
+   "topic": "juedisch",
    "norms": [
     "stgb/130"
    ],
    "explanation": {
     "de": "Wer öffentlich den Holocaust leugnet, macht sich strafbar. Die Strafe ist eine Geldstrafe oder bis zu fünf Jahre Gefängnis (§ 130 Abs. 3 StGB).",
     "ru": "Кто публично отрицает Холокост, совершает преступление. Наказание — денежный штраф или до пяти лет лишения свободы (§ 130 Abs. 3 StGB)."
-   },
-   "topic": "juedisch"
+   }
   },
   {
    "id": "I-097",
@@ -2459,10 +2921,10 @@
    "options": [
     "dürfen sie nicht mehr an den Sitzungen des Parlaments teilnehmen.",
     "kann die Regierung ihre Mehrheit verlieren.",
-    "muss die Bundespräsidentin/der Bundespräsident zuvor ihr/sein Einverständnis geben.",
-    "dürfen die Wählerinnen/Wähler dieser Abgeordneten noch einmal wählen."
+    "muss der Bundespräsident/die Bundespräsidentin zuvor sein/ihr Einverständnis geben.",
+    "dürfen die Wähler/Wählerinnen dieser Abgeordneten noch einmal wählen."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -2482,12 +2944,12 @@
    "number": 99,
    "question": "Wer bezahlt in Deutschland die Sozialversicherungen?",
    "options": [
-    "Arbeitgeberinnen/Arbeitgeber und Arbeitnehmerinnen/Arbeitnehmer",
-    "nur Arbeitnehmerinnen/Arbeitnehmer",
+    "Arbeitgeber / Arbeitgeberinnen und Arbeitnehmer / Arbeitnehmerinnen",
+    "nur Arbeitnehmer / Arbeitnehmerinnen",
     "alle Staatsangehörigen",
-    "nur Arbeitgeberinnen/Arbeitgeber"
+    "nur Arbeitgeber / Arbeitgeberinnen"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -2533,11 +2995,11 @@
    "question": "Gewerkschaften sind Interessenverbände der …",
    "options": [
     "Jugendlichen.",
-    "Arbeitnehmerinnen und Arbeitnehmer.",
-    "Rentnerinnen und Rentner.",
-    "Arbeitgeberinnen und Arbeitgeber."
+    "Arbeitnehmer und Arbeitnehmerinnen.",
+    "Rentner und Renterinnen.",
+    "Arbeitgeber und Arbeitgeberinnen."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -2560,9 +3022,9 @@
     "Bundesverdienstkreuz",
     "Bundesadler",
     "Vaterländischen Verdienstorden",
-    "Ehrentitel \"Held der Deutschen Demokratischen Republik\""
+    "Ehrentitel „Held der Deutschen Demokratischen Republik"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -2578,14 +3040,14 @@
    "id": "I-103",
    "state": null,
    "number": 103,
-   "question": "Was wird in Deutschland als \"Ampelkoalition\" bezeichnet? Die Zusammenarbeit …",
+   "question": "Was wird in Deutschland als „Ampelkoalition“ bezeichnet? Die Zusammenarbeit ...",
    "options": [
     "der Bundestagsfraktionen von CDU und CSU",
     "von SPD, FDP und Bündnis 90/Die Grünen in einer Regierung",
-    "von CSU, Die LINKE und Bündnis 90/Die Grünen in einer Regierung",
+    "von CSU, Die Linke und Bündnis 90/Die Grünen in einer Regierung",
     "der Bundestagsfraktionen von CDU und SPD"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -2626,14 +3088,14 @@
    "id": "I-105",
    "state": null,
    "number": 105,
-   "question": "Was ist eine Aufgabe von Wahlhelferinnen/Wahlhelfern in Deutschland?",
+   "question": "Was ist eine Aufgabe von Wahlhelfern / Wahlhelferinnen in Deutschland?",
    "options": [
     "Sie helfen alten Menschen bei der Stimmabgabe in der Wahlkabine.",
     "Sie schreiben die Wahlbenachrichtigungen vor der Wahl.",
     "Sie geben Zwischenergebnisse an die Medien weiter.",
     "Sie zählen die Stimmen nach dem Ende der Wahl."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -2652,14 +3114,14 @@
    "id": "I-106",
    "state": null,
    "number": 106,
-   "question": "In Deutschland helfen ehrenamtliche Wahlhelferinnen und Wahlhelfer bei den Wahlen. Was ist eine Aufgabe von Wahlhelferinnen/Wahlhelfern?",
+   "question": "In Deutschland helfen ehrenamtliche Wahlhelfer und Wahlhelferinnen bei den Wahlen. Was ist eine Aufgabe von Wahlhelfern / Wahlhelferinnen?",
    "options": [
     "Sie helfen Kindern und alten Menschen beim Wählen.",
     "Sie schreiben Karten und Briefe mit der Angabe des Wahllokals.",
     "Sie geben Zwischenergebnisse an Journalisten weiter.",
     "Sie zählen die Stimmen nach dem Ende der Wahl."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -2703,14 +3165,14 @@
    "id": "I-108",
    "state": null,
    "number": 108,
-   "question": "Bei einer Bundestagswahl in Deutschland darf jede/jeder wählen, die/der …",
+   "question": "Bei einer Bundestagswahl in Deutschland darf jeder wählen, der …",
    "options": [
     "in der Bundesrepublik Deutschland wohnt und wählen möchte.",
-    "Bürgerin/Bürger der Bundesrepublik Deutschland ist und mindestens 18 Jahre alt ist.",
+    "Bürger / Bürgerin der Bundesrepublik Deutschland ist und mindestens 18 Jahre alt ist.",
     "seit mindestens 3 Jahren in der Bundesrepublik Deutschland lebt.",
-    "Bürgerin/Bürger der Bundesrepublik Deutschland ist und mindestens 21 Jahre alt ist."
+    "Bürger / Bürgerin der Bundesrepublik Deutschland ist und mindestens 21 Jahre alt ist."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -2779,18 +3241,19 @@
    "id": "I-111",
    "state": null,
    "number": 111,
-   "question": "Welche Handlungen mit Bezug auf den Staat Israel sind in Deutschland verboten?",
+   "question": "Welche Handlung mit Bezug auf den Staat Israel ist in Deutschland verboten?",
    "options": [
     "die Politik Israels öffentlich kritisieren",
     "das Aufhängen einer israelischen Flagge auf dem Privatgrundstück",
     "eine Diskussion über die Politik Israels",
     "der öffentliche Aufruf zur Vernichtung Israels"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
+   "topic": "juedisch",
    "norms": [
     "stgb/111",
     "stgb/130"
@@ -2798,8 +3261,7 @@
    "explanation": {
     "de": "Man darf die Politik Israels kritisieren und darüber diskutieren. Auch eine israelische Flagge darf man aufhängen. Verboten ist aber, öffentlich zur Vernichtung Israels aufzurufen (zum Beispiel § 111 und § 130 StGB).",
     "ru": "Критиковать политику Израиля и обсуждать её можно. Вывешивать израильский флаг тоже можно. Запрещено публично призывать к уничтожению Израиля (например, § 111 и § 130 StGB)."
-   },
-   "topic": "juedisch"
+   }
   },
   {
    "id": "I-112",
@@ -2834,10 +3296,10 @@
    "options": [
     "die meisten Stimmen bekommt.",
     "die meisten Männer mehrheitlich gewählt haben.",
-    "die meisten Stimmen bei den Arbeiterinnen/Arbeitern bekommen hat.",
-    "die meisten Erststimmen für ihre Kanzlerkandidatin/ihren Kanzlerkandidaten erhalten hat."
+    "die meisten Stimmen bei den Arbeitern / Arbeiterinnen bekommen hat.",
+    "die meisten Erststimmen für ihren Kanzlerkandidaten /ihre Kanzlerkandidatin erhalten hat."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -2930,24 +3392,24 @@
    "number": 117,
    "question": "Wie viel Prozent der Zweitstimmen müssen Parteien mindestens bekommen, um in den Deutschen Bundestag gewählt zu werden?",
    "options": [
-    "3%",
-    "4%",
-    "5%",
-    "6%"
+    "3 %",
+    "4 %",
+    "5 %",
+    "6 %"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
+   "topic": "wahlen",
    "norms": [
     "bwahlg/4"
    ],
    "explanation": {
     "de": "Eine Partei bekommt in der Regel nur Sitze im Bundestag, wenn sie mindestens 5 Prozent der Zweitstimmen hat (§ 4 BWahlG). Das nennt man 5%-Hürde. Für Parteien nationaler Minderheiten gilt sie nicht.",
     "ru": "Партия, как правило, получает места в Бундестаге, только если набрала не меньше 5 % вторых голосов (§ 4 BWahlG). Это называют пятипроцентным барьером. Для партий национальных меньшинств он не действует."
-   },
-   "topic": "wahlen"
+   }
   },
   {
    "id": "I-118",
@@ -2978,12 +3440,12 @@
    "number": 119,
    "question": "Wahlen in Deutschland sind frei. Was bedeutet das?",
    "options": [
-    "Alle verurteilten Straftäterinnen/Straftäter dürfen nicht wählen.",
-    "Wenn ich wählen gehen möchte, muss meine Arbeitgeberin/mein Arbeitgeber mir frei geben.",
+    "Alle verurteilten Straftäter / Straftäterinnen dürfen nicht wählen.",
+    "Wenn ich wählen gehen möchte, muss mein Arbeitgeber / meine Arbeitgeberin mir frei geben.",
     "Jede Person kann ohne Zwang entscheiden, ob sie wählen möchte und wen sie wählen möchte.",
     "Ich kann frei entscheiden, wo ich wählen gehen möchte."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
@@ -3028,12 +3490,12 @@
    "number": 121,
    "question": "Eine Partei möchte in den Deutschen Bundestag. Sie muss aber einen Mindestanteil an Wählerstimmen haben. Das heißt …",
    "options": [
-    "5%-Hürde.",
+    "5 %-Hürde.",
     "Zulassungsgrenze.",
     "Basiswert.",
     "Richtlinie."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -3076,14 +3538,14 @@
    "id": "I-123",
    "state": null,
    "number": 123,
-   "question": "Was ist in Deutschland die \"5%-Hürde\"?",
+   "question": "Was ist in Deutschland die „5 %-Hürde“?",
    "options": [
     "Abstimmungsregelung im Bundestag für kleine Parteien",
     "Anwesenheitskontrolle im Bundestag für Abstimmungen",
     "Mindestanteil an Wählerstimmen, um ins Parlament zu kommen",
     "Anwesenheitskontrolle im Bundesrat für Abstimmungen"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
@@ -3103,12 +3565,12 @@
    "number": 124,
    "question": "Die Bundestagswahl in Deutschland ist die Wahl …",
    "options": [
-    "der Bundeskanzlerin/des Bundeskanzlers.",
+    "des Bundeskanzlers / der Bundeskanzlerin.",
     "der Parlamente der Länder.",
     "des Parlaments für Deutschland.",
-    "der Bundespräsidentin/des Bundespräsidenten."
+    "des Bundespräsidenten / der Bundespräsidentin."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
@@ -3128,12 +3590,12 @@
    "number": 125,
    "question": "In einer Demokratie ist eine Funktion von regelmäßigen Wahlen, …",
    "options": [
-    "die Bürgerinnen und Bürger zu zwingen, ihre Stimme abzugeben.",
+    "die Bürger und Bürgerinnen zu zwingen, ihre Stimme abzugeben.",
     "nach dem Willen der Wählermehrheit den Wechsel der Regierung zu ermöglichen.",
     "im Land bestehende Gesetze beizubehalten.",
     "den Armen mehr Macht zu geben."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -3152,14 +3614,14 @@
    "id": "I-126",
    "state": null,
    "number": 126,
-   "question": "Was bekommen wahlberechtigte Bürgerinnen und Bürger in Deutschland vor einer Wahl?",
+   "question": "Was bekommen wahlberechtigte Bürger und Bürgerinnen in Deutschland vor einer Wahl?",
    "options": [
     "eine Wahlbenachrichtigung von der Gemeinde",
-    "eine Wahlerlaubnis von der Bundespräsidentin/von dem Bundespräsidenten",
+    "eine Wahlerlaubnis vom Bundespräsidenten / von der Bundespräsidentin",
     "eine Benachrichtigung von der Bundesversammlung",
     "eine Benachrichtigung vom Pfarramt"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -3177,14 +3639,14 @@
    "id": "I-127",
    "state": null,
    "number": 127,
-   "question": "Warum gibt es die 5%-Hürde im Wahlgesetz der Bundesrepublik Deutschland? Es gibt sie, weil …",
+   "question": "Warum gibt es die 5 %-Hürde im Wahlgesetz der Bundesrepublik Deutschland? Es gibt sie, weil …",
    "options": [
     "die Programme von vielen kleinen Parteien viele Gemeinsamkeiten haben.",
-    "die Bürgerinnen und Bürger bei vielen kleinen Parteien die Orientierung verlieren können.",
+    "die Bürger und Bürgerinnen bei vielen kleinen Parteien die Orientierung verlieren können.",
     "viele kleine Parteien die Regierungsbildung erschweren.",
-    "die kleinen Parteien nicht so viel Geld haben, um die Politikerinnen und Politiker zu bezahlen."
+    "die kleinen Parteien nicht so viel Geld haben, um die Politiker und Politikerinnen zu bezahlen."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
@@ -3202,14 +3664,14 @@
    "id": "I-128",
    "state": null,
    "number": 128,
-   "question": "Parlamentsmitglieder, die von den Bürgerinnen und Bürgern gewählt werden, nennt man …",
+   "question": "Parlamentsmitglieder, die von den Bürgern und Bürgerinnen gewählt werden, nennt man …",
    "options": [
     "Abgeordnete.",
-    "Kanzlerinnen/Kanzler.",
-    "Botschafterinnen/Botschafter.",
-    "Ministerpräsidentinnen/Ministerpräsidenten."
+    "Kanzler / Kanzlerinnen.",
+    "Botschafter / Botschafterinnen.",
+    "Ministerpräsidenten / Ministerpräsidentinnen."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -3229,12 +3691,12 @@
    "number": 129,
    "question": "Vom Volk gewählt wird in Deutschland …",
    "options": [
-    "die Bundeskanzlerin/der Bundeskanzler.",
-    "die Ministerpräsidentin/der Ministerpräsident eines Bundeslandes.",
+    "der Bundeskanzler / die Bundeskanzlerin.",
+    "der Ministerpräsident / die Ministerpräsidentin eines Bundeslandes.",
     "der Bundestag.",
-    "die Bundespräsidentin/der Bundespräsident."
+    "der Bundespräsident / die Bundespräsidentin."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
@@ -3269,27 +3731,27 @@
    "imageCredit": "In Anlehnung an Bundeswahlordnung (BWO), Anlage 26",
    "answer": 0,
    "answerCertain": true,
+   "topic": "wahlen",
    "norms": [
     "bwahlg/39"
    ],
    "explanation": {
     "de": "Jeder Wähler hat zwei Stimmen: eine Erststimme und eine Zweitstimme. Gültig ist ein Stimmzettel mit genau einem Kreuz bei der Erststimme und einem Kreuz bei der Zweitstimme. Mehrere Kreuze für dieselbe Stimme machen diese Stimme ungültig (§ 39 BWahlG).",
     "ru": "У каждого избирателя два голоса: первый и второй. Действителен бюллетень, где ровно один крестик за первый голос и один — за второй. Несколько крестиков за один и тот же голос делают его недействительным (§ 39 BWahlG)."
-   },
-   "topic": "wahlen"
+   }
   },
   {
    "id": "I-131",
    "state": null,
    "number": 131,
-   "question": "In Deutschland ist eine Bürgermeisterin/ein Bürgermeister …",
+   "question": "In Deutschland ist ein Bürgermeister / eine Bürgermeisterin …",
    "options": [
-    "die Leiterin/der Leiter einer Schule.",
-    "die Chefin/der Chef einer Bank.",
+    "der Leiter / die Leiterin einer Schule.",
+    "der Chef / die Chefin einer Bank.",
     "das Oberhaupt einer Gemeinde.",
-    "die/der Vorsitzende einer Partei."
+    "der / die Vorsitzende einer Partei."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
@@ -3309,12 +3771,12 @@
    "number": 132,
    "question": "Viele Menschen in Deutschland arbeiten in ihrer Freizeit ehrenamtlich. Was bedeutet das?",
    "options": [
-    "Sie arbeiten als Soldatinnen/Soldaten.",
+    "Sie arbeiten als Soldaten / Soldatinnen.",
     "Sie arbeiten freiwillig und unbezahlt in Vereinen und Verbänden.",
     "Sie arbeiten in der Bundesregierung.",
     "Sie arbeiten in einem Krankenhaus und verdienen dabei Geld."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -3358,11 +3820,11 @@
    "question": "Man will die Buslinie abschaffen, mit der Sie immer zur Arbeit fahren. Was können Sie machen, um die Buslinie zu erhalten?",
    "options": [
     "Ich beteilige mich an einer Bürgerinitiative für die Erhaltung der Buslinie oder gründe selber eine Initiative.",
-    "Ich werde Mitglied in einem Sportverein und trainiere Radfahren.",
-    "Ich wende mich an das Finanzamt, weil ich als Steuerzahlerin/Steuerzahler ein Recht auf die Buslinie habe.",
+    "Ich werde Mitglied in einem Sportverein und trainiere Rad fahren.",
+    "Ich wende mich an das Finanzamt, weil ich als Steuerzahler / Steuerzahlerin ein Recht auf die Buslinie habe.",
     "Ich schreibe einen Brief an das Forstamt der Gemeinde."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -3386,9 +3848,9 @@
     "große Unternehmen",
     "kleine Unternehmen",
     "Selbstständige",
-    "Arbeitnehmerinnen und Arbeitnehmer"
+    "Arbeitnehmer und Arbeitnehmerinnen"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -3409,11 +3871,11 @@
    "question": "Sie gehen in Deutschland zum Arbeitsgericht bei …",
    "options": [
     "falscher Nebenkostenabrechnung.",
-    "ungerechtfertigter Kündigung durch Ihre Chefin/Ihren Chef.",
-    "Problemen mit den Nachbarinnen/Nachbarn.",
+    "ungerechtfertigter Kündigung durch Ihren Chef / Ihre Chefin.",
+    "Problemen mit den Nachbarn / Nachbarinnen.",
     "Schwierigkeiten nach einem Verkehrsunfall."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -3457,26 +3919,26 @@
    "id": "I-138",
    "state": null,
    "number": 138,
-   "question": "Was kann ich in Deutschland machen, wenn mir meine Arbeitgeberin/mein Arbeitgeber zu Unrecht gekündigt hat?",
+   "question": "Was kann ich in Deutschland machen, wenn mir mein Arbeitgeber / meine Arbeitgeberin zu Unrecht gekündigt hat?",
    "options": [
-    "weiterarbeiten und freundlich zur Chefin/zum Chef sein",
-    "ein Mahnverfahren gegen die Arbeitgeberin/den Arbeitgeber führen",
+    "weiter arbeiten und freundlich zum Chef / zur Chefin sein",
+    "ein Mahnverfahren gegen den Arbeitgeber / die Arbeitgeberin führen",
     "Kündigungsschutzklage erheben",
-    "die Arbeitgeberin/den Arbeitgeber bei der Polizei anzeigen"
+    "den Arbeitgeber / die Arbeitgeberin bei der Polizei anzeigen"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
+   "topic": "recht",
    "norms": [
     "kschg/4"
    ],
    "explanation": {
     "de": "Gegen eine ungerechte Kündigung kann man beim Arbeitsgericht klagen. Das heißt Kündigungsschutzklage. Die Klage muss man innerhalb von drei Wochen nach der Kündigung einreichen (§ 4 KSchG).",
     "ru": "Против несправедливого увольнения можно подать иск в суд по трудовым спорам. Он называется иском о защите от увольнения. Подать его нужно в течение трёх недель после увольнения (§ 4 KSchG)."
-   },
-   "topic": "recht"
+   }
   },
   {
    "id": "I-139",
@@ -3508,14 +3970,14 @@
    "id": "I-140",
    "state": null,
    "number": 140,
-   "question": "Was macht eine Schöffin/ein Schöffe in Deutschland? Sie/Er …",
+   "question": "Was macht ein Schöffe / eine Schöffin in Deutschland? Er / Sie …",
    "options": [
-    "entscheidet mit Richterinnen/Richtern über Schuld und Strafe.",
-    "gibt Bürgerinnen/Bürgern rechtlichen Rat.",
+    "entscheidet mit Richtern / Richterinnen über Schuld und Strafe.",
+    "gibt Bürgern / Bürgerinnen rechtlichen Rat.",
     "stellt Urkunden aus.",
-    "verteidigt die Angeklagte/den Angeklagten."
+    "verteidigt den Angeklagten / die Angeklagte."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -3535,12 +3997,12 @@
    "number": 141,
    "question": "Wer berät in Deutschland Personen bei Rechtsfragen und vertritt sie vor Gericht?",
    "options": [
-    "eine Rechtsanwältin/ein Rechtsanwalt",
-    "eine Richterin/ein Richter",
-    "eine Schöffin/ein Schöffe",
-    "eine Staatsanwältin/ein Staatsanwalt"
+    "ein Rechtsanwalt / eine Rechtsanwältin",
+    "ein Richter / eine Richterin",
+    "ein Schöffe / eine Schöffin",
+    "ein Staatsanwalt / eine Staatsanwältin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -3556,14 +4018,14 @@
    "id": "I-142",
    "state": null,
    "number": 142,
-   "question": "Was ist die Hauptaufgabe einer Richterin/eines Richters in Deutschland? Eine Richterin/ein Richter …",
+   "question": "Was ist die Hauptaufgabe eines Richters / einer Richterin in Deutschland? Ein Richter / eine Richterin …",
    "options": [
-    "vertritt Bürgerinnen und Bürger vor einem Gericht.",
+    "vertritt Bürger und Bürgerinnen vor einem Gericht.",
     "arbeitet an einem Gericht und spricht Urteile.",
     "ändert Gesetze.",
     "betreut Jugendliche vor Gericht."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -3582,14 +4044,14 @@
    "id": "I-143",
    "state": null,
    "number": 143,
-   "question": "Eine Richterin/ein Richter in Deutschland gehört zur …",
+   "question": "Ein Richter / eine Richterin in Deutschland gehört zur …",
    "options": [
     "Judikative.",
     "Exekutive.",
     "Operative.",
     "Legislative."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -3607,14 +4069,14 @@
    "id": "I-144",
    "state": null,
    "number": 144,
-   "question": "Eine Richterin/ein Richter gehört in Deutschland zur …",
+   "question": "Ein Richter / eine Richterin gehört in Deutschland zur …",
    "options": [
     "vollziehenden Gewalt.",
     "rechtsprechenden Gewalt.",
     "planenden Gewalt.",
     "gesetzgebenden Gewalt."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -3632,14 +4094,14 @@
    "id": "I-145",
    "state": null,
    "number": 145,
-   "question": "In Deutschland wird die Staatsgewalt geteilt. Für welche Staatsgewalt arbeitet eine Richterin/ein Richter? Für die …",
+   "question": "In Deutschland wird die Staatsgewalt geteilt. Für welche Staatsgewalt arbeitet ein Richter / eine Richterin? Für die …",
    "options": [
     "Judikative",
     "Exekutive",
     "Presse",
     "Legislative"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -3680,14 +4142,14 @@
    "id": "I-147",
    "state": null,
    "number": 147,
-   "question": "Was ist die Arbeit einer Richterin/eines Richters in Deutschland?",
+   "question": "Was ist die Arbeit eines Richters / einer Richterin in Deutschland?",
    "options": [
     "Deutschland regieren",
     "Recht sprechen",
     "Pläne erstellen",
     "Gesetze erlassen"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -3733,34 +4195,34 @@
     "ein jüdisches Fest besuchen",
     "die israelische Regierung kritisieren",
     "den Holocaust leugnen",
-    "gegen Juden Fußball spielen."
+    "gegen Juden Fußball spielen"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
+   "topic": "juedisch",
    "norms": [
     "stgb/130"
    ],
    "explanation": {
     "de": "Den Holocaust zu leugnen ist antisemitisch und in Deutschland strafbar (§ 130 Abs. 3 StGB). Ein jüdisches Fest zu besuchen ist nicht antisemitisch. Auch Kritik an einer Regierung ist nicht automatisch antisemitisch.",
     "ru": "Отрицание Холокоста — это антисемитизм, и в Германии оно наказуемо (§ 130 Abs. 3 StGB). Посетить еврейский праздник — не антисемитизм. Критика правительства тоже сама по себе не антисемитизм."
-   },
-   "topic": "juedisch"
+   }
   },
   {
    "id": "I-150",
    "state": null,
    "number": 150,
-   "question": "Eine Gerichtsschöffin/ein Gerichtsschöffe in Deutschland ist …",
+   "question": "Ein Gerichtsschöffe / eine Gerichtsschöffin in Deutschland ist …",
    "options": [
-    "die Stellvertreterin/der Stellvertreter des Stadtoberhaupts.",
-    "eine ehrenamtliche Richterin/ein ehrenamtlicher Richter.",
+    "der Stellvertreter / die Stellvertreterin des Stadtoberhaupts.",
+    "ein ehrenamtlicher Richter / eine ehrenamtliche Richterin.",
     "ein Mitglied eines Gemeinderats.",
     "eine Person, die Jura studiert hat."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -3814,12 +4276,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
+   "topic": "ns",
    "norms": [],
    "explanation": {
     "de": "Adolf Hitler wurde am 30. Januar 1933 Reichskanzler. Die Herrschaft der Nationalsozialisten endete im Mai 1945 mit dem Ende des Krieges in Europa.",
     "ru": "Адольф Гитлер стал рейхсканцлером 30 января 1933 года. Власть национал-социалистов закончилась в мае 1945 года вместе с концом войны в Европе."
-   },
-   "topic": "ns"
+   }
   },
   {
    "id": "I-153",
@@ -3968,9 +4430,9 @@
     "freie Wahlen",
     "Pressezensur",
     "willkürliche Verhaftungen",
-    "Verfolgung von Juden"
+    "Verfolgung der Juden"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -4090,12 +4552,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
+   "topic": "ns",
    "norms": [],
    "explanation": {
     "de": "In der Nacht vom 9. auf den 10. November 1938 zerstörten Nationalsozialisten in ganz Deutschland Synagogen und jüdische Geschäfte. Viele Juden wurden verhaftet oder getötet. Man nennt das die Novemberpogrome.",
     "ru": "В ночь с 9 на 10 ноября 1938 года национал-социалисты по всей Германии разрушали синагоги и еврейские магазины. Многих евреев арестовали или убили. Это называют ноябрьскими погромами."
-   },
-   "topic": "ns"
+   }
   },
   {
    "id": "I-165",
@@ -4373,12 +4835,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
+   "topic": "teilung",
    "norms": [],
    "explanation": {
     "de": "Nach 1945 gab es vier Besatzungszonen. Im Nordwesten war die britische Zone, im Nordosten die sowjetische Zone. Im Süden war die amerikanische Zone, im Südwesten die französische Zone.",
     "ru": "После 1945 года было четыре оккупационные зоны. На северо-западе была британская зона, на северо-востоке — советская. На юге была американская зона, на юго-западе — французская."
-   },
-   "topic": "teilung"
+   }
   },
   {
    "id": "I-177",
@@ -4407,14 +4869,14 @@
    "id": "I-178",
    "state": null,
    "number": 178,
-   "question": "Vom Juni 1948 bis zum Mai 1949 wurden die Bürgerinnen und Bürger von West-Berlin durch eine Luftbrücke versorgt. Welcher Umstand war dafür verantwortlich?",
+   "question": "Vom Juni 1948 bis zum Mai 1949 wurden die Bürger und Bürgerinnen von West-Berlin durch eine Luftbrücke versorgt. Welcher Umstand war dafür verantwortlich?",
    "options": [
     "Für Frankreich war eine Versorgung der West-Berliner Bevölkerung mit dem Flugzeug kostengünstiger.",
-    "Die amerikanischen Soldatinnen und Soldaten hatten beim Landtransport Angst vor Überfällen.",
+    "Die amerikanischen Soldaten / Soldatinnen hatten beim Landtransport Angst vor Überfällen.",
     "Für Großbritannien war die Versorgung über die Luftbrücke schneller.",
     "Die Sowjetunion unterbrach den gesamten Verkehr auf dem Landwege."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -4493,12 +4955,12 @@
    "imageCredit": "© Bundesregierung/Engelbert Reineke",
    "answer": 1,
    "answerCertain": true,
+   "topic": "teilung",
    "norms": [],
    "explanation": {
     "de": "Am 7. Dezember 1970 kniete Bundeskanzler Willy Brandt in Warschau vor dem Denkmal für den Aufstand im jüdischen Ghetto. Mit dieser Geste bat er um Vergebung für die deutschen Verbrechen an Polen und den polnischen Juden.",
     "ru": "7 декабря 1970 года федеральный канцлер Вилли Брандт встал на колени в Варшаве перед памятником восстанию в еврейском гетто. Этим жестом он просил прощения за преступления Германии против Польши и польских евреев."
-   },
-   "topic": "teilung"
+   }
   },
   {
    "id": "I-182",
@@ -4682,12 +5144,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
+   "topic": "teilung",
    "norms": [],
    "explanation": {
     "de": "Die DDR baute die Mauer in Berlin ab dem 13. August 1961. Die Mauer trennte Ost- und West-Berlin bis zum 9. November 1989.",
     "ru": "ГДР начала строить стену в Берлине 13 августа 1961 года. Стена разделяла Восточный и Западный Берлин до 9 ноября 1989 года."
-   },
-   "topic": "teilung"
+   }
   },
   {
    "id": "I-190",
@@ -4951,9 +5413,9 @@
     "Niedersachsen, Nordrhein-Westfalen, Hessen, Schleswig-Holstein, Brandenburg",
     "Mecklenburg-Vorpommern, Brandenburg, Sachsen, Sachsen-Anhalt, Thüringen",
     "Bayern, Baden-Württemberg, Rheinland-Pfalz, Thüringen, Sachsen",
-    "Sachsen, Thüringen, Hessen, Niedersachen, Brandenburg"
+    "Sachsen, Thüringen, Hessen, Niedersachsen, Brandenburg"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -5017,22 +5479,22 @@
    "number": 204,
    "question": "Wie wurden die Bundesrepublik Deutschland und die DDR zu einem Staat?",
    "options": [
-    "Die Bundesrepublik hat die DDR besetzt.",
+    "Die Bundesrepublik Deutschland hat die DDR besetzt.",
     "Die heutigen fünf östlichen Bundesländer sind der Bundesrepublik Deutschland beigetreten.",
     "Die westlichen Bundesländer sind der DDR beigetreten.",
     "Die DDR hat die Bundesrepublik Deutschland besetzt."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
+   "topic": "teilung",
    "norms": [],
    "explanation": {
     "de": "Am 3. Oktober 1990 sind die Länder der DDR der Bundesrepublik beigetreten. Das waren Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt und Thüringen. Ost-Berlin wurde mit West-Berlin vereinigt. Die DDR wurde nicht besetzt.",
     "ru": "3 октября 1990 года земли ГДР вступили в Федеративную Республику. Это Бранденбург, Мекленбург — Передняя Померания, Саксония, Саксония-Анхальт и Тюрингия. Восточный Берлин объединился с Западным. ГДР никто не оккупировал."
-   },
-   "topic": "teilung"
+   }
   },
   {
    "id": "I-205",
@@ -5390,12 +5852,12 @@
    "number": 219,
    "question": "Die Bundesrepublik Deutschland hat die Grenzen von heute seit …",
    "options": [
-    "1933",
-    "1949",
-    "1971",
-    "1990"
+    "1933.",
+    "1949.",
+    "1971.",
+    "1990."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -5423,12 +5885,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
+   "topic": "ns",
    "norms": [],
    "explanation": {
     "de": "Am 27. Januar 1945 befreite die Rote Armee das Konzentrations- und Vernichtungslager Auschwitz. Seit 1996 ist der 27. Januar in Deutschland der Tag des Gedenkens an die Opfer des Nationalsozialismus.",
     "ru": "27 января 1945 года Красная армия освободила концентрационный лагерь и лагерь уничтожения Освенцим. С 1996 года 27 января в Германии — день памяти жертв национал-социализма."
-   },
-   "topic": "ns"
+   }
   },
   {
    "id": "I-221",
@@ -5681,14 +6143,14 @@
    "id": "I-231",
    "state": null,
    "number": 231,
-   "question": "Was bedeutet der Begriff \"europäische Integration\"?",
+   "question": "Was bedeutet der Begriff „europäische Integration“?",
    "options": [
-    "Damit sind amerikanische Einwanderinnen und Einwanderer in Europa gemeint.",
+    "Damit sind amerikanische Einwanderer in Europa gemeint.",
     "Der Begriff meint den Einwanderungsstopp nach Europa.",
-    "Damit sind europäische Auswanderinnen und Auswanderer in den USA gemeint.",
+    "Damit sind europäische Auswanderer in den USA gemeint.",
     "Der Begriff meint den Zusammenschluss europäischer Staaten zur EU."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -5777,14 +6239,14 @@
    "id": "I-235",
    "state": null,
    "number": 235,
-   "question": "Der damalige französische Staatspräsident François Mitterrand und der damalige deutsche Bundeskanzler Helmut Kohl gedenken in Verdun gemeinsam der Toten beider Weltkriege. Welches Ziel der Europäischen Union wird bei diesem Treffen deutlich?",
+   "question": "Der französische Staatspräsident François Mitterrand und der deutsche Bundeskanzler Helmut Kohl gedenken in Verdun gemeinsam der Toten beider Weltkriege. Welches Ziel der Europäischen Union wird bei diesem Treffen deutlich?",
    "options": [
     "Freundschaft zwischen England und Deutschland",
     "Reisefreiheit in alle Länder der EU",
     "Frieden und Sicherheit in den Ländern der EU",
     "einheitliche Feiertage in den Ländern der EU"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": [
     {
      "label": null,
@@ -5817,12 +6279,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
+   "topic": "europa",
    "norms": [],
    "explanation": {
     "de": "Die Europäische Union hat 27 Mitgliedstaaten. Großbritannien hat die EU am 31. Januar 2020 verlassen.",
     "ru": "В Европейском союзе 27 государств-членов. Великобритания вышла из ЕС 31 января 2020 года."
-   },
-   "topic": "europa"
+   }
   },
   {
    "id": "I-237",
@@ -6032,14 +6494,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
+   "topic": "gesellschaft",
    "norms": [
     "stgb/176"
    ],
    "explanation": {
     "de": "Kinder unter 14 Jahren sind besonders geschützt. Sexuelle Handlungen mit ihnen sind strafbar (§ 176 StGB). Darum darf eine 13-Jährige nicht mit einem Erwachsenen als Paar leben. Die anderen Paare sind volljährig.",
     "ru": "Дети младше 14 лет под особой защитой. Сексуальные действия с ними наказуемы (§ 176 StGB). Поэтому 13-летняя не может жить парой со взрослым. Остальные пары — совершеннолетние."
-   },
-   "topic": "gesellschaft"
+   }
   },
   {
    "id": "I-246",
@@ -6183,14 +6645,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
+   "topic": "gesellschaft",
    "norms": [
     "bgb/1631"
    ],
    "explanation": {
     "de": "Kinder haben ein Recht auf Erziehung ohne Gewalt (§ 1631 Abs. 2 BGB). Wer ein Kind schlägt, kann bestraft werden. Das ist keine private Sache der Familie.",
     "ru": "Дети имеют право на воспитание без насилия (§ 1631 Abs. 2 BGB). Кто бьёт ребёнка, может быть наказан. Это не частное дело семьи."
-   },
-   "topic": "gesellschaft"
+   }
   },
   {
    "id": "I-252",
@@ -6198,12 +6660,12 @@
    "number": 252,
    "question": "In Deutschland …",
    "options": [
-    "darf man zur gleichen Zeit nur mit einer Partnerin/einem Partner verheiratet sein.",
-    "kann man mehrere Ehepartnerinnen/Ehepartner gleichzeitig haben.",
+    "darf man zur gleichen Zeit nur mit einem Partner / einer Partnerin verheiratet sein.",
+    "kann man mehrere Ehepartner / Ehepartnerinnen gleichzeitig haben.",
     "darf man nicht wieder heiraten, wenn man einmal verheiratet war.",
     "darf eine Frau nicht wieder heiraten, wenn ihr Mann gestorben ist."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -6246,18 +6708,19 @@
    "id": "I-254",
    "state": null,
    "number": 254,
-   "question": "In Deutschland dürfen Ehepaare sich scheiden lassen. Meistens müssen sie dazu das \"Trennungsjahr\" einhalten. Was bedeutet das?",
+   "question": "In Deutschland dürfen Ehepaare sich scheiden lassen. Meistens müssen sie dazu das „Trennungsjahr“ einhalten. Was bedeutet das?",
    "options": [
-    "Der Scheidungsprozess dauert ein Jahr.",
-    "Die Ehegatten sind ein Jahr verheiratet, dann ist die Scheidung möglich.",
-    "Das Besuchsrecht für die Kinder gilt ein Jahr.",
-    "Die Ehegatten führen mindestens ein Jahr getrennt ihr eigenes Leben. Danach ist die Scheidung möglich."
+    "Der Scheidungsprozess dauert ein Jahr",
+    "Die Ehegatten sind ein Jahr verheiratet, dann ist die Scheidung möglich",
+    "Das Besuchsrecht für die Kinder gilt ein Jahr",
+    "Die Ehegatten führen mindestens ein Jahr getrennt ihr eigenes Leben. Danach ist die Scheidung möglich"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
+   "topic": "gesellschaft",
    "norms": [
     "bgb/1565",
     "bgb/1566",
@@ -6266,8 +6729,7 @@
    "explanation": {
     "de": "Das Trennungsjahr ist ein Jahr, in dem die Ehepartner getrennt leben. Erst danach ist eine Scheidung normalerweise möglich (§ 1565, § 1566 BGB). Getrennt leben kann man auch in derselben Wohnung (§ 1567 BGB). Eine Scheidung vor Ablauf des Jahres gibt es nur in besonders schweren Fällen.",
     "ru": "Год раздельной жизни (Trennungsjahr) — это год, когда супруги живут отдельно друг от друга. Только после него развод обычно возможен (§ 1565, § 1566 BGB). Жить раздельно можно и в одной квартире (§ 1567 BGB). Развод раньше — только в особо тяжёлых случаях."
-   },
-   "topic": "gesellschaft"
+   }
   },
   {
    "id": "I-255",
@@ -6395,14 +6857,14 @@
    "id": "I-260",
    "state": null,
    "number": 260,
-   "question": "In Deutschland hat ein Kind in der Schule …",
+   "question": "In Deutschland hat ein Kind in der Schule…",
    "options": [
     "Recht auf unbegrenzte Freizeit.",
     "Wahlfreiheit für alle Fächer.",
     "Anspruch auf Schulgeld.",
     "Anwesenheitspflicht."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -6420,12 +6882,12 @@
    "number": 261,
    "question": "Ein Mann möchte mit 30 Jahren in Deutschland sein Abitur nachholen. Wo kann er das tun? An …",
    "options": [
-    "einer Hochschule.",
-    "einem Abendgymnasium.",
-    "einer Hauptschule.",
-    "einer Privatuniversität."
+    "einer Hochschule",
+    "einem Abendgymnasium",
+    "einer Hauptschule",
+    "einer Privatuniversität"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -6443,12 +6905,12 @@
    "number": 262,
    "question": "Was bedeutet in Deutschland der Grundsatz der Gleichbehandlung?",
    "options": [
-    "Niemand darf z.B. wegen einer Behinderung benachteiligt werden.",
+    "Niemand darf z. B. wegen einer Behinderung benachteiligt werden.",
     "Man darf andere Personen benachteiligen, wenn ausreichende persönliche Gründe hierfür vorliegen.",
     "Niemand darf gegen Personen klagen, wenn sie benachteiligt wurden.",
     "Es ist für alle Gesetz, benachteiligten Gruppen jährlich Geld zu spenden."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -6644,9 +7106,9 @@
     "für den Religionsunterricht.",
     "nur für Jugendliche.",
     "zur Weiterbildung.",
-    "nur für Rentnerinnen und Rentner."
+    "nur für Rentner und Rentnerinnen."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
@@ -6689,10 +7151,10 @@
    "options": [
     "Mann und Frau sind geschieden und leben mit neuen Partnern zusammen.",
     "Zwei Frauen leben zusammen.",
-    "Ein alleinerziehender Vater lebt mit seinen zwei Kindern zusammen.",
+    "Ein allein erziehender Vater lebt mit seinen zwei Kindern zusammen.",
     "Ein Mann ist mit zwei Frauen zur selben Zeit verheiratet."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -6712,12 +7174,12 @@
    "number": 273,
    "question": "Bei Erziehungsproblemen gehen Sie in Deutschland …",
    "options": [
-    "zur Ärztin/zum Arzt.",
+    "zum Arzt / zur Ärztin.",
     "zum Gesundheitsamt.",
     "zum Einwohnermeldeamt.",
     "zum Jugendamt."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -6764,11 +7226,11 @@
    "question": "Was braucht man in Deutschland für eine Ehescheidung?",
    "options": [
     "die Einwilligung der Eltern",
-    "ein Attest einer Ärztin/eines Arztes",
+    "ein Attest eines Arztes / einer Ärztin",
     "die Einwilligung der Kinder",
-    "die Unterstützung einer Anwältin/eines Anwalts"
+    "die Unterstützung eines Anwalts / einer Anwältin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -6786,14 +7248,14 @@
    "id": "I-276",
    "state": null,
    "number": 276,
-   "question": "Was sollten Sie tun, wenn Sie von Ihrer Ansprechpartnerin/Ihrem Ansprechpartner in einer deutschen Behörde schlecht behandelt werden?",
+   "question": "Was sollten Sie tun, wenn Sie von Ihrem Ansprechpartner / Ihrer Ansprechpartnerin in einer deutschen Behörde schlecht behandelt werden?",
    "options": [
     "Ich kann nichts tun.",
     "Ich muss mir diese Behandlung gefallen lassen.",
     "Ich drohe der Person.",
-    "Ich kann mich bei der Behördenleiterin/beim Behördenleiter beschweren."
+    "Ich kann mich beim Behördenleiter / bei der Behördenleiterin beschweren."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -6861,14 +7323,14 @@
    "id": "I-279",
    "state": null,
    "number": 279,
-   "question": "In den meisten Mietshäusern in Deutschland gibt es eine \"Hausordnung\". Was steht in einer solchen \"Hausordnung\"? Sie nennt …",
+   "question": "In den meisten Mietshäusern in Deutschland gibt es eine „Hausordnung“. Was steht in einer solchen „Hausordnung“? Sie nennt …",
    "options": [
     "Regeln für die Benutzung öffentlicher Verkehrsmittel.",
-    "alle Mieterinnen und Mieter im Haus.",
-    "Regeln, an die sich alle Bewohnerinnen und Bewohner halten müssen.",
+    "alle Mieter und Mieterinnen im Haus.",
+    "Regeln, an die sich alle Bewohner und Bewohnerinnen halten müssen.",
     "die Adresse des nächsten Ordnungsamtes."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
@@ -6896,6 +7358,7 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
+   "topic": "recht",
    "norms": [
     "ao/347",
     "ao/355"
@@ -6903,8 +7366,7 @@
    "explanation": {
     "de": "Gegen einen falschen Steuerbescheid legt man Einspruch beim Finanzamt ein (§ 347 AO). Dafür hat man einen Monat Zeit, nachdem man den Bescheid bekommen hat (§ 355 AO).",
     "ru": "Против неверного налогового решения подают возражение (Einspruch) в налоговую инспекцию (§ 347 AO). На это есть один месяц после того, как вы получили решение (§ 355 AO)."
-   },
-   "topic": "recht"
+   }
   },
   {
    "id": "I-281",
@@ -6936,14 +7398,14 @@
    "id": "I-282",
    "state": null,
    "number": 282,
-   "question": "Welches Ehrenamt müssen deutsche Staatsbürgerinnen und Staatsbürger übernehmen, wenn sie dazu aufgefordert werden?",
+   "question": "Welches Ehrenamt müssen deutsche Staatsbürger/Staatsbürgerinnen übernehmen, wenn sie dazu aufgefordert werden?",
    "options": [
-    "Vereinstrainerin/Vereinstrainer",
-    "Wahlhelferin/Wahlhelfer",
+    "Vereinstrainer/Vereinstrainerin",
+    "Wahlhelfer/Wahlhelferin",
     "Bibliotheksaufsicht",
-    "Lehrerin/Lehrer"
+    "Lehrer/Lehrerin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -7033,14 +7495,14 @@
    "id": "I-286",
    "state": null,
    "number": 286,
-   "question": "Welche Organisation in einer Firma hilft den Arbeitnehmerinnen und Arbeitnehmern bei Problemen mit der Arbeitgeberin/dem Arbeitgeber?",
+   "question": "Welche Organisation in einer Firma hilft den Arbeitnehmern und Arbeitnehmerinnen bei Problemen mit dem Arbeitgeber / der Arbeitgeberin?",
    "options": [
     "der Betriebsrat",
-    "die Betriebsprüferin/der Betriebsprüfer",
+    "der Betriebsprüfer / die Betriebsprüferin",
     "die Betriebsgruppe",
     "das Betriebsmanagement"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -7059,14 +7521,14 @@
    "id": "I-287",
    "state": null,
    "number": 287,
-   "question": "Sie möchten bei einer Firma in Deutschland ihr Arbeitsverhältnis beenden. Was müssen Sie beachten?",
+   "question": "Sie möchten bei einer Firma in Deutschland Ihr Arbeitsverhältnis beenden. Was müssen Sie beachten?",
    "options": [
     "die Gehaltszahlungen",
     "die Arbeitszeit",
     "die Kündigungsfrist",
     "die Versicherungspflicht"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
@@ -7209,14 +7671,14 @@
    "id": "I-293",
    "state": null,
    "number": 293,
-   "question": "Was ist in Deutschland ein Brauch zu Ostern?",
+   "question": "Was ist in Deutschland ein Brauch an Ostern?",
    "options": [
     "Kürbisse vor die Tür stellen",
     "einen Tannenbaum schmücken",
     "Eier bemalen",
     "Raketen in die Luft schießen"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
@@ -7301,14 +7763,14 @@
    "id": "I-297",
    "state": null,
    "number": 297,
-   "question": "Aus welchem Land sind die meisten Migrantinnen und Migranten nach Deutschland gekommen?",
+   "question": "Aus welchem Land sind die meisten Migranten / Migrantinnen nach Deutschland gekommen?",
    "options": [
     "Italien",
     "Polen",
     "Marokko",
     "Türkei"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -7324,14 +7786,14 @@
    "id": "I-298",
    "state": null,
    "number": 298,
-   "question": "In der DDR lebten vor allem Migrantinnen und Migranten aus …",
+   "question": "In der DDR lebten vor allem Migranten aus …",
    "options": [
     "Vietnam, Polen, Mosambik.",
     "Frankreich, Rumänien, Somalia.",
     "Chile, Ungarn, Simbabwe.",
     "Nordkorea, Mexiko, Ägypten."
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -7347,14 +7809,14 @@
    "id": "I-299",
    "state": null,
    "number": 299,
-   "question": "Ausländische Arbeitnehmerinnen und Arbeitnehmer, die in den 50er und 60er Jahren von der Bundesrepublik Deutschland angeworben wurden, nannte man …",
+   "question": "Ausländische Arbeitnehmer und Arbeitnehmerinnen, die in den 50er und 60er Jahren von der Bundesrepublik Deutschland angeworben wurden, nannte man …",
    "options": [
-    "Schwarzarbeiterinnen/Schwarzarbeiter.",
-    "Gastarbeiterinnen/Gastarbeiter.",
-    "Zeitarbeiterinnen/Zeitarbeiter.",
-    "Schichtarbeiterinnen/Schichtarbeiter."
+    "Schwarzarbeiter / Schwarzarbeiterinnen",
+    "Gastarbeiter / Gastarbeiterinnen",
+    "Zeitarbeiter / Zeitarbeiterinnen",
+    "Schichtarbeiter / Schichtarbeiterinnen"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -7370,14 +7832,14 @@
    "id": "I-300",
    "state": null,
    "number": 300,
-   "question": "Aus welchem Land kamen die ersten Gastarbeiterinnen und Gastarbeiter in die Bundesrepublik Deutschland?",
+   "question": "Aus welchem Land kamen die ersten Gastarbeiter / Gastarbeiterinnen nach Deutschland?",
    "options": [
     "Italien",
     "Spanien",
     "Portugal",
     "Türkei"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -7599,14 +8061,14 @@
    "id": "BW-09",
    "state": "Baden-Württemberg",
    "number": 9,
-   "question": "Wie nennt man die Regierungschefin/den Regierungschef in Baden-Württemberg?",
+   "question": "Wie nennt man den Regierungschef / die Regierungschefin in Baden-Württemberg?",
    "options": [
-    "Erste Ministerin/Erster Minister",
-    "Premierministerin/Premierminister",
-    "Bürgermeisterin/Bürgermeister",
-    "Ministerpräsidentin/Ministerpräsident"
+    "Erster Minister / Erste Ministerin",
+    "Premierminister / Premierministerin",
+    "Bürgermeister / Bürgermeisterin",
+    "Ministerpräsident / Ministerpräsidentin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -7622,14 +8084,14 @@
    "id": "BW-10",
    "state": "Baden-Württemberg",
    "number": 10,
-   "question": "Welche Ministerin/welchen Minister hat Baden-Württemberg nicht?",
+   "question": "Welchen Minister / welche Ministerin hat Baden-Württemberg nicht?",
    "options": [
-    "Finanzministerin/Finanzminister",
-    "Justizministerin/Justizminister",
-    "Innenministerin/Innenminister",
-    "Außenministerin/Außenminister"
+    "Finanzminister / Finanzministerin",
+    "Justizminister / Justizministerin",
+    "Innenminister / Innenministerin",
+    "Außenminister / Außenministerin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -7854,14 +8316,14 @@
    "id": "BY-09",
    "state": "Bayern",
    "number": 9,
-   "question": "Wie nennt man die Regierungschefin/den Regierungschef in Bayern?",
+   "question": "Wie nennt man den Regierungschef / die Regierungschefin in Bayern?",
    "options": [
-    "Erste Ministerin/Erster Minister",
-    "Premierministerin/Premierminister",
-    "Bürgermeisterin/Bürgermeister",
-    "Ministerpräsidentin/Ministerpräsident"
+    "Erster Minister / Erste Ministerin",
+    "Premierminister / Premierministerin",
+    "Bürgermeister / Bürgermeisterin",
+    "Ministerpräsident / Ministerpräsidentin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -7877,14 +8339,14 @@
    "id": "BY-10",
    "state": "Bayern",
    "number": 10,
-   "question": "Welche Ministerin/welchen Minister hat Bayern nicht?",
+   "question": "Welchen Minister / welche Ministerin hat Bayern nicht?",
    "options": [
-    "Justizministerin/Justizminister",
-    "Außenministerin/Außenminister",
-    "Finanzministerin/Finanzminister",
-    "Innenministerin/Innenminister"
+    "Justizminister / Justizministerin",
+    "Außenminister / Außenministerin",
+    "Finanzminister / Finanzministerin",
+    "Innenminister / Innenministerin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -8109,37 +8571,37 @@
    "id": "BE-09",
    "state": "Berlin",
    "number": 9,
-   "question": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Berlin?",
+   "question": "Wie nennt man den Regierungschef / die Regierungschefin des Stadtstaates Berlin?",
    "options": [
-    "Ministerpräsidentin/Ministerpräsident",
-    "Oberbürgermeisterin/Oberbürgermeister",
-    "Präsidentin/Präsident des Senates",
-    "Regierende Bürgermeisterin/Regierender Bürgermeister"
+    "Ministerpräsident / Ministerpräsidentin",
+    "Oberbürgermeister / Oberbürgermeisterin",
+    "Präsident / Präsidentin des Senats",
+    "Regierender Bürgermeister / Regierende Bürgermeisterin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
+   "topic": "land",
    "norms": [],
    "explanation": {
     "de": "Berlin ist ein Stadtstaat. Die Landesregierung heißt Senat. Der Chef oder die Chefin heißt Regierender Bürgermeister oder Regierende Bürgermeisterin.",
     "ru": "Берлин — город-земля. Правительство земли называется Сенат. Его глава — правящий бургомистр (Regierender Bürgermeister / Regierende Bürgermeisterin)."
-   },
-   "topic": "land"
+   }
   },
   {
    "id": "BE-10",
    "state": "Berlin",
    "number": 10,
-   "question": "Welche Senatorin/welchen Senator hat Berlin nicht?",
+   "question": "Welchen Senator / welche Senatorin hat Berlin nicht?",
    "options": [
-    "Finanzsenatorin/Finanzsenator",
-    "Innensenatorin/Innensenator",
-    "Senatorin/Senator für Außenbeziehungen",
-    "Justizsenatorin/Justizsenator"
+    "Finanzsenator / Finanzsenatorin",
+    "Innensenator / Innensenatorin",
+    "Senator / Senatorin für Außenbeziehungen",
+    "Justizsenator / Justizsenatorin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
@@ -8364,14 +8826,14 @@
    "id": "BB-09",
    "state": "Brandenburg",
    "number": 9,
-   "question": "Wie nennt man die Regierungschefin/den Regierungschef in Brandenburg?",
+   "question": "Wie nennt man den Regierungschef / die Regierungschefin in Brandenburg?",
    "options": [
-    "Erste Ministerin/Erster Minister",
-    "Premierministerin/Premierminister",
-    "Bürgermeisterin/Bürgermeister",
-    "Ministerpräsidentin/Ministerpräsident"
+    "Erster Minister / Erste Ministerin",
+    "Premierminister / Premierministerin",
+    "Bürgermeister / Bürgermeisterin",
+    "Ministerpräsident / Ministerpräsidentin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -8387,14 +8849,14 @@
    "id": "BB-10",
    "state": "Brandenburg",
    "number": 10,
-   "question": "Welche Ministerin/welchen Minister hat Brandenburg nicht?",
+   "question": "Welchen Minister / welche Ministerin hat Brandenburg nicht?",
    "options": [
-    "Justizministerin/Justizminister",
-    "Außenministerin/Außenminister",
-    "Finanzministerin/Finanzminister",
-    "Innenministerin/Innenminister"
+    "Justizminister / Justizministerin",
+    "Außenminister / Außenministerin",
+    "Finanzminister / Finanzministerin",
+    "Innenminister / Innenministerin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -8619,14 +9081,14 @@
    "id": "HB-09",
    "state": "Bremen",
    "number": 9,
-   "question": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Bremen?",
+   "question": "Wie nennt man den Regierungschef / die Regierungschefin des Stadtstaates Bremen?",
    "options": [
-    "Ministerpräsidentin/Ministerpräsident",
-    "Erste Bürgermeisterin/Erster Bürgermeister",
-    "Präsidentin/Präsident des Senates",
-    "Regierende Bürgermeisterin/Regierender Bürgermeister"
+    "Ministerpräsident / Ministerpräsidentin",
+    "Erster Bürgermeister / Erste Bürgermeisterin",
+    "Präsident / Präsidentin des Senats",
+    "Regierender Bürgermeister / Regierende Bürgermeisterin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
@@ -8642,14 +9104,14 @@
    "id": "HB-10",
    "state": "Bremen",
    "number": 10,
-   "question": "Welche Senatorin/welchen Senator hat Bremen nicht?",
+   "question": "Welchen Senator / welche Senatorin hat Bremen nicht?",
    "options": [
-    "Senatorin/Senator für Außenbeziehungen",
-    "Finanzsenatorin/Finanzsenator",
-    "Justizsenatorin/Justizsenator",
-    "Innensenatorin/Innensenator"
+    "Senator / Senatorin für Außenbeziehungen",
+    "Finanzsenator / Finanzsenatorin",
+    "Justizsenator / Justizsenatorin",
+    "Innensenator / Innensenatorin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 0,
@@ -8874,14 +9336,14 @@
    "id": "HH-09",
    "state": "Hamburg",
    "number": 9,
-   "question": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Hamburg?",
+   "question": "Wie nennt man den Regierungschef / die Regierungschefin des Stadtstaates Hamburg?",
    "options": [
-    "Ministerpräsidentin/Ministerpräsident",
-    "Erste Bürgermeisterin/Erster Bürgermeister",
-    "Regierende Senatorin/Regierender Senator",
-    "Oberbürgermeisterin/Oberbürgermeister"
+    "Ministerpräsident / Ministerpräsidentin",
+    "Erster Bürgermeister / Erste Bürgermeisterin",
+    "Regierender Senator / Regierende Senatorin",
+    "Oberbürgermeister / Oberbürgermeisterin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -8897,14 +9359,14 @@
    "id": "HH-10",
    "state": "Hamburg",
    "number": 10,
-   "question": "Welche Senatorin/welchen Senator hat Hamburg nicht?",
+   "question": "Welchen Senator / welche Senatorin hat Hamburg nicht?",
    "options": [
-    "Justizsenatorin/Justizsenator",
-    "Senatorin/Senator für Außenbeziehungen",
-    "Finanzsenatorin/Finanzsenator",
-    "Innensenatorin/Innensenator"
+    "Justizsenator / Justizsenatorin",
+    "Senator / Senatorin für Außenbeziehungen",
+    "Finanzsenator / Finanzsenatorin",
+    "Innensenator / Innensenatorin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -9129,14 +9591,14 @@
    "id": "HE-09",
    "state": "Hessen",
    "number": 9,
-   "question": "Wie nennt man die Regierungschefin/den Regierungschef in Hessen?",
+   "question": "Wie nennt man den Regierungschef / die Regierungschefin in Hessen?",
    "options": [
-    "Erste Ministerin/Erster Minister",
-    "Premierministerin/Premierminister",
-    "Bürgermeisterin/Bürgermeister",
-    "Ministerpräsidentin/Ministerpräsident"
+    "Erster Minister / Erste Ministerin",
+    "Premierminister / Premierministerin",
+    "Bürgermeister / Bürgermeisterin",
+    "Ministerpräsident / Ministerpräsidentin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -9152,14 +9614,14 @@
    "id": "HE-10",
    "state": "Hessen",
    "number": 10,
-   "question": "Welche Ministerin/welchen Minister hat Hessen nicht?",
+   "question": "Welchen Minister / welche Ministerin hat Hessen nicht?",
    "options": [
-    "Justizministerin/Justizminister",
-    "Außenministerin/Außenminister",
-    "Finanzministerin/Finanzminister",
-    "Innenministerin/Innenminister"
+    "Justizminister / Justizministerin",
+    "Außenminister / Außenministerin",
+    "Finanzminister / Finanzministerin",
+    "Innenminister / Innenministerin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -9384,14 +9846,14 @@
    "id": "MV-09",
    "state": "Mecklenburg-Vorpommern",
    "number": 9,
-   "question": "Wie nennt man die Regierungschefin/den Regierungschef in Mecklenburg-Vorpommern?",
+   "question": "Wie nennt man den Regierungschef / die Regierungschefin in Mecklenburg-Vorpommern?",
    "options": [
-    "Erste Ministerin/Erster Minister",
-    "Premierministerin/Premierminister",
-    "Bürgermeisterin/Bürgermeister",
-    "Ministerpräsidentin/Ministerpräsident"
+    "Erster Minister / Erste Ministerin",
+    "Premierminister / Premierministerin",
+    "Bürgermeister / Bürgermeisterin",
+    "Ministerpräsident / Ministerpräsidentin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -9407,14 +9869,14 @@
    "id": "MV-10",
    "state": "Mecklenburg-Vorpommern",
    "number": 10,
-   "question": "Welche Ministerin/welchen Minister hat Mecklenburg-Vorpommern nicht?",
+   "question": "Welchen Minister / welche Ministerin hat Mecklenburg-Vorpommern nicht?",
    "options": [
-    "Justizministerin/Justizminister",
-    "Außenministerin/Außenminister",
-    "Finanzministerin/Finanzminister",
-    "Innenministerin/Innenminister"
+    "Justizminister / Justizministerin",
+    "Außenminister / Außenministerin",
+    "Finanzminister / Finanzministerin",
+    "Innenminister / Innenministerin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -9639,14 +10101,14 @@
    "id": "NI-09",
    "state": "Niedersachsen",
    "number": 9,
-   "question": "Wie nennt man die Regierungschefin/den Regierungschef in Niedersachsen?",
+   "question": "Wie nennt man den Regierungschef / die Regierungschefin in Niedersachsen?",
    "options": [
-    "Erste Ministerin/Erster Minister",
-    "Premierministerin/Premierminister",
-    "Bürgermeisterin/Bürgermeister",
-    "Ministerpräsidentin/Ministerpräsident"
+    "Erster Minister / Erste Ministerin",
+    "Premierminister / Premierministerin",
+    "Bürgermeister / Bürgermeisterin",
+    "Ministerpräsident / Ministerpräsidentin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -9662,14 +10124,14 @@
    "id": "NI-10",
    "state": "Niedersachsen",
    "number": 10,
-   "question": "Welche Ministerin/welchen Minister hat Niedersachsen nicht?",
+   "question": "Welchen Minister / welche Ministerin hat Niedersachsen nicht?",
    "options": [
-    "Justizministerin/Justizminister",
-    "Außenministerin/Außenminister",
-    "Finanzministerin/Finanzminister",
-    "Innenministerin/Innenminister"
+    "Justizminister / Justizministerin",
+    "Außenminister / Außenministerin",
+    "Finanzminister / Finanzministerin",
+    "Innenminister / Innenministerin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -9717,12 +10179,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
+   "topic": "land",
    "norms": [],
    "explanation": {
     "de": "Das Wappen von Nordrhein-Westfalen hat drei Teile. Links ist ein weißer Wellenbalken auf Grün für das Rheinland. Rechts ist ein weißes Pferd auf Rot für Westfalen. Unten ist eine rote Rose für Lippe.",
     "ru": "Герб Северного Рейна — Вестфалии состоит из трёх частей: слева белая волнистая полоса на зелёном (Рейнланд), справа белый конь на красном (Вестфалия), внизу красная роза (Липпе)."
-   },
-   "topic": "land"
+   }
   },
   {
    "id": "NW-02",
@@ -9894,14 +10356,14 @@
    "id": "NW-09",
    "state": "Nordrhein-Westfalen",
    "number": 9,
-   "question": "Wie nennt man die Regierungschefin/den Regierungschef in Nordrhein-Westfalen?",
+   "question": "Wie nennt man den Regierungschef / die Regierungschefin in Nordrhein-Westfalen?",
    "options": [
-    "Erste Ministerin/Erster Minister",
-    "Premierministerin/Premierminister",
-    "Bürgermeisterin/Bürgermeister",
-    "Ministerpräsidentin/Ministerpräsident"
+    "Erster Minister / Erste Ministerin",
+    "Premierminister / Premierministerin",
+    "Bürgermeister / Bürgermeisterin",
+    "Ministerpräsident / Ministerpräsidentin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -9917,14 +10379,14 @@
    "id": "NW-10",
    "state": "Nordrhein-Westfalen",
    "number": 10,
-   "question": "Welche Ministerin/welchen Minister hat Nordrhein-Westfalen nicht?",
+   "question": "Welchen Minister / welche Ministerin hat Nordrhein-Westfalen nicht?",
    "options": [
-    "Justizministerin/Justizminister",
-    "Außenministerin/Außenminister",
-    "Finanzministerin/Finanzminister",
-    "Innenministerin/Innenminister"
+    "Justizminister / Justizministerin",
+    "Außenminister / Außenministerin",
+    "Finanzminister / Finanzministerin",
+    "Innenminister / Innenministerin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -10149,14 +10611,14 @@
    "id": "RP-09",
    "state": "Rheinland-Pfalz",
    "number": 9,
-   "question": "Wie nennt man die Regierungschefin/den Regierungschef in Rheinland-Pfalz?",
+   "question": "Wie nennt man den Regierungschef / die Regierungschefin in Rheinland-Pfalz?",
    "options": [
-    "Erste Ministerin/Erster Minister",
-    "Premierministerin/Premierminister",
-    "Bürgermeisterin/Bürgermeister",
-    "Ministerpräsidentin/Ministerpräsident"
+    "Erster Minister / Erste Ministerin",
+    "Premierminister / Premierministerin",
+    "Bürgermeister / Bürgermeisterin",
+    "Ministerpräsident / Ministerpräsidentin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -10172,14 +10634,14 @@
    "id": "RP-10",
    "state": "Rheinland-Pfalz",
    "number": 10,
-   "question": "Welche Ministerin/welchen Minister hat Rheinland-Pfalz nicht?",
+   "question": "Welchen Minister / welche Ministerin hat Rheinland-Pfalz nicht?",
    "options": [
-    "Justizministerin/Justizminister",
-    "Außenministerin/Außenminister",
-    "Finanzministerin/Finanzminister",
-    "Innenministerin/Innenminister"
+    "Justizminister / Justizministerin",
+    "Außenminister / Außenministerin",
+    "Finanzminister / Finanzministerin",
+    "Innenminister / Innenministerin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -10404,14 +10866,14 @@
    "id": "SL-09",
    "state": "Saarland",
    "number": 9,
-   "question": "Wie nennt man die Regierungschefin/den Regierungschef des Saarlandes?",
+   "question": "Wie nennt man den Regierungschef / die Regierungschefin des Saarlandes?",
    "options": [
-    "Erste Ministerin/Erster Minister",
-    "Premierministerin/Premierminister",
-    "Bürgermeisterin/Bürgermeister",
-    "Ministerpräsidentin/Ministerpräsident"
+    "Erster Minister / Erste Ministerin",
+    "Premierminister / Premierministerin",
+    "Bürgermeister / Bürgermeisterin",
+    "Ministerpräsident / Ministerpräsidentin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -10427,14 +10889,14 @@
    "id": "SL-10",
    "state": "Saarland",
    "number": 10,
-   "question": "Welche Ministerin/welchen Minister hat das Saarland nicht?",
+   "question": "Welchen Minister / welche Ministerin hat das Saarland nicht?",
    "options": [
-    "Justizministerin/Justizminister",
-    "Außenministerin/Außenminister",
-    "Finanzministerin/Finanzminister",
-    "Innenministerin/Innenminister"
+    "Justizminister / Justizministerin",
+    "Außenminister / Außenministerin",
+    "Finanzminister / Finanzministerin",
+    "Innenminister / Innenministerin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -10659,14 +11121,14 @@
    "id": "SN-09",
    "state": "Sachsen",
    "number": 9,
-   "question": "Wie nennt man die Regierungschefin/den Regierungschef in Sachsen?",
+   "question": "Wie nennt man den Regierungschef / die Regierungschefin in Sachsen?",
    "options": [
-    "Erste Ministerin/Erster Minister",
-    "Premierministerin/Premierminister",
-    "Bürgermeisterin/Bürgermeister",
-    "Ministerpräsidentin/Ministerpräsident"
+    "Erster Minister / Erste Ministerin",
+    "Premierminister / Premierministerin",
+    "Bürgermeister / Bürgermeisterin",
+    "Ministerpräsident / Ministerpräsidentin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -10682,14 +11144,14 @@
    "id": "SN-10",
    "state": "Sachsen",
    "number": 10,
-   "question": "Welche Ministerin/welchen Minister hat Sachsen nicht?",
+   "question": "Welchen Minister / welche Ministerin hat Sachsen nicht?",
    "options": [
-    "Justizministerin/Justizminister",
-    "Außenministerin/Außenminister",
-    "Finanzministerin/Finanzminister",
-    "Innenministerin/Innenminister"
+    "Justizminister / Justizministerin",
+    "Außenminister / Außenministerin",
+    "Finanzminister / Finanzministerin",
+    "Innenminister / Innenministerin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -10914,14 +11376,14 @@
    "id": "ST-09",
    "state": "Sachsen-Anhalt",
    "number": 9,
-   "question": "Wie nennt man die Regierungschefin/den Regierungschef in Sachsen-Anhalt?",
+   "question": "Wie nennt man den Regierungschef / die Regierungschefin in Sachsen-Anhalt?",
    "options": [
-    "Erste Ministerin/Erster Minister",
-    "Premierministerin/Premierminister",
-    "Bürgermeisterin/Bürgermeister",
-    "Ministerpräsidentin/Ministerpräsident"
+    "Erster Minister / Erste Ministerin",
+    "Premierminister / Premierministerin",
+    "Bürgermeister / Bürgermeisterin",
+    "Ministerpräsident / Ministerpräsidentin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -10937,14 +11399,14 @@
    "id": "ST-10",
    "state": "Sachsen-Anhalt",
    "number": 10,
-   "question": "Welche Ministerin/welchen Minister hat Sachsen-Anhalt nicht?",
+   "question": "Welchen Minister / welche Ministerin hat Sachsen-Anhalt nicht?",
    "options": [
-    "Justizministerin/Justizminister",
-    "Außenministerin/Außenminister",
-    "Finanzministerin/Finanzminister",
-    "Innenministerin/Innenminister"
+    "Justizminister / Justizministerin",
+    "Außenminister / Außenministerin",
+    "Finanzminister / Finanzministerin",
+    "Innenminister / Innenministerin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -11099,10 +11561,10 @@
    "options": [
     "bei der Verbraucherzentrale",
     "beim Ordnungsamt der Gemeinde",
-    "beim / bei der Landesbeauftragten für politische Bildung",
+    "beim Landesbeauftragten für politische Bildung",
     "bei den Kirchen"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 2,
@@ -11169,14 +11631,14 @@
    "id": "SH-09",
    "state": "Schleswig-Holstein",
    "number": 9,
-   "question": "Wie nennt man die Regierungschefin/den Regierungschef in Schleswig-Holstein?",
+   "question": "Wie nennt man den Regierungschef / die Regierungschefin in Schleswig-Holstein?",
    "options": [
-    "Erste Ministerin/Erster Minister",
-    "Premierministerin/Premierminister",
-    "Bürgermeisterin/Bürgermeister",
-    "Ministerpräsidentin/Ministerpräsident"
+    "Erster Minister / Erste Ministerin",
+    "Premierminister / Premierministerin",
+    "Bürgermeister / Bürgermeisterin",
+    "Ministerpräsident / Ministerpräsidentin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -11192,14 +11654,14 @@
    "id": "SH-10",
    "state": "Schleswig-Holstein",
    "number": 10,
-   "question": "Welche Ministerin/welchen Minister hat Schleswig-Holstein nicht?",
+   "question": "Welchen Minister / welche Ministerin hat Schleswig-Holstein nicht?",
    "options": [
-    "Justizministerin/Justizminister",
-    "Außenministerin/Außenminister",
-    "Finanzministerin/Finanzminister",
-    "Innenministerin/Innenminister"
+    "Justizminister / Justizministerin",
+    "Außenminister / Außenministerin",
+    "Finanzminister / Finanzministerin",
+    "Innenminister / Innenministerin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,
@@ -11424,14 +11886,14 @@
    "id": "TH-09",
    "state": "Thüringen",
    "number": 9,
-   "question": "Wie nennt man die Regierungschefin/den Regierungschef in Thüringen?",
+   "question": "Wie nennt man den Regierungschef / die Regierungschefin in Thüringen?",
    "options": [
-    "Erste Ministerin/Erster Minister",
-    "Premierministerin/Premierminister",
-    "Bürgermeisterin/Bürgermeister",
-    "Ministerpräsidentin/Ministerpräsident"
+    "Erster Minister / Erste Ministerin",
+    "Premierminister / Premierministerin",
+    "Bürgermeister / Bürgermeisterin",
+    "Ministerpräsident / Ministerpräsidentin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 3,
@@ -11447,14 +11909,14 @@
    "id": "TH-10",
    "state": "Thüringen",
    "number": 10,
-   "question": "Welche Ministerin/welchen Minister hat Thüringen nicht?",
+   "question": "Welchen Minister / welche Ministerin hat Thüringen nicht?",
    "options": [
-    "Justizministerin/Justizminister",
-    "Außenministerin/Außenminister",
-    "Finanzministerin/Finanzminister",
-    "Innenministerin/Innenminister"
+    "Justizminister / Justizministerin",
+    "Außenminister / Außenministerin",
+    "Finanzminister / Finanzministerin",
+    "Innenminister / Innenministerin"
    ],
-   "source": "bamf",
+   "source": "anlage",
    "images": null,
    "imageCredit": null,
    "answer": 1,

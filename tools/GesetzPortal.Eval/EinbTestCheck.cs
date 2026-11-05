@@ -23,7 +23,8 @@ internal static class EinbTestCheck
         var text = File.ReadAllText(textPath);
         var stand = System.Text.RegularExpressions.Regex.Match(text, @"Stand:\s*([0-9.]+)").Groups[1].Value;
         var parsed = BamfCatalogText.Parse(text);
-        var differences = BamfCatalogText.Compare(catalog.Questions, parsed);
+        var differences = BamfCatalogText.CompareFingerprints(catalog.Questions,
+            catalog.Meta.BamfFingerprints ?? new Dictionary<string, string>(), parsed);
 
         var md = new StringBuilder();
         md.AppendLine("# Новая версия PDF BAMF «Gesamtfragenkatalog»").AppendLine();
@@ -35,7 +36,8 @@ internal static class EinbTestCheck
             md.AppendLine("Файл изменился, но тексты вопросов и ответов те же (после выравнивания кавычек и пробелов).");
         else
         {
-            md.AppendLine("Тексты дословно; «наш» — каталог сайта, «BAMF» — новый PDF.").AppendLine();
+            md.AppendLine("«geändert» — вопрос в новом PDF изменился по сравнению с прошлой версией PDF (по отпечаткам). " +
+                "«Наш каталог» — текст сайта (Anlage 1 EinbTestV), «Новый PDF BAMF» — дословно из нового PDF.").AppendLine();
             md.AppendLine("| Вопрос | Часть | Наш каталог | Новый PDF BAMF |").AppendLine("|---|---|---|---|");
             foreach (var d in differences)
                 md.AppendLine($"| {d.Id} | {d.Part} | {Cell(d.Ours)} | {Cell(d.Bamf)} |");

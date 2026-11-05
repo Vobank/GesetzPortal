@@ -6,8 +6,8 @@ anlage.txt     — текст Anlage 1 EinbTestV из базы (абзацы п�
 bamf.txt       — `pdftotext -enc UTF-8 gesamtfragenkatalog-lebenindeutschland.pdf` (без -layout)
 bamf-alts.json — описания картинок из PDF BAMF (tools/einbtest/bamf-alts.py, нужен pypdf)
 
-Правило владельца (04.11.2026): где Anlage 1 и PDF BAMF расходятся — текст BAMF с пометкой «по каталогу BAMF,
-Stand 07.05.2025»; тексты не менять. Картинки до ответа юриста не показываются — вместо них описания BAMF.
+Правило владельца (05.11.2026, E12): основа — текст Anlage 1; из PDF BAMF — только варианты ответа там, где изменились
+факты (FACT_UPDATES), с пометкой «по каталогу BAMF». Тексты не менять. Картинки до ответа юриста не показываются — вместо них описания BAMF.
 Правильные ответы, темы и объяснения в этом файле не создаются: при пересборке они переносятся из прежнего выхода.
 """
 import hashlib, io, json, re, sys, unicodedata
@@ -19,6 +19,8 @@ STATES = [('BW', 'Baden-Württemberg'), ('BY', 'Bayern'), ('BE', 'Berlin'), ('BB
           ('NW', 'Nordrhein-Westfalen'), ('RP', 'Rheinland-Pfalz'), ('SL', 'Saarland'), ('SN', 'Sachsen'),
           ('ST', 'Sachsen-Anhalt'), ('SH', 'Schleswig-Holstein'), ('TH', 'Thüringen')]
 NAMES = [n for _, n in STATES]
+# Вопросы, где в каталоге BAMF изменились факты (новый канцлер, новые крупнейшие фракции) — варианты ответа берутся из PDF
+FACT_UPDATES = {'I-072', 'I-073'}
 
 
 def clean(s):
@@ -145,9 +147,15 @@ questions, used_pages = [], set()
 for key in sorted(bamf, key=lambda k: (NAMES.index(k[0]) + 1 if k[0] else 0, k[1])):
     st, n = key
     a, b = anl[key], bamf[key]
-    same = norm(a['question']) == norm(b['question']) and [norm(x) for x in a['options']] == [norm(x) for x in b['options']]
-    src = a if same else b
     qid = f'I-{n:03d}' if not st else f'{code[st]}-{n:02d}'
+    # Решение владельца 05.11.2026 (E12, вместо E2): основа — текст Anlage 1 EinbTestV (§ 5 Abs. 1 UrhG); из PDF BAMF —
+    # только варианты ответа, где изменились факты (FACT_UPDATES); косметические отличия BAMF не переносятся
+    # (каталог BAMF может охраняться как база данных, §§ 87a–87c UrhG).
+    if qid in FACT_UPDATES:
+        src = {'question': a['question'], 'options': b['options']}
+    else:
+        src = a
+    same = qid not in FACT_UPDATES
     picture = a['picture'] or any(re.fullmatch(r'Bild \d', o) for o in b['options']) or b['credit'] is not None
     images = None
     if picture:
@@ -183,6 +191,8 @@ meta = {
 }
 if 'ownerChecked' in previous_meta:          # проверки владельца на oet.bamf.de переносятся
     meta['ownerChecked'] = previous_meta['ownerChecked']
+# Отпечатки вопросов BAMF (E12) после пересборки считаются заново:
+#   dotnet run --project tools/GesetzPortal.Eval -- einbtest-fingerprints <bamf.txt> <отпечатки.json> → meta.bamfFingerprints
 io.open(OUT, 'w', encoding='utf-8', newline='\n').write(
     json.dumps({'meta': meta, 'questions': questions}, ensure_ascii=False, indent=1) + '\n')
 print('вопросов', len(questions), 'из BAMF', sum(q['source'] == 'bamf' for q in questions),

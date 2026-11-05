@@ -21,6 +21,8 @@
 //       подсказка при отказе (Q19): какие нормы вне ядра были бы предложены (как если бы консультация отказала)
 //   dotnet run --project tools/GesetzPortal.Eval -- classify-areas <law-areas.json> [catalog | <сколько законов спросить модель>]
 //       отрасли законов (Q18): правила, затем gemma4:12b; catalog — только сверка модели с ручной разметкой LawCatalog
+//   dotnet run --project tools/GesetzPortal.Eval -- einbtest-fingerprints <bamf.txt> <отпечатки.json>
+//       отпечатки вопросов PDF BAMF для meta.bamfFingerprints каталога (E12)
 //   dotnet run --project tools/GesetzPortal.Eval -- einbtest-check <bamf.pdf> <bamf.txt> <отчёт.md>
 //       новый PDF BAMF против каталога вопросов Einbürgerungstest (E2); без базы; код 3 — есть отличия
 //
@@ -49,6 +51,16 @@ var json = new JsonSerializerOptions
 // Ежемесячная проверка PDF BAMF (E2) — без базы, раньше всего остального
 if (args is ["einbtest-check", var pdfPath, var textPath, var reportPath])
     return EinbTestCheck.Run(pdfPath, textPath, reportPath);
+if (args is ["einbtest-fingerprints", var bamfText, var fingerprintsOut])
+{
+    // Отпечатки вопросов PDF BAMF для каталога (E12): после пересборки build-catalog.py — в meta.bamfFingerprints
+    var prints = GesetzPortal.Infrastructure.Learning.BamfCatalogText.Fingerprints(
+        GesetzPortal.Infrastructure.Learning.BamfCatalogText.Parse(File.ReadAllText(bamfText)));
+    File.WriteAllText(fingerprintsOut, JsonSerializer.Serialize(prints.OrderBy(p => p.Key, StringComparer.Ordinal)
+        .ToDictionary(p => p.Key, p => p.Value), new JsonSerializerOptions { WriteIndented = true }));
+    Console.WriteLine($"Отпечатков: {prints.Count} → {fingerprintsOut}");
+    return 0;
+}
 
 if (args.Length < 2)
 {

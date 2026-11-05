@@ -41,7 +41,10 @@ public class EinbuergerungstestCatalogTests
         Assert.Equal(TestQuestionSource.Bamf, ById["I-073"].Source);
         Assert.Contains("CDU/CSU und AfD.", ById["I-073"].Options);
         Assert.Equal(TestQuestionSource.Anlage, ById["I-001"].Source);
-        Assert.InRange(Catalog.Questions.Count(q => q.Source == TestQuestionSource.Bamf), 100, 160);
+        // E12: основа — Anlage 1 EinbTestV; из BAMF — только варианты ответа 72 и 73 (изменились факты)
+        Assert.Equal(["I-072", "I-073"], Catalog.Questions.Where(q => q.Source == TestQuestionSource.Bamf).Select(q => q.Id));
+        Assert.StartsWith("Wie heißt der jetzige Bundeskanzler/die jetzige Bundeskanzlerin", ById["I-072"].Question); // текст Anlage
+        Assert.Contains("Einwohner / Einwohnerinnen", ById["I-003"].Options[0]);                                  // не BAMF-вариант
     }
 
     [Fact]
@@ -180,31 +183,39 @@ public class EinbuergerungstestCatalogTests
     }
 
     [Fact]
-    public void Real_bamf_pages_match_the_catalog()
+    public void Real_bamf_pages_match_the_stored_fingerprints()
     {
         var parsed = Fragment();
-        var ours = Catalog.Questions.Where(q => parsed.Any(p => p.Id == q.Id)).ToList();
-        Assert.Empty(BamfCatalogText.Compare(ours, parsed));
+        var known = Catalog.Meta.BamfFingerprints!;
+        Assert.Equal(460, known.Count);
+        Assert.All(parsed, q => Assert.Equal(known[q.Id], BamfCatalogText.Fingerprint(q.Question, q.Options)));
     }
 
     [Fact]
-    public void Compare_reports_changed_answer_missing_and_new_questions()
+    public void Fingerprints_report_changed_missing_and_new_questions()
     {
         var ours = new List<TestQuestion>
         {
-            new("I-072", null, 72, "Wie heißt …?", ["A", "B", "C", "Olaf Scholz"], TestQuestionSource.Bamf),
+            new("I-072", null, 72, "Wie heißt …?", ["A", "B", "C", "Friedrich Merz"], TestQuestionSource.Bamf),
             new("I-073", null, 73, "Fraktionen …", ["A", "B", "C", "D"], TestQuestionSource.Bamf),
+        };
+        var known = new Dictionary<string, string>
+        {
+            ["I-072"] = BamfCatalogText.Fingerprint("Wie heißt …?", ["A", "B", "C", "Friedrich Merz"]),
+            ["I-073"] = BamfCatalogText.Fingerprint("Fraktionen …", ["A", "B", "C", "D"]),
         };
         var bamf = new List<BamfQuestion>
         {
-            new("I-072", "Wie heißt …?", ["A", "B", "C", "Friedrich Merz"], null),
+            new("I-072", "Wie heißt …?", ["A", "B", "C", "Lars Klingbeil"], null),
             new("I-301", "Neue Frage?", ["A", "B", "C", "D"], null),
         };
         Assert.Equal(
-            [new CatalogDifference("I-072", "Antwort 4", "Olaf Scholz", "Friedrich Merz"),
+            [new CatalogDifference("I-072", "geändert", "Wie heißt …? — A / B / C / Friedrich Merz", "Wie heißt …? — A / B / C / Lars Klingbeil"),
              new CatalogDifference("I-073", "fehlt", "Fraktionen …", null),
-             new CatalogDifference("I-301", "neu", null, "Neue Frage?")],
-            BamfCatalogText.Compare(ours, bamf));
+             new CatalogDifference("I-301", "neu", null, "Neue Frage? — A / B / C / D")],
+            BamfCatalogText.CompareFingerprints(ours, known, bamf));
+        // Косметика (кавычки, пробелы у «/») отпечаток не меняет
+        Assert.Equal(BamfCatalogText.Fingerprint("A / B „x“", ["1"]), BamfCatalogText.Fingerprint("A/B \"x\"", ["1"]));
     }
 
     [Theory]

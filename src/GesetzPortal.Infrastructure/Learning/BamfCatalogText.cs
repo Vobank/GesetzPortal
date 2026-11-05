@@ -52,35 +52,43 @@ public static partial class BamfCatalogText
     }
 
     /// <summary>
-    /// Отличия PDF от каталога после выравнивания мелочей (кавычки, многоточие, пробелы у «/», «Bild N» ↔ «N»). Порядок —
-    /// как в каталоге; вопросы, которых нет в одном из источников, — частью «fehlt» / «neu».
+    /// Отпечаток вопроса BAMF (E12): SHA-256 нормализованного текста вопроса и вариантов, первые 16 знаков. В каталоге
+    /// хранятся только отпечатки, не тексты BAMF (§§ 87a–87c UrhG); по ним ежемесячная проверка находит изменённые вопросы.
     /// </summary>
-    public static IReadOnlyList<CatalogDifference> Compare(IReadOnlyList<TestQuestion> catalog, IReadOnlyList<BamfQuestion> bamf)
+    public static string Fingerprint(string question, IReadOnlyList<string> options)
     {
-        var byId = bamf.GroupBy(q => q.Id).ToDictionary(g => g.Key, g => g.Last());
-        var result = new List<CatalogDifference>();
-        foreach (var ours in catalog)
-        {
-            if (!byId.Remove(ours.Id, out var theirs))
-            {
-                result.Add(new CatalogDifference(ours.Id, "fehlt", ours.Question, null));
-                continue;
-            }
-            if (Normalize(ours.Question) != Normalize(theirs.Question))
-                result.Add(new CatalogDifference(ours.Id, "Frage", ours.Question, theirs.Question));
-            for (var i = 0; i < Math.Max(ours.Options.Count, theirs.Options.Count); i++)
-            {
-                var a = i < ours.Options.Count ? ours.Options[i] : null;
-                var b = i < theirs.Options.Count ? theirs.Options[i] : null;
-                if (a is null || b is null || Normalize(a) != Normalize(b))
-                    result.Add(new CatalogDifference(ours.Id, $"Antwort {i + 1}", a, b));
-            }
-            if ((ours.ImageCredit ?? "") != (theirs.Caption ?? ""))
-                result.Add(new CatalogDifference(ours.Id, "Bildnachweis", ours.ImageCredit, theirs.Caption));
-        }
-        result.AddRange(byId.Values.Select(q => new CatalogDifference(q.Id, "neu", null, q.Question)));
-        return result;
+        var text = Normalize(question) + '\n' + string.Join('\n', options.Select(Normalize));
+        return Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(text)))[..16];
     }
+
+    public static IReadOnlyDictionary<string, string> Fingerprints(IEnumerable<BamfQuestion> questions) =>
+        questions.GroupBy(q => q.Id).ToDictionary(g => g.Key, g => Fingerprint(g.Last().Question, g.Last().Options));
+
+    /// <summary>
+    /// Что изменилось в новом PDF BAMF по сравнению с отпечатками каталога: «geändert» (текст нового PDF — в Bamf, наш текст
+    /// — в Ours), «neu», «fehlt».
+    /// </summary>
+    public static IReadOnlyList<CatalogDifference> CompareFingerprints(IReadOnlyList<TestQuestion> catalog,
+        IReadOnlyDictionary<string, string> known, IReadOnlyList<BamfQuestion> bamf)
+    {
+        var ours = catalog.ToDictionary(q => q.Id);
+        var parsed = bamf.GroupBy(q => q.Id).ToDictionary(g => g.Key, g => g.Last());
+        var result = new List<CatalogDifference>();
+        foreach (var (id, fingerprint) in known)
+        {
+            ours.TryGetValue(id, out var our);
+            if (!parsed.TryGetValue(id, out var theirs))
+                result.Add(new CatalogDifference(id, "fehlt", our?.Question, null));
+            else if (Fingerprint(theirs.Question, theirs.Options) != fingerprint)
+                result.Add(new CatalogDifference(id, "geändert", Line(our?.Question, our?.Options), Line(theirs.Question, theirs.Options)));
+        }
+        result.AddRange(parsed.Values.Where(q => !known.ContainsKey(q.Id))
+            .Select(q => new CatalogDifference(q.Id, "neu", null, Line(q.Question, q.Options))));
+        return [.. result.OrderBy(d => d.Id, StringComparer.Ordinal)];
+    }
+
+    private static string? Line(string? question, IReadOnlyList<string>? options) =>
+        question is null ? null : question + " — " + string.Join(" / ", options ?? []);
 
     public static string Normalize(string s)
     {

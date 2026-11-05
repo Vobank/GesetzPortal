@@ -4,14 +4,18 @@ using GesetzPortal.Core.Learning;
 
 namespace GesetzPortal.Infrastructure.Learning;
 
-/// <summary>Откуда и когда собран каталог: адрес и дата PDF BAMF, его SHA-256 (для ежемесячной проверки), Anlage 1.</summary>
+/// <summary>
+/// Откуда и когда собран каталог: адрес и дата PDF BAMF, его SHA-256 и отпечатки вопросов BAMF (для ежемесячной проверки,
+/// сами тексты BAMF не хранятся — E12), Anlage 1.
+/// </summary>
 public sealed record EinbuergerungstestMeta(
     string BamfUrl,
     string BamfStand,
     string BamfSha256,
     string Anlage,
     IReadOnlyList<string> Renumbered,
-    IReadOnlyList<OwnerCheck>? OwnerChecked = null);
+    IReadOnlyList<OwnerCheck>? OwnerChecked = null,
+    IReadOnlyDictionary<string, string>? BamfFingerprints = null);
 
 /// <summary>Ответы, которые владелец сверил с официальным онлайн-тестом BAMF (oet.bamf.de): дата и вопросы.</summary>
 public sealed record OwnerCheck(string Date, string Source, IReadOnlyList<string> Ids);
