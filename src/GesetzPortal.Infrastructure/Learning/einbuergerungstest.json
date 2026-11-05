@@ -29,8 +29,8 @@
     "gg/5"
    ],
    "explanation": {
-    "de": "Das Grundgesetz garantiert jedem das Recht, seine Meinung frei zu äußern und zu verbreiten (Art. 5 Abs. 1 GG). Dazu gehört auch Kritik an der Regierung.",
-    "ru": "Основной закон гарантирует каждому право свободно выражать и распространять своё мнение (Art. 5 Abs. 1 GG). Сюда относится и критика правительства."
+    "de": "In Deutschland gilt die Meinungsfreiheit (Art. 5 GG). Jeder darf seine Meinung frei sagen und schreiben. Man darf auch die Regierung kritisieren.",
+    "ru": "В Германии действует свобода мнений (Art. 5 GG). Каждый может свободно высказывать и писать своё мнение. Критиковать правительство тоже можно."
    },
    "topic": "grundrechte"
   },
@@ -50,7 +50,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/7",
+    "kerzg/5"
+   ],
+   "explanation": {
+    "de": "Die Eltern entscheiden, ob ihr Kind am Religionsunterricht teilnimmt (Art. 7 Abs. 2 GG). Ab 14 Jahren entscheidet das Kind selbst über seine Religion (§ 5 KErzG). Geschichte, Politik und Sprachen sind normale Pflichtfächer.",
+    "ru": "Родители решают, будет ли ребёнок посещать уроки религии (Art. 7 Abs. 2 GG). С 14 лет ребёнок сам решает вопросы своей религии (§ 5 KErzG). История, политика и языки — обычные обязательные предметы."
+   }
   },
   {
    "id": "I-003",
@@ -68,7 +76,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/20"
+   ],
+   "explanation": {
+    "de": "Rechtsstaat bedeutet: Alle müssen sich an die Gesetze halten, auch der Staat selbst (Art. 20 Abs. 3 GG). Die Gesetze gelten für alle Menschen im Land, nicht nur für Deutsche. Gesetze macht das Parlament, nicht die Gerichte.",
+    "ru": "Правовое государство означает: все должны соблюдать законы, и само государство тоже (Art. 20 Abs. 3 GG). Законы действуют для всех людей в стране, не только для немцев. Законы принимает парламент, а не суды."
+   }
   },
   {
    "id": "I-004",
@@ -86,7 +101,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/5"
+   ],
+   "explanation": {
+    "de": "Die Meinungsfreiheit ist ein Grundrecht (Art. 5 GG). Faustrecht und Selbstjustiz sind verboten: Streit klären Gerichte, nicht man selbst. Ein Recht auf Waffenbesitz gibt es im Grundgesetz nicht.",
+    "ru": "Свобода мнений — основное право (Art. 5 GG). Кулачное право и самосуд запрещены: споры решают суды, а не сами люди. Права на оружие в Основном законе нет."
+   }
   },
   {
    "id": "I-005",
@@ -104,7 +126,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "gg/38"
+   ],
+   "explanation": {
+    "de": "Freie Wahl heißt: Niemand darf Sie zwingen oder bestechen, eine bestimmte Partei zu wählen (Art. 38 GG). Sie dürfen auch keine Nachteile wegen Ihrer Wahl haben. In Deutschland gibt es keine Wahlpflicht.",
+    "ru": "Свободные выборы означают: никто не может заставить или подкупить вас голосовать за определённую партию (Art. 38 GG). Из-за вашего выбора у вас не должно быть неприятностей. Обязанности голосовать в Германии нет."
+   }
   },
   {
    "id": "I-006",
@@ -122,7 +151,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [],
+   "explanation": {
+    "de": "Die deutsche Verfassung heißt Grundgesetz. Es gilt seit dem 23. Mai 1949. Es enthält die Grundrechte und die Regeln für den Staat.",
+    "ru": "Конституция Германии называется Основной закон (Grundgesetz). Он действует с 23 мая 1949 года. В нём — основные права и правила устройства государства."
+   }
   },
   {
    "id": "I-007",
@@ -140,7 +174,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/4"
+   ],
+   "explanation": {
+    "de": "Die Glaubens- und Gewissensfreiheit ist ein Grundrecht (Art. 4 GG). Jeder darf glauben, was er will, oder gar nicht glauben. Ein Recht auf eine Wohnung oder eine Arbeitsstelle steht nicht im Grundgesetz.",
+    "ru": "Свобода вероисповедания и совести — основное право (Art. 4 GG). Каждый может верить во что хочет или не верить вовсе. Права на квартиру или рабочее место в Основном законе нет."
+   }
   },
   {
    "id": "I-008",
@@ -158,7 +199,16 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/1",
+    "gg/3",
+    "gg/5"
+   ],
+   "explanation": {
+    "de": "Im Grundgesetz steht nicht, dass alle gleich viel Geld haben sollen. Dort stehen aber die Menschenwürde (Art. 1), die Gleichheit vor dem Gesetz (Art. 3) und die Meinungsfreiheit (Art. 5).",
+    "ru": "В Основном законе не написано, что у всех должно быть одинаково денег. Зато там есть человеческое достоинство (Art. 1), равенство перед законом (Art. 3) и свобода мнений (Art. 5)."
+   }
   },
   {
    "id": "I-009",
@@ -180,8 +230,8 @@
     "gg/16a"
    ],
    "explanation": {
-    "de": "„Politisch Verfolgte genießen Asylrecht“ (Art. 16a Abs. 1 GG). Dieses Grundrecht betrifft Menschen, die in einem anderen Staat verfolgt werden – also Ausländerinnen und Ausländer. Die anderen genannten Grundrechte gelten für alle Menschen.",
-    "ru": "«Политически преследуемые пользуются правом убежища» (Art. 16a Abs. 1 GG). Это основное право касается людей, которых преследуют в другом государстве, то есть иностранцев. Остальные названные права действуют для всех."
+    "de": "Das Grundgesetz sagt: „Politisch Verfolgte genießen Asylrecht“ (Art. 16a GG). Dieses Recht ist für Menschen, die in einem anderen Staat verfolgt werden. Die anderen Grundrechte gelten für alle Menschen, nicht nur für Ausländer.",
+    "ru": "Основной закон говорит: «Политически преследуемые пользуются правом убежища» (Art. 16a GG). Это право — для людей, которых преследуют в другом государстве. Остальные названные права действуют для всех, не только для иностранцев."
    },
    "topic": "grundrechte"
   },
@@ -201,7 +251,16 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/102",
+    "gg/104",
+    "gg/1"
+   ],
+   "explanation": {
+    "de": "Eine Geldstrafe ist erlaubt. Die Todesstrafe ist abgeschafft (Art. 102 GG). Folter und Prügelstrafe verletzen die Menschenwürde und sind verboten (Art. 1, Art. 104 GG).",
+    "ru": "Денежный штраф допустим. Смертная казнь отменена (Art. 102 GG). Пытки и телесные наказания нарушают человеческое достоинство и запрещены (Art. 1, Art. 104 GG)."
+   }
   },
   {
    "id": "I-011",
@@ -219,7 +278,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [],
+   "explanation": {
+    "de": "Die Verfassung der Bundesrepublik Deutschland heißt Grundgesetz. Andere Namen wie Bundesverfassung oder Verfassungsvertrag sind falsch.",
+    "ru": "Конституция ФРГ называется Основной закон (Grundgesetz). Другие названия — «федеральная конституция» или «конституционный договор» — неверны."
+   }
   },
   {
    "id": "I-012",
@@ -242,8 +306,8 @@
     "gg/19"
    ],
    "explanation": {
-    "de": "Die Pressefreiheit ist ein Grundrecht (Art. 5 Abs. 1 Satz 2 GG). Ein Grundrecht darf in keinem Fall in seinem Wesensgehalt angetastet werden (Art. 19 Abs. 2 GG). Eine Partei kann die Pressefreiheit deshalb nicht durch eine Abstimmung abschaffen.",
-    "ru": "Свобода печати — основное право (Art. 5 Abs. 1 Satz 2 GG). Сущность основного права не может быть затронута ни в коем случае (Art. 19 Abs. 2 GG). Поэтому партия не может отменить свободу печати голосованием."
+    "de": "Die Pressefreiheit ist ein Grundrecht (Art. 5 GG). Den Kern eines Grundrechts darf man nie abschaffen (Art. 19 Abs. 2 GG). Auch eine große Mehrheit im Bundestag kann die Pressefreiheit deshalb nicht abschaffen.",
+    "ru": "Свобода печати — основное право (Art. 5 GG). Суть основного права нельзя отменить ни в коем случае (Art. 19 Abs. 2 GG). Поэтому даже большое большинство в Бундестаге не может отменить свободу печати."
    },
    "topic": "grundrechte"
   },
@@ -263,7 +327,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [],
+   "explanation": {
+    "de": "Zur Opposition gehören alle Abgeordneten, deren Parteien nicht in der Regierung sind. Die Opposition kontrolliert und kritisiert die Regierung. Die größte Fraktion ist meistens in der Regierung, nicht in der Opposition.",
+    "ru": "К оппозиции относятся все депутаты, чьи партии не входят в правительство. Оппозиция контролирует и критикует правительство. Самая большая фракция обычно в правительстве, а не в оппозиции."
+   }
   },
   {
    "id": "I-014",
@@ -281,7 +350,16 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/5",
+    "stgb/86a",
+    "stgb/185"
+   ],
+   "explanation": {
+    "de": "Man darf seine Meinung auch im Internet sagen (Art. 5 GG). Menschen zu beleidigen ist aber strafbar (§ 185 StGB). Auch Symbole verbotener Organisationen darf man nicht öffentlich zeigen (§ 86a StGB). Kritik an der Regierung ist erlaubt.",
+    "ru": "Своё мнение можно высказывать и в интернете (Art. 5 GG). А оскорблять людей — наказуемо (§ 185 StGB). Символы запрещённых организаций тоже нельзя показывать публично (§ 86a StGB). Критиковать правительство можно."
+   }
   },
   {
    "id": "I-015",
@@ -299,7 +377,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/12"
+   ],
+   "explanation": {
+    "de": "Zwangsarbeit ist verboten (Art. 12 Abs. 3 GG). Jeder darf seinen Beruf frei wählen (Art. 12 Abs. 1 GG). Wehrdienst bei der Bundeswehr ist erlaubt. Auch im Ausland darf man arbeiten.",
+    "ru": "Принудительный труд запрещён (Art. 12 Abs. 3 GG). Каждый свободно выбирает профессию (Art. 12 Abs. 1 GG). Военная служба в бундесвере допустима. Работать за границей тоже можно."
+   }
   },
   {
    "id": "I-016",
@@ -317,7 +402,16 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/5",
+    "stgb/186",
+    "stgb/187"
+   ],
+   "explanation": {
+    "de": "Die Meinungsfreiheit hat Grenzen. Wer öffentlich falsche Behauptungen über einen Menschen verbreitet, kann sich strafbar machen (§ 186, § 187 StGB). Kritik an der Regierung, am Staat oder an Religionen ist dagegen erlaubt.",
+    "ru": "У свободы мнений есть границы. Кто публично распространяет ложные утверждения о человеке, может быть наказан (§ 186, § 187 StGB). Критика правительства, государства или религий при этом разрешена."
+   }
   },
   {
    "id": "I-017",
@@ -335,7 +429,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/3"
+   ],
+   "explanation": {
+    "de": "Der Staat muss alle Menschen gleich behandeln (Art. 3 GG). Meinungsfreiheit, Versammlungsfreiheit und Petitionen sind dagegen Grundrechte. Sie sind nicht verboten, sondern geschützt.",
+    "ru": "Государство обязано одинаково относиться ко всем людям (Art. 3 GG). Свобода мнений, собраний и петиций — наоборот, основные права: они не запрещены, а защищены."
+   }
   },
   {
    "id": "I-018",
@@ -353,7 +454,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/1"
+   ],
+   "explanation": {
+    "de": "Artikel 1 des Grundgesetzes sagt: Die Würde des Menschen ist unantastbar. Das Recht auf Leben steht in Artikel 2. Die Religionsfreiheit steht in Artikel 4, die Meinungsfreiheit in Artikel 5.",
+    "ru": "Статья 1 Основного закона начинается словами: «Достоинство человека неприкосновенно». Право на жизнь — в статье 2, свобода вероисповедания — в статье 4, свобода мнений — в статье 5."
+   }
   },
   {
    "id": "I-019",
@@ -371,7 +479,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/11"
+   ],
+   "explanation": {
+    "de": "Freizügigkeit bedeutet: Deutsche dürfen überall in Deutschland wohnen (Art. 11 GG). Man darf also seinen Wohnort selbst wählen. Die Berufswahl und die Religion sind durch andere Grundrechte geschützt.",
+    "ru": "Свобода передвижения означает: граждане Германии могут жить в любом месте страны (Art. 11 GG). То есть место жительства выбирают сами. Выбор профессии и религии защищают другие основные права."
+   }
   },
   {
    "id": "I-020",
@@ -393,8 +508,8 @@
     "gg/21"
    ],
    "explanation": {
-    "de": "Parteien, die die freiheitliche demokratische Grundordnung beseitigen wollen, sind verfassungswidrig (Art. 21 Abs. 2 GG). Eine Diktatur widerspricht dieser Ordnung.",
-    "ru": "Партии, которые стремятся устранить свободный демократический строй, противоречат конституции (Art. 21 Abs. 2 GG). Диктатура несовместима с этим строем."
+    "de": "Eine Partei, die die Demokratie abschaffen will, ist verfassungswidrig (Art. 21 Abs. 2 GG). Eine Diktatur ist das Gegenteil von Demokratie.",
+    "ru": "Партия, которая хочет уничтожить демократию, противоречит конституции (Art. 21 Abs. 2 GG). Диктатура — противоположность демократии."
    },
    "topic": "wahlen"
   },
@@ -431,7 +546,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/22"
+   ],
+   "explanation": {
+    "de": "Das Bundeswappen zeigt einen schwarzen Adler auf goldgelbem Grund. Schnabel, Zunge und Krallen sind rot. Der Adler ist das Wappentier der Bundesrepublik.",
+    "ru": "Федеральный герб — чёрный орёл на золотисто-жёлтом фоне. Клюв, язык и когти — красные. Орёл — геральдическое животное Федеративной Республики."
+   }
   },
   {
    "id": "I-022",
@@ -449,7 +571,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/20"
+   ],
+   "explanation": {
+    "de": "Deutschland ist eine Republik: Das Staatsoberhaupt wird gewählt und ist kein König (Art. 20 GG). Deutschland ist keine Monarchie, kein Fürstentum und keine Diktatur.",
+    "ru": "Германия — республика: главу государства выбирают, это не король (Art. 20 GG). Германия — не монархия, не княжество и не диктатура."
+   }
   },
   {
    "id": "I-023",
@@ -467,7 +596,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Die meisten Erwerbstätigen in Deutschland sind Angestellte. Sie arbeiten für eine Firma oder für eine Behörde. Nur ein kleiner Teil ist selbstständig.",
+    "ru": "Большинство работающих в Германии — наёмные работники. Они работают в фирме или в ведомстве. Самозанятых — лишь небольшая часть."
+   }
   },
   {
    "id": "I-024",
@@ -485,7 +619,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [],
+   "explanation": {
+    "de": "Deutschland hat 16 Bundesländer. Drei davon sind Stadtstaaten: Berlin, Hamburg und Bremen.",
+    "ru": "В Германии 16 федеральных земель. Три из них — города-земли: Берлин, Гамбург и Бремен."
+   }
   },
   {
    "id": "I-025",
@@ -503,7 +642,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [],
+   "explanation": {
+    "de": "Elsass-Lothringen ist kein Bundesland. Die Region gehört heute zu Frankreich. Nordrhein-Westfalen, Mecklenburg-Vorpommern und Sachsen-Anhalt sind deutsche Bundesländer.",
+    "ru": "Эльзас-Лотарингия — не федеральная земля: этот регион сегодня принадлежит Франции. Северный Рейн — Вестфалия, Мекленбург — Передняя Померания и Саксония-Анхальт — земли Германии."
+   }
   },
   {
    "id": "I-026",
@@ -521,7 +665,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/20"
+   ],
+   "explanation": {
+    "de": "Im Grundgesetz steht: „Die Bundesrepublik Deutschland ist ein demokratischer und sozialer Bundesstaat“ (Art. 20 Abs. 1 GG). Deutschland ist keine Monarchie und kein sozialistischer Staat.",
+    "ru": "В Основном законе написано: «Федеративная Республика Германия — демократическое и социальное федеративное государство» (Art. 20 Abs. 1 GG). Германия — не монархия и не социалистическое государство."
+   }
   },
   {
    "id": "I-027",
@@ -539,7 +690,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/20"
+   ],
+   "explanation": {
+    "de": "Deutschland ist ein Bundesstaat (Art. 20 GG). Das heißt: Es gibt den Bund und 16 Länder mit eigenen Parlamenten und Regierungen. Deutschland ist keine Diktatur und keine Monarchie.",
+    "ru": "Германия — федеративное государство (Art. 20 GG). Это значит: есть Федерация и 16 земель со своими парламентами и правительствами. Германия — не диктатура и не монархия."
+   }
   },
   {
    "id": "I-028",
@@ -557,7 +715,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "gg/38"
+   ],
+   "explanation": {
+    "de": "Die Abgeordneten des Bundestages werden vom Volk gewählt (Art. 38 GG). Wählen dürfen deutsche Staatsangehörige ab 18 Jahren. Militär, Wirtschaft und Verwaltung wählen nicht.",
+    "ru": "Депутатов Бундестага выбирает народ (Art. 38 GG). Голосовать могут граждане Германии с 18 лет. Армия, экономика и администрация депутатов не выбирают."
+   }
   },
   {
    "id": "I-029",
@@ -575,7 +740,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [],
+   "explanation": {
+    "de": "Das Wappentier der Bundesrepublik ist der Adler. Man sieht ihn zum Beispiel im Bundeswappen und im Bundestag. Löwe, Bär und Pferd findet man in Wappen einiger Bundesländer.",
+    "ru": "Геральдическое животное ФРГ — орёл. Его видно, например, на федеральном гербе и в Бундестаге. Льва, медведя и коня можно найти на гербах некоторых земель."
+   }
   },
   {
    "id": "I-030",
@@ -593,7 +763,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/5"
+   ],
+   "explanation": {
+    "de": "Pressezensur gibt es in Deutschland nicht: „Eine Zensur findet nicht statt“ (Art. 5 Abs. 1 GG). Regelmäßige Wahlen, Meinungsfreiheit und viele Parteien gehören zur Demokratie.",
+    "ru": "Цензуры печати в Германии нет: «Цензура не осуществляется» (Art. 5 Abs. 1 GG). Регулярные выборы, свобода мнений и много партий — признаки демократии."
+   }
   },
   {
    "id": "I-031",
@@ -611,7 +788,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [],
+   "explanation": {
+    "de": "Wenn mehrere Parteien zusammen eine Regierung bilden, nennt man das Koalition. Eine Fraktion ist dagegen die Gruppe der Abgeordneten einer Partei im Parlament.",
+    "ru": "Когда несколько партий вместе образуют правительство, это называется коалицией. А фракция — это группа депутатов одной партии в парламенте."
+   }
   },
   {
    "id": "I-032",
@@ -629,7 +811,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/20"
+   ],
+   "explanation": {
+    "de": "Es gibt drei staatliche Gewalten: Gesetzgebung, Regierung und Verwaltung, Rechtsprechung (Art. 20 Abs. 2 GG). Die Presse ist frei und keine staatliche Gewalt. Sie kontrolliert aber oft die Politik.",
+    "ru": "Есть три ветви государственной власти: законодательная, исполнительная (правительство и администрация) и судебная (Art. 20 Abs. 2 GG). Пресса свободна и не является государственной властью, хотя часто контролирует политику."
+   }
   },
   {
    "id": "I-033",
@@ -647,7 +836,15 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/4",
+    "gg/140"
+   ],
+   "explanation": {
+    "de": "In Deutschland sind Staat und Religionsgemeinschaften getrennt. Es gibt keine Staatskirche (Art. 140 GG). Der Staat ist neutral und schützt die Religionsfreiheit (Art. 4 GG).",
+    "ru": "В Германии государство и религиозные общины отделены друг от друга. Государственной церкви нет (Art. 140 GG). Государство нейтрально и защищает свободу вероисповедания (Art. 4 GG)."
+   }
   },
   {
    "id": "I-034",
@@ -665,7 +862,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/20"
+   ],
+   "explanation": {
+    "de": "Deutschland ist keine Monarchie, denn es gibt keinen König. Deutschland ist eine Demokratie, ein Rechtsstaat und ein Sozialstaat (Art. 20 GG).",
+    "ru": "Германия — не монархия: короля нет. Германия — демократия, правовое и социальное государство (Art. 20 GG)."
+   }
   },
   {
    "id": "I-035",
@@ -683,7 +887,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "sgb-iv/20"
+   ],
+   "explanation": {
+    "de": "Die Sozialversicherung wird vor allem mit Beiträgen bezahlt (§ 20 SGB IV). Diese Sozialabgaben zahlen Arbeitnehmer und Arbeitgeber. Die Kirchensteuer ist für die Kirchen, nicht für die Sozialversicherung.",
+    "ru": "Социальное страхование оплачивается прежде всего взносами (§ 20 SGB IV). Эти социальные отчисления платят работники и работодатели. Церковный налог идёт церквям, а не в социальное страхование."
+   }
   },
   {
    "id": "I-036",
@@ -701,7 +912,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "sgb-iv/1"
+   ],
+   "explanation": {
+    "de": "Die Krankenversicherung gehört zur Sozialversicherung (§ 1 SGB IV). Sie schützt Menschen, wenn sie krank werden. Auto-, Gebäude- und Haftpflichtversicherung sind private Versicherungen.",
+    "ru": "Медицинское страхование входит в социальное страхование (§ 1 SGB IV). Оно защищает людей при болезни. Страхование машины, здания и ответственности — частные виды страхования."
+   }
   },
   {
    "id": "I-037",
@@ -719,7 +937,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/28"
+   ],
+   "explanation": {
+    "de": "In den meisten Bundesländern heißt der Regierungschef Ministerpräsident oder Ministerpräsidentin. In den Stadtstaaten Berlin, Hamburg und Bremen heißt er Bürgermeister.",
+    "ru": "В большинстве земель глава правительства называется министр-президент. В городах-землях Берлине, Гамбурге и Бремене — бургомистр."
+   }
   },
   {
    "id": "I-038",
@@ -737,7 +962,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/20"
+   ],
+   "explanation": {
+    "de": "Im Grundgesetz steht: Deutschland ist ein „demokratischer und sozialer Bundesstaat“ (Art. 20 Abs. 1 GG). Ein Bundesstaat besteht aus dem Bund und den Ländern.",
+    "ru": "В Основном законе: Германия — «демократическое и социальное федеративное государство» (Art. 20 Abs. 1 GG). Федеративное государство состоит из Федерации и земель."
+   }
   },
   {
    "id": "I-039",
@@ -755,7 +987,16 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/28",
+    "gg/32",
+    "gg/73"
+   ],
+   "explanation": {
+    "de": "Jedes Bundesland hat eine eigene Regierung und ein eigenes Parlament (Art. 28 GG). Außenpolitik, Armee und Währung sind Sache des Bundes (Art. 32, Art. 73 GG).",
+    "ru": "У каждой земли своё правительство и свой парламент (Art. 28 GG). Внешняя политика, армия и валюта — дело Федерации (Art. 32, Art. 73 GG)."
+   }
   },
   {
    "id": "I-040",
@@ -773,7 +1014,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [],
+   "explanation": {
+    "de": "Die deutsche Nationalhymne ist die dritte Strophe des „Lieds der Deutschen“. Sie beginnt mit „Einigkeit und Recht und Freiheit“. „Freude schöner Götterfunken“ ist die Europahymne.",
+    "ru": "Гимн Германии — третья строфа «Песни немцев». Он начинается словами «Einigkeit und Recht und Freiheit» («Единство, право и свобода»). «Freude schöner Götterfunken» — гимн Европы."
+   }
   },
   {
    "id": "I-041",
@@ -791,7 +1037,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "gg/21"
+   ],
+   "explanation": {
+    "de": "Menschen haben verschiedene Meinungen. Verschiedene Parteien vertreten diese Meinungen im Parlament (Art. 21 GG). So können die Bürger zwischen Programmen wählen.",
+    "ru": "У людей разные мнения. Разные партии представляют эти мнения в парламенте (Art. 21 GG). Так граждане могут выбирать между программами."
+   }
   },
   {
    "id": "I-042",
@@ -809,7 +1062,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/77"
+   ],
+   "explanation": {
+    "de": "Bundesgesetze beschließt das Parlament, also der Bundestag (Art. 77 GG). Der Bundesrat wirkt mit. Die Regierung kann Gesetze nur vorschlagen. Gerichte und Polizei wenden die Gesetze an.",
+    "ru": "Федеральные законы принимает парламент — Бундестаг (Art. 77 GG). Бундесрат участвует в этом. Правительство может законы только предлагать. Суды и полиция законы применяют."
+   }
   },
   {
    "id": "I-043",
@@ -831,8 +1091,8 @@
     "gg/21"
    ],
    "explanation": {
-    "de": "Eine Partei kann verboten werden, wenn sie die freiheitliche demokratische Grundordnung beeinträchtigen oder beseitigen will (Art. 21 Abs. 2 GG). Darüber entscheidet nur das Bundesverfassungsgericht (Art. 21 Abs. 4 GG).",
-    "ru": "Партию можно запретить, если она стремится подорвать или устранить свободный демократический строй (Art. 21 Abs. 2 GG). Решает это только Федеральный конституционный суд (Art. 21 Abs. 4 GG)."
+    "de": "Eine Partei kann verboten werden, wenn sie gegen die demokratische Ordnung kämpft (Art. 21 Abs. 2 GG). Das entscheidet nur das Bundesverfassungsgericht. Kritik am Staat oder neue Ideen sind kein Grund für ein Verbot.",
+    "ru": "Партию можно запретить, если она борется против демократического строя (Art. 21 Abs. 2 GG). Решает это только Федеральный конституционный суд. Критика государства или новые идеи — не причина для запрета."
    },
    "topic": "wahlen"
   },
@@ -852,7 +1112,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "gg/54"
+   ],
+   "explanation": {
+    "de": "Den Bundespräsidenten wählt die Bundesversammlung, nicht das Volk (Art. 54 GG). Die Abgeordneten des Bundestages, der Landtage und des Europäischen Parlaments wählen die Bürger direkt.",
+    "ru": "Федерального президента выбирает Федеральное собрание, а не народ (Art. 54 GG). Депутатов Бундестага, ландтагов и Европейского парламента граждане выбирают напрямую."
+   }
   },
   {
    "id": "I-045",
@@ -870,7 +1137,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "sgb-xi/1"
+   ],
+   "explanation": {
+    "de": "Die Pflegeversicherung ist ein Teil der Sozialversicherung (§ 1 SGB XI). Sie hilft, wenn jemand dauerhaft Pflege braucht. Hausrat- und Haftpflichtversicherung sind private Versicherungen.",
+    "ru": "Страхование на случай ухода — часть социального страхования (§ 1 SGB XI). Оно помогает, если человеку постоянно нужен уход. Страхование имущества и ответственности — частные виды страхования."
+   }
   },
   {
    "id": "I-046",
@@ -888,7 +1162,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [],
+   "explanation": {
+    "de": "Der Staat baut zum Beispiel Straßen und Schulen. Das bezahlt er mit Steuern. Lebensmittel, Kleidung, Autos und Zeitungen verkaufen oder machen private Firmen.",
+    "ru": "Государство, например, строит дороги и школы и оплачивает это из налогов. Продуктами, одеждой, машинами и газетами занимаются частные фирмы."
+   }
   },
   {
    "id": "I-047",
@@ -906,7 +1185,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "estg/62"
+   ],
+   "explanation": {
+    "de": "Urlaubsreisen bezahlt der Staat nicht. Kindergeld zahlt er aber (§ 62 EStG). Der Staat unterstützt auch Museen und fördert den Sport.",
+    "ru": "Отпуск и поездки государство не оплачивает. А пособие на детей (Kindergeld) платит (§ 62 EStG). Государство также поддерживает музеи и спорт."
+   }
   },
   {
    "id": "I-048",
@@ -924,7 +1210,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [],
+   "explanation": {
+    "de": "Verfassungsorgane sind zum Beispiel Bundestag, Bundesrat, Bundespräsident, Bundesregierung und Bundesverfassungsgericht. Eine Bürgerversammlung gehört nicht dazu.",
+    "ru": "Конституционные органы — например, Бундестаг, Бундесрат, Федеральный президент, Федеральное правительство и Федеральный конституционный суд. «Собрание граждан» к ним не относится."
+   }
   },
   {
    "id": "I-049",
@@ -942,7 +1233,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/30",
+    "gg/70"
+   ],
+   "explanation": {
+    "de": "Schule ist Sache der Bundesländer (Art. 30, Art. 70 GG). Darum gibt es in den Ländern unterschiedliche Schulsysteme. Lehrer und Universitäten bestimmen die Schulpolitik nicht.",
+    "ru": "Школа — дело федеральных земель (Art. 30, Art. 70 GG). Поэтому школьные системы в землях разные. Учителя и университеты школьную политику не определяют."
+   }
   },
   {
    "id": "I-050",
@@ -960,7 +1259,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [],
+   "explanation": {
+    "de": "Die Wirtschaftsform in Deutschland heißt soziale Marktwirtschaft. Angebot und Nachfrage bestimmen den Markt. Der Staat sorgt für sozialen Ausgleich. Planwirtschaft gab es in der DDR.",
+    "ru": "Экономическая система Германии — социальная рыночная экономика. Рынок определяют спрос и предложение, а государство обеспечивает социальную справедливость. Плановая экономика была в ГДР."
+   }
   },
   {
    "id": "I-051",
@@ -978,7 +1282,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/104"
+   ],
+   "explanation": {
+    "de": "Nur der Staat darf Menschen festnehmen, und nur nach dem Gesetz. Über eine Haft muss ein Richter entscheiden (Art. 104 GG). Eine Privatpolizei darf niemanden verhaften. Kritik an der Regierung und friedliche Demonstrationen sind erlaubt.",
+    "ru": "Задерживать людей может только государство и только по закону. О лишении свободы решает судья (Art. 104 GG). Частная полиция никого арестовывать не может. Критика правительства и мирные демонстрации разрешены."
+   }
   },
   {
    "id": "I-052",
@@ -996,7 +1307,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/20"
+   ],
+   "explanation": {
+    "de": "Im Grundgesetz steht: „Alle Staatsgewalt geht vom Volke aus“ (Art. 20 Abs. 2 GG). Das Volk wählt seine Vertreter. Einen König gibt es in Deutschland nicht.",
+    "ru": "В Основном законе: «Вся государственная власть исходит от народа» (Art. 20 Abs. 2 GG). Народ выбирает своих представителей. Короля в Германии нет."
+   }
   },
   {
    "id": "I-053",
@@ -1014,7 +1332,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/20"
+   ],
+   "explanation": {
+    "de": "Rechtsstaat heißt: Auch der Staat muss sich an die Gesetze halten (Art. 20 Abs. 3 GG). Das Wort „Recht“ hat hier nichts mit „rechten“ Parteien zu tun. Gesetze beschließt das Parlament.",
+    "ru": "Правовое государство означает: государство тоже обязано соблюдать законы (Art. 20 Abs. 3 GG). Слово «Recht» (право) здесь не связано с «правыми» партиями. Законы принимает парламент."
+   }
   },
   {
    "id": "I-054",
@@ -1032,7 +1357,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/20"
+   ],
+   "explanation": {
+    "de": "Die drei staatlichen Gewalten sind Legislative (Gesetzgebung), Exekutive (Regierung und Verwaltung) und Judikative (Gerichte). Eine „Direktive“ als Gewalt gibt es nicht.",
+    "ru": "Три ветви власти: легислатива (законодательная), экзекутива (правительство и администрация) и юстиция (суды). Ветви власти под названием «директива» нет."
+   }
   },
   {
    "id": "I-055",
@@ -1055,7 +1387,12 @@
    "imageCredit": "© Deutscher Bundestag/Achim Melde",
    "answer": 0,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [],
+   "explanation": {
+    "de": "Das Bild zeigt das Reichstagsgebäude in Berlin mit der großen Glaskuppel. Dort sitzt der Deutsche Bundestag. Das Bundesverfassungsgericht ist in Karlsruhe.",
+    "ru": "На картинке — здание Рейхстага в Берлине с большим стеклянным куполом. Там заседает Бундестаг. Федеральный конституционный суд находится в Карлсруэ."
+   }
   },
   {
    "id": "I-056",
@@ -1073,7 +1410,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [],
+   "explanation": {
+    "de": "Das Ordnungsamt gehört zur Stadt oder Gemeinde. Es kümmert sich zum Beispiel um Ordnung und Sicherheit vor Ort. Das Finanzamt gehört zum Land, das Auswärtige Amt zum Bund, das Pfarramt zur Kirche.",
+    "ru": "Ведомство общественного порядка (Ordnungsamt) — часть администрации города или общины. Оно следит, например, за порядком на месте. Налоговая инспекция относится к земле, МИД — к Федерации, приход — к церкви."
+   }
   },
   {
    "id": "I-057",
@@ -1091,7 +1433,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/40"
+   ],
+   "explanation": {
+    "de": "Der Bundestag wählt seinen Präsidenten selbst (Art. 40 GG). Meistens kommt er aus der stärksten Fraktion. Der älteste Abgeordnete leitet nur die erste Sitzung.",
+    "ru": "Бундестаг сам выбирает своего председателя (Art. 40 GG). Обычно это депутат самой сильной фракции. Самый старший депутат лишь открывает первое заседание."
+   }
   },
   {
    "id": "I-058",
@@ -1109,7 +1458,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/64"
+   ],
+   "explanation": {
+    "de": "Die Bundesminister werden vom Bundespräsidenten ernannt (Art. 64 GG). Der Bundeskanzler schlägt sie vor.",
+    "ru": "Федеральных министров назначает Федеральный президент (Art. 64 GG) по предложению федерального канцлера."
+   }
   },
   {
    "id": "I-059",
@@ -1129,8 +1485,8 @@
    "answerCertain": true,
    "norms": [],
    "explanation": {
-    "de": "Ein Erlass des römischen Kaisers Konstantin aus dem Jahr 321 erwähnt eine jüdische Gemeinde in Köln. Das ist der älteste schriftliche Nachweis jüdischen Lebens auf dem Gebiet des heutigen Deutschlands; 2021 wurde daran mit dem Festjahr „1700 Jahre jüdisches Leben in Deutschland“ erinnert.",
-    "ru": "Указ римского императора Константина 321 года упоминает еврейскую общину в Кёльне. Это самое раннее письменное свидетельство еврейской жизни на территории нынешней Германии; в 2021 году его отметили юбилейным годом «1700 лет еврейской жизни в Германии»."
+    "de": "Ein Gesetz des römischen Kaisers Konstantin aus dem Jahr 321 nennt eine jüdische Gemeinde in Köln. Das ist der älteste Beweis für jüdisches Leben im heutigen Deutschland. 2021 feierte man deshalb „1700 Jahre jüdisches Leben in Deutschland“.",
+    "ru": "Указ римского императора Константина 321 года упоминает еврейскую общину в Кёльне. Это самое раннее свидетельство еврейской жизни на территории нынешней Германии. Поэтому в 2021 году отмечали «1700 лет еврейской жизни в Германии»."
    },
    "topic": "juedisch"
   },
@@ -1150,7 +1506,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/77"
+   ],
+   "explanation": {
+    "de": "Bundestag und Bundesrat beschließen die Gesetze (Art. 77 GG). Sie gehören zur Legislative, also zur gesetzgebenden Gewalt.",
+    "ru": "Бундестаг и Бундесрат принимают законы (Art. 77 GG). Они относятся к легислативе — законодательной власти."
+   }
   },
   {
    "id": "I-061",
@@ -1168,7 +1531,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "grundrechte"
+   "topic": "grundrechte",
+   "norms": [
+    "gg/20"
+   ],
+   "explanation": {
+    "de": "Volkssouveränität heißt: Die Staatsgewalt geht vom Volk aus (Art. 20 Abs. 2 GG). Das Volk übt sie in Wahlen und Abstimmungen aus. In Deutschland gibt es keinen König.",
+    "ru": "Народный суверенитет означает: государственная власть исходит от народа (Art. 20 Abs. 2 GG). Народ осуществляет её на выборах и голосованиях. Короля в Германии нет."
+   }
   },
   {
    "id": "I-062",
@@ -1186,7 +1556,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [],
+   "explanation": {
+    "de": "Das Parlament eines Bundeslandes heißt Landtag. Seine Wahl heißt Landtagswahl. In Berlin, Hamburg und Bremen heißt das Parlament Abgeordnetenhaus oder Bürgerschaft.",
+    "ru": "Парламент федеральной земли называется ландтаг, а его выборы — Landtagswahl. В Берлине, Гамбурге и Бремене парламент называется палатой депутатов или бюргершафтом."
+   }
   },
   {
    "id": "I-063",
@@ -1204,7 +1579,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/20",
+    "gg/92"
+   ],
+   "explanation": {
+    "de": "Die Gerichte gehören zur Judikative, also zur Rechtsprechung (Art. 92 GG). Polizei, Finanzamt und Ministerien gehören zur Exekutive.",
+    "ru": "Суды относятся к судебной власти (Art. 92 GG). Полиция, налоговая инспекция и министерства — к исполнительной."
+   }
   },
   {
    "id": "I-064",
@@ -1222,7 +1605,15 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/20",
+    "gg/28"
+   ],
+   "explanation": {
+    "de": "Deutschland hat drei Ebenen: den Bund, die 16 Länder und die Kommunen, also Städte und Gemeinden (Art. 20, Art. 28 GG). Besatzungszonen gab es nach 1945. Kantone gibt es in der Schweiz.",
+    "ru": "В Германии три уровня: Федерация, 16 земель и коммуны — города и общины (Art. 20, Art. 28 GG). Оккупационные зоны были после 1945 года. Кантоны — в Швейцарии."
+   }
   },
   {
    "id": "I-065",
@@ -1240,7 +1631,15 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/63",
+    "gg/64"
+   ],
+   "explanation": {
+    "de": "Der Bundestag wählt den Bundeskanzler (Art. 63 GG). Das Kabinett bildet aber der Bundeskanzler: Er schlägt die Minister vor, der Bundespräsident ernennt sie (Art. 64 GG). Gesetze entwerfen und die Regierung kontrollieren gehört zu den Aufgaben des Bundestages.",
+    "ru": "Бундестаг выбирает канцлера (Art. 63 GG). А кабинет формирует сам канцлер: он предлагает министров, президент их назначает (Art. 64 GG). Разрабатывать законы и контролировать правительство — задачи Бундестага."
+   }
   },
   {
    "id": "I-066",
@@ -1258,7 +1657,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "juedisch"
+   "topic": "juedisch",
+   "norms": [],
+   "explanation": {
+    "de": "Die größten jüdischen Gemeinden in Deutschland gibt es in Berlin und München. Worms und Speyer haben eine sehr alte jüdische Geschichte, aber heute kleine Gemeinden.",
+    "ru": "Самые большие еврейские общины Германии — в Берлине и Мюнхене. У Вормса и Шпайера очень древняя еврейская история, но общины там сегодня небольшие."
+   }
   },
   {
    "id": "I-067",
@@ -1276,7 +1680,15 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/30",
+    "gg/70"
+   ],
+   "explanation": {
+    "de": "Schulpolitik ist vor allem Aufgabe der Länder (Art. 30, Art. 70 GG). Verteidigung und Außenpolitik sind Aufgaben des Bundes.",
+    "ru": "Школьная политика — прежде всего задача земель (Art. 30, Art. 70 GG). Оборона и внешняя политика — задачи Федерации."
+   }
   },
   {
    "id": "I-068",
@@ -1294,7 +1706,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/7"
+   ],
+   "explanation": {
+    "de": "Im Grundgesetz steht: Das gesamte Schulwesen steht unter der Aufsicht des Staates (Art. 7 Abs. 1 GG). Es gibt auch Privatschulen. Auch sie kontrolliert der Staat.",
+    "ru": "В Основном законе: всё школьное дело находится под надзором государства (Art. 7 Abs. 1 GG). Частные школы тоже есть, и их государство тоже контролирует."
+   }
   },
   {
    "id": "I-069",
@@ -1312,7 +1731,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/28"
+   ],
+   "explanation": {
+    "de": "Die unterste politische Ebene sind die Gemeinden (Art. 28 Abs. 2 GG). Sie regeln die Angelegenheiten vor Ort selbst. Darüber stehen die Länder und der Bund.",
+    "ru": "Самый нижний политический уровень — общины (Art. 28 Abs. 2 GG). Они сами решают местные дела. Над ними — земли и Федерация."
+   }
   },
   {
    "id": "I-070",
@@ -1335,7 +1761,14 @@
    "imageCredit": "© Bundesregierung/Engelbert Reineke",
    "answer": 3,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/63"
+   ],
+   "explanation": {
+    "de": "Der Bundespräsident schlägt dem Bundestag einen Kandidaten für das Amt des Bundeskanzlers vor (Art. 63 Abs. 1 GG). Nach der Wahl ernennt er ihn. Die Regierung führt der Bundeskanzler, nicht der Bundespräsident.",
+    "ru": "Федеральный президент предлагает Бундестагу кандидата в канцлеры (Art. 63 Abs. 1 GG) и после выборов назначает его. Правительством руководит канцлер, а не президент."
+   }
   },
   {
    "id": "I-071",
@@ -1353,7 +1786,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [],
+   "explanation": {
+    "de": "Bundeskanzleramt und Bundestag sind in Berlin. Darum ist der Bundeskanzler meistens dort. Bonn war bis 1999 Sitz der Regierung. Schloss Bellevue ist der Amtssitz des Bundespräsidenten.",
+    "ru": "Ведомство федерального канцлера и Бундестаг находятся в Берлине, поэтому канцлер чаще всего там. Бонн был местом правительства до 1999 года. Дворец Бельвю — резиденция Федерального президента."
+   }
   },
   {
    "id": "I-072",
@@ -1375,8 +1813,8 @@
     "gg/63"
    ],
    "explanation": {
-    "de": "Der Bundeskanzler wird vom Bundestag gewählt (Art. 63 Abs. 1 GG). Nach der Bundestagswahl 2025 wurde Friedrich Merz im Mai 2025 zum Bundeskanzler gewählt (Stand des BAMF-Katalogs: 07.05.2025).",
-    "ru": "Федерального канцлера избирает Бундестаг (Art. 63 Abs. 1 GG). После выборов в Бундестаг 2025 года в мае 2025 года канцлером избран Фридрих Мерц (по каталогу BAMF, Stand 07.05.2025)."
+    "de": "Der Bundestag wählt den Bundeskanzler (Art. 63 GG). Seit Mai 2025 ist Friedrich Merz Bundeskanzler. So steht es auch im Fragenkatalog des BAMF (Stand 07.05.2025).",
+    "ru": "Федерального канцлера избирает Бундестаг (Art. 63 GG). С мая 2025 года канцлер — Фридрих Мерц. Так и в каталоге BAMF (Stand 07.05.2025)."
    },
    "topic": "staat"
   },
@@ -1398,8 +1836,8 @@
    "answerCertain": true,
    "norms": [],
    "explanation": {
-    "de": "Nach der Bundestagswahl vom 23. Februar 2025 sind die Fraktionen von CDU/CSU und AfD die beiden größten Fraktionen im Bundestag (Stand des BAMF-Katalogs: 07.05.2025).",
-    "ru": "После выборов в Бундестаг 23 февраля 2025 года две крупнейшие фракции — CDU/CSU и AfD (по каталогу BAMF, Stand 07.05.2025)."
+    "de": "Die letzte Bundestagswahl war am 23. Februar 2025. Danach sind CDU/CSU und AfD die zwei größten Fraktionen im Bundestag. So steht es im Fragenkatalog des BAMF (Stand 07.05.2025).",
+    "ru": "Последние выборы в Бундестаг прошли 23 февраля 2025 года. После них две крупнейшие фракции — CDU/CSU и AfD. Так и в каталоге BAMF (Stand 07.05.2025)."
    },
    "topic": "wahlen"
   },
@@ -1419,7 +1857,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/38"
+   ],
+   "explanation": {
+    "de": "Das Parlament für ganz Deutschland ist der Bundestag (Art. 38 GG). Die Volkskammer war das Parlament der DDR. Die Bundesversammlung wählt nur den Bundespräsidenten.",
+    "ru": "Парламент всей Германии — Бундестаг (Art. 38 GG). Народная палата была парламентом ГДР. Федеральное собрание только выбирает президента."
+   }
   },
   {
    "id": "I-075",
@@ -1437,7 +1882,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [],
+   "explanation": {
+    "de": "Staatsoberhaupt ist der Bundespräsident. Seit 2017 ist das Frank-Walter Steinmeier, so auch im Fragenkatalog des BAMF (Stand 07.05.2025). Joachim Gauck war sein Vorgänger.",
+    "ru": "Глава государства — Федеральный президент. С 2017 года это Франк-Вальтер Штайнмайер, так и в каталоге BAMF (Stand 07.05.2025). Йоахим Гаук был его предшественником."
+   }
   },
   {
    "id": "I-076",
@@ -1455,7 +1905,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [],
+   "explanation": {
+    "de": "CDU ist die Abkürzung für Christlich Demokratische Union Deutschlands. Sie ist eine Partei.",
+    "ru": "CDU — сокращение от Christlich Demokratische Union Deutschlands (Христианско-демократический союз Германии). Это партия."
+   }
   },
   {
    "id": "I-077",
@@ -1473,7 +1928,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/87a"
+   ],
+   "explanation": {
+    "de": "Die Bundeswehr ist die Armee der Bundesrepublik (Art. 87a GG). Die Polizei ist etwas anderes: Sie gehört meistens zu den Ländern.",
+    "ru": "Бундесвер — армия Федеративной Республики (Art. 87a GG). Полиция — это другое: она обычно относится к землям."
+   }
   },
   {
    "id": "I-078",
@@ -1491,7 +1953,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [],
+   "explanation": {
+    "de": "SPD ist die Abkürzung für Sozialdemokratische Partei Deutschlands. Sie ist eine Partei.",
+    "ru": "SPD — сокращение от Sozialdemokratische Partei Deutschlands (Социал-демократическая партия Германии). Это партия."
+   }
   },
   {
    "id": "I-079",
@@ -1509,7 +1976,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [],
+   "explanation": {
+    "de": "FDP ist die Abkürzung für Freie Demokratische Partei. Sie ist eine Partei.",
+    "ru": "FDP — сокращение от Freie Demokratische Partei (Свободная демократическая партия). Это партия."
+   }
   },
   {
    "id": "I-080",
@@ -1527,7 +1999,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "recht"
+   "topic": "recht",
+   "norms": [
+    "gg/93"
+   ],
+   "explanation": {
+    "de": "Das Bundesverfassungsgericht in Karlsruhe entscheidet über die Auslegung des Grundgesetzes (Art. 93 GG). Andere Gerichte entscheiden in normalen Streitfällen.",
+    "ru": "Федеральный конституционный суд в Карлсруэ решает, как толковать Основной закон (Art. 93 GG). Другие суды рассматривают обычные споры."
+   }
   },
   {
    "id": "I-081",
@@ -1549,8 +2028,8 @@
     "gg/63"
    ],
    "explanation": {
-    "de": "Der Bundeskanzler wird auf Vorschlag des Bundespräsidenten vom Bundestag gewählt (Art. 63 Abs. 1 GG) – nicht direkt vom Volk.",
-    "ru": "Федерального канцлера по предложению Федерального президента избирает Бундестаг (Art. 63 Abs. 1 GG), а не напрямую народ."
+    "de": "Der Bundeskanzler wird vom Bundestag gewählt (Art. 63 GG). Das Volk wählt ihn nicht direkt. Das Volk wählt den Bundestag.",
+    "ru": "Федерального канцлера избирает Бундестаг (Art. 63 GG). Народ не выбирает его напрямую — народ выбирает Бундестаг."
    },
    "topic": "staat"
   },
@@ -1570,7 +2049,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/65"
+   ],
+   "explanation": {
+    "de": "Der Bundeskanzler leitet die Bundesregierung, also das Kabinett (Art. 65 GG). Er bestimmt die Richtlinien der Politik.",
+    "ru": "Федеральный канцлер руководит федеральным правительством, то есть кабинетом (Art. 65 GG). Он определяет основные направления политики."
+   }
   },
   {
    "id": "I-083",
@@ -1588,7 +2074,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/63"
+   ],
+   "explanation": {
+    "de": "Der Bundestag wählt den Bundeskanzler (Art. 63 GG). Das Volk wählt den Bundestag, aber nicht direkt den Bundeskanzler. Die Bundesversammlung wählt den Bundespräsidenten.",
+    "ru": "Канцлера выбирает Бундестаг (Art. 63 GG). Народ выбирает Бундестаг, но не канцлера напрямую. Федеральное собрание выбирает президента."
+   }
   },
   {
    "id": "I-084",
@@ -1606,7 +2099,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/59"
+   ],
+   "explanation": {
+    "de": "Der Bundespräsident vertritt Deutschland nach außen (Art. 59 GG). Er hat vor allem repräsentative Aufgaben. Regieren ist die Aufgabe der Bundesregierung.",
+    "ru": "Федеральный президент представляет Германию в отношениях с другими странами (Art. 59 GG). У него прежде всего представительские задачи. Управлять страной — задача правительства."
+   }
   },
   {
    "id": "I-085",
@@ -1624,7 +2124,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/51"
+   ],
+   "explanation": {
+    "de": "Der Bundesrat besteht aus Mitgliedern der Landesregierungen (Art. 51 GG). So wirken die Länder bei der Politik des Bundes mit. Die Abgeordneten des Bundestages sitzen nicht im Bundesrat.",
+    "ru": "Бундесрат состоит из членов правительств земель (Art. 51 GG). Так земли участвуют в федеральной политике. Депутаты Бундестага в Бундесрате не заседают."
+   }
   },
   {
    "id": "I-086",
@@ -1642,7 +2149,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/54"
+   ],
+   "explanation": {
+    "de": "Den Bundespräsidenten wählt die Bundesversammlung (Art. 54 GG). Sie besteht aus allen Abgeordneten des Bundestages und gleich vielen Vertretern der Länder.",
+    "ru": "Федерального президента выбирает Федеральное собрание (Art. 54 GG). В него входят все депутаты Бундестага и столько же представителей земель."
+   }
   },
   {
    "id": "I-087",
@@ -1660,7 +2174,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/59"
+   ],
+   "explanation": {
+    "de": "Das Staatsoberhaupt ist der Bundespräsident (Art. 59 GG). Der Bundeskanzler leitet die Regierung, ist aber nicht das Staatsoberhaupt.",
+    "ru": "Глава государства — Федеральный президент (Art. 59 GG). Федеральный канцлер руководит правительством, но главой государства не является."
+   }
   },
   {
    "id": "I-088",
@@ -1678,7 +2199,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [],
+   "explanation": {
+    "de": "Die Opposition kontrolliert und kritisiert die Regierung. Sie stellt zum Beispiel Fragen und macht eigene Vorschläge. Wer Minister wird, entscheidet die Regierungsmehrheit, nicht die Opposition.",
+    "ru": "Оппозиция контролирует и критикует правительство: задаёт вопросы, вносит свои предложения. Кто станет министром, решает правящее большинство, а не оппозиция."
+   }
   },
   {
    "id": "I-089",
@@ -1696,7 +2222,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [],
+   "explanation": {
+    "de": "Die Abgeordneten einer Partei im Parlament bilden eine Fraktion. Die Opposition sind dagegen alle Abgeordneten, die nicht zur Regierung gehören.",
+    "ru": "Депутаты одной партии в парламенте образуют фракцию. А оппозиция — это все депутаты, которые не входят в правительство."
+   }
   },
   {
    "id": "I-090",
@@ -1718,8 +2249,8 @@
     "gg/50"
    ],
    "explanation": {
-    "de": "„Durch den Bundesrat wirken die Länder bei der Gesetzgebung und Verwaltung des Bundes … mit“ (Art. 50 GG). Im Bundesrat sitzen Mitglieder der Landesregierungen.",
-    "ru": "«Через Бундесрат земли участвуют в законодательстве и управлении Федерации» (Art. 50 GG). В Бундесрате заседают члены правительств земель."
+    "de": "Die Bundesländer wirken über den Bundesrat bei Bundesgesetzen mit (Art. 50 GG). Im Bundesrat sitzen Mitglieder der Landesregierungen.",
+    "ru": "Федеральные земли участвуют в принятии федеральных законов через Бундесрат (Art. 50 GG). В Бундесрате заседают члены правительств земель."
    },
    "topic": "staat"
   },
@@ -1739,7 +2270,15 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/50",
+    "gg/77"
+   ],
+   "explanation": {
+    "de": "Viele Gesetze brauchen auch die Zustimmung des Bundesrates (Art. 50, Art. 77 GG). Im Bundesrat sitzen die Landesregierungen. Wechselt eine Landesregierung, kann sich die Mehrheit im Bundesrat ändern. Dann wird das Regieren für die Bundesregierung schwieriger.",
+    "ru": "Многим законам нужно согласие Бундесрата (Art. 50, Art. 77 GG), а в нём заседают правительства земель. Если в земле сменилось правительство, может измениться большинство в Бундесрате. Тогда федеральному правительству управлять труднее."
+   }
   },
   {
    "id": "I-092",
@@ -1757,7 +2296,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [],
+   "explanation": {
+    "de": "CSU ist die Abkürzung für Christlich-Soziale Union. Die CSU gibt es nur in Bayern.",
+    "ru": "CSU — сокращение от Christlich-Soziale Union (Христианско-социальный союз). Эта партия есть только в Баварии."
+   }
   },
   {
    "id": "I-093",
@@ -1775,7 +2319,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "bwahlg/4"
+   ],
+   "explanation": {
+    "de": "Die Zweitstimme ist die wichtigste Stimme. Je mehr Zweitstimmen eine Partei hat, desto mehr Sitze bekommt sie im Bundestag (§ 4 BWahlG). Mit der Erststimme wählt man einen Kandidaten im Wahlkreis.",
+    "ru": "Второй голос — самый важный. Чем больше вторых голосов у партии, тем больше мест она получает в Бундестаге (§ 4 BWahlG). Первым голосом выбирают кандидата в избирательном округе."
+   }
   },
   {
    "id": "I-094",
@@ -1793,7 +2344,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "gg/38"
+   ],
+   "explanation": {
+    "de": "Bei der Bundestagswahl darf man ab 18 Jahren wählen (Art. 38 Abs. 2 GG). Bei manchen Kommunal- und Landtagswahlen darf man schon ab 16 wählen.",
+    "ru": "На выборах в Бундестаг голосуют с 18 лет (Art. 38 Abs. 2 GG). На некоторых коммунальных и земельных выборах — уже с 16."
+   }
   },
   {
    "id": "I-095",
@@ -1811,7 +2369,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "In Deutschland gibt es eine Schulpflicht. Kinder müssen also zur Schule gehen. Die genauen Regeln machen die Bundesländer. Eine Wahlpflicht oder Religionspflicht gibt es nicht.",
+    "ru": "В Германии действует обязательное школьное обучение: дети должны ходить в школу. Точные правила устанавливают земли. Обязанности голосовать или исповедовать религию нет."
+   }
   },
   {
    "id": "I-096",
@@ -1833,8 +2396,8 @@
     "stgb/130"
    ],
    "explanation": {
-    "de": "Wer den Holocaust öffentlich oder in einer Versammlung leugnet, billigt oder verharmlost und dadurch den öffentlichen Frieden stören kann, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft (§ 130 Abs. 3 StGB).",
-    "ru": "Кто публично или на собрании отрицает, одобряет или преуменьшает Холокост так, что это может нарушить общественный мир, наказывается лишением свободы на срок до пяти лет или денежным штрафом (§ 130 Abs. 3 StGB)."
+    "de": "Wer öffentlich den Holocaust leugnet, macht sich strafbar. Die Strafe ist eine Geldstrafe oder bis zu fünf Jahre Gefängnis (§ 130 Abs. 3 StGB).",
+    "ru": "Кто публично отрицает Холокост, совершает преступление. Наказание — денежный штраф или до пяти лет лишения свободы (§ 130 Abs. 3 StGB)."
    },
    "topic": "juedisch"
   },
@@ -1854,7 +2417,15 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "sgb-iv/28d",
+    "sgb-iv/28e"
+   ],
+   "explanation": {
+    "de": "Wer fest angestellt ist, zahlt automatisch Beiträge zur Sozialversicherung (§ 28d SGB IV). Der Arbeitgeber zieht sie vom Lohn ab und zahlt sie ein (§ 28e SGB IV). Sozialhilfe, Kindergeld und Wohngeld sind keine Beiträge, sondern Leistungen.",
+    "ru": "Кто работает по найму, автоматически платит взносы в социальное страхование (§ 28d SGB IV). Работодатель удерживает их из зарплаты и перечисляет (§ 28e SGB IV). Социальная помощь, Kindergeld и Wohngeld — не взносы, а выплаты."
+   }
   },
   {
    "id": "I-098",
@@ -1872,7 +2443,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/38"
+   ],
+   "explanation": {
+    "de": "Abgeordnete sind frei und nur ihrem Gewissen verpflichtet (Art. 38 Abs. 1 GG). Sie dürfen die Fraktion wechseln. Wenn dann der Regierung Stimmen fehlen, kann sie ihre Mehrheit verlieren.",
+    "ru": "Депутаты свободны и подчиняются только своей совести (Art. 38 Abs. 1 GG). Они могут сменить фракцию. Если правительству после этого не хватает голосов, оно может потерять большинство."
+   }
   },
   {
    "id": "I-099",
@@ -1890,7 +2468,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "sgb-iv/20"
+   ],
+   "explanation": {
+    "de": "Die Beiträge zur Sozialversicherung zahlen Arbeitnehmer und Arbeitgeber gemeinsam (§ 20 SGB IV). Meistens zahlt jeder ungefähr die Hälfte.",
+    "ru": "Взносы в социальное страхование платят вместе работники и работодатели (§ 20 SGB IV). Обычно каждый — примерно половину."
+   }
   },
   {
    "id": "I-100",
@@ -1908,7 +2493,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "sgb-iv/1"
+   ],
+   "explanation": {
+    "de": "Zur gesetzlichen Sozialversicherung gehören Kranken-, Pflege-, Renten-, Unfall- und Arbeitslosenversicherung (§ 1 SGB IV). Eine Lebensversicherung ist eine private Versicherung.",
+    "ru": "К обязательному социальному страхованию относятся медицинское, на случай ухода, пенсионное, от несчастных случаев и по безработице (§ 1 SGB IV). Страхование жизни — частное."
+   }
   },
   {
    "id": "I-101",
@@ -1926,7 +2518,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "gg/9"
+   ],
+   "explanation": {
+    "de": "Gewerkschaften vertreten die Interessen der Arbeitnehmer, zum Beispiel bei Löhnen (Art. 9 Abs. 3 GG). Die Arbeitgeber haben eigene Verbände.",
+    "ru": "Профсоюзы представляют интересы работников, например в вопросах зарплаты (Art. 9 Abs. 3 GG). У работодателей свои объединения."
+   }
   },
   {
    "id": "I-102",
@@ -1944,7 +2543,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [],
+   "explanation": {
+    "de": "Für besondere Leistungen für die Gesellschaft kann man das Bundesverdienstkreuz bekommen. Der Bundespräsident verleiht es. Der Vaterländische Verdienstorden und der Titel „Held der DDR“ waren Auszeichnungen der DDR.",
+    "ru": "За особые заслуги перед обществом можно получить Федеральный крест за заслуги. Его вручает Федеральный президент. Орден «За заслуги перед Отечеством» и звание «Герой ГДР» были наградами ГДР."
+   }
   },
   {
    "id": "I-103",
@@ -1962,7 +2566,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [],
+   "explanation": {
+    "de": "Ampelkoalition nennt man eine Regierung aus SPD (rot), FDP (gelb) und Grünen (grün). Diese Farben sind wie bei einer Verkehrsampel. Von 2021 bis 2024 gab es eine solche Bundesregierung.",
+    "ru": "«Светофорной коалицией» называют правительство из SPD (красные), FDP (жёлтые) и Зелёных. Эти цвета — как у светофора. Такое федеральное правительство было с 2021 по 2024 год."
+   }
   },
   {
    "id": "I-104",
@@ -1980,7 +2589,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "muschg/17"
+   ],
+   "explanation": {
+    "de": "Einer schwangeren Frau darf der Arbeitgeber grundsätzlich nicht kündigen, wenn er von der Schwangerschaft weiß (§ 17 MuSchG). Der Schutz gilt auch noch einige Zeit nach der Geburt. Häufiges Zuspätkommen kann dagegen ein Grund für eine Kündigung sein.",
+    "ru": "Беременную работницу работодатель в принципе не может уволить, если знает о беременности (§ 17 MuSchG). Защита действует и некоторое время после родов. А частые опоздания могут быть причиной увольнения."
+   }
   },
   {
    "id": "I-105",
@@ -1998,7 +2614,15 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "bwahlg/11",
+    "bwahlg/37"
+   ],
+   "explanation": {
+    "de": "Wahlhelfer arbeiten ehrenamtlich im Wahllokal (§ 11 BWahlG). Nach dem Ende der Wahl zählen sie die Stimmen (§ 37 BWahlG). In der Wahlkabine hilft niemand: Die Wahl ist geheim.",
+    "ru": "Помощники на выборах работают добровольно на избирательном участке (§ 11 BWahlG). После окончания голосования они считают голоса (§ 37 BWahlG). В кабине для голосования никто не помогает: выборы тайные."
+   }
   },
   {
    "id": "I-106",
@@ -2016,7 +2640,15 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "bwahlg/11",
+    "bwahlg/37"
+   ],
+   "explanation": {
+    "de": "Wahlhelfer zählen nach dem Ende der Wahl die Stimmen im Wahllokal (§ 37 BWahlG). Die Benachrichtigungen verschickt die Gemeinde. Kinder dürfen nicht wählen.",
+    "ru": "После окончания голосования помощники считают голоса на участке (§ 37 BWahlG). Уведомления рассылает община. Дети не голосуют."
+   }
   },
   {
    "id": "I-107",
@@ -2034,7 +2666,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "gg/39"
+   ],
+   "explanation": {
+    "de": "Der Bundestag wird für vier Jahre gewählt (Art. 39 GG). Danach gibt es eine neue Bundestagswahl.",
+    "ru": "Бундестаг избирают на четыре года (Art. 39 GG). После этого проходят новые выборы."
+   }
   },
   {
    "id": "I-108",
@@ -2052,7 +2691,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "gg/38",
+    "bwahlg/12"
+   ],
+   "explanation": {
+    "de": "Bei der Bundestagswahl dürfen deutsche Staatsangehörige ab 18 Jahren wählen (Art. 38 GG, § 12 BWahlG). Es reicht nicht, in Deutschland zu wohnen. Man braucht die deutsche Staatsangehörigkeit.",
+    "ru": "На выборах в Бундестаг голосуют граждане Германии с 18 лет (Art. 38 GG, § 12 BWahlG). Просто жить в Германии недостаточно — нужно немецкое гражданство."
+   }
   },
   {
    "id": "I-109",
@@ -2070,7 +2717,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "gg/39"
+   ],
+   "explanation": {
+    "de": "Der Bundestag wird normalerweise alle vier Jahre neu gewählt (Art. 39 GG).",
+    "ru": "Бундестаг обычно переизбирают каждые четыре года (Art. 39 GG)."
+   }
   },
   {
    "id": "I-110",
@@ -2088,7 +2742,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "gg/39"
+   ],
+   "explanation": {
+    "de": "Die Wahlperiode des Bundestages dauert vier Jahre (Art. 39 GG).",
+    "ru": "Срок полномочий Бундестага — четыре года (Art. 39 GG)."
+   }
   },
   {
    "id": "I-111",
@@ -2111,8 +2772,8 @@
     "stgb/130"
    ],
    "explanation": {
-    "de": "Kritik an der Politik Israels und Diskussionen darüber sind von der Meinungsfreiheit gedeckt, ebenso das Aufhängen einer Flagge. Ein öffentlicher Aufruf zur Vernichtung eines Staates und seiner Bevölkerung ist dagegen strafbar, zum Beispiel als öffentliche Aufforderung zu Straftaten (§ 111 StGB) oder als Volksverhetzung (§ 130 StGB).",
-    "ru": "Критика политики Израиля и обсуждение её защищены свободой мнений, как и вывешивание флага. Публичный же призыв к уничтожению государства и его населения наказуем — например, как публичный призыв к преступлениям (§ 111 StGB) или как разжигание ненависти (§ 130 StGB)."
+    "de": "Man darf die Politik Israels kritisieren und darüber diskutieren. Auch eine israelische Flagge darf man aufhängen. Verboten ist aber, öffentlich zur Vernichtung Israels aufzurufen (zum Beispiel § 111 und § 130 StGB).",
+    "ru": "Критиковать политику Израиля и обсуждать её можно. Вывешивать израильский флаг тоже можно. Запрещено публично призывать к уничтожению Израиля (например, § 111 и § 130 StGB)."
    },
    "topic": "juedisch"
   },
@@ -2132,7 +2793,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "gg/38"
+   ],
+   "explanation": {
+    "de": "Wahlen in Deutschland sind geheim (Art. 38 GG). Niemand darf sehen oder wissen, wen Sie wählen. Wählen dürfen Frauen und Männer gleich, egal welcher Beruf.",
+    "ru": "Выборы в Германии тайные (Art. 38 GG). Никто не должен видеть или знать, за кого вы голосуете. Голосуют женщины и мужчины одинаково, независимо от профессии."
+   }
   },
   {
    "id": "I-113",
@@ -2150,7 +2818,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [],
+   "explanation": {
+    "de": "Eine Wahl gewinnt die Partei mit den meisten Stimmen. Jede Stimme zählt gleich, egal ob von Frauen, Männern oder Arbeitern. Den Bundeskanzler wählt später der Bundestag.",
+    "ru": "Выборы выигрывает партия, получившая больше всего голосов. Каждый голос весит одинаково — женщин, мужчин, рабочих. Канцлера потом выбирает Бундестаг."
+   }
   },
   {
    "id": "I-114",
@@ -2168,7 +2841,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "gg/38"
+   ],
+   "explanation": {
+    "de": "Wählen ist ein Recht, keine Pflicht (Art. 38 GG). Niemand muss wählen gehen. Wer nicht wählt, bekommt keine Strafe.",
+    "ru": "Голосовать — право, а не обязанность (Art. 38 GG). Никто не обязан идти на выборы, и за неучастие не наказывают."
+   }
   },
   {
    "id": "I-115",
@@ -2186,7 +2866,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "bwahlg/12"
+   ],
+   "explanation": {
+    "de": "Aktives Wahlrecht heißt: Man darf wählen (§ 12 BWahlG). Passives Wahlrecht heißt: Man darf gewählt werden. Wählen ist freiwillig.",
+    "ru": "Активное избирательное право — право голосовать (§ 12 BWahlG). Пассивное — право быть избранным. Голосование добровольное."
+   }
   },
   {
    "id": "I-116",
@@ -2204,7 +2891,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "bwahlg/12"
+   ],
+   "explanation": {
+    "de": "Wenn man wählen darf, hat man das aktive Wahlrecht (§ 12 BWahlG). Wahlkampf und Wahlkampagne machen die Parteien.",
+    "ru": "Если вы можете голосовать, у вас есть активное избирательное право (§ 12 BWahlG). Предвыборную борьбу и кампании ведут партии."
+   }
   },
   {
    "id": "I-117",
@@ -2226,8 +2920,8 @@
     "bwahlg/4"
    ],
    "explanation": {
-    "de": "Bei der Verteilung der Sitze im Bundestag werden Parteien nicht berücksichtigt, die weniger als 5 Prozent der gültigen Zweitstimmen erhalten haben (§ 4 BWahlG, „5%-Hürde“).",
-    "ru": "При распределении мест в Бундестаге не учитываются партии, получившие меньше 5 % действительных вторых голосов (§ 4 BWahlG, «пятипроцентный барьер»)."
+    "de": "Eine Partei bekommt in der Regel nur Sitze im Bundestag, wenn sie mindestens 5 Prozent der Zweitstimmen hat (§ 4 BWahlG). Das nennt man 5%-Hürde. Für Parteien nationaler Minderheiten gilt sie nicht.",
+    "ru": "Партия, как правило, получает места в Бундестаге, только если набрала не меньше 5 % вторых голосов (§ 4 BWahlG). Это называют пятипроцентным барьером. Для партий национальных меньшинств он не действует."
    },
    "topic": "wahlen"
   },
@@ -2247,7 +2941,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "juedisch"
+   "topic": "juedisch",
+   "norms": [],
+   "explanation": {
+    "de": "Die Makkabi-Sportvereine sind jüdische Sportvereine. Mitglied werden kann jeder Mensch, egal welche Religion oder Staatsangehörigkeit.",
+    "ru": "Спортивные клубы «Маккаби» — еврейские спортивные клубы. Членом может стать любой человек, независимо от религии и гражданства."
+   }
   },
   {
    "id": "I-119",
@@ -2265,7 +2964,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "gg/38"
+   ],
+   "explanation": {
+    "de": "Freie Wahl heißt: Jeder entscheidet selbst, ob er wählt und wen er wählt (Art. 38 GG). Niemand darf ihn dazu zwingen. Wo man wählt, steht in der Wahlbenachrichtigung.",
+    "ru": "Свободные выборы означают: каждый сам решает, голосовать ли и за кого (Art. 38 GG). Никто не может его принуждать. Где голосовать, написано в уведомлении о выборах."
+   }
   },
   {
    "id": "I-120",
@@ -2283,7 +2989,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "bwahlg/1"
+   ],
+   "explanation": {
+    "de": "Bei der Bundestagswahl gibt es zwei Stimmen (§ 1 BWahlG). Mit der Erststimme wählt man einen Kandidaten im Wahlkreis: Das ist Mehrheitswahl. Mit der Zweitstimme wählt man eine Partei: Das ist Verhältniswahl.",
+    "ru": "На выборах в Бундестаг два голоса (§ 1 BWahlG). Первым голосом выбирают кандидата в округе — это мажоритарная система. Вторым голосом выбирают партию — это пропорциональная система."
+   }
   },
   {
    "id": "I-121",
@@ -2301,7 +3014,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "bwahlg/4"
+   ],
+   "explanation": {
+    "de": "Die Mindestgrenze heißt 5%-Hürde (§ 4 BWahlG). Eine Partei braucht mindestens 5 Prozent der Zweitstimmen, um in den Bundestag zu kommen. Für Parteien nationaler Minderheiten gilt sie nicht.",
+    "ru": "Этот минимум называется пятипроцентным барьером (§ 4 BWahlG). Чтобы пройти в Бундестаг, партии нужно не меньше 5 % вторых голосов. Для партий национальных меньшинств он не действует."
+   }
   },
   {
    "id": "I-122",
@@ -2319,7 +3039,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "gg/38"
+   ],
+   "explanation": {
+    "de": "Die Abgeordneten werden in allgemeiner, unmittelbarer, freier, gleicher und geheimer Wahl gewählt (Art. 38 GG). Offen ist die Wahl also nicht.",
+    "ru": "Депутатов избирают всеобщим, прямым, свободным, равным и тайным голосованием (Art. 38 GG). Открытыми выборы не бывают."
+   }
   },
   {
    "id": "I-123",
@@ -2337,7 +3064,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "bwahlg/4"
+   ],
+   "explanation": {
+    "de": "Die 5%-Hürde ist der Mindestanteil an Stimmen für den Einzug ins Parlament (§ 4 BWahlG). Mit Anwesenheit oder Abstimmungen im Bundestag hat sie nichts zu tun.",
+    "ru": "Пятипроцентный барьер — минимальная доля голосов, чтобы пройти в парламент (§ 4 BWahlG). С присутствием или голосованиями в Бундестаге он не связан."
+   }
   },
   {
    "id": "I-124",
@@ -2355,7 +3089,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "gg/38"
+   ],
+   "explanation": {
+    "de": "Bei der Bundestagswahl wählt man das Parlament für ganz Deutschland, den Bundestag (Art. 38 GG). Den Bundeskanzler wählt danach der Bundestag. Die Landtage werden bei Landtagswahlen gewählt.",
+    "ru": "На выборах в Бундестаг выбирают парламент всей Германии (Art. 38 GG). Канцлера потом выбирает Бундестаг. Ландтаги выбирают на земельных выборах."
+   }
   },
   {
    "id": "I-125",
@@ -2373,7 +3114,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "gg/20",
+    "gg/39"
+   ],
+   "explanation": {
+    "de": "Regelmäßige Wahlen machen einen Wechsel der Regierung möglich (Art. 20, Art. 39 GG). Die Mehrheit der Wähler entscheidet, wer regiert. Zum Wählen zwingt niemand.",
+    "ru": "Регулярные выборы позволяют сменить правительство (Art. 20, Art. 39 GG). Большинство избирателей решает, кто будет править. Принуждать к голосованию никто не может."
+   }
   },
   {
    "id": "I-126",
@@ -2391,7 +3140,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "bwo/19"
+   ],
+   "explanation": {
+    "de": "Vor der Wahl bekommt man eine Wahlbenachrichtigung von der Gemeinde (§ 19 BWO). Darauf stehen der Wahltag und das Wahllokal. Eine „Wahlerlaubnis“ vom Bundespräsidenten gibt es nicht.",
+    "ru": "Перед выборами община присылает уведомление о выборах (§ 19 BWO). В нём указаны день выборов и избирательный участок. «Разрешения на голосование» от президента не бывает."
+   }
   },
   {
    "id": "I-127",
@@ -2409,7 +3165,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "bwahlg/4"
+   ],
+   "explanation": {
+    "de": "Ohne 5%-Hürde könnten sehr viele kleine Parteien ins Parlament kommen (§ 4 BWahlG). Dann wäre es schwer, eine stabile Regierung zu bilden. Darum gibt es die Hürde.",
+    "ru": "Без пятипроцентного барьера в парламент могло бы пройти очень много маленьких партий (§ 4 BWahlG). Тогда было бы трудно сформировать устойчивое правительство. Поэтому барьер и существует."
+   }
   },
   {
    "id": "I-128",
@@ -2427,7 +3190,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "gg/38"
+   ],
+   "explanation": {
+    "de": "Die gewählten Mitglieder eines Parlaments heißen Abgeordnete (Art. 38 GG). Kanzler, Botschafter und Ministerpräsidenten werden nicht direkt von den Bürgern gewählt.",
+    "ru": "Избранные члены парламента называются депутатами (Art. 38 GG). Канцлера, послов и министров-президентов граждане напрямую не выбирают."
+   }
   },
   {
    "id": "I-129",
@@ -2445,7 +3215,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "gg/38"
+   ],
+   "explanation": {
+    "de": "Das Volk wählt den Bundestag direkt (Art. 38 GG). Den Bundeskanzler wählt der Bundestag. Den Bundespräsidenten wählt die Bundesversammlung. Den Ministerpräsidenten wählt der Landtag.",
+    "ru": "Народ напрямую выбирает Бундестаг (Art. 38 GG). Канцлера выбирает Бундестаг, президента — Федеральное собрание, министра-президента — ландтаг."
+   }
   },
   {
    "id": "I-130",
@@ -2472,8 +3249,8 @@
     "bwahlg/39"
    ],
    "explanation": {
-    "de": "Jede Wählerin und jeder Wähler hat eine Erststimme und eine Zweitstimme. Gültig ist ein Stimmzettel, auf dem je ein Kreuz bei der Erststimme und bei der Zweitstimme gesetzt ist (Bild 1). Lässt der Stimmzettel den Willen nicht zweifelsfrei erkennen, etwa bei zwei Kreuzen für dieselbe Stimme, ist die Stimme ungültig (§ 39 Abs. 1 BWahlG).",
-    "ru": "У каждого избирателя есть первый и второй голос. Действителен бюллетень, где отмечено по одному крестику в графе первого и второго голоса (Bild 1). Если воля избирателя не ясна однозначно — например, два крестика за один и тот же голос, — этот голос недействителен (§ 39 Abs. 1 BWahlG)."
+    "de": "Jeder Wähler hat zwei Stimmen: eine Erststimme und eine Zweitstimme. Gültig ist ein Stimmzettel mit genau einem Kreuz bei der Erststimme und einem Kreuz bei der Zweitstimme. Mehrere Kreuze für dieselbe Stimme machen diese Stimme ungültig (§ 39 BWahlG).",
+    "ru": "У каждого избирателя два голоса: первый и второй. Действителен бюллетень, где ровно один крестик за первый голос и один — за второй. Несколько крестиков за один и тот же голос делают его недействительным (§ 39 BWahlG)."
    },
    "topic": "wahlen"
   },
@@ -2493,7 +3270,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "staat"
+   "topic": "staat",
+   "norms": [
+    "gg/28"
+   ],
+   "explanation": {
+    "de": "Der Bürgermeister ist der Chef einer Gemeinde oder Stadt. Er leitet die Verwaltung vor Ort. Gemeinden regeln ihre eigenen Angelegenheiten selbst (Art. 28 Abs. 2 GG).",
+    "ru": "Бургомистр — глава общины или города. Он руководит местной администрацией. Общины сами решают свои местные дела (Art. 28 Abs. 2 GG)."
+   }
   },
   {
    "id": "I-132",
@@ -2511,7 +3295,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [],
+   "explanation": {
+    "de": "Ehrenamtlich heißt: freiwillig und ohne Bezahlung. Viele Menschen helfen so zum Beispiel in Vereinen, in der Feuerwehr oder bei der Tafel.",
+    "ru": "Добровольно (ehrenamtlich) значит: по своей воле и без оплаты. Так многие помогают, например, в клубах, в пожарной охране или в продуктовом банке (Tafel)."
+   }
   },
   {
    "id": "I-133",
@@ -2529,7 +3318,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "wahlen"
+   "topic": "wahlen",
+   "norms": [
+    "bwahlg/36"
+   ],
+   "explanation": {
+    "de": "Man kann auch per Briefwahl wählen (§ 36 BWahlG). Dafür beantragt man die Unterlagen bei der Gemeinde. Jeder muss selbst wählen: Ein Ehemann darf nicht für seine Frau wählen. Telefonisch wählen geht nicht.",
+    "ru": "Голосовать можно и по почте (§ 36 BWahlG): документы запрашивают в общине. Каждый голосует сам: муж не может голосовать за жену. По телефону голосовать нельзя."
+   }
   },
   {
    "id": "I-134",
@@ -2547,7 +3343,15 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "gg/8",
+    "gg/9"
+   ],
+   "explanation": {
+    "de": "Bürger können sich in einer Bürgerinitiative zusammentun und sich für ein Ziel einsetzen. Das schützen die Versammlungs- und Vereinigungsfreiheit (Art. 8, Art. 9 GG). Das Finanzamt ist für Steuern zuständig, nicht für Buslinien.",
+    "ru": "Граждане могут объединиться в гражданскую инициативу и добиваться своей цели. Это защищают свобода собраний и объединений (Art. 8, Art. 9 GG). Налоговая инспекция занимается налогами, а не автобусными маршрутами."
+   }
   },
   {
    "id": "I-135",
@@ -2565,7 +3369,14 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "gesellschaft"
+   "topic": "gesellschaft",
+   "norms": [
+    "gg/9"
+   ],
+   "explanation": {
+    "de": "Gewerkschaften vertreten die Arbeitnehmer (Art. 9 Abs. 3 GG). Sie verhandeln zum Beispiel über Löhne und Arbeitszeiten. Unternehmen haben eigene Arbeitgeberverbände.",
+    "ru": "Профсоюзы представляют работников (Art. 9 Abs. 3 GG). Они договариваются, например, о зарплатах и рабочем времени. У компаний свои объединения работодателей."
+   }
   },
   {
    "id": "I-136",
@@ -2583,7 +3394,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "recht"
+   "topic": "recht",
+   "norms": [
+    "arbgg/2",
+    "kschg/4"
+   ],
+   "explanation": {
+    "de": "Das Arbeitsgericht ist für Streit zwischen Arbeitnehmer und Arbeitgeber zuständig (§ 2 ArbGG). Gegen eine ungerechte Kündigung kann man dort klagen (§ 4 KSchG). Streit um Nebenkosten oder mit Nachbarn gehört vor andere Gerichte.",
+    "ru": "Суд по трудовым спорам рассматривает споры между работником и работодателем (§ 2 ArbGG). Там можно оспорить несправедливое увольнение (§ 4 KSchG). Споры о коммунальных расходах или с соседями рассматривают другие суды."
+   }
   },
   {
    "id": "I-137",
@@ -2601,7 +3420,14 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "recht"
+   "topic": "recht",
+   "norms": [
+    "arbgg/2"
+   ],
+   "explanation": {
+    "de": "Bei Streit in der Arbeitswelt ist das Arbeitsgericht zuständig (§ 2 ArbGG). Zum Beispiel bei einer Kündigung oder wenn der Lohn nicht gezahlt wird.",
+    "ru": "Споры в сфере труда рассматривает суд по трудовым спорам (§ 2 ArbGG) — например, при увольнении или если не платят зарплату."
+   }
   },
   {
    "id": "I-138",
@@ -2623,8 +3449,8 @@
     "kschg/4"
    ],
    "explanation": {
-    "de": "Wer eine Kündigung für unwirksam hält, kann beim Arbeitsgericht Kündigungsschutzklage erheben – innerhalb von drei Wochen nach Zugang der schriftlichen Kündigung (§ 4 KSchG).",
-    "ru": "Если увольнение кажется неправомерным, можно подать в суд по трудовым спорам иск о защите от увольнения — в течение трёх недель после получения письменного уведомления (§ 4 KSchG)."
+    "de": "Gegen eine ungerechte Kündigung kann man beim Arbeitsgericht klagen. Das heißt Kündigungsschutzklage. Die Klage muss man innerhalb von drei Wochen nach der Kündigung einreichen (§ 4 KSchG).",
+    "ru": "Против несправедливого увольнения можно подать иск в суд по трудовым спорам. Он называется иском о защите от увольнения. Подать его нужно в течение трёх недель после увольнения (§ 4 KSchG)."
    },
    "topic": "recht"
   },
@@ -2644,7 +3470,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "recht"
+   "topic": "recht",
+   "norms": [
+    "stpo/170",
+    "stpo/203"
+   ],
+   "explanation": {
+    "de": "Wer eine Straftat begangen haben soll, kann angeklagt werden (§ 170 StPO). Dann kommt es zu einem Prozess vor Gericht. Eine andere Religion oder Meinung ist dagegen erlaubt. Falsches Parken ist keine Straftat.",
+    "ru": "Кого подозревают в преступлении, могут обвинить (§ 170 StPO), и тогда дело рассматривает суд. А другая религия или другое мнение разрешены. Неправильная парковка — не преступление."
+   }
   },
   {
    "id": "I-140",
@@ -2662,7 +3496,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "recht"
+   "topic": "recht",
+   "norms": [
+    "gvg/29"
+   ],
+   "explanation": {
+    "de": "Schöffen sind ehrenamtliche Richter. Sie entscheiden zusammen mit Berufsrichtern über Schuld und Strafe (§ 29 GVG). Sie beraten keine Bürger und verteidigen niemanden.",
+    "ru": "Шёффены — непрофессиональные (народные) судьи. Вместе с профессиональными судьями они решают вопрос о вине и наказании (§ 29 GVG). Они не консультируют граждан и никого не защищают."
+   }
   },
   {
    "id": "I-141",
@@ -2680,7 +3521,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "recht"
+   "topic": "recht",
+   "norms": [],
+   "explanation": {
+    "de": "Ein Rechtsanwalt berät bei Rechtsfragen und vertritt Menschen vor Gericht. Ein Richter entscheidet den Fall. Ein Staatsanwalt klagt Straftaten an.",
+    "ru": "Адвокат консультирует по правовым вопросам и представляет людей в суде. Судья решает дело. Прокурор поддерживает обвинение по преступлениям."
+   }
   },
   {
    "id": "I-142",
@@ -2698,7 +3544,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "recht"
+   "topic": "recht",
+   "norms": [
+    "gg/92",
+    "gg/97"
+   ],
+   "explanation": {
+    "de": "Richter arbeiten am Gericht und sprechen Urteile (Art. 92 GG). Sie sind unabhängig und nur dem Gesetz unterworfen (Art. 97 GG). Gesetze ändert das Parlament.",
+    "ru": "Судьи работают в суде и выносят решения (Art. 92 GG). Они независимы и подчиняются только закону (Art. 97 GG). Законы меняет парламент."
+   }
   },
   {
    "id": "I-143",
@@ -2716,7 +3570,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "recht"
+   "topic": "recht",
+   "norms": [
+    "gg/92"
+   ],
+   "explanation": {
+    "de": "Richter gehören zur Judikative, also zur rechtsprechenden Gewalt (Art. 92 GG). Die Legislative macht die Gesetze, die Exekutive führt sie aus.",
+    "ru": "Судьи относятся к судебной власти (Art. 92 GG). Законодательная власть принимает законы, исполнительная — их выполняет."
+   }
   },
   {
    "id": "I-144",
@@ -2734,7 +3595,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "recht"
+   "topic": "recht",
+   "norms": [
+    "gg/92"
+   ],
+   "explanation": {
+    "de": "Richter gehören zur rechtsprechenden Gewalt (Art. 92 GG). Die gesetzgebende Gewalt ist das Parlament, die vollziehende Gewalt sind Regierung und Verwaltung.",
+    "ru": "Судьи — часть судебной власти (Art. 92 GG). Законодательная власть — это парламент, исполнительная — правительство и администрация."
+   }
   },
   {
    "id": "I-145",
@@ -2752,7 +3620,14 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "recht"
+   "topic": "recht",
+   "norms": [
+    "gg/92"
+   ],
+   "explanation": {
+    "de": "Richter arbeiten für die Judikative (Art. 92 GG). Die Presse ist keine Staatsgewalt.",
+    "ru": "Судьи работают в судебной власти (Art. 92 GG). Пресса — не ветвь государственной власти."
+   }
   },
   {
    "id": "I-146",
@@ -2770,7 +3645,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "recht"
+   "topic": "recht",
+   "norms": [],
+   "explanation": {
+    "de": "Ein Verfahren vor Gericht nennt man Prozess. Ein Protokoll ist nur die schriftliche Aufzeichnung davon.",
+    "ru": "Разбирательство в суде называется процессом (Prozess). Протокол — лишь его письменная запись."
+   }
   },
   {
    "id": "I-147",
@@ -2788,7 +3668,14 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "recht"
+   "topic": "recht",
+   "norms": [
+    "gg/92"
+   ],
+   "explanation": {
+    "de": "Die Arbeit von Richtern ist Recht sprechen (Art. 92 GG). Sie entscheiden Streitfälle und Strafsachen. Regieren und Gesetze erlassen sind Aufgaben von Regierung und Parlament.",
+    "ru": "Работа судей — вершить правосудие (Art. 92 GG): решать споры и уголовные дела. Управлять и издавать законы — задачи правительства и парламента."
+   }
   },
   {
    "id": "I-148",
@@ -2806,7 +3693,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "recht"
+   "topic": "recht",
+   "norms": [],
+   "explanation": {
+    "de": "Die Polizei achtet darauf, dass Gesetze eingehalten werden, und schützt die Sicherheit. Das Land verteidigt die Bundeswehr. Gesetze beschließt das Parlament. Bürger ohne Grund abhören darf die Polizei nicht.",
+    "ru": "Полиция следит за соблюдением законов и защищает безопасность. Страну защищает бундесвер. Законы принимает парламент. Прослушивать граждан без оснований полиция не может."
+   }
   },
   {
    "id": "I-149",
@@ -2828,8 +3720,8 @@
     "stgb/130"
    ],
    "explanation": {
-    "de": "Die Leugnung des Holocaust ist ein Beispiel für antisemitisches Verhalten und in Deutschland strafbar (§ 130 Abs. 3 StGB). Ein jüdisches Fest zu besuchen, Kritik an einer Regierung oder ein Fußballspiel sind es nicht.",
-    "ru": "Отрицание Холокоста — пример антисемитского поведения; в Германии оно наказуемо (§ 130 Abs. 3 StGB). Посещение еврейского праздника, критика правительства или футбольный матч таковыми не являются."
+    "de": "Den Holocaust zu leugnen ist antisemitisch und in Deutschland strafbar (§ 130 Abs. 3 StGB). Ein jüdisches Fest zu besuchen ist nicht antisemitisch. Auch Kritik an einer Regierung ist nicht automatisch antisemitisch.",
+    "ru": "Отрицание Холокоста — это антисемитизм, и в Германии оно наказуемо (§ 130 Abs. 3 StGB). Посетить еврейский праздник — не антисемитизм. Критика правительства тоже сама по себе не антисемитизм."
    },
    "topic": "juedisch"
   },
@@ -2849,7 +3741,15 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "recht"
+   "topic": "recht",
+   "norms": [
+    "gvg/29",
+    "gvg/31"
+   ],
+   "explanation": {
+    "de": "Schöffen sind ehrenamtliche Richter (§ 31 GVG). Sie müssen kein Jura studiert haben. Sie entscheiden mit Berufsrichtern zusammen (§ 29 GVG).",
+    "ru": "Шёффены — непрофессиональные судьи, работающие на общественных началах (§ 31 GVG). Юридическое образование им не нужно. Они решают дела вместе с профессиональными судьями (§ 29 GVG)."
+   }
   },
   {
    "id": "I-151",
@@ -2867,7 +3767,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Die DDR baute 1961 die Mauer in Berlin. Sie wollte verhindern, dass Menschen in den Westen fliehen.",
+    "ru": "Стену в Берлине построила ГДР в 1961 году. Она хотела помешать людям бежать на Запад."
+   }
   },
   {
    "id": "I-152",
@@ -2887,8 +3792,8 @@
    "answerCertain": true,
    "norms": [],
    "explanation": {
-    "de": "Adolf Hitler wurde am 30. Januar 1933 Reichskanzler. Die Herrschaft der Nationalsozialisten endete mit der bedingungslosen Kapitulation Deutschlands im Mai 1945.",
-    "ru": "Адольф Гитлер стал рейхсканцлером 30 января 1933 года. Власть национал-социалистов закончилась безоговорочной капитуляцией Германии в мае 1945 года."
+    "de": "Adolf Hitler wurde am 30. Januar 1933 Reichskanzler. Die Herrschaft der Nationalsozialisten endete im Mai 1945 mit dem Ende des Krieges in Europa.",
+    "ru": "Адольф Гитлер стал рейхсканцлером 30 января 1933 года. Власть национал-социалистов закончилась в мае 1945 года вместе с концом войны в Европе."
    },
    "topic": "ns"
   },
@@ -2908,7 +3813,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "ns"
+   "topic": "ns",
+   "norms": [],
+   "explanation": {
+    "de": "Am 8. Mai 1945 kapitulierte Deutschland bedingungslos. Damit endete der Zweite Weltkrieg in Europa. Hitler war schon am 30. April 1945 gestorben.",
+    "ru": "8 мая 1945 года Германия капитулировала безоговорочно. Так закончилась Вторая мировая война в Европе. Гитлер умер раньше — 30 апреля 1945 года."
+   }
   },
   {
    "id": "I-154",
@@ -2926,7 +3836,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "ns"
+   "topic": "ns",
+   "norms": [],
+   "explanation": {
+    "de": "Der Zweite Weltkrieg endete 1945. In Europa war das am 8. Mai 1945, in Asien im September 1945.",
+    "ru": "Вторая мировая война закончилась в 1945 году: в Европе — 8 мая, в Азии — в сентябре."
+   }
   },
   {
    "id": "I-155",
@@ -2944,7 +3859,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "ns"
+   "topic": "ns",
+   "norms": [],
+   "explanation": {
+    "de": "Die Nationalsozialisten waren von 1933 bis 1945 an der Macht. Ihre Herrschaft endete mit dem Ende des Zweiten Weltkriegs.",
+    "ru": "Национал-социалисты были у власти с 1933 по 1945 год. Их власть закончилась вместе со Второй мировой войной."
+   }
   },
   {
    "id": "I-156",
@@ -2962,7 +3882,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "ns"
+   "topic": "ns",
+   "norms": [],
+   "explanation": {
+    "de": "Adolf Hitler wurde am 30. Januar 1933 Reichskanzler.",
+    "ru": "Адольф Гитлер стал рейхсканцлером 30 января 1933 года."
+   }
   },
   {
    "id": "I-157",
@@ -2980,7 +3905,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "ns"
+   "topic": "ns",
+   "norms": [],
+   "explanation": {
+    "de": "Ab 1933 machten die Nationalsozialisten Deutschland zu einer Diktatur. Sie verboten andere Parteien und verfolgten ihre Gegner.",
+    "ru": "С 1933 года национал-социалисты превратили Германию в диктатуру. Они запретили другие партии и преследовали противников."
+   }
   },
   {
    "id": "I-158",
@@ -2998,7 +3928,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "ns"
+   "topic": "ns",
+   "norms": [],
+   "explanation": {
+    "de": "Das „Dritte Reich“ war eine Diktatur. Es gab keine freien Wahlen und keine freie Presse.",
+    "ru": "«Третий рейх» был диктатурой. Свободных выборов и свободной прессы не было."
+   }
   },
   {
    "id": "I-159",
@@ -3016,7 +3951,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "ns"
+   "topic": "ns",
+   "norms": [],
+   "explanation": {
+    "de": "Im Nationalsozialismus gab es keine freien Wahlen. Es gab Zensur, willkürliche Verhaftungen und die Verfolgung der Juden.",
+    "ru": "При национал-социализме свободных выборов не было. Были цензура, произвольные аресты и преследование евреев."
+   }
   },
   {
    "id": "I-160",
@@ -3034,7 +3974,12 @@
    "imageCredit": null,
    "answer": 1,
    "answerCertain": true,
-   "topic": "ns"
+   "topic": "ns",
+   "norms": [],
+   "explanation": {
+    "de": "Der Zweite Weltkrieg dauerte von 1939 bis 1945. Er begann mit dem deutschen Angriff auf Polen am 1. September 1939.",
+    "ru": "Вторая мировая война длилась с 1939 по 1945 год. Она началась с нападения Германии на Польшу 1 сентября 1939 года."
+   }
   },
   {
    "id": "I-161",
@@ -3052,7 +3997,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "ns"
+   "topic": "ns",
+   "norms": [],
+   "explanation": {
+    "de": "Der NS-Staat machte Rassismus zur Politik des Staates. Juden, Sinti und Roma und andere Gruppen wurden verfolgt und ermordet. Meinungs- und Religionsfreiheit gab es nicht.",
+    "ru": "Национал-социалистическое государство сделало расизм государственной политикой. Евреев, синти и рома и другие группы преследовали и убивали. Свободы мнений и вероисповедания не было."
+   }
   },
   {
    "id": "I-162",
@@ -3070,7 +4020,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "ns"
+   "topic": "ns",
+   "norms": [],
+   "explanation": {
+    "de": "Claus Schenk Graf von Stauffenberg war Offizier. Am 20. Juli 1944 versuchte er, Hitler mit einer Bombe zu töten. Das Attentat misslang. Er wurde noch am selben Tag erschossen.",
+    "ru": "Клаус Шенк граф фон Штауффенберг был офицером. 20 июля 1944 года он пытался убить Гитлера с помощью бомбы. Покушение не удалось; его расстреляли в тот же день."
+   }
   },
   {
    "id": "I-163",
@@ -3088,7 +4043,12 @@
    "imageCredit": null,
    "answer": 2,
    "answerCertain": true,
-   "topic": "ns"
+   "topic": "ns",
+   "norms": [],
+   "explanation": {
+    "de": "Im November 1938 zerstörten Nationalsozialisten Synagogen und jüdische Geschäfte in ganz Deutschland. Man nennt das die Novemberpogrome.",
+    "ru": "В ноябре 1938 года национал-социалисты разрушали синагоги и еврейские магазины по всей Германии. Это называют ноябрьскими погромами."
+   }
   },
   {
    "id": "I-164",
@@ -3108,8 +4068,8 @@
    "answerCertain": true,
    "norms": [],
    "explanation": {
-    "de": "In der Nacht vom 9. auf den 10. November 1938 zerstörten Nationalsozialisten und ihre Anhänger in ganz Deutschland Synagogen, jüdische Geschäfte und Wohnungen; viele Jüdinnen und Juden wurden ermordet oder verhaftet (Novemberpogrome).",
-    "ru": "В ночь с 9 на 10 ноября 1938 года национал-социалисты и их сторонники по всей Германии разрушали синагоги, еврейские магазины и квартиры; многих евреев убили или арестовали (ноябрьские погромы)."
+    "de": "In der Nacht vom 9. auf den 10. November 1938 zerstörten Nationalsozialisten in ganz Deutschland Synagogen und jüdische Geschäfte. Viele Juden wurden verhaftet oder getötet. Man nennt das die Novemberpogrome.",
+    "ru": "В ночь с 9 на 10 ноября 1938 года национал-социалисты по всей Германии разрушали синагоги и еврейские магазины. Многих евреев арестовали или убили. Это называют ноябрьскими погромами."
    },
    "topic": "ns"
   },
@@ -3129,7 +4089,12 @@
    "imageCredit": null,
    "answer": 0,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Der erste Bundeskanzler war Konrad Adenauer. Er regierte von 1949 bis 1963.",
+    "ru": "Первым федеральным канцлером был Конрад Аденауэр. Он руководил правительством с 1949 по 1963 год."
+   }
   },
   {
    "id": "I-166",
@@ -3147,7 +4112,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "„Wir sind das Volk“ riefen die Menschen 1989 bei den Montagsdemonstrationen in der DDR, zum Beispiel in Leipzig. Die Demonstrationen waren friedlich und führten zum Ende der DDR-Regierung.",
+    "ru": "«Мы — народ» кричали люди в 1989 году на понедельничных демонстрациях в ГДР, например в Лейпциге. Демонстрации были мирными и привели к концу правления в ГДР."
+   }
   },
   {
    "id": "I-167",
@@ -3165,7 +4135,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Die vier Besatzungsmächte nach 1945 waren die USA, die Sowjetunion, Großbritannien und Frankreich.",
+    "ru": "Четыре оккупационные державы после 1945 года — США, Советский Союз, Великобритания и Франция."
+   }
   },
   {
    "id": "I-168",
@@ -3183,7 +4158,12 @@
    "imageCredit": null,
    "answer": 3,
    "answerCertain": true,
-   "topic": "teilung"
+   "topic": "teilung",
+   "norms": [],
+   "explanation": {
+    "de": "Japan war keine Besatzungsmacht in Deutschland. Japan war im Zweiten Weltkrieg mit Deutschland verbündet. Die Besatzungsmächte waren die USA, die Sowjetunion, Großbritannien und Frankreich.",
+    "ru": "Япония не была оккупационной державой в Германии: во Второй мировой войне она была союзником Германии. Оккупационными державами были США, СССР, Великобритания и Франция."
+   }
   },
   {
    "id": "I-169",
@@ -3334,8 +4314,8 @@
    "answerCertain": true,
    "norms": [],
    "explanation": {
-    "de": "Nach 1945 war Deutschland in vier Besatzungszonen geteilt: im Nordwesten die britische, im Nordosten die sowjetische, im Süden die amerikanische und im Südwesten die französische Zone (Zuordnung in Antwort 3).",
-    "ru": "После 1945 года Германия была разделена на четыре оккупационные зоны: на северо-западе — британская, на северо-востоке — советская, на юге — американская, на юго-западе — французская (это ответ 3)."
+    "de": "Nach 1945 gab es vier Besatzungszonen. Im Nordwesten war die britische Zone, im Nordosten die sowjetische Zone. Im Süden war die amerikanische Zone, im Südwesten die französische Zone.",
+    "ru": "После 1945 года было четыре оккупационные зоны. На северо-западе была британская зона, на северо-востоке — советская. На юге была американская зона, на юго-западе — французская."
    },
    "topic": "teilung"
   },
@@ -3434,8 +4414,8 @@
    "answerCertain": true,
    "norms": [],
    "explanation": {
-    "de": "Am 7. Dezember 1970 kniete Bundeskanzler Willy Brandt in Warschau vor dem Denkmal für die Opfer des Aufstands im jüdischen Ghetto nieder. Die Geste wird als Bitte um Vergebung für die deutschen Verbrechen an Polen und an den polnischen Juden verstanden.",
-    "ru": "7 декабря 1970 года федеральный канцлер Вилли Брандт в Варшаве встал на колени перед памятником жертвам восстания в еврейском гетто. Этот жест понимают как просьбу о прощении за преступления Германии против Польши и польских евреев."
+    "de": "Am 7. Dezember 1970 kniete Bundeskanzler Willy Brandt in Warschau vor dem Denkmal für den Aufstand im jüdischen Ghetto. Mit dieser Geste bat er um Vergebung für die deutschen Verbrechen an Polen und den polnischen Juden.",
+    "ru": "7 декабря 1970 года федеральный канцлер Вилли Брандт встал на колени в Варшаве перед памятником восстанию в еврейском гетто. Этим жестом он просил прощения за преступления Германии против Польши и польских евреев."
    },
    "topic": "teilung"
   },
@@ -3588,7 +4568,7 @@
    "answerCertain": true,
    "norms": [],
    "explanation": {
-    "de": "Die DDR begann am 13. August 1961 mit dem Bau der Mauer in Berlin. Die Mauer trennte Ost- und West-Berlin bis zum 9. November 1989.",
+    "de": "Die DDR baute die Mauer in Berlin ab dem 13. August 1961. Die Mauer trennte Ost- und West-Berlin bis zum 9. November 1989.",
     "ru": "ГДР начала строить стену в Берлине 13 августа 1961 года. Стена разделяла Восточный и Западный Берлин до 9 ноября 1989 года."
    },
    "topic": "teilung"
@@ -3863,8 +4843,8 @@
    "answerCertain": true,
    "norms": [],
    "explanation": {
-    "de": "Am 3. Oktober 1990 traten die Länder der DDR – Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt und Thüringen – der Bundesrepublik Deutschland bei; Ost-Berlin wurde mit West-Berlin vereinigt. Grundlage war der damalige Art. 23 des Grundgesetzes.",
-    "ru": "3 октября 1990 года земли ГДР — Бранденбург, Мекленбург — Передняя Померания, Саксония, Саксония-Анхальт и Тюрингия — вступили в Федеративную Республику Германия; Восточный Берлин объединился с Западным. Основанием была тогдашняя статья 23 Основного закона."
+    "de": "Am 3. Oktober 1990 sind die Länder der DDR der Bundesrepublik beigetreten. Das waren Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt und Thüringen. Ost-Berlin wurde mit West-Berlin vereinigt. Die DDR wurde nicht besetzt.",
+    "ru": "3 октября 1990 года земли ГДР вступили в Федеративную Республику. Это Бранденбург, Мекленбург — Передняя Померания, Саксония, Саксония-Анхальт и Тюрингия. Восточный Берлин объединился с Западным. ГДР никто не оккупировал."
    },
    "topic": "teilung"
   },
@@ -4179,7 +5159,7 @@
    "norms": [],
    "explanation": {
     "de": "Am 27. Januar 1945 befreite die Rote Armee das Konzentrations- und Vernichtungslager Auschwitz. Seit 1996 ist der 27. Januar in Deutschland der Tag des Gedenkens an die Opfer des Nationalsozialismus.",
-    "ru": "27 января 1945 года Красная армия освободила концентрационный лагерь и лагерь уничтожения Освенцим (Auschwitz). С 1996 года 27 января в Германии — день памяти жертв национал-социализма."
+    "ru": "27 января 1945 года Красная армия освободила концентрационный лагерь и лагерь уничтожения Освенцим. С 1996 года 27 января в Германии — день памяти жертв национал-социализма."
    },
    "topic": "ns"
   },
@@ -4493,7 +5473,7 @@
    "answerCertain": true,
    "norms": [],
    "explanation": {
-    "de": "Die Europäische Union hat 27 Mitgliedstaaten. Das Vereinigte Königreich ist am 31. Januar 2020 ausgetreten.",
+    "de": "Die Europäische Union hat 27 Mitgliedstaaten. Großbritannien hat die EU am 31. Januar 2020 verlassen.",
     "ru": "В Европейском союзе 27 государств-членов. Великобритания вышла из ЕС 31 января 2020 года."
    },
    "topic": "europa"
@@ -4662,8 +5642,8 @@
     "stgb/176"
    ],
    "explanation": {
-    "de": "Kinder unter 14 Jahren sind besonders geschützt: Sexuelle Handlungen mit ihnen sind strafbar (§ 176 StGB). Eine Paarbeziehung zwischen einer 13-Jährigen und einem Erwachsenen ist deshalb nicht erlaubt. Die übrigen Paare sind volljährig.",
-    "ru": "Дети младше 14 лет находятся под особой защитой: сексуальные действия с ними наказуемы (§ 176 StGB). Поэтому отношения пары между 13-летней и взрослым недопустимы. Остальные пары — совершеннолетние."
+    "de": "Kinder unter 14 Jahren sind besonders geschützt. Sexuelle Handlungen mit ihnen sind strafbar (§ 176 StGB). Darum darf eine 13-Jährige nicht mit einem Erwachsenen als Paar leben. Die anderen Paare sind volljährig.",
+    "ru": "Дети младше 14 лет под особой защитой. Сексуальные действия с ними наказуемы (§ 176 StGB). Поэтому 13-летняя не может жить парой со взрослым. Остальные пары — совершеннолетние."
    },
    "topic": "gesellschaft"
   },
@@ -4777,8 +5757,8 @@
     "bgb/1631"
    ],
    "explanation": {
-    "de": "Kinder haben ein Recht auf Erziehung ohne Gewalt und ohne körperliche Bestrafungen (§ 1631 Abs. 2 BGB). Wer ein Kind schlägt, kann sich strafbar machen, zum Beispiel wegen Körperverletzung.",
-    "ru": "Дети имеют право на воспитание без насилия и телесных наказаний (§ 1631 Abs. 2 BGB). Кто бьёт ребёнка, может быть привлечён к уголовной ответственности, например за причинение телесных повреждений."
+    "de": "Kinder haben ein Recht auf Erziehung ohne Gewalt (§ 1631 Abs. 2 BGB). Wer ein Kind schlägt, kann bestraft werden. Das ist keine private Sache der Familie.",
+    "ru": "Дети имеют право на воспитание без насилия (§ 1631 Abs. 2 BGB). Кто бьёт ребёнка, может быть наказан. Это не частное дело семьи."
    },
    "topic": "gesellschaft"
   },
@@ -4835,11 +5815,13 @@
    "answer": 3,
    "answerCertain": true,
    "norms": [
-    "bgb/1566"
+    "bgb/1565",
+    "bgb/1566",
+    "bgb/1567"
    ],
    "explanation": {
-    "de": "Eine Ehe kann geschieden werden, wenn sie gescheitert ist. Das wird vermutet, wenn die Ehegatten seit einem Jahr getrennt leben und beide die Scheidung beantragen oder einer zustimmt (§ 1566 Abs. 1 BGB).",
-    "ru": "Брак можно расторгнуть, если он распался. Это предполагается, если супруги живут раздельно один год и оба подают на развод или один соглашается (§ 1566 Abs. 1 BGB)."
+    "de": "Das Trennungsjahr ist ein Jahr, in dem die Ehepartner getrennt leben. Erst danach ist eine Scheidung normalerweise möglich (§ 1565, § 1566 BGB). Getrennt leben kann man auch in derselben Wohnung (§ 1567 BGB). Eine Scheidung vor Ablauf des Jahres gibt es nur in besonders schweren Fällen.",
+    "ru": "Год раздельной жизни (Trennungsjahr) — это год, когда супруги живут отдельно друг от друга. Только после него развод обычно возможен (§ 1565, § 1566 BGB). Жить раздельно можно и в одной квартире (§ 1567 BGB). Развод раньше — только в особо тяжёлых случаях."
    },
    "topic": "gesellschaft"
   },
@@ -5314,8 +6296,8 @@
     "ao/355"
    ],
    "explanation": {
-    "de": "Gegen einen Steuerbescheid ist der Einspruch beim Finanzamt möglich (§ 347 AO). Er muss innerhalb eines Monats nach Bekanntgabe des Bescheids eingelegt werden (§ 355 AO).",
-    "ru": "Против налогового решения можно подать возражение (Einspruch) в налоговую инспекцию (§ 347 AO). Срок — один месяц после того, как решение объявлено (§ 355 AO)."
+    "de": "Gegen einen falschen Steuerbescheid legt man Einspruch beim Finanzamt ein (§ 347 AO). Dafür hat man einen Monat Zeit, nachdem man den Bescheid bekommen hat (§ 355 AO).",
+    "ru": "Против неверного налогового решения подают возражение (Einspruch) в налоговую инспекцию (§ 347 AO). На это есть один месяц после того, как вы получили решение (§ 355 AO)."
    },
    "topic": "recht"
   },
@@ -6267,8 +7249,8 @@
    "answerCertain": true,
    "norms": [],
    "explanation": {
-    "de": "Berlin ist ein Stadtstaat. Die Regierung heißt Senat, ihr Chef ist die Regierende Bürgermeisterin oder der Regierende Bürgermeister.",
-    "ru": "Берлин — город-земля. Правительство называется Сенат, его глава — правящий бургомистр (Regierende Bürgermeisterin / Regierender Bürgermeister)."
+    "de": "Berlin ist ein Stadtstaat. Die Landesregierung heißt Senat. Der Chef oder die Chefin heißt Regierender Bürgermeister oder Regierende Bürgermeisterin.",
+    "ru": "Берлин — город-земля. Правительство земли называется Сенат. Его глава — правящий бургомистр (Regierender Bürgermeister / Regierende Bürgermeisterin)."
    },
    "topic": "land"
   },
@@ -7537,8 +8519,8 @@
    "answerCertain": true,
    "norms": [],
    "explanation": {
-    "de": "Das Landeswappen von Nordrhein-Westfalen ist dreigeteilt: links der weiße Wellenbalken auf Grün (für das Rheinland), rechts das springende weiße Pferd auf Rot (für Westfalen), unten die rote Rose (für Lippe) – Bild 2.",
-    "ru": "Герб земли Северный Рейн — Вестфалия состоит из трёх частей: слева белая волнистая полоса на зелёном (Рейнланд), справа белый скачущий конь на красном (Вестфалия), внизу красная роза (Липпе) — Bild 2."
+    "de": "Das Wappen von Nordrhein-Westfalen hat drei Teile. Links ist ein weißer Wellenbalken auf Grün für das Rheinland. Rechts ist ein weißes Pferd auf Rot für Westfalen. Unten ist eine rote Rose für Lippe.",
+    "ru": "Герб Северного Рейна — Вестфалии состоит из трёх частей: слева белая волнистая полоса на зелёном (Рейнланд), справа белый конь на красном (Вестфалия), внизу красная роза (Липпе)."
    },
    "topic": "land"
   },
