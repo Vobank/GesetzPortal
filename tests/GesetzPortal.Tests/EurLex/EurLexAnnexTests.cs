@@ -72,4 +72,15 @@ public class RelatedNormsTests
         Assert.Equal(("vo-eu-2024-1348", "anhang-ii", "SafeCountriesOtherEu"), (de!.LawSlug, de.Segment, de.TextKey));
         Assert.Null(GesetzPortal.Infrastructure.Reading.RelatedNorms.For("asylg", "anlage-i"));
     }
+
+    // Решение владельца 05.11.2026: термин того закона, на который ведёт строка — «sichere Herkunftsländer» (VO 2024/1348),
+    // «sichere Herkunftsstaaten» (AsylG)
+    [Fact]
+    public void German_line_uses_the_term_of_the_target_law()
+    {
+        var resx = System.Xml.Linq.XDocument.Load(Path.Combine(AppContext.BaseDirectory, "WebResources", "SharedResource.resx"));
+        string Value(string key) => resx.Root!.Elements("data").Single(d => (string?)d.Attribute("name") == key).Element("value")!.Value;
+        Assert.Contains("sicherer Herkunftsländer nach EU-Recht", Value("SafeCountriesOtherEu"));
+        Assert.Contains("sicherer Herkunftsstaaten nach deutschem Recht", Value("SafeCountriesOtherDe"));
+    }
 }
