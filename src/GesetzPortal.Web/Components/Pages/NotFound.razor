@@ -5,6 +5,8 @@
 <PageTitle>@T["NotFoundTitle"] – GesetzPortal</PageTitle>
 
 <div class="page-narrow">
+    @* С любой страницы понятно, как вернуться на главную (шаг 4 ночи 06.11.2026) *@
+    <nav class="back-link" aria-label="@T["Breadcrumb"]"><a href="@($"/{SiteLanguage.Current.Code}")">‹ @T["NavHome"]</a></nav>
     <h1>@T["NotFoundTitle"]</h1>
     <p>@T["NotFoundText"]</p>
     <p><a href="@($"/{SiteLanguage.Current.Code}/gesetze")">@T["BackToLaws"]</a></p>

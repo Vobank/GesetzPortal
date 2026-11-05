@@ -310,7 +310,7 @@ h1:focus { outline: none; }
 }
 .menu-panel .menu-languages { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
 .menu-panel .menu-languages li { border: 0; }
-.menu-panel .menu-languages a { font-size: 1rem; min-height: var(--tap); }
+.menu-panel .menu-languages a { font-size: 1rem; min-height: var(--tap); min-width: var(--tap); justify-content: center; }
 .menu-panel .menu-languages a[aria-current="true"] { font-weight: 600; color: var(--ink); }
 
 @media (min-width: 64rem) {
@@ -1026,7 +1026,7 @@ a.gp-ref:hover { text-decoration-color: currentColor; }
 .site-footer__inner { max-width: calc(var(--frame) + 2 * var(--gutter)); margin-inline: auto; padding: var(--space-6) var(--gutter); display: grid; gap: var(--space-3); }
 .site-footer p { margin: 0; }
 .site-footer__languages { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); list-style: none; margin: 0; padding: 0; }
-.site-footer__languages a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.site-footer__languages a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); min-width: var(--tap); }
 .site-footer__languages a[aria-current="true"] { color: var(--ink); font-weight: 600; text-decoration: none; }
 
 /* ---------- Узкие экраны ---------- */
@@ -1964,3 +1964,9 @@ a.learn-option:hover { border-color: var(--accent); color: var(--accent); text-d
 .learn-review__answer, .learn-review__right { display: block; font-size: 0.9375rem; color: var(--ink-soft); }
 .learn-review li.is-correct .learn-review__answer { color: var(--accent); }
 .learn-review li.is-wrong .learn-review__answer { color: var(--danger); }
+
+/* Цели нажатия на телефоне не меньше 44 px (проверка Playwright, шаг 4 ночи 06.11.2026):
+   заголовок-ссылка «Карточки» на странице обучения, «В глоссарии» на карточке, языки в меню */
+.learn-section h2 a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.term-card__links a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.lang-switch__list a { min-height: var(--tap); min-width: var(--tap); }

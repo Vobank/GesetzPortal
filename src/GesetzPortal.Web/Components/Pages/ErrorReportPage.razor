@@ -15,6 +15,10 @@
     {
         <nav class="back-link" aria-label="@T["Breadcrumb"]"><a href="@_page">‹ @T["ReportErrorBack"]</a></nav>
     }
+    else
+    {
+        <nav class="back-link" aria-label="@T["Breadcrumb"]"><a href="@($"/{Lang}")">‹ @T["NavHome"]</a></nav>
+    }
     <h1>@T["ReportError"]</h1>
 
     @if (Gesendet == "1")
