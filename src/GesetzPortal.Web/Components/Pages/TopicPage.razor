@@ -110,6 +110,9 @@
         </section>
 
         <p class="topic-footer">@T["TopicFooter", Catalog.CheckedOn.ToString("dd.MM.yyyy")]</p>
+        <AiNotice ReviewedOn="@GesetzPortal.Infrastructure.Editorial.EditorialReviews.Load().ReviewedOn(
+            GesetzPortal.Infrastructure.Editorial.AiContentKind.Topic, topic.Slug, lang,
+            GesetzPortal.Infrastructure.Editorial.AiContentParts.Topic(topic, lang))" />
         <p class="report-link"><a href="@ErrorReports.LinkFor(Lang, $"/{Lang}/themen/{Slug}")">@T["ReportError"]</a></p>
     </div>
 }

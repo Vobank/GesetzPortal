@@ -295,4 +295,9 @@
   <data name="LearnTopic_europa" xml:space="preserve"><value>Niemcy w Europie</value><comment>не проверено</comment></data>
   <data name="LearnTopic_gesellschaft" xml:space="preserve"><value>Człowiek i społeczeństwo</value><comment>не проверено</comment></data>
   <data name="LearnTopic_land" xml:space="preserve"><value>Mój kraj związkowy</value><comment>не проверено</comment></data>
+  <data name="AiPrepared" xml:space="preserve"><value>Przygotowano z pomocą AI.</value><comment>не проверено</comment></data>
+  <data name="AiPreparedReviewed" xml:space="preserve"><value>Przygotowano z pomocą AI, sprawdzone przez redakcję {0}.</value><comment>не проверено</comment></data>
+  <data name="AiLawTextBinding" xml:space="preserve"><value>Moc prawną ma wyłącznie tekst ustawy.</value><comment>не проверено</comment></data>
+  <data name="GlossaryAiNote" xml:space="preserve"><value>Tłumaczenia i objaśnienia przygotowano z pomocą AI.</value><comment>не проверено</comment></data>
+  <data name="GlossaryReviewedOn" xml:space="preserve"><value>sprawdzone przez redakcję {0}</value><comment>не проверено</comment></data>
 </root>

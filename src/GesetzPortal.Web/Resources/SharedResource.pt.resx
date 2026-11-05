@@ -295,4 +295,9 @@
   <data name="LearnTopic_europa" xml:space="preserve"><value>A Alemanha na Europa</value><comment>не проверено</comment></data>
   <data name="LearnTopic_gesellschaft" xml:space="preserve"><value>Pessoas e sociedade</value><comment>не проверено</comment></data>
   <data name="LearnTopic_land" xml:space="preserve"><value>O meu estado federado</value><comment>не проверено</comment></data>
+  <data name="AiPrepared" xml:space="preserve"><value>Elaborado com a ajuda de IA.</value><comment>не проверено</comment></data>
+  <data name="AiPreparedReviewed" xml:space="preserve"><value>Elaborado com a ajuda de IA, revisto pela redação em {0}.</value><comment>не проверено</comment></data>
+  <data name="AiLawTextBinding" xml:space="preserve"><value>Só o texto da lei tem valor jurídico.</value><comment>не проверено</comment></data>
+  <data name="GlossaryAiNote" xml:space="preserve"><value>As traduções e explicações foram elaboradas com a ajuda de IA.</value><comment>не проверено</comment></data>
+  <data name="GlossaryReviewedOn" xml:space="preserve"><value>revisto pela redação em {0}</value><comment>не проверено</comment></data>
 </root>

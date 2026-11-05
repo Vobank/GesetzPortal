@@ -83,7 +83,9 @@
                             }
                         </p>
                     }
-                    <p class="note">@T["LearnExplanationUnchecked"]</p>
+                    <AiNotice ReviewedOn="@GesetzPortal.Infrastructure.Editorial.EditorialReviews.Load().ReviewedOn(
+                        GesetzPortal.Infrastructure.Editorial.AiContentKind.TestExplanation, q.Id, ContentLang,
+                        GesetzPortal.Infrastructure.Editorial.AiContentParts.Explanation(q, ContentLang))" LawTextBinding="true" />
                 }
                 else
                 {

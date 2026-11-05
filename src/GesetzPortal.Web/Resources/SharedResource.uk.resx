@@ -295,4 +295,9 @@
   <data name="LearnTopic_europa" xml:space="preserve"><value>Німеччина в Європі</value><comment>не проверено</comment></data>
   <data name="LearnTopic_gesellschaft" xml:space="preserve"><value>Людина і суспільство</value><comment>не проверено</comment></data>
   <data name="LearnTopic_land" xml:space="preserve"><value>Моя федеральна земля</value><comment>не проверено</comment></data>
+  <data name="AiPrepared" xml:space="preserve"><value>Підготовлено за допомогою ШІ.</value><comment>не проверено</comment></data>
+  <data name="AiPreparedReviewed" xml:space="preserve"><value>Підготовлено за допомогою ШІ, перевірено редакцією {0}.</value><comment>не проверено</comment></data>
+  <data name="AiLawTextBinding" xml:space="preserve"><value>Юридичну силу має лише текст закону.</value><comment>не проверено</comment></data>
+  <data name="GlossaryAiNote" xml:space="preserve"><value>Переклади та пояснення підготовлено за допомогою ШІ.</value><comment>не проверено</comment></data>
+  <data name="GlossaryReviewedOn" xml:space="preserve"><value>перевірено редакцією {0}</value><comment>не проверено</comment></data>
 </root>

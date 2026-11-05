@@ -295,4 +295,9 @@
   <data name="LearnTopic_europa" xml:space="preserve"><value>Njemačka u Europi</value><comment>не проверено</comment></data>
   <data name="LearnTopic_gesellschaft" xml:space="preserve"><value>Čovjek i društvo</value><comment>не проверено</comment></data>
   <data name="LearnTopic_land" xml:space="preserve"><value>Moja savezna zemlja</value><comment>не проверено</comment></data>
+  <data name="AiPrepared" xml:space="preserve"><value>Pripremljeno uz pomoć umjetne inteligencije.</value><comment>не проверено</comment></data>
+  <data name="AiPreparedReviewed" xml:space="preserve"><value>Pripremljeno uz pomoć umjetne inteligencije, uredništvo provjerilo {0}.</value><comment>не проверено</comment></data>
+  <data name="AiLawTextBinding" xml:space="preserve"><value>Pravno je obvezujući samo tekst zakona.</value><comment>не проверено</comment></data>
+  <data name="GlossaryAiNote" xml:space="preserve"><value>Prijevodi i objašnjenja pripremljeni su uz pomoć umjetne inteligencije.</value><comment>не проверено</comment></data>
+  <data name="GlossaryReviewedOn" xml:space="preserve"><value>uredništvo provjerilo {0}</value><comment>не проверено</comment></data>
 </root>

@@ -295,4 +295,9 @@
   <data name="LearnTopic_europa" xml:space="preserve"><value>Avrupa’da Almanya</value><comment>не проверено</comment></data>
   <data name="LearnTopic_gesellschaft" xml:space="preserve"><value>İnsan ve toplum</value><comment>не проверено</comment></data>
   <data name="LearnTopic_land" xml:space="preserve"><value>Eyaletim</value><comment>не проверено</comment></data>
+  <data name="AiPrepared" xml:space="preserve"><value>Yapay zekâ yardımıyla hazırlandı.</value><comment>не проверено</comment></data>
+  <data name="AiPreparedReviewed" xml:space="preserve"><value>Yapay zekâ yardımıyla hazırlandı, editörlerce {0} tarihinde kontrol edildi.</value><comment>не проверено</comment></data>
+  <data name="AiLawTextBinding" xml:space="preserve"><value>Yalnızca kanun metni hukuken bağlayıcıdır.</value><comment>не проверено</comment></data>
+  <data name="GlossaryAiNote" xml:space="preserve"><value>Çeviriler ve açıklamalar yapay zekâ yardımıyla hazırlandı.</value><comment>не проверено</comment></data>
+  <data name="GlossaryReviewedOn" xml:space="preserve"><value>editörlerce {0} tarihinde kontrol edildi</value><comment>не проверено</comment></data>
 </root>

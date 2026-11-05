@@ -293,4 +293,9 @@
   <data name="LearnTopic_europa" xml:space="preserve"><value>Deutschland in Europa</value></data>
   <data name="LearnTopic_gesellschaft" xml:space="preserve"><value>Mensch und Gesellschaft</value></data>
   <data name="LearnTopic_land" xml:space="preserve"><value>Mein Bundesland</value></data>
+  <data name="AiPrepared" xml:space="preserve"><value>Erstellt mit Hilfe von KI.</value></data>
+  <data name="AiPreparedReviewed" xml:space="preserve"><value>Erstellt mit Hilfe von KI, redaktionell geprüft am {0}.</value></data>
+  <data name="AiLawTextBinding" xml:space="preserve"><value>Rechtsverbindlich ist nur der Gesetzestext.</value></data>
+  <data name="GlossaryAiNote" xml:space="preserve"><value>Übersetzungen und Erläuterungen sind mit Hilfe von KI erstellt.</value></data>
+  <data name="GlossaryReviewedOn" xml:space="preserve"><value>redaktionell geprüft am {0}</value></data>
 </root>

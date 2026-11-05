@@ -1,0 +1,27 @@
+@inject IStringLocalizer<SharedResource> T
+
+@* Пометка текста, подготовленного с помощью ИИ (Art. 50 Abs. 4 AI Act, D42): «Подготовлено с помощью ИИ» или, если
+   редакция проверила именно этот текст, «…, проверено редакцией <дата>». Спокойная строка мелким шрифтом, без значков. *@
+
+<p class="ai-notice">
+    @if (ReviewedOn is { } date)
+    {
+        @T["AiPreparedReviewed", date.ToString("dd.MM.yyyy")]
+    }
+    else
+    {
+        @T["AiPrepared"]
+    }
+    @if (LawTextBinding)
+    {
+        @(" ")@T["AiLawTextBinding"]
+    }
+</p>
+
+@code {
+    /// <summary>Дата проверки редакцией (из реестра <c>EditorialReviews</c>); null — не проверено.</summary>
+    [Parameter] public DateOnly? ReviewedOn { get; set; }
+
+    /// <summary>Добавить «Юридическую силу имеет только текст закона».</summary>
+    [Parameter] public bool LawTextBinding { get; set; }
+}

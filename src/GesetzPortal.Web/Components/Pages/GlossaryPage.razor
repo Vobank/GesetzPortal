@@ -26,6 +26,7 @@
     {
         <p class="note">@T["GlossaryNote"] @T["TranslationOrientation"]</p>
     }
+    <p class="ai-notice">@T["GlossaryAiNote"]</p>
 
     @if (_groups.Count > 1)
     {
@@ -66,6 +67,10 @@
                             {
                                 <p class="glossary__definition" lang="de">@definition</p>
                             }
+                            @if (ReviewedOn(e) is { } reviewed)
+                            {
+                                <p class="ai-notice">@T["GlossaryReviewedOn", reviewed.ToString("dd.MM.yyyy")]</p>
+                            }
                             <p class="glossary__links">
                                 @if (e.NormLawSlug is { } law && e.NormSegment is { } segment)
                                 {
@@ -95,6 +100,12 @@
         _groups = _entries.OrderBy(e => e.Term, StringComparer.Create(new System.Globalization.CultureInfo("de-DE"), true))
             .GroupBy(e => Letter(e.Term)).ToList();
     }
+
+    /// <summary>Дата проверки редакцией того, что видно у термина на этой странице (D42): перевод, пояснение, определение.</summary>
+    private DateOnly? ReviewedOn(GlossaryEntry e) =>
+        GesetzPortal.Infrastructure.Editorial.EditorialReviews.Load().ReviewedOn(
+            GesetzPortal.Infrastructure.Editorial.AiContentKind.Glossary, e.Term, Lang,
+            GesetzPortal.Infrastructure.Editorial.AiContentParts.Glossary(e.Term, e.Translation, e.Explanation, e.Definition));
 
     private static string Letter(string term)
     {
