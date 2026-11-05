@@ -20,7 +20,7 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
             migrationBuilder.Sql("""
                 CREATE INDEX IF NOT EXISTS "IX_Laws_NameTrgm" ON "Laws" USING gin (
                     lower(coalesce("OfficialAbbreviation", '') || ' ' || "Abbreviation" || ' ' || coalesce("ShortTitle", '') || ' ' || "Title")
-                    gin_trgm_ops)
+                    gin_trgm_ops);
                 """);
         }
 

@@ -18,7 +18,8 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                 defaultValue: 0);
 
             // Вес законов по уже загруженным ссылкам (S11); дальше пересчитывает импорт
-            migrationBuilder.Sql(GesetzPortal.Infrastructure.Search.LawImportance.RecalculateSql);
+            // «;» в конце — иначе скрипт миграций для сервера (migrations script --idempotent) не выполняется (D48)
+            migrationBuilder.Sql(GesetzPortal.Infrastructure.Search.LawImportance.RecalculateSql + ";");
         }
 
         /// <inheritdoc />

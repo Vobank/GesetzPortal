@@ -19,7 +19,7 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                 defaultValue: "None");
 
             // Отрасли, поставленные до сих пор, — из справочника LawCatalog (43 закона)
-            migrationBuilder.Sql("""UPDATE "Laws" SET "AreaSource" = CASE WHEN "Area" = 'Unclassified' THEN 'None' ELSE 'Catalog' END""");
+            migrationBuilder.Sql("""UPDATE "Laws" SET "AreaSource" = CASE WHEN "Area" = 'Unclassified' THEN 'None' ELSE 'Catalog' END;""");
         }
 
         /// <inheritdoc />

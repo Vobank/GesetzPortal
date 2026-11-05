@@ -72,10 +72,10 @@ public sealed class ImportWorker(
         {
             using var scope = scopes.CreateScope();
             var backup = scope.ServiceProvider.GetRequiredService<GesetzPortal.Infrastructure.Translation.TitleTranslationBackup>();
-            if (o.RestoreTranslations is { Length: > 0 } from)
+            if (o.RestoreTranslations is { Length: > 0 } restore && GesetzPortal.Infrastructure.RepositoryPaths.Resolve(restore) is var from)
                 logger.LogInformation("Восстановлено переводов заголовков из {File}: {Count} (только недостающие)",
                     from, await backup.ImportAsync(from, ct));
-            if (o.ExportTranslations is { Length: > 0 } to)
+            if (o.ExportTranslations is { Length: > 0 } export && GesetzPortal.Infrastructure.RepositoryPaths.Resolve(export) is var to)
                 logger.LogInformation("Выгружено переводов заголовков в {File}: {Count}", to, await backup.ExportAsync(to, ct));
             return;
         }
@@ -193,7 +193,7 @@ public sealed class ImportWorker(
             var updater = scope.ServiceProvider.GetRequiredService<GesetzPortal.Infrastructure.EurLex.EurLexUpdater>();
             if (await updater.ImportAsync(celex, reparse, ct) is { } report) reports.Add(report);
         }
-        if (options.Value.EurLexReport is { Length: > 0 } reportPath)
+        if (options.Value.EurLexReport is { Length: > 0 } reportArg && GesetzPortal.Infrastructure.RepositoryPaths.Resolve(reportArg) is var reportPath)
         {
             await File.WriteAllTextAsync(reportPath, GesetzPortal.Infrastructure.EurLex.EurLexUpdater.Markdown(reports), ct);
             logger.LogInformation("Отчёт о редакциях актов ЕС: {Path}", reportPath);

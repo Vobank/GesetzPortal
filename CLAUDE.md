@@ -111,7 +111,8 @@ git config core.hooksPath .githooks                                             
 Документы `docs/*.md` и CLAUDE.md проверяет `tools/check-docs.sh` (перед коммитом и в GitHub Actions): не удалены, не пусты,
 не короче 70 %. Осознанное сокращение — `$env:GESETZPORTAL_ALLOW_DOC_SHRINK="1"` перед `git commit`. Скрипты правки
 документов: сначала собрать весь новый текст, потом открывать файл на запись.
-Миграции: проект Infrastructure, стартовый Web, папка `Persistence/Migrations` (делает `db-migrate.ps1`).
+Миграции: проект Infrastructure, стартовый Web, папка `Persistence/Migrations` (делает `db-migrate.ps1`). На сервере SDK нет —
+миграции SQL-скриптом `dotnet ef migrations script --idempotent` (D48); SQL в миграциях — с «;» в конце (тест `MigrationSqlTests`).
 Строка подключения `ConnectionStrings:Default` — в `appsettings.Development.json` проектов Web
 и Importer, только для разработки. Режимы импорта `Import:Mode`: `Core`, `All` (~6500 законов), `List`. В `Import:Laws` и `LawCatalog` —
 папки gesetze-im-internet.de (`Law.SourceSlug`: "aufenthg_2004"), на сайте — короткие адреса (`Law.Slug`: "aufenthg").
