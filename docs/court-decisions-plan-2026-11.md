@@ -167,3 +167,30 @@
 >
 > Mit freundlichen Grüßen
 > [Name, E-Mail]
+
+### Черновик письма по NeuRIS (на немецком; отправляет владелец — DigitalService GmbH des Bundes / BMJ)
+
+> Betreff: Nutzung der API von rechtsinformationen.bund.de (Rechtsprechung) — Anfrage
+>
+> Sehr geehrte Damen und Herren,
+>
+> ich betreibe das nichtkommerzielle Informationsangebot „GesetzPortal" (Bundesrecht in mehreren Sprachen, derzeit im
+> Aufbau). Ich möchte zu den Vorschriften des Bundesrechts die zugehörigen Entscheidungen der Bundesgerichte verlinken und
+> anzeigen — unverändert, mit Quellenangabe.
+>
+> Die robots.txt von testphase.rechtsinformationen.bund.de untersagt automatisierte Zugriffe („Disallow: /"). Deshalb frage
+> ich: Darf ich die API (/v1/rechtsprechung, Dokumente als XML) für diesen Zweck nutzen — einmalig für den Bestand (ca.
+> 85 000 Entscheidungen, mit Pause zwischen den Anfragen) und danach wöchentlich nur neue oder geänderte Entscheidungen?
+> Gibt es Nutzungsbedingungen, eine Begrenzung der Anfragen, eine Kennung (User-Agent) oder einen Zeitplan für den
+> Regelbetrieb nach der Testphase?
+>
+> Mit freundlichen Grüßen
+> [Name, E-Mail]
+
+### Решения владельца по разделу 8 (05.11.2026, поздний вечер)
+
+- Скачанные при подготовке плана список и решения — **удалены** из временной папки, не используются (в репозитории и его
+  истории их не было — проверено).
+- Путь 1 (письмо оператору rechtsprechung-im-internet.de) и путь 2 (письмо по NeuRIS) — **владелец отправляет сам**.
+  Путь 3 (открытые наборы третьих лиц) — пока нет.
+- **Решения судов — на паузе до ответа** оператора или NeuRIS.
