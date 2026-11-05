@@ -2050,10 +2050,12 @@
    "answer": 1,
    "answerCertain": true,
    "topic": "staat",
-   "norms": [],
+   "norms": [
+    "gg/28"
+   ],
    "explanation": {
-    "de": "Das Ordnungsamt gehört zur Stadt oder Gemeinde. Es kümmert sich zum Beispiel um Ordnung und Sicherheit vor Ort. Das Finanzamt gehört zum Land, das Auswärtige Amt zum Bund, das Pfarramt zur Kirche.",
-    "ru": "Ведомство общественного порядка (Ordnungsamt) — часть администрации города или общины. Оно следит, например, за порядком на месте. Налоговая инспекция относится к земле, МИД — к Федерации, приход — к церкви."
+    "de": "Das Ordnungsamt gehört zur Stadt oder Gemeinde. Es kontrolliert zum Beispiel Falschparker, Lärm und Müll auf der Straße. Oft ist es auch für Gewerbe, Fundsachen oder Hunde zuständig. Das Finanzamt gehört zum Land, das Auswärtige Amt zum Bund, das Pfarramt zur Kirche.",
+    "ru": "Ведомство общественного порядка (Ordnungsamt) — часть администрации города или общины. Например, оно штрафует за неправильную парковку, следит за тишиной и чистотой на улицах. Часто к нему же обращаются по вопросам регистрации бизнеса (Gewerbe), найденных вещей и собак. Налоговая инспекция относится к земле, МИД — к Федерации, приход — к церкви."
    }
   },
   {
@@ -8908,8 +8910,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Baden-Württemberg grenzt an 3 Bundesländer: Bayern, Hessen, Rheinland-Pfalz.",
-    "ru": "Баден-Вюртемберг находится на юго-западе у границы и граничит с тремя землями. Соседи: Бавария, Гессен, Рейнланд-Пфальц."
+    "de": "Baden-Württemberg liegt im Südwesten. Es grenzt an Frankreich und die Schweiz. In Deutschland grenzt es an drei Bundesländer: Rheinland-Pfalz, Hessen und Bayern.",
+    "ru": "Баден-Вюртемберг находится на юго-западе Германии. Граничит с Францией и Швейцарией. Внутри Германии граничит с тремя землями: Рейнланд-Пфальц, Гессен и Бавария."
    }
   },
   {
@@ -9181,8 +9183,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Bayern grenzt an 4 Bundesländer: Baden-Württemberg, Hessen, Thüringen, Sachsen.",
-    "ru": "Бавария находится на юго-востоке у границы и граничит с четырьмя землями. Соседи: Баден-Вюртемберг, Гессен, Тюрингия, Саксония."
+    "de": "Bayern liegt im Südosten. Es grenzt an Österreich und Tschechien. In Deutschland grenzt es an vier Bundesländer: Baden-Württemberg, Hessen, Thüringen und Sachsen.",
+    "ru": "Бавария находится на юго-востоке Германии. Граничит с Австрией и Чехией. Внутри Германии граничит с четырьмя землями: Баден-Вюртемберг, Гессен, Тюрингия и Саксония."
    }
   },
   {
@@ -9454,8 +9456,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Berlin grenzt an 1 Bundesland: Brandenburg.",
-    "ru": "Берлин находится на востоке, внутри Бранденбурга и граничит с одной землёй. Соседи: Бранденбург."
+    "de": "Berlin liegt im Osten. Es ist eine Stadt und ein Bundesland. Es liegt mitten in Brandenburg. In Deutschland grenzt es nur an Brandenburg.",
+    "ru": "Берлин находится на востоке Германии. Это город и одновременно земля. Он лежит внутри Бранденбурга. Внутри Германии граничит только с одной землёй: Бранденбург."
    }
   },
   {
@@ -9727,8 +9729,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Brandenburg grenzt an 5 Bundesländer: Mecklenburg-Vorpommern, Niedersachsen, Sachsen-Anhalt, Sachsen, Berlin.",
-    "ru": "Бранденбург находится на востоке у границы с Польшей и граничит с пятью землями. Соседи: Мекленбург — Передняя Померания, Нижняя Саксония, Саксония-Анхальт, Саксония, Берлин."
+    "de": "Brandenburg liegt im Osten. Es grenzt an Polen. Berlin liegt mitten in Brandenburg. In Deutschland grenzt es an fünf Bundesländer: Mecklenburg-Vorpommern, Niedersachsen, Sachsen-Anhalt, Sachsen und Berlin.",
+    "ru": "Бранденбург находится на востоке Германии. Граничит с Польшей. Берлин лежит внутри Бранденбурга. Внутри Германии граничит с пятью землями: Мекленбург — Передняя Померания, Нижняя Саксония, Саксония-Анхальт, Саксония и Берлин."
    }
   },
   {
@@ -10000,8 +10002,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Bremen grenzt an 1 Bundesland: Niedersachsen.",
-    "ru": "Бремен находится на северо-западе, внутри Нижней Саксонии и граничит с одной землёй. Соседи: Нижняя Саксония."
+    "de": "Bremen liegt im Nordwesten. Es besteht aus zwei Städten: Bremen und Bremerhaven an der Nordsee. Beide liegen in Niedersachsen. In Deutschland grenzt es nur an Niedersachsen.",
+    "ru": "Бремен находится на северо-западе Германии. Это два города: Бремен и Бремерхафен на Северном море. Оба окружены Нижней Саксонией. Внутри Германии граничит только с одной землёй: Нижняя Саксония."
    }
   },
   {
@@ -10273,8 +10275,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Hamburg grenzt an 2 Bundesländer: Schleswig-Holstein, Niedersachsen.",
-    "ru": "Гамбург находится на севере, не у границы и граничит с двумя землями. Соседи: Шлезвиг-Гольштейн, Нижняя Саксония."
+    "de": "Hamburg liegt im Norden. Es ist eine Stadt und ein Bundesland an der Elbe. In Deutschland grenzt es an zwei Bundesländer: Schleswig-Holstein und Niedersachsen.",
+    "ru": "Гамбург находится на севере Германии. Это город и одновременно земля на реке Эльбе. Внутри Германии граничит с двумя землями: Шлезвиг-Гольштейн и Нижняя Саксония."
    }
   },
   {
@@ -10546,8 +10548,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Hessen grenzt an 6 Bundesländer: Nordrhein-Westfalen, Niedersachsen, Thüringen, Bayern, Baden-Württemberg, Rheinland-Pfalz.",
-    "ru": "Гессен находится в середине на западе, не у границы и граничит с шестью землями. Соседи: Северный Рейн — Вестфалия, Нижняя Саксония, Тюрингия, Бавария, Баден-Вюртемберг, Рейнланд-Пфальц."
+    "de": "Hessen liegt in der Mitte, etwas im Westen. Es hat keine Grenze zu einem anderen Staat. In Deutschland grenzt es an sechs Bundesländer: Nordrhein-Westfalen, Niedersachsen, Thüringen, Bayern, Baden-Württemberg und Rheinland-Pfalz.",
+    "ru": "Гессен находится в центре Германии, ближе к западу. Границы с другими странами у неё нет. Внутри Германии граничит с шестью землями: Северный Рейн — Вестфалия, Нижняя Саксония, Тюрингия, Бавария, Баден-Вюртемберг и Рейнланд-Пфальц."
    }
   },
   {
@@ -10819,8 +10821,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Mecklenburg-Vorpommern grenzt an 3 Bundesländer: Schleswig-Holstein, Niedersachsen, Brandenburg.",
-    "ru": "Мекленбург — Передняя Померания находится на северо-востоке у границы и граничит с тремя землями. Соседи: Шлезвиг-Гольштейн, Нижняя Саксония, Бранденбург."
+    "de": "Mecklenburg-Vorpommern liegt im Nordosten an der Ostsee. Im Osten grenzt es an Polen. In Deutschland grenzt es an drei Bundesländer: Schleswig-Holstein, Niedersachsen und Brandenburg.",
+    "ru": "Мекленбург — Передняя Померания находится на северо-востоке Германии, у Балтийского моря. На востоке граничит с Польшей. Внутри Германии граничит с тремя землями: Шлезвиг-Гольштейн, Нижняя Саксония и Бранденбург."
    }
   },
   {
@@ -11092,8 +11094,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Niedersachsen grenzt an 9 Bundesländer: Schleswig-Holstein, Hamburg, Mecklenburg-Vorpommern, Brandenburg, Sachsen-Anhalt, Thüringen, Hessen, Nordrhein-Westfalen, Bremen.",
-    "ru": "Нижняя Саксония находится на северо-западе у границы и граничит с девятью землями. Соседи: Шлезвиг-Гольштейн, Гамбург, Мекленбург — Передняя Померания, Бранденбург, Саксония-Анхальт, Тюрингия, Гессен, Северный Рейн — Вестфалия, Бремен."
+    "de": "Niedersachsen liegt im Nordwesten an der Nordsee. Es grenzt an die Niederlande. Bremen liegt mitten in Niedersachsen. In Deutschland grenzt es an neun Bundesländer: Schleswig-Holstein, Hamburg, Bremen, Mecklenburg-Vorpommern, Brandenburg, Sachsen-Anhalt, Thüringen, Hessen und Nordrhein-Westfalen.",
+    "ru": "Нижняя Саксония находится на северо-западе Германии, у Северного моря. Граничит с Нидерландами. Бремен лежит внутри Нижней Саксонии. Внутри Германии граничит с девятью землями: Шлезвиг-Гольштейн, Гамбург, Бремен, Мекленбург — Передняя Померания, Бранденбург, Саксония-Анхальт, Тюрингия, Гессен и Северный Рейн — Вестфалия."
    }
   },
   {
@@ -11365,8 +11367,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Nordrhein-Westfalen grenzt an 3 Bundesländer: Niedersachsen, Hessen, Rheinland-Pfalz.",
-    "ru": "Северный Рейн — Вестфалия находится на западе у границы и граничит с тремя землями. Соседи: Нижняя Саксония, Гессен, Рейнланд-Пфальц."
+    "de": "Nordrhein-Westfalen liegt im Westen. Es grenzt an die Niederlande und Belgien. In Deutschland grenzt es an drei Bundesländer: Niedersachsen, Hessen und Rheinland-Pfalz.",
+    "ru": "Северный Рейн — Вестфалия находится на западе Германии. Граничит с Нидерландами и Бельгией. Внутри Германии граничит с тремя землями: Нижняя Саксония, Гессен и Рейнланд-Пфальц."
    }
   },
   {
@@ -11638,8 +11640,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Rheinland-Pfalz grenzt an 4 Bundesländer: Nordrhein-Westfalen, Hessen, Baden-Württemberg, Saarland.",
-    "ru": "Рейнланд-Пфальц находится на юго-западе у границы и граничит с четырьмя землями. Соседи: Северный Рейн — Вестфалия, Гессен, Баден-Вюртемберг, Саар."
+    "de": "Rheinland-Pfalz liegt im Westen. Es grenzt an Belgien, Luxemburg und Frankreich. In Deutschland grenzt es an vier Bundesländer: Nordrhein-Westfalen, Hessen, Baden-Württemberg und Saarland.",
+    "ru": "Рейнланд-Пфальц находится на западе Германии. Граничит с Бельгией, Люксембургом и Францией. Внутри Германии граничит с четырьмя землями: Северный Рейн — Вестфалия, Гессен, Баден-Вюртемберг и Саар."
    }
   },
   {
@@ -11911,8 +11913,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Saarland grenzt an 1 Bundesland: Rheinland-Pfalz.",
-    "ru": "Саар находится на юго-западе у границы и граничит с одной землёй. Соседи: Рейнланд-Пфальц."
+    "de": "Saarland liegt im Südwesten. Es ist das kleinste Flächenland. Es grenzt an Frankreich und Luxemburg. In Deutschland grenzt es nur an Rheinland-Pfalz.",
+    "ru": "Саар находится на юго-западе Германии. Это самая маленькая земля, не считая городов-земель. Граничит с Францией и Люксембургом. Внутри Германии граничит только с одной землёй: Рейнланд-Пфальц."
    }
   },
   {
@@ -12184,8 +12186,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Sachsen grenzt an 4 Bundesländer: Bayern, Thüringen, Sachsen-Anhalt, Brandenburg.",
-    "ru": "Саксония находится на востоке у границы и граничит с четырьмя землями. Соседи: Бавария, Тюрингия, Саксония-Анхальт, Бранденбург."
+    "de": "Sachsen liegt im Osten. Es grenzt an Polen und Tschechien. In Deutschland grenzt es an vier Bundesländer: Bayern, Thüringen, Sachsen-Anhalt und Brandenburg.",
+    "ru": "Саксония находится на востоке Германии. Граничит с Польшей и Чехией. Внутри Германии граничит с четырьмя землями: Бавария, Тюрингия, Саксония-Анхальт и Бранденбург."
    }
   },
   {
@@ -12457,8 +12459,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Sachsen-Anhalt grenzt an 4 Bundesländer: Niedersachsen, Brandenburg, Sachsen, Thüringen.",
-    "ru": "Саксония-Анхальт находится в середине на северо-востоке, не у границы и граничит с четырьмя землями. Соседи: Нижняя Саксония, Бранденбург, Саксония, Тюрингия."
+    "de": "Sachsen-Anhalt liegt in der Mitte, etwas im Osten. Es hat keine Grenze zu einem anderen Staat. In Deutschland grenzt es an vier Bundesländer: Niedersachsen, Brandenburg, Sachsen und Thüringen.",
+    "ru": "Саксония-Анхальт находится в центре Германии, ближе к востоку. Границы с другими странами у неё нет. Внутри Германии граничит с четырьмя землями: Нижняя Саксония, Бранденбург, Саксония и Тюрингия."
    }
   },
   {
@@ -12739,8 +12741,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Schleswig-Holstein grenzt an 3 Bundesländer: Niedersachsen, Hamburg, Mecklenburg-Vorpommern.",
-    "ru": "Шлезвиг-Гольштейн находится на севере у границы с Данией и граничит с тремя землями. Соседи: Нижняя Саксония, Гамбург, Мекленбург — Передняя Померания."
+    "de": "Schleswig-Holstein liegt ganz im Norden zwischen Nordsee und Ostsee. Im Norden grenzt es an Dänemark. In Deutschland grenzt es an drei Bundesländer: Niedersachsen, Hamburg und Mecklenburg-Vorpommern.",
+    "ru": "Шлезвиг-Гольштейн находится на самом севере Германии, между Северным и Балтийским морями. На севере граничит с Данией. Внутри Германии граничит с тремя землями: Нижняя Саксония, Гамбург и Мекленбург — Передняя Померания."
    }
   },
   {
@@ -13012,8 +13014,8 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Thüringen grenzt an 5 Bundesländer: Bayern, Hessen, Niedersachsen, Sachsen-Anhalt, Sachsen.",
-    "ru": "Тюрингия находится в середине, не у границы и граничит с пятью землями. Соседи: Бавария, Гессен, Нижняя Саксония, Саксония-Анхальт, Саксония."
+    "de": "Thüringen liegt in der Mitte. Es hat keine Grenze zu einem anderen Staat. In Deutschland grenzt es an fünf Bundesländer: Hessen, Niedersachsen, Sachsen-Anhalt, Sachsen und Bayern.",
+    "ru": "Тюрингия находится в центре Германии. Границы с другими странами у неё нет. Внутри Германии граничит с пятью землями: Гессен, Нижняя Саксония, Саксония-Анхальт, Саксония и Бавария."
    }
   },
   {
