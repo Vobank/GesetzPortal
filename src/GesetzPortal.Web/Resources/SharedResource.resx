@@ -245,7 +245,7 @@
   <data name="LearnNotOfficial" xml:space="preserve"><value>Nicht amtlich – kein Angebot des Bundesamts für Migration und Flüchtlinge (BAMF).</value></data>
   <data name="LearnRules" xml:space="preserve"><value>Im Test bekommen Sie 33 Fragen, davon 3 zu Ihrem Bundesland. Sie haben 60 Minuten Zeit. Bestanden ist der Test mit mindestens 17 richtigen Antworten.</value></data>
   <data name="LearnRulesSource" xml:space="preserve"><value>Rechtsgrundlage:</value></data>
-  <data name="LearnSource" xml:space="preserve"><value>Fragen: Anlage 1 der Einbürgerungstestverordnung. Wo der aktuelle Fragenkatalog des BAMF abweicht, zeigen wir dessen Fassung (Stand {0}).</value></data>
+  <data name="LearnSource" xml:space="preserve"><value>Fragen: Anlage 1 der Einbürgerungstestverordnung. Wo sich Tatsachen geändert haben (Fragen 72 und 73), richten sich die Antworten nach dem aktuellen Fragenkatalog des BAMF (Stand {0}).</value></data>
   <data name="LearnGerman" xml:space="preserve"><value>Die Fragen sind auf Deutsch – wie im Test.</value></data>
   <data name="LearnExplanationsStatus" xml:space="preserve"><value>Erläuterungen gibt es bisher zu {0} von {1} Fragen; weitere folgen.</value></data>
   <data name="LearnTopics" xml:space="preserve"><value>Nach Themen lernen</value></data>
@@ -259,8 +259,8 @@
   <data name="LearnExamLead" xml:space="preserve"><value>33 zufällig ausgewählte Fragen, 60 Minuten – wie im echten Test.</value></data>
   <data name="LearnExamStart" xml:space="preserve"><value>Prüfung beginnen</value></data>
   <data name="LearnQuestionOf" xml:space="preserve"><value>Frage {0} von {1}</value></data>
-  <data name="LearnBamfVersion" xml:space="preserve"><value>Fassung des BAMF-Fragenkatalogs, Stand {0}</value></data>
-  <data name="LearnImageNote" xml:space="preserve"><value>Bilder zeigen wir noch nicht. Hier steht die Bildbeschreibung aus dem Fragenkatalog des BAMF.</value></data>
+  <data name="LearnBamfVersion" xml:space="preserve"><value>Nach dem aktuellen Fragenkatalog des BAMF, Stand {0}</value></data>
+  <data name="LearnImageNote" xml:space="preserve"><value>Bilder zeigen wir noch nicht. Hier steht kurz, was auf dem Bild zu sehen ist.</value></data>
   <data name="LearnImage" xml:space="preserve"><value>Bildbeschreibung</value></data>
   <data name="LearnChoose" xml:space="preserve"><value>Wählen Sie eine Antwort.</value></data>
   <data name="LearnCorrect" xml:space="preserve"><value>Richtig.</value></data>

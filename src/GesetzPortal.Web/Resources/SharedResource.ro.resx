@@ -247,7 +247,7 @@
   <data name="LearnNotOfficial" xml:space="preserve"><value>Neoficial – nu este un serviciu al Oficiului Federal pentru Migrație și Refugiați (BAMF).</value><comment>не проверено</comment></data>
   <data name="LearnRules" xml:space="preserve"><value>La test primiți 33 de întrebări, dintre care 3 despre landul dvs. Aveți 60 de minute. Testul este promovat cu cel puțin 17 răspunsuri corecte.</value><comment>не проверено</comment></data>
   <data name="LearnRulesSource" xml:space="preserve"><value>Temei legal:</value><comment>не проверено</comment></data>
-  <data name="LearnSource" xml:space="preserve"><value>Întrebări: anexa 1 la Regulamentul privind testul (EinbTestV). Unde catalogul actual BAMF diferă, afișăm versiunea acestuia (Stand {0}).</value><comment>не проверено</comment></data>
+  <data name="LearnSource" xml:space="preserve"><value>Întrebări: anexa 1 la regulamentul testului (EinbTestV). Acolo unde faptele s-au schimbat (întrebările 72 și 73), răspunsurile urmează catalogul actual BAMF (Stand {0}).</value><comment>не проверено</comment></data>
   <data name="LearnGerman" xml:space="preserve"><value>Întrebările sunt în germană – ca la test.</value><comment>не проверено</comment></data>
   <data name="LearnExplanationsStatus" xml:space="preserve"><value>Deocamdată există explicații pentru {0} din {1} întrebări; urmează și altele.</value><comment>не проверено</comment></data>
   <data name="LearnTopics" xml:space="preserve"><value>Învățați pe teme</value><comment>не проверено</comment></data>
@@ -261,8 +261,8 @@
   <data name="LearnExamLead" xml:space="preserve"><value>33 de întrebări alese aleatoriu, 60 de minute – ca la testul real.</value><comment>не проверено</comment></data>
   <data name="LearnExamStart" xml:space="preserve"><value>Începeți examenul</value><comment>не проверено</comment></data>
   <data name="LearnQuestionOf" xml:space="preserve"><value>Întrebarea {0} din {1}</value><comment>не проверено</comment></data>
-  <data name="LearnBamfVersion" xml:space="preserve"><value>Versiunea catalogului BAMF, Stand {0}</value><comment>не проверено</comment></data>
-  <data name="LearnImageNote" xml:space="preserve"><value>Încă nu afișăm imaginile. Aici este descrierea imaginii din catalogul BAMF.</value><comment>не проверено</comment></data>
+  <data name="LearnBamfVersion" xml:space="preserve"><value>Conform catalogului actual BAMF, Stand {0}</value><comment>не проверено</comment></data>
+  <data name="LearnImageNote" xml:space="preserve"><value>Încă nu afișăm imaginile. Aici este o scurtă descriere a ceea ce se vede în imagine.</value><comment>не проверено</comment></data>
   <data name="LearnImage" xml:space="preserve"><value>Descrierea imaginii</value><comment>не проверено</comment></data>
   <data name="LearnChoose" xml:space="preserve"><value>Alegeți un răspuns.</value><comment>не проверено</comment></data>
   <data name="LearnCorrect" xml:space="preserve"><value>Corect.</value><comment>не проверено</comment></data>

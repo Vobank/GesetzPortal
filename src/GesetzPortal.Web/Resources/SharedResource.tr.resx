@@ -247,7 +247,7 @@
   <data name="LearnNotOfficial" xml:space="preserve"><value>Resmî değildir – Federal Göç ve Mülteciler Dairesi (BAMF) hizmeti değildir.</value><comment>не проверено</comment></data>
   <data name="LearnRules" xml:space="preserve"><value>Testte 33 soru vardır, bunların 3’ü eyaletinizle ilgilidir. Süre 60 dakikadır. En az 17 doğru cevapla test geçilir.</value><comment>не проверено</comment></data>
   <data name="LearnRulesSource" xml:space="preserve"><value>Hukuki dayanak:</value><comment>не проверено</comment></data>
-  <data name="LearnSource" xml:space="preserve"><value>Sorular: Vatandaşlık Testi Yönetmeliği Ek 1. Güncel BAMF kataloğu farklı olduğunda onun metnini gösteriyoruz (Stand {0}).</value><comment>не проверено</comment></data>
+  <data name="LearnSource" xml:space="preserve"><value>Sorular: Vatandaşlık Testi Yönetmeliği Ek 1. Olguların değiştiği yerlerde (72. ve 73. sorular) cevaplar güncel BAMF kataloğuna göredir (Stand {0}).</value><comment>не проверено</comment></data>
   <data name="LearnGerman" xml:space="preserve"><value>Sorular Almancadır – sınavdaki gibi.</value><comment>не проверено</comment></data>
   <data name="LearnExplanationsStatus" xml:space="preserve"><value>Şimdilik {1} sorunun {0} tanesi için açıklama var; diğerleri gelecek.</value><comment>не проверено</comment></data>
   <data name="LearnTopics" xml:space="preserve"><value>Konulara göre çalışın</value><comment>не проверено</comment></data>
@@ -261,8 +261,8 @@
   <data name="LearnExamLead" xml:space="preserve"><value>Rastgele seçilmiş 33 soru, 60 dakika – gerçek sınavdaki gibi.</value><comment>не проверено</comment></data>
   <data name="LearnExamStart" xml:space="preserve"><value>Sınavı başlat</value><comment>не проверено</comment></data>
   <data name="LearnQuestionOf" xml:space="preserve"><value>Soru {0} / {1}</value><comment>не проверено</comment></data>
-  <data name="LearnBamfVersion" xml:space="preserve"><value>BAMF soru kataloğu metni, Stand {0}</value><comment>не проверено</comment></data>
-  <data name="LearnImageNote" xml:space="preserve"><value>Resimleri henüz göstermiyoruz. Burada BAMF kataloğundaki resim açıklaması var.</value><comment>не проверено</comment></data>
+  <data name="LearnBamfVersion" xml:space="preserve"><value>Güncel BAMF kataloğuna göre, Stand {0}</value><comment>не проверено</comment></data>
+  <data name="LearnImageNote" xml:space="preserve"><value>Resimleri henüz göstermiyoruz. Burada resimde ne olduğu kısaca anlatılıyor.</value><comment>не проверено</comment></data>
   <data name="LearnImage" xml:space="preserve"><value>Resim açıklaması</value><comment>не проверено</comment></data>
   <data name="LearnChoose" xml:space="preserve"><value>Bir cevap seçin.</value><comment>не проверено</comment></data>
   <data name="LearnCorrect" xml:space="preserve"><value>Doğru.</value><comment>не проверено</comment></data>

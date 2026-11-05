@@ -247,7 +247,7 @@
   <data name="LearnNotOfficial" xml:space="preserve"><value>Neslužbeno – nije usluga Saveznog ureda za migracije i izbjeglice (BAMF).</value><comment>не проверено</comment></data>
   <data name="LearnRules" xml:space="preserve"><value>Na testu je 33 pitanja, od toga 3 o vašoj saveznoj zemlji. Imate 60 minuta. Test je položen s najmanje 17 točnih odgovora.</value><comment>не проверено</comment></data>
   <data name="LearnRulesSource" xml:space="preserve"><value>Pravna osnova:</value><comment>не проверено</comment></data>
-  <data name="LearnSource" xml:space="preserve"><value>Pitanja: prilog 1. uredbe o testu (EinbTestV). Gdje se aktualni katalog BAMF-a razlikuje, prikazujemo njegovu verziju (Stand {0}).</value><comment>не проверено</comment></data>
+  <data name="LearnSource" xml:space="preserve"><value>Pitanja: Prilog 1 uredbe o testu (EinbTestV). Gdje su se činjenice promijenile (pitanja 72 i 73), odgovori su prema aktualnom katalogu BAMF-a (Stand {0}).</value><comment>не проверено</comment></data>
   <data name="LearnGerman" xml:space="preserve"><value>Pitanja su na njemačkom – kao na testu.</value><comment>не проверено</comment></data>
   <data name="LearnExplanationsStatus" xml:space="preserve"><value>Objašnjenja zasad postoje za {0} od {1} pitanja; ostala slijede.</value><comment>не проверено</comment></data>
   <data name="LearnTopics" xml:space="preserve"><value>Učite po temama</value><comment>не проверено</comment></data>
@@ -261,8 +261,8 @@
   <data name="LearnExamLead" xml:space="preserve"><value>33 nasumično odabrana pitanja, 60 minuta – kao na pravom testu.</value><comment>не проверено</comment></data>
   <data name="LearnExamStart" xml:space="preserve"><value>Započni ispit</value><comment>не проверено</comment></data>
   <data name="LearnQuestionOf" xml:space="preserve"><value>Pitanje {0} od {1}</value><comment>не проверено</comment></data>
-  <data name="LearnBamfVersion" xml:space="preserve"><value>Verzija kataloga BAMF-a, Stand {0}</value><comment>не проверено</comment></data>
-  <data name="LearnImageNote" xml:space="preserve"><value>Slike još ne prikazujemo. Ovdje je opis slike iz kataloga BAMF-a.</value><comment>не проверено</comment></data>
+  <data name="LearnBamfVersion" xml:space="preserve"><value>Prema aktualnom katalogu BAMF-a, Stand {0}</value><comment>не проверено</comment></data>
+  <data name="LearnImageNote" xml:space="preserve"><value>Slike još ne prikazujemo. Ovdje je kratak opis onoga što je na slici.</value><comment>не проверено</comment></data>
   <data name="LearnImage" xml:space="preserve"><value>Opis slike</value><comment>не проверено</comment></data>
   <data name="LearnChoose" xml:space="preserve"><value>Odaberite odgovor.</value><comment>не проверено</comment></data>
   <data name="LearnCorrect" xml:space="preserve"><value>Točno.</value><comment>не проверено</comment></data>

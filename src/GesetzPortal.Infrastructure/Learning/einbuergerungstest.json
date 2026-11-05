@@ -1068,19 +1068,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Das Wappen zeigt auf goldgelbem Grund einen schwarzen Adler, den Kopf zur linken Seite gewendet, die Flügel offen, aber mit geschlossenem Gefieder. Schnabel, Zunge und Krallen sind in roter Farbe gehalten."
+     "description": "Schwarzer Adler mit ausgebreiteten Flügeln auf goldgelbem Grund; Schnabel, Zunge und Krallen rot."
     },
     {
      "label": "Bild 2",
-     "description": "Das Wappen besteht aus den sich kreuzenden griechischen Buchstaben P und X."
+     "description": "Zwei griechische Buchstaben übereinander: ein P, durch das ein X geht."
     },
     {
      "label": "Bild 3",
-     "description": "Das Wappen zeigt ein graues Kreuz mit einem weißen und einem blauen Rahmen."
+     "description": "Graues Kreuz, außen herum ein weißer und ein blauer Rand."
     },
     {
      "label": "Bild 4",
-     "description": "Das Wappen besteht aus einem goldenen Ährenkranz, in dem sich auf roten Hintergrund ein Hammer und ein Zirkel in goldener Farbe befinden. Der Ährenkranz ist im unteren Teil mit einem schwarz-rot-goldenen Band umschlungen."
+     "description": "Goldener Hammer und goldener Zirkel auf Rot, rundherum ein goldener Ährenkranz mit schwarz-rot-goldenem Band."
     }
    ],
    "imageCredit": null,
@@ -2021,7 +2021,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist ein großes, quaderförmiges Gebäude. Die Fassade kombiniert Elemente aus Renaissance, Barock und Klassizismus. Das Gebäude hat zahlreiche Fenster, links und rechts kleine Türme, auf denen eine schwarz-rot-goldene Flagge weht. In der Mitte befindet sich der säulenreiche Eingang, auf den Treppen zulaufen. Auf dem Dach befindet sich mittig das Wahrzeichen des Gebäudes: eine große Glaskuppel."
+     "description": "Foto: großes, altes Steingebäude mit Ecktürmen, Säulen am Eingang und einer Glaskuppel auf dem Dach; auf den Türmen wehen schwarz-rot-goldene Flaggen."
     }
    ],
    "imageCredit": "© Deutscher Bundestag/Achim Melde",
@@ -2452,7 +2452,7 @@
    "images": [
     {
      "label": null,
-     "description": "Ein Foto aus dem Jahr 1974 zeigt folgende Situation: Der damalige deutsche Bundespräsident Gustav Heinemann gibt Helmut Schmidt die Ernennungsurkunde zum deutschen Bundeskanzler."
+     "description": "Foto von 1974: Gustav Heinemann überreicht Helmut Schmidt eine Urkunde – die Ernennung zum Bundeskanzler."
     }
    ],
    "imageCredit": "© Bundesregierung/Engelbert Reineke",
@@ -4217,7 +4217,7 @@
    "images": [
     {
      "label": null,
-     "description": "1. Auf dem Stimmzettel dürfen zwei Stimmen abgegeben werden: eine Erststimme und eine Zweitstimme. Eine Stimme wurde als Erststimme angekreuzt, die zweite Stimme wurde als Zweitstimme angekreuzt.\n2. Auf dem Stimmzettel dürfen zwei Stimmen abgegeben werden: eine Erststimme und eine Zweitstimme. Es wurden zwei Stimmen als Zweitstimme angekreuzt.\n3. Auf dem Stimmzettel dürfen zwei Stimmen abgegeben werden: eine Erststimme und eine Zweitstimme. Es wurden zwei Stimmen als Erststimme angekreuzt.\n4. Auf dem Stimmzettel dürfen zwei Stimmen abgegeben werden: eine Erststimme und eine Zweitstimme. Es wurden drei Stimmen als Erststimme angekreuzt."
+     "description": "Vier ausgefüllte Stimmzettel für die Bundestagswahl (je eine Erststimme und eine Zweitstimme erlaubt):\n1. ein Kreuz bei der Erststimme, ein Kreuz bei der Zweitstimme\n2. zwei Kreuze bei der Zweitstimme\n3. zwei Kreuze bei der Erststimme\n4. drei Kreuze bei der Erststimme"
     }
    ],
    "imageCredit": "In Anlehnung an Bundeswahlordnung (BWO), Anlage 26",
@@ -5466,7 +5466,7 @@
    "images": [
     {
      "label": null,
-     "description": "1. Nordwestliche Besatzungszone: Schleswig-Holstein, Niedersachsen, Nordrhein-Westfalen, Hamburg, Westteil Berlins\n2. Nordöstliche Besatzungszone: Mecklenburg-Vorpommern, Brandenburg, Sachsen-Anhalt, Sachsen, Thüringen, Ostteil Berlins\n3. Südöstliche Besatzungszone: Bayern, Hessen, Nordteil Württembergs, Nordteil Badens, Bremen, Südwestteil Berlins\n4. Südwestliche Besatzungszone: Rheinland-Pfalz, Saarland, Südteil Württembergs, Südteil Badens, Nordwestteil Berlins"
+     "description": "Karte: Deutschland in vier Zonen geteilt, Berlin ebenfalls in vier Teile.\n1. Nordwesten: Schleswig-Holstein, Hamburg, Niedersachsen, Nordrhein-Westfalen\n2. Nordosten und Osten: Mecklenburg-Vorpommern, Brandenburg, Sachsen-Anhalt, Sachsen, Thüringen\n3. Süden und Mitte: Bayern, Hessen, Norden von Baden und Württemberg, dazu Bremen\n4. Südwesten: Rheinland-Pfalz, Saarland, Süden von Baden und Württemberg"
     }
    ],
    "imageCredit": null,
@@ -5595,7 +5595,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist ein Foto, auf welchem der damalige Bundeskanzler Willy Brandt 1970 auf einem Platz niederkniet. Er blickt betroffen. Seine Hände sind vor dem Körper gefaltet. Im Hintergrund sind viele Menschen zu sehen."
+     "description": "Foto von 1970: Bundeskanzler Willy Brandt kniet mit gefalteten Händen und ernstem Gesicht auf einem Platz; hinten viele Menschen."
     }
    ],
    "imageCredit": "© Bundesregierung/Engelbert Reineke",
@@ -5738,7 +5738,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist eine schwarz-rot-goldene Flagge. In der Mitte ist ein goldener Ährenkranz, in dem sich auf roten Hintergrund ein Hammer und ein Zirkel in goldener Farbe befinden. Der Ährenkranz ist im unteren Teil mit einem schwarz-rot-goldenen Band umschlungen."
+     "description": "Flagge mit waagerechten Streifen Schwarz, Rot, Gold; in der Mitte ein goldener Hammer und Zirkel in einem Ährenkranz."
     }
    ],
    "imageCredit": null,
@@ -6269,19 +6269,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Das Wappen zeigt auf goldgelbem Grund einen schwarzen Adler, den Kopf zur linken Seite gewendet, die Flügel offen, aber mit geschlossenem Gefieder. Schnabel, Zunge und Krallen sind in roter Farbe gehalten."
+     "description": "Schwarzer Adler mit ausgebreiteten Flügeln auf goldgelbem Grund; Schnabel, Zunge und Krallen rot."
     },
     {
      "label": "Bild 2",
-     "description": "Das Wappen besteht aus den sich kreuzenden griechischen Buchstaben P und X."
+     "description": "Zwei griechische Buchstaben übereinander: ein P, durch das ein X geht."
     },
     {
      "label": "Bild 3",
-     "description": "Das Wappen zeigt ein graues Kreuz mit einem weißen und einem blauen Rahmen."
+     "description": "Graues Kreuz, außen herum ein weißer und ein blauer Rand."
     },
     {
      "label": "Bild 4",
-     "description": "Das Wappen besteht aus einem goldenen Ährenkranz, in dem sich auf roten Hintergrund ein Hammer und ein Zirkel in goldener Farbe befinden. Der Ährenkranz ist im unteren Teil mit einem schwarz-rot-goldenen Band umschlungen."
+     "description": "Goldener Hammer und goldener Zirkel auf Rot, rundherum ein goldener Ährenkranz mit schwarz-rot-goldenem Band."
     }
    ],
    "imageCredit": null,
@@ -6451,7 +6451,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist ein Foto des Plenarsaals des Deutschen Bundestages. Im Halbkreis sind blaue Sitze angeordnet. Auf einer höheren Ebene sind ebenfalls im Halbkreis schwarze Bankreihen angeordnet. Vor den blauen Sitzen ist im Zentrum des Halb-kreises das Rednerpult zu sehen, zudem weitere blaue Sitze. An der Frontseite des Halbkreises wird der Raum verziert durch eine Glasfassade, vier hohe Säulen, das Wappen eines Adlers in großer Ausführung sowie zwei Flaggen: links eine schwarz-rot-goldene Flagge, rechts eine blaue Flagge mit Sternen. An der linken und rechten Seite des Raumes sind große Fenster. Im Plenarsaal befinden sich viele Menschen: Abgeordnete, Besucher, Fotografen."
+     "description": "Foto: Plenarsaal des Bundestages mit blauen Sitzen im Halbkreis und Rednerpult; an der Stirnwand ein großer Adler, links die deutsche, rechts die europäische Flagge."
     }
    ],
    "imageCredit": "© Deutscher Bundestag/Janine Schmitz",
@@ -6695,19 +6695,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Die Flagge besteht aus sieben roten und sechs weißen Streifen. In der oberen linken Ecke befindet sich ein blaues Rechteck mit 50 weißen Sternen."
+     "description": "13 rote und weiße Streifen; oben links ein blaues Feld mit 50 weißen Sternen."
     },
     {
      "label": "Bild 2",
-     "description": "Die Flagge hat einen dunkelblauen Hintergrund, auf dem in der Mitte ein Kreis aus zwölf goldenen Sternen abgebildet ist."
+     "description": "Zwölf goldene Sterne im Kreis auf dunkelblauem Grund."
     },
     {
      "label": "Bild 3",
-     "description": "Die Flagge hat einen himmelblauen Hintergrund. In der Mitte ist eine weiße Weltkarte mit dem Nordpol als Mittelpunkt abgebildet, welche von einem weißen Kranz aus Zweigen eines Olivenbaums umrahmt wird."
+     "description": "Weiße Weltkarte (Blick von oben auf den Nordpol) zwischen zwei Olivenzweigen auf hellblauem Grund."
     },
     {
      "label": "Bild 4",
-     "description": "Die Flagge hat einen blauen Hintergrund. In der Mitte ist ein gelbes Symbol abgebildet. Es besteht aus einem großen Buchstaben C, der von mehreren Punkten, kleinen Quadraten und unterschiedlich langen Strichen umgeben ist. In diesem großen Buchstaben C befindet sich ein weiterer kleiner Buchstaben C."
+     "description": "Gelbes Zeichen auf Blau: ein großes C mit einem kleinen C darin, rundherum Punkte, kleine Quadrate und Striche."
     }
    ],
    "imageCredit": null,
@@ -6932,7 +6932,7 @@
    "images": [
     {
      "label": null,
-     "description": "Das Foto zeigt den damaligen französischen Staatspräsidenten François Mitterrand und den damaligen deutschen Bundeskanzler Helmut Kohl. Beide halten sich an der Hand, blicken betroffen. Vor ihnen stehen zwei Trauerkränze sowie ein Sarg, der mit einer schwarz-rot-goldenen Flagge und einer blau-weiß-roten Flagge bedeckt ist. Im Hintergrund sind viele Menschen versammelt, die ebenso andächtig blicken."
+     "description": "Foto: François Mitterrand und Helmut Kohl stehen Hand in Hand vor zwei Kränzen und einem Sarg mit deutscher und französischer Flagge; dahinter viele Menschen."
     }
    ],
    "imageCredit": "© Bundesregierung/Richard Schulze-Vorberg",
@@ -8736,19 +8736,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Das Wappen zeigt drei nach links schreitende schwarze Löwen mit roten Zungen. Der Hintergrund des Wappens ist gold. Oben auf dem Wappen ruht eine goldene Krone."
+     "description": "Drei schwarze Löwen übereinander auf Gold, oben eine goldene Krone."
     },
     {
      "label": "Bild 2",
-     "description": "Das Wappen besteht aus einem nach links gewandten aufrechtstehenden Löwen, der achtfach rot und silbern gestreift ist. Er hat goldene Krallen und eine goldene Krone. Der Löwe wird von acht weißen Sternen umgeben. Der Hintergrund ist blau."
+     "description": "Rot-weiß gestreifter Löwe mit goldener Krone auf Blau, rundherum acht weiße Sterne."
     },
     {
      "label": "Bild 3",
-     "description": "Das Wappen ist zweigeteilt. Das obere Feld ist jeweils fünf-fach schwarz und gelb gestreift. Darüber liegt von rechts unten nach links oben ein grüner Rautenkranz. In der oberen rechten Ecke befindet sich ein weißes Feld mit einem schwarzen zur linken Seite blickenden Adler. Die Fänge und der Schnabel sind gelb, die Zunge rot. Das untere Feld ist weiß und zeigt einen nach links schreitenden schwarzen Bären auf einer schwarzgefugten, roten Zinnenmauer mit offenem Tor."
+     "description": "Oben schwarz-gelbe Streifen mit grünem Rautenkranz und ein kleines Feld mit schwarzem Adler; unten ein schwarzer Bär auf einer roten Mauer mit Tor."
     },
     {
      "label": "Bild 4",
-     "description": "Das Wappen zeigt in Weiß eine Burg mit drei Türmen auf rotem Hintergrund. Das Tor ist geschlossen. Der mittlere Turm hat eine Kuppel und ist höher als die beiden äußeren Türme. Oben auf dem mittleren Turm ist ein Kreuz. Über den beiden äußeren Türmen schwebt jeweils ein weißer Stern."
+     "description": "Weiße Burg mit drei Türmen auf Rot; auf dem höheren Mittelturm ein Kreuz, über den beiden anderen Türmen je ein Stern."
     }
    ],
    "imageCredit": null,
@@ -8914,7 +8914,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt im Südwesten Deutschlands an der westlichen Staatsgrenze. Es grenzt an vier Bundesländer.\n\n2. Das Bundesland liegt im Süden Deutschlands an der südwestlichen Staatsgrenze. Es grenzt an drei Bundesländer.\n\n3. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland im westlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an sechs Bundesländer.\n\n4. Das Bundesland liegt im Süden Deutschlands an der südöstlichen Staatsgrenze. Es grenzt an vier Bundesländer."
+     "description": "Deutschlandkarte, vier Bundesländer markiert:\n1. Im Südwesten; grenzt an Frankreich, Luxemburg, Belgien und vier Bundesländer.\n2. Im Süden, ganz im Westen; grenzt an Frankreich, die Schweiz und drei Bundesländer.\n3. In der Mitte der Westhälfte, keine Auslandsgrenze; grenzt an sechs Bundesländer.\n4. Groß, im Südosten; grenzt an Österreich, Tschechien und vier Bundesländer."
     }
    ],
    "imageCredit": null,
@@ -9009,19 +9009,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Das Wappen zeigt drei nach links schreitende schwarze Löwen mit roten Zungen. Der Hintergrund des Wappens ist gold. Oben auf dem Wappen ruht eine goldene Krone."
+     "description": "Drei schwarze Löwen übereinander auf Gold, oben eine goldene Krone."
     },
     {
      "label": "Bild 2",
-     "description": "Das Wappen besteht aus schrägen Rauten in den Farben Weiß und Blau. Auf dem Wappen ruht eine goldene Krone."
+     "description": "Weiß-blaue Rauten, schräg angeordnet, oben eine goldene Krone."
     },
     {
      "label": "Bild 3",
-     "description": "Das Wappen ist zweigeteilt. Das obere Feld ist jeweils fünffach schwarz und gelb gestreift. Darüber liegt von rechts unten nach links oben ein grüner Rautenkranz. In der oberen rechten Ecke befindet sich ein weißes Feld mit einem schwarzen zur linken Seite blickenden Adler. Die Fänge und der Schnabel sind gelb, die Zunge rot. Das untere Feld ist weiß und zeigt einen nach links schreitenden schwarzen Bären auf einer schwarzgefugten, roten Zinnenmauer mit offenem Tor."
+     "description": "Oben schwarz-gelbe Streifen mit grünem Rautenkranz und ein kleines Feld mit schwarzem Adler; unten ein schwarzer Bär auf einer roten Mauer mit Tor."
     },
     {
      "label": "Bild 4",
-     "description": "Das Wappen ist zweigeteilt. In der linken Hälfte befindet sich vor gelbem Hintergrund ein gold gekrönter schwarzer Stierkopf mit aufgerissenem Maul, weißen Zähnen, roter Zunge und weißen Hörnern. In der rechten Hälfte befindet sich vor weißem Hintergrund ein roter Greif mit gelbem Schnabel und Krallen."
+     "description": "Zwei Hälften: ein schwarzer Stierkopf mit Krone auf Gelb und ein roter Greif auf Weiß."
     }
    ],
    "imageCredit": null,
@@ -9187,7 +9187,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland im westlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an sechs Bundesländer.\n\n2. Das Bundesland liegt im Süden Deutschlands an der südwestlichen Staatsgrenze. Es grenzt an drei Bundesländer.\n\n3. Das Bundesland liegt in der Mitte Deutschlands an keiner Staatsgrenze. Es grenzt an fünf Bundesländer.\n\n4. Das Bundesland liegt im Süden Deutschlands an der südöstlichen Staatsgrenze. Es grenzt an vier Bundesländer."
+     "description": "Deutschlandkarte, vier Bundesländer markiert:\n1. In der Mitte der Westhälfte, keine Auslandsgrenze; grenzt an sechs Bundesländer.\n2. Im Süden, ganz im Westen; grenzt an Frankreich, die Schweiz und drei Bundesländer.\n3. Genau in der Mitte, keine Auslandsgrenze; grenzt an fünf Bundesländer.\n4. Groß, im Südosten; grenzt an Österreich, Tschechien und vier Bundesländer."
     }
    ],
    "imageCredit": null,
@@ -9282,19 +9282,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Das Wappen zeigt in Weiß eine Burg mit drei Türmen auf rotem Hintergrund. Das Tor ist geschlossen. Der mittlere Turm hat eine Kuppel und ist höher als die beiden äußeren Türme. Oben auf dem mittleren Turm ist ein Kreuz. Über den beiden äußeren Türmen schwebt jeweils ein weißer Stern."
+     "description": "Weiße Burg mit drei Türmen auf Rot; auf dem höheren Mittelturm ein Kreuz, über den beiden anderen Türmen je ein Stern."
     },
     {
      "label": "Bild 2",
-     "description": "Das Wappen zeigt einen weißen Schlüssel gotischer Form auf rotem Hintergrund. Der Schlüsselkopf ist unten rechts, der Schlüsselbart zeigt nach oben links. Auf dem Wappen ruht eine goldene Krone, welche mit roten und grünen Edelsteinen geschmückt ist."
+     "description": "Weißer Schlüssel, schräg gestellt, auf Rot; oben eine goldene Krone mit Edelsteinen."
     },
     {
      "label": "Bild 3",
-     "description": "Das Wappen besteht aus einem nach links gewandten aufrechtstehenden Löwen, der jeweils fünffach rot und weiß gestreift ist. Er hat goldene Krallen. Der Hintergrund des Wappens ist blau. Auf dem Wappen ruht eine goldene Krone."
+     "description": "Aufrecht stehender Löwe mit rot-weißen Streifen auf Blau, oben eine goldene Krone; keine Sterne."
     },
     {
      "label": "Bild 4",
-     "description": "Das Wappen besteht aus einem nach links gewandten aufrechtstehenden schwarzen Bären mit roter Zunge und roten Krallen. Der Hintergrund des Wappens ist weiß. Auf dem Wappen ruht eine goldene Krone."
+     "description": "Schwarzer Bär, aufrecht stehend, auf Weiß; oben eine goldene Krone."
     }
    ],
    "imageCredit": null,
@@ -9460,7 +9460,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland ist klein und liegt im nordwestlichen Teil Deutschlands. Es grenzt an ein Bundesland.\n\n2. Das Bundesland ist klein und liegt im Südwesten Deutschlands an der Staatsgrenze. Es grenzt an ein Bundesland.\n\n3. Das Bundesland ist klein und liegt in Ost-West-Ausrichtung mittig in Deutschland im Norden, aber an keiner Staatsgrenze. Es grenzt an zwei Bundesländer.\n\n4. Das Bundesland ist klein und liegt in Deutschland im östlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an ein Bundesland."
+     "description": "Deutschlandkarte, vier Bundesländer markiert:\n1. Klein, im Nordwesten, keine Auslandsgrenze; grenzt nur an ein Bundesland.\n2. Klein, im Südwesten; grenzt an Frankreich, Luxemburg und nur ein Bundesland.\n3. Klein, im Norden an der Elbe, keine Auslandsgrenze; grenzt an zwei Bundesländer.\n4. Klein, im Osten, keine Auslandsgrenze; ganz von einem Bundesland umgeben."
     }
    ],
    "imageCredit": null,
@@ -9555,19 +9555,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Das Wappen besteht aus einem roten Adler von vorn mit ausgebreitenten Schwingen und zur linken Seite blickend. Schnabel und Fänge sind gold-gelb, die Zunge rot. Der Hintergrund des Wappens ist weiß."
+     "description": "Roter Adler mit ausgebreiteten Flügeln auf Weiß."
     },
     {
      "label": "Bild 2",
-     "description": "Das Wappen ist dreigeteilt. Das Feld links oben besteht aus einem roten Kreuz vor weißem Hintergrund. Das Feld rechts oben zeigt ein weißes Rad mit sechs Speichen vor rotem Hintergrund. Das Feld unten in der Mitte zeigt einen nach links gewandten aufrechtstehenden goldenen Löwen vor schwarzem Hintergrund, Zunge und Krallen des Löwen sind rot, auf dem Kopf trägt er eine rote Krone. Auf dem Wappen ruht eine goldene Krone."
+     "description": "Drei Felder: rotes Kreuz auf Weiß, weißes Rad mit sechs Speichen auf Rot, unten ein goldener Löwe auf Schwarz; oben eine goldene Krone."
     },
     {
      "label": "Bild 3",
-     "description": "Das Wappen ist viergeteilt. Das Feld links oben zeigt einen aufrechtstehenden weißen Löwen mit roter Zunge und goldener Krone. Der Löwe ist von weißen Kreuzen umgeben. Der Hintergrund ist blau. Das Feld rechts oben besteht aus einem roten Kreuz vor weißem Hintergrund. Das Feld links unten zeigt einen roten Schrägbalken, der von rechts unten nach links oben zeigt. Auf ihm sind drei weiße Adler abgebildet. Der Hintergrund ist golden. Das Feld rechts unten zeigt einen aufrechtstehenden goldenen Löwen mit roter Krone, roter Zunge und roten Krallen. Der Hintergrund ist schwarz."
+     "description": "Vier Felder: weißer Löwe zwischen kleinen Kreuzen auf Blau, rotes Kreuz auf Weiß, roter Schrägbalken mit drei kleinen weißen Adlern auf Gold, goldener Löwe auf Schwarz."
     },
     {
      "label": "Bild 4",
-     "description": "Das Wappen zeigt drei nach links schreitende schwarze Löwen mit roten Zungen. Der Hintergrund des Wappens ist gold. Oben auf dem Wappen ruht eine goldene Krone."
+     "description": "Drei schwarze Löwen übereinander auf Gold, oben eine goldene Krone."
     }
    ],
    "imageCredit": null,
@@ -9733,7 +9733,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt an der nordwestlichen Staatsgrenze Deutschlands. Es grenzt an neun Bundesländer.\n\n2. Das Bundesland liegt in Ost-West-Ausrichtung mittig in Deutschland im nordöstlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an vier Bundesländer.\n\n3. Das Bundesland liegt an der nordöstlichen Staatsgrenze Deutschlands. Es grenzt an drei Bundesländer.\n\n4. Das Bundesland liegt an der östlichen Staatsgrenze Deutschlands. Es grenzt an fünf Bundesländer."
+     "description": "Deutschlandkarte, vier Bundesländer markiert:\n1. Groß, im Nordwesten an der Nordsee; grenzt an die Niederlande und neun Bundesländer.\n2. Im Osten, etwas nördlich der Mitte, keine Auslandsgrenze; grenzt an vier Bundesländer.\n3. Im Nordosten an der Ostsee; grenzt an Polen und drei Bundesländer.\n4. Im Osten; grenzt an Polen und fünf Bundesländer."
     }
    ],
    "imageCredit": null,
@@ -9828,19 +9828,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Das Wappen ist zweigeteilt. In der linken Hälfte befinden sich übereinander zwei nach rechts schreitende blaue Löwen mit roter Zunge und roten Krallen. Der Hintergrund ist gelb. Die rechte Hälfte zeigt ein weißes gezacktes Blatt. Der Hintergrund ist rot."
+     "description": "Zwei Hälften: zwei blaue Löwen übereinander auf Gelb und ein weißes, gezacktes Blatt (Nesselblatt) auf Rot."
     },
     {
      "label": "Bild 2",
-     "description": "Das Wappen zeigt drei nach links schreitende schwarze Löwen mit roten Zungen. Der Hintergrund des Wappens ist gold. Oben auf dem Wappen ruht eine goldene Krone."
+     "description": "Drei schwarze Löwen übereinander auf Gold, oben eine goldene Krone."
     },
     {
      "label": "Bild 3",
-     "description": "Das Wappen zeigt einen weißen Schlüssel gotischer Form auf rotem Hintergrund. Der Schlüsselkopf ist unten rechts, der Schlüsselbart zeigt nach oben links. Auf dem Wappen ruht eine goldene Krone, welche mit roten und grünen Edelsteinen geschmückt ist."
+     "description": "Weißer Schlüssel, schräg gestellt, auf Rot; oben eine goldene Krone mit Edelsteinen."
     },
     {
      "label": "Bild 4",
-     "description": "Das Wappen besteht aus schrägen Rauten in den Farben Weiß und Blau. Auf dem Wappen ruht eine goldene Krone."
+     "description": "Weiß-blaue Rauten, schräg angeordnet, oben eine goldene Krone."
     }
    ],
    "imageCredit": null,
@@ -10006,7 +10006,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland ist klein und liegt im nordwestlichen Teil Deutschlands. Es grenzt an ein Bundesland.\n\n2. Das Bundesland ist klein und liegt im Südwesten Deutschlands an der Staatsgrenze. Es grenzt an ein Bundesland.\n\n3. Das Bundesland ist klein und liegt in Ost-West-Ausrichtung mittig in Deutschland im Norden, aber an keiner Staatsgrenze. Es grenzt an zwei Bundesländer.\n\n4. Das Bundesland ist klein und liegt in Deutschland im östlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an ein Bundesland."
+     "description": "Deutschlandkarte, vier Bundesländer markiert:\n1. Klein, im Nordwesten, keine Auslandsgrenze; grenzt nur an ein Bundesland.\n2. Klein, im Südwesten; grenzt an Frankreich, Luxemburg und nur ein Bundesland.\n3. Klein, im Norden an der Elbe, keine Auslandsgrenze; grenzt an zwei Bundesländer.\n4. Klein, im Osten, keine Auslandsgrenze; ganz von einem Bundesland umgeben."
     }
    ],
    "imageCredit": null,
@@ -10101,19 +10101,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Das Wappen zeigt ein nach links springendes weißes Pferd vor rotem Hintergrund."
+     "description": "Weißes, springendes Pferd auf Rot."
     },
     {
      "label": "Bild 2",
-     "description": "Das Wappen zeigt in Weiß eine Burg mit drei Türmen auf rotem Hintergrund. Das Tor ist geschlossen. Der mittlere Turm hat eine Kuppel und ist höher als die beiden äußeren Türme. Oben auf dem mittleren Turm ist ein Kreuz. Über den beiden äußeren Türmen schwebt jeweils ein weißer Stern."
+     "description": "Weiße Burg mit drei Türmen auf Rot; auf dem höheren Mittelturm ein Kreuz, über den beiden anderen Türmen je ein Stern."
     },
     {
      "label": "Bild 3",
-     "description": "Das Wappen ist dreigeteilt. Das linke Feld zeigt einen weißen gewellten Balken vor grünem Hintergrund. Das rechte Feld zeigt ein springendes weißes Pferd vor rotem Hintergrund. Das untere Feld ist kleiner und zeigt eine rote Blüte mit gelben Kelchblättern vor weißen Hintergrund."
+     "description": "Drei Felder: weißer Wellenbalken auf Grün, weißes springendes Pferd auf Rot, unten eine rote Rose auf Weiß."
     },
     {
      "label": "Bild 4",
-     "description": "Das Wappen ist zweigeteilt. Das obere Feld ist jeweils fünffach schwarz und gelb gestreift. Darüber liegt von rechts unten nach links oben ein grüner Rautenkranz. In der oberen rechten Ecke befindet sich ein weißes Feld mit einem schwarzen zur linken Seite blickenden Adler. Die Fänge und der Schnabel sind gelb, die Zunge rot. Das untere Feld ist weiß und zeigt einen nach links schreitenden schwarzen Bären auf einer schwarzgefugten, roten Zinnenmauer mit offenem Tor."
+     "description": "Oben schwarz-gelbe Streifen mit grünem Rautenkranz und ein kleines Feld mit schwarzem Adler; unten ein schwarzer Bär auf einer roten Mauer mit Tor."
     }
    ],
    "imageCredit": null,
@@ -10279,7 +10279,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland ist klein und liegt im nordwestlichen Teil Deutschlands. Es grenzt an ein Bundesland.\n\n2. Das Bundesland ist klein und liegt im Südwesten Deutschlands an der Staatsgrenze. Es grenzt an ein Bundesland.\n\n3. Das Bundesland ist klein und liegt in Ost-West-Ausrichtung mittig in Deutschland im Norden, aber an keiner Staatsgrenze. Es grenzt an zwei Bundesländer.\n\n4. Das Bundesland ist klein und liegt in Deutschland im östlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an ein Bundesland."
+     "description": "Deutschlandkarte, vier Bundesländer markiert:\n1. Klein, im Nordwesten, keine Auslandsgrenze; grenzt nur an ein Bundesland.\n2. Klein, im Südwesten; grenzt an Frankreich, Luxemburg und nur ein Bundesland.\n3. Klein, im Norden an der Elbe, keine Auslandsgrenze; grenzt an zwei Bundesländer.\n4. Klein, im Osten, keine Auslandsgrenze; ganz von einem Bundesland umgeben."
     }
    ],
    "imageCredit": null,
@@ -10374,19 +10374,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Das Wappen besteht aus einem nach links gewandten aufrechtstehenden Löwen, der jeweils fünffach rot und weiß gestreift ist. Er hat goldene Krallen. Der Hintergrund des Wappens ist blau. Auf dem Wappen ruht eine goldene Krone."
+     "description": "Aufrecht stehender Löwe mit rot-weißen Streifen auf Blau, oben eine goldene Krone; keine Sterne."
     },
     {
      "label": "Bild 2",
-     "description": "Das Wappen besteht aus einem nach links gewandten aufrechtstehenden schwarzen Bären mit roter Zunge und roten Krallen. Der Hintergrund des Wappens ist weiß. Auf dem Wappen ruht eine goldene Krone."
+     "description": "Schwarzer Bär, aufrecht stehend, auf Weiß; oben eine goldene Krone."
     },
     {
      "label": "Bild 3",
-     "description": "Das Wappen ist zweigeteilt. In der linken Hälfte befinden sich übereinander zwei nach rechts schreitende blaue Löwen mit roter Zunge und roten Krallen. Der Hintergrund ist gelb. Die rechte Hälfte zeigt ein weißes gezacktes Blatt. Der Hintergrund ist rot."
+     "description": "Zwei Hälften: zwei blaue Löwen übereinander auf Gelb und ein weißes, gezacktes Blatt (Nesselblatt) auf Rot."
     },
     {
      "label": "Bild 4",
-     "description": "Das Wappen ist jeweils fünffach schwarz und gelb gestreift. Darüber liegt von rechts unten nach links oben ein grüner Rautenkranz."
+     "description": "Schwarz-gelbe waagerechte Streifen, schräg darüber ein grüner Rautenkranz, ohne weitere Figuren."
     }
    ],
    "imageCredit": null,
@@ -10552,7 +10552,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland an der westlichen Staatsgrenze. Es grenzt an drei Bundesländer.\n\n2. Das Bundesland liegt im Südwesten Deutschlands an der westlichen Staatsgrenze. Es grenzt an vier Bundesländer.\n\n3. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland im westlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an sechs Bundesländer.\n\n4. Das Bundesland liegt in der Mitte Deutschlands an keiner Staatsgrenze. Es grenzt an fünf Bundesländer."
+     "description": "Deutschlandkarte, vier Bundesländer markiert:\n1. Im Westen; grenzt an die Niederlande, Belgien und drei Bundesländer.\n2. Im Südwesten; grenzt an Frankreich, Luxemburg, Belgien und vier Bundesländer.\n3. In der Mitte der Westhälfte, keine Auslandsgrenze; grenzt an sechs Bundesländer.\n4. Genau in der Mitte, keine Auslandsgrenze; grenzt an fünf Bundesländer."
     }
    ],
    "imageCredit": null,
@@ -10647,19 +10647,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Das Wappen besteht aus einem nach links gewandten aufrechtstehenden Löwen, der achtfach rot und silbern gestreift ist. Er hat goldene Krallen und eine goldene Krone. Der Löwe wird von acht weißen Sternen umgeben. Der Hintergrund ist blau."
+     "description": "Rot-weiß gestreifter Löwe mit goldener Krone auf Blau, rundherum acht weiße Sterne."
     },
     {
      "label": "Bild 2",
-     "description": "Das Wappen besteht aus einem roten Adler von vorn mit ausgebreitenten Schwingen und zur linken Seite blickend. Schnabel und Fänge sind gold-gelb, die Zunge rot. Der Hintergrund des Wappens ist weiß."
+     "description": "Roter Adler mit ausgebreiteten Flügeln auf Weiß."
     },
     {
      "label": "Bild 3",
-     "description": "Das Wappen ist zweigeteilt. In der linken Hälfte befindet sich vor gelbem Hintergrund ein gold gekrönter schwarzer Stierkopf mit aufgerissenem Maul, weißen Zähnen, roter Zunge und weißen Hörnern. In der rechten Hälfte befindet sich vor weißem Hintergrund ein roter Greif mit gelbem Schnabel und Krallen."
+     "description": "Zwei Hälften: ein schwarzer Stierkopf mit Krone auf Gelb und ein roter Greif auf Weiß."
     },
     {
      "label": "Bild 4",
-     "description": "Das Wappen zeigt ein nach links springendes weißes Pferd vor rotem Hintergrund."
+     "description": "Weißes, springendes Pferd auf Rot."
     }
    ],
    "imageCredit": null,
@@ -10825,7 +10825,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt an der nördlichen Staatsgrenze Deutschlands. Es grenzt an drei Bundesländer.\n\n2. Das Bundesland liegt in Ost-West-Ausrichtung mittig in Deutschland im nordöstlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an vier Bundesländer.\n\n3. Das Bundesland liegt an der nordöstlichen Staatsgrenze Deutschlands. Es grenzt an drei Bundesländer.\n\n4. Das Bundesland liegt an der östlichen Staatsgrenze Deutschlands. Es grenzt an fünf Bundesländer."
+     "description": "Deutschlandkarte, vier Bundesländer markiert:\n1. Ganz im Norden zwischen Nord- und Ostsee; grenzt an Dänemark und drei Bundesländer.\n2. Im Osten, etwas nördlich der Mitte, keine Auslandsgrenze; grenzt an vier Bundesländer.\n3. Im Nordosten an der Ostsee; grenzt an Polen und drei Bundesländer.\n4. Im Osten; grenzt an Polen und fünf Bundesländer."
     }
    ],
    "imageCredit": null,
@@ -10920,19 +10920,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Das Wappen besteht aus schrägen Rauten in den Farben Weiß und Blau. Auf dem Wappen ruht eine goldene Krone."
+     "description": "Weiß-blaue Rauten, schräg angeordnet, oben eine goldene Krone."
     },
     {
      "label": "Bild 2",
-     "description": "Das Wappen ist zweigeteilt. In der linken Hälfte befinden sich übereinander zwei nach rechts schreitende blaue Löwen mit roter Zunge und roten Krallen. Der Hintergrund ist gelb. Die rechte Hälfte zeigt ein weißes gezacktes Blatt. Der Hintergrund ist rot."
+     "description": "Zwei Hälften: zwei blaue Löwen übereinander auf Gelb und ein weißes, gezacktes Blatt (Nesselblatt) auf Rot."
     },
     {
      "label": "Bild 3",
-     "description": "Das Wappen zeigt ein nach links springendes weißes Pferd vor rotem Hintergrund."
+     "description": "Weißes, springendes Pferd auf Rot."
     },
     {
      "label": "Bild 4",
-     "description": "Das Wappen ist jeweils fünffach schwarz und gelb gestreift. Darüber liegt von rechts unten nach links oben ein grüner Rautenkranz."
+     "description": "Schwarz-gelbe waagerechte Streifen, schräg darüber ein grüner Rautenkranz, ohne weitere Figuren."
     }
    ],
    "imageCredit": null,
@@ -11098,7 +11098,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt an der nordwestlichen Staatsgrenze Deutschlands. Es grenzt an neun Bundesländer.\n\n2. Das Bundesland liegt in der Mitte Deutschlands an keiner Staatsgrenze. Es grenzt an fünf Bundesländer.\n\n3. Das Bundesland liegt in Ost-West-Ausrichtung mittig in Deutschland im nordöstlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an vier Bundesländer.\n\n4. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland an der östlichen Staatsgrenze. Es grenzt an vier Bundesländer."
+     "description": "Deutschlandkarte, vier Bundesländer markiert:\n1. Groß, im Nordwesten an der Nordsee; grenzt an die Niederlande und neun Bundesländer.\n2. Genau in der Mitte, keine Auslandsgrenze; grenzt an fünf Bundesländer.\n3. Im Osten, etwas nördlich der Mitte, keine Auslandsgrenze; grenzt an vier Bundesländer.\n4. Im Osten, etwas südlich der Mitte; grenzt an Polen, Tschechien und vier Bundesländer."
     }
    ],
    "imageCredit": null,
@@ -11193,19 +11193,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Das Wappen zeigt einen weißen Schlüssel gotischer Form auf rotem Hintergrund. Der Schlüsselkopf ist unten rechts, der Schlüsselbart zeigt nach oben links. Auf dem Wappen ruht eine goldene Krone, welche mit roten und grünen Edelsteinen geschmückt ist."
+     "description": "Weißer Schlüssel, schräg gestellt, auf Rot; oben eine goldene Krone mit Edelsteinen."
     },
     {
      "label": "Bild 2",
-     "description": "Das Wappen ist dreigeteilt. Das linke Feld zeigt einen weißen gewellten Balken vor grünem Hintergrund. Das rechte Feld zeigt ein springendes weißes Pferd vor rotem Hintergrund. Das untere Feld ist kleiner und zeigt eine rote Blüte mit gelben Kelchblättern vor weißen Hintergrund."
+     "description": "Drei Felder: weißer Wellenbalken auf Grün, weißes springendes Pferd auf Rot, unten eine rote Rose auf Weiß."
     },
     {
      "label": "Bild 3",
-     "description": "Das Wappen ist zweigeteilt. Das obere Feld ist jeweils fünffach schwarz und gelb gestreift. Darüber liegt von rechts unten nach links oben ein grüner Rautenkranz. In der oberen rechten Ecke befindet sich ein weißes Feld mit einem schwarzen zur linken Seite blickenden Adler. Die Fänge und der Schnabel sind gelb, die Zunge rot. Das untere Feld ist weiß und zeigt einen nach links schreitenden schwarzen Bären auf einer schwarzgefugten, roten Zinnenmauer mit offenem Tor."
+     "description": "Oben schwarz-gelbe Streifen mit grünem Rautenkranz und ein kleines Feld mit schwarzem Adler; unten ein schwarzer Bär auf einer roten Mauer mit Tor."
     },
     {
      "label": "Bild 4",
-     "description": "Das Wappen zeigt drei nach links schreitende schwarze Löwen mit roten Zungen. Der Hintergrund des Wappens ist gold. Oben auf dem Wappen ruht eine goldene Krone."
+     "description": "Drei schwarze Löwen übereinander auf Gold, oben eine goldene Krone."
     }
    ],
    "imageCredit": null,
@@ -11371,7 +11371,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt an der nordwestlichen Staatsgrenze Deutschlands. Es grenzt an neun Bundesländer.\n\n2. Das Bundesland liegt im Südwesten Deutschlands an der westlichen Staatsgrenze. Es grenzt an vier Bundesländer.\n\n3. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland an der westlichen Staatsgrenze. Es grenzt an drei Bundesländer.\n\n4. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland im westlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an sechs Bundesländer."
+     "description": "Deutschlandkarte, vier Bundesländer markiert:\n1. Groß, im Nordwesten an der Nordsee; grenzt an die Niederlande und neun Bundesländer.\n2. Im Südwesten; grenzt an Frankreich, Luxemburg, Belgien und vier Bundesländer.\n3. Im Westen; grenzt an die Niederlande, Belgien und drei Bundesländer.\n4. In der Mitte der Westhälfte, keine Auslandsgrenze; grenzt an sechs Bundesländer."
     }
    ],
    "imageCredit": null,
@@ -11466,19 +11466,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Das Wappen ist dreigeteilt. Das Feld links oben besteht aus einem roten Kreuz vor weißem Hintergrund. Das Feld rechts oben zeigt ein weißes Rad mit sechs Speichen vor rotem Hintergrund. Das Feld unten in der Mitte zeigt einen nach links gewandten aufrechtstehenden goldenen Löwen vor schwarzem Hintergrund, Zunge und Krallen des Löwen sind rot, auf dem Kopf trägt er eine rote Krone. Auf dem Wappen ruht eine goldene Krone."
+     "description": "Drei Felder: rotes Kreuz auf Weiß, weißes Rad mit sechs Speichen auf Rot, unten ein goldener Löwe auf Schwarz; oben eine goldene Krone."
     },
     {
      "label": "Bild 2",
-     "description": "Das Wappen zeigt in Weiß eine Burg mit drei Türmen auf rotem Hintergrund. Das Tor ist geschlossen. Der mittlere Turm hat eine Kuppel und ist höher als die beiden äußeren Türme. Oben auf dem mittleren Turm ist ein Kreuz. Über den beiden äußeren Türmen schwebt jeweils ein weißer Stern."
+     "description": "Weiße Burg mit drei Türmen auf Rot; auf dem höheren Mittelturm ein Kreuz, über den beiden anderen Türmen je ein Stern."
     },
     {
      "label": "Bild 3",
-     "description": "Das Wappen besteht aus einem nach links gewandten aufrechtstehenden Löwen, der achtfach rot und silbern gestreift ist. Er hat goldene Krallen und eine goldene Krone. Der Löwe wird von acht weißen Sternen umgeben. Der Hintergrund ist blau."
+     "description": "Rot-weiß gestreifter Löwe mit goldener Krone auf Blau, rundherum acht weiße Sterne."
     },
     {
      "label": "Bild 4",
-     "description": "Das Wappen ist zweigeteilt. In der linken Hälfte befinden sich übereinander zwei nach rechts schreitende blaue Löwen mit roter Zunge und roten Krallen. Der Hintergrund ist gelb. Die rechte Hälfte zeigt ein weißes gezacktes Blatt. Der Hintergrund ist rot."
+     "description": "Zwei Hälften: zwei blaue Löwen übereinander auf Gelb und ein weißes, gezacktes Blatt (Nesselblatt) auf Rot."
     }
    ],
    "imageCredit": null,
@@ -11644,7 +11644,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt im Südwesten Deutschlands an der westlichen Staatsgrenze. Es grenzt an vier Bundesländer.\n\n2. Das Bundesland liegt im Süden Deutschlands an der südwestlichen Staatsgrenze. Es grenzt an drei Bundesländer.\n\n3. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland im westlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an sechs Bundesländer.\n\n4. Das Bundesland liegt im Süden Deutschlands an der südöstlichen Staatsgrenze. Es grenzt an vier Bundesländer."
+     "description": "Deutschlandkarte, vier Bundesländer markiert:\n1. Im Südwesten; grenzt an Frankreich, Luxemburg, Belgien und vier Bundesländer.\n2. Im Süden, ganz im Westen; grenzt an Frankreich, die Schweiz und drei Bundesländer.\n3. In der Mitte der Westhälfte, keine Auslandsgrenze; grenzt an sechs Bundesländer.\n4. Groß, im Südosten; grenzt an Österreich, Tschechien und vier Bundesländer."
     }
    ],
    "imageCredit": null,
@@ -11739,19 +11739,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Das Wappen ist dreigeteilt. Das Feld links oben besteht aus einem roten Kreuz vor weißem Hintergrund. Das Feld rechts oben zeigt ein weißes Rad mit sechs Speichen vor rotem Hintergrund. Das Feld unten in der Mitte zeigt einen nach links gewandten aufrechtstehenden goldenen Löwen vor schwarzem Hintergrund, Zunge und Krallen des Löwen sind rot, auf dem Kopf trägt er eine rote Krone. Auf dem Wappen ruht eine goldene Krone."
+     "description": "Drei Felder: rotes Kreuz auf Weiß, weißes Rad mit sechs Speichen auf Rot, unten ein goldener Löwe auf Schwarz; oben eine goldene Krone."
     },
     {
      "label": "Bild 2",
-     "description": "Das Wappen besteht aus einem nach links gewandten aufrechtstehenden Löwen, der jeweils fünffach rot und weiß gestreift ist. Er hat goldene Krallen. Der Hintergrund des Wappens ist blau. Auf dem Wappen ruht eine goldene Krone."
+     "description": "Aufrecht stehender Löwe mit rot-weißen Streifen auf Blau, oben eine goldene Krone; keine Sterne."
     },
     {
      "label": "Bild 3",
-     "description": "Das Wappen ist zweigeteilt. In der linken Hälfte befindet sich vor gelbem Hintergrund ein gold gekrönter schwarzer Stierkopf mit aufgerissenem Maul, weißen Zähnen, roter Zunge und weißen Hörnern. In der rechten Hälfte befindet sich vor weißem Hintergrund ein roter Greif mit gelbem Schnabel und Krallen."
+     "description": "Zwei Hälften: ein schwarzer Stierkopf mit Krone auf Gelb und ein roter Greif auf Weiß."
     },
     {
      "label": "Bild 4",
-     "description": "Das Wappen ist viergeteilt. Das Feld links oben zeigt einen aufrechtstehenden weißen Löwen mit roter Zunge und goldener Krone. Der Löwe ist von weißen Kreuzen umgeben. Der Hintergrund ist blau. Das Feld rechts oben besteht aus einem roten Kreuz vor weißem Hintergrund. Das Feld links unten zeigt einen roten Schrägbalken, der von rechts unten nach links oben zeigt. Auf ihm sind drei weiße Adler abgebildet. Der Hintergrund ist golden. Das Feld rechts unten zeigt einen aufrechtstehenden goldenen Löwen mit roter Krone, roter Zunge und roten Krallen. Der Hintergrund ist schwarz."
+     "description": "Vier Felder: weißer Löwe zwischen kleinen Kreuzen auf Blau, rotes Kreuz auf Weiß, roter Schrägbalken mit drei kleinen weißen Adlern auf Gold, goldener Löwe auf Schwarz."
     }
    ],
    "imageCredit": null,
@@ -11917,7 +11917,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland ist klein und liegt im nordwestlichen Teil Deutschlands. Es grenzt an ein Bundesland.\n\n2. Das Bundesland ist klein und liegt im Südwesten Deutschlands an der Staatsgrenze. Es grenzt an ein Bundesland.\n\n3. Das Bundesland ist klein und liegt in Ost-West-Ausrichtung mittig in Deutschland im Norden, aber an keiner Staatsgrenze. Es grenzt an zwei Bundesländer.\n\n4. Das Bundesland ist klein und liegt in Deutschland im östlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an ein Bundesland."
+     "description": "Deutschlandkarte, vier Bundesländer markiert:\n1. Klein, im Nordwesten, keine Auslandsgrenze; grenzt nur an ein Bundesland.\n2. Klein, im Südwesten; grenzt an Frankreich, Luxemburg und nur ein Bundesland.\n3. Klein, im Norden an der Elbe, keine Auslandsgrenze; grenzt an zwei Bundesländer.\n4. Klein, im Osten, keine Auslandsgrenze; ganz von einem Bundesland umgeben."
     }
    ],
    "imageCredit": null,
@@ -12012,19 +12012,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Das Wappen besteht aus schrägen Rauten in den Farben Weiß und Blau. Auf dem Wappen ruht eine goldene Krone."
+     "description": "Weiß-blaue Rauten, schräg angeordnet, oben eine goldene Krone."
     },
     {
      "label": "Bild 2",
-     "description": "Das Wappen besteht aus einem nach links gewandten aufrechtstehenden schwarzen Bären mit roter Zunge und roten Krallen. Der Hintergrund des Wappens ist weiß. Auf dem Wappen ruht eine goldene Krone."
+     "description": "Schwarzer Bär, aufrecht stehend, auf Weiß; oben eine goldene Krone."
     },
     {
      "label": "Bild 3",
-     "description": "Das Wappen zeigt ein nach links springendes weißes Pferd vor rotem Hintergrund."
+     "description": "Weißes, springendes Pferd auf Rot."
     },
     {
      "label": "Bild 4",
-     "description": "Das Wappen ist jeweils fünffach schwarz und gelb gestreift. Darüber liegt von rechts unten nach links oben ein grüner Rautenkranz."
+     "description": "Schwarz-gelbe waagerechte Streifen, schräg darüber ein grüner Rautenkranz, ohne weitere Figuren."
     }
    ],
    "imageCredit": null,
@@ -12190,7 +12190,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt an der nordwestlichen Staatsgrenze Deutschlands. Es grenzt an neun Bundesländer.\n\n2. Das Bundesland liegt in der Mitte Deutschlands an keiner Staatsgrenze. Es grenzt an fünf Bundesländer.\n\n3. Das Bundesland liegt in Ost-West-Ausrichtung mittig in Deutschland im nordöstlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an vier Bundesländer.\n\n4. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland an der östlichen Staatsgrenze. Es grenzt an vier Bundesländer."
+     "description": "Deutschlandkarte, vier Bundesländer markiert:\n1. Groß, im Nordwesten an der Nordsee; grenzt an die Niederlande und neun Bundesländer.\n2. Genau in der Mitte, keine Auslandsgrenze; grenzt an fünf Bundesländer.\n3. Im Osten, etwas nördlich der Mitte, keine Auslandsgrenze; grenzt an vier Bundesländer.\n4. Im Osten, etwas südlich der Mitte; grenzt an Polen, Tschechien und vier Bundesländer."
     }
    ],
    "imageCredit": null,
@@ -12285,19 +12285,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Das Wappen besteht aus schrägen Rauten in den Farben Weiß und Blau. Auf dem Wappen ruht eine goldene Krone."
+     "description": "Weiß-blaue Rauten, schräg angeordnet, oben eine goldene Krone."
     },
     {
      "label": "Bild 2",
-     "description": "Das Wappen zeigt in Weiß eine Burg mit drei Türmen auf rotem Hintergrund. Das Tor ist geschlossen. Der mittlere Turm hat eine Kuppel und ist höher als die beiden äußeren Türme. Oben auf dem mittleren Turm ist ein Kreuz. Über den beiden äußeren Türmen schwebt jeweils ein weißer Stern."
+     "description": "Weiße Burg mit drei Türmen auf Rot; auf dem höheren Mittelturm ein Kreuz, über den beiden anderen Türmen je ein Stern."
     },
     {
      "label": "Bild 3",
-     "description": "Das Wappen ist dreigeteilt. Das Feld links oben besteht aus einem roten Kreuz vor weißem Hintergrund. Das Feld rechts oben zeigt ein weißes Rad mit sechs Speichen vor rotem Hintergrund. Das Feld unten in der Mitte zeigt einen nach links gewandten aufrechtstehenden goldenen Löwen vor schwarzem Hintergrund, Zunge und Krallen des Löwen sind rot, auf dem Kopf trägt er eine rote Krone. Auf dem Wappen ruht eine goldene Krone."
+     "description": "Drei Felder: rotes Kreuz auf Weiß, weißes Rad mit sechs Speichen auf Rot, unten ein goldener Löwe auf Schwarz; oben eine goldene Krone."
     },
     {
      "label": "Bild 4",
-     "description": "Das Wappen ist zweigeteilt. Das obere Feld ist jeweils fünffach schwarz und gelb gestreift. Darüber liegt von rechts unten nach links oben ein grüner Rautenkranz. In der oberen rechten Ecke befindet sich ein weißes Feld mit einem schwarzen zur linken Seite blickenden Adler. Die Fänge und der Schnabel sind gelb, die Zunge rot. Das untere Feld ist weiß und zeigt einen nach links schreitenden schwarzen Bären auf einer schwarzgefugten, roten Zinnenmauer mit offenem Tor."
+     "description": "Oben schwarz-gelbe Streifen mit grünem Rautenkranz und ein kleines Feld mit schwarzem Adler; unten ein schwarzer Bär auf einer roten Mauer mit Tor."
     }
    ],
    "imageCredit": null,
@@ -12463,7 +12463,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt an der nordwestlichen Staatsgrenze Deutschlands. Es grenzt an neun Bundesländer.\n\n2. Das Bundesland liegt in der Mitte Deutschlands an keiner Staatsgrenze. Es grenzt an fünf Bundesländer.\n\n3. Das Bundesland liegt in Ost-West-Ausrichtung mittig in Deutschland im nordöstlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an vier Bundesländer.\n\n4. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland an der östlichen Staatsgrenze. Es grenzt an vier Bundesländer."
+     "description": "Deutschlandkarte, vier Bundesländer markiert:\n1. Groß, im Nordwesten an der Nordsee; grenzt an die Niederlande und neun Bundesländer.\n2. Genau in der Mitte, keine Auslandsgrenze; grenzt an fünf Bundesländer.\n3. Im Osten, etwas nördlich der Mitte, keine Auslandsgrenze; grenzt an vier Bundesländer.\n4. Im Osten, etwas südlich der Mitte; grenzt an Polen, Tschechien und vier Bundesländer."
     }
    ],
    "imageCredit": null,
@@ -12558,19 +12558,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Das Wappen ist viergeteilt. Das Feld links oben zeigt einen aufrechtstehenden weißen Löwen mit roter Zunge und goldener Krone. Der Löwe ist von weißen Kreuzen umgeben. Der Hintergrund ist blau. Das Feld rechts oben besteht aus einem roten Kreuz vor weißem Hintergrund. Das Feld links unten zeigt einen roten Schrägbalken, der von rechts unten nach links oben zeigt. Auf ihm sind drei weiße Adler abgebildet. Der Hintergrund ist golden. Das Feld rechts unten zeigt einen aufrechtstehenden goldenen Löwen mit roter Krone, roter Zunge und roten Krallen. Der Hintergrund ist schwarz."
+     "description": "Vier Felder: weißer Löwe zwischen kleinen Kreuzen auf Blau, rotes Kreuz auf Weiß, roter Schrägbalken mit drei kleinen weißen Adlern auf Gold, goldener Löwe auf Schwarz."
     },
     {
      "label": "Bild 2",
-     "description": "Das Wappen besteht aus einem nach links gewandten aufrechtstehenden schwarzen Bären mit roter Zunge und roten Krallen. Der Hintergrund des Wappens ist weiß. Auf dem Wappen ruht eine goldene Krone."
+     "description": "Schwarzer Bär, aufrecht stehend, auf Weiß; oben eine goldene Krone."
     },
     {
      "label": "Bild 3",
-     "description": "Das Wappen ist zweigeteilt. In der linken Hälfte befinden sich übereinander zwei nach rechts schreitende blaue Löwen mit roter Zunge und roten Krallen. Der Hintergrund ist gelb. Die rechte Hälfte zeigt ein weißes gezacktes Blatt. Der Hintergrund ist rot."
+     "description": "Zwei Hälften: zwei blaue Löwen übereinander auf Gelb und ein weißes, gezacktes Blatt (Nesselblatt) auf Rot."
     },
     {
      "label": "Bild 4",
-     "description": "Das Wappen besteht aus einem nach links gewandten aufrechtstehenden Löwen, der achtfach rot und silbern gestreift ist. Er hat goldene Krallen und eine goldene Krone. Der Löwe wird von acht weißen Sternen umgeben. Der Hintergrund ist blau."
+     "description": "Rot-weiß gestreifter Löwe mit goldener Krone auf Blau, rundherum acht weiße Sterne."
     }
    ],
    "imageCredit": null,
@@ -12745,7 +12745,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt an der nördlichen Staatsgrenze Deutschlands. Es grenzt an drei Bundesländer.\n\n2. Das Bundesland liegt an der nordwestlichen Staatsgrenze Deutschlands. Es grenzt an neun Bundesländer.\n\n3. Das Bundesland liegt an der nordöstlichen Staatsgrenze Deutschlands. Es grenzt an drei Bundesländer.\n\n4. Das Bundesland liegt an der östlichen Staatsgrenze Deutschlands. Es grenzt an fünf Bundesländer."
+     "description": "Deutschlandkarte, vier Bundesländer markiert:\n1. Ganz im Norden zwischen Nord- und Ostsee; grenzt an Dänemark und drei Bundesländer.\n2. Groß, im Nordwesten an der Nordsee; grenzt an die Niederlande und neun Bundesländer.\n3. Im Nordosten an der Ostsee; grenzt an Polen und drei Bundesländer.\n4. Im Osten; grenzt an Polen und fünf Bundesländer."
     }
    ],
    "imageCredit": null,
@@ -12840,19 +12840,19 @@
    "images": [
     {
      "label": "Bild 1",
-     "description": "Das Wappen zeigt drei nach links schreitende schwarze Löwen mit roten Zungen. Der Hintergrund des Wappens ist gold. Oben auf dem Wappen ruht eine goldene Krone."
+     "description": "Drei schwarze Löwen übereinander auf Gold, oben eine goldene Krone."
     },
     {
      "label": "Bild 2",
-     "description": "Das Wappen ist zweigeteilt. In der linken Hälfte befindet sich vor gelbem Hintergrund ein gold gekrönter schwarzer Stierkopf mit aufgerissenem Maul, weißen Zähnen, roter Zunge und weißen Hörnern. In der rechten Hälfte befindet sich vor weißem Hintergrund ein roter Greif mit gelbem Schnabel und Krallen."
+     "description": "Zwei Hälften: ein schwarzer Stierkopf mit Krone auf Gelb und ein roter Greif auf Weiß."
     },
     {
      "label": "Bild 3",
-     "description": "Das Wappen ist jeweils fünffach schwarz und gelb gestreift. Darüber liegt von rechts unten nach links oben ein grüner Rautenkranz."
+     "description": "Schwarz-gelbe waagerechte Streifen, schräg darüber ein grüner Rautenkranz, ohne weitere Figuren."
     },
     {
      "label": "Bild 4",
-     "description": "Das Wappen besteht aus einem nach links gewandten aufrechtstehenden Löwen, der achtfach rot und silbern gestreift ist. Er hat goldene Krallen und eine goldene Krone. Der Löwe wird von acht weißen Sternen umgeben. Der Hintergrund ist blau."
+     "description": "Rot-weiß gestreifter Löwe mit goldener Krone auf Blau, rundherum acht weiße Sterne."
     }
    ],
    "imageCredit": null,
@@ -13018,7 +13018,7 @@
    "images": [
     {
      "label": null,
-     "description": "Abgebildet ist eine geografische Karte von Deutschland.\n\n1. Das Bundesland liegt an der nordwestlichen Staatsgrenze Deutschlands. Es grenzt an neun Bundesländer.\n\n2. Das Bundesland liegt in der Mitte Deutschlands an keiner Staatsgrenze. Es grenzt an fünf Bundesländer.\n\n3. Das Bundesland liegt in Ost-West-Ausrichtung mittig in Deutschland im nordöstlichen Teil, aber nicht an der Staatsgrenze. Es grenzt an vier Bundesländer.\n\n4. Das Bundesland liegt in Nord-Süd-Ausrichtung mittig in Deutschland an der östlichen Staatsgrenze. Es grenzt an vier Bundesländer."
+     "description": "Deutschlandkarte, vier Bundesländer markiert:\n1. Groß, im Nordwesten an der Nordsee; grenzt an die Niederlande und neun Bundesländer.\n2. Genau in der Mitte, keine Auslandsgrenze; grenzt an fünf Bundesländer.\n3. Im Osten, etwas nördlich der Mitte, keine Auslandsgrenze; grenzt an vier Bundesländer.\n4. Im Osten, etwas südlich der Mitte; grenzt an Polen, Tschechien und vier Bundesländer."
     }
    ],
    "imageCredit": null,

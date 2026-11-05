@@ -77,10 +77,10 @@ public class EinbuergerungstestCatalogTests
         Assert.Equal(("Welches ist ein Landkreis in Brandenburg?", "Für wie viele Jahre wird der Landtag in Brandenburg gewählt?"),
             (ById["BB-02"].Question, ById["BB-03"].Question));
 
-    // Картинки до ответа юриста не показываем — у каждой есть описание BAMF; у вариантов «Bild 1–4» — по описанию на вариант
-    // или одно описание с пунктами 1.–4. (карты, бюллетень)
+    // Картинки до ответа юриста не показываем — у каждой есть своё короткое описание по фактам (E15, не текст BAMF);
+    // у вариантов «Bild 1–4» — по описанию на вариант или одно описание с пунктами 1.–4. (карты, бюллетень)
     [Fact]
-    public void Every_picture_question_has_bamf_descriptions()
+    public void Every_picture_question_has_own_short_descriptions()
     {
         var pictures = Catalog.Questions.Where(q => q.Images is not null).ToList();
         Assert.Equal(43, pictures.Count);
@@ -94,6 +94,11 @@ public class EinbuergerungstestCatalogTests
         });
         Assert.All(Catalog.Questions.Where(q => q.Images is null), q => Assert.DoesNotContain("Bild 1", q.Options));
         Assert.Equal("© Deutscher Bundestag/Achim Melde", ById["I-055"].ImageCredit);
+        // E15: коротко (карты с пунктами 1.–4. — до 60 слов, остальные — до 40)
+        Assert.All(pictures.SelectMany(q => q.Images!.Select(i => (q.Id, i.Description))), x =>
+            Assert.True(x.Description.Split((char[])[' ', '\n'], StringSplitOptions.RemoveEmptyEntries).Length <= (x.Description.Contains("1. ") ? 60 : 40), x.Id));
+        Assert.StartsWith("Deutschlandkarte", ById["MV-08"].Images![0].Description);
+        Assert.Contains("Rauten", ById["BY-01"].Images![ById["BY-01"].Answer!.Value].Description);
     }
 
     // Шаг 3: ответы по каталогу BAMF; сомнительные (answerCertain = false) проверяет владелец на oet.bamf.de

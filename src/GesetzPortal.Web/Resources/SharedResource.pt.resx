@@ -247,7 +247,7 @@
   <data name="LearnNotOfficial" xml:space="preserve"><value>Não oficial – não é um serviço do Serviço Federal de Migração e Refugiados (BAMF).</value><comment>не проверено</comment></data>
   <data name="LearnRules" xml:space="preserve"><value>No teste há 33 perguntas, 3 delas sobre o seu estado federado. Tem 60 minutos. Passa com pelo menos 17 respostas certas.</value><comment>не проверено</comment></data>
   <data name="LearnRulesSource" xml:space="preserve"><value>Base jurídica:</value><comment>не проверено</comment></data>
-  <data name="LearnSource" xml:space="preserve"><value>Perguntas: anexo 1 do regulamento do teste (EinbTestV). Quando o catálogo atual do BAMF difere, mostramos a sua versão (Stand {0}).</value><comment>не проверено</comment></data>
+  <data name="LearnSource" xml:space="preserve"><value>Perguntas: anexo 1 do regulamento do teste (EinbTestV). Onde os factos mudaram (perguntas 72 e 73), as respostas seguem o catálogo atual do BAMF (Stand {0}).</value><comment>не проверено</comment></data>
   <data name="LearnGerman" xml:space="preserve"><value>As perguntas estão em alemão, como no teste.</value><comment>не проверено</comment></data>
   <data name="LearnExplanationsStatus" xml:space="preserve"><value>Por enquanto há explicações para {0} de {1} perguntas; seguir-se-ão mais.</value><comment>не проверено</comment></data>
   <data name="LearnTopics" xml:space="preserve"><value>Estudar por temas</value><comment>не проверено</comment></data>
@@ -261,8 +261,8 @@
   <data name="LearnExamLead" xml:space="preserve"><value>33 perguntas escolhidas ao acaso, 60 minutos, como no teste real.</value><comment>не проверено</comment></data>
   <data name="LearnExamStart" xml:space="preserve"><value>Começar o exame</value><comment>не проверено</comment></data>
   <data name="LearnQuestionOf" xml:space="preserve"><value>Pergunta {0} de {1}</value><comment>не проверено</comment></data>
-  <data name="LearnBamfVersion" xml:space="preserve"><value>Versão do catálogo do BAMF, Stand {0}</value><comment>не проверено</comment></data>
-  <data name="LearnImageNote" xml:space="preserve"><value>Ainda não mostramos imagens. Aqui está a descrição da imagem do catálogo do BAMF.</value><comment>не проверено</comment></data>
+  <data name="LearnBamfVersion" xml:space="preserve"><value>Segundo o catálogo atual do BAMF, Stand {0}</value><comment>не проверено</comment></data>
+  <data name="LearnImageNote" xml:space="preserve"><value>Ainda não mostramos imagens. Aqui está uma breve descrição do que a imagem mostra.</value><comment>не проверено</comment></data>
   <data name="LearnImage" xml:space="preserve"><value>Descrição da imagem</value><comment>не проверено</comment></data>
   <data name="LearnChoose" xml:space="preserve"><value>Escolha uma resposta.</value><comment>не проверено</comment></data>
   <data name="LearnCorrect" xml:space="preserve"><value>Certo.</value><comment>не проверено</comment></data>

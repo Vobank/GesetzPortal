@@ -7,7 +7,7 @@ bamf.txt       — `pdftotext -enc UTF-8 gesamtfragenkatalog-lebenindeutschland.
 bamf-alts.json — описания картинок из PDF BAMF (tools/einbtest/bamf-alts.py, нужен pypdf)
 
 Правило владельца (05.11.2026, E12): основа — текст Anlage 1; из PDF BAMF — только варианты ответа там, где изменились
-факты (FACT_UPDATES), с пометкой «по каталогу BAMF». Тексты не менять. Картинки до ответа юриста не показываются — вместо них описания BAMF.
+факты (FACT_UPDATES), с пометкой «по каталогу BAMF». Тексты не менять. Картинки до ответа юриста не показываются — вместо них свои короткие описания (E15).
 Правильные ответы, темы и объяснения в этом файле не создаются: при пересборке они переносятся из прежнего выхода.
 """
 import hashlib, io, json, re, sys, unicodedata
@@ -182,6 +182,12 @@ for key in sorted(bamf, key=lambda k: (NAMES.index(k[0]) + 1 if k[0] else 0, k[1
         q['bamf'] = {'question': b['question'],
                      'options': [f'Bild {o}' if picture and re.fullmatch(r'\d', o) else o for o in b['options']]}
     old = previous.get(qid, {})
+    # Описания картинок — свои, короткие, по фактам (решение владельца 05.11.2026, E15), не тексты BAMF: переносятся из
+    # прежнего каталога; описание BAMF остаётся только у новой картинки — его нужно заменить своим
+    if images and old.get('images') and [i['label'] for i in old['images']] == [i['label'] for i in images]:
+        q['images'] = old['images']
+    elif images:
+        print(f'{qid}: описание картинки из PDF BAMF — заменить своим (E15)')
     for field in ('answer', 'answerCertain', 'topic', 'norms', 'explanation'):
         if field in old:
             q[field] = old[field]

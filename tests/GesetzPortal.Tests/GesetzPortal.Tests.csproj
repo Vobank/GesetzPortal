@@ -25,6 +25,8 @@
     <None Update="Gii\Real\*.xml" CopyToOutputDirectory="PreserveNewest" />
     <!-- Страницы настоящего PDF BAMF (pdftotext) для теста разбора каталога Einbürgerungstest (E2) -->
     <None Update="Learning\Real\*.txt" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Настоящий фрагмент регламента (EU) 2024/1348 в XHTML Бюро публикаций ЕС (EUR-Lex, D45) -->
+    <None Update="EurLex\Real\*.xhtml" CopyToOutputDirectory="PreserveNewest" />
     <!-- Строки интерфейса сайта: тест сверяет 12 языков (шаг 7) -->
     <None Include="..\..\src\GesetzPortal.Web\Resources\*.resx" Link="WebResources\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <!-- 30 тестовых вопросов для проверки качества поиска -->

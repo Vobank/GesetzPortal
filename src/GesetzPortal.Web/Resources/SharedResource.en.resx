@@ -245,7 +245,7 @@
   <data name="LearnNotOfficial" xml:space="preserve"><value>Unofficial – not a service of the Federal Office for Migration and Refugees (BAMF).</value></data>
   <data name="LearnRules" xml:space="preserve"><value>In the test you get 33 questions, 3 of them about your federal state. You have 60 minutes. You pass with at least 17 correct answers.</value></data>
   <data name="LearnRulesSource" xml:space="preserve"><value>Legal basis:</value></data>
-  <data name="LearnSource" xml:space="preserve"><value>Questions: Annex 1 to the Naturalisation Test Ordinance. Where the current BAMF catalogue differs, we show its version (as of {0}).</value></data>
+  <data name="LearnSource" xml:space="preserve"><value>Questions: Annex 1 to the Naturalisation Test Ordinance. Where facts have changed (questions 72 and 73), the answers follow the current BAMF catalogue (as of {0}).</value></data>
   <data name="LearnGerman" xml:space="preserve"><value>The questions are in German – as in the test.</value></data>
   <data name="LearnExplanationsStatus" xml:space="preserve"><value>Explanations so far for {0} of {1} questions; more will follow.</value></data>
   <data name="LearnTopics" xml:space="preserve"><value>Learn by topic</value></data>
@@ -259,8 +259,8 @@
   <data name="LearnExamLead" xml:space="preserve"><value>33 randomly selected questions, 60 minutes – as in the real test.</value></data>
   <data name="LearnExamStart" xml:space="preserve"><value>Start exam</value></data>
   <data name="LearnQuestionOf" xml:space="preserve"><value>Question {0} of {1}</value></data>
-  <data name="LearnBamfVersion" xml:space="preserve"><value>Version of the BAMF question catalogue, as of {0}</value></data>
-  <data name="LearnImageNote" xml:space="preserve"><value>We do not show images yet. Here is the image description from the BAMF question catalogue.</value></data>
+  <data name="LearnBamfVersion" xml:space="preserve"><value>According to the current BAMF catalogue, as of {0}</value></data>
+  <data name="LearnImageNote" xml:space="preserve"><value>We do not show images yet. Here is a short description of what the image shows.</value></data>
   <data name="LearnImage" xml:space="preserve"><value>Image description</value></data>
   <data name="LearnChoose" xml:space="preserve"><value>Choose an answer.</value></data>
   <data name="LearnCorrect" xml:space="preserve"><value>Correct.</value></data>
