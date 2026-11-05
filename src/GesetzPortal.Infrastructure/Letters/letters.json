@@ -7415,6 +7415,1374 @@
     "Vollstreckungsbescheid",
     "Beratungshilfe"
    ]
+  },
+  {
+   "key": "krankenkasse-beitragsbescheid",
+   "group": {
+    "de": "Krankenkasse und Pflegekasse",
+    "ru": "Больничная касса и касса по уходу"
+   },
+   "sender": {
+    "de": "Krankenkasse (auch im Namen der Pflegekasse)",
+    "ru": "больничная касса (Krankenkasse), часто и от имени кассы по уходу (Pflegekasse)"
+   },
+   "title": {
+    "de": "Beitragsbescheid",
+    "ru": "Решение о размере взносов (Beitragsbescheid)"
+   },
+   "short": {
+    "de": "Die Krankenkasse legt fest, wie viel Sie selbst für die Kranken- und Pflegeversicherung zahlen. Widerspruch ist innerhalb eines Monats nach Bekanntgabe möglich, zahlen müssen Sie aber trotzdem zunächst.",
+    "ru": "Больничная касса устанавливает, сколько вы сами платите за медицинское страхование и страхование по уходу. Возражение (Widerspruch) можно подать в течение месяца после Bekanntgabe, но платить пока всё равно нужно.",
+    "refs": [
+     "sgb-v 240 1",
+     "sgb-xi 46 2",
+     "sgg 84 1",
+     "sgg 86a 2"
+    ]
+   },
+   "recognize": [
+    {
+     "de": "Der Brief betrifft Mitglieder, die ihre Beiträge selbst zahlen. Das sind zum Beispiel freiwillig Versicherte, etwa Selbständige.",
+     "ru": "Письмо касается тех, кто платит взносы сам. Это, например, добровольно застрахованные (freiwillig Versicherte) — скажем, самозанятые.",
+     "refs": [
+      "sgb-v 250 2",
+      "sgb-xi 59 4",
+      "sgb-v 240 1"
+     ]
+    },
+    {
+     "de": "Kranken- und Pflegekasse dürfen die Beiträge in einem gemeinsamen Bescheid festsetzen. Der Teil zur Pflegeversicherung ergeht dann im Namen der Pflegekasse.",
+     "ru": "Больничная касса и касса по уходу могут установить взносы одним общим решением. Часть о страховании по уходу тогда выносится от имени Pflegekasse.",
+     "refs": [
+      "sgb-xi 46 2"
+     ]
+    },
+    {
+     "de": "Bei freiwillig Versicherten zählt die gesamte wirtschaftliche Leistungsfähigkeit. Es geht also nicht nur um Lohn, sondern zum Beispiel auch um Mieteinnahmen.",
+     "ru": "У добровольно застрахованных учитывается вся экономическая платёжеспособность. То есть не только зарплата, но, например, и доход от сдачи жилья.",
+     "refs": [
+      "sgb-v 240 1",
+      "sgb-v 240 4a"
+     ]
+    }
+   ],
+   "sample": [
+    {
+     "part": {
+      "de": "Festsetzung",
+      "ru": "Установление взносов"
+     },
+     "text": "Beitragsbescheid: Wir setzen Ihre Beiträge zur Kranken- und Pflegeversicherung ab 1. Januar neu fest. Grundlage ist Ihr zuletzt erlassener Einkommensteuerbescheid. Die Festsetzung ist vorläufig.",
+     "note": {
+      "de": "Bei Einkommen aus selbständiger Arbeit gilt der letzte Einkommensteuerbescheid zuerst vorläufig. Endgültig rechnet die Kasse später nach dem Steuerbescheid für das jeweilige Jahr.",
+      "ru": "При доходе от самостоятельной деятельности взносы сначала устанавливаются предварительно — по последнему налоговому решению. Окончательно касса пересчитывает их позже, по налоговому решению за соответствующий год.",
+      "refs": [
+       "sgb-v 240 4a"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Beitragssätze",
+      "ru": "Ставки взносов"
+     },
+     "text": "Krankenversicherung: ermäßigter Beitragssatz 14,0 % plus Zusatzbeitrag 2,9 %. Pflegeversicherung: 3,4 % plus 0,6 % Beitragszuschlag für Kinderlose. Ihren Monatsbeitrag finden Sie in der Anlage.",
+     "note": {
+      "de": "Der allgemeine Beitragssatz beträgt 14,6 Prozent. Ohne Anspruch auf Krankengeld gilt der ermäßigte Satz von 14,0 Prozent. Den Zusatzbeitrag bestimmt jede Krankenkasse in ihrer Satzung. In der Pflegeversicherung sind es 3,4 Prozent, Kinderlose ab 23 Jahren zahlen 0,6 Punkte mehr.",
+      "ru": "Общая ставка — 14,6 %. Если права на пособие по болезни (Krankengeld) нет, действует сниженная ставка 14,0 %. Дополнительный взнос (Zusatzbeitrag) каждая касса устанавливает в своём уставе. В страховании по уходу — 3,4 %; бездетные старше 23 лет платят на 0,6 процентного пункта больше.",
+      "refs": [
+       "sgb-v 241",
+       "sgb-v 243",
+       "sgb-v 242 1",
+       "sgb-xi 55 1",
+       "sgb-xi 55 3"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Fehlende Nachweise",
+      "ru": "Нет подтверждений дохода"
+     },
+     "text": "Sie haben uns trotz Aufforderung keine Nachweise über Ihre Einnahmen geschickt. Deshalb berechnen wir die Beiträge nach der Beitragsbemessungsgrenze.",
+     "note": {
+      "de": "Solange Nachweise fehlen, darf die Kasse so den Höchstbeitrag verlangen. Beantragen Sie innerhalb von zwölf Monaten eine Neufestsetzung und schicken Sie die Nachweise, wird neu berechnet.",
+      "ru": "Пока подтверждений нет, касса вправе взять максимальный взнос. Если в течение 12 месяцев подать заявление о пересчёте (Neufestsetzung) и прислать подтверждения, взносы пересчитают.",
+      "refs": [
+       "sgb-v 240 1"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Rückstand und Säumniszuschlag",
+      "ru": "Долг и пеня"
+     },
+     "text": "Für die Monate August bis Oktober sind noch 1.250,00 Euro offen. Für jeden angefangenen Monat der Säumnis berechnen wir einen Säumniszuschlag.",
+     "note": {
+      "de": "Der Säumniszuschlag beträgt 1 Prozent des Rückstands für jeden angefangenen Monat. Der Rückstand wird dafür auf volle 50 Euro nach unten abgerundet.",
+      "ru": "Пеня (Säumniszuschlag) — 1 % от долга за каждый начатый месяц просрочки. Для расчёта долг округляется вниз до суммы, кратной 50 евро.",
+      "refs": [
+       "sgb-iv 24 1"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Hinweis zum Ruhen der Leistungen",
+      "ru": "Предупреждение о приостановке медицинских услуг"
+     },
+     "text": "Bleiben Beiträge in Höhe von zwei Monaten trotz Mahnung offen, ruht Ihr Anspruch auf Leistungen. Behandlungen akuter Erkrankungen und Schmerzen sowie bei Schwangerschaft bleiben möglich.",
+     "note": {
+      "de": "Das Ruhen endet, wenn alle Rückstände gezahlt sind oder eine Ratenzahlung vereinbart ist und eingehalten wird. Es tritt nicht ein, wenn Sie hilfebedürftig nach SGB II oder SGB XII sind. Die Kasse muss Sie darauf hinweisen, dass dann die Übernahme der Beiträge beantragt werden kann.",
+      "ru": "Приостановка заканчивается, когда весь долг погашен или заключено соглашение о рассрочке и платежи вносятся. Она не наступает, если вы нуждаетесь в помощи по SGB II или SGB XII. Касса обязана сообщить вам, что тогда можно попросить о том, чтобы взносы за вас взяло на себя другое ведомство.",
+      "refs": [
+       "sgb-v 16 3a",
+       "sgb-v 16 3b"
+      ]
+     }
+    }
+   ],
+   "deadlines": [
+    {
+     "de": "Widerspruch: innerhalb eines Monats nach Bekanntgabe. Ein Brief per Post gilt am vierten Tag nach der Aufgabe zur Post als bekannt gegeben.",
+     "ru": "Возражение: в течение месяца после Bekanntgabe. Письмо по почте считается полученным на четвёртый день после сдачи на почту.",
+     "refs": [
+      "sgg 84 1",
+      "sgb-x 37 2"
+     ]
+    },
+    {
+     "de": "Der Widerspruch stoppt die Zahlungspflicht nicht. Bei Beiträgen hat er keine aufschiebende Wirkung.",
+     "ru": "Возражение не освобождает от оплаты: по взносам оно не приостанавливает действие решения.",
+     "refs": [
+      "sgg 86a 2"
+     ]
+    },
+    {
+     "de": "Fehlt die Rechtsbehelfsbelehrung oder ist sie falsch, gilt eine Frist von einem Jahr.",
+     "ru": "Если разъяснения о праве обжалования (Rechtsbehelfsbelehrung) нет или оно неверное, срок — один год.",
+     "refs": [
+      "sgg 66 2",
+      "sgg 84 2"
+     ]
+    },
+    {
+     "de": "Neuberechnung nach dem Höchstbeitrag wegen fehlender Nachweise: Antrag innerhalb von zwölf Monaten nach Bekanntgabe dieser Festsetzung.",
+     "ru": "Пересчёт после максимального взноса из-за отсутствия подтверждений: заявление в течение 12 месяцев после того, как вам сообщили об этом решении.",
+     "refs": [
+      "sgb-v 240 1"
+     ]
+    },
+    {
+     "de": "Beitragsforderungen verjähren in der Regel vier Jahre nach Ende des Jahres, in dem sie fällig wurden.",
+     "ru": "Требования по взносам, как правило, погашаются давностью через четыре года после конца года, в котором наступил срок их уплаты.",
+     "refs": [
+      "sgb-iv 25 1"
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "de": "Prüfen Sie: Welche Einnahmen hat die Kasse angesetzt? Stimmen die Zeiträume und die Beitragssätze?",
+     "ru": "Проверьте: какие доходы учла касса? Верны ли периоды и ставки взносов?",
+     "refs": [
+      "sgb-v 223 2",
+      "sgb-v 240 1"
+     ]
+    },
+    {
+     "de": "Schicken Sie fehlende Nachweise nach, zum Beispiel den neuen Einkommensteuerbescheid. Dann setzt die Kasse die Beiträge neu fest.",
+     "ru": "Пришлите недостающие подтверждения — например, новое налоговое решение. Тогда касса пересчитает взносы.",
+     "refs": [
+      "sgb-v 240 1",
+      "sgb-v 240 4a"
+     ]
+    },
+    {
+     "de": "Sie können bei der Kasse beantragen, die Vollziehung auszusetzen. Das soll sie tun, wenn ernstliche Zweifel am Bescheid bestehen oder die Zahlung eine unbillige Härte wäre.",
+     "ru": "Можно попросить кассу приостановить исполнение решения. Она должна это сделать, если есть серьёзные сомнения в законности решения или оплата была бы несправедливо тяжёлой.",
+     "refs": [
+      "sgg 86a 3"
+     ]
+    },
+    {
+     "de": "Sie können auch beim Sozialgericht beantragen, die aufschiebende Wirkung anzuordnen.",
+     "ru": "Можно также попросить социальный суд (Sozialgericht) приостановить действие решения.",
+     "refs": [
+      "sgg 86b 1"
+     ]
+    },
+    {
+     "de": "Können Sie nicht sofort zahlen, fragen Sie nach Stundung. Dafür können Zinsen verlangt werden. Wäre die Einziehung im Einzelfall unbillig, ist auch ein Erlass möglich.",
+     "ru": "Если не можете заплатить сразу, спросите об отсрочке (Stundung). За неё могут взять проценты. Если взыскание в вашем случае было бы несправедливым, долг могут и простить (Erlass).",
+     "refs": [
+      "sgb-iv 76 2"
+     ]
+    },
+    {
+     "de": "Werden Beiträge rückwirkend festgestellt und wussten Sie ohne eigenes Verschulden nichts davon, entfällt der Säumniszuschlag. Das müssen Sie glaubhaft machen.",
+     "ru": "Если взносы установлены задним числом и вы не по своей вине не знали об обязанности платить, пеню не берут. Это нужно правдоподобно объяснить.",
+     "refs": [
+      "sgb-iv 24 2"
+     ]
+    },
+    {
+     "de": "Bei einer Zahlung können Sie bestimmen, welche Schuld getilgt werden soll. Sonst gilt die Reihenfolge im Gesetz.",
+     "ru": "При оплате можно указать, какой именно долг вы гасите. Иначе действует порядок, установленный законом.",
+     "refs": [
+      "sgb-v 252 3"
+     ]
+    },
+    {
+     "de": "Ist die Frist vorbei und wurden Beiträge zu Unrecht erhoben, können Sie eine Überprüfung beantragen.",
+     "ru": "Если срок прошёл, а взносы взяты неправильно, можно подать заявление о пересмотре (Überprüfungsantrag).",
+     "refs": [
+      "sgb-x 44 1"
+     ]
+    }
+   ],
+   "help": [
+    "Unabhängige Patientenberatung Deutschland (UPD)",
+    "Sozialverband",
+    "Schuldnerberatung",
+    "Beratungshilfe (Amtsgericht)"
+   ],
+   "terms": [
+    "Bescheid",
+    "Krankenversicherung",
+    "Widerspruch",
+    "Widerspruchsfrist",
+    "Bekanntgabe",
+    "Aufschiebende Wirkung",
+    "Rechtsbehelfsbelehrung",
+    "Mahnung",
+    "Erlass",
+    "Überprüfungsantrag",
+    "Sozialgericht",
+    "Beratungshilfe",
+    "Säumniszuschlag",
+    "Stundung"
+   ]
+  },
+  {
+   "key": "krankenkasse-mitgliedschaft",
+   "group": {
+    "de": "Krankenkasse und Pflegekasse",
+    "ru": "Больничная касса и касса по уходу"
+   },
+   "sender": {
+    "de": "Krankenkasse",
+    "ru": "больничная касса (Krankenkasse)"
+   },
+   "title": {
+    "de": "Schreiben zur Mitgliedschaft (Anschlussversicherung, Fragebogen)",
+    "ru": "Письмо о членстве в больничной кассе (продолжение страховки, анкета о доходах)"
+   },
+   "short": {
+    "de": "Die Krankenkasse teilt mit, wie Sie ab jetzt versichert sind, und fragt nach Ihren Einnahmen. Den Austritt aus der Anschlussversicherung müssen Sie innerhalb von zwei Wochen nach dem Hinweis erklären und eine andere Absicherung nachweisen.",
+    "ru": "Больничная касса сообщает, как вы застрахованы теперь, и спрашивает о ваших доходах. Выйти из продолжающейся страховки (Anschlussversicherung) можно только в течение двух недель после уведомления кассы и только с доказательством другой страховки.",
+    "refs": [
+     "sgb-v 188 4",
+     "sgb-v 206 1"
+    ]
+   },
+   "recognize": [
+    {
+     "de": "Endet Ihre Pflichtversicherung, zum Beispiel mit dem Ende der Arbeit, geht die Versicherung meist weiter. Sie wird dann eine freiwillige Mitgliedschaft. Das gilt nicht, wenn Sie familienversichert werden können.",
+     "ru": "Если обязательная страховка заканчивается — например, с окончанием работы, — страховка обычно продолжается. Она становится добровольным членством. Это не так, если вас можно застраховать как члена семьи (Familienversicherung).",
+     "refs": [
+      "sgb-v 188 4",
+      "sgb-v 190 2",
+      "sgb-v 10 1"
+     ]
+    },
+    {
+     "de": "Ein zweiter Fall: Wer keine andere Absicherung im Krankheitsfall hat, ist oft selbst pflichtversichert. Das betrifft vor allem Personen, die zuletzt gesetzlich versichert waren.",
+     "ru": "Второй случай: у кого нет никакой другой страховки на случай болезни, тот часто сам подлежит обязательному страхованию. Это касается прежде всего тех, кто последним был застрахован в государственной кассе.",
+     "refs": [
+      "sgb-v 5 1",
+      "sgb-v 186 11"
+     ]
+    },
+    {
+     "de": "Für Ausländer aus Staaten außerhalb der EU gilt diese Pflicht nur mit bestimmten Aufenthaltstiteln. Wer Leistungen nach dem Asylbewerberleistungsgesetz bekommt, fällt in der Regel nicht darunter.",
+     "ru": "Для иностранцев из стран вне ЕС эта обязанность действует только при определённых видах на жительство. Получатели пособий по закону о пособиях для просителей убежища (AsylbLG), как правило, под неё не подпадают.",
+     "refs": [
+      "sgb-v 5 11",
+      "sgb-v 5 8a"
+     ]
+    }
+   ],
+   "sample": [
+    {
+     "part": {
+      "de": "Mitteilung",
+      "ru": "Сообщение"
+     },
+     "text": "Ihre Versicherungspflicht als Beschäftigter endete am 31. Mai. Ab 1. Juni setzt sich Ihre Versicherung als freiwillige Mitgliedschaft fort (obligatorische Anschlussversicherung).",
+     "note": {
+      "de": "Die Versicherung geht am Tag nach dem Ende der Pflichtversicherung weiter. So soll keine Lücke im Versicherungsschutz entstehen.",
+      "ru": "Страховка продолжается со дня, следующего за окончанием обязательной страховки. Так в защите не возникает перерыва.",
+      "refs": [
+       "sgb-v 188 4"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Austritt",
+      "ru": "Выход из страховки"
+     },
+     "text": "Sie können innerhalb von zwei Wochen nach diesem Hinweis Ihren Austritt erklären. Der Austritt wirkt nur, wenn Sie eine andere Absicherung im Krankheitsfall nachweisen.",
+     "note": {
+      "de": "Eine andere Absicherung ist zum Beispiel eine Familienversicherung oder eine private Krankenversicherung. Ohne Nachweis bleiben Sie Mitglied und müssen Beiträge zahlen.",
+      "ru": "Другая страховка — это, например, семейная страховка (Familienversicherung) или частная медицинская страховка. Без доказательства вы остаётесь членом кассы и должны платить взносы.",
+      "refs": [
+       "sgb-v 188 4",
+       "sgb-v 10 1",
+       "sgb-v 223 1"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Fragebogen",
+      "ru": "Анкета"
+     },
+     "text": "Bitte füllen Sie den beiliegenden Fragebogen zu Ihren Einnahmen aus. Senden Sie ihn mit Nachweisen bis zum 30. Juni an uns zurück.",
+     "note": {
+      "de": "Sie müssen der Kasse auf Verlangen die Tatsachen mitteilen, die für Versicherung und Beitrag wichtig sind. Auf Verlangen müssen Sie auch Unterlagen vorlegen.",
+      "ru": "По требованию кассы вы обязаны сообщить ей факты, важные для страховки и размера взноса. По требованию нужно также предъявить документы.",
+      "refs": [
+       "sgb-v 206 1"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Folgen fehlender Angaben",
+      "ru": "Если сведений нет"
+     },
+     "text": "Liegen uns keine Nachweise vor, setzen wir den Beitrag nach der Beitragsbemessungsgrenze fest (Höchstbeitrag).",
+     "note": {
+      "de": "Das erlaubt das Gesetz, solange Nachweise fehlen. Reichen Sie die Nachweise innerhalb von zwölf Monaten nach, wird auf Antrag neu festgesetzt. Auch bei sehr kleinem Einkommen gibt es einen Mindestbeitrag.",
+      "ru": "Закон это разрешает, пока подтверждений нет. Если прислать их в течение 12 месяцев, взнос по заявлению пересчитают. И даже при очень маленьком доходе есть минимальный взнос.",
+      "refs": [
+       "sgb-v 240 1",
+       "sgb-v 240 4"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Pflegeversicherung",
+      "ru": "Страхование по уходу"
+     },
+     "text": "Mit Ihrer Krankenversicherung sind Sie auch in unserer Pflegekasse versichert.",
+     "note": {
+      "de": "Wer gesetzlich krankenversichert ist, ist auch in der sozialen Pflegeversicherung. Das gilt auch für freiwillige Mitglieder.",
+      "ru": "Кто застрахован в государственной больничной кассе, тот застрахован и в социальном страховании по уходу. Это касается и добровольных членов.",
+      "refs": [
+       "sgb-xi 1 2",
+       "sgb-xi 20 3"
+      ]
+     }
+    }
+   ],
+   "deadlines": [
+    {
+     "de": "Austritt aus der Anschlussversicherung: innerhalb von zwei Wochen nach dem Hinweis der Krankenkasse, mit Nachweis einer anderen Absicherung.",
+     "ru": "Выход из продолжающейся страховки: в течение двух недель после уведомления кассы и с доказательством другой страховки.",
+     "refs": [
+      "sgb-v 188 4"
+     ]
+    },
+    {
+     "de": "Auskünfte und wichtige Änderungen müssen Sie unverzüglich mitteilen. Für den Fragebogen nennt die Kasse eine Frist im Brief.",
+     "ru": "Сведения и важные изменения нужно сообщать без промедления. Срок для анкеты касса указывает в письме.",
+     "refs": [
+      "sgb-v 206 1"
+     ]
+    },
+    {
+     "de": "Widerspruch gegen einen Bescheid über Mitgliedschaft oder Beitrag: innerhalb eines Monats nach Bekanntgabe. Ein Brief per Post gilt am vierten Tag nach der Aufgabe zur Post als bekannt gegeben.",
+     "ru": "Возражение против решения о членстве или о взносе: в течение месяца после Bekanntgabe. Письмо по почте считается полученным на четвёртый день после сдачи на почту.",
+     "refs": [
+      "sgg 84 1",
+      "sgb-x 37 2"
+     ]
+    },
+    {
+     "de": "An eine gewählte Krankenkasse sind Sie mindestens zwölf Monate gebunden. Danach können Sie zum Ende des übernächsten Monats kündigen.",
+     "ru": "С выбранной больничной кассой вы связаны минимум 12 месяцев. После этого можно расторгнуть членство с окончанием второго месяца после месяца заявления.",
+     "refs": [
+      "sgb-v 175 4"
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "de": "Prüfen Sie, ob Sie anders versichert sein können, zum Beispiel über die Familienversicherung oder eine neue Arbeit.",
+     "ru": "Проверьте, можете ли вы быть застрахованы иначе — например, через семейную страховку или новую работу.",
+     "refs": [
+      "sgb-v 10 1",
+      "sgb-v 5 1"
+     ]
+    },
+    {
+     "de": "Füllen Sie den Fragebogen vollständig aus und legen Sie Nachweise bei. Behalten Sie Kopien.",
+     "ru": "Заполните анкету полностью и приложите подтверждения. Сохраните копии.",
+     "refs": [
+      "sgb-v 206 1"
+     ]
+    },
+    {
+     "de": "Haben Sie die Versicherungspflicht ohne andere Absicherung erst spät gemeldet, soll die Kasse die Nachzahlung angemessen ermäßigen. Säumniszuschläge darauf werden ganz erlassen.",
+     "ru": "Если вы поздно сообщили, что у вас не было другой страховки и вы подлежите обязательному страхованию, касса должна разумно уменьшить доплату. Пени на неё списываются полностью.",
+     "refs": [
+      "sgb-v 256a 1"
+     ]
+    },
+    {
+     "de": "Können Sie die Beiträge nicht zahlen, fragen Sie nach Stundung oder Ratenzahlung. Bei Hilfebedürftigkeit fragen Sie beim Jobcenter oder Sozialamt nach Übernahme der Beiträge.",
+     "ru": "Если не можете платить взносы, спросите об отсрочке или рассрочке. Если вы нуждаетесь в помощи, спросите в Jobcenter или социальном ведомстве (Sozialamt), не возьмут ли они взносы на себя.",
+     "refs": [
+      "sgb-iv 76 2",
+      "sgb-v 16 3a",
+      "sgb-v 16 3b"
+     ]
+    },
+    {
+     "de": "Sie dürfen eine andere gesetzliche Krankenkasse wählen. Die gewählte Kasse darf Ihre Mitgliedschaft nicht ablehnen.",
+     "ru": "Можно выбрать другую государственную больничную кассу. Выбранная касса не вправе отказать вам в членстве.",
+     "refs": [
+      "sgb-v 175 1"
+     ]
+    },
+    {
+     "de": "Lassen Sie sich von der Krankenkasse beraten. Sie muss Sie über Ihre Rechte und Pflichten informieren.",
+     "ru": "Попросите кассу проконсультировать вас. Она обязана разъяснять ваши права и обязанности.",
+     "refs": [
+      "sgb-i 14"
+     ]
+    }
+   ],
+   "help": [
+    "Unabhängige Patientenberatung Deutschland (UPD)",
+    "Migrationsberatung",
+    "Verbraucherzentrale",
+    "Beratungshilfe (Amtsgericht)"
+   ],
+   "terms": [
+    "Krankenversicherung",
+    "Bescheid",
+    "Widerspruch",
+    "Widerspruchsfrist",
+    "Bekanntgabe",
+    "Erlass",
+    "Frist",
+    "Beratungshilfe"
+   ]
+  },
+  {
+   "key": "pflegekasse-pflegegrad",
+   "group": {
+    "de": "Krankenkasse und Pflegekasse",
+    "ru": "Больничная касса и касса по уходу"
+   },
+   "sender": {
+    "de": "Pflegekasse",
+    "ru": "касса по уходу (Pflegekasse)"
+   },
+   "title": {
+    "de": "Bescheid über den Pflegegrad",
+    "ru": "Решение о степени потребности в уходе (Bescheid über den Pflegegrad)"
+   },
+   "short": {
+    "de": "Die Pflegekasse entscheidet, ob Pflegebedürftigkeit vorliegt und welcher Pflegegrad gilt. Widerspruch ist innerhalb eines Monats nach Bekanntgabe möglich.",
+    "ru": "Касса по уходу решает, нуждается ли человек в уходе и какая у него степень потребности (Pflegegrad). Возражение (Widerspruch) можно подать в течение месяца после Bekanntgabe.",
+    "refs": [
+     "sgb-xi 15 1",
+     "sgb-xi 18c 1",
+     "sgg 84 1"
+    ]
+   },
+   "recognize": [
+    {
+     "de": "Vor dem Bescheid prüft der Medizinische Dienst oder ein anderer unabhängiger Gutachter. Die Untersuchung findet in der Regel in der Wohnung statt.",
+     "ru": "Перед решением проводит экспертизу медицинская служба (Medizinischer Dienst) или другой независимый эксперт. Осмотр, как правило, проходит у человека дома.",
+     "refs": [
+      "sgb-xi 18 1",
+      "sgb-xi 18a 2"
+     ]
+    },
+    {
+     "de": "Es gibt fünf Pflegegrade. Sie richten sich nach Punkten aus sechs Bereichen, zum Beispiel Mobilität und Selbstversorgung.",
+     "ru": "Степеней потребности в уходе пять. Они определяются по баллам в шести областях — например, подвижность и самообслуживание.",
+     "refs": [
+      "sgb-xi 14 2",
+      "sgb-xi 15 2",
+      "sgb-xi 15 3"
+     ]
+    },
+    {
+     "de": "Mit dem Bescheid kommt normalerweise das Gutachten. Das gilt nicht, wenn Sie der Übersendung widersprochen haben.",
+     "ru": "Вместе с решением обычно присылают заключение эксперта (Gutachten). Кроме случая, когда вы отказались его получать.",
+     "refs": [
+      "sgb-xi 18c 2"
+     ]
+    }
+   ],
+   "sample": [
+    {
+     "part": {
+      "de": "Entscheidung",
+      "ru": "Решение"
+     },
+     "text": "Auf Ihren Antrag vom 3. Februar stellen wir fest: Bei Ihnen liegen erhebliche Beeinträchtigungen der Selbständigkeit vor. Wir ordnen Sie ab 1. Februar dem Pflegegrad 2 zu.",
+     "note": {
+      "de": "Leistungen gibt es ab dem Antrag. Wird der Antrag erst in einem späteren Monat gestellt, zählt der Beginn des Antragsmonats.",
+      "ru": "Выплаты и услуги полагаются с момента заявления. Если заявление подано позже, чем в месяц, когда возникла потребность в уходе, отсчёт идёт с начала месяца заявления.",
+      "refs": [
+       "sgb-xi 33 1"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Ergebnis des Gutachtens",
+      "ru": "Итог экспертизы"
+     },
+     "text": "Die Gutachterin hat 38,75 Gesamtpunkte ermittelt. Das entspricht dem Pflegegrad 2 (27 bis unter 47,5 Gesamtpunkte).",
+     "note": {
+      "de": "Die Grenzen der Pflegegrade stehen im Gesetz. Ab 12,5 Punkten gibt es Pflegegrad 1, ab 90 Punkten Pflegegrad 5. Die Kasse muss das Ergebnis verständlich erklären.",
+      "ru": "Границы степеней установлены законом: от 12,5 баллов — степень 1, от 90 баллов — степень 5. Касса обязана понятно объяснить результат.",
+      "refs": [
+       "sgb-xi 15 3",
+       "sgb-xi 18c 2"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Leistungen",
+      "ru": "Выплаты"
+     },
+     "text": "Sie haben Pflegegeld beantragt. Es beträgt bei Pflegegrad 2 monatlich 347 Euro.",
+     "note": {
+      "de": "Pflegegeld gibt es ab Pflegegrad 2. Wer Pflegegeld bekommt, muss halbjährlich eine Beratung in der eigenen Wohnung abrufen.",
+      "ru": "Денежное пособие по уходу (Pflegegeld) положено начиная со степени 2. Кто его получает, должен раз в полгода приглашать консультанта к себе домой (Beratung in der eigenen Häuslichkeit).",
+      "refs": [
+       "sgb-xi 37 1",
+       "sgb-xi 37 3"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Befristung",
+      "ru": "Ограничение срока"
+     },
+     "text": "Die Zuordnung zum Pflegegrad 2 ist bis zum 31. Januar 2028 befristet.",
+     "note": {
+      "de": "Eine Befristung ist erlaubt, wenn eine Besserung zu erwarten ist. Vor dem Ende muss die Kasse rechtzeitig prüfen und Ihnen das Ergebnis mitteilen.",
+      "ru": "Ограничить срок можно, если ожидается улучшение. До окончания срока касса обязана заранее всё проверить и сообщить вам результат.",
+      "refs": [
+       "sgb-xi 33 1"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Rechtsbehelfsbelehrung",
+      "ru": "Разъяснение о праве обжалования"
+     },
+     "text": "Gegen diesen Bescheid können Sie innerhalb eines Monats nach Bekanntgabe Widerspruch erheben. Der Widerspruch ist schriftlich oder zur Niederschrift bei der Pflegekasse einzureichen.",
+     "note": {
+      "de": "Hilft die Pflegekasse dem Widerspruch nicht ab, kommt ein Widerspruchsbescheid. Danach ist Klage beim Sozialgericht möglich.",
+      "ru": "Если касса не удовлетворит возражение, она вынесет решение по возражению (Widerspruchsbescheid). После этого можно подать иск в социальный суд (Sozialgericht).",
+      "refs": [
+       "sgg 85 1",
+       "sgg 85 2",
+       "sgg 87 2",
+       "sgg 51 1"
+      ]
+     }
+    }
+   ],
+   "deadlines": [
+    {
+     "de": "Widerspruch: innerhalb eines Monats nach Bekanntgabe. Ein Brief per Post gilt am vierten Tag nach der Aufgabe zur Post als bekannt gegeben.",
+     "ru": "Возражение: в течение месяца после Bekanntgabe. Письмо по почте считается полученным на четвёртый день после сдачи на почту.",
+     "refs": [
+      "sgg 84 1",
+      "sgb-x 37 2"
+     ]
+    },
+    {
+     "de": "Klage nach dem Widerspruchsbescheid: innerhalb eines Monats nach dessen Bekanntgabe.",
+     "ru": "Иск после решения по возражению: в течение месяца после его Bekanntgabe.",
+     "refs": [
+      "sgg 87 1",
+      "sgg 87 2"
+     ]
+    },
+    {
+     "de": "Die Pflegekasse muss spätestens 25 Arbeitstage nach dem Antrag schriftlich entscheiden. Sonst zahlt sie für jede begonnene Woche Verspätung 70 Euro, außer sie hat die Verzögerung nicht zu vertreten.",
+     "ru": "Касса по уходу должна дать письменное решение не позже чем через 25 рабочих дней после заявления. Иначе она платит 70 евро за каждую начатую неделю опоздания — если только задержка возникла не по её вине.",
+     "refs": [
+      "sgb-xi 18c 1",
+      "sgb-xi 18c 5"
+     ]
+    },
+    {
+     "de": "Fehlt die Rechtsbehelfsbelehrung oder ist sie falsch, gilt eine Frist von einem Jahr.",
+     "ru": "Если разъяснения о праве обжалования нет или оно неверное, срок — один год.",
+     "refs": [
+      "sgg 66 2",
+      "sgg 84 2"
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "de": "Lesen Sie das Gutachten genau. Stimmen die Angaben zu Alltag, Hilfebedarf und Krankheiten?",
+     "ru": "Внимательно прочитайте заключение эксперта. Верно ли описаны повседневная жизнь, потребность в помощи и болезни?",
+     "refs": [
+      "sgb-xi 18b 1",
+      "sgb-xi 18c 2"
+     ]
+    },
+    {
+     "de": "Haben Sie das Gutachten nicht bekommen, können Sie es auch später verlangen.",
+     "ru": "Если заключение вам не прислали, его можно потребовать и позже.",
+     "refs": [
+      "sgb-xi 18c 2"
+     ]
+    },
+    {
+     "de": "Sie können Einsicht in die Akten verlangen, soweit Sie das für Ihre Rechte brauchen.",
+     "ru": "Можно потребовать ознакомления с материалами дела, если это нужно для защиты ваших прав.",
+     "refs": [
+      "sgb-x 25 1",
+      "sgb-xi 46 2"
+     ]
+    },
+    {
+     "de": "Ist der Zustand später deutlich schlechter, können Sie einen neuen Antrag stellen. Eine wesentliche Änderung führt zu einer neuen Entscheidung.",
+     "ru": "Если состояние позже заметно ухудшится, можно подать новое заявление. Существенное изменение ведёт к новому решению.",
+     "refs": [
+      "sgb-x 48 1",
+      "sgb-xi 33 1"
+     ]
+    },
+    {
+     "de": "Bei Beschwerden über den Medizinischen Dienst können Sie sich vertraulich an dessen Ombudsperson wenden.",
+     "ru": "С жалобой на работу медицинской службы можно конфиденциально обратиться к её уполномоченному по жалобам (Ombudsperson).",
+     "refs": [
+      "sgb-v 278 3",
+      "sgb-xi 18c 2"
+     ]
+    },
+    {
+     "de": "Sie haben Anspruch auf Pflegeberatung. Die Pflegekasse soll Ihnen eine Pflegeberaterin oder einen Pflegeberater nennen.",
+     "ru": "У вас есть право на консультацию по уходу (Pflegeberatung). Касса должна назвать вам консультанта.",
+     "refs": [
+      "sgb-xi 7a 1",
+      "sgb-xi 28 1a"
+     ]
+    },
+    {
+     "de": "Das Verfahren beim Sozialgericht ist für Versicherte kostenfrei.",
+     "ru": "Для застрахованных разбирательство в социальном суде бесплатное.",
+     "refs": [
+      "sgg 183"
+     ]
+    }
+   ],
+   "help": [
+    "Pflegestützpunkt",
+    "Pflegeberatung der Pflegekasse",
+    "Sozialverband",
+    "Beratungshilfe (Amtsgericht)"
+   ],
+   "terms": [
+    "Bescheid",
+    "Antrag",
+    "Widerspruch",
+    "Widerspruchsfrist",
+    "Widerspruchsbescheid",
+    "Bekanntgabe",
+    "Rechtsbehelfsbelehrung",
+    "Akteneinsicht",
+    "Klagefrist",
+    "Sozialgericht",
+    "Beratungshilfe"
+   ]
+  },
+  {
+   "key": "meldebehoerde-anmeldung",
+   "group": {
+    "de": "Meldebehörde",
+    "ru": "Ведомство регистрации (Meldebehörde)"
+   },
+   "sender": {
+    "de": "Meldebehörde (zum Beispiel Bürgeramt, Einwohnermeldeamt)",
+    "ru": "ведомство регистрации (Meldebehörde: например, Bürgeramt, Einwohnermeldeamt)"
+   },
+   "title": {
+    "de": "Aufforderung zur Anmeldung",
+    "ru": "Требование зарегистрироваться по месту жительства (Aufforderung zur Anmeldung)"
+   },
+   "short": {
+    "de": "Die Meldebehörde fordert Sie auf, sich für Ihre Wohnung anzumelden. Die Anmeldung ist innerhalb von zwei Wochen nach dem Einzug Pflicht.",
+    "ru": "Ведомство регистрации требует, чтобы вы зарегистрировались по адресу своего жилья. Зарегистрироваться обязательно в течение двух недель после въезда.",
+    "refs": [
+     "bmg 17 1",
+     "bmg 25"
+    ]
+   },
+   "recognize": [
+    {
+     "de": "Die Meldebehörde hat Hinweise, dass Sie in einer Wohnung wohnen, aber nicht angemeldet sind. Dann muss sie den Sachverhalt von Amts wegen klären.",
+     "ru": "У ведомства есть сведения, что вы живёте в квартире, но не зарегистрированы. Тогда оно обязано само выяснить обстоятельства.",
+     "refs": [
+      "bmg 6 3",
+      "bmg 6 1"
+     ]
+    },
+    {
+     "de": "Sie darf zum Beispiel den Eigentümer oder Wohnungsgeber fragen, wer in der Wohnung wohnt.",
+     "ru": "Например, оно может спросить собственника или арендодателя (Wohnungsgeber), кто живёт в квартире.",
+     "refs": [
+      "bmg 19 5"
+     ]
+    },
+    {
+     "de": "Der Brief ist noch kein Bußgeld. Eine verspätete Anmeldung kann aber eine Ordnungswidrigkeit sein.",
+     "ru": "Это письмо — ещё не штраф. Но опоздание с регистрацией может быть административным правонарушением (Ordnungswidrigkeit).",
+     "refs": [
+      "bmg 54 2"
+     ]
+    }
+   ],
+   "sample": [
+    {
+     "part": {
+      "de": "Aufforderung",
+      "ru": "Требование"
+     },
+     "text": "Nach unseren Erkenntnissen wohnen Sie seit dem 1. März in der Musterstraße 5. Eine Anmeldung liegt uns nicht vor. Bitte melden Sie sich bis zum 15. April an.",
+     "note": {
+      "de": "Wer eine Wohnung bezieht, muss sich innerhalb von zwei Wochen nach dem Einzug bei der Meldebehörde anmelden.",
+      "ru": "Кто въезжает в жильё, обязан зарегистрироваться в ведомстве в течение двух недель после въезда.",
+      "refs": [
+       "bmg 17 1"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Unterlagen",
+      "ru": "Документы"
+     },
+     "text": "Bringen Sie bitte mit: Personalausweis oder Reisepass und die Bestätigung des Wohnungsgebers.",
+     "note": {
+      "de": "Zur Anmeldung gehören der Meldeschein, ein Ausweis oder Pass und die Bestätigung des Wohnungsgebers. Familienangehörige mit demselben Einzug sollen einen gemeinsamen Meldeschein nutzen.",
+      "ru": "Для регистрации нужны бланк (Meldeschein), удостоверение личности или паспорт и подтверждение арендодателя. Члены семьи, въехавшие вместе, должны заполнять один общий бланк.",
+      "refs": [
+       "bmg 23 1",
+       "bmg 23 4"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Wohnungsgeberbestätigung",
+      "ru": "Подтверждение арендодателя"
+     },
+     "text": "Die Wohnungsgeberbestätigung stellt Ihr Vermieter oder eine von ihm beauftragte Person aus.",
+     "note": {
+      "de": "Der Wohnungsgeber muss den Einzug innerhalb der zwei Wochen bestätigen. Bekommen Sie die Bestätigung nicht rechtzeitig, sagen Sie das der Meldebehörde sofort.",
+      "ru": "Арендодатель обязан подтвердить въезд в течение тех же двух недель. Если вы не получили подтверждение вовремя, сразу сообщите об этом в ведомство.",
+      "refs": [
+       "bmg 19 1",
+       "bmg 19 2"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Vorsprache",
+      "ru": "Явка лично"
+     },
+     "text": "Bitte sprechen Sie persönlich bei uns vor. Einen Termin können Sie online oder telefonisch vereinbaren.",
+     "note": {
+      "de": "Auf Verlangen der Meldebehörde müssen Sie Auskünfte geben, Unterlagen vorlegen und persönlich erscheinen.",
+      "ru": "По требованию ведомства вы обязаны дать сведения, предъявить документы и явиться лично.",
+      "refs": [
+       "bmg 25"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Hinweis auf Bußgeld",
+      "ru": "Предупреждение о штрафе"
+     },
+     "text": "Wer sich nicht oder nicht rechtzeitig anmeldet, handelt ordnungswidrig. Das kann mit einer Geldbuße geahndet werden.",
+     "note": {
+      "de": "Die Geldbuße kann bis zu 1.000 Euro betragen. Bei Fahrlässigkeit ist das Höchstmaß die Hälfte.",
+      "ru": "Штраф может составить до 1000 евро. При неосторожности (Fahrlässigkeit) максимум — половина этой суммы.",
+      "refs": [
+       "bmg 54 2",
+       "bmg 54 3",
+       "owig 17 2"
+      ]
+     }
+    }
+   ],
+   "deadlines": [
+    {
+     "de": "Anmeldung: innerhalb von zwei Wochen nach dem Einzug.",
+     "ru": "Регистрация: в течение двух недель после въезда.",
+     "refs": [
+      "bmg 17 1"
+     ]
+    },
+    {
+     "de": "Bestätigung des Wohnungsgebers: ebenfalls innerhalb dieser zwei Wochen.",
+     "ru": "Подтверждение арендодателя: тоже в течение этих двух недель.",
+     "refs": [
+      "bmg 19 1"
+     ]
+    },
+    {
+     "de": "Sind Sie schon woanders in Deutschland gemeldet und bleiben höchstens sechs Monate, müssen Sie sich nicht anmelden. Danach gilt wieder die Frist von zwei Wochen.",
+     "ru": "Если вы уже зарегистрированы в другом месте в Германии и живёте здесь не дольше шести месяцев, регистрироваться не нужно. После этого снова действует срок в две недели.",
+     "refs": [
+      "bmg 27 2"
+     ]
+    },
+    {
+     "de": "Die Frist für die Vorsprache nennt die Meldebehörde im Brief.",
+     "ru": "Срок для явки ведомство указывает в письме.",
+     "refs": [
+      "bmg 25"
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "de": "Melden Sie sich so bald wie möglich an, auch wenn die zwei Wochen schon vorbei sind.",
+     "ru": "Зарегистрируйтесь как можно скорее, даже если две недели уже прошли.",
+     "refs": [
+      "bmg 17 1"
+     ]
+    },
+    {
+     "de": "Bitten Sie Ihren Vermieter früh um die Wohnungsgeberbestätigung. Er muss Ihnen den Einzug bestätigen.",
+     "ru": "Заранее попросите у арендодателя подтверждение о въезде. Он обязан его выдать.",
+     "refs": [
+      "bmg 19 1"
+     ]
+    },
+    {
+     "de": "Haben Sie mehrere Wohnungen, sagen Sie bei der Anmeldung, welche Ihre Hauptwohnung ist. Das ist die Wohnung, die Sie vorwiegend benutzen.",
+     "ru": "Если у вас несколько жилищ, при регистрации укажите основное (Hauptwohnung). Это то жильё, которым вы преимущественно пользуетесь.",
+     "refs": [
+      "bmg 21 4",
+      "bmg 21 2"
+     ]
+    },
+    {
+     "de": "Kinder unter 16 Jahren meldet an, in wessen Wohnung sie einziehen, zum Beispiel die Eltern.",
+     "ru": "Детей до 16 лет регистрирует тот, в чьё жильё они въезжают, — например, родители.",
+     "refs": [
+      "bmg 17 3"
+     ]
+    },
+    {
+     "de": "Bei einer elektronischen Anmeldung kann statt der Bestätigung ein Code genügen. Die Behörde schickt ihn an die neue Adresse.",
+     "ru": "При электронной регистрации вместо подтверждения арендодателя может хватить кода. Ведомство присылает его на новый адрес.",
+     "refs": [
+      "bmg 23a 3"
+     ]
+    },
+    {
+     "de": "Melden Sie sich nur für eine Wohnung an, in der Sie wirklich wohnen. Eine falsche Anmeldung ist ebenfalls eine Ordnungswidrigkeit.",
+     "ru": "Регистрируйтесь только там, где действительно живёте. Неправильная регистрация — тоже административное правонарушение.",
+     "refs": [
+      "bmg 54 2",
+      "bmg 19 6"
+     ]
+    },
+    {
+     "de": "Nach der Anmeldung bekommen Sie kostenlos eine Meldebestätigung. Bewahren Sie sie gut auf.",
+     "ru": "После регистрации вам бесплатно выдают подтверждение (Meldebestätigung). Храните его.",
+     "refs": [
+      "bmg 24 2"
+     ]
+    }
+   ],
+   "help": [
+    "Migrationsberatung",
+    "Mieterverein",
+    "Beratungshilfe (Amtsgericht)"
+   ],
+   "terms": [
+    "Meldepflicht",
+    "Wohnungsgeberbestätigung",
+    "Vermieter",
+    "Ordnungswidrigkeit",
+    "Bußgeld",
+    "Frist",
+    "Beratungshilfe"
+   ]
+  },
+  {
+   "key": "meldebehoerde-bussgeld",
+   "group": {
+    "de": "Meldebehörde",
+    "ru": "Ведомство регистрации (Meldebehörde)"
+   },
+   "sender": {
+    "de": "Meldebehörde oder Bußgeldstelle",
+    "ru": "ведомство регистрации (Meldebehörde) или ведомство по штрафам (Bußgeldstelle)"
+   },
+   "title": {
+    "de": "Anhörung wegen verspäteter Anmeldung (Bußgeldverfahren)",
+    "ru": "Запрос объяснений из-за опоздания с регистрацией (Anhörung im Bußgeldverfahren)"
+   },
+   "short": {
+    "de": "Die Behörde wirft Ihnen vor, dass Sie sich nicht rechtzeitig angemeldet haben, und gibt Ihnen Gelegenheit zur Äußerung. Gegen einen späteren Bußgeldbescheid haben Sie nur zwei Wochen ab Zustellung für den Einspruch.",
+    "ru": "Ведомство обвиняет вас в том, что вы не зарегистрировались вовремя, и даёт возможность высказаться. На возражение (Einspruch) против последующего постановления о штрафе будет только две недели после вручения.",
+    "refs": [
+     "bmg 54 2",
+     "owig 55 1",
+     "owig 67 1"
+    ]
+   },
+   "recognize": [
+    {
+     "de": "Der Brief nennt den Vorwurf: Anmeldung zu spät, falsch oder gar nicht. Sie werden als Betroffener angehört, also als die Person, der man den Verstoß vorwirft.",
+     "ru": "В письме указано обвинение: регистрация с опозданием, неправильная или её нет совсем. Вас опрашивают как лицо, которому вменяют нарушение (Betroffener).",
+     "refs": [
+      "bmg 54 2",
+      "owig 55 1"
+     ]
+    },
+    {
+     "de": "Die Anhörung ist noch keine Entscheidung. Danach kann die Behörde einen Bußgeldbescheid erlassen oder das Verfahren einstellen.",
+     "ru": "Запрос объяснений — ещё не решение. После него ведомство может вынести постановление о штрафе или прекратить дело.",
+     "refs": [
+      "owig 65",
+      "owig 47 1"
+     ]
+    },
+    {
+     "de": "Bei geringfügigen Verstößen ist statt eines Bußgeldbescheids auch eine Verwarnung möglich, mit Verwarnungsgeld von 5 bis 55 Euro.",
+     "ru": "При незначительных нарушениях вместо постановления возможно предупреждение (Verwarnung) с денежной суммой от 5 до 55 евро.",
+     "refs": [
+      "owig 56 1"
+     ]
+    }
+   ],
+   "sample": [
+    {
+     "part": {
+      "de": "Betreff",
+      "ru": "Тема"
+     },
+     "text": "Anhörung im Bußgeldverfahren – Ordnungswidrigkeit nach dem Bundesmeldegesetz",
+     "note": {
+      "de": "Bevor die Behörde entscheidet, muss sie Ihnen Gelegenheit geben, sich zu dem Vorwurf zu äußern.",
+      "ru": "Прежде чем принять решение, ведомство должно дать вам возможность высказаться по обвинению.",
+      "refs": [
+       "owig 55 1"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Tatvorwurf",
+      "ru": "Обвинение"
+     },
+     "text": "Sie sind am 1. März in die Wohnung Musterstraße 5 eingezogen. Angemeldet haben Sie sich erst am 20. Mai. Damit haben Sie die Frist von zwei Wochen überschritten.",
+     "note": {
+      "de": "Wer sich vorsätzlich oder fahrlässig nicht rechtzeitig anmeldet, handelt ordnungswidrig.",
+      "ru": "Кто умышленно или по неосторожности не зарегистрировался вовремя, совершает административное правонарушение.",
+      "refs": [
+       "bmg 54 2",
+       "bmg 17 1"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Höhe der Geldbuße",
+      "ru": "Размер штрафа"
+     },
+     "text": "Die Ordnungswidrigkeit kann mit einer Geldbuße bis zu 1.000 Euro geahndet werden.",
+     "note": {
+      "de": "Bei Fahrlässigkeit sind höchstens 500 Euro möglich. Die Höhe richtet sich nach der Bedeutung der Tat, dem Vorwurf und auch nach Ihren wirtschaftlichen Verhältnissen.",
+      "ru": "При неосторожности — не больше 500 евро. Размер зависит от значимости нарушения, степени вины, а также от вашего материального положения.",
+      "refs": [
+       "bmg 54 3",
+       "owig 17 2",
+       "owig 17 3"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Angaben zur Person",
+      "ru": "Личные данные"
+     },
+     "text": "Angaben zur Person (Pflichtangaben): Name, Vorname, Geburtsdatum, Geburtsort, Anschrift, Familienstand, Beruf, Staatsangehörigkeit",
+     "note": {
+      "de": "Diese Angaben müssen Sie machen. Falsche oder verweigerte Angaben zur Person sind selbst eine Ordnungswidrigkeit.",
+      "ru": "Эти данные указать обязательно. Ложные данные о себе или отказ их сообщить — сами по себе правонарушение.",
+      "refs": [
+       "owig 111 1"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Angaben zur Sache",
+      "ru": "Объяснения по существу"
+     },
+     "text": "Angaben zur Sache (freiwillig): Bitte teilen Sie uns mit, warum Sie sich nicht rechtzeitig angemeldet haben.",
+     "note": {
+      "de": "Zur Sache müssen Sie nichts sagen. Sie dürfen aber Gründe und Beweise nennen, die Sie entlasten.",
+      "ru": "По существу дела вы не обязаны ничего говорить. Но можете назвать причины и доказательства в свою пользу.",
+      "refs": [
+       "owig 46 1",
+       "stpo 136 1",
+       "stpo 163a 2"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Frist",
+      "ru": "Срок"
+     },
+     "text": "Bitte antworten Sie innerhalb von zwei Wochen nach Zugang dieses Schreibens.",
+     "note": {
+      "de": "Diese Frist setzt die Behörde. Antworten Sie nicht, kann sie trotzdem einen Bußgeldbescheid erlassen.",
+      "ru": "Этот срок устанавливает ведомство. Если не ответить, оно всё равно может вынести постановление о штрафе.",
+      "refs": [
+       "owig 55 1",
+       "owig 65"
+      ]
+     }
+    }
+   ],
+   "deadlines": [
+    {
+     "de": "Eine Frist für die Antwort auf die Anhörung steht nicht im Gesetz. Die Behörde nennt sie im Brief.",
+     "ru": "В законе срок для ответа на запрос объяснений не установлен. Ведомство указывает его в письме.",
+     "refs": [
+      "owig 55 1"
+     ]
+    },
+    {
+     "de": "Einspruch gegen einen späteren Bußgeldbescheid: zwei Wochen nach Zustellung, bei der Behörde, die ihn erlassen hat.",
+     "ru": "Возражение против последующего постановления о штрафе: две недели после вручения, подаётся в ведомство, которое его вынесло.",
+     "refs": [
+      "owig 67 1"
+     ]
+    },
+    {
+     "de": "Zahlung nach einem Bußgeldbescheid: spätestens zwei Wochen nach Rechtskraft.",
+     "ru": "Оплата по постановлению о штрафе: не позже чем через две недели после вступления его в силу.",
+     "refs": [
+      "owig 66 2"
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "de": "Geben Sie Ihre Personalien vollständig und richtig an.",
+     "ru": "Укажите свои личные данные полностью и правильно.",
+     "refs": [
+      "owig 111 1"
+     ]
+    },
+    {
+     "de": "Ob Sie sich zur Sache äußern, entscheiden Sie selbst. Sie können zum Beispiel erklären, warum die Anmeldung später war.",
+     "ru": "Давать ли объяснения по существу, решаете вы сами. Можно, например, объяснить, почему регистрация была позже.",
+     "refs": [
+      "stpo 136 1",
+      "owig 46 1"
+     ]
+    },
+    {
+     "de": "Haben Sie der Meldebehörde früh mitgeteilt, dass Sie keine Wohnungsgeberbestätigung bekommen, können Sie das nennen.",
+     "ru": "Если вы вовремя сообщили ведомству, что не получили подтверждение арендодателя, можно на это сослаться.",
+     "refs": [
+      "bmg 19 2"
+     ]
+    },
+    {
+     "de": "Die Behörde entscheidet nach pflichtgemäßem Ermessen, ob sie die Tat verfolgt. Sie kann das Verfahren auch einstellen.",
+     "ru": "Ведомство по своему обязательному усмотрению решает, преследовать ли нарушение. Оно может и прекратить дело.",
+     "refs": [
+      "owig 47 1"
+     ]
+    },
+    {
+     "de": "Sie können bei der Behörde Akteneinsicht beantragen.",
+     "ru": "Можно попросить ведомство ознакомить вас с материалами дела.",
+     "refs": [
+      "owig 49 1"
+     ]
+    },
+    {
+     "de": "Kommt ein Bußgeldbescheid, prüfen Sie Name, Tat, Zeit und Ort. Zur Geldbuße kommen eine Gebühr von mindestens 25 Euro und Auslagen.",
+     "ru": "Если придёт постановление о штрафе, проверьте имя, нарушение, время и место. К штрафу добавляются пошлина не меньше 25 евро и расходы.",
+     "refs": [
+      "owig 66 1",
+      "owig 107 1",
+      "owig 107 3"
+     ]
+    }
+   ],
+   "help": [
+    "Migrationsberatung",
+    "Rechtsanwalt",
+    "Beratungshilfe (Amtsgericht)"
+   ],
+   "terms": [
+    "Anhörungsbogen",
+    "Ordnungswidrigkeit",
+    "Bußgeld",
+    "Bußgeldbescheid",
+    "Einspruch gegen den Bußgeldbescheid",
+    "Verwarnungsgeld",
+    "Aussageverweigerungsrecht",
+    "Akteneinsicht",
+    "Meldepflicht",
+    "Zustellung",
+    "Beratungshilfe"
+   ]
+  },
+  {
+   "key": "meldebehoerde-auskunftssperre",
+   "group": {
+    "de": "Meldebehörde",
+    "ru": "Ведомство регистрации (Meldebehörde)"
+   },
+   "sender": {
+    "de": "Meldebehörde",
+    "ru": "ведомство регистрации (Meldebehörde)"
+   },
+   "title": {
+    "de": "Bescheid über eine Auskunftssperre im Melderegister",
+    "ru": "Решение о запрете выдачи сведений из регистра жителей (Auskunftssperre)"
+   },
+   "short": {
+    "de": "Die Meldebehörde entscheidet über Ihren Antrag, Auskünfte über Ihre Adresse aus dem Melderegister zu sperren. Eine eingetragene Sperre gilt zwei Jahre und kann auf Antrag verlängert werden.",
+    "ru": "Ведомство регистрации решает по вашему заявлению закрыть выдачу сведений о вашем адресе из регистра жителей. Внесённый запрет действует два года, его можно продлить по заявлению.",
+    "refs": [
+     "bmg 51 1",
+     "bmg 51 4"
+    ]
+   },
+   "recognize": [
+    {
+     "de": "Ohne Sperre dürfen auch Privatpersonen und Firmen Ihren Namen und Ihre Adresse erfahren. Das heißt einfache Melderegisterauskunft.",
+     "ru": "Без запрета ваше имя и адрес могут узнать и частные лица, и фирмы. Это называется простой справкой из регистра (einfache Melderegisterauskunft).",
+     "refs": [
+      "bmg 44 1",
+      "bmg 44 3"
+     ]
+    },
+    {
+     "de": "Eine Auskunftssperre gibt es, wenn Tatsachen eine Gefahr für Leben, Gesundheit, Freiheit oder ähnliche Interessen zeigen. Dazu zählen auch Bedrohungen, Beleidigungen und Nachstellungen.",
+     "ru": "Запрет вносят, если факты указывают на опасность для жизни, здоровья, свободы или похожих интересов. Сюда относятся и угрозы, оскорбления, преследование.",
+     "refs": [
+      "bmg 51 1"
+     ]
+    },
+    {
+     "de": "Die Sperre ist kostenlos. Die Behörde trägt sie auf Antrag oder von sich aus ein.",
+     "ru": "Запрет бесплатный. Ведомство вносит его по заявлению или по собственной инициативе.",
+     "refs": [
+      "bmg 51 1"
+     ]
+    }
+   ],
+   "sample": [
+    {
+     "part": {
+      "de": "Entscheidung",
+      "ru": "Решение"
+     },
+     "text": "Auf Ihren Antrag vom 2. Mai tragen wir eine Auskunftssperre im Melderegister ein. Die Sperre gilt bis zum 1. Mai 2028.",
+     "note": {
+      "de": "Die Sperre ist auf zwei Jahre befristet. Vor der Aufhebung muss die Behörde Sie informieren, wenn sie Sie erreichen kann.",
+      "ru": "Запрет ограничен двумя годами. Перед отменой ведомство должно вас известить, если может с вами связаться.",
+      "refs": [
+       "bmg 51 4"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Wirkung",
+      "ru": "Что это даёт"
+     },
+     "text": "Fragt jemand nach Ihrer Anschrift, hören wir Sie vorher an. Kann eine Gefahr nicht ausgeschlossen werden, erteilen wir keine Auskunft.",
+     "note": {
+      "de": "Der Anfragende erfährt dann nicht, ob es eine Sperre gibt oder keine Daten. Über jede Anfrage informiert die Behörde Sie unverzüglich.",
+      "ru": "Тот, кто спрашивает, не узнает, есть ли запрет или просто нет данных. О каждом запросе ведомство без промедления сообщает вам.",
+      "refs": [
+       "bmg 51 2",
+       "bmg 51 3"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Weitere Folgen",
+      "ru": "Другие последствия"
+     },
+     "text": "Auskünfte an Parteien vor Wahlen und Auskünfte über Jubiläen an Presse oder Mandatsträger unterbleiben.",
+     "note": {
+      "de": "Diese Auskünfte sind bei einer Auskunftssperre ausgeschlossen. Ohne Sperre können Sie ihnen widersprechen.",
+      "ru": "При запрете такие сведения не выдаются. Без запрета против их выдачи можно возразить.",
+      "refs": [
+       "bmg 50 6",
+       "bmg 50 5"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Ablehnung (anderer Fall)",
+      "ru": "Отказ (другой вариант)"
+     },
+     "text": "Ihr Antrag wird abgelehnt. Sie haben keine Tatsachen genannt, die eine Gefahr für Sie annehmen lassen.",
+     "note": {
+      "de": "Das Gesetz verlangt Tatsachen, zum Beispiel Drohungen oder Nachstellungen. Bei bestimmten Berufen und Ehrenämtern mit vielen Anfeindungen wird das besonders berücksichtigt.",
+      "ru": "Закон требует фактов — например, угроз или преследования. Особо учитывается, если человек по профессии или общественной работе чаще подвергается нападкам.",
+      "refs": [
+       "bmg 51 1"
+      ]
+     }
+    },
+    {
+     "part": {
+      "de": "Rechtsbehelfsbelehrung",
+      "ru": "Разъяснение о праве обжалования"
+     },
+     "text": "Gegen diesen Bescheid kann innerhalb eines Monats nach Bekanntgabe Klage beim Verwaltungsgericht erhoben werden.",
+     "note": {
+      "de": "Ob vorher ein Widerspruch nötig ist, hängt davon ab, ob ein Gesetz das Vorverfahren ausschließt. Was gilt, steht in der Rechtsbehelfsbelehrung.",
+      "ru": "Нужно ли сначала подать возражение (Widerspruch), зависит от того, отменяет ли закон досудебную процедуру. Что действует в вашем случае, написано в разъяснении о праве обжалования.",
+      "refs": [
+       "vwgo 68 1",
+       "vwgo 74 1"
+      ]
+     }
+    }
+   ],
+   "deadlines": [
+    {
+     "de": "Die Sperre endet nach zwei Jahren. Eine Verlängerung können Sie beantragen.",
+     "ru": "Запрет заканчивается через два года. Можно подать заявление о продлении.",
+     "refs": [
+      "bmg 51 4"
+     ]
+    },
+    {
+     "de": "Gegen eine Ablehnung: Widerspruch oder Klage innerhalb eines Monats nach Bekanntgabe, je nach Rechtsbehelfsbelehrung.",
+     "ru": "Против отказа: возражение или иск в течение месяца после Bekanntgabe — в зависимости от разъяснения о праве обжалования.",
+     "refs": [
+      "vwgo 70 1",
+      "vwgo 74 1"
+     ]
+    },
+    {
+     "de": "Ein Brief per Post gilt am vierten Tag nach der Aufgabe zur Post als bekannt gegeben.",
+     "ru": "Письмо по почте считается полученным на четвёртый день после сдачи на почту.",
+     "refs": [
+      "vwvfg 41 2"
+     ]
+    },
+    {
+     "de": "Fehlt die Rechtsbehelfsbelehrung oder ist sie falsch, gilt eine Frist von einem Jahr.",
+     "ru": "Если разъяснения о праве обжалования нет или оно неверное, срок — один год.",
+     "refs": [
+      "vwgo 58 2"
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "de": "Nennen Sie im Antrag konkrete Tatsachen, zum Beispiel Drohungen, und legen Sie Belege bei.",
+     "ru": "В заявлении назовите конкретные факты — например, угрозы — и приложите доказательства.",
+     "refs": [
+      "bmg 51 1"
+     ]
+    },
+    {
+     "de": "Sie können der Weitergabe Ihrer Daten an Parteien vor Wahlen und über Jubiläen widersprechen. Die Übermittlungssperre ist kostenlos.",
+     "ru": "Можно возразить против передачи ваших данных партиям перед выборами и сведений о юбилеях. Такой запрет передачи (Übermittlungssperre) бесплатный.",
+     "refs": [
+      "bmg 50 5"
+     ]
+    },
+    {
+     "de": "Gehören Sie nicht zur Religionsgemeinschaft Ihres Ehepartners, können Sie der Übermittlung Ihrer Daten an diese widersprechen.",
+     "ru": "Если вы не принадлежите к религиозной общине супруга, можно возразить против передачи ей ваших данных.",
+     "refs": [
+      "bmg 42 3"
+     ]
+    },
+    {
+     "de": "Wohnen Sie in einer Einrichtung zum Schutz vor häuslicher Gewalt, richtet die Behörde einen bedingten Sperrvermerk ein. Vor einer Auskunft muss sie Sie dann anhören.",
+     "ru": "Если вы живёте в учреждении защиты от домашнего насилия, ведомство вносит условную пометку о запрете (bedingter Sperrvermerk). Перед выдачей сведений оно должно вас выслушать.",
+     "refs": [
+      "bmg 52 1",
+      "bmg 52 2"
+     ]
+    },
+    {
+     "de": "Sie können Auskunft über Ihre eigenen gespeicherten Daten verlangen. Die Behörde prüft dafür Ihre Identität.",
+     "ru": "Можно потребовать сведения о том, какие ваши данные хранятся. Ведомство при этом проверяет вашу личность.",
+     "refs": [
+      "bmg 10 1"
+     ]
+    },
+    {
+     "de": "Sind Daten falsch oder unvollständig, muss die Meldebehörde sie berichtigen.",
+     "ru": "Если данные неверны или неполны, ведомство обязано их исправить.",
+     "refs": [
+      "bmg 6 1",
+      "bmg 12"
+     ]
+    }
+   ],
+   "help": [
+    "Beratungsstelle gegen Gewalt (zum Beispiel Frauenberatungsstelle)",
+    "Opferberatung",
+    "Beratungshilfe (Amtsgericht)"
+   ],
+   "terms": [
+    "Bescheid",
+    "Antrag",
+    "Widerspruch",
+    "Rechtsbehelfsbelehrung",
+    "Bekanntgabe",
+    "Klagefrist",
+    "Verwaltungsgericht",
+    "Beratungshilfe"
+   ]
   }
  ]
 }

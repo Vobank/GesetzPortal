@@ -2036,11 +2036,11 @@
   {
     "term": "Säumniszuschlag",
     "norm": "ao/240",
-    "definition": "Zuschlag für jeden angefangenen Monat, in dem eine Steuer nicht bis zum Fälligkeitstag gezahlt wird.",
+    "definition": "Zuschlag für jeden angefangenen Monat, in dem eine Steuer (§ 240 AO) oder ein Sozialversicherungsbeitrag (§ 24 SGB IV) nicht bis zum Fälligkeitstag gezahlt wird; in beiden Fällen 1 Prozent des auf 50 Euro abgerundeten Rückstands.",
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "пеня за просрочку налога",
+        "text": "пеня за просрочку (налога или взноса)",
         "source": "draft"
       }
     }
@@ -2048,7 +2048,7 @@
   {
     "term": "Stundung",
     "norm": "ao/222",
-    "definition": "Hinausschieben der Fälligkeit einer Steuer auf Antrag.",
+    "definition": "Hinausschieben der Fälligkeit einer Zahlung auf Antrag, wenn sofortiges Zahlen eine erhebliche Härte wäre – bei Steuern (§ 222 AO) und bei Forderungen der Sozialversicherung (§ 76 SGB IV).",
     "reviewed": false,
     "translations": {
       "ru": {
