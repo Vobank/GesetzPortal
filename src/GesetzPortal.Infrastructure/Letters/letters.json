@@ -1,0 +1,281 @@
+{
+ "status": "ENTWURF — черновик Claude Code, не проверен юристом; на сайте не показывать (E8, решение владельца 05.11.2026)",
+ "checkedOn": "2026-11-05",
+ "letters": [
+  {
+   "key": "mieterhoehung",
+   "sender": {"de": "Vermieter", "ru": "арендодатель"},
+   "title": {"de": "Mieterhöhungsverlangen", "ru": "Требование о повышении арендной платы"},
+   "recognize": [
+    {"de": "Der Vermieter bittet Sie, einer höheren Miete zuzustimmen. Er darf das nur bis zur ortsüblichen Vergleichsmiete verlangen.",
+     "ru": "Арендодатель просит вас согласиться на более высокую плату. Требовать он может только до уровня обычной для этого места арендной платы (ortsübliche Vergleichsmiete).",
+     "refs": ["bgb 558 1"]},
+    {"de": "Der Brief muss in Textform kommen und eine Begründung haben, zum Beispiel den Mietspiegel.",
+     "ru": "Требование должно быть в текстовой форме (письмо, e-mail) и с обоснованием — например, ссылкой на таблицу арендных цен (Mietspiegel).",
+     "refs": ["bgb 558a 1", "bgb 558a 2"]}
+   ],
+   "sample": [
+    {"part": {"de": "Betreff", "ru": "Тема"},
+     "text": "Mieterhöhungsverlangen nach § 558 BGB — Ihre Wohnung Musterstraße 1, 2. OG links",
+     "note": {"de": "Der Betreff zeigt: Es geht um eine Erhöhung bis zur ortsüblichen Vergleichsmiete.",
+              "ru": "Тема показывает: речь о повышении до обычной для этого места арендной платы.",
+              "refs": ["bgb 558 1"]}},
+    {"part": {"de": "Forderung", "ru": "Требование"},
+     "text": "Wir bitten Sie, der Erhöhung der Nettokaltmiete von 600,00 Euro auf 660,00 Euro ab dem 1. April zuzustimmen.",
+     "note": {"de": "Die Miete muss vorher 15 Monate gleich geblieben sein. Sie darf in drei Jahren höchstens um 20 Prozent steigen, in manchen Gebieten nur um 15 Prozent.",
+              "ru": "Перед этим плата должна 15 месяцев оставаться неизменной. За три года она может вырасти максимум на 20 %, в некоторых районах — только на 15 %.",
+              "refs": ["bgb 558 1", "bgb 558 3"]}},
+    {"part": {"de": "Begründung", "ru": "Обоснование"},
+     "text": "Die neue Miete liegt innerhalb der Spanne des Mietspiegels 2025 für Wohnungen dieser Größe und Lage.",
+     "note": {"de": "Liegt die neue Miete in der Spanne des Mietspiegels, reicht das als Begründung. Möglich sind auch ein Gutachten oder drei vergleichbare Wohnungen.",
+              "ru": "Если новая плата в пределах диапазона таблицы арендных цен, этого достаточно для обоснования. Возможны также заключение эксперта или три сравнимые квартиры.",
+              "refs": ["bgb 558a 2", "bgb 558a 4"]}},
+    {"part": {"de": "Frist", "ru": "Срок"},
+     "text": "Bitte teilen Sie uns Ihre Zustimmung bis zum 31. März mit. (Brief erhalten am 10. Januar)",
+     "note": {"de": "Für die Zustimmung haben Sie Zeit bis zum Ende des zweiten Monats nach Erhalt des Briefes. Stimmen Sie zu, zahlen Sie die neue Miete ab dem dritten Monat.",
+              "ru": "На ответ у вас есть время до конца второго месяца после получения письма. Если вы согласитесь, новую плату вы платите с третьего месяца.",
+              "refs": ["bgb 558b 2", "bgb 558b 1"]}}
+   ],
+   "deadlines": [
+    {"de": "Zustimmung: bis zum Ende des zweiten Kalendermonats nach Erhalt des Briefes.",
+     "ru": "Согласие: до конца второго календарного месяца после получения письма.",
+     "refs": ["bgb 558b 2"]},
+    {"de": "Stimmen Sie nicht zu, kann der Vermieter innerhalb von drei weiteren Monaten auf Zustimmung klagen.",
+     "ru": "Если вы не согласитесь, арендодатель может в течение ещё трёх месяцев подать иск о согласии.",
+     "refs": ["bgb 558b 2"]},
+    {"de": "Sie dürfen nach dem Brief auch außerordentlich kündigen: bis zum Ende des zweiten Monats nach Erhalt. Dann gilt die Erhöhung nicht.",
+     "ru": "После такого письма вы также можете расторгнуть договор досрочно — до конца второго месяца после получения. Тогда повышение не действует.",
+     "refs": ["bgb 561 1"]}
+   ],
+   "actions": [
+    {"de": "Prüfen Sie: Ist die Miete seit 15 Monaten gleich, und ist die letzte Erhöhung mindestens ein Jahr her?",
+     "ru": "Проверьте: не менялась ли плата 15 месяцев и прошёл ли год с последнего повышения?",
+     "refs": ["bgb 558 1"]},
+    {"de": "Rechnen Sie nach: höchstens 20 Prozent in drei Jahren, in manchen Gebieten 15 Prozent.",
+     "ru": "Посчитайте: максимум 20 % за три года, в некоторых районах — 15 %.",
+     "refs": ["bgb 558 3"]},
+    {"de": "Gibt es für Ihre Wohnung einen qualifizierten Mietspiegel, muss der Vermieter dessen Werte im Brief nennen.",
+     "ru": "Если для вашей квартиры есть квалифицированная таблица арендных цен, арендодатель обязан указать её данные в письме.",
+     "refs": ["bgb 558a 3"]},
+    {"de": "Wer wenig Geld hat, kann beim Amtsgericht Beratungshilfe für eine Rechtsberatung beantragen.",
+     "ru": "Если у вас мало денег, можно попросить в участковом суде помощь в оплате юридической консультации (Beratungshilfe).",
+     "refs": ["berhg 1 1"]}
+   ],
+   "help": ["Mieterverein", "Beratungshilfe (Amtsgericht)"],
+   "terms": ["Mieterhöhung", "Ortsübliche Vergleichsmiete", "Mietspiegel", "Kappungsgrenze", "Beratungshilfe"]
+  },
+  {
+   "key": "betriebskostenabrechnung",
+   "sender": {"de": "Vermieter", "ru": "арендодатель"},
+   "title": {"de": "Betriebskostenabrechnung", "ru": "Расчёт коммунальных расходов"},
+   "recognize": [
+    {"de": "Einmal im Jahr rechnet der Vermieter Ihre Vorauszahlungen für Betriebskosten ab.",
+     "ru": "Раз в год арендодатель составляет расчёт по вашим авансовым платежам за коммунальные расходы.",
+     "refs": ["bgb 556 3"]},
+    {"de": "Betriebskosten zahlen Sie nur, wenn das im Mietvertrag vereinbart ist.",
+     "ru": "Коммунальные расходы вы платите, только если это предусмотрено договором аренды.",
+     "refs": ["bgb 556 1"]}
+   ],
+   "sample": [
+    {"part": {"de": "Zeitraum", "ru": "Период"},
+     "text": "Betriebskostenabrechnung für den Zeitraum 01.01.2025 bis 31.12.2025",
+     "note": {"de": "Abgerechnet wird jeweils ein Jahr.",
+              "ru": "Расчёт делается за год.",
+              "refs": ["bgb 556 3"]}},
+    {"part": {"de": "Kosten und Verteilung", "ru": "Расходы и распределение"},
+     "text": "Grundsteuer, Wasser, Müllabfuhr, Hausreinigung … Verteilung nach Wohnfläche: Ihre Wohnung 65 m² von 650 m².",
+     "note": {"de": "Welche Kosten Betriebskosten sind, sagt die Betriebskostenverordnung. Ohne andere Vereinbarung werden sie nach Wohnfläche verteilt.",
+              "ru": "Какие расходы относятся к коммунальным, определяет постановление о коммунальных расходах (BetrKV). Если не договорились иначе, их делят по площади квартиры.",
+              "refs": ["bgb 556 1", "betrkv 2", "bgb 556a 1"]}},
+    {"part": {"de": "Heizkosten", "ru": "Отопление"},
+     "text": "Heizung: 50 Prozent nach Wohnfläche, 50 Prozent nach Verbrauch laut Zähler.",
+     "note": {"de": "Bei einer Zentralheizung müssen 50 bis 70 Prozent der Heizkosten nach dem gemessenen Verbrauch verteilt werden.",
+              "ru": "При центральном отоплении 50–70 % расходов на отопление делят по измеренному потреблению.",
+              "refs": ["heizkostenv 7 1"]}},
+    {"part": {"de": "Ergebnis", "ru": "Итог"},
+     "text": "Ihre Vorauszahlungen: 1.200,00 Euro. Ihr Anteil: 1.350,00 Euro. Nachzahlung: 150,00 Euro.",
+     "note": {"de": "Eine Nachzahlung darf der Vermieter nur verlangen, wenn die Abrechnung spätestens zwölf Monate nach Ende des Zeitraums bei Ihnen ist. Ausnahme: Er kann nichts für die Verspätung.",
+              "ru": "Доплату арендодатель может требовать, только если расчёт пришёл к вам не позже чем через двенадцать месяцев после окончания периода. Исключение — если он не виноват в задержке.",
+              "refs": ["bgb 556 3"]}},
+    {"part": {"de": "Neue Vorauszahlung", "ru": "Новый аванс"},
+     "text": "Ab Januar beträgt Ihre monatliche Vorauszahlung 115,00 Euro.",
+     "note": {"de": "Nach einer Abrechnung können beide Seiten die Vorauszahlung in Textform auf eine angemessene Höhe ändern.",
+              "ru": "После расчёта обе стороны могут в текстовой форме изменить аванс до разумного размера.",
+              "refs": ["bgb 560 4"]}}
+   ],
+   "deadlines": [
+    {"de": "Der Vermieter muss spätestens zwölf Monate nach Ende des Abrechnungszeitraums abrechnen.",
+     "ru": "Арендодатель должен прислать расчёт не позже чем через двенадцать месяцев после окончания периода.",
+     "refs": ["bgb 556 3"]},
+    {"de": "Einwendungen gegen die Abrechnung: spätestens zwölf Monate nach Erhalt.",
+     "ru": "Возражения против расчёта: не позже чем через двенадцать месяцев после получения.",
+     "refs": ["bgb 556 3"]}
+   ],
+   "actions": [
+    {"de": "Sie dürfen die Belege zur Abrechnung ansehen. Der Vermieter kann sie auch elektronisch bereitstellen.",
+     "ru": "Вы вправе посмотреть документы (квитанции), на которых основан расчёт. Арендодатель может предоставить их и в электронном виде.",
+     "refs": ["bgb 556 4"]},
+    {"de": "Prüfen Sie Zeitraum, Verteilung und Ihre Vorauszahlungen. Fehler teilen Sie dem Vermieter rechtzeitig mit.",
+     "ru": "Проверьте период, распределение и ваши авансы. Об ошибках сообщите арендодателю вовремя.",
+     "refs": ["bgb 556 3"]},
+    {"de": "Wer wenig Geld hat, kann beim Amtsgericht Beratungshilfe für eine Rechtsberatung beantragen.",
+     "ru": "Если у вас мало денег, можно попросить в участковом суде помощь в оплате юридической консультации (Beratungshilfe).",
+     "refs": ["berhg 1 1"]}
+   ],
+   "help": ["Mieterverein", "Beratungshilfe (Amtsgericht)"],
+   "terms": ["Betriebskosten", "Betriebskostenabrechnung", "Heizkostenabrechnung", "Beratungshilfe"]
+  },
+  {
+   "key": "kuendigung-vermieter",
+   "sender": {"de": "Vermieter", "ru": "арендодатель"},
+   "title": {"de": "Kündigung des Mietvertrags durch den Vermieter", "ru": "Расторжение договора аренды арендодателем"},
+   "recognize": [
+    {"de": "Eine Kündigung muss schriftlich sein, also ein Brief mit Unterschrift. Eine E-Mail reicht nicht.",
+     "ru": "Расторжение должно быть письменным — письмо с собственноручной подписью. E-mail недостаточно.",
+     "refs": ["bgb 568 1", "bgb 126 1"]},
+    {"de": "Der Vermieter braucht einen berechtigten Grund. Kündigen, nur um mehr Miete zu bekommen, darf er nicht.",
+     "ru": "Арендодателю нужна законная причина. Расторгать договор только ради более высокой платы он не может.",
+     "refs": ["bgb 573 1"]}
+   ],
+   "sample": [
+    {"part": {"de": "Betreff", "ru": "Тема"},
+     "text": "Kündigung des Mietverhältnisses über die Wohnung Musterstraße 1, 2. OG links",
+     "note": {"de": "Die Kündigung muss mit eigenhändiger Unterschrift kommen.",
+              "ru": "Уведомление о расторжении должно быть с собственноручной подписью.",
+              "refs": ["bgb 568 1", "bgb 126 1"]}},
+    {"part": {"de": "Grund", "ru": "Причина"},
+     "text": "Wir kündigen wegen Eigenbedarfs: Unsere Tochter benötigt die Wohnung für sich und ihre Familie.",
+     "note": {"de": "Der Grund muss im Brief stehen. Eigenbedarf für den Vermieter oder seine Familie ist ein solcher Grund.",
+              "ru": "Причина должна быть указана в письме. Собственные нужды арендодателя или его семьи (Eigenbedarf) — такая причина.",
+              "refs": ["bgb 573 3", "bgb 573 2"]}},
+    {"part": {"de": "Termin", "ru": "Дата окончания"},
+     "text": "Das Mietverhältnis endet am 30. Juni. (Brief erhalten am 2. April; Mietbeginn vor 3 Jahren)",
+     "note": {"de": "Kommt die Kündigung spätestens am dritten Werktag eines Monats an, endet der Vertrag am Ende des übernächsten Monats. Das sind etwa drei Monate. Nach fünf und nach acht Jahren Mietzeit wird die Frist je drei Monate länger.",
+              "ru": "Если уведомление пришло не позже третьего рабочего дня месяца, договор заканчивается в конце второго месяца после этого — то есть примерно через три месяца. После пяти и после восьми лет аренды срок удлиняется каждый раз на три месяца.",
+              "refs": ["bgb 573c 1"]}},
+    {"part": {"de": "Hinweis auf Widerspruch", "ru": "Указание на возражение"},
+     "text": "Sie können der Kündigung nach §§ 574 bis 574b BGB widersprechen. Der Widerspruch muss uns spätestens zwei Monate vor dem Ende in Textform erreichen.",
+     "note": {"de": "Der Vermieter soll Sie auf Widerspruch, Form und Frist hinweisen. Fehlt der Hinweis rechtzeitig, haben Sie mehr Zeit.",
+              "ru": "Арендодатель должен сообщить вам о праве на возражение, его форме и сроке. Если он не сделал этого вовремя, у вас больше времени.",
+              "refs": ["bgb 568 2", "bgb 574b 2"]}}
+   ],
+   "deadlines": [
+    {"de": "Kündigungsfrist für den Vermieter: drei Monate, nach fünf und acht Jahren je drei Monate mehr.",
+     "ru": "Срок предупреждения для арендодателя: три месяца; после пяти и восьми лет — каждый раз на три месяца больше.",
+     "refs": ["bgb 573c 1"]},
+    {"de": "Widerspruch wegen Härte: in Textform, spätestens zwei Monate vor dem Ende des Mietverhältnisses.",
+     "ru": "Возражение из-за тяжёлых последствий: в текстовой форме, не позже чем за два месяца до окончания аренды.",
+     "refs": ["bgb 574b 1", "bgb 574b 2"]}
+   ],
+   "actions": [
+    {"de": "Prüfen Sie: Ist der Brief unterschrieben, steht ein Grund darin, stimmt das Datum?",
+     "ru": "Проверьте: есть ли подпись, указана ли причина, правильная ли дата окончания?",
+     "refs": ["bgb 568 1", "bgb 573 3", "bgb 573c 1"]},
+    {"de": "Wäre der Auszug für Sie oder Ihre Familie eine besondere Härte, können Sie widersprechen und die Fortsetzung verlangen.",
+     "ru": "Если переезд был бы для вас или вашей семьи особенно тяжёлым, можно возразить и потребовать продолжения аренды.",
+     "refs": ["bgb 574 1"]},
+    {"de": "Nach dem Ende des Mietverhältnisses müssen Sie die Wohnung zurückgeben.",
+     "ru": "После окончания аренды квартиру нужно вернуть.",
+     "refs": ["bgb 546 1"]},
+    {"de": "Wer wenig Geld hat, kann beim Amtsgericht Beratungshilfe für eine Rechtsberatung beantragen.",
+     "ru": "Если у вас мало денег, можно попросить в участковом суде помощь в оплате юридической консультации (Beratungshilfe).",
+     "refs": ["berhg 1 1"]}
+   ],
+   "help": ["Mieterverein", "Beratungshilfe (Amtsgericht)"],
+   "terms": ["Kündigung", "Eigenbedarf", "Kündigungsfrist", "Widerspruch gegen die Kündigung", "Schriftform", "Beratungshilfe"]
+  },
+  {
+   "key": "jobcenter-einladung",
+   "sender": {"de": "Jobcenter", "ru": "Jobcenter"},
+   "title": {"de": "Einladung zum Termin (Meldeaufforderung)", "ru": "Приглашение на встречу (Meldeaufforderung)"},
+   "recognize": [
+    {"de": "Das Jobcenter fordert Sie auf, zu einem Termin zu kommen. Das nennt man Meldeaufforderung.",
+     "ru": "Jobcenter требует прийти на встречу. Это называется Meldeaufforderung (требование явиться).",
+     "refs": ["sgb-ii 59", "sgb-iii 309 1"]}
+   ],
+   "sample": [
+    {"part": {"de": "Einladung", "ru": "Приглашение"},
+     "text": "Bitte kommen Sie am 12. März um 9:30 Uhr in Zimmer 2.14. Ich möchte mit Ihnen über Ihre berufliche Situation sprechen.",
+     "note": {"de": "Ein Termin kann zum Beispiel der Beratung, der Vermittlung in Arbeit oder der Vorbereitung von Entscheidungen dienen.",
+              "ru": "Встреча может быть нужна, например, для консультации, поиска работы или подготовки решений.",
+              "refs": ["sgb-iii 309 2"]}},
+    {"part": {"de": "Rechtsfolgenbelehrung", "ru": "Разъяснение последствий"},
+     "text": "Kommen Sie wiederholt ohne wichtigen Grund nicht, wird Ihr Grundsicherungsgeld gemindert.",
+     "note": {"de": "Wer wiederholt ohne wichtigen Grund nicht kommt, bekommt einen Monat lang 30 Prozent weniger Regelbedarf.",
+              "ru": "Кто повторно не приходит без уважительной причины, в течение месяца получает на 30 % меньше базовой ставки (Regelbedarf).",
+              "refs": ["sgb-ii 32 1", "sgb-ii 32 2"]}}
+   ],
+   "deadlines": [
+    {"de": "Die Frist ist der Termin selbst: Datum und Uhrzeit stehen in der Einladung.",
+     "ru": "Срок — это сама встреча: дата и время указаны в приглашении.",
+     "refs": ["sgb-iii 309 1"]}
+   ],
+   "actions": [
+    {"de": "Gehen Sie zum Termin. Die Meldung muss bei der Stelle sein, die in der Einladung steht.",
+     "ru": "Придите на встречу. Явиться нужно туда, куда указано в приглашении.",
+     "refs": ["sgb-iii 309 1"]},
+    {"de": "Können Sie nicht kommen, nennen Sie dem Jobcenter den wichtigen Grund. Weisen Sie ihn nach, zum Beispiel mit einer Bescheinigung vom Arzt.",
+     "ru": "Если прийти не можете, сообщите Jobcenter уважительную причину и подтвердите её — например, справкой от врача.",
+     "refs": ["sgb-ii 32 1"]}
+   ],
+   "help": ["Erwerbslosenberatung", "Beratungshilfe (Amtsgericht)"],
+   "terms": ["Meldeversäumnis", "Regelbedarf", "Leistungsminderung", "Grundsicherungsgeld"]
+  },
+  {
+   "key": "anhoerung",
+   "sender": {"de": "Behörde (z. B. Jobcenter, Familienkasse)", "ru": "ведомство (например, Jobcenter, семейная касса)"},
+   "title": {"de": "Anhörung vor einer Entscheidung", "ru": "Запрос объяснений перед решением (Anhörung)"},
+   "recognize": [
+    {"de": "Bevor die Behörde eine für Sie ungünstige Entscheidung trifft, dürfen Sie sich dazu äußern. Das ist eine Anhörung.",
+     "ru": "Прежде чем ведомство примет невыгодное для вас решение, вы вправе высказаться. Это и есть Anhörung.",
+     "refs": ["sgb-x 24 1", "vwvfg 28 1"]},
+    {"de": "Die Anhörung ist noch keine Entscheidung. Die Entscheidung kommt später als Bescheid.",
+     "ru": "Anhörung — ещё не решение. Решение придёт позже в виде Bescheid.",
+     "refs": ["sgb-x 24 1"]}
+   ],
+   "sample": [
+    {"part": {"de": "Betreff", "ru": "Тема"},
+     "text": "Anhörung nach § 24 SGB X",
+     "note": {"de": "So beginnt eine Anhörung bei Sozialleistungen, zum Beispiel beim Jobcenter.",
+              "ru": "Так начинается Anhörung по социальным выплатам — например, в Jobcenter.",
+              "refs": ["sgb-x 24 1"]}},
+    {"part": {"de": "Sachverhalt", "ru": "Обстоятельства"},
+     "text": "Sie haben im Juni 2025 Einkommen aus einem Minijob erzielt und uns nicht mitgeteilt.",
+     "note": {"de": "Wer Sozialleistungen bekommt, muss Änderungen wie neues Einkommen sofort mitteilen.",
+              "ru": "Кто получает социальные выплаты, обязан сразу сообщать об изменениях — например, о новом доходе.",
+              "refs": ["sgb-i 60 1"]}},
+    {"part": {"de": "Absicht der Behörde", "ru": "Намерение ведомства"},
+     "text": "Wir beabsichtigen, die Bewilligung für Juni 2025 teilweise aufzuheben und 250,00 Euro zurückzufordern.",
+     "note": {"de": "Ändern sich die Verhältnisse, kann die Behörde eine Bewilligung aufheben. Zu viel gezahltes Geld muss man dann zurückzahlen.",
+              "ru": "Если обстоятельства изменились, ведомство может отменить назначение выплаты. Тогда излишне выплаченное нужно вернуть.",
+              "refs": ["sgb-x 48 1", "sgb-x 50 1"]}},
+    {"part": {"de": "Frist zur Äußerung", "ru": "Срок для объяснений"},
+     "text": "Sie haben Gelegenheit, sich bis zum 20. Mai zu äußern.",
+     "note": {"de": "Nutzen Sie die Frist: Erklären Sie die Tatsachen und schicken Sie Belege mit.",
+              "ru": "Используйте этот срок: объясните обстоятельства и приложите документы.",
+              "refs": ["sgb-x 24 1"]}}
+   ],
+   "deadlines": [
+    {"de": "Die Frist für die Äußerung steht im Brief.",
+     "ru": "Срок для объяснений указан в письме.",
+     "refs": ["sgb-x 24 1"]},
+    {"de": "Gegen den späteren Bescheid können Sie innerhalb eines Monats Widerspruch einlegen.",
+     "ru": "Против последующего решения (Bescheid) можно подать возражение в течение месяца.",
+     "refs": ["sgg 84 1"]}
+   ],
+   "actions": [
+    {"de": "Sie dürfen Ihre Akte bei der Behörde ansehen, wenn Sie das für Ihre Rechte brauchen.",
+     "ru": "Вы вправе посмотреть своё дело в ведомстве, если это нужно для защиты ваших прав.",
+     "refs": ["sgb-x 25 1"]},
+    {"de": "In manchen Fällen darf die Behörde ohne Anhörung entscheiden, zum Beispiel wenn sie Leistungen an ein geändertes Einkommen anpasst.",
+     "ru": "В некоторых случаях ведомство может решить без Anhörung — например, когда приводит выплаты в соответствие с изменившимся доходом.",
+     "refs": ["sgb-x 24 2"]},
+    {"de": "Wer wenig Geld hat, kann beim Amtsgericht Beratungshilfe für eine Rechtsberatung beantragen.",
+     "ru": "Если у вас мало денег, можно попросить в участковом суде помощь в оплате юридической консультации (Beratungshilfe).",
+     "refs": ["berhg 1 1"]}
+   ],
+   "help": ["Sozialberatung", "Beratungshilfe (Amtsgericht)"],
+   "terms": ["Anhörung", "Bescheid", "Rückforderung", "Aufhebungsbescheid", "Mitwirkungspflicht", "Widerspruch"]
+  }
+ ]
+}

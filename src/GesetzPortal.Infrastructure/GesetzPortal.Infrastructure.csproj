@@ -18,6 +18,8 @@
     <EmbeddedResource Include="Topics\topics.json" />
     <!-- Вопросы теста «Leben in Deutschland» / Einbürgerungstest (E2): Anlage 1 EinbTestV и каталог BAMF -->
     <EmbeddedResource Include="Learning\einbuergerungstest.json" />
+    <!-- Словарь писем ведомств и арендодателя (E8): черновик, на сайте не показывается до проверки юристом -->
+    <EmbeddedResource Include="Letters\letters.json" />
     <!-- Отрасли всех законов (Q18): правила и локальная модель, переносится в базу импортёром -->
     <EmbeddedResource Include="Areas\law-areas.json" Condition="Exists('Areas\law-areas.json')" />
   </ItemGroup>
