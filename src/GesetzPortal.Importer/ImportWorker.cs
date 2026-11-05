@@ -240,7 +240,7 @@ public sealed class ImportWorker(
                 logger.LogInformation("Не переведено {Remaining} ({Kind}, не прошли проверку) — повторятся при следующем прогоне", s.Remaining, s.Kind);
             if (s.Error is not null)
                 logger.LogError("Перевод заголовков прерван: {Error}. Не переведено {Remaining} ({Kind}) — переведутся при следующем прогоне",
-                    s.Error, s.Remaining, s.Kind);
+                    s.Error.TrimEnd('.'), s.Remaining, s.Kind); // без двойной точки «пуста..»
         }
     }
 
