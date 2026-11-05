@@ -69,6 +69,6 @@
         if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
         _stateName = EinbuergerungstestCatalog.States.FirstOrDefault(s => s.Code == Land).Name;
         if (_stateName is not null)
-            _sheet = TestExam.Create(EinbuergerungstestCatalog.Load().Questions, Land!, Random.Shared);
+            _sheet = TestExam.Create(Options.Catalog.Questions, Land!, Random.Shared);
     }
 }

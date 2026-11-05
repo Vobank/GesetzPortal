@@ -69,9 +69,9 @@
 @code {
     [Parameter] public string Lang { get; set; } = "";
 
-    private static EinbuergerungstestCatalogData Catalog => EinbuergerungstestCatalog.Load();
+    private EinbuergerungstestCatalogData Catalog => Options.Catalog;
 
-    private static int Explained => Catalog.Questions.Count(q => q.Explanation is not null);
+    private int Explained =>Catalog.Questions.Count(q => q.Explanation is not null);
 
     private static string Ids(IEnumerable<TestQuestion> questions) => string.Join(' ', questions.Select(q => q.Id));
 

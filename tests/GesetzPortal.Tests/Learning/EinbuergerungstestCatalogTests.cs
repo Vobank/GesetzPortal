@@ -47,6 +47,31 @@ public class EinbuergerungstestCatalogTests
         Assert.Contains("Einwohner / Einwohnerinnen", ById["I-003"].Options[0]);                                  // не BAMF-вариант
     }
 
+    /// <summary>
+    /// Вариант 2 настройки источника (D43): версия PDF BAMF в 128 вопросах, где она отличается; верный ответ, объяснение,
+    /// картинки — те же; основной каталог (вариант 1) от этого не меняется.
+    /// </summary>
+    [Fact]
+    public void Bamf_variant_switches_only_the_text()
+    {
+        var bamf = EinbuergerungstestCatalog.Load(TestCatalogSource.Bamf);
+        Assert.Same(Catalog, EinbuergerungstestCatalog.Load(TestCatalogSource.Anlage));
+        Assert.Equal(128, Catalog.Questions.Count(q => q.Bamf is not null));
+        Assert.Equal(129, bamf.Questions.Count(q => q.Source == TestQuestionSource.Bamf));
+        Assert.DoesNotContain("Einwohner / Einwohnerinnen", bamf.ById["I-003"].Options[0]);
+        Assert.Contains("Einwohner / Einwohnerinnen", ById["I-003"].Options[0]);
+        Assert.StartsWith("Wie heißt die jetzige Bundeskanzlerin/der jetzige Bundeskanzler", bamf.ById["I-072"].Question); // текст BAMF
+        Assert.Equal(ById["I-072"].Options, bamf.ById["I-072"].Options);
+        foreach (var q in bamf.Questions)
+        {
+            var main = ById[q.Id];
+            Assert.Equal(main.Answer, q.Answer);
+            Assert.Same(main.Explanation, q.Explanation);
+            Assert.Equal(main.Options.Count, q.Options.Count);
+            Assert.Equal(main.Options.Select(o => o.StartsWith("Bild ")), q.Options.Select(o => o.StartsWith("Bild ")));
+        }
+    }
+
     [Fact]
     public void Brandenburg_numbering_error_of_annex_is_fixed() =>
         Assert.Equal(("Welches ist ein Landkreis in Brandenburg?", "Für wie viele Jahre wird der Landtag in Brandenburg gewählt?"),

@@ -67,6 +67,8 @@ public class VisibleLanguagesTests
         Assert.False(json.RootElement.GetProperty("Topics").GetProperty("Enabled").GetBoolean());
         // Подготовка к тесту (E7) — только локально, пока владелец и юрист не проверили (Q24)
         Assert.False(json.RootElement.GetProperty("Learning").GetProperty("Enabled").GetBoolean());
+        // Источник каталога — вариант 1 (Anlage 1 EinbTestV) до ответа юриста (D43)
+        Assert.Equal("Anlage", json.RootElement.GetProperty("Learning").GetProperty("CatalogSource").GetString());
         Assert.Equal("Off", json.RootElement.GetProperty("QueryRewrite").GetProperty("Provider").GetString());
     }
 

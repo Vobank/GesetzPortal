@@ -560,6 +560,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Deutschland ist ein Rechtsstaat. Was ist damit gemeint?",
+    "options": [
+     "Alle Einwohnerinnen/Einwohner und der Staat müssen sich an die Gesetze halten.",
+     "Der Staat muss sich nicht an die Gesetze halten.",
+     "Nur Deutsche müssen die Gesetze befolgen.",
+     "Die Gerichte machen die Gesetze."
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "grundrechte",
@@ -610,6 +619,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wahlen in Deutschland sind frei. Was bedeutet das?",
+    "options": [
+     "Man darf Geld annehmen, wenn man dafür eine bestimmte Kandidatin/einen bestimmten Kandidaten wählt.",
+     "Nur Personen, die noch nie im Gefängnis waren, dürfen wählen.",
+     "Die Wählerin/der Wähler darf bei der Wahl weder beeinflusst noch zu einer bestimmten Stimmabgabe gezwungen werden und keine Nachteile durch die Wahl haben.",
+     "Alle wahlberechtigten Personen müssen wählen."
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "wahlen",
@@ -710,6 +728,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welches Grundrecht gilt in Deutschland nur für Ausländerinnen/Ausländer? Das Grundrecht auf …",
+    "options": [
+     "Schutz der Familie",
+     "Menschenwürde",
+     "Asyl",
+     "Meinungsfreiheit"
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "grundrechte",
@@ -811,6 +838,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Im Parlament steht der Begriff \"Opposition\" für …",
+    "options": [
+     "die regierenden Parteien.",
+     "die Fraktion mit den meisten Abgeordneten.",
+     "alle Parteien, die bei der letzten Wahl die 5%-Hürde erreichen konnten.",
+     "alle Abgeordneten, die nicht zu der Regierungspartei/den Regierungsparteien gehören."
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "staat",
@@ -834,6 +870,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Meinungsfreiheit in Deutschland heißt, dass ich …",
+    "options": [
+     "Passanten auf der Straße beschimpfen darf.",
+     "meine Meinung im Internet äußern kann.",
+     "Nazi-, Hamas- oder Islamischer Staat-Symbole öffentlich tragen darf.",
+     "meine Meinung nur dann äußern darf, solange ich der Regierung nicht widerspreche."
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "grundrechte",
@@ -913,6 +958,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Die deutschen Gesetze verbieten …",
+    "options": [
+     "Meinungsfreiheit der Einwohnerinnen und Einwohner.",
+     "Petitionen der Bürgerinnen und Bürger.",
+     "Versammlungsfreiheit der Einwohnerinnen und Einwohner.",
+     "Ungleichbehandlung der Bürgerinnen und Bürger durch den Staat."
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "grundrechte",
@@ -1080,6 +1134,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "In Deutschland sind die meisten Erwerbstätigen …",
+    "options": [
+     "in kleinen Familienunternehmen beschäftigt.",
+     "ehrenamtlich für ein Bundesland tätig.",
+     "selbstständig mit einer eigenen Firma tätig.",
+     "bei einer Firma oder Behörde beschäftigt."
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -1371,6 +1434,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Womit finanziert der deutsche Staat die Sozialversicherung?",
+    "options": [
+     "Kirchensteuer",
+     "Sozialabgaben",
+     "Spendengeldern",
+     "Vereinsbeiträgen"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "staat",
@@ -1421,6 +1493,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie werden die Regierungschefinnen/Regierungschefs der meisten Bundesländer in Deutschland genannt?",
+    "options": [
+     "Erste Ministerin/Erster Minister",
+     "Premierministerin/Premierminister",
+     "Senatorin/Senator",
+     "Ministerpräsidentin/Ministerpräsident"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "staat",
@@ -1471,6 +1552,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Was hat jedes deutsche Bundesland?",
+    "options": [
+     "eine eigene Außenministerin/einen eigenen Außenminister",
+     "eine eigene Währung",
+     "eine eigene Armee",
+     "eine eigene Regierung"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "staat",
@@ -1521,6 +1611,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Warum gibt es in einer Demokratie mehr als eine Partei?",
+    "options": [
+     "weil dadurch die unterschiedlichen Meinungen der Bürgerinnen und Bürger vertreten werden",
+     "damit Bestechung in der Politik begrenzt wird",
+     "um politische Demonstrationen zu verhindern",
+     "um wirtschaftlichen Wettbewerb anzuregen"
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "wahlen",
@@ -1596,6 +1695,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wen kann man als Bürgerin/Bürger in Deutschland nicht direkt wählen?",
+    "options": [
+     "Abgeordnete des EU-Parlaments",
+     "Die Bundespräsidentin/den Bundespräsidenten",
+     "Landtagsabgeordnete",
+     "Bundestagsabgeordnete"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "wahlen",
@@ -1621,6 +1729,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Zu welcher Versicherung gehört die Pflegeversicherung?",
+    "options": [
+     "Sozialversicherung",
+     "Unfallversicherung",
+     "Hausratsversicherung",
+     "Haftpflicht- und Feuerversicherung"
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "staat",
@@ -1646,6 +1763,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Der deutsche Staat hat viele Aufgaben. Welche Aufgabe gehört dazu?",
+    "options": [
+     "Er baut Straßen und Schulen.",
+     "Er verkauft Lebensmittel und Kleidung.",
+     "Er versorgt alle Einwohnerinnen und Einwohner kostenlos mit Zeitungen.",
+     "Er produziert Autos und Busse."
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "staat",
@@ -1669,6 +1795,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Der deutsche Staat hat viele Aufgaben. Welche Aufgabe gehört nicht dazu?",
+    "options": [
+     "Er bezahlt für alle Staatsangehörigen Urlaubsreisen.",
+     "Er zahlt Kindergeld.",
+     "Er unterstützt Museen.",
+     "Er fördert Sportlerinnen und Sportler."
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "staat",
@@ -1694,6 +1829,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welches Organ gehört nicht zu den Verfassungsorganen Deutschlands?",
+    "options": [
+     "der Bundesrat",
+     "die Bundespräsidentin/der Bundespräsident",
+     "die Bürgerversammlung",
+     "die Regierung"
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "staat",
@@ -1816,6 +1960,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Was bedeutet \"Rechtsstaat\" in Deutschland?",
+    "options": [
+     "Der Staat hat Recht.",
+     "Es gibt nur rechte Parteien.",
+     "Die Bürgerinnen und Bürger entscheiden über Gesetze.",
+     "Der Staat muss die Gesetze einhalten."
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "grundrechte",
@@ -1917,6 +2070,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wer wird meistens zur Präsidentin/zum Präsidenten des Deutschen Bundestages gewählt?",
+    "options": [
+     "die/der älteste Abgeordnete im Parlament",
+     "die Ministerpräsidentin/der Ministerpräsident des größten Bundeslandes",
+     "eine ehemalige Bundeskanzlerin/ein ehemaliger Bundeskanzler",
+     "eine Abgeordnete/ein Abgeordneter der stärksten Fraktion"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "staat",
@@ -1942,6 +2104,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wer ernennt in Deutschland die Ministerinnen/die Minister der Bundesregierung?",
+    "options": [
+     "die Präsidentin/der Präsident des Bundesverfassungsgerichtes",
+     "die Bundespräsidentin/der Bundespräsident",
+     "die Bundesratspräsidentin/der Bundesratspräsident",
+     "die Bundestagspräsidentin/der Bundestagspräsident"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "staat",
@@ -2015,6 +2186,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Was bedeutet \"Volkssouveränität\"?",
+    "options": [
+     "Die Königin/der König herrscht über das Volk.",
+     "Das Bundesverfassungsgericht steht über der Verfassung.",
+     "Die Interessenverbände üben die Souveränität zusammen mit der Regierung aus.",
+     "Die Staatsgewalt geht vom Volke aus."
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "grundrechte",
@@ -2040,6 +2220,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wenn das Parlament eines deutschen Bundeslandes gewählt wird, nennt man das …",
+    "options": [
+     "Kommunalwahl",
+     "Landtagswahl",
+     "Europawahl",
+     "Bundestagswahl"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "wahlen",
@@ -2115,6 +2304,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Es gehört nicht zu den Aufgaben des Deutschen Bundestages, …",
+    "options": [
+     "Gesetze zu entwerfen.",
+     "die Bundesregierung zu kontrollieren.",
+     "die Bundeskanzlerin/den Bundeskanzler zu wählen.",
+     "das Bundeskabinett zu bilden."
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "staat",
@@ -2190,6 +2388,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Warum kontrolliert der Staat in Deutschland das Schulwesen?",
+    "options": [
+     "weil es in Deutschland nur staatliche Schulen gibt",
+     "weil alle Schülerinnen und Schüler einen Schulabschluss haben müssen",
+     "weil es in den Bundesländern verschiedene Schulen gibt",
+     "weil es nach dem Grundgesetz seine Aufgabe ist"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "staat",
@@ -2245,6 +2452,15 @@
     }
    ],
    "imageCredit": "© Bundesregierung/Engelbert Reineke",
+   "bamf": {
+    "question": "Der deutsche Bundespräsident Gustav Heinemann gibt Helmut Schmidt 1974 die Ernennungsurkunde zum deutschen Bundeskanzler. Was gehört zu den Aufgaben der deutschen Bundespräsidentin/des deutschen Bundespräsidenten?",
+    "options": [
+     "Sie/Er führt die Regierungsgeschäfte.",
+     "Sie/Er kontrolliert die Regierungspartei.",
+     "Sie/Er wählt die Ministerinnen/Minister aus.",
+     "Sie/Er schlägt die Kanzlerin/den Kanzler zur Wahl vor."
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "staat",
@@ -2270,6 +2486,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wo hält sich die deutsche Bundeskanzlerin/der deutsche Bundeskanzler am häufigsten auf? Am häufigsten ist sie/er …",
+    "options": [
+     "in Bonn, weil sich dort das Bundeskanzleramt und der Bundestag befinden.",
+     "auf Schloss Meseberg, dem Gästehaus der Bundesregierung, um Staatsgäste zu empfangen.",
+     "auf Schloss Bellevue, dem Amtssitz der Bundespräsidentin/des Bundespräsidenten, um Staatsgäste zu empfangen.",
+     "in Berlin, weil sich dort das Bundeskanzleramt und der Bundestag befinden."
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "staat",
@@ -2293,6 +2518,15 @@
    "source": "bamf",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie heißt die jetzige Bundeskanzlerin/der jetzige Bundeskanzler von Deutschland?",
+    "options": [
+     "Gerhard Schröder",
+     "Angela Merkel",
+     "Ursula von der Leyen",
+     "Friedrich Merz"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "staat",
@@ -2508,6 +2742,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wer wählt die Bundeskanzlerin/den Bundeskanzler in Deutschland?",
+    "options": [
+     "der Bundesrat",
+     "die Bundesversammlung",
+     "das Volk",
+     "der Bundestag"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "staat",
@@ -2533,6 +2776,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wer leitet das deutsche Bundeskabinett?",
+    "options": [
+     "die Bundestagspräsidentin/der Bundestagspräsident",
+     "die Bundespräsidentin/der Bundespräsident",
+     "die Bundesratspräsidentin/der Bundesratspräsident",
+     "die Bundeskanzlerin/der Bundeskanzler"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "staat",
@@ -2558,6 +2810,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wer wählt die deutsche Bundeskanzlerin/den deutschen Bundeskanzler?",
+    "options": [
+     "das Volk",
+     "die Bundesversammlung",
+     "der Bundestag",
+     "die Bundesregierung"
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "staat",
@@ -2583,6 +2844,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Hauptaufgabe hat die deutsche Bundespräsidentin/der deutsche Bundespräsident? Sie/Er …",
+    "options": [
+     "regiert das Land.",
+     "entwirft die Gesetze.",
+     "repräsentiert das Land.",
+     "überwacht die Einhaltung der Gesetze."
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "staat",
@@ -2608,6 +2878,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wer bildet den deutschen Bundesrat?",
+    "options": [
+     "die Abgeordneten des Bundestages",
+     "die Ministerinnen und Minister der Bundesregierung",
+     "die Regierungsvertreter der Bundesländer",
+     "die Parteimitglieder"
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "staat",
@@ -2633,6 +2912,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wer wählt in Deutschland die Bundespräsidentin/den Bundespräsidenten?",
+    "options": [
+     "die Bundesversammlung",
+     "der Bundesrat",
+     "das Bundesparlament",
+     "das Bundesverfassungsgericht"
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "staat",
@@ -2658,6 +2946,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wer ist das Staatsoberhaupt der Bundesrepublik Deutschland?",
+    "options": [
+     "die Bundeskanzlerin/der Bundeskanzler",
+     "die Bundespräsidentin/der Bundespräsident",
+     "die Bundesratspräsidentin/der Bundesratspräsident",
+     "die Bundestagspräsidentin/der Bundestagspräsident"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "staat",
@@ -2683,6 +2980,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Die parlamentarische Opposition im Deutschen Bundestag …",
+    "options": [
+     "kontrolliert die Regierung.",
+     "entscheidet, wer Bundesministerin/Bundesminister wird.",
+     "bestimmt, wer im Bundesrat sitzt.",
+     "schlägt die Regierungschefinnen/Regierungschefs der Länder vor."
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "staat",
@@ -2927,6 +3233,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wenn Abgeordnete im Deutschen Bundestag ihre Fraktion wechseln, …",
+    "options": [
+     "dürfen sie nicht mehr an den Sitzungen des Parlaments teilnehmen.",
+     "kann die Regierung ihre Mehrheit verlieren.",
+     "muss die Bundespräsidentin/der Bundespräsident zuvor ihr/sein Einverständnis geben.",
+     "dürfen die Wählerinnen/Wähler dieser Abgeordneten noch einmal wählen."
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "staat",
@@ -2952,6 +3267,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wer bezahlt in Deutschland die Sozialversicherungen?",
+    "options": [
+     "Arbeitgeberinnen/Arbeitgeber und Arbeitnehmerinnen/Arbeitnehmer",
+     "nur Arbeitnehmerinnen/Arbeitnehmer",
+     "alle Staatsangehörigen",
+     "nur Arbeitgeberinnen/Arbeitgeber"
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "staat",
@@ -3002,6 +3326,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Gewerkschaften sind Interessenverbände der …",
+    "options": [
+     "Jugendlichen.",
+     "Arbeitnehmerinnen und Arbeitnehmer.",
+     "Rentnerinnen und Rentner.",
+     "Arbeitgeberinnen und Arbeitgeber."
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -3027,6 +3360,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Womit kann man in der Bundesrepublik Deutschland geehrt werden, wenn man auf politischem, wirtschaftlichem, kulturellem, geistigem oder sozialem Gebiet eine besondere Leistung erbracht hat? Mit dem …",
+    "options": [
+     "Bundesverdienstkreuz",
+     "Bundesadler",
+     "Vaterländischen Verdienstorden",
+     "Ehrentitel \"Held der Deutschen Demokratischen Republik\""
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "staat",
@@ -3050,6 +3392,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Was wird in Deutschland als \"Ampelkoalition\" bezeichnet? Die Zusammenarbeit …",
+    "options": [
+     "der Bundestagsfraktionen von CDU und CSU",
+     "von SPD, FDP und Bündnis 90/Die Grünen in einer Regierung",
+     "von CSU, Die LINKE und Bündnis 90/Die Grünen in einer Regierung",
+     "der Bundestagsfraktionen von CDU und SPD"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "wahlen",
@@ -3098,6 +3449,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Was ist eine Aufgabe von Wahlhelferinnen/Wahlhelfern in Deutschland?",
+    "options": [
+     "Sie helfen alten Menschen bei der Stimmabgabe in der Wahlkabine.",
+     "Sie schreiben die Wahlbenachrichtigungen vor der Wahl.",
+     "Sie geben Zwischenergebnisse an die Medien weiter.",
+     "Sie zählen die Stimmen nach dem Ende der Wahl."
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "wahlen",
@@ -3124,6 +3484,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "In Deutschland helfen ehrenamtliche Wahlhelferinnen und Wahlhelfer bei den Wahlen. Was ist eine Aufgabe von Wahlhelferinnen/Wahlhelfern?",
+    "options": [
+     "Sie helfen Kindern und alten Menschen beim Wählen.",
+     "Sie schreiben Karten und Briefe mit der Angabe des Wahllokals.",
+     "Sie geben Zwischenergebnisse an Journalisten weiter.",
+     "Sie zählen die Stimmen nach dem Ende der Wahl."
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "wahlen",
@@ -3175,6 +3544,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Bei einer Bundestagswahl in Deutschland darf jede/jeder wählen, die/der …",
+    "options": [
+     "in der Bundesrepublik Deutschland wohnt und wählen möchte.",
+     "Bürgerin/Bürger der Bundesrepublik Deutschland ist und mindestens 18 Jahre alt ist.",
+     "seit mindestens 3 Jahren in der Bundesrepublik Deutschland lebt.",
+     "Bürgerin/Bürger der Bundesrepublik Deutschland ist und mindestens 21 Jahre alt ist."
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "wahlen",
@@ -3251,6 +3629,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Handlungen mit Bezug auf den Staat Israel sind in Deutschland verboten?",
+    "options": [
+     "die Politik Israels öffentlich kritisieren",
+     "das Aufhängen einer israelischen Flagge auf dem Privatgrundstück",
+     "eine Diskussion über die Politik Israels",
+     "der öffentliche Aufruf zur Vernichtung Israels"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "juedisch",
@@ -3302,6 +3689,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wahlen in Deutschland gewinnt die Partei, die …",
+    "options": [
+     "die meisten Stimmen bekommt.",
+     "die meisten Männer mehrheitlich gewählt haben.",
+     "die meisten Stimmen bei den Arbeiterinnen/Arbeitern bekommen hat.",
+     "die meisten Erststimmen für ihre Kanzlerkandidatin/ihren Kanzlerkandidaten erhalten hat."
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "wahlen",
@@ -3400,6 +3796,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie viel Prozent der Zweitstimmen müssen Parteien mindestens bekommen, um in den Deutschen Bundestag gewählt zu werden?",
+    "options": [
+     "3%",
+     "4%",
+     "5%",
+     "6%"
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "wahlen",
@@ -3448,6 +3853,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wahlen in Deutschland sind frei. Was bedeutet das?",
+    "options": [
+     "Alle verurteilten Straftäterinnen/Straftäter dürfen nicht wählen.",
+     "Wenn ich wählen gehen möchte, muss meine Arbeitgeberin/mein Arbeitgeber mir frei geben.",
+     "Jede Person kann ohne Zwang entscheiden, ob sie wählen möchte und wen sie wählen möchte.",
+     "Ich kann frei entscheiden, wo ich wählen gehen möchte."
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "wahlen",
@@ -3498,6 +3912,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Eine Partei möchte in den Deutschen Bundestag. Sie muss aber einen Mindestanteil an Wählerstimmen haben. Das heißt …",
+    "options": [
+     "5%-Hürde.",
+     "Zulassungsgrenze.",
+     "Basiswert.",
+     "Richtlinie."
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "wahlen",
@@ -3548,6 +3971,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Was ist in Deutschland die \"5%-Hürde\"?",
+    "options": [
+     "Abstimmungsregelung im Bundestag für kleine Parteien",
+     "Anwesenheitskontrolle im Bundestag für Abstimmungen",
+     "Mindestanteil an Wählerstimmen, um ins Parlament zu kommen",
+     "Anwesenheitskontrolle im Bundesrat für Abstimmungen"
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "wahlen",
@@ -3573,6 +4005,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Die Bundestagswahl in Deutschland ist die Wahl …",
+    "options": [
+     "der Bundeskanzlerin/des Bundeskanzlers.",
+     "der Parlamente der Länder.",
+     "des Parlaments für Deutschland.",
+     "der Bundespräsidentin/des Bundespräsidenten."
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "wahlen",
@@ -3598,6 +4039,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "In einer Demokratie ist eine Funktion von regelmäßigen Wahlen, …",
+    "options": [
+     "die Bürgerinnen und Bürger zu zwingen, ihre Stimme abzugeben.",
+     "nach dem Willen der Wählermehrheit den Wechsel der Regierung zu ermöglichen.",
+     "im Land bestehende Gesetze beizubehalten.",
+     "den Armen mehr Macht zu geben."
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "wahlen",
@@ -3624,6 +4074,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Was bekommen wahlberechtigte Bürgerinnen und Bürger in Deutschland vor einer Wahl?",
+    "options": [
+     "eine Wahlbenachrichtigung von der Gemeinde",
+     "eine Wahlerlaubnis von der Bundespräsidentin/von dem Bundespräsidenten",
+     "eine Benachrichtigung von der Bundesversammlung",
+     "eine Benachrichtigung vom Pfarramt"
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "wahlen",
@@ -3649,6 +4108,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Warum gibt es die 5%-Hürde im Wahlgesetz der Bundesrepublik Deutschland? Es gibt sie, weil …",
+    "options": [
+     "die Programme von vielen kleinen Parteien viele Gemeinsamkeiten haben.",
+     "die Bürgerinnen und Bürger bei vielen kleinen Parteien die Orientierung verlieren können.",
+     "viele kleine Parteien die Regierungsbildung erschweren.",
+     "die kleinen Parteien nicht so viel Geld haben, um die Politikerinnen und Politiker zu bezahlen."
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "wahlen",
@@ -3674,6 +4142,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Parlamentsmitglieder, die von den Bürgerinnen und Bürgern gewählt werden, nennt man …",
+    "options": [
+     "Abgeordnete.",
+     "Kanzlerinnen/Kanzler.",
+     "Botschafterinnen/Botschafter.",
+     "Ministerpräsidentinnen/Ministerpräsidenten."
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "wahlen",
@@ -3699,6 +4176,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Vom Volk gewählt wird in Deutschland …",
+    "options": [
+     "die Bundeskanzlerin/der Bundeskanzler.",
+     "die Ministerpräsidentin/der Ministerpräsident eines Bundeslandes.",
+     "der Bundestag.",
+     "die Bundespräsidentin/der Bundespräsident."
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "wahlen",
@@ -3754,6 +4240,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "In Deutschland ist eine Bürgermeisterin/ein Bürgermeister …",
+    "options": [
+     "die Leiterin/der Leiter einer Schule.",
+     "die Chefin/der Chef einer Bank.",
+     "das Oberhaupt einer Gemeinde.",
+     "die/der Vorsitzende einer Partei."
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "staat",
@@ -3779,6 +4274,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Viele Menschen in Deutschland arbeiten in ihrer Freizeit ehrenamtlich. Was bedeutet das?",
+    "options": [
+     "Sie arbeiten als Soldatinnen/Soldaten.",
+     "Sie arbeiten freiwillig und unbezahlt in Vereinen und Verbänden.",
+     "Sie arbeiten in der Bundesregierung.",
+     "Sie arbeiten in einem Krankenhaus und verdienen dabei Geld."
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -3827,6 +4331,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Man will die Buslinie abschaffen, mit der Sie immer zur Arbeit fahren. Was können Sie machen, um die Buslinie zu erhalten?",
+    "options": [
+     "Ich beteilige mich an einer Bürgerinitiative für die Erhaltung der Buslinie oder gründe selber eine Initiative.",
+     "Ich werde Mitglied in einem Sportverein und trainiere Radfahren.",
+     "Ich wende mich an das Finanzamt, weil ich als Steuerzahlerin/Steuerzahler ein Recht auf die Buslinie habe.",
+     "Ich schreibe einen Brief an das Forstamt der Gemeinde."
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -3853,6 +4366,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wen vertreten die Gewerkschaften in Deutschland?",
+    "options": [
+     "große Unternehmen",
+     "kleine Unternehmen",
+     "Selbstständige",
+     "Arbeitnehmerinnen und Arbeitnehmer"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -3878,6 +4400,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Sie gehen in Deutschland zum Arbeitsgericht bei …",
+    "options": [
+     "falscher Nebenkostenabrechnung.",
+     "ungerechtfertigter Kündigung durch Ihre Chefin/Ihren Chef.",
+     "Problemen mit den Nachbarinnen/Nachbarn.",
+     "Schwierigkeiten nach einem Verkehrsunfall."
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "recht",
@@ -3929,6 +4460,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Was kann ich in Deutschland machen, wenn mir meine Arbeitgeberin/mein Arbeitgeber zu Unrecht gekündigt hat?",
+    "options": [
+     "weiterarbeiten und freundlich zur Chefin/zum Chef sein",
+     "ein Mahnverfahren gegen die Arbeitgeberin/den Arbeitgeber führen",
+     "Kündigungsschutzklage erheben",
+     "die Arbeitgeberin/den Arbeitgeber bei der Polizei anzeigen"
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "recht",
@@ -3980,6 +4520,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Was macht eine Schöffin/ein Schöffe in Deutschland? Sie/Er …",
+    "options": [
+     "entscheidet mit Richterinnen/Richtern über Schuld und Strafe.",
+     "gibt Bürgerinnen/Bürgern rechtlichen Rat.",
+     "stellt Urkunden aus.",
+     "verteidigt die Angeklagte/den Angeklagten."
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "recht",
@@ -4005,6 +4554,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wer berät in Deutschland Personen bei Rechtsfragen und vertritt sie vor Gericht?",
+    "options": [
+     "eine Rechtsanwältin/ein Rechtsanwalt",
+     "eine Richterin/ein Richter",
+     "eine Schöffin/ein Schöffe",
+     "eine Staatsanwältin/ein Staatsanwalt"
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "recht",
@@ -4028,6 +4586,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Was ist die Hauptaufgabe einer Richterin/eines Richters in Deutschland? Eine Richterin/ein Richter …",
+    "options": [
+     "vertritt Bürgerinnen und Bürger vor einem Gericht.",
+     "arbeitet an einem Gericht und spricht Urteile.",
+     "ändert Gesetze.",
+     "betreut Jugendliche vor Gericht."
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "recht",
@@ -4054,6 +4621,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Eine Richterin/ein Richter in Deutschland gehört zur …",
+    "options": [
+     "Judikative.",
+     "Exekutive.",
+     "Operative.",
+     "Legislative."
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "recht",
@@ -4079,6 +4655,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Eine Richterin/ein Richter gehört in Deutschland zur …",
+    "options": [
+     "vollziehenden Gewalt.",
+     "rechtsprechenden Gewalt.",
+     "planenden Gewalt.",
+     "gesetzgebenden Gewalt."
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "recht",
@@ -4104,6 +4689,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "In Deutschland wird die Staatsgewalt geteilt. Für welche Staatsgewalt arbeitet eine Richterin/ein Richter? Für die …",
+    "options": [
+     "Judikative",
+     "Exekutive",
+     "Presse",
+     "Legislative"
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "recht",
@@ -4152,6 +4746,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Was ist die Arbeit einer Richterin/eines Richters in Deutschland?",
+    "options": [
+     "Deutschland regieren",
+     "Recht sprechen",
+     "Pläne erstellen",
+     "Gesetze erlassen"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "recht",
@@ -4200,6 +4803,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Was ist ein Beispiel für antisemitisches Verhalten?",
+    "options": [
+     "ein jüdisches Fest besuchen",
+     "die israelische Regierung kritisieren",
+     "den Holocaust leugnen",
+     "gegen Juden Fußball spielen."
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "juedisch",
@@ -4225,6 +4837,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Eine Gerichtsschöffin/ein Gerichtsschöffe in Deutschland ist …",
+    "options": [
+     "die Stellvertreterin/der Stellvertreter des Stadtoberhaupts.",
+     "eine ehrenamtliche Richterin/ein ehrenamtlicher Richter.",
+     "ein Mitglied eines Gemeinderats.",
+     "eine Person, die Jura studiert hat."
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "recht",
@@ -4435,6 +5056,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Was gab es in Deutschland nicht während der Zeit des Nationalsozialismus?",
+    "options": [
+     "freie Wahlen",
+     "Pressezensur",
+     "willkürliche Verhaftungen",
+     "Verfolgung von Juden"
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "ns",
@@ -4879,6 +5509,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Vom Juni 1948 bis zum Mai 1949 wurden die Bürgerinnen und Bürger von West-Berlin durch eine Luftbrücke versorgt. Welcher Umstand war dafür verantwortlich?",
+    "options": [
+     "Für Frankreich war eine Versorgung der West-Berliner Bevölkerung mit dem Flugzeug kostengünstiger.",
+     "Die amerikanischen Soldatinnen und Soldaten hatten beim Landtransport Angst vor Überfällen.",
+     "Für Großbritannien war die Versorgung über die Luftbrücke schneller.",
+     "Die Sowjetunion unterbrach den gesamten Verkehr auf dem Landwege."
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "teilung",
@@ -5418,6 +6057,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche der folgenden Auflistungen enthält nur Bundesländer, die zum Gebiet der früheren DDR gehörten?",
+    "options": [
+     "Niedersachsen, Nordrhein-Westfalen, Hessen, Schleswig-Holstein, Brandenburg",
+     "Mecklenburg-Vorpommern, Brandenburg, Sachsen, Sachsen-Anhalt, Thüringen",
+     "Bayern, Baden-Württemberg, Rheinland-Pfalz, Thüringen, Sachsen",
+     "Sachsen, Thüringen, Hessen, Niedersachen, Brandenburg"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "teilung",
@@ -5487,6 +6135,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie wurden die Bundesrepublik Deutschland und die DDR zu einem Staat?",
+    "options": [
+     "Die Bundesrepublik hat die DDR besetzt.",
+     "Die heutigen fünf östlichen Bundesländer sind der Bundesrepublik Deutschland beigetreten.",
+     "Die westlichen Bundesländer sind der DDR beigetreten.",
+     "Die DDR hat die Bundesrepublik Deutschland besetzt."
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "teilung",
@@ -5860,6 +6517,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Die Bundesrepublik Deutschland hat die Grenzen von heute seit …",
+    "options": [
+     "1933",
+     "1949",
+     "1971",
+     "1990"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "teilung",
@@ -6153,6 +6819,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Was bedeutet der Begriff \"europäische Integration\"?",
+    "options": [
+     "Damit sind amerikanische Einwanderinnen und Einwanderer in Europa gemeint.",
+     "Der Begriff meint den Einwanderungsstopp nach Europa.",
+     "Damit sind europäische Auswanderinnen und Auswanderer in den USA gemeint.",
+     "Der Begriff meint den Zusammenschluss europäischer Staaten zur EU."
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "europa",
@@ -6254,6 +6929,15 @@
     }
    ],
    "imageCredit": "© Bundesregierung/Richard Schulze-Vorberg",
+   "bamf": {
+    "question": "Der damalige französische Staatspräsident François Mitterrand und der damalige deutsche Bundeskanzler Helmut Kohl gedenken in Verdun gemeinsam der Toten beider Weltkriege. Welches Ziel der Europäischen Union wird bei diesem Treffen deutlich?",
+    "options": [
+     "Freundschaft zwischen England und Deutschland",
+     "Reisefreiheit in alle Länder der EU",
+     "Frieden und Sicherheit in den Ländern der EU",
+     "einheitliche Feiertage in den Ländern der EU"
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "europa",
@@ -6668,6 +7352,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "In Deutschland …",
+    "options": [
+     "darf man zur gleichen Zeit nur mit einer Partnerin/einem Partner verheiratet sein.",
+     "kann man mehrere Ehepartnerinnen/Ehepartner gleichzeitig haben.",
+     "darf man nicht wieder heiraten, wenn man einmal verheiratet war.",
+     "darf eine Frau nicht wieder heiraten, wenn ihr Mann gestorben ist."
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -6718,6 +7411,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "In Deutschland dürfen Ehepaare sich scheiden lassen. Meistens müssen sie dazu das \"Trennungsjahr\" einhalten. Was bedeutet das?",
+    "options": [
+     "Der Scheidungsprozess dauert ein Jahr.",
+     "Die Ehegatten sind ein Jahr verheiratet, dann ist die Scheidung möglich.",
+     "Das Besuchsrecht für die Kinder gilt ein Jahr.",
+     "Die Ehegatten führen mindestens ein Jahr getrennt ihr eigenes Leben. Danach ist die Scheidung möglich."
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -6867,6 +7569,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "In Deutschland hat ein Kind in der Schule …",
+    "options": [
+     "Recht auf unbegrenzte Freizeit.",
+     "Wahlfreiheit für alle Fächer.",
+     "Anspruch auf Schulgeld.",
+     "Anwesenheitspflicht."
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -6890,6 +7601,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Ein Mann möchte mit 30 Jahren in Deutschland sein Abitur nachholen. Wo kann er das tun? An …",
+    "options": [
+     "einer Hochschule.",
+     "einem Abendgymnasium.",
+     "einer Hauptschule.",
+     "einer Privatuniversität."
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -6913,6 +7633,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Was bedeutet in Deutschland der Grundsatz der Gleichbehandlung?",
+    "options": [
+     "Niemand darf z.B. wegen einer Behinderung benachteiligt werden.",
+     "Man darf andere Personen benachteiligen, wenn ausreichende persönliche Gründe hierfür vorliegen.",
+     "Niemand darf gegen Personen klagen, wenn sie benachteiligt wurden.",
+     "Es ist für alle Gesetz, benachteiligten Gruppen jährlich Geld zu spenden."
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "grundrechte",
@@ -7111,6 +7840,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Die Volkshochschule in Deutschland ist eine Einrichtung …",
+    "options": [
+     "für den Religionsunterricht.",
+     "nur für Jugendliche.",
+     "zur Weiterbildung.",
+     "nur für Rentnerinnen und Rentner."
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -7157,6 +7895,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Lebensform ist in Deutschland nicht erlaubt?",
+    "options": [
+     "Mann und Frau sind geschieden und leben mit neuen Partnern zusammen.",
+     "Zwei Frauen leben zusammen.",
+     "Ein alleinerziehender Vater lebt mit seinen zwei Kindern zusammen.",
+     "Ein Mann ist mit zwei Frauen zur selben Zeit verheiratet."
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -7182,6 +7929,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Bei Erziehungsproblemen gehen Sie in Deutschland …",
+    "options": [
+     "zur Ärztin/zum Arzt.",
+     "zum Gesundheitsamt.",
+     "zum Einwohnermeldeamt.",
+     "zum Jugendamt."
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -7233,6 +7989,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Was braucht man in Deutschland für eine Ehescheidung?",
+    "options": [
+     "die Einwilligung der Eltern",
+     "ein Attest einer Ärztin/eines Arztes",
+     "die Einwilligung der Kinder",
+     "die Unterstützung einer Anwältin/eines Anwalts"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -7258,6 +8023,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Was sollten Sie tun, wenn Sie von Ihrer Ansprechpartnerin/Ihrem Ansprechpartner in einer deutschen Behörde schlecht behandelt werden?",
+    "options": [
+     "Ich kann nichts tun.",
+     "Ich muss mir diese Behandlung gefallen lassen.",
+     "Ich drohe der Person.",
+     "Ich kann mich bei der Behördenleiterin/beim Behördenleiter beschweren."
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "recht",
@@ -7333,6 +8107,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "In den meisten Mietshäusern in Deutschland gibt es eine \"Hausordnung\". Was steht in einer solchen \"Hausordnung\"? Sie nennt …",
+    "options": [
+     "Regeln für die Benutzung öffentlicher Verkehrsmittel.",
+     "alle Mieterinnen und Mieter im Haus.",
+     "Regeln, an die sich alle Bewohnerinnen und Bewohner halten müssen.",
+     "die Adresse des nächsten Ordnungsamtes."
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -7408,6 +8191,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welches Ehrenamt müssen deutsche Staatsbürgerinnen und Staatsbürger übernehmen, wenn sie dazu aufgefordert werden?",
+    "options": [
+     "Vereinstrainerin/Vereinstrainer",
+     "Wahlhelferin/Wahlhelfer",
+     "Bibliotheksaufsicht",
+     "Lehrerin/Lehrer"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -7505,6 +8297,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Organisation in einer Firma hilft den Arbeitnehmerinnen und Arbeitnehmern bei Problemen mit der Arbeitgeberin/dem Arbeitgeber?",
+    "options": [
+     "der Betriebsrat",
+     "die Betriebsprüferin/der Betriebsprüfer",
+     "die Betriebsgruppe",
+     "das Betriebsmanagement"
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -7531,6 +8332,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Sie möchten bei einer Firma in Deutschland ihr Arbeitsverhältnis beenden. Was müssen Sie beachten?",
+    "options": [
+     "die Gehaltszahlungen",
+     "die Arbeitszeit",
+     "die Kündigungsfrist",
+     "die Versicherungspflicht"
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -7681,6 +8491,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Was ist in Deutschland ein Brauch zu Ostern?",
+    "options": [
+     "Kürbisse vor die Tür stellen",
+     "einen Tannenbaum schmücken",
+     "Eier bemalen",
+     "Raketen in die Luft schießen"
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -7773,6 +8592,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Aus welchem Land sind die meisten Migrantinnen und Migranten nach Deutschland gekommen?",
+    "options": [
+     "Italien",
+     "Polen",
+     "Marokko",
+     "Türkei"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -7796,6 +8624,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "In der DDR lebten vor allem Migrantinnen und Migranten aus …",
+    "options": [
+     "Vietnam, Polen, Mosambik.",
+     "Frankreich, Rumänien, Somalia.",
+     "Chile, Ungarn, Simbabwe.",
+     "Nordkorea, Mexiko, Ägypten."
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -7819,6 +8656,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Ausländische Arbeitnehmerinnen und Arbeitnehmer, die in den 50er und 60er Jahren von der Bundesrepublik Deutschland angeworben wurden, nannte man …",
+    "options": [
+     "Schwarzarbeiterinnen/Schwarzarbeiter.",
+     "Gastarbeiterinnen/Gastarbeiter.",
+     "Zeitarbeiterinnen/Zeitarbeiter.",
+     "Schichtarbeiterinnen/Schichtarbeiter."
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -7842,6 +8688,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Aus welchem Land kamen die ersten Gastarbeiterinnen und Gastarbeiter in die Bundesrepublik Deutschland?",
+    "options": [
+     "Italien",
+     "Spanien",
+     "Portugal",
+     "Türkei"
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "gesellschaft",
@@ -8071,6 +8926,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Baden-Württemberg?",
+    "options": [
+     "Erste Ministerin/Erster Minister",
+     "Premierministerin/Premierminister",
+     "Bürgermeisterin/Bürgermeister",
+     "Ministerpräsidentin/Ministerpräsident"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "land",
@@ -8094,6 +8958,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Ministerin/welchen Minister hat Baden-Württemberg nicht?",
+    "options": [
+     "Finanzministerin/Finanzminister",
+     "Justizministerin/Justizminister",
+     "Innenministerin/Innenminister",
+     "Außenministerin/Außenminister"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "land",
@@ -8326,6 +9199,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Bayern?",
+    "options": [
+     "Erste Ministerin/Erster Minister",
+     "Premierministerin/Premierminister",
+     "Bürgermeisterin/Bürgermeister",
+     "Ministerpräsidentin/Ministerpräsident"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "land",
@@ -8349,6 +9231,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Ministerin/welchen Minister hat Bayern nicht?",
+    "options": [
+     "Justizministerin/Justizminister",
+     "Außenministerin/Außenminister",
+     "Finanzministerin/Finanzminister",
+     "Innenministerin/Innenminister"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "land",
@@ -8581,6 +9472,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Berlin?",
+    "options": [
+     "Ministerpräsidentin/Ministerpräsident",
+     "Oberbürgermeisterin/Oberbürgermeister",
+     "Präsidentin/Präsident des Senates",
+     "Regierende Bürgermeisterin/Regierender Bürgermeister"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "land",
@@ -8604,6 +9504,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Senatorin/welchen Senator hat Berlin nicht?",
+    "options": [
+     "Finanzsenatorin/Finanzsenator",
+     "Innensenatorin/Innensenator",
+     "Senatorin/Senator für Außenbeziehungen",
+     "Justizsenatorin/Justizsenator"
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "land",
@@ -8836,6 +9745,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Brandenburg?",
+    "options": [
+     "Erste Ministerin/Erster Minister",
+     "Premierministerin/Premierminister",
+     "Bürgermeisterin/Bürgermeister",
+     "Ministerpräsidentin/Ministerpräsident"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "land",
@@ -8859,6 +9777,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Ministerin/welchen Minister hat Brandenburg nicht?",
+    "options": [
+     "Justizministerin/Justizminister",
+     "Außenministerin/Außenminister",
+     "Finanzministerin/Finanzminister",
+     "Innenministerin/Innenminister"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "land",
@@ -9091,6 +10018,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Bremen?",
+    "options": [
+     "Ministerpräsidentin/Ministerpräsident",
+     "Erste Bürgermeisterin/Erster Bürgermeister",
+     "Präsidentin/Präsident des Senates",
+     "Regierende Bürgermeisterin/Regierender Bürgermeister"
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "land",
@@ -9114,6 +10050,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Senatorin/welchen Senator hat Bremen nicht?",
+    "options": [
+     "Senatorin/Senator für Außenbeziehungen",
+     "Finanzsenatorin/Finanzsenator",
+     "Justizsenatorin/Justizsenator",
+     "Innensenatorin/Innensenator"
+    ]
+   },
    "answer": 0,
    "answerCertain": true,
    "topic": "land",
@@ -9346,6 +10291,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Hamburg?",
+    "options": [
+     "Ministerpräsidentin/Ministerpräsident",
+     "Erste Bürgermeisterin/Erster Bürgermeister",
+     "Regierende Senatorin/Regierender Senator",
+     "Oberbürgermeisterin/Oberbürgermeister"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "land",
@@ -9369,6 +10323,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Senatorin/welchen Senator hat Hamburg nicht?",
+    "options": [
+     "Justizsenatorin/Justizsenator",
+     "Senatorin/Senator für Außenbeziehungen",
+     "Finanzsenatorin/Finanzsenator",
+     "Innensenatorin/Innensenator"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "land",
@@ -9601,6 +10564,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Hessen?",
+    "options": [
+     "Erste Ministerin/Erster Minister",
+     "Premierministerin/Premierminister",
+     "Bürgermeisterin/Bürgermeister",
+     "Ministerpräsidentin/Ministerpräsident"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "land",
@@ -9624,6 +10596,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Ministerin/welchen Minister hat Hessen nicht?",
+    "options": [
+     "Justizministerin/Justizminister",
+     "Außenministerin/Außenminister",
+     "Finanzministerin/Finanzminister",
+     "Innenministerin/Innenminister"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "land",
@@ -9856,6 +10837,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Mecklenburg-Vorpommern?",
+    "options": [
+     "Erste Ministerin/Erster Minister",
+     "Premierministerin/Premierminister",
+     "Bürgermeisterin/Bürgermeister",
+     "Ministerpräsidentin/Ministerpräsident"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "land",
@@ -9879,6 +10869,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Ministerin/welchen Minister hat Mecklenburg-Vorpommern nicht?",
+    "options": [
+     "Justizministerin/Justizminister",
+     "Außenministerin/Außenminister",
+     "Finanzministerin/Finanzminister",
+     "Innenministerin/Innenminister"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "land",
@@ -10111,6 +11110,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Niedersachsen?",
+    "options": [
+     "Erste Ministerin/Erster Minister",
+     "Premierministerin/Premierminister",
+     "Bürgermeisterin/Bürgermeister",
+     "Ministerpräsidentin/Ministerpräsident"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "land",
@@ -10134,6 +11142,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Ministerin/welchen Minister hat Niedersachsen nicht?",
+    "options": [
+     "Justizministerin/Justizminister",
+     "Außenministerin/Außenminister",
+     "Finanzministerin/Finanzminister",
+     "Innenministerin/Innenminister"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "land",
@@ -10366,6 +11383,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Nordrhein-Westfalen?",
+    "options": [
+     "Erste Ministerin/Erster Minister",
+     "Premierministerin/Premierminister",
+     "Bürgermeisterin/Bürgermeister",
+     "Ministerpräsidentin/Ministerpräsident"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "land",
@@ -10389,6 +11415,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Ministerin/welchen Minister hat Nordrhein-Westfalen nicht?",
+    "options": [
+     "Justizministerin/Justizminister",
+     "Außenministerin/Außenminister",
+     "Finanzministerin/Finanzminister",
+     "Innenministerin/Innenminister"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "land",
@@ -10621,6 +11656,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Rheinland-Pfalz?",
+    "options": [
+     "Erste Ministerin/Erster Minister",
+     "Premierministerin/Premierminister",
+     "Bürgermeisterin/Bürgermeister",
+     "Ministerpräsidentin/Ministerpräsident"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "land",
@@ -10644,6 +11688,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Ministerin/welchen Minister hat Rheinland-Pfalz nicht?",
+    "options": [
+     "Justizministerin/Justizminister",
+     "Außenministerin/Außenminister",
+     "Finanzministerin/Finanzminister",
+     "Innenministerin/Innenminister"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "land",
@@ -10876,6 +11929,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef des Saarlandes?",
+    "options": [
+     "Erste Ministerin/Erster Minister",
+     "Premierministerin/Premierminister",
+     "Bürgermeisterin/Bürgermeister",
+     "Ministerpräsidentin/Ministerpräsident"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "land",
@@ -10899,6 +11961,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Ministerin/welchen Minister hat das Saarland nicht?",
+    "options": [
+     "Justizministerin/Justizminister",
+     "Außenministerin/Außenminister",
+     "Finanzministerin/Finanzminister",
+     "Innenministerin/Innenminister"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "land",
@@ -11131,6 +12202,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Sachsen?",
+    "options": [
+     "Erste Ministerin/Erster Minister",
+     "Premierministerin/Premierminister",
+     "Bürgermeisterin/Bürgermeister",
+     "Ministerpräsidentin/Ministerpräsident"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "land",
@@ -11154,6 +12234,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Ministerin/welchen Minister hat Sachsen nicht?",
+    "options": [
+     "Justizministerin/Justizminister",
+     "Außenministerin/Außenminister",
+     "Finanzministerin/Finanzminister",
+     "Innenministerin/Innenminister"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "land",
@@ -11386,6 +12475,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Sachsen-Anhalt?",
+    "options": [
+     "Erste Ministerin/Erster Minister",
+     "Premierministerin/Premierminister",
+     "Bürgermeisterin/Bürgermeister",
+     "Ministerpräsidentin/Ministerpräsident"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "land",
@@ -11409,6 +12507,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Ministerin/welchen Minister hat Sachsen-Anhalt nicht?",
+    "options": [
+     "Justizministerin/Justizminister",
+     "Außenministerin/Außenminister",
+     "Finanzministerin/Finanzminister",
+     "Innenministerin/Innenminister"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "land",
@@ -11567,6 +12674,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wo können Sie sich in Schleswig-Holstein über politische Themen informieren?",
+    "options": [
+     "bei der Verbraucherzentrale",
+     "beim Ordnungsamt der Gemeinde",
+     "beim / bei der Landesbeauftragten für politische Bildung",
+     "bei den Kirchen"
+    ]
+   },
    "answer": 2,
    "answerCertain": true,
    "topic": "land",
@@ -11641,6 +12757,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Schleswig-Holstein?",
+    "options": [
+     "Erste Ministerin/Erster Minister",
+     "Premierministerin/Premierminister",
+     "Bürgermeisterin/Bürgermeister",
+     "Ministerpräsidentin/Ministerpräsident"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "land",
@@ -11664,6 +12789,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Ministerin/welchen Minister hat Schleswig-Holstein nicht?",
+    "options": [
+     "Justizministerin/Justizminister",
+     "Außenministerin/Außenminister",
+     "Finanzministerin/Finanzminister",
+     "Innenministerin/Innenminister"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "land",
@@ -11896,6 +13030,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Wie nennt man die Regierungschefin/den Regierungschef in Thüringen?",
+    "options": [
+     "Erste Ministerin/Erster Minister",
+     "Premierministerin/Premierminister",
+     "Bürgermeisterin/Bürgermeister",
+     "Ministerpräsidentin/Ministerpräsident"
+    ]
+   },
    "answer": 3,
    "answerCertain": true,
    "topic": "land",
@@ -11919,6 +13062,15 @@
    "source": "anlage",
    "images": null,
    "imageCredit": null,
+   "bamf": {
+    "question": "Welche Ministerin/welchen Minister hat Thüringen nicht?",
+    "options": [
+     "Justizministerin/Justizminister",
+     "Außenministerin/Außenminister",
+     "Finanzministerin/Finanzminister",
+     "Innenministerin/Innenminister"
+    ]
+   },
    "answer": 1,
    "answerCertain": true,
    "topic": "land",

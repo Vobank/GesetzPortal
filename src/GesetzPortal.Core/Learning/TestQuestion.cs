@@ -14,6 +14,21 @@ public enum TestQuestionSource
 /// <param name="Label">«Bild 1» … «Bild 4» — если картинки и есть варианты ответа; null — одна картинка к вопросу.</param>
 public sealed record TestImage(string? Label, string Description);
 
+/// <summary>Текст вопроса и вариантов в версии PDF BAMF — для варианта 2 настройки источника (D43); null — совпадает с основным.</summary>
+public sealed record TestQuestionText(string Question, IReadOnlyList<string> Options);
+
+/// <summary>
+/// Источник текста каталога (D43, решение владельца по второй предварительной оценке; окончательно — после юриста).
+/// </summary>
+public enum TestCatalogSource
+{
+    /// <summary>Вариант 1 (по умолчанию): Anlage 1 EinbTestV (§ 5 Abs. 1 UrhG), из PDF BAMF — только изменившиеся факты (E12).</summary>
+    Anlage,
+
+    /// <summary>Вариант 2: версия PDF BAMF, как до E12 (правило E2/E3).</summary>
+    Bamf,
+}
+
 /// <summary>
 /// Вопрос теста «Leben in Deutschland» / Einbürgerungstest (E1, E2): 300 общих (Id «I-001» … «I-300») и по 10 о каждой
 /// земле («BY-01» …). Тексты вопроса и вариантов — дословно из источника, не меняются.
@@ -37,9 +52,19 @@ public sealed record TestQuestion(
     bool? AnswerCertain = null,
     IReadOnlyList<string>? Norms = null,
     TestExplanation? Explanation = null,
-    string? Topic = null)
+    string? Topic = null,
+    TestQuestionText? Bamf = null)
 {
     public bool IsStateQuestion => State is not null;
+
+    /// <summary>
+    /// Вопрос в версии источника: для <see cref="TestCatalogSource.Bamf"/> — текст PDF BAMF там, где он отличается
+    /// (с пометкой «по каталогу BAMF»). Верный ответ, объяснение и картинки те же: порядок вариантов совпадает.
+    /// </summary>
+    public TestQuestion For(TestCatalogSource source) =>
+        source == TestCatalogSource.Bamf && Bamf is { } b
+            ? this with { Question = b.Question, Options = b.Options, Source = TestQuestionSource.Bamf }
+            : this;
 }
 
 /// <summary>

@@ -63,7 +63,7 @@
     protected override void OnInitialized()
     {
         if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
-        if (TestExam.Parse(EinbuergerungstestCatalog.Load().ById, Blatt) is not { } sheet) return;
+        if (TestExam.Parse(Options.Catalog.ById, Blatt) is not { } sheet) return;
         var query = QueryHelpers.ParseQuery(new Uri(Nav.Uri).Query);
         var chosen = Enumerable.Range(0, sheet.Count)
             .Select(i => query.TryGetValue($"a{i}", out var v) && int.TryParse(v.ToString(), out var n) ? n : (int?)null)

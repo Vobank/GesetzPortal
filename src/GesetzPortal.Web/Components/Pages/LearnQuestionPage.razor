@@ -132,7 +132,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        var catalog = EinbuergerungstestCatalog.Load();
+        var catalog = Options.Catalog;
         if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang) || !catalog.ById.TryGetValue(Id, out var q)) { Nav.NotFound(); return; }
         _question = q;
         if (q.IsStateQuestion)

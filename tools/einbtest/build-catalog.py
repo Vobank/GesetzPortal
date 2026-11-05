@@ -175,6 +175,12 @@ for key in sorted(bamf, key=lambda k: (NAMES.index(k[0]) + 1 if k[0] else 0, k[1
         'source': 'anlage' if same else 'bamf',
         'images': images, 'imageCredit': b['credit'],
     }
+    # Вариант 2 настройки источника (D43, Learning:CatalogSource=Bamf): версия PDF BAMF там, где она отличается от
+    # Anlage (как до E12); на сайте показывается только при этой настройке.
+    differs = not (norm(a['question']) == norm(b['question']) and [norm(x) for x in a['options']] == [norm(x) for x in b['options']])
+    if differs and (b['question'], b['options']) != (q['question'], src['options']):
+        q['bamf'] = {'question': b['question'],
+                     'options': [f'Bild {o}' if picture and re.fullmatch(r'\d', o) else o for o in b['options']]}
     old = previous.get(qid, {})
     for field in ('answer', 'answerCertain', 'topic', 'norms', 'explanation'):
         if field in old:
@@ -195,5 +201,5 @@ if 'ownerChecked' in previous_meta:          # проверки владельц
 #   dotnet run --project tools/GesetzPortal.Eval -- einbtest-fingerprints <bamf.txt> <отпечатки.json> → meta.bamfFingerprints
 io.open(OUT, 'w', encoding='utf-8', newline='\n').write(
     json.dumps({'meta': meta, 'questions': questions}, ensure_ascii=False, indent=1) + '\n')
-print('вопросов', len(questions), 'из BAMF', sum(q['source'] == 'bamf' for q in questions),
+print('вопросов', len(questions), 'из BAMF', sum(q['source'] == 'bamf' for q in questions), 'версия BAMF (D43)', sum('bamf' in q for q in questions),
       'с картинками', sum(q['images'] is not None for q in questions), 'перенумеровано', renumbered)

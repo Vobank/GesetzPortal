@@ -71,7 +71,7 @@
     protected override void OnInitialized()
     {
         if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang) || !TestTopics.IsKnown(Key)) { Nav.NotFound(); return; }
-        _questions = EinbuergerungstestCatalog.Load().InTopic(Key, Land);
+        _questions = Options.Catalog.InTopic(Key, Land);
         _ok = true;
     }
 }

@@ -10,6 +10,16 @@ public sealed class LearningOptions
     public const string Section = "Learning";
 
     public bool Enabled { get; set; } = true;
+
+    /// <summary>
+    /// Источник текста каталога (D43): Anlage — вариант 1 (по умолчанию, текст Anlage 1 EinbTestV, из BAMF — только
+    /// изменившиеся факты), Bamf — вариант 2 (версия PDF BAMF). Решает владелец после ответа юриста (§§ 87a–87c UrhG).
+    /// </summary>
+    public GesetzPortal.Core.Learning.TestCatalogSource CatalogSource { get; set; } = GesetzPortal.Core.Learning.TestCatalogSource.Anlage;
+
+    /// <summary>Каталог вопросов в выбранном варианте источника.</summary>
+    public GesetzPortal.Infrastructure.Learning.EinbuergerungstestCatalogData Catalog =>
+        GesetzPortal.Infrastructure.Learning.EinbuergerungstestCatalog.Load(CatalogSource);
 }
 
 /// <summary>Адреса страниц подготовки к тесту.</summary>

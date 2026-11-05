@@ -56,7 +56,15 @@ public static class EinbuergerungstestCatalog
         return Parse(stream);
     });
 
+    private static readonly Lazy<EinbuergerungstestCatalogData> EmbeddedBamf = new(() =>
+        new EinbuergerungstestCatalogData(Embedded.Value.Meta, [.. Embedded.Value.Questions.Select(q => q.For(TestCatalogSource.Bamf))]));
+
+    /// <summary>Каталог в варианте 1 (Anlage 1 EinbTestV, D43) — основной.</summary>
     public static EinbuergerungstestCatalogData Load() => Embedded.Value;
+
+    /// <summary>Каталог в выбранном варианте источника (настройка <c>Learning:CatalogSource</c>, D43).</summary>
+    public static EinbuergerungstestCatalogData Load(TestCatalogSource source) =>
+        source == TestCatalogSource.Bamf ? EmbeddedBamf.Value : Embedded.Value;
 
     public static EinbuergerungstestCatalogData Parse(Stream json) =>
         JsonSerializer.Deserialize<EinbuergerungstestCatalogData>(json, Json)
