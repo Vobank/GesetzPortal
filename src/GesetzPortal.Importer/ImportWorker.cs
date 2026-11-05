@@ -68,6 +68,17 @@ public sealed class ImportWorker(
 
     private async Task RunOnceAsync(ImportOptions o, CancellationToken ct)
     {
+        if (o.ExportTranslations is { Length: > 0 } || o.RestoreTranslations is { Length: > 0 })
+        {
+            using var scope = scopes.CreateScope();
+            var backup = scope.ServiceProvider.GetRequiredService<GesetzPortal.Infrastructure.Translation.TitleTranslationBackup>();
+            if (o.RestoreTranslations is { Length: > 0 } from)
+                logger.LogInformation("Восстановлено переводов заголовков из {File}: {Count} (только недостающие)",
+                    from, await backup.ImportAsync(from, ct));
+            if (o.ExportTranslations is { Length: > 0 } to)
+                logger.LogInformation("Выгружено переводов заголовков в {File}: {Count}", to, await backup.ExportAsync(to, ct));
+            return;
+        }
         // Словарь синонимов (Q14) — из файла в базу при каждом прогоне: файл короткий, это секунды.
         // Обычно — после законов: нормы словаря из только что загруженных законов уже есть в базе
         if (o.GlossaryOnly)

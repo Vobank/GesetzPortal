@@ -95,6 +95,7 @@ powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1                       
 dotnet run --project src\GesetzPortal.Importer                                  # импорт ядра (22 закона)
 dotnet run --project src\GesetzPortal.Importer -- --Import:ForceReparse=true    # переразобрать всё
 dotnet run --project src\GesetzPortal.Importer -- --Import:GlossaryOnly=true --Import:ExitAfterRun=true   # только словарь синонимов, глоссарий и отрасли (law-areas.json) в базу
+dotnet run --project src\GesetzPortal.Importer -- --Import:ExportTranslations=data	itle-translations.jsonl.gz --Import:ExitAfterRun=true   # резервная копия платных переводов (D41; RestoreTranslations — вернуть недостающие)
 dotnet run --project src\GesetzPortal.Web                                       # сайт: http://localhost:5161
 git config core.hooksPath .githooks                                             # один раз в новом клоне: проверка документов перед коммитом (D38)
 ```

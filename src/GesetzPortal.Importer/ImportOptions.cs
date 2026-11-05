@@ -47,6 +47,19 @@ public sealed class ImportOptions
     public bool TranslateOnly { get; set; }
 
     /// <summary>
+    /// Резервная копия переводов заголовков (D41): выгрузить все переводы из базы в файл (сжатый JSON Lines) и выйти:
+    /// dotnet run --project src\GesetzPortal.Importer -- --Import:ExportTranslations=data\title-translations.jsonl.gz --Import:ExitAfterRun=true
+    /// </summary>
+    public string? ExportTranslations { get; set; }
+
+    /// <summary>
+    /// Восстановить переводы заголовков из резервной копии (D41): добавляются только недостающие записи, существующие не
+    /// меняются и не удаляются; API не вызывается (бесплатно):
+    /// dotnet run --project src\GesetzPortal.Importer -- --Import:RestoreTranslations=data\title-translations.jsonl.gz --Import:ExitAfterRun=true
+    /// </summary>
+    public string? RestoreTranslations { get; set; }
+
+    /// <summary>
     /// Только «паспорта» норм на языке перевода для поиска (S14a): из переводов заголовков, векторы — локально (Ollama).
     /// Бесплатно. dotnet run --project src\GesetzPortal.Importer -- --Import:TitleIndexOnly=true --Import:ExitAfterRun=true
     /// </summary>
