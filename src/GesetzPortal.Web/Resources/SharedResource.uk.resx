@@ -300,4 +300,17 @@
   <data name="AiLawTextBinding" xml:space="preserve"><value>Юридичну силу має лише текст закону.</value><comment>не проверено</comment></data>
   <data name="GlossaryAiNote" xml:space="preserve"><value>Переклади та пояснення підготовлено за допомогою ШІ.</value><comment>не проверено</comment></data>
   <data name="GlossaryReviewedOn" xml:space="preserve"><value>перевірено редакцією {0}</value><comment>не проверено</comment></data>
+  <data name="NavLetters" xml:space="preserve"><value>Листи</value><comment>не проверено</comment></data>
+  <data name="LettersHeading" xml:space="preserve"><value>Словник листів</value><comment>не проверено</comment></data>
+  <data name="LettersIntro" xml:space="preserve"><value>Часті листи від установ і орендодавців: як упізнати лист, що означають його частини, які строки діють і що можна зробити.</value><comment>не проверено</comment></data>
+  <data name="LettersDraft" xml:space="preserve"><value>Чернетка — лише для перевірки, не опубліковано.</value><comment>не проверено</comment></data>
+  <data name="LettersSender" xml:space="preserve"><value>Відправник: {0}</value><comment>не проверено</comment></data>
+  <data name="LettersShort" xml:space="preserve"><value>Коротко</value><comment>не проверено</comment></data>
+  <data name="LettersRecognize" xml:space="preserve"><value>Як упізнати лист</value><comment>не проверено</comment></data>
+  <data name="LettersSample" xml:space="preserve"><value>Зразок із поясненнями</value><comment>не проверено</comment></data>
+  <data name="LettersSampleNote" xml:space="preserve"><value>Вигаданий зразок (Muster) — не справжній лист.</value><comment>не проверено</comment></data>
+  <data name="LettersDeadlines" xml:space="preserve"><value>Строки</value><comment>не проверено</comment></data>
+  <data name="LettersActions" xml:space="preserve"><value>Що можна зробити</value><comment>не проверено</comment></data>
+  <data name="LettersTerms" xml:space="preserve"><value>Слова з листа</value><comment>не проверено</comment></data>
+  <data name="LettersNotAdvice" xml:space="preserve"><value>Загальне пояснення, а не консультація щодо вашої справи. Свій лист покажіть у консультації.</value><comment>не проверено</comment></data>
 </root>

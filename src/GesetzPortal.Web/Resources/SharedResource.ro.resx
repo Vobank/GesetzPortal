@@ -300,4 +300,17 @@
   <data name="AiLawTextBinding" xml:space="preserve"><value>Doar textul legii are putere juridică.</value><comment>не проверено</comment></data>
   <data name="GlossaryAiNote" xml:space="preserve"><value>Traducerile și explicațiile au fost pregătite cu ajutorul inteligenței artificiale.</value><comment>не проверено</comment></data>
   <data name="GlossaryReviewedOn" xml:space="preserve"><value>verificat de redacție la {0}</value><comment>не проверено</comment></data>
+  <data name="NavLetters" xml:space="preserve"><value>Scrisori</value><comment>не проверено</comment></data>
+  <data name="LettersHeading" xml:space="preserve"><value>Înțelegerea scrisorilor</value><comment>не проверено</comment></data>
+  <data name="LettersIntro" xml:space="preserve"><value>Scrisori frecvente de la autorități și proprietari: cum le recunoașteți, ce înseamnă părțile lor, ce termene se aplică și ce puteți face.</value><comment>не проверено</comment></data>
+  <data name="LettersDraft" xml:space="preserve"><value>Ciornă – doar pentru verificare, nepublicată.</value><comment>не проверено</comment></data>
+  <data name="LettersSender" xml:space="preserve"><value>Expeditor: {0}</value><comment>не проверено</comment></data>
+  <data name="LettersShort" xml:space="preserve"><value>Pe scurt</value><comment>не проверено</comment></data>
+  <data name="LettersRecognize" xml:space="preserve"><value>Cum recunoașteți scrisoarea</value><comment>не проверено</comment></data>
+  <data name="LettersSample" xml:space="preserve"><value>Model cu explicații</value><comment>не проверено</comment></data>
+  <data name="LettersSampleNote" xml:space="preserve"><value>Model inventat – nu este o scrisoare reală.</value><comment>не проверено</comment></data>
+  <data name="LettersDeadlines" xml:space="preserve"><value>Termene</value><comment>не проверено</comment></data>
+  <data name="LettersActions" xml:space="preserve"><value>Ce puteți face</value><comment>не проверено</comment></data>
+  <data name="LettersTerms" xml:space="preserve"><value>Cuvinte din scrisoare</value><comment>не проверено</comment></data>
+  <data name="LettersNotAdvice" xml:space="preserve"><value>Explicație generală, nu consiliere pentru cazul dumneavoastră. Arătați scrisoarea proprie la un centru de consiliere.</value><comment>не проверено</comment></data>
 </root>

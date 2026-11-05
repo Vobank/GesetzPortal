@@ -1,0 +1,61 @@
+@page "/{Lang}/briefe"
+@using GesetzPortal.Infrastructure.Letters
+@using GesetzPortal.Web.Learning
+@inject LettersOptions Options
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Словарь писем (E8, E11): список видов писем по отправителям, у каждого — «Коротко». Черновик: на запущенном сайте
+   выключено (Letters:Enabled), перед публикацией — владелец и юрист. Тексты на ru и de (остальные языки — немецкий). *@
+
+<PageTitle>@T["LettersHeading"] – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-reading reading letters-page">
+    <Trail UpHref="@($"/{Lang}")" UpLabel="@T["NavHome"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["LettersHeading"])])" />
+
+    <p class="topic-draft">@T["LettersDraft"]</p>
+
+    <header class="page-head">
+        <h1>@T["LettersHeading"]</h1>
+        <p class="lede">@T["LettersIntro"]</p>
+    </header>
+
+    @foreach (var group in Groups)
+    {
+        <section class="letters-group" aria-labelledby="@($"sender-{group.Index}")">
+            <h2 id="@($"sender-{group.Index}")" lang="@ContentLang">@group.Sender</h2>
+            <ul class="letters-list" lang="@ContentLang">
+                @foreach (var letter in group.Letters)
+                {
+                    <li>
+                        <a href="@LetterLinks.Letter(Lang, letter.Key)">@letter.Title.For(ContentLang)</a>
+                        <p>@letter.Short.For(ContentLang)</p>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+
+    <p class="note">@T["LettersNotAdvice"]</p>
+    <AiNotice />
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+
+    private string ContentLang => Lang == "ru" ? "ru" : "de";
+
+    /// <summary>Письма по отправителям в порядке файла.</summary>
+    private IEnumerable<(int Index, string Sender, List<Letter> Letters)> Groups =>
+        LetterCatalog.Load().Letters.GroupBy(l => l.Sender.For(ContentLang))
+            .Select((g, i) => (i, g.Key, g.ToList()));
+
+    protected override void OnInitialized()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) Nav.NotFound();
+    }
+}

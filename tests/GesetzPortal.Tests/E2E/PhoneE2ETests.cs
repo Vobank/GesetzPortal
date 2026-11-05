@@ -1,0 +1,196 @@
+using System.Text.RegularExpressions;
+using GesetzPortal.Infrastructure.Learning;
+using GesetzPortal.Infrastructure.Letters;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Hosting.Server;
+using Microsoft.AspNetCore.Hosting.Server.Features;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Playwright;
+
+namespace GesetzPortal.Tests.E2E;
+
+/// <summary>
+/// Проверки в настоящем браузере на ширине телефона (задание владельца 05.11.2026, пункт 5). Запускаются по требованию —
+/// нужны база с законами (Docker) и Ollama с bge-m3 (поиск по смыслу); браузер — установленный Google Chrome:
+/// <code>
+/// $env:GESETZPORTAL_E2E = "1"
+/// dotnet test GesetzPortal.slnx --filter Category=E2E
+/// </code>
+/// Сайт поднимается внутри теста (WebApplicationFactory + Kestrel, режим Development), запущенный сайт не нужен и не трогается.
+/// </summary>
+public sealed class E2EFactAttribute : FactAttribute
+{
+    public E2EFactAttribute()
+    {
+        if (Environment.GetEnvironmentVariable("GESETZPORTAL_E2E") != "1")
+            Skip = "Проверки в браузере: нужны база, Ollama и Chrome (GESETZPORTAL_E2E=1).";
+    }
+}
+
+/// <summary>Сайт на свободном порту и Chrome без окна — один раз на все проверки.</summary>
+public sealed class SiteFixture : IAsyncLifetime
+{
+    private WebApplicationFactory<Program>? _factory;
+    private IPlaywright? _playwright;
+
+    public IBrowser Browser { get; private set; } = null!;
+    public string BaseUrl { get; private set; } = "";
+
+    public async Task InitializeAsync()
+    {
+        if (Environment.GetEnvironmentVariable("GESETZPORTAL_E2E") != "1") return;
+        _factory = new WebApplicationFactory<Program>().WithWebHostBuilder(b => b.UseEnvironment("Development"));
+        _factory.UseKestrel(0);
+        _factory.StartServer();
+        var addresses = _factory.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses;
+        BaseUrl = addresses.First(a => a.StartsWith("http://", StringComparison.Ordinal)).TrimEnd('/');
+        _playwright = await Playwright.CreateAsync();
+        Browser = await _playwright.Chromium.LaunchAsync(new() { Channel = "chrome", Headless = true });
+    }
+
+    /// <summary>Телефон: 390 × 844 CSS-пикселей, касания, светлая тема.</summary>
+    public async Task<IPage> PhoneAsync(ColorScheme scheme = ColorScheme.Light)
+    {
+        var context = await Browser.NewContextAsync(new()
+        {
+            ViewportSize = new() { Width = 390, Height = 844 }, DeviceScaleFactor = 2, IsMobile = true, HasTouch = true,
+            Locale = "ru-RU", ColorScheme = scheme,
+        });
+        return await context.NewPageAsync();
+    }
+
+    public async Task DisposeAsync()
+    {
+        if (Browser is not null) await Browser.CloseAsync();
+        _playwright?.Dispose();
+        if (_factory is not null) await _factory.DisposeAsync();
+    }
+}
+
+[CollectionDefinition("E2E")]
+public sealed class E2ECollection : ICollectionFixture<SiteFixture>;
+
+[Collection("E2E")]
+[Trait("Category", "E2E")]
+public class PhoneE2ETests(SiteFixture site)
+{
+    private string Url(string path) => site.BaseUrl + path;
+
+    /// <summary>На телефоне страница не прокручивается вбок.</summary>
+    private static async Task AssertNoHorizontalScrollAsync(IPage page)
+    {
+        var overflow = await page.EvaluateAsync<int>("() => document.documentElement.scrollWidth - window.innerWidth");
+        Assert.True(overflow <= 1, $"{page.Url}: страница шире экрана на {overflow} px");
+    }
+
+    [E2EFact]
+    public async Task Home_question_norms_norm_and_back_to_results()
+    {
+        var page = await site.PhoneAsync();
+        await page.GotoAsync(Url("/ru"));
+        await page.FillAsync("#home-q", "Арендодатель хочет повысить плату за квартиру");
+        await page.ClickAsync(".hero__form button[type=submit]");
+        await page.WaitForURLAsync(new Regex("/ru/suche"));
+        var resultsUrl = page.Url;
+        var first = page.Locator("a.search-results__link:visible").First;
+        await Assertions.Expect(first).ToBeVisibleAsync();
+        var citation = (await first.Locator(".search-results__citation").InnerTextAsync()).Trim();
+        await AssertNoHorizontalScrollAsync(page);
+
+        await first.ClickAsync();
+        await page.WaitForURLAsync(new Regex("/ru/gesetze/"));
+        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("§");
+        Assert.Contains(citation.Split(' ')[1], await page.Locator("h1").InnerTextAsync());
+        await AssertNoHorizontalScrollAsync(page);
+
+        await page.GoBackAsync();
+        Assert.Equal(resultsUrl, page.Url);
+        await Assertions.Expect(page.Locator("a.search-results__link:visible").First).ToBeVisibleAsync();
+    }
+
+    [E2EFact]
+    public async Task Language_switch_on_a_norm_page_keeps_the_norm()
+    {
+        var page = await site.PhoneAsync();
+        await page.GotoAsync(Url("/ru/gesetze/bgb/535"));
+        Assert.Equal("ru", await page.Locator("html").GetAttributeAsync("lang"));
+        await page.ClickAsync(".header-toggle--menu summary");
+        await page.ClickAsync(".menu-languages a[hreflang=de]");
+        await page.WaitForURLAsync(new Regex("/de/gesetze/bgb/535$"));
+        Assert.Equal("de", await page.Locator("html").GetAttributeAsync("lang"));
+        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("535");
+        await AssertNoHorizontalScrollAsync(page);
+    }
+
+    [E2EFact]
+    public async Task Law_table_of_contents_opens_a_section_and_a_norm()
+    {
+        var page = await site.PhoneAsync();
+        await page.GotoAsync(Url("/ru/gesetze/bgb"));
+        await AssertNoHorizontalScrollAsync(page);
+        // У BGB больше 300 норм — разделы свёрнуты (D12): раскрыть первый и открыть первую норму в нём
+        var section = page.Locator(".law-outline details").First;
+        await section.Locator("summary").First.ClickAsync();
+        var norm = section.Locator(".outline__norm a").First;
+        await Assertions.Expect(norm).ToBeVisibleAsync();
+        var designation = (await norm.Locator(".outline__desig").InnerTextAsync()).Trim();
+        await norm.ClickAsync();
+        await page.WaitForURLAsync(new Regex("/ru/gesetze/bgb/"));
+        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync(designation);
+    }
+
+    [E2EFact]
+    public async Task Mock_exam_end_to_end()
+    {
+        var page = await site.PhoneAsync();
+        await page.GotoAsync(Url("/ru/lernen/einbuergerungstest/pruefung?land=BY"));
+        await Assertions.Expect(page.Locator(".learn-exam__question")).ToHaveCountAsync(33);
+        await AssertNoHorizontalScrollAsync(page);
+        // Верные ответы по каталогу: 30 вопросов — правильно, 3 — неправильно (зачёт — от 17)
+        var sheet = await page.Locator("input[name=blatt]").GetAttributeAsync("value");
+        var questions = TestExam.Parse(EinbuergerungstestCatalog.Load().ById, sheet!)!;
+        for (var i = 0; i < questions.Count; i++)
+        {
+            var answer = questions[i].Answer!.Value;
+            var chosen = i < 30 ? answer : (answer + 1) % 4;
+            await page.Locator($"input[name=a{i}][value='{chosen}']").CheckAsync();
+        }
+        await page.ClickAsync("#exam-form button[type=submit]");
+        await page.WaitForURLAsync(new Regex("/pruefung/auswertung"));
+        var verdict = page.Locator(".learn-verdict--exam");
+        await Assertions.Expect(verdict).ToHaveClassAsync(new Regex("is-correct"));
+        await Assertions.Expect(verdict).ToContainTextAsync("30");
+        await AssertNoHorizontalScrollAsync(page);
+    }
+
+    [E2EFact]
+    public async Task Glossary_letter_navigation_and_entry()
+    {
+        var page = await site.PhoneAsync();
+        await page.GotoAsync(Url("/ru/glossar"));
+        await page.ClickAsync(".alphabet a:text-is('K')");
+        await Assertions.Expect(page.Locator("#letter-K")).ToBeInViewportAsync();
+        var entry = page.Locator(".glossary__entry", new() { Has = page.Locator("dt:text-is('Kündigung')") });
+        await Assertions.Expect(entry.Locator(".glossary__translation")).ToContainTextAsync("расторжение");
+        await Assertions.Expect(page.Locator(".ai-notice").First).ToContainTextAsync("с помощью ИИ");
+        await AssertNoHorizontalScrollAsync(page);
+    }
+
+    [E2EFact]
+    public async Task Letter_page_from_the_list_to_a_norm()
+    {
+        var page = await site.PhoneAsync();
+        await page.GotoAsync(Url("/ru/briefe"));
+        var first = LetterCatalog.Load().Letters[0];
+        await page.ClickAsync($"a[href='/ru/briefe/{first.Key}']");
+        await page.WaitForURLAsync(new Regex($"/ru/briefe/{first.Key}$"));
+        await Assertions.Expect(page.Locator(".letter-short")).ToContainTextAsync(first.Short.Ru);
+        await Assertions.Expect(page.Locator(".letter-sample__part")).ToHaveCountAsync(first.Sample.Count);
+        await Assertions.Expect(page.Locator(".ai-notice")).ToContainTextAsync("Подготовлено с помощью ИИ");
+        await AssertNoHorizontalScrollAsync(page);
+        await page.Locator(".letter-short .topic-refs a").First.ClickAsync();
+        await page.WaitForURLAsync(new Regex("/ru/gesetze/"));
+        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("§");
+    }
+}

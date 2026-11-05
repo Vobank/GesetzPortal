@@ -300,4 +300,17 @@
   <data name="AiLawTextBinding" xml:space="preserve"><value>Moc prawną ma wyłącznie tekst ustawy.</value><comment>не проверено</comment></data>
   <data name="GlossaryAiNote" xml:space="preserve"><value>Tłumaczenia i objaśnienia przygotowano z pomocą AI.</value><comment>не проверено</comment></data>
   <data name="GlossaryReviewedOn" xml:space="preserve"><value>sprawdzone przez redakcję {0}</value><comment>не проверено</comment></data>
+  <data name="NavLetters" xml:space="preserve"><value>Pisma</value><comment>не проверено</comment></data>
+  <data name="LettersHeading" xml:space="preserve"><value>Zrozumieć pisma</value><comment>не проверено</comment></data>
+  <data name="LettersIntro" xml:space="preserve"><value>Częste pisma urzędów i wynajmujących: jak je rozpoznać, co znaczą ich części, jakie obowiązują terminy i co możesz zrobić.</value><comment>не проверено</comment></data>
+  <data name="LettersDraft" xml:space="preserve"><value>Wersja robocza – tylko do sprawdzenia, nieopublikowana.</value><comment>не проверено</comment></data>
+  <data name="LettersSender" xml:space="preserve"><value>Nadawca: {0}</value><comment>не проверено</comment></data>
+  <data name="LettersShort" xml:space="preserve"><value>W skrócie</value><comment>не проверено</comment></data>
+  <data name="LettersRecognize" xml:space="preserve"><value>Jak rozpoznać pismo</value><comment>не проверено</comment></data>
+  <data name="LettersSample" xml:space="preserve"><value>Wzór z objaśnieniami</value><comment>не проверено</comment></data>
+  <data name="LettersSampleNote" xml:space="preserve"><value>Zmyślony wzór – to nie jest prawdziwe pismo.</value><comment>не проверено</comment></data>
+  <data name="LettersDeadlines" xml:space="preserve"><value>Terminy</value><comment>не проверено</comment></data>
+  <data name="LettersActions" xml:space="preserve"><value>Co możesz zrobić</value><comment>не проверено</comment></data>
+  <data name="LettersTerms" xml:space="preserve"><value>Słowa z pisma</value><comment>не проверено</comment></data>
+  <data name="LettersNotAdvice" xml:space="preserve"><value>Ogólne objaśnienie, a nie porada w Twojej sprawie. Swoje pismo pokaż w poradni.</value><comment>не проверено</comment></data>
 </root>

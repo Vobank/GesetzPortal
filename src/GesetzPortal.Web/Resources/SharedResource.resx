@@ -298,4 +298,17 @@
   <data name="AiLawTextBinding" xml:space="preserve"><value>Rechtsverbindlich ist nur der Gesetzestext.</value></data>
   <data name="GlossaryAiNote" xml:space="preserve"><value>Übersetzungen und Erläuterungen sind mit Hilfe von KI erstellt.</value></data>
   <data name="GlossaryReviewedOn" xml:space="preserve"><value>redaktionell geprüft am {0}</value></data>
+  <data name="NavLetters" xml:space="preserve"><value>Briefe</value></data>
+  <data name="LettersHeading" xml:space="preserve"><value>Briefe verstehen</value></data>
+  <data name="LettersIntro" xml:space="preserve"><value>Häufige Briefe von Behörden und Vermietern: woran Sie sie erkennen, was die Teile bedeuten, welche Fristen gelten und was Sie tun können.</value></data>
+  <data name="LettersDraft" xml:space="preserve"><value>Entwurf – nur zur Prüfung, nicht veröffentlicht.</value></data>
+  <data name="LettersSender" xml:space="preserve"><value>Absender: {0}</value></data>
+  <data name="LettersShort" xml:space="preserve"><value>Kurz gesagt</value></data>
+  <data name="LettersRecognize" xml:space="preserve"><value>Woran Sie den Brief erkennen</value></data>
+  <data name="LettersSample" xml:space="preserve"><value>Muster mit Erklärungen</value></data>
+  <data name="LettersSampleNote" xml:space="preserve"><value>Ausgedachtes Muster – kein echter Brief.</value></data>
+  <data name="LettersDeadlines" xml:space="preserve"><value>Fristen</value></data>
+  <data name="LettersActions" xml:space="preserve"><value>Was Sie tun können</value></data>
+  <data name="LettersTerms" xml:space="preserve"><value>Wörter aus dem Brief</value></data>
+  <data name="LettersNotAdvice" xml:space="preserve"><value>Allgemeine Erklärung, keine Beratung im Einzelfall. Lassen Sie Ihren eigenen Brief bei einer Beratungsstelle prüfen.</value></data>
 </root>

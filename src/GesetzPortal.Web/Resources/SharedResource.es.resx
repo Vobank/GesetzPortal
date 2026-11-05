@@ -300,4 +300,17 @@
   <data name="AiLawTextBinding" xml:space="preserve"><value>Solo el texto de la ley es jurídicamente vinculante.</value><comment>не проверено</comment></data>
   <data name="GlossaryAiNote" xml:space="preserve"><value>Las traducciones y explicaciones se elaboraron con ayuda de IA.</value><comment>не проверено</comment></data>
   <data name="GlossaryReviewedOn" xml:space="preserve"><value>revisado por la redacción el {0}</value><comment>не проверено</comment></data>
+  <data name="NavLetters" xml:space="preserve"><value>Cartas</value><comment>не проверено</comment></data>
+  <data name="LettersHeading" xml:space="preserve"><value>Entender cartas</value><comment>не проверено</comment></data>
+  <data name="LettersIntro" xml:space="preserve"><value>Cartas frecuentes de autoridades y arrendadores: cómo reconocerlas, qué significan sus partes, qué plazos rigen y qué puede hacer.</value><comment>не проверено</comment></data>
+  <data name="LettersDraft" xml:space="preserve"><value>Borrador: solo para revisión, no publicado.</value><comment>не проверено</comment></data>
+  <data name="LettersSender" xml:space="preserve"><value>Remitente: {0}</value><comment>не проверено</comment></data>
+  <data name="LettersShort" xml:space="preserve"><value>En resumen</value><comment>не проверено</comment></data>
+  <data name="LettersRecognize" xml:space="preserve"><value>Cómo reconocer la carta</value><comment>не проверено</comment></data>
+  <data name="LettersSample" xml:space="preserve"><value>Modelo con explicaciones</value><comment>не проверено</comment></data>
+  <data name="LettersSampleNote" xml:space="preserve"><value>Modelo inventado, no es una carta real.</value><comment>не проверено</comment></data>
+  <data name="LettersDeadlines" xml:space="preserve"><value>Plazos</value><comment>не проверено</comment></data>
+  <data name="LettersActions" xml:space="preserve"><value>Qué puede hacer</value><comment>не проверено</comment></data>
+  <data name="LettersTerms" xml:space="preserve"><value>Palabras de la carta</value><comment>не проверено</comment></data>
+  <data name="LettersNotAdvice" xml:space="preserve"><value>Explicación general, no asesoramiento sobre su caso. Haga revisar su carta en un servicio de asesoramiento.</value><comment>не проверено</comment></data>
 </root>

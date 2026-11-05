@@ -4,6 +4,7 @@
 @inject VisibleLanguages Visible
 @inject SiteFacts Facts
 @inject GesetzPortal.Web.Learning.LearningOptions Learning
+@inject GesetzPortal.Web.Learning.LettersOptions Letters
 
 <a class="skip-link" href="#main">@T["SkipToContent"]</a>
 
@@ -25,6 +26,10 @@
             @if (Learning.Enabled)
             {
                 <a href="@GesetzPortal.Web.Learning.LearnLinks.Home(Lang.Code)" aria-current="@(Section == "learn" ? "page" : null)">@T["NavLearn"]</a>
+            }
+            @if (Letters.Enabled)
+            {
+                <a href="@GesetzPortal.Web.Learning.LetterLinks.Home(Lang.Code)" aria-current="@(Section == "letters" ? "page" : null)">@T["NavLetters"]</a>
             }
         </nav>
 
@@ -75,6 +80,10 @@
                     @if (Learning.Enabled)
                     {
                         <li><a href="@GesetzPortal.Web.Learning.LearnLinks.Home(Lang.Code)" aria-current="@(Section == "learn" ? "page" : null)">@T["NavLearn"]</a></li>
+                    }
+                    @if (Letters.Enabled)
+                    {
+                        <li><a href="@GesetzPortal.Web.Learning.LetterLinks.Home(Lang.Code)" aria-current="@(Section == "letters" ? "page" : null)">@T["NavLetters"]</a></li>
                     }
                 </ul>
                 <p class="menu-panel__label">@T["Language"]</p>
@@ -151,7 +160,7 @@
         {
             var segments = Nav.ToBaseRelativePath(Nav.Uri).Split('?', '#')[0].Split('/', StringSplitOptions.RemoveEmptyEntries);
             if (segments.Length <= 1) return "home";
-            return segments[1] switch { "gesetze" => "laws", "glossar" => "glossary", "suche" => "search", "lernen" => "learn", _ => null };
+            return segments[1] switch { "gesetze" => "laws", "glossar" => "glossary", "suche" => "search", "lernen" => "learn", "briefe" => "letters", _ => null };
         }
     }
 

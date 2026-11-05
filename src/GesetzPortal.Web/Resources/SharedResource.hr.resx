@@ -300,4 +300,17 @@
   <data name="AiLawTextBinding" xml:space="preserve"><value>Pravno je obvezujući samo tekst zakona.</value><comment>не проверено</comment></data>
   <data name="GlossaryAiNote" xml:space="preserve"><value>Prijevodi i objašnjenja pripremljeni su uz pomoć umjetne inteligencije.</value><comment>не проверено</comment></data>
   <data name="GlossaryReviewedOn" xml:space="preserve"><value>uredništvo provjerilo {0}</value><comment>не проверено</comment></data>
+  <data name="NavLetters" xml:space="preserve"><value>Pisma</value><comment>не проверено</comment></data>
+  <data name="LettersHeading" xml:space="preserve"><value>Razumjeti pisma</value><comment>не проверено</comment></data>
+  <data name="LettersIntro" xml:space="preserve"><value>Česta pisma vlasti i najmodavaca: kako ih prepoznati, što znače njihovi dijelovi, koji rokovi vrijede i što možete učiniti.</value><comment>не проверено</comment></data>
+  <data name="LettersDraft" xml:space="preserve"><value>Nacrt – samo za provjeru, nije objavljeno.</value><comment>не проверено</comment></data>
+  <data name="LettersSender" xml:space="preserve"><value>Pošiljatelj: {0}</value><comment>не проверено</comment></data>
+  <data name="LettersShort" xml:space="preserve"><value>Ukratko</value><comment>не проверено</comment></data>
+  <data name="LettersRecognize" xml:space="preserve"><value>Kako prepoznati pismo</value><comment>не проверено</comment></data>
+  <data name="LettersSample" xml:space="preserve"><value>Primjer s objašnjenjima</value><comment>не проверено</comment></data>
+  <data name="LettersSampleNote" xml:space="preserve"><value>Izmišljeni primjer – nije pravo pismo.</value><comment>не проверено</comment></data>
+  <data name="LettersDeadlines" xml:space="preserve"><value>Rokovi</value><comment>не проверено</comment></data>
+  <data name="LettersActions" xml:space="preserve"><value>Što možete učiniti</value><comment>не проверено</comment></data>
+  <data name="LettersTerms" xml:space="preserve"><value>Riječi iz pisma</value><comment>не проверено</comment></data>
+  <data name="LettersNotAdvice" xml:space="preserve"><value>Opće objašnjenje, a ne savjet za vaš slučaj. Svoje pismo dajte provjeriti u savjetovalištu.</value><comment>не проверено</comment></data>
 </root>

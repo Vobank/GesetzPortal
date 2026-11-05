@@ -298,4 +298,17 @@
   <data name="AiLawTextBinding" xml:space="preserve"><value>Юридическую силу имеет только текст закона.</value></data>
   <data name="GlossaryAiNote" xml:space="preserve"><value>Переводы и пояснения подготовлены с помощью ИИ.</value></data>
   <data name="GlossaryReviewedOn" xml:space="preserve"><value>проверено редакцией {0}</value></data>
+  <data name="NavLetters" xml:space="preserve"><value>Письма</value></data>
+  <data name="LettersHeading" xml:space="preserve"><value>Словарь писем</value></data>
+  <data name="LettersIntro" xml:space="preserve"><value>Частые письма ведомств и арендодателей: как узнать письмо, что значат его части, какие сроки и что можно сделать.</value></data>
+  <data name="LettersDraft" xml:space="preserve"><value>Черновик — только для проверки, не опубликован.</value></data>
+  <data name="LettersSender" xml:space="preserve"><value>Отправитель: {0}</value></data>
+  <data name="LettersShort" xml:space="preserve"><value>Коротко</value></data>
+  <data name="LettersRecognize" xml:space="preserve"><value>Как узнать письмо</value></data>
+  <data name="LettersSample" xml:space="preserve"><value>Образец с объяснениями</value></data>
+  <data name="LettersSampleNote" xml:space="preserve"><value>Выдуманный образец (Muster) — не настоящее письмо.</value></data>
+  <data name="LettersDeadlines" xml:space="preserve"><value>Сроки</value></data>
+  <data name="LettersActions" xml:space="preserve"><value>Что можно сделать</value></data>
+  <data name="LettersTerms" xml:space="preserve"><value>Слова из письма</value></data>
+  <data name="LettersNotAdvice" xml:space="preserve"><value>Общее объяснение, а не консультация по вашему делу. Своё письмо покажите в консультации.</value></data>
 </root>

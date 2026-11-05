@@ -300,4 +300,17 @@
   <data name="AiLawTextBinding" xml:space="preserve"><value>Seul le texte de la loi fait foi.</value><comment>не проверено</comment></data>
   <data name="GlossaryAiNote" xml:space="preserve"><value>Les traductions et explications ont été rédigées avec l’aide de l’IA.</value><comment>не проверено</comment></data>
   <data name="GlossaryReviewedOn" xml:space="preserve"><value>vérifié par la rédaction le {0}</value><comment>не проверено</comment></data>
+  <data name="NavLetters" xml:space="preserve"><value>Courriers</value><comment>не проверено</comment></data>
+  <data name="LettersHeading" xml:space="preserve"><value>Comprendre les courriers</value><comment>не проверено</comment></data>
+  <data name="LettersIntro" xml:space="preserve"><value>Courriers fréquents des administrations et des bailleurs : comment les reconnaître, ce que signifient leurs parties, quels délais s’appliquent et ce que vous pouvez faire.</value><comment>не проверено</comment></data>
+  <data name="LettersDraft" xml:space="preserve"><value>Brouillon – uniquement pour vérification, non publié.</value><comment>не проверено</comment></data>
+  <data name="LettersSender" xml:space="preserve"><value>Expéditeur : {0}</value><comment>не проверено</comment></data>
+  <data name="LettersShort" xml:space="preserve"><value>En bref</value><comment>не проверено</comment></data>
+  <data name="LettersRecognize" xml:space="preserve"><value>Comment reconnaître le courrier</value><comment>не проверено</comment></data>
+  <data name="LettersSample" xml:space="preserve"><value>Modèle avec explications</value><comment>не проверено</comment></data>
+  <data name="LettersSampleNote" xml:space="preserve"><value>Modèle inventé – pas un vrai courrier.</value><comment>не проверено</comment></data>
+  <data name="LettersDeadlines" xml:space="preserve"><value>Délais</value><comment>не проверено</comment></data>
+  <data name="LettersActions" xml:space="preserve"><value>Ce que vous pouvez faire</value><comment>не проверено</comment></data>
+  <data name="LettersTerms" xml:space="preserve"><value>Mots du courrier</value><comment>не проверено</comment></data>
+  <data name="LettersNotAdvice" xml:space="preserve"><value>Explication générale, pas un conseil sur votre cas. Faites vérifier votre propre courrier par un service de conseil.</value><comment>не проверено</comment></data>
 </root>

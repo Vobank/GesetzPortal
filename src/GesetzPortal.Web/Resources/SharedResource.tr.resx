@@ -300,4 +300,17 @@
   <data name="AiLawTextBinding" xml:space="preserve"><value>Yalnızca kanun metni hukuken bağlayıcıdır.</value><comment>не проверено</comment></data>
   <data name="GlossaryAiNote" xml:space="preserve"><value>Çeviriler ve açıklamalar yapay zekâ yardımıyla hazırlandı.</value><comment>не проверено</comment></data>
   <data name="GlossaryReviewedOn" xml:space="preserve"><value>editörlerce {0} tarihinde kontrol edildi</value><comment>не проверено</comment></data>
+  <data name="NavLetters" xml:space="preserve"><value>Mektuplar</value><comment>не проверено</comment></data>
+  <data name="LettersHeading" xml:space="preserve"><value>Mektupları anlamak</value><comment>не проверено</comment></data>
+  <data name="LettersIntro" xml:space="preserve"><value>Resmî kurumlardan ve ev sahiplerinden gelen sık mektuplar: nasıl tanınır, bölümleri ne anlama gelir, hangi süreler geçerlidir ve neler yapabilirsiniz.</value><comment>не проверено</comment></data>
+  <data name="LettersDraft" xml:space="preserve"><value>Taslak – yalnızca kontrol için, yayımlanmadı.</value><comment>не проверено</comment></data>
+  <data name="LettersSender" xml:space="preserve"><value>Gönderen: {0}</value><comment>не проверено</comment></data>
+  <data name="LettersShort" xml:space="preserve"><value>Kısaca</value><comment>не проверено</comment></data>
+  <data name="LettersRecognize" xml:space="preserve"><value>Mektubu nasıl tanırsınız</value><comment>не проверено</comment></data>
+  <data name="LettersSample" xml:space="preserve"><value>Açıklamalı örnek</value><comment>не проверено</comment></data>
+  <data name="LettersSampleNote" xml:space="preserve"><value>Uydurma örnek – gerçek bir mektup değildir.</value><comment>не проверено</comment></data>
+  <data name="LettersDeadlines" xml:space="preserve"><value>Süreler</value><comment>не проверено</comment></data>
+  <data name="LettersActions" xml:space="preserve"><value>Neler yapabilirsiniz</value><comment>не проверено</comment></data>
+  <data name="LettersTerms" xml:space="preserve"><value>Mektuptaki kelimeler</value><comment>не проверено</comment></data>
+  <data name="LettersNotAdvice" xml:space="preserve"><value>Genel açıklamadır, sizin durumunuz için danışmanlık değildir. Kendi mektubunuzu bir danışma merkezine gösterin.</value><comment>не проверено</comment></data>
 </root>

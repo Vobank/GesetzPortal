@@ -36,6 +36,8 @@ builder.Services.AddSingleton(questionPage);
 builder.Services.AddSingleton(builder.Configuration.GetSection(TopicPageOptions.Section).Get<TopicPageOptions>() ?? new TopicPageOptions());
 builder.Services.AddSingleton(builder.Configuration.GetSection(GesetzPortal.Web.Learning.LearningOptions.Section).Get<GesetzPortal.Web.Learning.LearningOptions>()
     ?? new GesetzPortal.Web.Learning.LearningOptions());
+builder.Services.AddSingleton(builder.Configuration.GetSection(GesetzPortal.Web.Learning.LettersOptions.Section).Get<GesetzPortal.Web.Learning.LettersOptions>()
+    ?? new GesetzPortal.Web.Learning.LettersOptions());
 builder.Services.AddSingleton<QuestionRateLimiter>();
 // Поиск по короткой ссылке (D24): вопрос — только в памяти сервера, недолго; отдельный кэш с пределом размера
 builder.Services.AddSingleton(new SearchQueryStore(new Microsoft.Extensions.Caching.Memory.MemoryCache(
@@ -205,3 +207,6 @@ app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode(options => options.ContentSecurityFrameAncestorsPolicy = null);
 
 app.Run();
+
+/// <summary>Для автоматических проверок в браузере (WebApplicationFactory, тесты E2E).</summary>
+public partial class Program;

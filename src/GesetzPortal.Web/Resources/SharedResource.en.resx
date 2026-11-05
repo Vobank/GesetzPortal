@@ -298,4 +298,17 @@
   <data name="AiLawTextBinding" xml:space="preserve"><value>Only the text of the law is legally binding.</value></data>
   <data name="GlossaryAiNote" xml:space="preserve"><value>Translations and explanations were prepared with the help of AI.</value></data>
   <data name="GlossaryReviewedOn" xml:space="preserve"><value>reviewed by the editors on {0}</value></data>
+  <data name="NavLetters" xml:space="preserve"><value>Letters</value></data>
+  <data name="LettersHeading" xml:space="preserve"><value>Understanding letters</value></data>
+  <data name="LettersIntro" xml:space="preserve"><value>Common letters from authorities and landlords: how to recognise them, what the parts mean, which deadlines apply and what you can do.</value></data>
+  <data name="LettersDraft" xml:space="preserve"><value>Draft – for review only, not published.</value></data>
+  <data name="LettersSender" xml:space="preserve"><value>Sender: {0}</value></data>
+  <data name="LettersShort" xml:space="preserve"><value>In short</value></data>
+  <data name="LettersRecognize" xml:space="preserve"><value>How to recognise the letter</value></data>
+  <data name="LettersSample" xml:space="preserve"><value>Sample with explanations</value></data>
+  <data name="LettersSampleNote" xml:space="preserve"><value>Invented sample – not a real letter.</value></data>
+  <data name="LettersDeadlines" xml:space="preserve"><value>Deadlines</value></data>
+  <data name="LettersActions" xml:space="preserve"><value>What you can do</value></data>
+  <data name="LettersTerms" xml:space="preserve"><value>Words from the letter</value></data>
+  <data name="LettersNotAdvice" xml:space="preserve"><value>General explanation, not advice on your case. Have your own letter checked at an advice centre.</value></data>
 </root>
