@@ -323,5 +323,5 @@
   <data name="CardsInGlossary" xml:space="preserve"><value>In the glossary</value></data>
   <data name="LearnCardsLead" xml:space="preserve"><value>Terms from laws and official letters – with spaced repetition.</value></data>
   <data name="EurLexSource" xml:space="preserve"><value>Source</value></data>
-  <data name="EurLexSourceNote" xml:space="preserve"><value>© European Union. Only the version published in the Official Journal of the European Union is legally binding.</value></data>
+  <data name="EurLexSourceNote" xml:space="preserve"><value>© European Union, https://eur-lex.europa.eu. Only the version published in the Official Journal of the European Union is legally binding.</value></data>
 </root>

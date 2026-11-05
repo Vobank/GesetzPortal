@@ -80,6 +80,7 @@ public static class LawCatalog
         ["VO (EU) 2024/1347"] = LegalArea.Migration,
         ["VO (EU) 2024/1348"] = LegalArea.Migration,
         ["VO (EU) 2024/1351"] = LegalArea.Migration,
+        ["RL (EU) 2024/1346"] = LegalArea.Migration,
         ["SGB 1"] = LegalArea.Social,
         ["SGB 2"] = LegalArea.Social,
         ["SGB 3"] = LegalArea.Social,

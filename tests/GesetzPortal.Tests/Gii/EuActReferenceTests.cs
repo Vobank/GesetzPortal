@@ -46,6 +46,16 @@ public class EuActReferenceTests
         Assert.All(refs, r => Assert.Equal("VO (EU) 2024/1348", r.LawAbbreviation));
     }
 
+    // Директива нового образца (D45, решение владельца 05.11.2026: загрузить 2024/1346) — § 8 und § 70a AsylG
+    [Fact]
+    public void Eu_directive_of_new_style_keeps_the_act()
+    {
+        var refs = ReferenceExtractor.Extract("nach Artikeln 24 und 25 der Richtlinie (EU) 2024/1346 und nach Artikel 20 Absatz 1 Satz 1 der Verordnung (EU) 2024/1348");
+        Assert.Equal([("24", "RL (EU) 2024/1346"), ("25", "RL (EU) 2024/1346"), ("20", "VO (EU) 2024/1348")],
+            refs.Select(r => (r.NormNumber, r.LawAbbreviation!)));
+        Assert.Equal("RL (EU) 2024/1346", Assert.Single(ReferenceExtractor.Extract("Artikel 2 Nummer 3 der Richtlinie (EU) 2024/1346")).LawAbbreviation);
+    }
+
     [Theory]
     [InlineData("Artikel 2 der Richtlinie 2013/33/EU")]
     [InlineData("Artikel 3 der Durchführungsverordnung (EU) Nr. 1")]

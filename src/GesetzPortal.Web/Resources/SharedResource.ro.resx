@@ -325,5 +325,5 @@
   <data name="CardsInGlossary" xml:space="preserve"><value>În glosar</value><comment>не проверено</comment></data>
   <data name="LearnCardsLead" xml:space="preserve"><value>Termeni din legi și scrisori oficiale – cu repetare la intervale.</value><comment>не проверено</comment></data>
   <data name="EurLexSource" xml:space="preserve"><value>Sursa</value><comment>не проверено</comment></data>
-  <data name="EurLexSourceNote" xml:space="preserve"><value>© Uniunea Europeană. Doar versiunea publicată în Jurnalul Oficial al Uniunii Europene are putere juridică.</value><comment>не проверено</comment></data>
+  <data name="EurLexSourceNote" xml:space="preserve"><value>© Uniunea Europeană, https://eur-lex.europa.eu. Doar versiunea publicată în Jurnalul Oficial al Uniunii Europene are putere juridică.</value><comment>не проверено</comment></data>
 </root>

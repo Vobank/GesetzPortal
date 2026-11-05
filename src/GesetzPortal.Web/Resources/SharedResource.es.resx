@@ -325,5 +325,5 @@
   <data name="CardsInGlossary" xml:space="preserve"><value>En el glosario</value><comment>не проверено</comment></data>
   <data name="LearnCardsLead" xml:space="preserve"><value>Términos de leyes y cartas oficiales, con repetición espaciada.</value><comment>не проверено</comment></data>
   <data name="EurLexSource" xml:space="preserve"><value>Fuente</value><comment>не проверено</comment></data>
-  <data name="EurLexSourceNote" xml:space="preserve"><value>© Unión Europea. Solo es vinculante la versión publicada en el Diario Oficial de la Unión Europea.</value><comment>не проверено</comment></data>
+  <data name="EurLexSourceNote" xml:space="preserve"><value>© Unión Europea, https://eur-lex.europa.eu. Solo es vinculante la versión publicada en el Diario Oficial de la Unión Europea.</value><comment>не проверено</comment></data>
 </root>

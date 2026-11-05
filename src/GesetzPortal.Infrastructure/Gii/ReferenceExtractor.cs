@@ -181,7 +181,8 @@ public static partial class ReferenceExtractor
 
     /// <summary>
     /// Сокращение регламента ЕС, как у закона, загруженного с EUR-Lex (D45): «VO (EU) 2024/1348», «DVO (EU) 2019/1234»,
-    /// «Delegierte VO (EU) 2019/…», «VO (EG) 883/2004». Директивы и решения — null (их пока не загружаем).
+    /// «Delegierte VO (EU) 2019/…», «VO (EG) 883/2004», директива нового образца — «RL (EU) 2024/1346»; директивы старого
+    /// образца («Richtlinie 2013/33/EU») и решения — null.
     /// </summary>
     private static string? EuActAbbreviation(Match m)
     {
@@ -191,6 +192,7 @@ public static partial class ReferenceExtractor
             "Verordnung" when m.Groups["delegated"].Success => "Delegierte VO",
             "Verordnung" => "VO",
             "Durchführungsverordnung" => "DVO",
+            "Richtlinie" => "RL",
             _ => null,
         };
         return type is null ? null : $"{type} ({m.Groups["org"].Value}) {m.Groups["act"].Value}";
