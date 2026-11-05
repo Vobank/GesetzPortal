@@ -66,6 +66,9 @@ public sealed class ImportOptions
     /// </summary>
     public string? EurLex { get; set; }
 
+    /// <summary>Куда записать отчёт о загрузке актов ЕС (какая редакция, какие исправления применены) — Markdown (D45b).</summary>
+    public string? EurLexReport { get; set; }
+
     /// <summary>
     /// Только «паспорта» норм на языке перевода для поиска (S14a): из переводов заголовков, векторы — локально (Ollama).
     /// Бесплатно. dotnet run --project src\GesetzPortal.Importer -- --Import:TitleIndexOnly=true --Import:ExitAfterRun=true

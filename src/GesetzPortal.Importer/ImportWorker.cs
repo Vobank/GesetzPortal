@@ -185,19 +185,18 @@ public sealed class ImportWorker(
     /// <summary>Акты ЕС с EUR-Lex (D45): скачать, разобрать, сохранить; затем ссылки на них из немецких законов.</summary>
     private async Task ImportEurLexAsync(string celexList, bool reparse, CancellationToken ct)
     {
+        // Актуальная редакция (D45b): последняя сводная редакция Бюро публикаций + немецкие исправления, которых в ней ещё нет
+        var reports = new List<GesetzPortal.Infrastructure.EurLex.EurLexImportReport>();
         foreach (var celex in celexList.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
         {
             using var scope = scopes.CreateScope();
-            var client = scope.ServiceProvider.GetRequiredService<GesetzPortal.Infrastructure.EurLex.EurLexClient>();
-            var xhtml = await client.DownloadXhtmlAsync(celex, ct);
-            if (xhtml is null) { logger.LogWarning("Акт ЕС {Celex} не найден", celex); continue; }
-            var importer = scope.ServiceProvider.GetRequiredService<LawImporter>();
-            var result = await importer.ImportSourceAsync(GesetzPortal.Core.Laws.LawSources.EurLexSourceSlug(celex), xhtml, reparse, bytes =>
-            {
-                using var stream = new MemoryStream(bytes);
-                return GesetzPortal.Infrastructure.EurLex.EurLexParser.Parse(stream);
-            }, null, ct);
-            logger.LogInformation("Акт ЕС {Celex}: {Result}", celex, result);
+            var updater = scope.ServiceProvider.GetRequiredService<GesetzPortal.Infrastructure.EurLex.EurLexUpdater>();
+            if (await updater.ImportAsync(celex, reparse, ct) is { } report) reports.Add(report);
+        }
+        if (options.Value.EurLexReport is { Length: > 0 } reportPath)
+        {
+            await File.WriteAllTextAsync(reportPath, GesetzPortal.Infrastructure.EurLex.EurLexUpdater.Markdown(reports), ct);
+            logger.LogInformation("Отчёт о редакциях актов ЕС: {Path}", reportPath);
         }
         using (var scope = scopes.CreateScope())
             await scope.ServiceProvider.GetRequiredService<ReferenceResolver>().ResolveAsync(null, ct);

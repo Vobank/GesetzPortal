@@ -25,18 +25,31 @@ public static partial class EurLexParser
 {
     private static readonly XNamespace X = "http://www.w3.org/1999/xhtml";
 
-    public static GiiLaw Parse(Stream xhtml)
+    public static GiiLaw Parse(Stream xhtml) => ParseDocument(xhtml).Law;
+
+    public static GiiLaw Parse(XDocument document) => ParseDocument(document).Law;
+
+    public static EurLexDocument ParseDocument(Stream xhtml)
     {
         var settings = new XmlReaderSettings { DtdProcessing = DtdProcessing.Ignore, XmlResolver = null };
         using var reader = XmlReader.Create(xhtml, settings);
-        return Parse(XDocument.Load(reader, LoadOptions.None));
+        return ParseDocument(XDocument.Load(reader, LoadOptions.None));
     }
 
-    public static GiiLaw Parse(XDocument document)
+    /// <summary>
+    /// Разбор документа: исходная публикация в Официальном журнале (классы <c>oj-…</c>) или сводная редакция Бюро публикаций
+    /// («konsolidierte Fassung», классы <c>title-article-norm</c>, <c>no-parag</c>, <c>grid-list</c>; D45b) — в ней уже
+    /// учтены изменения (►M1 …) и исправления (►C1 …), список — в шапке.
+    /// </summary>
+    public static EurLexDocument ParseDocument(XDocument document)
     {
         var body = document.Root!.Element(X + "body") ?? throw new FormatException("В документе ЕС нет <body>.");
-        var docTitles = body.Descendants(X + "p").Where(p => HasClass(p, "oj-doc-ti")).Select(TextOf).Where(t => t.Length > 0).ToList();
-        if (docTitles.Count < 2) throw new FormatException("В документе ЕС нет заголовка акта (oj-doc-ti).");
+        var consolidated = body.Descendants(X + "p").Any(p => HasClass(p, "title-doc-first"));
+        var docTitles = consolidated
+            ? body.Descendants(X + "p").Where(p => HasClass(p, "title-doc-first")).Select(TextOf).Where(t => t.Length > 0).Distinct()
+                .Concat(body.Descendants(X + "p").Where(p => HasClass(p, "title-doc-last")).Select(TextOf).Where(t => t.Length > 0).Take(1)).ToList()
+            : body.Descendants(X + "p").Where(p => HasClass(p, "oj-doc-ti")).Select(TextOf).Where(t => t.Length > 0).ToList();
+        if (docTitles.Count < 2) throw new FormatException("В документе ЕС нет заголовка акта (oj-doc-ti / title-doc-first).");
         var number = ActNumberRegex().Match(docTitles[0]) is { Success: true } m ? m.Value : throw new FormatException($"Не найден номер акта: «{docTitles[0]}».");
         var actType = ActTypeName(docTitles[0]);
         var sourcePrefix = $"{actType.Abbreviation.Replace(' ', '-')}-EU-{number.Replace('/', '-')}";
@@ -45,7 +58,25 @@ public static partial class EurLexParser
         var header = (string cls) => body.Descendants(X + "p").FirstOrDefault(p => HasClass(p, cls)) is { } p ? TextOf(p) : null;
         var publication = header("oj-hd-coll") is { } coll && header("oj-hd-uniq") is { } uniq && header("oj-hd-date") is { } date
             ? $"ABl. {coll.Replace("Reihe ", "")}, {uniq}, {date}"
-            : null;
+            : header("title-doc-oj-reference") is { } reference && OjReferenceRegex().Match(reference) is { Success: true } r
+                ? $"ABl. L, {number}, {r.Groups[1].Value}"
+                : null;
+        // Сводная редакция: дата («02024R1348 — DE — 27.02.2026 — 001.001») и изменения/исправления из шапки (►M1, ►C1)
+        string? consolidationDate = null;
+        var modifiers = new List<EurLexModifier>();
+        if (consolidated)
+        {
+            consolidationDate = ConsolidationDateRegex().Match(body.Value) is { Success: true } cd ? cd.Groups[1].Value : null;
+            foreach (var a in body.Descendants(X + "p").Where(p => HasClass(p, "arrow")).SelectMany(p => p.Elements(X + "a")))
+            {
+                var marker = Tidy(a.Value).TrimStart('►', '▼');
+                var celex = (string?)a.Attribute("title");
+                // Только изменения и исправления («M1», «C1», «A1»); «B» — сам акт
+                if (celex is null || marker.Length < 2 || !char.IsAsciiLetterUpper(marker[0]) || !marker[1..].All(char.IsAsciiDigit)
+                    || modifiers.Any(x => x.Marker == marker)) continue;
+                modifiers.Add(new EurLexModifier(marker, celex));
+            }
+        }
 
         var structure = new List<GiiStructureNode>();
         var norms = new List<GiiNorm>();
@@ -61,8 +92,10 @@ public static partial class EurLexParser
                 var n = counters[parentCode] = counters.GetValueOrDefault(parentCode) + 1;
                 var code = parentCode + n.ToString("000", CultureInfo.InvariantCulture);
                 codes[div] = code;
-                var designation = div.Elements(X + "p").FirstOrDefault(p => HasClass(p, "oj-ti-section-1")) is { } d ? NormalizeCase(TextOf(d)) : id;
-                var heading = div.Elements(X + "div").FirstOrDefault(e => HasClass(e, "eli-title")) is { } t ? NormalizeCase(TextOf(t)) : null;
+                var designation = div.Elements(X + "p").FirstOrDefault(p => HasClass(p, "oj-ti-section-1") || HasClass(p, "title-division-1")) is { } d
+                    ? NormalizeCase(TextOf(d)) : id;
+                var heading = div.Elements(X + "div").FirstOrDefault(e => HasClass(e, "eli-title")) is { } t ? NormalizeCase(TextOf(t))
+                    : div.Elements(X + "p").FirstOrDefault(p => HasClass(p, "title-division-2")) is { } t2 ? NormalizeCase(TextOf(t2)) : null;
                 structure.Add(new GiiStructureNode(code, designation, heading, structure.Count + 1));
                 continue;
             }
@@ -84,16 +117,19 @@ public static partial class EurLexParser
                 Subsections: Subsections(div)));
         }
 
-        return new GiiLaw(
+        var law = new GiiLaw(
             Abbreviation: $"{actType.Abbreviation} (EU) {number}",
             OfficialAbbreviation: null,
             Title: title,
             ShortTitle: null,
             EnactedOn: EnactedOn(docTitles),
             PublicationReference: publication,
-            StatusNote: "Ursprüngliche Fassung aus dem Amtsblatt der EU (Quelle: EUR-Lex); spätere Änderungen sind nicht eingearbeitet.",
+            StatusNote: consolidated
+                ? EurLexDocument.ConsolidatedNote(consolidationDate, modifiers, [])
+                : "Ursprüngliche Fassung aus dem Amtsblatt der EU (Quelle: EUR-Lex); spätere Änderungen sind nicht eingearbeitet.",
             StructureNodes: structure,
             Norms: norms);
+        return new EurLexDocument(law, consolidated, consolidationDate, modifiers);
     }
 
     /// <summary>Абзацы статьи: «(1)» → номер «1»; текст без номера (вступление, статья без абзацев) — абзац без номера.</summary>
@@ -101,28 +137,54 @@ public static partial class EurLexParser
     {
         var result = new List<GiiSubsection>();
         var loose = new List<XElement>();
+        // Открытый пронумерованный абзац: в сводной редакции его второй и следующие подабзацы — соседние <p class="norm">
+        (string Number, List<XElement> Blocks, string? Label)? open = null;
+        void Close()
+        {
+            if (open is { } o) result.Add(Build(o.Number, o.Blocks, o.Label));
+            open = null;
+        }
         foreach (var child in article.Elements())
         {
             var id = (string?)child.Attribute("id");
-            if (HasClass(child, "eli-title") || HasClass(child, "oj-ti-art")) continue;
+            if (HasClass(child, "eli-title") || HasClass(child, "oj-ti-art") || HasClass(child, "title-article-norm") || Skipped(child)) continue;
             if (child.Name == X + "div" && id is not null && ParagraphIdRegex().Match(id) is { Success: true } pm)
             {
+                Close();
                 if (loose.Count > 0) { result.Add(Build(null, loose)); loose = []; }
                 var number = int.Parse(pm.Groups[1].Value, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture)
                     + pm.Groups[2].Value.ToLowerInvariant();
-                result.Add(Build(number, child.Elements().ToList()));
+                open = (number, child.Elements().ToList(), null);
             }
+            // Сводная редакция: <div class="norm"><span class="no-parag">(1)</span><div class="norm inline-element">…</div>…</div>
+            else if (child.Name == X + "div" && HasClass(child, "norm")
+                && child.Elements(X + "span").FirstOrDefault(sp => HasClass(sp, "no-parag")) is { } np
+                && ParagraphLabelRegex().Match(Tidy(np.Value)) is { Success: true } lm)
+            {
+                Close();
+                if (loose.Count > 0) { result.Add(Build(null, loose)); loose = []; }
+                open = (lm.Groups[1].Value.ToLowerInvariant(), [.. child.Elements().Where(e => e != np)], $"({lm.Groups[1].Value}) ");
+            }
+            else if (open is { } o) o.Blocks.Add(child);
             else loose.Add(child);
         }
+        Close();
         if (loose.Count > 0) result.Add(Build(null, loose));
         return result;
     }
 
-    private static GiiSubsection Build(string? number, IReadOnlyList<XElement> blocks)
+    private static GiiSubsection Build(string? number, IReadOnlyList<XElement> blocks, string? label = null)
     {
         var text = new StringBuilder();
         var html = new StringBuilder();
         foreach (var block in blocks) Block(block, text, html);
+        if (label is not null)
+        {
+            // Номер абзаца «(1) » — в начало первого абзаца, как в Официальном журнале (его отделяет ParagraphNumber на сайте)
+            text.Insert(0, label);
+            var at = html.ToString().IndexOf("<p>", StringComparison.Ordinal);
+            if (at >= 0) html.Insert(at + 3, Escape(label)); else html.Insert(0, $"<p>{Escape(label)}</p>");
+        }
         var plain = string.Join('\n', text.ToString().Split('\n').Select(l => l.Trim()).Where(l => l.Length > 0));
         return new GiiSubsection(number, plain, html.ToString(), ReferenceExtractor.Extract(plain));
     }
@@ -130,7 +192,10 @@ public static partial class EurLexParser
     /// <summary>Блок: абзац текста или перечень (таблица «метка | текст», вложенные перечни — внутри текста пункта).</summary>
     private static void Block(XElement e, StringBuilder text, StringBuilder html)
     {
-        if (e.Name == X + "p")
+        if (Skipped(e)) return;
+        var leafDiv = e.Name == X + "div" && (HasClass(e, "inline-element") || HasClass(e, "list"))
+            && !e.Elements(X + "div").Any() && !e.Elements(X + "p").Any();
+        if (e.Name == X + "p" || leafDiv)
         {
             var inline = Inline(e);
             if (inline.Text.Length == 0) return;
@@ -152,8 +217,28 @@ public static partial class EurLexParser
             }
             html.Append("</dl>");
         }
+        else if (e.Name == X + "div" && HasClass(e, "grid-container"))
+        {
+            // Сводная редакция: перечень «метка | текст» — <div class="grid-list-column-1"> и <div class="grid-list-column-2">
+            var label = e.Elements(X + "div").FirstOrDefault(d => HasClass(d, "grid-list-column-1")) is { } l1 ? Inline(l1).Text : "";
+            text.Append(label).Append(' ');
+            html.Append("<dl class=\"gp-list\"><dt>").Append(Escape(label)).Append("</dt><dd>");
+            if (e.Elements(X + "div").FirstOrDefault(d => HasClass(d, "grid-list-column-2")) is { } c2)
+                foreach (var b in c2.Elements()) Block(b, text, html);
+            html.Append("</dd></dl>");
+        }
         else foreach (var child in e.Elements()) Block(child, text, html);
     }
+
+    private static bool IsMarker(string value)
+    {
+        var v = value.Trim();
+        return v == "◄" || (v.Length is > 1 and < 6 && (v[0] == '►' || v[0] == '▼'));
+    }
+
+    /// <summary>Служебные строки сводной редакции (▼M1, ►C1), сноски и разделители — не текст нормы.</summary>
+    private static bool Skipped(XElement e) =>
+        HasClass(e, "modref") || HasClass(e, "arrow") || HasClass(e, "footnote") || e.Name == X + "hr";
 
     /// <summary>Строчный текст: курсив и жирный — как в законах; маркеры сносок «(1)» убираются.</summary>
     private static (string Text, string Html) Inline(XElement e)
@@ -168,7 +253,17 @@ public static partial class EurLexParser
                     text.Append(t.Value);
                     html.Append(Escape(t.Value));
                     break;
-                case XElement el when el.Name == X + "a" && ((string?)el.Attribute("href"))?.StartsWith("#ntr", StringComparison.Ordinal) == true:
+                // Сноски: «<a href="#ntr…">(1)</a>» в журнале, «(<a href="#E0001">1</a>)» в сводной редакции
+                case XElement el when el.Name == X + "a" && ((string?)el.Attribute("href"))?.StartsWith('#') == true:
+                    break;
+                // Метки сводной редакции внутри текста: «►C1 Unionsebene ◄» → «Unionsebene»
+                case XElement el when IsMarker(el.Value):
+                    break;
+                case XElement el when el.Name == X + "span" && HasClass(el, "italics"):
+                    html.Append("<em>"); foreach (var c in el.Nodes()) Walk(c); html.Append("</em>");
+                    break;
+                case XElement el when el.Name == X + "span" && HasClass(el, "boldface"):
+                    html.Append("<strong>"); foreach (var c in el.Nodes()) Walk(c); html.Append("</strong>");
                     break;
                 case XElement el when el.Name == X + "span" && HasClass(el, "oj-italic"):
                     html.Append("<em>"); foreach (var c in el.Nodes()) Walk(c); html.Append("</em>");
@@ -194,9 +289,11 @@ public static partial class EurLexParser
     private static string Escape(string s) =>
         s.Replace('\u00a0', ' ').Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("\"", "&quot;");
 
-    private static string Tidy(string s) => SpacesRegex().Replace(s.Replace('\u00a0', ' '), " ").Trim();
+    private static string Tidy(string s) =>
+        SpaceBeforePunctuationRegex().Replace(EmptyNoteRegex().Replace(SpacesRegex().Replace(s.Replace('\u00a0', ' '), " "), ""), "$1").Trim();
 
-    private static string TidyHtml(string s) => SpacesRegex().Replace(s.Replace('\u00a0', ' '), " ").Trim();
+    private static string TidyHtml(string s) =>
+        SpaceBeforePunctuationRegex().Replace(EmptyNoteRegex().Replace(SpacesRegex().Replace(s.Replace('\u00a0', ' '), " "), ""), "$1").Trim();
 
     private static bool HasClass(XElement e, string cls) =>
         ((string?)e.Attribute("class"))?.Split(' ', StringSplitOptions.RemoveEmptyEntries).Contains(cls) == true;
@@ -236,6 +333,23 @@ public static partial class EurLexParser
 
     [GeneratedRegex(@"\d{4}/\d+")]
     private static partial Regex ActNumberRegex();
+
+    [GeneratedRegex(@"vom ([\d.]+), S\.")]
+    private static partial Regex OjReferenceRegex();
+
+    [GeneratedRegex(@"0\d{4}[RL]\d{4} — [A-Z]{2} — (\d{2}\.\d{2}\.\d{4})")]
+    private static partial Regex ConsolidationDateRegex();
+
+    [GeneratedRegex(@"^\((\d+[a-zA-Z]?)\)$")]
+    private static partial Regex ParagraphLabelRegex();
+
+    /// <summary>Пустые скобки после убранной сноски: «2002/584/JI ( ) ausgestellt» → «2002/584/JI ausgestellt».</summary>
+    [GeneratedRegex(@" ?\(\s*\)")]
+    private static partial Regex EmptyNoteRegex();
+
+    /// <summary>Пробел перед запятой или точкой, оставшийся от сноски: «Rates ,» → «Rates,».</summary>
+    [GeneratedRegex(@" ([,.;:])(?=\s|$)")]
+    private static partial Regex SpaceBeforePunctuationRegex();
 
     [GeneratedRegex(@"^(?:(?:prt|cpt|sct|tis)_[^.]+)(?:\.(?:prt|cpt|sct|tis)_[^.]+)*$")]
     private static partial Regex StructureIdRegex();

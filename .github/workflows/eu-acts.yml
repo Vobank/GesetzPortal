@@ -1,0 +1,45 @@
+# Раз в месяц: не появились ли у загруженных актов ЕС (data/eu-acts.json) исправления (Berichtigung) на немецком или
+# новые сводные редакции (изменения) — решение владельца 05.11.2026, D45b. Если появились — задача (issue) с отчётом;
+# GitHub пришлёт владельцу письмо. Ничего не меняет в репозитории. Вручную: вкладка Actions → eu-acts → Run workflow.
+name: eu-acts
+
+on:
+  schedule:
+    - cron: '23 5 4 * *'      # 4-го числа каждого месяца, 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Сверить акты ЕС с Бюро публикаций
+        id: check
+        run: |
+          set +e
+          dotnet run --project tools/GesetzPortal.Eval -c Release -- eurlex-check data/eu-acts.json report.md
+          code=$?
+          set -e
+          cat report.md
+          if [ "$code" = "3" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; elif [ "$code" != "0" ]; then exit "$code"; fi
+      - name: Задача для владельца
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          { echo "@Vobank — у актов ЕС новые исправления или изменения (проверка $(date -u +%d.%m.%Y))."; echo; head -c 60000 report.md; } > body.md
+          gh label create eu-acts --color 1F4E9C --description "Исправления и изменения актов ЕС" 2>/dev/null || true
+          open=$(gh issue list --label eu-acts --state open --json number --jq '.[0].number')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file body.md
+          else
+            gh issue create --title "Акты ЕС: новые исправления или изменения" --label eu-acts --body-file body.md
+          fi
