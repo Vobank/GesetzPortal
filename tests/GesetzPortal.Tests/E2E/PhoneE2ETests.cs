@@ -68,8 +68,27 @@ public sealed class SiteFixture : IAsyncLifetime
         return await context.NewPageAsync();
     }
 
+    /// <summary>Начало текста тестовых сообщений об ошибке — по нему проверки убирают их из базы.</summary>
+    public const string TestReportPrefix = "[E2E] ";
+
+    private async Task<T> WithDbAsync<T>(Func<GesetzPortal.Infrastructure.Persistence.GesetzPortalDbContext, Task<T>> action)
+    {
+        using var scope = _factory!.Services.CreateScope();
+        return await action(scope.ServiceProvider.GetRequiredService<GesetzPortal.Infrastructure.Persistence.GesetzPortalDbContext>());
+    }
+
+    /// <summary>Удалить тестовые сообщения «[E2E] …» из локальной базы (и оставшиеся от прежних запусков).</summary>
+    public Task<int> DeleteTestReportsAsync() => WithDbAsync(db =>
+        Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ExecuteDeleteAsync(
+            db.ErrorReports.Where(r => r.Text.StartsWith(TestReportPrefix))));
+
+    public Task<int> CountTestReportsAsync() => WithDbAsync(db =>
+        Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.CountAsync(
+            db.ErrorReports.Where(r => r.Text.StartsWith(TestReportPrefix))));
+
     public async Task DisposeAsync()
     {
+        if (_factory is not null) await DeleteTestReportsAsync();
         if (Browser is not null) await Browser.CloseAsync();
         _playwright?.Dispose();
         if (_factory is not null) await _factory.DisposeAsync();
@@ -242,17 +261,26 @@ public class PhoneE2ETests(SiteFixture site)
     public async Task Error_reports_filter_by_page_and_mark_resolved()
     {
         var page = await site.PhoneAsync();
-        var marker = "[E2E] " + Guid.NewGuid().ToString("N")[..8];
-        await page.GotoAsync(Url("/ru/fehler?seite=%2Fru%2Fgesetze%2Fbgb%2F573"));
-        await page.FillAsync("textarea[name=text]", marker);
-        await page.ClickAsync(".report-form button[type=submit]");
-        await page.GotoAsync(Url("/ru/redaktion/fehler?seite=%2Fru%2Fgesetze%2Fbgb%2F573&status=offen"));
-        var item = page.Locator(".editorial-reports li", new() { HasText = marker });
-        await Assertions.Expect(item).ToBeVisibleAsync();
-        await item.Locator("button").ClickAsync();
-        await Assertions.Expect(page.Locator(".editorial-reports li", new() { HasText = marker })).ToHaveCountAsync(0);
-        await page.GotoAsync(Url("/ru/redaktion/fehler?seite=%2Fru%2Fgesetze%2Fbgb%2F573&status=erledigt"));
-        await Assertions.Expect(page.Locator(".editorial-reports li", new() { HasText = marker })).ToContainTextAsync("разобрано");
+        var marker = SiteFixture.TestReportPrefix + Guid.NewGuid().ToString("N")[..8];
+        try
+        {
+            await page.GotoAsync(Url("/ru/fehler?seite=%2Fru%2Fgesetze%2Fbgb%2F573"));
+            await page.FillAsync("textarea[name=text]", marker);
+            await page.ClickAsync(".report-form button[type=submit]");
+            await page.GotoAsync(Url("/ru/redaktion/fehler?seite=%2Fru%2Fgesetze%2Fbgb%2F573&status=offen"));
+            var item = page.Locator(".editorial-reports li", new() { HasText = marker });
+            await Assertions.Expect(item).ToBeVisibleAsync();
+            await item.Locator("button").ClickAsync();
+            await Assertions.Expect(page.Locator(".editorial-reports li", new() { HasText = marker })).ToHaveCountAsync(0);
+            await page.GotoAsync(Url("/ru/redaktion/fehler?seite=%2Fru%2Fgesetze%2Fbgb%2F573&status=erledigt"));
+            await Assertions.Expect(page.Locator(".editorial-reports li", new() { HasText = marker })).ToContainTextAsync("разобрано");
+        }
+        finally
+        {
+            // Убрать за собой: тестовое сообщение не остаётся в локальной базе (решение владельца 05.11.2026)
+            await site.DeleteTestReportsAsync();
+        }
+        Assert.Equal(0, await site.CountTestReportsAsync());
     }
 
     [E2EFact]

@@ -123,3 +123,47 @@
    аудитории он мало полезен.
 3. Показывать ли блок сначала только на нормах ядра (22 закона) — так, как начинала консультация?
 4. Источник: rechtsprechung-im-internet.de сейчас, NeuRIS — когда выйдет из тестовой фазы (рекомендация).
+
+## 8. Решения владельца и остановка из-за robots.txt (05.11.2026, поздний вечер)
+
+- **Решения владельца:** начинаем; все 7 судов, BPatG скрыт фильтром по умолчанию; блок на странице нормы — сначала
+  только на 22 законах ядра; сначала разбор и связь с нормами на выборке (несколько сотен решений), массовое скачивание —
+  после того, как владелец пришлёт условия сайта; **соблюдать robots.txt** и брать только то, что сайт официально
+  выкладывает для скачивания; пауза между запросами — как у импорта законов (300 мс).
+- **Находка — robots.txt запрещает:** `https://www.rechtsprechung-im-internet.de/robots.txt` (перенаправляет на
+  `/jportal/docs/eclicrawler/robots.txt`): «User-agent: * / Disallow: /», разрешён только `DG_JUSTICE_CRAWLER`
+  (сборщик ECLI Европейской комиссии). Это относится и к `rii-toc.xml`, и к zip-файлам решений. У NeuRIS
+  (`testphase.rechtsinformationen.bund.de/robots.txt`) — то же «Disallow: /». У gesetze-im-internet.de — всё разрешено
+  («Disallow:» пусто), импорт законов правилу соответствует.
+- **Поэтому работы остановлены до ответа владельца:** выборку не скачиваю. **Честно:** при подготовке плана (05.11.2026)
+  я, не проверив robots.txt, сделал около 160 запросов к rechtsprechung-im-internet.de (список `rii-toc.xml`, 155 решений
+  для выборки, с паузой 0,3 с) и 2 запроса к API NeuRIS. Скачанные файлы лежат только во временной папке, в репозиторий не
+  попали; использовать их без вашего решения не буду.
+- **Варианты (решает владелец):**
+  1. **Письменное разрешение оператора** (рекомендую): спросить BfJ / juris, можно ли автоматически скачивать
+     `rii-toc.xml` и XML решений (они официально предлагают XML «zur freien Nutzung und Weiterverwendung», но robots.txt
+     это запрещает программам). Черновик письма — ниже.
+  2. **NeuRIS** — спросить DigitalService GmbH / BMJ, разрешено ли использовать API `/v1/rechtsprechung` (тестовая фаза).
+  3. **Открытые наборы третьих лиц** (например, CE-BGH, CE-BVerwG на Zenodo, лицензия CC0) — не официальный источник и
+     обновляются редко; только как временный вариант.
+- **Что можно делать без скачивания:** модель данных, разбор XML и связь с нормами по DTD портала
+  (`rii-dok.dtd`) на нескольких решениях, которые вы сами сохраните из браузера, и страницы — но без настоящих
+  данных качество связей не проверить. Предлагаю ждать ответа оператора.
+
+### Черновик письма оператору (на немецком; отправляет владелец)
+
+> Betreff: Automatisierter Abruf von rii-toc.xml und XML-Dokumenten — Anfrage
+>
+> Sehr geehrte Damen und Herren,
+>
+> ich betreibe das nichtkommerzielle Informationsangebot „GesetzPortal" (Bundesrecht in mehreren Sprachen, derzeit im
+> Aufbau). Ich möchte zu den Vorschriften des Bundesrechts die zugehörigen Entscheidungen der Bundesgerichte verlinken und
+> anzeigen — unverändert, mit Quellenangabe „rechtsprechung-im-internet.de".
+>
+> Ihre robots.txt untersagt automatisierte Zugriffe („Disallow: /"). Deshalb frage ich: Ist der automatisierte Abruf der
+> Datei rii-toc.xml und der dort verlinkten XML-Dokumente (ZIP) gestattet — einmalig für den Bestand (ca. 85 000 Dokumente,
+> mit Pause zwischen den Anfragen, nachts) und danach wöchentlich nur geänderte Dokumente? Gibt es dafür einen bevorzugten
+> Weg, eine Kennung (User-Agent) oder Bedingungen (Quellenangabe, Häufigkeit)?
+>
+> Mit freundlichen Grüßen
+> [Name, E-Mail]
