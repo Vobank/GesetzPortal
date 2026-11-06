@@ -37,3 +37,27 @@ public class PassportTitleTests
         Assert.All(titles.Values, t => Assert.Matches(@"\p{IsCyrillic}", t));
     }
 }
+
+/// <summary>Порядок норм внутри закона по близости абзаца (S16b): места закона и порядок законов не меняются.</summary>
+public class WithinLawOrderTests
+{
+    [Fact]
+    public void Closer_norm_of_the_same_law_moves_up_into_the_law_slot()
+    {
+        // BGB 1567 (0,45), StGB (0,30), BGB 1565 (0,37) → BGB-места 0 и 2: сначала 1565, потом 1567; StGB на месте
+        var order = LawSearch.ReorderWithinLaw([(1567, 1, 0.45, false), (242, 2, 0.30, false), (1565, 1, 0.37, false)], minGap: 0.04);
+        Assert.Equal([1565, 242, 1567], order);
+    }
+
+    [Fact]
+    public void Nearly_equal_distances_keep_the_original_order() =>
+        Assert.Equal([3, 7], LawSearch.ReorderWithinLaw([(3, 1, 0.402, false), (7, 1, 0.400, false)], minGap: 0.04));
+
+    [Fact]
+    public void Norms_found_only_by_words_go_after_norms_found_by_meaning() =>
+        Assert.Equal([7, 3], LawSearch.ReorderWithinLaw([(3, 1, null, false), (7, 1, 0.42, false)], minGap: 0.04));
+
+    [Fact]
+    public void Direct_citation_stays_in_place() =>
+        Assert.Equal([573, 574, 575], LawSearch.ReorderWithinLaw([(573, 1, 0.60, true), (574, 1, 0.50, false), (575, 1, 0.55, false)], minGap: 0.04));
+}

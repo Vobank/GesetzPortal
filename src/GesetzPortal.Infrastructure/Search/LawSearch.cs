@@ -186,6 +186,9 @@ public sealed partial class LawSearch(
         if (corrected is not null) ranking = Merge(ranking, await RankAsync(corrected, sources, scope, ct));
         if (scope == SearchScope.AllLaws && searchOptions.LawImportanceWeight > 0)
             ranking = await WeighByLawImportanceAsync(ranking, ct);
+        // Только поиск по всем законам (страница сайта); консультация по ядру (S10) не меняется
+        if (scope == SearchScope.AllLaws && searchOptions.WithinLawWindow > 0)
+            ranking = await ReorderWithinLawAsync(ranking, searchOptions.WithinLawWindow, ct);
 
         var top = searchOptions.MainLawsBlock != MainLawsBlock.Off && scope == SearchScope.AllLaws
             ? await MainLawsFirstAsync(ranking.Ordered, limit, ct)
@@ -274,6 +277,51 @@ public sealed partial class LawSearch(
             .Select(x => (x.NormId, x.Candidate))
             .ToList();
         return ranking with { Ordered = ordered };
+    }
+
+    /// <summary>
+    /// Порядок норм внутри одного закона — по близости абзаца к вопросу (S16b, предложение 2; решение владельца 06.11.2026):
+    /// в первых <paramref name="window"/> местах каждый закон сохраняет свои места, но его нормы на этих местах идут по
+    /// расстоянию ближайшего абзаца (найденные только по словам — после найденных по смыслу). Порядок законов не меняется.
+    /// Повод: k-9 — § 81 AufenthG по смыслу 3-я среди всех норм, а на странице 6-я после других норм AufenthG.
+    /// </summary>
+    private async Task<Ranking> ReorderWithinLawAsync(Ranking ranking, int window, CancellationToken ct)
+    {
+        var head = ranking.Ordered.Take(window).ToList();
+        var ids = head.Select(x => x.NormId).ToList();
+        var lawOf = await db.Norms.AsNoTracking().Where(n => ids.Contains(n.Id))
+            .Select(n => new { n.Id, n.LawId }).ToDictionaryAsync(n => n.Id, n => n.LawId, ct);
+        var reordered = ReorderWithinLaw(head.Select(x => (x.NormId, lawOf.GetValueOrDefault(x.NormId), x.Candidate.Distance, x.Candidate.ByCitation)).ToList(),
+            searchOptions.WithinLawMinGap);
+        var byId = head.ToDictionary(x => x.NormId);
+        return ranking with { Ordered = [.. reordered.Select(id => byId[id]), .. ranking.Ordered.Skip(window)] };
+    }
+
+    /// <summary>
+    /// Чистая часть <see cref="ReorderWithinLawAsync"/> (для теста): места закона сохраняются, внутри — по расстоянию;
+    /// прямая ссылка («§ 573 BGB») остаётся на своём месте.
+    /// </summary>
+    /// <param name="minGap">Норма поднимается над другой нормой того же закона, только если ближе к вопросу хотя бы на
+    /// столько (расстояния внутри закона часто почти равны — 0,400 и 0,402; тогда остаётся прежний порядок).</param>
+    public static IReadOnlyList<int> ReorderWithinLaw(IReadOnlyList<(int NormId, int LawId, double? Distance, bool ByCitation)> items,
+        double minGap = 0)
+    {
+        var result = items.Select(x => x.NormId).ToArray();
+        foreach (var law in items.Where(x => !x.ByCitation).GroupBy(x => x.LawId))
+        {
+            var slots = items.Select((x, i) => (x, i)).Where(p => p.x.LawId == law.Key && !p.x.ByCitation).Select(p => p.i).ToList();
+            // Устойчивая вставка: норма обгоняет соседа выше, только если ближе на minGap и больше
+            var sorted = new List<(int NormId, double Distance)>();
+            foreach (var x in law)
+            {
+                var d = x.Distance ?? double.MaxValue;
+                var pos = sorted.Count;
+                while (pos > 0 && d < sorted[pos - 1].Distance - minGap) pos--;
+                sorted.Insert(pos, (x.NormId, d));
+            }
+            for (var k = 0; k < slots.Count; k++) result[slots[k]] = sorted[k].NormId;
+        }
+        return result;
     }
 
     /// <summary>
