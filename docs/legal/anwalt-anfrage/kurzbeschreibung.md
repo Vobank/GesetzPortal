@@ -17,13 +17,17 @@ Projektdokumentation** – Tatsachen, keine rechtlichen Bewertungen. Ausführlic
 
 ## Drei Stufen des Starts (Entscheidung des Betreibers)
 
-1. **Kostenloses Nachschlagewerk:** Gesetze lesen, Suche nach passenden Vorschriften, Glossar deutscher Rechtsbegriffe.
-   Ohne Registrierung. **Dafür wird Ihre Prüfung zuerst gebraucht (Stufe A).**
-2. **Automatische Antworten** auf Fragen mit Verweisen auf Vorschriften – erst nach Ihrer Prüfung zu RDG (auch § 6 RDG)
-   und DSGVO.
-3. **Kostenpflichtige Pakete** solcher Antworten – erst nach einer **schriftlichen** Stellungnahme zum RDG.
+- **Stufe A – kostenloses Nachschlagewerk:** Gesetze lesen, Suche nach passenden Vorschriften, Glossar deutscher
+  Rechtsbegriffe, maschinell übersetzte Überschriften, einfache Themenseiten (fertig, im Betrieb noch ausgeschaltet – siehe
+  unten). Ohne Registrierung. **Dafür wird Ihre Prüfung zuerst gebraucht.**
+- **Stufe B – automatische Antworten** auf Fragen mit Verweisen auf Vorschriften – erst nach Ihrer Prüfung zu RDG (auch
+  § 6 RDG) und DSGVO.
+- **Stufe C – kostenpflichtige Pakete** solcher Antworten – erst nach einer **schriftlichen** Stellungnahme zum RDG.
 
-## Welche Daten von Nutzern verarbeitet werden (Stufe 1)
+(In der ausführlichen Fragenliste `Rechtsfragen-GesetzPortal.md` hat der geplante Lernbereich ebenfalls den Buchstaben
+„Stufe C“ und die Gerichtsentscheidungen „Stufe D“; gemeint sind dort Themenblöcke der Fragen, nicht diese Startstufen.)
+
+## Welche Daten von Nutzern verarbeitet werden (Stufe A)
 
 - **Suche:** Die Frage wird per Formular gesendet, steht nicht in der Adresse und nicht in der Datenbank; der Server hält
   sie nur im Arbeitsspeicher (höchstens 6 Stunden). Die Suche nach Bedeutung rechnet auf dem eigenen Server – keine
@@ -35,15 +39,17 @@ Projektdokumentation** – Tatsachen, keine rechtlichen Bewertungen. Ausführlic
 
 ## Wo KI eingesetzt wird – und was ausgeschaltet ist
 
-- **Im Betrieb sichtbar (Stufe 1):** automatisch übersetzte **Überschriften** der Vorschriften und Gesetzesnamen
+- **Im Betrieb sichtbar (Stufe A):** automatisch übersetzte **Überschriften** der Vorschriften und Gesetzesnamen
   (gekennzeichnet als „automatische Übersetzung“; Gesetzestexte selbst bleiben deutsch und unverändert) und das
   **Glossar** (Erklärungen mit Hilfe von KI vorbereitet, gekennzeichnet). Übersetzt wurde über die Anthropic-API – nur
   Gesetzestexte, keine Nutzerdaten.
 - **Im Betrieb ausgeschaltet** (Einstellungen, durch Tests abgesichert):
-  - die automatische **Antwort auf Fragen** (Stufe 2/3) – Sprachmodell, vorgesehen Claude über die Anthropic-API (USA);
+  - die automatische **Antwort auf Fragen** (Stufe B/C) – Sprachmodell, vorgesehen Claude über die Anthropic-API (USA);
   - das **Umschreiben der Suchfrage** durch ein Sprachmodell (würde jeden Suchtext an Anthropic senden);
-  - **Themenseiten**, **Vorbereitung auf den Einbürgerungstest** (KI-Erläuterungen) und **Ratgeber zu Behördenbriefen**
-    – nur lokal, bis Betreiber und Anwalt sie geprüft haben.
+  - **Themenseiten** (gehören zu Stufe A; Texte mit Hilfe von KI vorbereitet, mit Verweisen auf Vorschriften) – nur lokal,
+    bis Sie die Abgrenzung zur Rechtsdienstleistung geprüft haben;
+  - **Vorbereitung auf den Einbürgerungstest** (KI-Erläuterungen) und **Ratgeber zu Behördenbriefen** – nur lokal, bis
+    Betreiber und Anwalt sie geprüft haben.
 - **Nutzerfragen gehen derzeit an keinen KI-Anbieter.**
 
 ## Was die Website nicht tut

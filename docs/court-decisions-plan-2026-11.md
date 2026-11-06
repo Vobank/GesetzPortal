@@ -160,32 +160,30 @@ rechtsprechung-im-internet.de — владелец проверяет сам в 
 Владелец объединил оба прежних черновика (оператору портала и по NeuRIS) в одно письмо и убрал слово
 «nichtkommerziell»: позже возможны платные функции, и разрешение для некоммерческого сайта могло бы перестать действовать.
 
-> **Внимание (Claude Code, ночь 06.11.2026):** текст владельца до меня дошёл обрезанным — сообщение обрывается на
-> «Betreff: Anfrage: automatisierter Abruf von G…». Ниже — **мой черновик** по смыслу двух прежних писем, без
-> «nichtkommerziell»; конец темы я дописал сам. **Заменить его текстом владельца дословно** (или взять этот, если подходит).
-> Отправляет владелец; программа никому не пишет.
+Текст письма — **владельца, дословно** (файл `docs/legal/Briefe-2026-11-06.md`, 06.11.2026; мой ночной черновик
+заменён). Отправляет владелец со своей почты; даты отправки и ответа — запишу, когда владелец скажет.
 
-> Betreff: Anfrage: automatisierter Abruf von Gerichtsentscheidungen (rechtsprechung-im-internet.de / NeuRIS)
->
+**Тема:** Anfrage: automatisierter Abruf von Gerichtsentscheidungen (rechtsprechung-im-internet.de / NeuRIS)
+
 > Sehr geehrte Damen und Herren,
 >
-> ich baue das Informationsangebot „GesetzPortal" auf (Bundesrecht in mehreren Sprachen, derzeit nicht öffentlich). Zu
-> den Vorschriften des Bundesrechts möchte ich die zugehörigen Entscheidungen der Bundesgerichte verlinken und anzeigen —
-> unverändert, mit Quellenangabe.
+> ich baue derzeit ein Informationsangebot zum Bundesrecht auf (Arbeitstitel „GesetzPortal“). Es richtet sich vor allem an Menschen, die Deutsch nicht als Muttersprache sprechen: Die Vorschriften stehen im deutschen Originalwortlaut, die Bedienung ist mehrsprachig. Das Lesen ist kostenlos; kostenpflichtige Zusatzfunktionen sind für später nicht ausgeschlossen.
 >
-> Die robots.txt von rechtsprechung-im-internet.de und von testphase.rechtsinformationen.bund.de untersagen automatisierte
-> Zugriffe („Disallow: /"). Deshalb frage ich:
+> Zu den Vorschriften möchte ich die zugehörigen Entscheidungen der Bundesgerichte anzeigen und verlinken – unverändert und mit der Quellenangabe „rechtsprechung-im-internet.de“.
 >
-> 1. Ist der automatisierte Abruf der Datei rii-toc.xml und der dort verlinkten XML-Dokumente (ZIP) gestattet — einmalig
->    für den Bestand (ca. 85 000 Dokumente, mit Pause zwischen den Anfragen, nachts) und danach wöchentlich nur geänderte
->    Dokumente?
-> 2. Oder ist dafür künftig die API von rechtsinformationen.bund.de (/v1/rechtsprechung) vorgesehen? Gibt es einen
->    Zeitplan für den Regelbetrieb nach der Testphase?
-> 3. Gibt es Nutzungsbedingungen, eine Begrenzung der Anfragen, eine Kennung (User-Agent) oder Vorgaben zur
->    Quellenangabe? Gilt die Erlaubnis auch, wenn das Angebot später kostenpflichtige Funktionen enthält?
+> Die robots.txt von rechtsprechung-im-internet.de untersagt automatisierte Zugriffe („Disallow: /“). Deshalb meine Fragen:
+>
+> 1. Darf ich die Datei rii-toc.xml und die dort verlinkten XML-Dokumente (ZIP) automatisiert abrufen? Geplant sind ein einmaliger Abruf des Bestands (ca. 85.000 Dokumente, nachts, mit Pausen zwischen den Anfragen) und danach wöchentlich nur neue und geänderte Dokumente.
+>
+> 2. Falls ja: Gibt es Bedingungen, etwa zur Quellenangabe, zur Häufigkeit der Abrufe oder zu einer Kennung (User-Agent)? Gilt die Erlaubnis auch, wenn das Angebot später teilweise kostenpflichtig wird?
+>
+> 3. Oder empfehlen Sie stattdessen die API des neuen Rechtsinformationsportals (rechtsinformationen.bund.de, /v1/rechtsprechung)? Darf sie in der Testphase für ein solches Angebot genutzt werden?
+>
+> Falls Sie dafür nicht zuständig sind, wäre ich für eine Weiterleitung oder einen Hinweis auf die richtige Stelle dankbar.
 >
 > Mit freundlichen Grüßen
-> [Name, E-Mail]
+> [Vorname Nachname]
+> [E-Mail-Adresse]
 
 ### Решения владельца по разделу 8 (05.11.2026, поздний вечер)
 
