@@ -27,6 +27,34 @@ public sealed class TranslatedTitleIndexer(GesetzPortalDbContext db, IEmbeddingC
         law is null ? null : System.Text.RegularExpressions.Regex.Replace(law,
             @"\s*\((?=[^()]*(?:BGBl|Закон[а-я]* от|стать[а-я]* \d|Artikel \d|\d{4} года))[^()]*\)", "").Trim();
 
+    /// <summary>
+    /// Последняя часть паспорта. Есть перевод заголовка — он. Нормы без заголовка (SGG, VwGO, StAG — в этих законах
+    /// заголовков нет): обозначение «§ N», если есть раздел (закон › раздел › § N), а в законах ядра — и без раздела
+    /// (закон › § N): у StAG нет ни заголовков, ни разделов, и 45 из 46 норм оставались без паспорта (S16, 06.11.2026).
+    /// В остальных законах без раздела — без паспорта: таких норм ~11 тыс. в мелких постановлениях, паспорт из одного
+    /// названия закона — шум.
+    /// </summary>
+    /// <remarks>Если для нормы без заголовка есть свой русский заголовок (<see cref="NormTitles"/>, S16) — «§ N заголовок»
+    /// в любом законе.</remarks>
+    public static string? TitleFor(string? translatedTitle, string? germanTitle, string? section, string designation, bool isCoreLaw,
+        string? ownTitle = null) =>
+        translatedTitle ?? (!string.IsNullOrWhiteSpace(germanTitle) ? null
+            : ownTitle is not null ? designation + " " + ownTitle
+            : section is not null || isCoreLaw ? designation : null);
+
+    /// <summary>
+    /// Свои русские заголовки норм без официального заголовка (S16, 06.11.2026): «закон/номер» → заголовок. Составлены
+    /// локальной моделью по тексту нормы (`norm-titles` в Eval), не проверены; только для паспортов поиска.
+    /// </summary>
+    public static IReadOnlyDictionary<string, string> NormTitles => NormTitlesLazy.Value;
+
+    private static readonly Lazy<IReadOnlyDictionary<string, string>> NormTitlesLazy = new(() =>
+    {
+        using var stream = typeof(TranslatedTitleIndexer).Assembly.GetManifestResourceStream("GesetzPortal.Infrastructure.Search.norm-titles-ru.json")!;
+        using var json = System.Text.Json.JsonDocument.Parse(stream);
+        return json.RootElement.GetProperty("titles").EnumerateObject().ToDictionary(p => p.Name, p => p.Value.GetString()!);
+    });
+
     public async Task<(int Changed, int Removed, int Embedded)> IndexAsync(string languageCode, CancellationToken ct)
     {
         var stopwatch = Stopwatch.StartNew();
@@ -41,11 +69,11 @@ public sealed class TranslatedTitleIndexer(GesetzPortalDbContext db, IEmbeddingC
             return translations.GetValueOrDefault(lawSlug + "|" + hash) ?? translations.GetValueOrDefault("|" + hash);
         }
 
-        var laws = await db.Laws.AsNoTracking().Select(l => new { l.Id, l.Slug, l.Title }).ToDictionaryAsync(l => l.Id, ct);
+        var laws = await db.Laws.AsNoTracking().Select(l => new { l.Id, l.Slug, l.Title, l.IsConsultationEnabled }).ToDictionaryAsync(l => l.Id, ct);
         var nodes = await db.StructureNodes.AsNoTracking().Select(n => new { n.Id, n.Title }).ToDictionaryAsync(n => n.Id, ct);
         var norms = await db.Norms.AsNoTracking()
             .Where(n => n.Versions.Any(v => v.ValidTo == null && !v.IsRepealed))
-            .Select(n => new { n.Id, n.LawId, n.Title, n.Designation, n.StructureNodeId })
+            .Select(n => new { n.Id, n.LawId, n.Title, n.Designation, n.StructureNodeId, n.Number })
             .ToListAsync(ct);
 
         var wanted = new Dictionary<int, string>();
@@ -53,8 +81,8 @@ public sealed class TranslatedTitleIndexer(GesetzPortalDbContext db, IEmbeddingC
         {
             if (!laws.TryGetValue(n.LawId, out var law)) continue;
             var section = n.StructureNodeId is { } id && nodes.TryGetValue(id, out var node) ? Translate(law.Slug, node.Title) : null;
-            // Норма без заголовка (StAG § 10 — в законе заголовков нет): закон › раздел › обозначение
-            var title = Translate(law.Slug, n.Title) ?? (string.IsNullOrWhiteSpace(n.Title) && section is not null ? n.Designation : null);
+            var own = languageCode == "ru" && n.Number is { } number ? NormTitles.GetValueOrDefault(law.Slug + "/" + number) : null;
+            var title = TitleFor(Translate(law.Slug, n.Title), n.Title, section, n.Designation, law.IsConsultationEnabled, own);
             if (title is null) continue;
             wanted[n.Id] = TextFor(Translate("", law.Title), section, title);
         }

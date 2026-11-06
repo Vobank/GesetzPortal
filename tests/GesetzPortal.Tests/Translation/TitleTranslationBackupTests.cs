@@ -53,6 +53,7 @@ public class DataSafetyTests
     [InlineData("src/GesetzPortal.Infrastructure/Learning/einbuergerungstest.json")]
     [InlineData("src/GesetzPortal.Infrastructure/Letters/letters.json")]
     [InlineData("src/GesetzPortal.Infrastructure/Areas/law-areas.json")]
+    [InlineData("src/GesetzPortal.Infrastructure/Search/norm-titles-ru.json")]
     public void BackupFileExists(string path) =>
         Assert.True(new FileInfo(Path.Combine(Root(), path)) is { Exists: true, Length: > 1000 }, path);
 
