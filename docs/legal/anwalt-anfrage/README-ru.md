@@ -6,14 +6,14 @@
 Откройте `kandidaten.md`. Мой выбор для начала — 2–3 канцелярии сразу (ITMR, KARIMI.legal, HÄRTING), чтобы сравнить
 фиксированные цены. Перед письмом проверьте титул «Fachanwalt» в официальном справочнике адвокатов (BRAK).
 
-## Шаг 2. Прикрепить три файла
-1. `kurzbeschreibung.md` — одна страница: что за сайт и для кого, три этапа запуска, какие данные, где ИИ и что он
-   выключен, чего сайт не делает (на немецком).
-2. `../Rechtsfragen-GesetzPortal.md` — все факты и вопросы; **просим оценить только этап A** (Stufe A). Блоки B, C, D —
-   на потом.
-3. По желанию: `../Impressum-Entwurf.de.md` и `../Datenschutz-Entwurf.de.md` — черновики.
+## Шаг 2. Прикрепить один файл
+**`kurzbeschreibung.pdf`** (2 страницы, на немецком, проверен глазами 06.11.2026: умлауты на месте, русского текста нет):
+что за сайт и для кого, этапы A/B/C, какие данные, где ИИ и что выключено, чего сайт не делает. Это тот же текст, что
+`kurzbeschreibung.md`; если описание поменяется — PDF пересобирает Claude Code (`tools/md2html.py` → Chrome «Печать в PDF»).
 
-Удобнее отправлять PDF: откройте файл на GitHub (страница показывает его красиво) и сохраните «Печать → PDF».
+По вашему письму подробный список вопросов (`../Rechtsfragen-GesetzPortal.md`) и черновики Impressum и
+Datenschutzerklärung **не прикладываются** — отправляются, если адвокат попросит («Eine ausführliche Fragenliste sende ich
+Ihnen gern zu»).
 
 ## Шаг 3. Текст письма
 Тема: **«Anfrage: rechtliche Prüfung eines Informationsportals zum deutschen Recht (RDG, DSGVO) – Festpreis?»**

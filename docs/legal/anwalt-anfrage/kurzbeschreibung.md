@@ -1,8 +1,8 @@
 # GesetzPortal – Kurzbeschreibung für die Anfrage an eine Rechtsanwältin / einen Rechtsanwalt
 
 Stand: 6. November 2026. Erstellt von Claude Code (KI-Assistent des Betreibers) **nur aus dem Quellcode und der
-Projektdokumentation** – Tatsachen, keine rechtlichen Bewertungen. Ausführlich mit allen Fragen:
-`Rechtsfragen-GesetzPortal.md` (Anlage).
+Projektdokumentation** – Tatsachen, keine rechtlichen Bewertungen. Eine ausführliche Fragenliste mit dem genauen
+Sachstand sendet der Betreiber gern zu.
 
 ## Was die Website ist und für wen
 
@@ -24,7 +24,7 @@ Projektdokumentation** – Tatsachen, keine rechtlichen Bewertungen. Ausführlic
   § 6 RDG) und DSGVO.
 - **Stufe C – kostenpflichtige Pakete** solcher Antworten – erst nach einer **schriftlichen** Stellungnahme zum RDG.
 
-(In der ausführlichen Fragenliste `Rechtsfragen-GesetzPortal.md` hat der geplante Lernbereich ebenfalls den Buchstaben
+(In der ausführlichen Fragenliste hat der geplante Lernbereich ebenfalls den Buchstaben
 „Stufe C“ und die Gerichtsentscheidungen „Stufe D“; gemeint sind dort Themenblöcke der Fragen, nicht diese Startstufen.)
 
 ## Welche Daten von Nutzern verarbeitet werden (Stufe A)
@@ -61,7 +61,7 @@ Projektdokumentation** – Tatsachen, keine rechtlichen Bewertungen. Ausführlic
 - Sie vermittelt keine Anwälte und hat keine Partner; Beratungsstellen werden nur genannt.
 - Sie verkauft heute nichts und verlangt keine Anmeldung.
 
-## Anlagen
+## Weitere Unterlagen auf Wunsch
 
-- `Rechtsfragen-GesetzPortal.md` – Sachstand und alle Fragen (Stufen A–D; **zuerst Stufe A**).
-- `Impressum-Entwurf.de.md`, `Datenschutz-Entwurf.de.md` – Entwürfe nach dem tatsächlichen Stand.
+- Ausführliche Fragenliste mit Sachstand (Themenblöcke A–D; **zuerst Stufe A**).
+- Entwürfe von Impressum und Datenschutzerklärung nach dem tatsächlichen Stand der Website.
