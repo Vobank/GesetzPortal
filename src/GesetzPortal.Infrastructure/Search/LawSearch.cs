@@ -184,6 +184,12 @@ public sealed partial class LawSearch(
         // Опечатки (S14c): исправленный по словарю вопрос — ещё один список, исходный не заменяется
         var corrected = searchOptions.UseTypoCorrection && HasCyrillic(query) ? (await TypoCorrectorAsync(ct)).Correct(query) : null;
         if (corrected is not null) ranking = Merge(ranking, await RankAsync(corrected, sources, scope, ct));
+        // Бытовые слова → термин закона (S16c): немецкие термины словаря, найденные в вопросе («алименты» → Unterhalt),
+        // — ещё один список поиска, как переписанный вопрос, но без модели и без передачи данных
+        var expansion = searchOptions.UseSynonyms && searchOptions.DictionaryExpansion && rewritten is null
+            ? ExpansionQuery(SynonymMatcher.Match(corrected ?? query, await synonyms.GetAsync(db, ct)))
+            : null;
+        if (expansion is not null) ranking = Merge(ranking, await RankAsync(expansion, sources, scope, ct), searchOptions.DictionaryExpansionWeight);
         if (scope == SearchScope.AllLaws && searchOptions.LawImportanceWeight > 0)
             ranking = await WeighByLawImportanceAsync(ranking, ct);
         // Только поиск по всем законам (страница сайта); консультация по ядру (S10) не меняется
@@ -211,6 +217,13 @@ public sealed partial class LawSearch(
             rewrittenRanking is null ? null : Closeness(rewrittenRanking), notLegal, main.QueryVector);
     }
 
+    /// <summary>Запрос из немецких терминов словаря, найденных в вопросе (S16c); null — ничего не найдено.</summary>
+    public static string? ExpansionQuery(IReadOnlyList<SynonymMatch> matches)
+    {
+        var terms = matches.Select(m => m.Term).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        return terms.Count == 0 ? null : string.Join(", ", terms);
+    }
+
     /// <summary>Среднее расстояние пяти ближайших по смыслу норм до запроса (S13); null — по смыслу ничего не нашлось.</summary>
     private static double? Closeness(Ranking ranking)
     {
@@ -234,7 +247,7 @@ public sealed partial class LawSearch(
     /// Объединение двух списков (исходный и переписанный запрос): 1 / (60 + место) из каждого. Фрагмент текста —
     /// из исходного запроса, если норма нашлась по нему.
     /// </summary>
-    private static Ranking Merge(Ranking a, Ranking b)
+    private static Ranking Merge(Ranking a, Ranking b, double weightB = 1.0)
     {
         var merged = new Dictionary<int, Candidate>();
         foreach (var list in new[] { a.Ordered, b.Ordered })
@@ -244,7 +257,7 @@ public sealed partial class LawSearch(
             {
                 if (!merged.TryGetValue(normId, out var m))
                     merged[normId] = m = new Candidate { SubsectionId = c.SubsectionId, Headline = c.Headline };
-                m.Score += 1.0 / (RrfK + ++rank) + (c.ByCitation ? 1.0 : 0);
+                m.Score += (ReferenceEquals(list, b.Ordered) ? weightB : 1.0) / (RrfK + ++rank) + (c.ByCitation ? 1.0 : 0);
                 m.ByText |= c.ByText;
                 m.ByMeaning |= c.ByMeaning;
                 m.ByCitation |= c.ByCitation;

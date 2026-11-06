@@ -61,3 +61,19 @@ public class WithinLawOrderTests
     public void Direct_citation_stays_in_place() =>
         Assert.Equal([573, 574, 575], LawSearch.ReorderWithinLaw([(573, 1, 0.60, true), (574, 1, 0.50, false), (575, 1, 0.55, false)], minGap: 0.04));
 }
+
+/// <summary>Термины словаря как дополнительный список поиска (S16c) — по умолчанию выключено (замер не прошёл).</summary>
+public class DictionaryExpansionTests
+{
+    private static SynonymMatch M(string term) => new("алименты", "алименты", term, null, false, []);
+
+    [Fact]
+    public void Expansion_query_joins_distinct_terms() =>
+        Assert.Equal("Kindesunterhalt, Ehescheidung", LawSearch.ExpansionQuery([M("Kindesunterhalt"), M("Ehescheidung"), M("kindesunterhalt")]));
+
+    [Fact]
+    public void No_terms_no_expansion() => Assert.Null(LawSearch.ExpansionQuery([]));
+
+    [Fact]
+    public void Off_by_default() => Assert.False(new SearchOptions().DictionaryExpansion);
+}

@@ -105,6 +105,10 @@ var mainBlock = Enum.TryParse<MainLawsBlock>(Environment.GetEnvironmentVariable(
 var searchOptions = new SearchOptions
 {
     // GESETZPORTAL_WITHIN_LAW — окно порядка внутри закона (S16b), для замера; иначе — как на сайте
+    // GESETZPORTAL_DICT_EXPANSION=1 — термины словаря как дополнительный список поиска (S16c), для замера
+    DictionaryExpansion = Environment.GetEnvironmentVariable("GESETZPORTAL_DICT_EXPANSION") is { } de ? de == "1" : new SearchOptions().DictionaryExpansion,
+    DictionaryExpansionWeight = double.TryParse(Environment.GetEnvironmentVariable("GESETZPORTAL_DICT_WEIGHT"), System.Globalization.NumberStyles.Float,
+        System.Globalization.CultureInfo.InvariantCulture, out var dw) ? dw : new SearchOptions().DictionaryExpansionWeight,
     WithinLawWindow = int.TryParse(Environment.GetEnvironmentVariable("GESETZPORTAL_WITHIN_LAW"), out var wl) ? wl : new SearchOptions().WithinLawWindow,
     WithinLawMinGap = double.TryParse(Environment.GetEnvironmentVariable("GESETZPORTAL_WITHIN_LAW_GAP"), System.Globalization.NumberStyles.Float,
         System.Globalization.CultureInfo.InvariantCulture, out var wg) ? wg : new SearchOptions().WithinLawMinGap,
