@@ -24,6 +24,8 @@ builder.Services.AddInfrastructure(builder.Configuration.GetConnectionString("De
 builder.Services.AddLawReading(ServiceLifetime.Transient);
 builder.Services.AddLawSearch(builder.Configuration.GetSection(EmbeddingOptions.Section).Get<EmbeddingOptions>(),
     builder.Configuration.GetSection(SearchOptions.Section).Get<SearchOptions>(), ServiceLifetime.Transient);
+// Прогрев модели векторов при запуске (06.11.2026): первый поиск не ждёт загрузки bge-m3; в фоне, запуск не задерживает
+builder.Services.AddHostedService<GesetzPortal.Web.Search.EmbeddingWarmup>();
 // Переписывание вопроса перед поиском (S8): модель — секция "QueryRewrite", "Off" — выключено
 builder.Services.AddQueryRewrite(builder.Configuration.GetSection(QueryRewriteOptions.Section).Get<QueryRewriteOptions>());
 

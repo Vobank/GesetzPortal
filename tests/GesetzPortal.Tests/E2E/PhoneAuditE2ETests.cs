@@ -99,7 +99,14 @@ public class PhoneAuditE2ETests(SiteFixture site)
             foreach (var (name, path) in Pages(lang))
             {
                 runs++;
-                await page.GotoAsync(site.BaseUrl + path);
+                // Поиск ограничен 30 запросами в минуту с адреса (D30), а обход открывает страницы поиска чаще (с переадресацией —
+                // ~40 за прогон): при ответе 429 — подождать минуту и повторить, это защита сайта, не ошибка страницы
+                for (var attempt = 0; ; attempt++)
+                {
+                    var response = await page.GotoAsync(site.BaseUrl + path);
+                    if (response?.Status != 429 || attempt == 2) break;
+                    await Task.Delay(TimeSpan.FromSeconds(61));
+                }
                 await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
                 var j = await page.EvaluateAsync<JsonElement>(CheckScript, false);
                 string[] Strings(string n) => [.. j.GetProperty(n).EnumerateArray().Select(e => e.GetString()!)];

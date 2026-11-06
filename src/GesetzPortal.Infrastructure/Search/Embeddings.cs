@@ -42,6 +42,16 @@ public sealed class EmbeddingOptions
     /// вектор считается 8,8 с вместо 0,04 с (замер 04.11.2026, D40). На сервере — число ядер, отданных Ollama.
     /// </summary>
     public int? NumThreads { get; set; }
+
+    /// <summary>
+    /// Сколько Ollama держит модель в памяти после запроса (<c>keep_alive</c>): "-1" — всегда, "10m" — 10 минут; null —
+    /// по умолчанию Ollama (5 минут, потом выгружает, и следующий поиск ждёт загрузки ~4,5 с). На сервере — "-1"
+    /// (задание владельца 06.11.2026); на компьютере разработки — по умолчанию, чтобы видеокарта освобождалась для gemma.
+    /// </summary>
+    public string? KeepAlive { get; set; }
+
+    /// <summary>Прогреть модель при запуске сайта (EmbeddingWarmup в проекте сайта): первый поиск не ждёт загрузки.</summary>
+    public bool WarmUpOnStart { get; set; } = true;
 }
 
 /// <summary>Превращает тексты в векторы (эмбеддинги) для смыслового поиска.</summary>
@@ -73,8 +83,7 @@ public sealed class OllamaEmbeddingClient(HttpClient http, EmbeddingOptions opti
     {
         if (texts.Count == 0) return [];
 
-        using var response = await http.PostAsJsonAsync("api/embed", new EmbedRequest(options.Model, texts, Truncate: true,
-            options.NumThreads is { } threads ? new EmbedRequestOptions(threads) : null), ct);
+        using var response = await http.PostAsJsonAsync("api/embed", Request(options, texts), ct);
         if (!response.IsSuccessStatusCode)
         {
             var body = await response.Content.ReadAsStringAsync(ct);
@@ -92,11 +101,22 @@ public sealed class OllamaEmbeddingClient(HttpClient http, EmbeddingOptions opti
         return result.Embeddings;
     }
 
+    /// <summary>Тело запроса /api/embed (открыто для теста: keep_alive и num_thread попадают в запрос).</summary>
+    public static object Request(EmbeddingOptions options, IReadOnlyList<string> texts) =>
+        new EmbedRequest(options.Model, texts, Truncate: true,
+            options.NumThreads is { } threads ? new EmbedRequestOptions(threads) : null,
+            KeepAlive(options.KeepAlive));
+
+    /// <summary>"-1" и другие числа Ollama принимает числом (секунды), "10m" — строкой длительности.</summary>
+    private static object? KeepAlive(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? null : int.TryParse(value, out var seconds) ? seconds : value;
+
     private sealed record EmbedRequest(
         [property: JsonPropertyName("model")] string Model,
         [property: JsonPropertyName("input")] IReadOnlyList<string> Input,
         [property: JsonPropertyName("truncate")] bool Truncate,
-        [property: JsonPropertyName("options"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] EmbedRequestOptions? Options = null);
+        [property: JsonPropertyName("options"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] EmbedRequestOptions? Options = null,
+        [property: JsonPropertyName("keep_alive"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] object? KeepAlive = null);
 
     private sealed record EmbedRequestOptions([property: JsonPropertyName("num_thread")] int NumThread);
 

@@ -31,6 +31,10 @@ services:
     image: ollama/ollama:0.40.13
     restart: unless-stopped
     logging: *logging
+    environment:
+      # Модель не выгружать из памяти (по умолчанию Ollama выгружает через 5 минут простоя; 06.11.2026, D49) —
+      # то же для импортёра; сайт ещё и передаёт keep_alive=-1 в каждом запросе (Embeddings:KeepAlive)
+      OLLAMA_KEEP_ALIVE: "-1"
     volumes:
       - ollama:/root/.ollama
 

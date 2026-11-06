@@ -68,6 +68,15 @@ public sealed class ImportWorker(
 
     private async Task RunOnceAsync(ImportOptions o, CancellationToken ct)
     {
+        if (o.ReplaceTranslations is { Length: > 0 } replace)
+        {
+            using var scope = scopes.CreateScope();
+            var backup = scope.ServiceProvider.GetRequiredService<GesetzPortal.Infrastructure.Translation.TitleTranslationBackup>();
+            var file = GesetzPortal.Infrastructure.RepositoryPaths.Resolve(replace);
+            var (before, after) = await backup.ReplaceAllAsync(file, ct);
+            logger.LogInformation("Переводы заголовков заменены из {File} одной транзакцией: было {Before}, стало {After}", file, before, after);
+            return;
+        }
         if (o.ExportTranslations is { Length: > 0 } || o.RestoreTranslations is { Length: > 0 })
         {
             using var scope = scopes.CreateScope();

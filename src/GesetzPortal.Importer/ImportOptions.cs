@@ -60,6 +60,13 @@ public sealed class ImportOptions
     public string? RestoreTranslations { get; set; }
 
     /// <summary>
+    /// Заменить ВСЕ переводы заголовков в базе переводами из файла резервной копии — одной транзакцией: при любой ошибке в
+    /// базе остаются прежние (обновление сервера, 06.11.2026). Перед этим — резервная копия базы.
+    /// dotnet run --project src\GesetzPortal.Importer -- --Import:ReplaceTranslations=data/title-translations.jsonl.gz --Import:ExitAfterRun=true
+    /// </summary>
+    public string? ReplaceTranslations { get; set; }
+
+    /// <summary>
     /// Акты ЕС с EUR-Lex (номера CELEX через запятую), проба импорта D45 — только чтение, источник указывается на сайте:
     /// dotnet run --project src\GesetzPortal.Importer -- --Import:EurLex=32024R1347,32024R1348,32024R1351 --Import:ExitAfterRun=true
     /// Адрес закона в базе — «eurlex-32024r1348» (SourceSlug); после импорта — распознавание ссылок из немецких законов.

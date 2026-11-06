@@ -15,7 +15,8 @@ public sealed record TitleTranslationRow(
 /// <summary>
 /// Резервная копия переводов заголовков в репозитории (решение D41, 05.11.2026): переводы сделаны платным API и есть только
 /// в базе. Выгрузка — сжатый JSON Lines, по одной записи на строку, отсортировано (повторная выгрузка без изменений даёт тот
-/// же файл). Загрузка только добавляет недостающие записи (ключ — язык, закон, хеш текста), ничего не меняет и не удаляет.
+/// же файл). Загрузка только добавляет недостающие записи (ключ — язык, закон, хеш текста), ничего не меняет и не удаляет;
+/// полная замена (для обновления сервера) — <see cref="ReplaceAllAsync"/>, одной транзакцией.
 /// </summary>
 public sealed class TitleTranslationBackup(GesetzPortalDbContext db)
 {
@@ -52,6 +53,49 @@ public sealed class TitleTranslationBackup(GesetzPortalDbContext db)
             db.ChangeTracker.Clear();
         }
         return missing.Count;
+    }
+
+    /// <summary>
+    /// Заменить ВСЕ переводы в базе переводами из файла (обновление сервера, задание владельца 06.11.2026): «всё или ничего».
+    /// Сначала файл читается и проверяется целиком (до базы), потом в ОДНОЙ транзакции: удалить старые строки, записать
+    /// новые, сверить число строк, подтвердить. Любая ошибка (файл испорчен, база отказала посреди записи, число не
+    /// сошлось) — транзакция откатывается, в базе остаются прежние переводы. Раньше на репетиции было «очистить → загрузить»
+    /// двумя командами: если загрузка падала, на сервере оставалась пустая таблица (D48).
+    /// </summary>
+    /// <returns>Сколько строк было и сколько стало.</returns>
+    public async Task<(int Before, int After)> ReplaceAllAsync(string path, CancellationToken ct)
+    {
+        var rows = Parse(await ReadLinesAsync(path, ct));
+        Validate(rows);
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
+        var before = await db.TitleTranslations.CountAsync(ct);
+        await db.TitleTranslations.ExecuteDeleteAsync(ct);
+        foreach (var chunk in rows.Chunk(2000))
+        {
+            db.TitleTranslations.AddRange(chunk.Select(r => new TitleTranslation
+            {
+                LanguageCode = r.LanguageCode, LawSlug = r.LawSlug, SourceHash = r.SourceHash, SourceText = r.SourceText,
+                Text = r.Text, Model = r.Model, CreatedAt = r.CreatedAt, IsReviewed = r.IsReviewed,
+            }));
+            await db.SaveChangesAsync(ct);
+            db.ChangeTracker.Clear();
+        }
+        var after = await db.TitleTranslations.CountAsync(ct);
+        if (after != rows.Count)
+            throw new InvalidOperationException($"После записи в базе {after} переводов, в файле {rows.Count} — замена отменена.");
+        await tx.CommitAsync(ct);
+        return (before, after);
+    }
+
+    /// <summary>Проверка файла до базы: не пустой, у каждой строки есть язык, хеш и перевод, ключи не повторяются.</summary>
+    public static void Validate(IReadOnlyList<TitleTranslationRow> rows)
+    {
+        if (rows.Count == 0) throw new InvalidOperationException("Файл переводов пуст — замена отменена.");
+        var bad = rows.FirstOrDefault(r => string.IsNullOrWhiteSpace(r.LanguageCode) || string.IsNullOrWhiteSpace(r.SourceHash)
+                                           || string.IsNullOrWhiteSpace(r.Text) || r.LawSlug is null);
+        if (bad is not null) throw new InvalidOperationException($"В файле переводов неполная строка ({bad.LanguageCode} {bad.LawSlug} {bad.SourceHash}) — замена отменена.");
+        var keys = rows.Select(r => (r.LanguageCode, r.LawSlug, r.SourceHash)).ToList();
+        if (keys.Distinct().Count() != keys.Count) throw new InvalidOperationException("В файле переводов повторяются ключи — замена отменена.");
     }
 
     /// <summary>Строки файла в постоянном порядке: язык, закон, хеш.</summary>

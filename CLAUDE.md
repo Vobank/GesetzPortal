@@ -103,7 +103,7 @@ powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1                       
 dotnet run --project src\GesetzPortal.Importer                                  # импорт ядра (22 закона)
 dotnet run --project src\GesetzPortal.Importer -- --Import:ForceReparse=true    # переразобрать всё
 dotnet run --project src\GesetzPortal.Importer -- --Import:GlossaryOnly=true --Import:ExitAfterRun=true   # только словарь синонимов, глоссарий и отрасли (law-areas.json) в базу
-dotnet run --project src\GesetzPortal.Importer -- --Import:ExportTranslations=data\title-translations.jsonl.gz --Import:ExitAfterRun=true   # резервная копия платных переводов (D41; RestoreTranslations — вернуть недостающие)
+dotnet run --project src\GesetzPortal.Importer -- --Import:ExportTranslations=data\title-translations.jsonl.gz --Import:ExitAfterRun=true   # резервная копия платных переводов (D41; RestoreTranslations — вернуть недостающие; ReplaceTranslations — заменить все одной транзакцией, D49)
 dotnet run --project src\GesetzPortal.Importer -- --Import:EurLex=32024L1346,32024R1347,32024R1348,32024R1349,32024R1350,32024R1351,32024R1356,32024R1358 --Import:EurLexReport=report.md --Embeddings:AllLaws=true --Import:ExitAfterRun=true   # акты ЕС в актуальной редакции (D45a, D45b); затем dotnet run --project tools\GesetzPortal.Eval -- eurlex-check data\eu-acts.json report.md --update
 dotnet run --project src\GesetzPortal.Web                                       # сайт: http://localhost:5161
 git config core.hooksPath .githooks                                             # один раз в новом клоне: проверка документов перед коммитом (D38)
