@@ -21,6 +21,8 @@
 //       подсказка при отказе (Q19): какие нормы вне ядра были бы предложены (как если бы консультация отказала)
 //   dotnet run --project tools/GesetzPortal.Eval -- classify-areas <law-areas.json> [catalog | <сколько законов спросить модель>]
 //       отрасли законов (Q18): правила, затем gemma4:12b; catalog — только сверка модели с ручной разметкой LawCatalog
+//   dotnet run --project tools/GesetzPortal.Eval -- miss-analysis <отчёт.md> <вопросы.json> …
+//       разбор промахов поиска: место нужной нормы в 5/10/20, верный закон, близость по смыслу и паспорт (06.11.2026)
 //   dotnet run --project tools/GesetzPortal.Eval -- eurlex-check data/eu-acts.json <отчёт.md> [--update]
 //       ежемесячно: новые исправления и сводные редакции актов ЕС (D45b); код 3 — есть новое для немецкого текста
 //   dotnet run --project tools/GesetzPortal.Eval -- editorial-review <topic|test|glossary|letter> <язык> <ГГГГ-ММ-ДД> <id,id,…|all> [примечание]
@@ -77,7 +79,7 @@ if (args.Length < 2)
 }
 
 var dir = Path.GetFullPath(args[1]);
-if (args[0] != "classify-areas") Directory.CreateDirectory(dir); // у classify-areas args[1] — файл
+if (args[0] is not ("classify-areas" or "miss-analysis")) Directory.CreateDirectory(dir); // у classify-areas и miss-analysis args[1] — файл
 
 var connection = Environment.GetEnvironmentVariable("GESETZPORTAL_DB")
     ?? "Host=localhost;Port=5432;Database=gesetzportal;Username=gesetzportal;Password=dev_password_change_me";
@@ -107,6 +109,11 @@ var searchOptions = new SearchOptions
 var search = new LawSearch(db, new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions),
     embeddingOptions, searchOptions, new SynonymDictionary(), NullLogger<LawSearch>.Instance,
     CreateRewriter(Environment.GetEnvironmentVariable("GESETZPORTAL_REWRITE") ?? "ollama:gemma4:12b"));
+
+// Разбор промахов поиска (06.11.2026): как на сайте — 20 результатов, без переписывания (как на сервере, S14)
+if (args[0] == "miss-analysis")
+    return await MissAnalysis.RunAsync(db, new LawSearch(db, new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions),
+        embeddingOptions, searchOptions, new SynonymDictionary(), NullLogger<LawSearch>.Instance, null), dir, args.Skip(2));
 
 switch (args[0])
 {
