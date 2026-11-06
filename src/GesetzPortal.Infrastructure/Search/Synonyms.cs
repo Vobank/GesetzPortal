@@ -83,6 +83,9 @@ public sealed class SearchOptions
 
     /// <summary>Вес списка по терминам словаря относительно исходного вопроса (S16c).</summary>
     public double DictionaryExpansionWeight { get; set; } = 1.0;
+
+    /// <summary>Прогреть индексы поиска в базе при запуске сайта (D49a; на сервере — true, локально и в тестах — нет).</summary>
+    public bool PrewarmOnStart { get; set; }
 }
 
 /// <summary>Как выделять нормы главных законов в выдаче.</summary>
