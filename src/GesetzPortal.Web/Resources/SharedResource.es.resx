@@ -342,4 +342,12 @@
   <data name="FooterPrivacy" xml:space="preserve"><value>Privacidad</value><comment>не проверено</comment></data>
   <data name="LegalDraft" xml:space="preserve"><value>Borrador, sin revisar: el titular completará el texto y lo revisará un abogado. Los corchetes son marcadores de posición. El texto se muestra en alemán.</value><comment>не проверено</comment></data>
   <data name="SearchAiPicked" xml:space="preserve"><value>Normas posiblemente pertinentes. Seleccionadas con ayuda de IA: compruebe el texto de la norma.</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Title" xml:space="preserve"><value>Familia, separación, pensión alimenticia</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q1" xml:space="preserve"><value>¿Cuánta pensión alimenticia debe pagar el padre?</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q2" xml:space="preserve"><value>¿Cómo es el divorcio en Alemania?</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q3" xml:space="preserve"><value>¿Quién recibe el Elterngeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Title" xml:space="preserve"><value>Niños y adolescentes</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q1" xml:space="preserve"><value>¿Qué le pasa a mi hijo si lo atrapa la policía?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q2" xml:space="preserve"><value>¿Puede mi hijo trabajar con 15 años?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q3" xml:space="preserve"><value>¿Pagan los padres los daños que causa su hijo?</value><comment>не проверено</comment></data>
 </root>

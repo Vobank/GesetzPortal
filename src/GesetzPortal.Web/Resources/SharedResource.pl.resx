@@ -342,4 +342,12 @@
   <data name="FooterPrivacy" xml:space="preserve"><value>Ochrona danych</value><comment>не проверено</comment></data>
   <data name="LegalDraft" xml:space="preserve"><value>Wersja robocza, niesprawdzona: tekst uzupełni właściciel strony i sprawdzi prawnik. W nawiasach kwadratowych — miejsca na dane. Tekst jest po niemiecku.</value><comment>не проверено</comment></data>
   <data name="SearchAiPicked" xml:space="preserve"><value>Możliwie pasujące przepisy. Wybrane z pomocą AI – sprawdzaj tekst przepisu.</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Title" xml:space="preserve"><value>Rodzina, rozstanie, alimenty</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q1" xml:space="preserve"><value>Ile alimentów musi płacić ojciec?</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q2" xml:space="preserve"><value>Jak wygląda rozwód w Niemczech?</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q3" xml:space="preserve"><value>Kto dostaje Elterngeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Title" xml:space="preserve"><value>Dzieci i młodzież</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q1" xml:space="preserve"><value>Co grozi mojemu synowi, jeśli złapie go policja?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q2" xml:space="preserve"><value>Czy moje dziecko może pracować w wieku 15 lat?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q3" xml:space="preserve"><value>Czy rodzice płacą za szkody wyrządzone przez dziecko?</value><comment>не проверено</comment></data>
 </root>

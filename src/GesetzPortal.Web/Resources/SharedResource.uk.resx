@@ -342,4 +342,12 @@
   <data name="FooterPrivacy" xml:space="preserve"><value>Захист даних</value><comment>не проверено</comment></data>
   <data name="LegalDraft" xml:space="preserve"><value>Чернетка, не перевірено: текст доповнить власник сайту й перевірить юрист. У квадратних дужках — місця для даних. Текст подано німецькою.</value><comment>не проверено</comment></data>
   <data name="SearchAiPicked" xml:space="preserve"><value>Можливо, відповідні норми. Дібрано за допомогою ШІ — перевіряйте текст норми.</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Title" xml:space="preserve"><value>Сім’я, розлучення, аліменти</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q1" xml:space="preserve"><value>Скільки аліментів має платити батько?</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q2" xml:space="preserve"><value>Як розлучитися в Німеччині?</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q3" xml:space="preserve"><value>Хто отримує Elterngeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Title" xml:space="preserve"><value>Діти й підлітки</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q1" xml:space="preserve"><value>Що буде синові, якщо його спіймає поліція?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q2" xml:space="preserve"><value>Чи може дитина працювати в 15 років?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q3" xml:space="preserve"><value>Чи платять батьки за шкоду, заподіяну дитиною?</value><comment>не проверено</comment></data>
 </root>

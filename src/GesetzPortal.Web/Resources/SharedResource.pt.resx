@@ -342,4 +342,12 @@
   <data name="FooterPrivacy" xml:space="preserve"><value>Privacidade</value><comment>не проверено</comment></data>
   <data name="LegalDraft" xml:space="preserve"><value>Rascunho, não verificado: o responsável completará o texto e um advogado irá revê-lo. Os parênteses retos são espaços reservados. O texto é apresentado em alemão.</value><comment>не проверено</comment></data>
   <data name="SearchAiPicked" xml:space="preserve"><value>Normas possivelmente pertinentes. Selecionadas com a ajuda de IA – verifique o texto da norma.</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Title" xml:space="preserve"><value>Família, separação, pensão de alimentos</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q1" xml:space="preserve"><value>Quanto de pensão de alimentos o pai tem de pagar?</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q2" xml:space="preserve"><value>Como funciona o divórcio na Alemanha?</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q3" xml:space="preserve"><value>Quem recebe o Elterngeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Title" xml:space="preserve"><value>Crianças e adolescentes</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q1" xml:space="preserve"><value>O que acontece ao meu filho se a polícia o apanhar?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q2" xml:space="preserve"><value>O meu filho pode trabalhar aos 15 anos?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q3" xml:space="preserve"><value>Os pais pagam os danos causados pelo filho?</value><comment>не проверено</comment></data>
 </root>

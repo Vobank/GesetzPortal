@@ -340,4 +340,12 @@
   <data name="FooterPrivacy" xml:space="preserve"><value>Datenschutz</value></data>
   <data name="LegalDraft" xml:space="preserve"><value>Entwurf, nicht geprüft: Der Text wird vom Betreiber ergänzt und von einem Rechtsanwalt geprüft. Angaben in eckigen Klammern sind Platzhalter.</value></data>
   <data name="SearchAiPicked" xml:space="preserve"><value>Möglicherweise passende Vorschriften. Mit Hilfe von KI ausgewählt – prüfen Sie den Text der Vorschrift.</value></data>
+  <data name="Topic_Family_Title" xml:space="preserve"><value>Familie, Trennung, Unterhalt</value></data>
+  <data name="Topic_Family_Q1" xml:space="preserve"><value>Wie viel Kindesunterhalt muss der Vater zahlen?</value></data>
+  <data name="Topic_Family_Q2" xml:space="preserve"><value>Wie läuft eine Scheidung in Deutschland ab?</value></data>
+  <data name="Topic_Family_Q3" xml:space="preserve"><value>Wer bekommt Elterngeld?</value></data>
+  <data name="Topic_Youth_Title" xml:space="preserve"><value>Kinder und Jugendliche</value></data>
+  <data name="Topic_Youth_Q1" xml:space="preserve"><value>Was droht meinem Sohn, wenn ihn die Polizei erwischt?</value></data>
+  <data name="Topic_Youth_Q2" xml:space="preserve"><value>Darf mein Kind mit 15 arbeiten?</value></data>
+  <data name="Topic_Youth_Q3" xml:space="preserve"><value>Müssen Eltern für Schäden ihres Kindes zahlen?</value></data>
 </root>

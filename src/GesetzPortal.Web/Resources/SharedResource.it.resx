@@ -342,4 +342,12 @@
   <data name="FooterPrivacy" xml:space="preserve"><value>Privacy</value><comment>не проверено</comment></data>
   <data name="LegalDraft" xml:space="preserve"><value>Bozza, non verificata: il testo sarà completato dal gestore e verificato da un avvocato. Le parentesi quadre sono segnaposto. Il testo è in tedesco.</value><comment>не проверено</comment></data>
   <data name="SearchAiPicked" xml:space="preserve"><value>Norme possibilmente pertinenti. Selezionate con l’aiuto dell’IA – verifichi il testo della norma.</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Title" xml:space="preserve"><value>Famiglia, separazione, mantenimento</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q1" xml:space="preserve"><value>Quanto mantenimento deve pagare il padre per il figlio?</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q2" xml:space="preserve"><value>Come funziona il divorzio in Germania?</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q3" xml:space="preserve"><value>Chi riceve l’Elterngeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Title" xml:space="preserve"><value>Bambini e ragazzi</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q1" xml:space="preserve"><value>Cosa rischia mio figlio se lo ferma la polizia?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q2" xml:space="preserve"><value>Mio figlio può lavorare a 15 anni?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q3" xml:space="preserve"><value>I genitori pagano i danni causati dal figlio?</value><comment>не проверено</comment></data>
 </root>

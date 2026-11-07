@@ -2,8 +2,11 @@
 // от 03.11.2026; каждое утверждение сверено с текстом нормы в базе на дату checkedOn ("norms": "закон норма абзац").
 // Нормы в "help" не показываются людям — они для проверки после импорта и для юриста. Немецкие тексты — нужна проверка
 // носителем. Перед публикацией — проверка юристом (Q8); на запущенном сайте темы выключены (Topics:Enabled).
+// 07.11.2026 (выходные, шаг c): темы «Семья» и «Дети и подростки» — по настоящим вопросам владельца (o4-2, o4-3, o4-10);
+// тексты сверены с нормами в базе; черновик, не проверено владельцем. Дата сверки 2026-11-07: нормы прежних 8 тем не
+// менялись с 03.11 (тест All_topic_norms_exist_and_are_unchanged).
 {
-  "checkedOn": "2026-11-03",
+  "checkedOn": "2026-11-07",
   "topics": [
     {
       "slug": "wohnen", "key": "Housing", "area": "Civil",
@@ -277,6 +280,236 @@
       "help": [
         { "name": "Lohnsteuerhilfeverein", "ru": "объединение помощи по подоходному налогу: помогает членам с доходом от работы по найму, в том числе с Kindergeld", "de": "hilft Mitgliedern mit Arbeitnehmereinkünften, auch beim Kindergeld", "norms": ["stberg 4 1", "stberg 4 4"] },
         { "name": "Steuerberater", "ru": "налоговый консультант — платно, для любых доходов", "de": "Steuerberater – kostenpflichtig, für alle Einkunftsarten" }
+      ]
+    },
+    {
+      "slug": "familie",
+      "key": "Family",
+      "area": "Civil",
+      "title": {
+        "ru": "Семья, развод, алименты",
+        "de": "Familie, Trennung, Unterhalt"
+      },
+      "lead": {
+        "ru": "Алименты на детей, развод, забота о ребёнке после расставания и Elterngeld.",
+        "de": "Kindesunterhalt, Scheidung, Sorge und Umgang nach der Trennung, Elterngeld."
+      },
+      "deadlines": [
+        {
+          "ru": "Elterngeld задним числом платят только за три месяца жизни ребёнка до месяца, когда пришло заявление, — подавайте его вовремя.",
+          "de": "Elterngeld wird rückwirkend nur für die letzten drei Lebensmonate vor dem Monat gezahlt, in dem der Antrag eingeht – rechtzeitig beantragen.",
+          "norms": [
+            "beeg 7 1"
+          ]
+        },
+        {
+          "ru": "Алименты за прошлое можно требовать только с месяца, когда второго родителя попросили сообщить доходы ради алиментов или потребовали уплаты, — не откладывайте.",
+          "de": "Unterhalt für die Vergangenheit gibt es erst ab dem Monat, in dem der andere Elternteil zur Auskunft über sein Einkommen aufgefordert oder in Verzug gesetzt wurde – nicht abwarten.",
+          "norms": [
+            "bgb 1613 1"
+          ]
+        }
+      ],
+      "points": [
+        {
+          "ru": "Родители обязаны содержать ребёнка. Родитель, у которого ребёнок живёт и который о нём заботится, обычно выполняет эту обязанность самой заботой; от второго ребёнок может требовать деньги.",
+          "de": "Eltern schulden ihrem Kind Unterhalt. Wer das minderjährige Kind betreut, erfüllt diese Pflicht in der Regel durch Pflege und Erziehung; vom anderen Elternteil kann das Kind Geld verlangen.",
+          "norms": [
+            "bgb 1601",
+            "bgb 1606 3",
+            "bgb 1612a 1"
+          ]
+        },
+        {
+          "ru": "Алименты считают в процентах от «минимального содержания» ребёнка; оно растёт с возрастом: до 6 лет, с 6 до 12 лет, с 12 лет.",
+          "de": "Unterhalt wird als Prozentsatz des Mindestunterhalts verlangt; er steigt in drei Altersstufen: bis 6, von 6 bis 12 und ab 12 Jahren.",
+          "norms": [
+            "bgb 1612a 1"
+          ]
+        },
+        {
+          "ru": "Kindergeld уменьшает сумму, которая нужна ребёнку: если один родитель заботится о ребёнке, на алименты засчитывают половину Kindergeld.",
+          "de": "Das Kindergeld mindert den Barbedarf des Kindes: Betreut ein Elternteil das Kind, wird es zur Hälfte angerechnet.",
+          "norms": [
+            "bgb 1612b 1"
+          ]
+        },
+        {
+          "ru": "Развод возможен, если брак распался. Это считается доказанным, если супруги живут раздельно год и оба согласны на развод, или три года — тогда согласие не нужно. Жить раздельно можно и в одной квартире.",
+          "de": "Geschieden wird eine gescheiterte Ehe. Das gilt als feststehend nach einem Jahr Trennung, wenn beide die Scheidung wollen, oder nach drei Jahren Trennung. Getrennt leben kann man auch in derselben Wohnung.",
+          "norms": [
+            "bgb 1565 1",
+            "bgb 1566 1",
+            "bgb 1566 2",
+            "bgb 1567 1"
+          ]
+        },
+        {
+          "ru": "В деле о разводе в семейном суде нужен адвокат.",
+          "de": "Im Scheidungsverfahren vor dem Familiengericht ist ein Rechtsanwalt vorgeschrieben.",
+          "norms": [
+            "famfg 114 1"
+          ]
+        },
+        {
+          "ru": "После расставания общая забота о ребёнке остаётся у обоих родителей; передать её одному может только семейный суд по заявлению. Ребёнок имеет право общаться с каждым из родителей.",
+          "de": "Nach der Trennung bleibt die gemeinsame Sorge bestehen; die Alleinsorge überträgt nur das Familiengericht auf Antrag. Das Kind hat ein Recht auf Umgang mit jedem Elternteil.",
+          "norms": [
+            "bgb 1671 1",
+            "bgb 1684 1"
+          ]
+        },
+        {
+          "ru": "Elterngeld получает тот, кто живёт в Германии с ребёнком, сам о нём заботится и работает неполный день или не работает. Вместе родителям положено 12 месяцев Basiselterngeld и ещё 2, если доход второго родителя тоже снизился. Иностранцам нужен определённый вид на жительство.",
+          "de": "Elterngeld erhält, wer in Deutschland mit dem Kind lebt, es selbst betreut und nicht oder nicht voll arbeitet. Zusammen gibt es zwölf Monate Basiselterngeld und zwei Partnermonate mehr, wenn auch das Einkommen des anderen Elternteils sinkt. Ausländer brauchen bestimmte Aufenthaltstitel.",
+          "norms": [
+            "beeg 1 1",
+            "beeg 4 3",
+            "beeg 1 7"
+          ]
+        }
+      ],
+      "help": [
+        {
+          "name": "Jugendamt",
+          "ru": "ведомство по делам молодёжи: консультирует одиноких родителей и по письменному заявлению помогает требовать алименты для ребёнка (Beistandschaft)",
+          "de": "berät Alleinerziehende und unterstützt auf schriftlichen Antrag als Beistand bei Unterhaltsansprüchen des Kindes",
+          "norms": [
+            "sgb-viii 18 1",
+            "bgb 1712 1"
+          ]
+        },
+        {
+          "name": "Erziehungs- und Familienberatungsstelle",
+          "ru": "семейная консультация: помогает при конфликтах, расставании и разводе устроить жизнь ребёнка",
+          "de": "Beratung bei Konflikten, Trennung und Scheidung – im Interesse des Kindes",
+          "norms": [
+            "sgb-viii 17 1"
+          ]
+        },
+        {
+          "name": "Rechtsanwalt für Familienrecht",
+          "ru": "адвокат по семейному праву — в деле о разводе обязателен",
+          "de": "im Scheidungsverfahren vorgeschrieben",
+          "norms": [
+            "famfg 114 1"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kinder-jugendliche",
+      "key": "Youth",
+      "area": "Criminal",
+      "title": {
+        "ru": "Дети и подростки: ответственность и работа",
+        "de": "Kinder und Jugendliche: Verantwortung und Arbeit"
+      },
+      "lead": {
+        "ru": "С какого возраста отвечают за проступки, что грозит подростку, кто платит за ущерб и когда ребёнку можно работать.",
+        "de": "Ab wann Kinder für Straftaten verantwortlich sind, was Jugendlichen droht, wer für Schäden haftet und wann Kinder arbeiten dürfen."
+      },
+      "deadlines": [
+        {
+          "ru": "Нарушение неприкосновенности жилища (Hausfriedensbruch) преследуют только по заявлению хозяина; подать его он должен в течение трёх месяцев с того дня, как узнал о деянии и о том, кто это сделал.",
+          "de": "Hausfriedensbruch wird nur auf Antrag verfolgt; der Berechtigte muss ihn innerhalb von drei Monaten stellen, nachdem er von der Tat und vom Täter erfahren hat.",
+          "norms": [
+            "stgb 123 2",
+            "stgb 77b 1",
+            "stgb 77b 2"
+          ]
+        },
+        {
+          "ru": "Обжаловать приговор (Berufung) — в течение недели после его оглашения; если подросток подал Berufung, жалоба в следующую инстанцию (Revision) уже невозможна.",
+          "de": "Berufung gegen ein Urteil – binnen einer Woche nach der Verkündung; wer als Jugendlicher Berufung eingelegt hat, kann danach keine Revision mehr einlegen.",
+          "norms": [
+            "stpo 314 1",
+            "jgg 2 2",
+            "jgg 55 2"
+          ]
+        }
+      ],
+      "points": [
+        {
+          "ru": "Ребёнок, которому во время деяния не было 14 лет, уголовной ответственности не несёт.",
+          "de": "Wer bei der Tat noch nicht 14 Jahre alt ist, ist schuldunfähig.",
+          "norms": [
+            "stgb 19"
+          ]
+        },
+        {
+          "ru": "Для подростков 14–17 лет действует закон о молодёжных судах (JGG): они отвечают, только если по своему развитию могли понять, что поступают неправильно.",
+          "de": "Für Jugendliche von 14 bis 17 Jahren gilt das Jugendgerichtsgesetz: Verantwortlich sind sie nur, wenn sie nach ihrer Entwicklung reif genug waren, das Unrecht einzusehen.",
+          "norms": [
+            "jgg 1 1",
+            "jgg 1 2",
+            "jgg 3"
+          ]
+        },
+        {
+          "ru": "Подростку назначают прежде всего воспитательные меры; более строгие меры или молодёжный срок — только если их не хватает. При малой вине прокурор может отказаться от преследования.",
+          "de": "Vorrang haben Erziehungsmaßregeln; Zuchtmittel oder Jugendstrafe nur, wenn sie nicht ausreichen. Bei geringer Schuld kann der Staatsanwalt von der Verfolgung absehen.",
+          "norms": [
+            "jgg 5 1",
+            "jgg 5 2",
+            "jgg 45 1"
+          ]
+        },
+        {
+          "ru": "Против подростка нельзя вынести приказ о наказании без суда (Strafbefehl). Родители вправе участвовать в деле: высказываться, задавать вопросы и заявлять ходатайства.",
+          "de": "Gegen Jugendliche darf kein Strafbefehl ergehen. Eltern haben das Recht, gehört zu werden und Fragen und Anträge zu stellen.",
+          "norms": [
+            "jgg 79 1",
+            "jgg 67 1"
+          ]
+        },
+        {
+          "ru": "За ущерб, причинённый до 7 лет, ребёнок не отвечает; с 7 до 18 лет — отвечает, если понимал, что отвечает за свои действия. Родители возмещают ущерб, если не выполнили обязанность присмотра.",
+          "de": "Kinder unter sieben Jahren haften nicht für Schäden; von sieben bis 17 nur, wenn sie die nötige Einsicht hatten. Eltern haften, wenn sie ihre Aufsichtspflicht verletzt haben.",
+          "norms": [
+            "bgb 828 1",
+            "bgb 828 3",
+            "bgb 832 1"
+          ]
+        },
+        {
+          "ru": "Детей до 15 лет (и подростков, которые ещё обязаны ходить в школу полный день) нанимать на работу нельзя. Исключения: с 13 лет — лёгкая работа с согласия родителей, не больше 2 часов в день, не с 18 до 8 часов и не до или во время уроков; школьникам с 15 лет — до четырёх недель в год в каникулы.",
+          "de": "Kinder unter 15 (und vollzeitschulpflichtige Jugendliche) dürfen nicht beschäftigt werden. Ausnahmen: ab 13 leichte Arbeit mit Einwilligung der Eltern, höchstens zwei Stunden täglich, nicht zwischen 18 und 8 Uhr, nicht vor oder während des Unterrichts; Schüler ab 15 in den Ferien bis zu vier Wochen im Jahr.",
+          "norms": [
+            "jarbschg 2 1",
+            "jarbschg 2 3",
+            "jarbschg 5 1",
+            "jarbschg 5 3",
+            "jarbschg 5 4"
+          ]
+        },
+        {
+          "ru": "Подростки 15–17 лет работают не больше 8 часов в день и 40 часов в неделю. Минимальная оплата (Mindestlohn) не распространяется на несовершеннолетних без профессионального образования.",
+          "de": "Jugendliche dürfen höchstens acht Stunden täglich und 40 Stunden wöchentlich arbeiten. Der Mindestlohn gilt nicht für Minderjährige ohne abgeschlossene Berufsausbildung.",
+          "norms": [
+            "jarbschg 8 1",
+            "milog 22 2"
+          ]
+        }
+      ],
+      "help": [
+        {
+          "name": "Jugendhilfe im Strafverfahren (Jugendamt)",
+          "ru": "помощь молодёжного ведомства в деле подростка: рассказывает суду о его жизни и предлагает меры",
+          "de": "bringt Lebensumstände und erzieherische Gesichtspunkte in das Verfahren vor dem Jugendgericht ein",
+          "norms": [
+            "jgg 38 1",
+            "jgg 38 2"
+          ]
+        },
+        {
+          "name": "Rechtsanwalt / Strafverteidiger",
+          "ru": "адвокат-защитник; в серьёзных случаях, например если грозит молодёжный срок, защитник обязателен",
+          "de": "Strafverteidiger; notwendig z. B., wenn Jugendstrafe zu erwarten ist",
+          "norms": [
+            "jgg 68"
+          ]
+        }
       ]
     }
   ]

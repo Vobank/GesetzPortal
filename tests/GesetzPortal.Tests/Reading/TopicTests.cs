@@ -13,7 +13,7 @@ public class TopicTests(ITestOutputHelper output)
     private static readonly TopicCatalog Catalog = new();
 
     [Fact]
-    public void Eight_topics_match_the_home_tiles() =>
+    public void Topics_match_the_home_tiles() =>
         Assert.Equal(HomePage.Topics.Order(), Catalog.Topics.Select(t => t.Key).Order());
 
     [Fact]

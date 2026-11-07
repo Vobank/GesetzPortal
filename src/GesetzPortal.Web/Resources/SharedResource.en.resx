@@ -340,4 +340,12 @@
   <data name="FooterPrivacy" xml:space="preserve"><value>Privacy</value><comment>не проверено</comment></data>
   <data name="LegalDraft" xml:space="preserve"><value>Draft, not reviewed: the operator will complete this text and a lawyer will review it. Square brackets are placeholders. The text is shown in German.</value><comment>не проверено</comment></data>
   <data name="SearchAiPicked" xml:space="preserve"><value>Possibly relevant provisions. Selected with the help of AI – check the text of the provision.</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Title" xml:space="preserve"><value>Family, separation, maintenance</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q1" xml:space="preserve"><value>How much child maintenance does the father have to pay?</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q2" xml:space="preserve"><value>How does divorce work in Germany?</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q3" xml:space="preserve"><value>Who receives Elterngeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Title" xml:space="preserve"><value>Children and teenagers</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q1" xml:space="preserve"><value>What happens to my son if the police catch him?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q2" xml:space="preserve"><value>May my child work at 15?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q3" xml:space="preserve"><value>Do parents pay for damage caused by their child?</value><comment>не проверено</comment></data>
 </root>

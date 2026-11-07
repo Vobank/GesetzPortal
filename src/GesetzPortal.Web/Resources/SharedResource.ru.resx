@@ -340,4 +340,12 @@
   <data name="FooterPrivacy" xml:space="preserve"><value>Защита данных</value></data>
   <data name="LegalDraft" xml:space="preserve"><value>Черновик, не проверено: текст дополнит владелец сайта и проверит юрист. В квадратных скобках — места для данных.</value></data>
   <data name="SearchAiPicked" xml:space="preserve"><value>Возможно, подходящие нормы. Подобрано с помощью ИИ — проверяйте текст нормы.</value></data>
+  <data name="Topic_Family_Title" xml:space="preserve"><value>Семья, развод, алименты</value></data>
+  <data name="Topic_Family_Q1" xml:space="preserve"><value>Сколько алиментов должен платить отец?</value></data>
+  <data name="Topic_Family_Q2" xml:space="preserve"><value>Как развестись в Германии?</value></data>
+  <data name="Topic_Family_Q3" xml:space="preserve"><value>Кто получает Elterngeld?</value></data>
+  <data name="Topic_Youth_Title" xml:space="preserve"><value>Дети и подростки</value></data>
+  <data name="Topic_Youth_Q1" xml:space="preserve"><value>Что будет сыну, если его поймает полиция?</value></data>
+  <data name="Topic_Youth_Q2" xml:space="preserve"><value>Может ли ребёнок работать в 15 лет?</value></data>
+  <data name="Topic_Youth_Q3" xml:space="preserve"><value>Платят ли родители за ущерб от ребёнка?</value></data>
 </root>

@@ -342,4 +342,12 @@
   <data name="FooterPrivacy" xml:space="preserve"><value>Protection des données</value><comment>не проверено</comment></data>
   <data name="LegalDraft" xml:space="preserve"><value>Brouillon, non vérifié : l’exploitant complétera le texte et un avocat le vérifiera. Les crochets sont des espaces réservés. Le texte est affiché en allemand.</value><comment>не проверено</comment></data>
   <data name="SearchAiPicked" xml:space="preserve"><value>Dispositions peut-être pertinentes. Sélectionnées à l’aide de l’IA – vérifiez le texte de la disposition.</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Title" xml:space="preserve"><value>Famille, séparation, pension alimentaire</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q1" xml:space="preserve"><value>Combien de pension alimentaire le père doit-il payer ?</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q2" xml:space="preserve"><value>Comment se passe un divorce en Allemagne ?</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q3" xml:space="preserve"><value>Qui reçoit l’Elterngeld ?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Title" xml:space="preserve"><value>Enfants et adolescents</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q1" xml:space="preserve"><value>Que risque mon fils si la police l’attrape ?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q2" xml:space="preserve"><value>Mon enfant peut-il travailler à 15 ans ?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q3" xml:space="preserve"><value>Les parents paient-ils les dommages causés par leur enfant ?</value><comment>не проверено</comment></data>
 </root>

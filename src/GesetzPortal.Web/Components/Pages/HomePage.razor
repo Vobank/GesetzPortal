@@ -106,7 +106,7 @@
     [Parameter] public string Lang { get; set; } = "";
 
     /// <summary>Восемь тем в порядке задания (D12).</summary>
-    public static readonly IReadOnlyList<string> Topics = ["Housing", "Work", "Jobcenter", "Residence", "Asylum", "Letter", "Fines", "Tax"];
+    public static readonly IReadOnlyList<string> Topics = ["Housing", "Work", "Jobcenter", "Residence", "Asylum", "Letter", "Fines", "Tax", "Family", "Youth"];
 
     /// <summary>Адреса страниц тем по ключу плитки (Topics/topics.json).</summary>
     private IReadOnlyDictionary<string, string> TopicSlugs => Catalog.Topics.ToDictionary(t => t.Key, t => t.Slug);

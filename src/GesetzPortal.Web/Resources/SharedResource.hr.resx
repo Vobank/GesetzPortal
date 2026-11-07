@@ -342,4 +342,12 @@
   <data name="FooterPrivacy" xml:space="preserve"><value>Zaštita podataka</value><comment>не проверено</comment></data>
   <data name="LegalDraft" xml:space="preserve"><value>Nacrt, nije provjereno: tekst će dopuniti vlasnik stranice, a provjerit će ga odvjetnik. Uglate zagrade su mjesta za podatke. Tekst je na njemačkom.</value><comment>не проверено</comment></data>
   <data name="SearchAiPicked" xml:space="preserve"><value>Moguće odgovarajuće odredbe. Odabrano uz pomoć UI – provjerite tekst odredbe.</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Title" xml:space="preserve"><value>Obitelj, rastava, uzdržavanje</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q1" xml:space="preserve"><value>Koliko uzdržavanja za dijete mora plaćati otac?</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q2" xml:space="preserve"><value>Kako se razvesti u Njemačkoj?</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q3" xml:space="preserve"><value>Tko dobiva Elterngeld?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Title" xml:space="preserve"><value>Djeca i mladi</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q1" xml:space="preserve"><value>Što prijeti mom sinu ako ga uhvati policija?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q2" xml:space="preserve"><value>Smije li moje dijete raditi s 15 godina?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q3" xml:space="preserve"><value>Plaćaju li roditelji štetu koju prouzroči dijete?</value><comment>не проверено</comment></data>
 </root>

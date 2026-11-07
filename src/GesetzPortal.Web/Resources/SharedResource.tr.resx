@@ -342,4 +342,12 @@
   <data name="FooterPrivacy" xml:space="preserve"><value>Gizlilik</value><comment>не проверено</comment></data>
   <data name="LegalDraft" xml:space="preserve"><value>Taslak, kontrol edilmedi: Metni site sahibi tamamlayacak ve bir avukat kontrol edecek. Köşeli parantezler yer tutucudur. Metin Almanca gösterilir.</value><comment>не проверено</comment></data>
   <data name="SearchAiPicked" xml:space="preserve"><value>Muhtemelen ilgili hükümler. Yapay zekâ yardımıyla seçildi – hükmün metnini kontrol edin.</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Title" xml:space="preserve"><value>Aile, ayrılık, nafaka</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q1" xml:space="preserve"><value>Baba ne kadar çocuk nafakası ödemeli?</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q2" xml:space="preserve"><value>Almanya’da boşanma nasıl olur?</value><comment>не проверено</comment></data>
+  <data name="Topic_Family_Q3" xml:space="preserve"><value>Elterngeld kimlere verilir?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Title" xml:space="preserve"><value>Çocuklar ve gençler</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q1" xml:space="preserve"><value>Oğlumu polis yakalarsa ne olur?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q2" xml:space="preserve"><value>Çocuğum 15 yaşında çalışabilir mi?</value><comment>не проверено</comment></data>
+  <data name="Topic_Youth_Q3" xml:space="preserve"><value>Ebeveynler çocuklarının verdiği zararı öder mi?</value><comment>не проверено</comment></data>
 </root>
