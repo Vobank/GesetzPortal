@@ -183,9 +183,13 @@ public sealed partial class LawSearch(
         var rewritten = rewrite?.Query;
         if (rewritten is not null && string.Equals(rewritten, query, StringComparison.OrdinalIgnoreCase)) rewritten = null;
         var rewrittenRanking = rewritten is null ? null : await RankAsync(rewritten, sources, scope, ct);
-        var ranking = rewrittenRanking is null ? main : Merge(main, rewrittenRanking);
+        var ranking = rewrittenRanking is null ? main : Merge(main, rewrittenRanking, searchOptions.RewriteWeight);
         if (normalized is not null && searchOptions.ScriptNormalization == ScriptNormalization.Merge)
             ranking = Merge(ranking, await RankAsync(normalized, sources, scope, ct));
+        // Без модели (замер «потолка», вариант «в»): без приветствий, по частям — каждая часть ещё одним списком
+        if (searchOptions.SplitQuestion && QuestionSplitter.Split(normalized ?? query) is { } parts)
+            foreach (var part in parts)
+                ranking = Merge(ranking, await RankAsync(part, sources, scope, ct));
         // Опечатки (S14c): исправленный по словарю вопрос — ещё один список, исходный не заменяется
         var forTypos = normalized ?? query;
         var corrected = searchOptions.UseTypoCorrection && HasCyrillic(forTypos) ? (await TypoCorrectorAsync(ct)).Correct(forTypos) : null;

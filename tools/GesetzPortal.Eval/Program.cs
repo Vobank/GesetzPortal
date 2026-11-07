@@ -112,6 +112,10 @@ var searchOptions = new SearchOptions
     // GESETZPORTAL_SCRIPT = Off | Merge | Replace — транслит и раскладка (S17), для замера
     ScriptNormalization = Enum.TryParse<ScriptNormalization>(Environment.GetEnvironmentVariable("GESETZPORTAL_SCRIPT"), true, out var sn)
         ? sn : new SearchOptions().ScriptNormalization,
+    // GESETZPORTAL_SPLIT=1 — без приветствий и по частям (замер «потолка», вариант «в»)
+    SplitQuestion = Environment.GetEnvironmentVariable("GESETZPORTAL_SPLIT") == "1",
+    RewriteWeight = double.TryParse(Environment.GetEnvironmentVariable("GESETZPORTAL_REWRITE_WEIGHT"), System.Globalization.NumberStyles.Float,
+        System.Globalization.CultureInfo.InvariantCulture, out var rw) ? rw : new SearchOptions().RewriteWeight,
     WithinLawWindow = int.TryParse(Environment.GetEnvironmentVariable("GESETZPORTAL_WITHIN_LAW"), out var wl) ? wl : new SearchOptions().WithinLawWindow,
     WithinLawMinGap = double.TryParse(Environment.GetEnvironmentVariable("GESETZPORTAL_WITHIN_LAW_GAP"), System.Globalization.NumberStyles.Float,
         System.Globalization.CultureInfo.InvariantCulture, out var wg) ? wg : new SearchOptions().WithinLawMinGap,
@@ -134,8 +138,15 @@ if (args is ["land-law-eval", _, var landPositives, ..])
 
 // Разбор промахов поиска (06.11.2026): как на сайте — 20 результатов, без переписывания (как на сервере, S14)
 if (args[0] == "miss-analysis")
-    return await MissAnalysis.RunAsync(db, new LawSearch(db, new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions),
-        embeddingOptions, searchOptions, new SynonymDictionary(), NullLogger<LawSearch>.Instance, null), dir, args.Skip(2));
+{
+    var missCode = await MissAnalysis.RunAsync(db, new LawSearch(db, new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions),
+        embeddingOptions, searchOptions, new SynonymDictionary(), NullLogger<LawSearch>.Instance,
+        // GESETZPORTAL_MISS_REWRITE — переписывание вопроса для замера «потолка» (ollama:gemma4:12b | anthropic:claude-haiku-5-5); по умолчанию — нет, как на сервере
+        CreateRewriter(Environment.GetEnvironmentVariable("GESETZPORTAL_MISS_REWRITE") ?? "none")), dir, args.Skip(2));
+    if (CostLimitedChatModel.Calls > 0)
+        Console.WriteLine($"Платный API: вызовов {CostLimitedChatModel.Calls}, токенов {CostLimitedChatModel.InputTokens} + {CostLimitedChatModel.OutputTokens}, ≈ ${CostLimitedChatModel.SpentUsd():F4}");
+    return missCode;
+}
 
 switch (args[0])
 {
@@ -653,6 +664,16 @@ async Task SynonymEvalAsync(IReadOnlyList<string> questionFiles)
 IQueryRewriter? CreateRewriter(string source)
 {
     if (source is "0" or "none" or "off" or "") return null;
+    // Claude через платный API — только с согласия владельца (замер «потолка» 07.11.2026, предел $1): счётчик стоимости
+    if (source.StartsWith("anthropic:", StringComparison.OrdinalIgnoreCase))
+    {
+        var rewriteOptions = new QueryRewriteOptions { Provider = "Anthropic", Model = source["anthropic:".Length..], TimeoutSeconds = 60 };
+        return new QueryRewriter(rewriteOptions, NullLogger<QueryRewriter>.Instance, _ => new CostLimitedChatModel(
+            GesetzPortal.Ai.DependencyInjection.CreateModel(new ConsultationOptions
+            {
+                Provider = "Anthropic", Model = rewriteOptions.Model, MaxAnswerTokens = 140, Think = "false", Effort = "low",
+            })));
+    }
     if (source.StartsWith("ollama-short:", StringComparison.OrdinalIgnoreCase))
         return new QueryRewriter(new QueryRewriteOptions { Provider = "Ollama", Model = source["ollama-short:".Length..], Prompt = "Short" },
             NullLogger<QueryRewriter>.Instance);

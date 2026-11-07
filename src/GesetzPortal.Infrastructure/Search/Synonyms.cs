@@ -97,6 +97,16 @@ public sealed class SearchOptions
     /// </summary>
     public bool LandLawHints { get; set; } = true;
 
+    /// <summary>
+    /// Вес списка по переписанному моделью вопросу относительно исходного (замер «потолка» 07.11.2026): при 1 хороший
+    /// немецкий перевод тонет среди списков по исходному вопросу (паспорта, опечатки). Только для замера — на сервере
+    /// переписывание выключено.
+    /// </summary>
+    public double RewriteWeight { get; set; } = 1.0;
+
+    /// <summary>Убрать приветствия и искать по частям вопроса (замер «потолка», вариант «в», 07.11.2026) — только для замера.</summary>
+    public bool SplitQuestion { get; set; }
+
     /// <summary>Прогреть индексы поиска в базе при запуске сайта (D49a; на сервере — true, локально и в тестах — нет).</summary>
     public bool PrewarmOnStart { get; set; }
 }

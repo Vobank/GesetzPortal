@@ -73,6 +73,7 @@ static class MissAnalysis
             details.Append("Первые 10: " + string.Join("; ", found.Take(10).Select((h, i) => $"{i + 1}. {h.Citation}{(h.NormTitle is { } nt ? " " + Short(nt) : "")} [{Sources(h)}]")) + "\n\n");
             details.Append("По смыслу (косинусное расстояние, меньше — ближе; место среди всех норм): " + string.Join("; ", meaning) + "\n\n");
             details.Append($"Паспорт {expected[0]}: {passport ?? "нет"}\n\n");
+            if (r.Rewritten is { } rewritten) details.Append($"Переписано моделью: «{rewritten}»\n\n");
             if (r.Terms.Count > 0) details.Append("Слова словаря: " + string.Join(", ", r.Terms.Select(s => s.Matched + " → " + s.Term)) + "\n\n");
         }
 
