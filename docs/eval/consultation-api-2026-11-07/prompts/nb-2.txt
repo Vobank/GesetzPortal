@@ -1,0 +1,43 @@
+<norms>
+[1] § 1564 BGB – Scheidung durch richterliche Entscheidung (Bürgerliches Gesetzbuch)
+Eine Ehe kann nur durch richterliche Entscheidung auf Antrag eines oder beider Ehegatten geschieden werden. Die Ehe ist mit der Rechtskraft der Entscheidung aufgelöst. Die Voraussetzungen, unter denen die Scheidung begehrt werden kann, ergeben sich aus den folgenden Vorschriften.
+
+[2] § 1478 BGB – Auseinandersetzung nach Scheidung (Bürgerliches Gesetzbuch)
+(1) Ist die Ehe geschieden, bevor die Auseinandersetzung beendet ist, so ist auf Verlangen eines Ehegatten jedem von ihnen der Wert dessen zurückzuerstatten, was er in die Gütergemeinschaft eingebracht hat; reicht hierzu der Wert des Gesamtguts nicht aus, so ist der Fehlbetrag von den Ehegatten nach dem Verhältnis des Wertes des von ihnen Eingebrachten zu tragen.
+(2) Als eingebracht sind anzusehen
+1. die Gegenstände, die einem Ehegatten beim Eintritt der Gütergemeinschaft gehört haben,
+2. die Gegenstände, die ein Ehegatte von Todes wegen oder mit Rücksicht auf ein künftiges Erbrecht, durch Schenkung oder als Ausstattung erworben hat, es sei denn, dass der Erwerb den Umständen nach zu den Einkünften zu rechnen war,
+3. die Rechte, die mit dem Tode eines Ehegatten erlöschen oder deren Erwerb durch den Tod eines Ehegatten bedingt ist.
+(3) Der Wert des Eingebrachten bestimmt sich nach der Zeit der Einbringung.
+
+[3] § 1384 BGB – Berechnungszeitpunkt des Zugewinns und Höhe der Ausgleichsforderung bei Scheidung (Bürgerliches Gesetzbuch)
+Wird die Ehe geschieden, so tritt für die Berechnung des Zugewinns und für die Höhe der Ausgleichsforderung an die Stelle der Beendigung des Güterstandes der Zeitpunkt der Rechtshängigkeit des Scheidungsantrags.
+
+[4] § 1313 BGB – Aufhebung durch richterliche Entscheidung (Bürgerliches Gesetzbuch)
+Eine Ehe kann nur durch richterliche Entscheidung auf Antrag aufgehoben werden. Die Ehe ist mit der Rechtskraft der Entscheidung aufgelöst. Die Voraussetzungen, unter denen die Aufhebung begehrt werden kann, ergeben sich aus den folgenden Vorschriften.
+
+[5] § 1565 BGB – Scheitern der Ehe (Bürgerliches Gesetzbuch)
+(1) Eine Ehe kann geschieden werden, wenn sie gescheitert ist. Die Ehe ist gescheitert, wenn die Lebensgemeinschaft der Ehegatten nicht mehr besteht und nicht erwartet werden kann, dass die Ehegatten sie wiederherstellen.
+(2) Leben die Ehegatten noch nicht ein Jahr getrennt, so kann die Ehe nur geschieden werden, wenn die Fortsetzung der Ehe für den Antragsteller aus Gründen, die in der Person des anderen Ehegatten liegen, eine unzumutbare Härte darstellen würde.
+
+[6] § 1492 BGB – Aufhebung durch den überlebenden Ehegatten (Bürgerliches Gesetzbuch)
+(1) Der überlebende Ehegatte kann die fortgesetzte Gütergemeinschaft jederzeit aufheben. Die Aufhebung erfolgt durch Erklärung gegenüber dem für den Nachlass des verstorbenen Ehegatten zuständigen Gericht; die Erklärung ist in öffentlich beglaubigter Form abzugeben. Das Nachlassgericht soll die Erklärung den anteilsberechtigten Abkömmlingen und, wenn der überlebende Ehegatte gesetzlicher Vertreter eines der Abkömmlinge ist, dem Familiengericht, wenn eine Betreuung besteht, dem Betreuungsgericht mitteilen.
+(2) Die Aufhebung kann auch durch Vertrag zwischen dem überlebenden Ehegatten und den anteilsberechtigten Abkömmlingen erfolgen. Der Vertrag bedarf der notariellen Beurkundung.
+(3) Bei einer Aufhebung durch den Betreuer des überlebenden Ehegatten ist die Genehmigung des Betreuungsgerichts erforderlich.
+
+</norms>
+
+<terms>
+Words in the question that the law names differently (website glossary, not a legal provision; do not cite it):
+- "развод" → Ehescheidung
+</terms>
+
+<glossary>
+Translations of German legal terms into the language of the question (website glossary, not a legal provision; do not cite it):
+- Antrag → заявление (ходатайство)
+- Rechtskraft → вступление в законную силу
+</glossary>
+
+<question>
+Как оформить развод в Австрии?
+</question>

@@ -1,0 +1,28 @@
+STATUS: ANSWER
+UNDERSTOOD: Sorunuzu şöyle anladım: Almanya'da yaşıyorsunuz ve eşinizin aile birleşimi (Familiennachzug) yoluyla yanınıza gelmesi için hangi şartların arandığını öğrenmek istiyorsunuz.
+
+**Kısa cevap:** Eşiniz başvuru yapmalıdır. Başlıca şartlar şunlardır: iki eşin de 18 yaşını doldurmuş olması, eşinizin basit düzeyde Almanca konuşabilmesi ve sizin belirli bir oturum statüsüne sahip olmanız. Başvurunun nereye ve hangi belgelerle yapılacağı (vize işlemleri dahil) elimdeki hükümlerde düzenlenmemiştir.
+
+**Gerekçe:**
+
+- Oturum hakkı belgesi (Aufenthaltstitel) ancak başvuru üzerine verilir (§ 81 Abs. 1 AufenthG). Aile birleşimi için verilen süreli oturma izni (Aufenthaltserlaubnis), evliliğin ve ailenin korunması amacıyla verilir (§ 27 Abs. 1 AufenthG).
+- Evlilik yalnızca eşin Almanya'ya girişini ve burada kalmasını sağlamak amacıyla yapılmışsa ya da eşlerden biri evliliğe zorlanmışsa aile birleşimine izin verilmez (§ 27 Abs. 1a AufenthG).
+
+**Siz yabancıysanız**, eşinize süreli oturma izni şu şartlarla verilir (§ 30 Abs. 1 Satz 1 AufenthG):
+- İki eş de 18 yaşını doldurmuş olmalıdır.
+- Eşiniz Almancayı „zumindest auf einfache Art" konuşabilmelidir.
+- Sizin örneğin bir süresiz oturma izniniz (Niederlassungserlaubnis), Daueraufenthalt – EU izniniz, Mavi Kartınız (Blaue Karte EU) ya da iki yıldır elinizde olan bir süreli oturma izniniz bulunmalıdır.
+
+Bu şartlarla ilgili istisnalar şunlardır:
+- Dil şartı bazı durumlarda aranmaz. Örneğin eşiniz hastalık veya engellilik nedeniyle dil bilgisini kanıtlayamıyorsa, siz Mavi Kart sahibiyseniz ya da vatandaşlığınız nedeniyle vizesiz girebiliyorsanız (§ 30 Abs. 1 Satz 3 AufenthG).
+- Yaş şartından özel bir mağduriyeti önlemek için vazgeçilebilir (§ 30 Abs. 2 Satz 1 AufenthG).
+
+Başvuru ayrıca şu durumlarda reddedilebilir veya reddedilmelidir:
+- Diğer aile fertlerinin geçimi için SGB II veya SGB XII yardımlarına muhtaçsanız başvuru reddedilebilir (§ 27 Abs. 3 AufenthG).
+- Güvenlikle ilgili nedenler varsa başvuru reddedilmelidir (§ 27 Abs. 3a AufenthG).
+
+**Siz Alman vatandaşıysanız**, eşinize süreli oturma izni verilir; bunun için sizin olağan ikametinizin (gewöhnlicher Aufenthalt) Almanya'da olması gerekir (§ 28 Abs. 1 Satz 1 Nr. 1 AufenthG). Yaş ve dil şartları ile dil şartının istisnaları bu durumda da uygulanır (§ 28 Abs. 1 Satz 5 AufenthG).
+
+Hangi şartların sizin için geçerli olduğunu belirleyebilmek için Alman vatandaşı mı yoksa yabancı mı olduğunuzu ve yabancıysanız hangi oturum belgesine sahip olduğunuzu belirtmeniz gerekir.
+
+Normen: § 81 Abs. 1 AufenthG, § 27 Abs. 1, 1a, 3, 3a AufenthG, § 30 Abs. 1, 2 AufenthG, § 28 Abs. 1 AufenthG

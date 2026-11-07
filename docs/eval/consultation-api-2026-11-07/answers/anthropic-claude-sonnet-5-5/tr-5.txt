@@ -1,0 +1,25 @@
+STATUS: ANSWER
+UNDERSTOOD: Sorunuzu şöyle anladım: Eşiniz için Almanya'ya aile birleşimi (Familiennachzug) amacıyla süreli oturma izni (Aufenthaltserlaubnis) hangi koşullarda ve nasıl verilir. Eşinizin Alman mı yoksa yabancı uyruklu mu olduğunu belirtirseniz daha net yanıt verilebilir; aşağıda her iki durum özetlenmiştir.
+
+Kısa cevap: Süreli oturma izni (Aufenthaltserlaubnis) yalnızca başvuru üzerine verilir (§ 81 Abs. 1 AufenthG). Koşullar, eşinizin Alman mı yoksa yabancı mı olduğuna göre değişir (§ 28 AufenthG, § 30 AufenthG).
+
+**Genel esaslar**
+- Aile birleşimi izni, Alman Anayasası'nın 6. maddesi uyarınca evliliğin ve ailenin korunması için verilir (§ 27 Abs. 1 AufenthG).
+- Evlilik yalnızca giriş ve oturma sağlamak amacıyla yapılmışsa veya eşlerden biri evliliğe zorlanmışsa aile birleşimi kabul edilmez (§ 27 Abs. 1a AufenthG).
+
+**Eşiniz yabancı uyruklu ise (§ 30 AufenthG)**
+- Her iki eş de 18 yaşını doldurmuş olmalıdır (§ 30 Abs. 1 Satz 1 Nr. 1 AufenthG).
+- Gelecek eş, Almanca'da en azından basit düzeyde anlaşabilmelidir (§ 30 Abs. 1 Satz 1 Nr. 2 AufenthG). Bazı istisnalar vardır, örneğin hastalık veya engellilik halinde (§ 30 Abs. 1 Satz 3 Nr. 2 AufenthG).
+- Almanya'daki eşin ayrıca şu belgelerden birine sahip olması gerekir: süresiz oturma izni (Niederlassungserlaubnis), AB uzun dönem oturma izni, belirli oturma izinleri (örn. § 25 Abs. 1 veya Abs. 2 Satz 1), iki yıldır sahip olunan süreli oturma izni ya da Mavi Kart AB (Blaue Karte EU) gibi diğer sayılan belgeler (§ 30 Abs. 1 Satz 1 Nr. 3 AufenthG).
+- Özel bir zorluğu önlemek için 18 yaş şartından sapılabilir (§ 30 Abs. 2 Satz 1 AufenthG).
+
+**Eşiniz Alman ise (§ 28 AufenthG)**
+- Alman vatandaşının yabancı eşine, Alman'ın Almanya'da mutad meskeni (gewöhnlicher Aufenthalt) varsa süreli oturma izni verilir (§ 28 Abs. 1 Satz 1 Nr. 1 AufenthG).
+- § 30 Abs. 1 Satz 1 Nr. 1 ve 2 (yaş ve dil) burada da uygulanır (§ 28 Abs. 1 Satz 5 AufenthG).
+
+**Süre**
+- İzin en fazla, Almanya'daki eşin oturma izninin geçerlilik süresi kadar verilebilir; aksi halde ilk kez en az bir yıllığına verilir (§ 27 Abs. 4 AufenthG).
+
+Başvurunun hangi makama, hangi belgelerle ve hangi vize usulüyle yapılacağı verilen hükümlerde yer almadığından bu konuda yanıt veremem.
+
+Normen: § 81 Abs. 1 AufenthG; § 27 Abs. 1, 1a, 4 AufenthG; § 28 Abs. 1 AufenthG; § 30 Abs. 1, 2 AufenthG

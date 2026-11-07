@@ -1,0 +1,20 @@
+STATUS: ANSWER
+An objection (Widerspruch) against an administrative act (Verwaltungsakt) must be filed within one month after the administrative act was notified to the person affected.
+
+FRIST: Objection (Widerspruch): within one month after notification of the administrative act (§ 70 Abs. 1 VwGO).
+
+**Reasoning**
+
+- **Deadline and starting point:** Under § 70 Abs. 1 Satz 1 VwGO, the objection must be filed "innerhalb eines Monats, nachdem der Verwaltungsakt dem Beschwerten bekanntgegeben worden ist." The period starts when the administrative act is notified (bekanntgegeben) to the person burdened by it (Beschwerter).
+
+- **Form:** The same provision, § 70 Abs. 1 Satz 1 VwGO, lists the permitted forms:
+  - in writing (schriftlich),
+  - in electronic form under § 3a Abs. 2 of the Administrative Procedure Act,
+  - in a form replacing the written form under § 3a Abs. 3 of the Administrative Procedure Act and § 9a Abs. 5 of the Online Access Act,
+  - by having it recorded (zur Niederschrift) at the authority.
+
+- **Where to file:** The objection is filed with the authority that issued the administrative act (§ 70 Abs. 1 Satz 1 VwGO). The deadline is also met if it is filed with the authority that is to issue the decision on the objection (Widerspruchsbescheid) (§ 70 Abs. 1 Satz 2 VwGO).
+
+- **Further rules:** § 70 Abs. 2 VwGO states that §§ 58 and 60 Abs. 1 to 4 VwGO apply accordingly. The content of those provisions is not among the provisions available to me, so I cannot explain them here.
+
+Normen: § 70 Abs. 1 VwGO, § 70 Abs. 2 VwGO

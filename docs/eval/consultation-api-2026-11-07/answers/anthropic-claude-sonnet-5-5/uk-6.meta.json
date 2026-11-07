@@ -1,0 +1,6 @@
+{
+  "inputTokens": 8999,
+  "outputTokens": 1200,
+  "seconds": 10,
+  "stopReason": "\u0022end_turn\u0022"
+}

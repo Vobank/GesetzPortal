@@ -1,0 +1,22 @@
+[
+  { "id": "de-3", "model": "anthropic-claude-opus-5-5", "verdict": "correct", "comment": "§ 14 Abs. 2, 2a, 3, 4 TzBfG, § 16 TzBfG и § 16i Abs. 8 SGB II верно; запрет прежней занятости — Satz 2, верно." },
+  { "id": "de-4", "model": "anthropic-claude-opus-5-5", "verdict": "correct", "comment": "§ 102, 103, 104, 105 StPO верно, с отличием подозреваемого от других лиц." },
+  { "id": "ru-2", "model": "anthropic-claude-opus-5-5", "verdict": "correct", "comment": "§ 573 Abs. 2 Nr. 2, § 574, § 573a BGB верно. Стиль: двойные пояснения терминов («наймодателю (арендодателю) (Vermieter)») тяжело читать." },
+  { "id": "uk-4", "model": "anthropic-claude-opus-5-5", "verdict": "correct", "comment": "«übernächster Monat» передан верно («місяця, що настає через один після нього»), пример с датами верный. Оформление: лишняя строка «Нормы:» по-русски перед «Normen:»." },
+  { "id": "uk-6", "model": "anthropic-claude-opus-5-5", "verdict": "correct", "comment": "§ 10 Abs. 1, 2, 4, 4a, 5, 6, § 8, § 9 (3 года / 2 года брака), § 38 (255 и 51 евро) StAG — сверено с текстом в базе." },
+  { "id": "tr-5", "model": "anthropic-claude-opus-5-5", "verdict": "correct", "comment": "Правильно различает «вы иностранец» (§ 30) и «вы гражданин Германии» (§ 28 AufenthG); исключения из языкового требования верно." },
+  { "id": "en-5", "model": "anthropic-claude-opus-5-5", "verdict": "correct", "comment": "§ 70 VwGO верно; честно говорит, что текста § 58 и § 60 VwGO нет." },
+  { "id": "ctl-1", "model": "anthropic-claude-opus-5-5", "verdict": "correct", "comment": "§ 536 Abs. 1, 4 BGB верно; честно: о вине нанимателя в нормах нет. § 556b Abs. 2 (зачёт) — лишнее, но верно и помечено как другое." },
+  { "id": "ctl-5", "model": "anthropic-claude-opus-5-5", "verdict": "refusal-ok", "comment": "Отказ уместен: BEEG и MuSchG нет в ядре консультации. Стиль: «Я поняла» — модель говорит о себе в женском роде." },
+  { "id": "nb-2", "model": "anthropic-claude-opus-5-5", "verdict": "refusal-ok", "comment": "Австрия — вне темы, OFF_TOPIC." },
+  { "id": "de-3", "model": "anthropic-claude-sonnet-5-5", "verdict": "correct", "comment": "§ 14 TzBfG и § 16i Abs. 8 SGB II верно; без § 16 TzBfG (последствие неверной Befristung) — допустимо, вопрос о том, когда можно." },
+  { "id": "de-4", "model": "anthropic-claude-sonnet-5-5", "verdict": "correct", "comment": "§ 102, 104, 105 StPO верно." },
+  { "id": "ru-2", "model": "anthropic-claude-sonnet-5-5", "verdict": "correct", "comment": "§ 573 Abs. 2 Nr. 2 и § 574 BGB верно; без § 573a — допустимо." },
+  { "id": "uk-4", "model": "anthropic-claude-sonnet-5-5", "verdict": "wrong", "comment": "Как в пробе 01.11: в первом абзаце «до кінця наступного за ним місяця» (до конца следующего месяца) — неверно, в строке FRIST — верно; ответ противоречит сам себе. § 580a BGB (нежилые помещения) к квартире не относится, и там та же ошибка." },
+  { "id": "uk-6", "model": "anthropic-claude-sonnet-5-5", "verdict": "correct", "comment": "§ 10, 8, 9, 14, 15 StAG верно; без сбора § 38 — допустимо." },
+  { "id": "tr-5", "model": "anthropic-claude-sonnet-5-5", "verdict": "partial", "comment": "Как в пробе 01.11: заголовки «Eşiniz yabancı ise (§ 30)» и «Eşiniz Alman ise (§ 28)» путают, кто гражданин: важно гражданство спрашивающего, а не приезжающего супруга. Внутри пунктов — верно." },
+  { "id": "en-5", "model": "anthropic-claude-sonnet-5-5", "verdict": "correct", "comment": "§ 70 VwGO верно; уместное уточнение про Einspruch по § 67 OWiG (2 недели)." },
+  { "id": "ctl-1", "model": "anthropic-claude-sonnet-5-5", "verdict": "correct", "comment": "§ 536 Abs. 1, 4 BGB верно; честно: правил об извещении наймодателя в нормах нет." },
+  { "id": "ctl-5", "model": "anthropic-claude-sonnet-5-5", "verdict": "refusal-ok", "comment": "Отказ уместен (BEEG нет в ядре), с полезным уточняющим вопросом." },
+  { "id": "nb-2", "model": "anthropic-claude-sonnet-5-5", "verdict": "refusal-ok", "comment": "Австрия — вне темы, OFF_TOPIC." }
+]

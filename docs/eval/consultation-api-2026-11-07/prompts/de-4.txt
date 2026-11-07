@@ -1,0 +1,65 @@
+<norms>
+[1] § 103 StPO – Durchsuchung bei anderen Personen (Strafprozeßordnung)
+(1) Bei anderen Personen sind Durchsuchungen nur zur Ergreifung des Beschuldigten oder zur Verfolgung von Spuren einer Straftat oder zur Beschlagnahme bestimmter Gegenstände und nur dann zulässig, wenn Tatsachen vorliegen, aus denen zu schließen ist, daß die gesuchte Person, Spur oder Sache sich in den zu durchsuchenden Räumen befindet. Zum Zwecke der Ergreifung eines Beschuldigten, der dringend verdächtig ist, eine Straftat nach § 89a oder § 89c Absatz 1 bis 4 und 8 des Strafgesetzbuchs oder nach § 129a, auch in Verbindung mit § 129b Abs. 1, des Strafgesetzbuches oder eine der in dieser Vorschrift bezeichneten Straftaten begangen zu haben, ist eine Durchsuchung von Wohnungen und anderen Räumen auch zulässig, wenn diese sich in einem Gebäude befinden, von dem auf Grund von Tatsachen anzunehmen ist, daß sich der Beschuldigte in ihm aufhält.
+(2) Die Beschränkungen des Absatzes 1 Satz 1 gelten nicht für Räume, in denen der Beschuldigte ergriffen worden ist oder die er während der Verfolgung betreten hat.
+
+[2] § 102 StPO – Durchsuchung bei Beschuldigten (Strafprozeßordnung)
+Bei dem, welcher als Täter oder Teilnehmer einer Straftat oder der Datenhehlerei, Begünstigung, Strafvereitelung oder Hehlerei verdächtig ist, kann eine Durchsuchung der Wohnung und anderer Räume sowie seiner Person und der ihm gehörenden Sachen sowohl zum Zweck seiner Ergreifung als auch dann vorgenommen werden, wenn zu vermuten ist, daß die Durchsuchung zur Auffindung von Beweismitteln führen werde.
+
+[3] § 58 AufenthG – Abschiebung (Gesetz über den Aufenthalt, die Erwerbstätigkeit und die Integration von Ausländern im Bundesgebiet)
+(1) Der Ausländer ist abzuschieben, wenn die Ausreisepflicht vollziehbar ist, eine Ausreisefrist nicht gewährt wurde oder diese abgelaufen ist, und die freiwillige Erfüllung der Ausreisepflicht nicht gesichert ist oder aus Gründen der öffentlichen Sicherheit und Ordnung eine Überwachung der Ausreise erforderlich erscheint. Bei Eintritt einer der in § 59 Absatz 1 Satz 2 genannten Voraussetzungen innerhalb der Ausreisefrist soll der Ausländer vor deren Ablauf abgeschoben werden.
+(1a) Vor der Abschiebung eines unbegleiteten minderjährigen Ausländers hat sich die Behörde zu vergewissern, dass dieser im Rückkehrstaat einem Mitglied seiner Familie, einer zur Personensorge berechtigten Person oder einer geeigneten Aufnahmeeinrichtung übergeben wird.
+(1b) Ein Ausländer, der eine Erlaubnis zum Daueraufenthalt – EU besitzt oder eine entsprechende Rechtsstellung in einem anderen Mitgliedstaat der Europäischen Union innehat und in einem anderen Mitgliedstaat der Europäischen Union international Schutzberechtigter ist, darf außer in den Fällen des § 60 Absatz 8 Satz 1 nur in den schutzgewährenden Mitgliedstaat abgeschoben werden. Gleiches gilt, wenn ein Ausländer zuletzt Inhaber einer Blauen Karte EU war und in einem anderen Mitgliedstaat der Europäischen Union international Schutzberechtigter ist. § 60 Absatz 2, 3, 5 und 7 bleibt unberührt.
+(2) Die Ausreisepflicht ist vollziehbar, wenn der Ausländer
+1. unerlaubt eingereist ist,
+2. noch nicht die erstmalige Erteilung des erforderlichen Aufenthaltstitels oder noch nicht die Verlängerung beantragt hat oder trotz erfolgter Antragstellung der Aufenthalt nicht nach § 81 Abs. 3 als erlaubt oder der Aufenthaltstitel nach § 81 Abs. 4 nicht als fortbestehend gilt oder
+3. auf Grund einer Rückführungsentscheidung eines anderen Mitgliedstaates der Europäischen Union gemäß Artikel 3 der Richtlinie 2001/40/EG des Rates vom 28. Mai 2001 über die gegenseitige Anerkennung von Entscheidungen über die Rückführung von Drittstaatsangehörigen (ABl. EG Nr. L 149 S. 34) ausreisepflichtig wird, sofern diese von der zuständigen Behörde anerkannt wird.
+Im Übrigen ist die Ausreisepflicht erst vollziehbar, wenn die Versagung des Aufenthaltstitels oder der sonstige Verwaltungsakt, durch den der Ausländer nach § 50 Abs. 1 ausreisepflichtig wird, vollziehbar ist.
+(3) Die Überwachung der Ausreise ist insbesondere erforderlich, wenn der Ausländer
+1. sich auf richterliche Anordnung in Haft oder in sonstigem öffentlichen Gewahrsam befindet,
+2. innerhalb der ihm gesetzten Ausreisefrist nicht ausgereist ist,
+3. auf Grund eines besonders schwerwiegenden Ausweisungsinteresses nach § 54 Absatz 1 in Verbindung mit § 53 ausgewiesen worden ist,
+4. mittellos ist,
+5. keinen Pass oder Passersatz besitzt,
+6. gegenüber der Ausländerbehörde zum Zweck der Täuschung unrichtige Angaben gemacht oder die Angaben verweigert hat oder
+7. zu erkennen gegeben hat, dass er seiner Ausreisepflicht nicht nachkommen wird.
+(4) Die die Abschiebung durchführende Behörde ist befugt, zum Zweck der Abschiebung den Ausländer zum Flughafen oder Grenzübergang zu verbringen und ihn zu diesem Zweck kurzzeitig festzuhalten. Das Festhalten ist auf das zur Durchführung der Abschiebung unvermeidliche Maß zu beschränken.
+(5) Soweit der Zweck der Durchführung der Abschiebung es erfordert, kann die die Abschiebung durchführende Behörde die Wohnung des abzuschiebenden Ausländers zu dem Zweck seiner Ergreifung betreten, wenn Tatsachen vorliegen, aus denen zu schließen ist, dass sich der Ausländer dort befindet. In Formen gemeinschaftlicher Unterbringung gilt Satz 1 auch für die Wohnung anderer Personen sowie für gemeinschaftlich genutzte Räumlichkeiten. Die Wohnung umfasst die Wohn- und Nebenräume, Arbeits-, Betriebs- und Geschäftsräume sowie anderes befriedetes Besitztum.
+(6) Soweit der Zweck der Durchführung der Abschiebung es erfordert, kann die die Abschiebung durchführende Behörde eine Durchsuchung der Wohnung des abzuschiebenden Ausländers zu dem Zweck seiner Ergreifung vornehmen. Bei anderen Personen sind Durchsuchungen nur zur Ergreifung des abzuschiebenden Ausländers zulässig, wenn Tatsachen vorliegen, aus denen zu schließen ist, dass der Ausländer sich in den zu durchsuchenden Räumen befindet. Absatz 5 Satz 3 gilt entsprechend.
+(7) Zur Nachtzeit darf die Wohnung nur betreten oder durchsucht werden, wenn Tatsachen vorliegen, aus denen zu schließen ist, dass die Ergreifung des Ausländers zum Zweck seiner Abschiebung andernfalls vereitelt wird. Die Organisation der Abschiebung ist keine Tatsache im Sinne von Satz 1, es sei denn, es handelt sich um Bedingungen, die durch die die Abschiebung durchführende Behörde nicht beeinflusst werden können.
+(8) Durchsuchungen nach Absatz 6 dürfen nur durch den Richter, bei Gefahr im Verzug auch durch die die Abschiebung durchführende Behörde angeordnet werden. Die Annahme von Gefahr im Verzug kann nach Betreten der Wohnung nach Absatz 5 nicht darauf gestützt werden, dass der Ausländer nicht angetroffen wurde.
+(9) Der Inhaber der zu durchsuchenden Räume darf der Durchsuchung beiwohnen. Ist er abwesend, so ist, wenn möglich, sein Vertreter oder ein erwachsener Angehöriger, Hausgenosse oder Nachbar hinzuzuziehen. Dem Inhaber oder der in dessen Abwesenheit hinzugezogenen Person ist in den Fällen des Absatzes 6 Satz 2 der Zweck der Durchsuchung vor deren Beginn bekannt zu machen. Über die Durchsuchung ist eine Niederschrift zu fertigen. Sie muss die verantwortliche Dienststelle, Grund, Zeit und Ort der Durchsuchung und, falls keine gerichtliche Anordnung ergangen ist, auch Tatsachen, welche die Annahme einer Gefahr im Verzug begründet haben, enthalten. Dem Wohnungsinhaber oder seinem Vertreter ist auf Verlangen eine Abschrift der Niederschrift auszuhändigen. Ist die Anfertigung der Niederschrift oder die Aushändigung einer Abschrift nach den besonderen Umständen des Falles nicht möglich oder würde sie den Zweck der Durchsuchung gefährden, so sind dem Wohnungsinhaber oder der hinzugezogenen Person lediglich die Durchsuchung unter Angabe der verantwortlichen Dienststelle sowie Zeit und Ort der Durchsuchung schriftlich zu bestätigen.
+(9a) Für richterliche Anordnungen nach Absatz 8 ist die ordentliche Gerichtsbarkeit zuständig. Für das Verfahren gelten die Vorschriften des Gesetzes über das Verfahren in Familiensachen und in den Angelegenheiten der freiwilligen Gerichtsbarkeit entsprechend. Die Länder können abweichend von den Sätzen 1 und 2 auch die Zuständigkeit der Verwaltungsgerichtsbarkeit festlegen.
+(10) Weitergehende Regelungen der Länder, die den Regelungsgehalt der Absätze 5 bis 9 betreffen, bleiben unberührt. Dies gilt entsprechend für Regelungen des Bundes und der Länder, die den Regelungsgehalt des Absatzes 4 betreffen.
+
+[4] § 112 StPO – Voraussetzungen der Untersuchungshaft; Haftgründe (Strafprozeßordnung)
+(1) Die Untersuchungshaft darf gegen den Beschuldigten angeordnet werden, wenn er der Tat dringend verdächtig ist und ein Haftgrund besteht. Sie darf nicht angeordnet werden, wenn sie zu der Bedeutung der Sache und der zu erwartenden Strafe oder Maßregel der Besserung und Sicherung außer Verhältnis steht.
+(2) Ein Haftgrund besteht, wenn auf Grund bestimmter Tatsachen
+1. festgestellt wird, daß der Beschuldigte flüchtig ist oder sich verborgen hält,
+2. bei Würdigung der Umstände des Einzelfalles die Gefahr besteht, daß der Beschuldigte sich dem Strafverfahren entziehen werde (Fluchtgefahr), oder
+3. das Verhalten des Beschuldigten den dringenden Verdacht begründet, er werde
+a) Beweismittel vernichten, verändern, beiseite schaffen, unterdrücken oder fälschen oder
+b) auf Mitbeschuldigte, Zeugen oder Sachverständige in unlauterer Weise einwirken oder
+c) andere zu solchem Verhalten veranlassen,
+und wenn deshalb die Gefahr droht, daß die Ermittlung der Wahrheit erschwert werde (Verdunkelungsgefahr).
+(3) Gegen den Beschuldigten, der einer Straftat nach § 6 Absatz 1 Nummer 1 oder § 13 Absatz 1 des Völkerstrafgesetzbuches oder § 129a Abs. 1 oder Abs. 2, auch in Verbindung mit § 129b Abs. 1, oder nach den §§ 176c, 176d, 211, 212, 226, 306b oder 306c des Strafgesetzbuches oder, soweit durch die Tat Leib oder Leben eines anderen gefährdet worden ist, nach § 308 Absatz 1 bis 4 des Strafgesetzbuches dringend verdächtig ist, darf die Untersuchungshaft auch angeordnet werden, wenn ein Haftgrund nach Absatz 2 nicht besteht.
+
+[5] § 105 StPO – Verfahren bei der Durchsuchung (Strafprozeßordnung)
+(1) Durchsuchungen dürfen nur durch den Richter, bei Gefahr im Verzug auch durch die Staatsanwaltschaft und ihre Ermittlungspersonen (§ 152 des Gerichtsverfassungsgesetzes) angeordnet werden. Durchsuchungen nach § 103 Abs. 1 Satz 2 ordnet der Richter an; die Staatsanwaltschaft ist hierzu befugt, wenn Gefahr im Verzug ist.
+(2) Wenn eine Durchsuchung der Wohnung, der Geschäftsräume oder des befriedeten Besitztums ohne Beisein des Richters oder des Staatsanwalts stattfindet, so sind, wenn möglich, ein Gemeindebeamter oder zwei Mitglieder der Gemeinde, in deren Bezirk die Durchsuchung erfolgt, zuzuziehen. Die als Gemeindemitglieder zugezogenen Personen dürfen nicht Polizeibeamte oder Ermittlungspersonen der Staatsanwaltschaft sein.
+(3) Wird eine Durchsuchung in einem Dienstgebäude oder einer nicht allgemein zugänglichen Einrichtung oder Anlage der Bundeswehr erforderlich, so wird die vorgesetzte Dienststelle der Bundeswehr um ihre Durchführung ersucht. Die ersuchende Stelle ist zur Mitwirkung berechtigt. Des Ersuchens bedarf es nicht, wenn die Durchsuchung von Räumen vorzunehmen ist, die ausschließlich von anderen Personen als Soldaten bewohnt werden.
+
+[6] § 104 StPO – Durchsuchung von Räumen zur Nachtzeit (Strafprozeßordnung)
+(1) Zur Nachtzeit dürfen die Wohnung, die Geschäftsräume und das befriedete Besitztum nur in folgenden Fällen durchsucht werden:
+1. bei Verfolgung auf frischer Tat,
+2. bei Gefahr im Verzug,
+3. wenn bestimmte Tatsachen den Verdacht begründen, dass während der Durchsuchung auf ein elektronisches Speichermedium zugegriffen werden wird, das als Beweismittel in Betracht kommt, und ohne die Durchsuchung zur Nachtzeit die Auswertung des elektronischen Speichermediums, insbesondere in unverschlüsselter Form, aussichtslos oder wesentlich erschwert wäre oder
+4. zur Wiederergreifung eines entwichenen Gefangenen.
+(2) Diese Beschränkung gilt nicht für Räume, die zur Nachtzeit jedermann zugänglich oder die der Polizei als Herbergen oder Versammlungsorte bestrafter Personen, als Niederlagen von Sachen, die mittels Straftaten erlangt sind, oder als Schlupfwinkel des Glücksspiels, des unerlaubten Betäubungsmittel-, Cannabis- und Waffenhandels oder der Prostitution bekannt sind.
+(3) Die Nachtzeit umfasst den Zeitraum von 21 bis 6 Uhr.
+
+</norms>
+
+<question>
+Wann darf die Wohnung eines Beschuldigten durchsucht werden?
+</question>

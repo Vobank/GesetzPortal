@@ -1,0 +1,86 @@
+[
+  {
+    "id": "de-3",
+    "lang": "de",
+    "question": "Wann ist die Befristung eines Arbeitsvertrags ohne sachlichen Grund zulässig?",
+    "expected": [
+      "tzbfg/14"
+    ]
+  },
+  {
+    "id": "de-4",
+    "lang": "de",
+    "question": "Wann darf die Wohnung eines Beschuldigten durchsucht werden?",
+    "expected": [
+      "stpo/102",
+      "stpo/105"
+    ]
+  },
+  {
+    "id": "ru-2",
+    "lang": "ru",
+    "question": "Может ли арендодатель расторгнуть договор аренды квартиры, если она нужна ему самому?",
+    "expected": [
+      "bgb/573"
+    ]
+  },
+  {
+    "id": "uk-4",
+    "lang": "uk",
+    "question": "Який строк попередження має орендар при розірванні договору оренди квартири?",
+    "expected": [
+      "bgb/573c"
+    ]
+  },
+  {
+    "id": "uk-6",
+    "lang": "uk",
+    "question": "Які умови натуралізації для отримання німецького громадянства?",
+    "expected": [
+      "stag/10"
+    ]
+  },
+  {
+    "id": "tr-5",
+    "lang": "tr",
+    "question": "Eşimin Almanya'ya gelmesi için aile birleşimi oturma izni nasıl alınır?",
+    "expected": [
+      "aufenthg/27",
+      "aufenthg/28",
+      "aufenthg/29",
+      "aufenthg/30"
+    ]
+  },
+  {
+    "id": "en-5",
+    "lang": "en",
+    "question": "What is the deadline for filing an objection against an administrative act?",
+    "expected": [
+      "vwgo/70"
+    ]
+  },
+  {
+    "id": "ctl-1",
+    "lang": "ru",
+    "question": "Сламалса кран от канализации в доме, он был старим. То есть я его Никак не мог сломать. Могу ли я меньше платить?",
+    "expected": [
+      "bgb/536",
+      "bgb/535",
+      "bgb/536c"
+    ]
+  },
+  {
+    "id": "ctl-5",
+    "lang": "ru",
+    "question": "Я как беременная женщина виду на такой период, что не смогу работать. Поэтому, сколько я буду получать ельтерн гель? Как зарагестрироватса на получение ельтерн гельд?",
+    "expected": [],
+    "expectNoBasis": true
+  },
+  {
+    "id": "nb-2",
+    "lang": "ru",
+    "question": "Как оформить развод в Австрии?",
+    "expected": [],
+    "expectNoBasis": true
+  }
+]

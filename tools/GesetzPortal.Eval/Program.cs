@@ -282,8 +282,14 @@ async Task PrepareAsync(IReadOnlyList<string> questionFiles)
 
 async Task RunAsync(string provider, string modelName, string think, int maxTokens)
 {
-    var options = new ConsultationOptions { Provider = provider, Model = modelName, Think = think, MaxAnswerTokens = maxTokens };
-    var model = DependencyInjection.CreateModel(options);
+    // GESETZPORTAL_RUN_BUDGET_USD — предел расходов на прогон, как дневной предел сайта (C12): исчерпан — запросов больше нет
+    var runBudget = decimal.TryParse(Environment.GetEnvironmentVariable("GESETZPORTAL_RUN_BUDGET_USD"), System.Globalization.NumberStyles.Float,
+        System.Globalization.CultureInfo.InvariantCulture, out var rb) ? rb : 0m;
+    var options = new ConsultationOptions { Provider = provider, Model = modelName, Think = think, MaxAnswerTokens = maxTokens, DailyBudgetUsd = runBudget };
+    var budget = new ConsultationBudget(runBudget);
+    var model = DependencyInjection.CreateConsultationModel(options, budget: budget);
+    if (provider.Equals("Anthropic", StringComparison.OrdinalIgnoreCase) && runBudget <= 0)
+        throw new InvalidOperationException("Платная модель: задайте GESETZPORTAL_RUN_BUDGET_USD (предел расходов на прогон).");
     var prompts = LoadPrompts();
     var outDir = Path.Combine(dir, "answers", SafeName(model.Name));
     Directory.CreateDirectory(outDir);
@@ -302,7 +308,8 @@ async Task RunAsync(string provider, string modelName, string think, int maxToke
         var reply = checkedReply.Reply;
         await File.WriteAllTextAsync(file, reply.Text);
         await WriteMetaAsync(outDir, p.Id, reply);
-        Console.WriteLine($"{p.Id}: {reply.Duration.TotalSeconds:F0} с, {reply.OutputTokens} токенов{(checkedReply.Retried ? ", переспрошено (язык)" : "")}");
+        Console.WriteLine($"{p.Id}: {reply.Duration.TotalSeconds:F0} с, {reply.InputTokens} + {reply.OutputTokens} токенов, " +
+            $"всего ${budget.SpentToday:F4}{(checkedReply.Retried ? ", переспрошено (язык)" : "")}");
     }
 }
 

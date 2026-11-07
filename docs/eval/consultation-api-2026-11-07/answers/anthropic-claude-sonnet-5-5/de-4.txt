@@ -1,0 +1,20 @@
+STATUS: ANSWER
+
+Die Wohnung eines Beschuldigten darf nach § 102 StPO durchsucht werden, wenn er als Täter oder Teilnehmer einer Straftat (oder der Datenhehlerei, Begünstigung, Strafvereitelung oder Hehlerei) verdächtig ist. Zweck muss entweder seine Ergreifung sein oder die Vermutung, dass die Durchsuchung zur Auffindung von Beweismitteln führt.
+
+**Voraussetzungen und Verfahren:**
+
+- **Materielle Voraussetzungen:** Nach § 102 StPO kann bei dem Verdächtigen die Durchsuchung der Wohnung und anderer Räume sowie seiner Person und der ihm gehörenden Sachen vorgenommen werden. Das ist „sowohl zum Zweck seiner Ergreifung als auch dann" möglich, „wenn zu vermuten ist, daß die Durchsuchung zur Auffindung von Beweismitteln führen werde".
+- **Anordnung:** Durchsuchungen dürfen nur durch den Richter angeordnet werden. Bei Gefahr im Verzug dürfen dies auch die Staatsanwaltschaft und ihre Ermittlungspersonen tun (§ 105 Abs. 1 Satz 1 StPO).
+- **Zuziehung von Zeugen:** Findet die Durchsuchung der Wohnung ohne Beisein des Richters oder des Staatsanwalts statt, sind wenn möglich ein Gemeindebeamter oder zwei Mitglieder der Gemeinde zuzuziehen. Diese dürfen keine Polizeibeamten oder Ermittlungspersonen der Staatsanwaltschaft sein (§ 105 Abs. 2 StPO).
+- **Nachtzeit:** Die Nachtzeit umfasst den Zeitraum von 21 bis 6 Uhr (§ 104 Abs. 3 StPO). In dieser Zeit darf die Wohnung nur in bestimmten Fällen durchsucht werden, nämlich:
+  - bei Verfolgung auf frischer Tat,
+  - bei Gefahr im Verzug,
+  - unter den Voraussetzungen des § 104 Abs. 1 Nr. 3 StPO (Zugriff auf ein elektronisches Speichermedium als Beweismittel),
+  - zur Wiederergreifung eines entwichenen Gefangenen (§ 104 Abs. 1 StPO).
+
+  Für bestimmte Räume gilt diese Beschränkung nicht (§ 104 Abs. 2 StPO).
+
+Für andere Personen (Nichtbeschuldigte) gelten strengere Voraussetzungen nach § 103 StPO. Diese sind hier nicht gefragt.
+
+Normen: § 102 StPO; § 105 Abs. 1, 2 StPO; § 104 Abs. 1, 2, 3 StPO
