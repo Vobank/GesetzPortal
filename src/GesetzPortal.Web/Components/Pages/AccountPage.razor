@@ -1,0 +1,151 @@
+@page "/{Lang}/konto"
+@using GesetzPortal.Core.Packages
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Packages
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject CreditLedger Ledger
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* «Мой аккаунт» (шаг h, 07.11.2026): остаток, заказы и квитанции, «Vertrag widerrufen» на время срока отзыва
+   (§ 356a Abs. 1 BGB: «ständig verfügbar, hervorgehoben platziert»), история, выход, удаление аккаунта. *@
+
+<PageTitle>@X("accountTitle") – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-reading packages-page">
+    <Trail UpHref="@($"/{Lang}")" UpLabel="@T["NavHome"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(X("accountTitle"))])" />
+
+    @if (_account is { } account)
+    {
+        <div lang="@Offer.TextLanguage(Lang)">
+            <p class="topic-draft">@X("draft")</p>
+
+            <header class="page-head">
+                <h1>@X("accountTitle")</h1>
+                <p class="lede">@account.Email</p>
+            </header>
+
+            @if (_paidOrder is { } paid)
+            {
+                <p class="answer-message" role="status">@X("paid", paid.Credits)</p>
+            }
+            @if (Abgebrochen == "1")
+            {
+                <p class="answer-message" role="status">@X("cancelled")</p>
+            }
+
+            <p class="account-balance"><span>@X("balance")</span> <strong>@_balance</strong></p>
+            <p><a class="button" href="@($"/{Lang}/pakete")">@X("buyMore")</a></p>
+
+            @if (_withdrawable.Count > 0)
+            {
+                @* Пока идёт срок отзыва — заметно, сразу под остатком *@
+                <section class="account-withdraw">
+                    @foreach (var o in _withdrawable)
+                    {
+                        <p>
+                            <a class="button-secondary" href="@($"/{Lang}/konto/widerruf/{o.Id:N}")">@X("withdrawButton")</a>
+                            <span class="note">@X($"packageName_{o.PackageCode}"), @PackageEndpoints.BerlinTime(o.CreatedAt)</span>
+                        </p>
+                    }
+                </section>
+            }
+
+            @if (_orders.Count > 0)
+            {
+                <h2>@X("orders")</h2>
+                <ul class="account-list">
+                    @foreach (var o in _orders)
+                    {
+                        <li>
+                            <span>@PackageEndpoints.BerlinTime(o.CreatedAt)</span>
+                            <span>@X($"packageName_{o.PackageCode}") · @X("credits", o.Credits) · @Offer.Money(o.PriceCents, Lang)</span>
+                            <span class="note">@X($"status_{o.Status}")</span>
+                            @if (o.ReceiptNumber is not null)
+                            {
+                                <a href="@($"/{Lang}/konto/quittung/{o.Id:N}")">@X("receipt") @o.ReceiptNumber</a>
+                            }
+                            else if (o.Status == PackageOrderStatus.Pending)
+                            {
+                                <a href="@($"/{Lang}/pakete/testbank/{o.Id:N}")">@X("testBankTitle")</a>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+
+            @if (_history.Count > 0)
+            {
+                <h2>@X("history")</h2>
+                <ul class="account-list">
+                    @foreach (var e in _history)
+                    {
+                        <li>
+                            <span>@PackageEndpoints.BerlinTime(e.CreatedAt)</span>
+                            <span>@X($"kind_{e.Kind}")</span>
+                            <strong>@(e.Credits > 0 ? "+" : "")@e.Credits</strong>
+                        </li>
+                    }
+                </ul>
+            }
+
+            <form method="post" action="@($"/{Lang}/konto-aktion/abmelden")">
+                <AntiforgeryToken />
+                <button class="button-secondary" type="submit">@X("logout")</button>
+            </form>
+
+            <section id="loeschen" class="account-delete">
+                <h2>@X("deleteTitle")</h2>
+                <p>@X("deleteLead")</p>
+                <form method="post" action="@($"/{Lang}/konto-aktion/loeschen")">
+                    <AntiforgeryToken />
+                    <label class="checkbox"><input type="checkbox" name="bestaetigt" value="1" required /> @X("deleteConfirm")</label>
+                    <button class="button-secondary" type="submit">@X("deleteButton")</button>
+                </form>
+            </section>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+    [SupplyParameterFromQuery(Name = "bezahlt")] public string? Bezahlt { get; set; }
+    [SupplyParameterFromQuery(Name = "abgebrochen")] public string? Abgebrochen { get; set; }
+
+    private CustomerAccount? _account;
+    private int _balance;
+    private List<PackageOrder> _orders = [];
+    private List<PackageOrder> _withdrawable = [];
+    private List<CreditEntry> _history = [];
+    private PackageOrder? _paidOrder;
+
+    private string X(string key, params object[] args) => Offer.Text(Lang, key, args);
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang))
+        {
+            Nav.NotFound();
+            return;
+        }
+        var ct = HttpContext?.RequestAborted ?? default;
+        _account = await AccountSession.CurrentAsync(HttpContext, Ledger, ct);
+        if (_account is null)
+        {
+            Nav.NavigateTo($"/{Lang}/konto/anmelden?zurueck={Uri.EscapeDataString($"/{Lang}/konto")}");
+            return;
+        }
+        _balance = await Ledger.BalanceAsync(_account.Id, ct);
+        _orders = await Ledger.OrdersAsync(_account.Id, ct);
+        _withdrawable = await Ledger.WithdrawableOrdersAsync(_account.Id, ct);
+        _history = await Ledger.HistoryAsync(_account.Id, ct);
+        if (Guid.TryParseExact(Bezahlt, "N", out var paidId))
+            _paidOrder = _orders.FirstOrDefault(o => o.Id == paidId && o.Status == PackageOrderStatus.Paid);
+    }
+}

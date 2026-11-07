@@ -439,6 +439,28 @@ Website im Ganzen prüfen. Die folgenden Fragen betreffen Funktionen, die bisher
 - E6. **Zahlungsanbieter** (Stripe oder Merchant of Record wie Paddle): Rolle im Datenschutz, Angaben in der
   Datenschutzerklärung; Rechnungen und Umsatzsteuer – an die Steuerberatung (`Fragen-Steuerberater.md`).
 
+**Ergänzung 07.11.2026 (abends): Pakete lokal gebaut** – Konto per E-Mail-Link, Pakete, Bestellung, Zahlung nur über eine
+„Testbank“ im Code (kein Zahlungskonto), Quittung, Widerruf, Konto löschen. Alle Texte (Preise, Knopf, Widerrufsbelehrung,
+Häkchen) stehen in einer Datei und lassen sich nach Ihrer Prüfung ohne Programmänderung ändern. Konkrete Fragen dazu:
+- E8. **Widerrufsfunktion (§ 356a BGB):** Der Knopf „Vertrag widerrufen“ steht in „Mein Konto“ direkt unter dem Guthaben,
+  solange die 14-Tage-Frist läuft; danach folgen Name, Vertrag (vorausgefüllt), E-Mail für die Eingangsbestätigung
+  (vorausgefüllt) und „Widerruf bestätigen“; die Eingangsbestätigung mit Datum und Uhrzeit geht per E-Mail. Ist ein Paket
+  vollständig verbraucht und hatte der Kunde dem Beginn vor Fristende zugestimmt, zeigen wir den Knopf für dieses Paket nicht
+  mehr (Erlöschen nach § 356 Abs. 5 Nr. 2 BGB). Genügt das („ständig verfügbar, hervorgehoben platziert“), oder muss der
+  Knopf auf jeder Seite stehen? Ist das Ausblenden nach vollständigem Verbrauch zulässig?
+- E9. **Häkchen vor der Bestellung:** „Ich verlange ausdrücklich, dass mit den Auskünften vor Ablauf der Widerrufsfrist
+  begonnen wird. Mir ist bekannt, dass mein Widerrufsrecht mit vollständiger Vertragserfüllung erlischt.“ Ohne Häkchen ist die
+  Bestellung derzeit nicht möglich. Darf das Häkchen Pflicht sein, oder müssen wir auch eine Bestellung ohne Zustimmung
+  annehmen (Auskünfte erst nach 14 Tagen)? Ist die Auskunft eine Dienstleistung (§ 356 Abs. 5 BGB) oder ein digitaler
+  Inhalt / eine digitale Dienstleistung mit anderen Regeln?
+- E10. **Erstattung beim Widerruf:** Wir erstatten den Anteil der nicht genutzten Auskünfte (z. B. 4 von 5 → 4/5 des Preises).
+  Entspricht das § 357a BGB (Wertersatz für bereits erbrachte Auskünfte), oder ist mehr oder weniger zu erstatten?
+- E11. **Bestellknopf in anderen Sprachen:** Auf der russischen Seite heißt der Knopf „Заказать с обязательством оплаты
+  (zahlungspflichtig bestellen)“. Genügt das § 312j Abs. 3 BGB? In welcher Sprache wird der Vertrag geschlossen?
+- E12. **Nach dem Löschen des Kontos** bleiben Bestellungen und Quittungen (mit dem Namen aus einem Widerruf, ohne E-Mail)
+  gespeichert. Wie lange dürfen bzw. müssen wir sie aufbewahren? Drei kostenlose Auskünfte nach der ersten Anmeldung — siehe
+  B13 (§ 6 RDG).
+
 Steuerliche Fragen (Gewerbe, Umsatzsteuer/OSS, Kleinunternehmer) gehen an eine Steuerberaterin / einen Steuerberater:
 `Fragen-Steuerberater.md`.
 

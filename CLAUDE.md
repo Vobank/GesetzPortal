@@ -76,6 +76,7 @@ src/GesetzPortal.Infrastructure  БД и внешние источники
   Persistence/                   GesetzPortalDbContext, Configurations/, Migrations/
   Search/                        LawSearch (гибридный поиск; SearchScope: все законы — HNSW, S3a, «вес» законов S11 / ядро консультации, S10), LawImportance (вес закона по ссылкам), Synonyms (словарь синонимов, S7), IQueryRewriter (S8), EmbeddingIndexer, OllamaEmbeddingClient
   Areas/                         law-areas.json (отрасли всех законов, W11), LawAreaRules, LawAreaSync
+  Packages/                      packages.json (цены и ВСЕ тексты пакетов, D54), CreditLedger (журнал консультаций), LoginLinks, тестовый банк
   Glossary/                      synonyms.json (словарь синонимов), glossary.json (глоссарий, G1), GlossarySync, TermGlossarySync
   Gii/                           разбор XML gesetze-im-internet.de, разбор ссылок, справочник законов
   Import/                        LawImporter (запись в БД, редакции), ReferenceResolver
@@ -97,7 +98,7 @@ docker exec gesetzportal-ollama ollama pull bge-m3      # модель для п
 dotnet build GesetzPortal.slnx
 dotnet test GesetzPortal.slnx
 $env:GESETZPORTAL_SEARCH_EVAL="1"; dotnet test GesetzPortal.slnx --filter Category=SearchQuality   # 30 + 10 вопросов, нужны база и Ollama ($env:GESETZPORTAL_SEARCH_SCOPE="core" — как консультация, только ядро; $env:GESETZPORTAL_IMPORTANCE="0" — без «веса» законов; GESETZPORTAL_MAIN_BLOCK, GESETZPORTAL_SEARCH_LIMIT — вариант S12)
-$env:GESETZPORTAL_E2E="1"; dotnet test GesetzPortal.slnx --filter Category=E2E   # проверки в Chrome на ширине телефона, в т. ч. обход 17 страниц 360/390, светлая/тёмная (D47; GESETZPORTAL_AXE_JS — axe) (сайт поднимается в тесте; нужны база и Ollama)
+$env:GESETZPORTAL_E2E="1"; dotnet test GesetzPortal.slnx --filter Category=E2E   # проверки в Chrome на ширине телефона, в т. ч. обход 19 страниц 360/390, светлая/тёмная (D47; GESETZPORTAL_AXE_JS — axe) (сайт поднимается в тесте; нужны база и Ollama)
 powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1 -Name <ИмяМиграции>   # создать и применить
 powershell -ExecutionPolicy Bypass -File .\db-migrate.ps1                       # только применить
 dotnet run --project src\GesetzPortal.Importer                                  # импорт ядра (22 закона)

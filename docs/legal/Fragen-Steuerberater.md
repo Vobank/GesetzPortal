@@ -29,3 +29,7 @@ steuerlichen Bewertungen.** Aktuell: **für später** – relevant, sobald die k
 6. **Einkommensteuer:** Einnahmen-Überschuss-Rechnung? Welche Kosten sind absetzbar (Server, KI-Schnittstelle in USD aus
    Irland – Reverse-Charge?, Domain, Rechtsberatung)?
 7. **Rechnungen:** Was müssen Rechnungen oder Belege für Verbraucher enthalten, auch in anderen Sprachen?
+8. **Quittung (Ergänzung 07.11.2026):** Lokal gebaut ist eine Quittung mit fortlaufender Nummer, Datum, Verkäufer
+   ([Name], [Anschrift]), Paket, Nettobetrag, 19 % MwSt. und Gesamtbetrag, abrufbar im Konto. Reicht das als
+   Kleinbetragsrechnung (§ 33 UStDV, bis 250 €)? Was ändert sich bei der Kleinunternehmerregelung (dann ohne MwSt.-Ausweis)?
+   Wie lange sind die Bestellungen aufzubewahren (§ 147 AO), auch wenn der Kunde sein Konto löscht?

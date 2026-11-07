@@ -1,0 +1,93 @@
+@page "/{Lang}/konto/widerruf/{Id:guid}"
+@using GesetzPortal.Core.Packages
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Packages
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject CreditLedger Ledger
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Отзыв договора (шаг h, 07.11.2026), § 356a BGB: «Vertrag widerrufen» → имя, какой договор, куда прислать
+   подтверждение (Abs. 2) → «Widerruf bestätigen» (Abs. 3) → подтверждение получения с датой и временем письмом (Abs. 4;
+   почты пока нет — в разработке пишется в журнал). Сколько вернуть за уже полученные ответы (§ 357a BGB) — вопрос к
+   юристу; сейчас — доля цены неиспользованных ответов. *@
+
+<PageTitle>@X("withdrawTitle") – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-narrow packages-page">
+    <Trail UpHref="@($"/{Lang}/konto")" UpLabel="@X("accountTitle")"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(X("accountTitle"), $"/{Lang}/konto"), new TrailItem(X("withdrawTitle"))])" />
+
+    @if (_order is { } o && _account is { Email: { } email })
+    {
+        <div lang="@Offer.TextLanguage(Lang)">
+            <p class="topic-draft">@X("draft")</p>
+            <header class="page-head"><h1>@X("withdrawTitle")</h1></header>
+
+            @if (o.Status == PackageOrderStatus.Withdrawn)
+            {
+                <p class="answer-message" role="status">@X("withdrawDone", PackageEndpoints.BerlinTime(o.WithdrawnAt!.Value), email, _unused, Offer.Money(o.RefundCents ?? 0, Lang))</p>
+                <p><a href="@($"/{Lang}/konto")">@X("accountTitle") →</a></p>
+            }
+            else if (_canWithdraw)
+            {
+                <form class="package-form" method="post" action="@($"/{Lang}/konto-aktion/widerruf/{o.Id:N}")">
+                    <AntiforgeryToken />
+                    <label for="name">@X("withdrawName")</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required maxlength="200"
+                           aria-invalid="@(Fehler == "name" ? "true" : null)" />
+                    <p><span class="note">@X("withdrawContract"):</span> @X($"packageName_{o.PackageCode}"), @PackageEndpoints.BerlinTime(o.CreatedAt), @o.Id.ToString("N")</p>
+                    <p><span class="note">@X("withdrawEmail"):</span> @email</p>
+                    <button class="button" type="submit">@X("withdrawConfirm")</button>
+                </form>
+            }
+            else
+            {
+                <p><a href="@($"/{Lang}/konto")">@X("accountTitle") →</a></p>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [Parameter] public Guid Id { get; set; }
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+    [SupplyParameterFromQuery(Name = "fehler")] public string? Fehler { get; set; }
+
+    private CustomerAccount? _account;
+    private PackageOrder? _order;
+    private int _unused;
+    private bool _canWithdraw;
+
+    private string X(string key, params object[] args) => Offer.Text(Lang, key, args);
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang))
+        {
+            Nav.NotFound();
+            return;
+        }
+        var ct = HttpContext?.RequestAborted ?? default;
+        _account = await AccountSession.CurrentAsync(HttpContext, Ledger, ct);
+        if (_account is null)
+        {
+            Nav.NavigateTo($"/{Lang}/konto/anmelden?zurueck={Uri.EscapeDataString($"/{Lang}/konto/widerruf/{Id:N}")}");
+            return;
+        }
+        _order = await Ledger.FindOrderAsync(Id, _account.Id, ct);
+        if (_order is null)
+        {
+            Nav.NotFound();
+            return;
+        }
+        _canWithdraw = (await Ledger.WithdrawableOrdersAsync(_account.Id, ct)).Any(o => o.Id == _order.Id);
+        if (_order.Status == PackageOrderStatus.Withdrawn)
+            _unused = -(await Ledger.HistoryAsync(_account.Id, ct)).Where(e => e.Kind == CreditEntryKind.Withdrawal && e.OrderId == _order.Id).Sum(e => e.Credits);
+    }
+}

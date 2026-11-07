@@ -1,0 +1,84 @@
+@page "/{Lang}/pakete/bestellen/{Code}"
+@using GesetzPortal.Core.Packages
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Packages
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject CreditLedger Ledger
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Проверка заказа (шаг h, 07.11.2026): что, сколько, цена с НДС, право отзыва — до кнопки; отметка согласия на начало
+   до конца срока отзыва (§ 356 Abs. 5 Nr. 2 BGB); кнопка «Zahlungspflichtig bestellen» (§ 312j Abs. 3 BGB). Все тексты
+   — packages.json. Обязательна ли отметка для покупки — вопрос к юристу. *@
+
+<PageTitle>@X("orderTitle") – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-reading packages-page">
+    <Trail UpHref="@($"/{Lang}/pakete")" UpLabel="@X("packagesTitle")"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(X("packagesTitle"), $"/{Lang}/pakete"), new TrailItem(X("orderTitle"))])" />
+
+    @if (_account is { } account && _package is { } p)
+    {
+        <div lang="@Offer.TextLanguage(Lang)">
+            <p class="topic-draft">@X("draft")</p>
+
+            <header class="page-head"><h1>@X("orderTitle")</h1></header>
+
+            <dl class="order-summary">
+                <dt>@X("orderPackage")</dt>
+                <dd>@X($"packageName_{p.Code}") · @X("credits", p.Credits)</dd>
+                <dt>@X("orderAccount")</dt>
+                <dd>@account.Email</dd>
+                <dt>@X("orderTotal")</dt>
+                <dd><strong>@X("price", Offer.Money(p.PriceCents, Lang), Offer.VatPercent)</strong></dd>
+            </dl>
+
+            <section class="package-withdrawal">
+                <h2>@X("withdrawalInfoTitle")</h2>
+                <p>@X("withdrawalInfo")</p>
+            </section>
+
+            <form class="package-form" method="post" action="@($"/{Lang}/konto-aktion/bestellen/{p.Code}")">
+                <AntiforgeryToken />
+                @if (Fehler == "verzicht")
+                {
+                    <p class="answer-message" role="alert">@X("waiverRequired")</p>
+                }
+                <label class="checkbox">
+                    <input type="checkbox" name="verzicht" value="1" required aria-invalid="@(Fehler == "verzicht" ? "true" : null)" />
+                    <span>@X("waiver")</span>
+                </label>
+                <button class="button order-button" type="submit">@X("orderButton")</button>
+            </form>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [Parameter] public string Code { get; set; } = "";
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+    [SupplyParameterFromQuery(Name = "fehler")] public string? Fehler { get; set; }
+
+    private CustomerAccount? _account;
+    private PackageDefinition? _package;
+
+    private string X(string key, params object[] args) => Offer.Text(Lang, key, args);
+
+    protected override async Task OnInitializedAsync()
+    {
+        _package = Offer.Find(Code);
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang) || _package is null)
+        {
+            Nav.NotFound();
+            return;
+        }
+        _account = await AccountSession.CurrentAsync(HttpContext, Ledger, HttpContext?.RequestAborted ?? default);
+        if (_account is null)
+            Nav.NavigateTo($"/{Lang}/konto/anmelden?zurueck={Uri.EscapeDataString($"/{Lang}/pakete/bestellen/{Code}")}");
+    }
+}

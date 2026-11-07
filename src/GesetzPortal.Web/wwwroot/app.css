@@ -2014,3 +2014,71 @@ a.learn-option:hover { border-color: var(--accent); color: var(--accent); text-d
 .learn-section h2 a { display: inline-flex; align-items: center; min-height: var(--tap); }
 .term-card__links a { display: inline-flex; align-items: center; min-height: var(--tap); }
 .lang-switch__list a { min-height: var(--tap); min-width: var(--tap); }
+
+/* ---------- Платные пакеты (шаг h, 07.11.2026; только локально, Packages:Enabled) ---------- */
+
+.package-list { list-style: none; margin: 0 0 var(--space-5); padding: 0; display: grid; gap: var(--space-3); }
+.package {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+    background: var(--paper);
+}
+.package h2 { font-size: 1.125rem; margin: 0 0 var(--space-1); }
+.package p { margin: 0 0 var(--space-1); }
+.package__price { font-size: 1.25rem; font-weight: 600; color: var(--ink); }
+.package__credits, .package__each { color: var(--ink-soft); }
+.package .button { margin-block-start: var(--space-2); }
+@media (min-width: 40rem) {
+    .package-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.package-withdrawal { border-block-start: 1px solid var(--rule); margin-block: var(--space-5); padding-block-start: var(--space-3); }
+.package-withdrawal h2, .account-delete h2 { font-size: 1rem; }
+.package-withdrawal p { color: var(--ink-soft); font-size: 0.9375rem; }
+
+.package-form { display: grid; gap: var(--space-2); margin-block: var(--space-4); max-width: 34rem; }
+.package-form label { font-size: 0.875rem; color: var(--ink-soft); }
+.package-form input[type="email"], .package-form input[type="text"] {
+    font: inherit;
+    font-size: 1rem;
+    min-height: var(--tap);
+    padding: 0.5rem 0.75rem;
+    color: var(--ink);
+    background: var(--field-bg);
+    border: 1px solid var(--field-border);
+}
+.package-form input[aria-invalid="true"] { border-color: var(--danger); }
+.package-form .button, .packages-page form .button-secondary { justify-self: start; }
+.checkbox { display: flex; gap: var(--space-2); align-items: flex-start; color: var(--ink); font-size: 0.9375rem; }
+.checkbox input { width: 1.25rem; height: 1.25rem; margin-block-start: 0.15rem; flex: none; }
+.order-button { font-weight: 600; }
+
+.order-summary { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-4); margin-block: var(--space-4); }
+.order-summary dt { color: var(--ink-soft); }
+.order-summary dd { margin: 0; }
+
+.account-balance { font-size: 1.125rem; }
+.account-balance strong { font-size: 1.5rem; margin-inline-start: var(--space-2); }
+.account-withdraw { margin-block: var(--space-4); }
+.account-withdraw p { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.account-list { list-style: none; margin: 0 0 var(--space-5); padding: 0; }
+.account-list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    padding-block: var(--space-2);
+    border-block-end: 1px solid var(--rule);
+}
+.account-list a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.account-delete { border-block-start: 1px solid var(--rule); margin-block-start: var(--space-6); padding-block-start: var(--space-3); }
+.account-delete p { color: var(--ink-soft); }
+.packages-page form { margin-block: var(--space-3); }
+
+.receipt__test {
+    font-weight: 600;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+}
+.testbank form { display: inline-block; margin-inline-end: var(--space-3); }

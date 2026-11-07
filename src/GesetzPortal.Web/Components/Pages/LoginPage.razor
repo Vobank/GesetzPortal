@@ -1,0 +1,106 @@
+@page "/{Lang}/konto/anmelden"
+@page "/{Lang}/konto/anmelden/{Token}"
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Packages
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject LoginLinks Links
+@inject IWebHostEnvironment Env
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Вход без пароля (шаг h, 07.11.2026): адрес → ссылка в письме → страница с кнопкой «Войти». Вход — только по нажатию:
+   почтовые программы сами открывают ссылки из писем, такой заход не должен тратить одноразовую ссылку. *@
+
+<PageTitle>@X(Token is null ? "loginTitle" : "loginConfirmTitle") – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+</HeadContent>
+
+<div class="page-narrow packages-page">
+    <Trail UpHref="@($"/{Lang}")" UpLabel="@T["NavHome"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(X("loginTitle"))])" />
+
+    <div lang="@Offer.TextLanguage(Lang)">
+        <p class="topic-draft">@X("draft")</p>
+
+        @if (Token is not null)
+        {
+            <header class="page-head"><h1>@X("loginConfirmTitle")</h1></header>
+            @if (_tokenValid)
+            {
+                <form method="post" action="@($"/{Lang}/konto-aktion/anmelden/{Token}")">
+                    <AntiforgeryToken />
+                    <input type="hidden" name="zurueck" value="@Zurueck" />
+                    <button class="button" type="submit">@X("loginConfirm")</button>
+                </form>
+            }
+            else
+            {
+                <p class="answer-message">@X("loginInvalid")</p>
+                <p><a href="@($"/{Lang}/konto/anmelden")">@X("loginTitle") →</a></p>
+            }
+        }
+        else
+        {
+            <header class="page-head">
+                <h1>@X("loginTitle")</h1>
+                <p class="lede">@X("loginLead")</p>
+            </header>
+
+            @if (Geloescht == "1")
+            {
+                <p class="answer-message" role="status">@X("deleted")</p>
+            }
+            @if (Gesendet == "1")
+            {
+                <p class="answer-message" role="status">@X("loginSent", Offer.LoginLinkMinutes)</p>
+                @if (Env.IsDevelopment())
+                {
+                    <p class="note">@X("loginSentDev")</p>
+                }
+            }
+            else
+            {
+                @if (Fehler == "link")
+                {
+                    <p class="answer-message" role="alert">@X("loginInvalid")</p>
+                }
+                <form class="package-form" method="post" action="@($"/{Lang}/konto-aktion/link-senden")">
+                    <AntiforgeryToken />
+                    <input type="hidden" name="zurueck" value="@Zurueck" />
+                    <label for="email">@X("loginEmail")</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required maxlength="254"
+                           aria-invalid="@(Fehler == "email" ? "true" : null)" />
+                    <button class="button" type="submit">@X("loginSend")</button>
+                </form>
+            }
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [Parameter] public string? Token { get; set; }
+    [SupplyParameterFromQuery(Name = "gesendet")] public string? Gesendet { get; set; }
+    [SupplyParameterFromQuery(Name = "fehler")] public string? Fehler { get; set; }
+    [SupplyParameterFromQuery(Name = "geloescht")] public string? Geloescht { get; set; }
+    [SupplyParameterFromQuery(Name = "zurueck")] public string? ZurueckQuery { get; set; }
+
+    private bool _tokenValid;
+
+    private string? Zurueck => AccountSession.LocalReturn(ZurueckQuery);
+
+    private string X(string key, params object[] args) => Offer.Text(Lang, key, args);
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang))
+        {
+            Nav.NotFound();
+            return;
+        }
+        if (Token is not null) _tokenValid = await Links.IsValidAsync(Token, CancellationToken.None);
+    }
+}

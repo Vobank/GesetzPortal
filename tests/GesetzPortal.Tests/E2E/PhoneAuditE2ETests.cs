@@ -40,6 +40,8 @@ public class PhoneAuditE2ETests(SiteFixture site)
         ("карточки", $"/{lang}/lernen/karten"),
         ("Impressum", $"/{lang}/impressum"),
         ("Datenschutz", $"/{lang}/datenschutz"),
+        ("пакеты", $"/{lang}/pakete"),
+        ("вход", $"/{lang}/konto/anmelden"),
     ];
 
     private const string CheckScript = """

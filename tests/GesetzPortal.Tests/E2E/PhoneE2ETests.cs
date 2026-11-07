@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Playwright;
 
@@ -48,7 +49,11 @@ public sealed class SiteFixture : IAsyncLifetime
         File.WriteAllText(Path.Combine(registry, "editorial-reviews.json"), "{ \"reviews\": [] }");
         _factory = new WebApplicationFactory<Program>().WithWebHostBuilder(b => b
             .UseEnvironment("Development")
-            .UseSetting("Editorial:RepositoryPath", EditorialRoot));
+            .UseSetting("Editorial:RepositoryPath", EditorialRoot)
+            // Страница вопроса — только из остатка пакета (шаг h): так проверяется связь с пакетами
+            .UseSetting("Packages:QuestionsNeedCredits", "true")
+            // Письма пакетов (ссылка для входа, подтверждение отзыва) — в память проверки, а не в журнал
+            .ConfigureTestServices(s => s.AddSingleton<GesetzPortal.Infrastructure.Packages.IPackageMailer>(Mail)));
         _factory.UseKestrel(0);
         _factory.StartServer();
         var addresses = _factory.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses;
@@ -67,6 +72,44 @@ public sealed class SiteFixture : IAsyncLifetime
         });
         return await context.NewPageAsync();
     }
+
+    /// <summary>Письма пакетов, «отправленные» сайтом во время проверок.</summary>
+    public CapturingMailer Mail { get; } = new();
+
+    public sealed class CapturingMailer : GesetzPortal.Infrastructure.Packages.IPackageMailer
+    {
+        public System.Collections.Concurrent.ConcurrentDictionary<string, string> LoginLinks { get; } = new();
+        public System.Collections.Concurrent.ConcurrentDictionary<string, string> WithdrawalReceipts { get; } = new();
+
+        public Task SendLoginLinkAsync(string email, string url, CancellationToken ct)
+        {
+            LoginLinks[email] = url;
+            return Task.CompletedTask;
+        }
+
+        public Task SendWithdrawalReceiptAsync(string email, string text, CancellationToken ct)
+        {
+            WithdrawalReceipts[email] = text;
+            return Task.CompletedTask;
+        }
+    }
+
+    /// <summary>Убрать из локальной базы всё, что создала проверка пакетов (аккаунт по номеру).</summary>
+    public Task<int> DeleteTestAccountAsync(Guid accountId) => WithDbAsync(async db =>
+    {
+        var n = await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ExecuteDeleteAsync(db.CreditEntries.Where(e => e.AccountId == accountId));
+        n += await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ExecuteDeleteAsync(db.PackageOrders.Where(o => o.AccountId == accountId));
+        n += await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ExecuteDeleteAsync(db.CustomerAccounts.Where(a => a.Id == accountId));
+        return n;
+    });
+
+    /// <summary>Ссылки для входа тестового адреса (остаются, если проверка упала до входа).</summary>
+    public Task<int> DeleteTestLoginLinksAsync(string email) => WithDbAsync(db =>
+        Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ExecuteDeleteAsync(db.LoginTokens.Where(t => t.Email == email)));
+
+    public Task<Guid?> AccountIdAsync(string email) => WithDbAsync(db =>
+        Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.FirstOrDefaultAsync(
+            db.CustomerAccounts.Where(a => a.Email == email).Select(a => (Guid?)a.Id)));
 
     /// <summary>Начало текста тестовых сообщений об ошибке — по нему проверки убирают их из базы.</summary>
     public const string TestReportPrefix = "[E2E] ";

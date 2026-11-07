@@ -27,6 +27,15 @@ public sealed class GesetzPortalDbContext(DbContextOptions<GesetzPortalDbContext
 
     public DbSet<GesetzPortal.Core.Translation.TitleTranslation> TitleTranslations => Set<GesetzPortal.Core.Translation.TitleTranslation>();
 
+    // Платные пакеты (шаг h, 07.11.2026)
+    public DbSet<GesetzPortal.Core.Packages.CustomerAccount> CustomerAccounts => Set<GesetzPortal.Core.Packages.CustomerAccount>();
+
+    public DbSet<GesetzPortal.Core.Packages.CreditEntry> CreditEntries => Set<GesetzPortal.Core.Packages.CreditEntry>();
+
+    public DbSet<GesetzPortal.Core.Packages.PackageOrder> PackageOrders => Set<GesetzPortal.Core.Packages.PackageOrder>();
+
+    public DbSet<GesetzPortal.Core.Packages.LoginToken> LoginTokens => Set<GesetzPortal.Core.Packages.LoginToken>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // Расширение pgvector для смыслового поиска
@@ -35,6 +44,9 @@ public sealed class GesetzPortalDbContext(DbContextOptions<GesetzPortalDbContext
         modelBuilder.HasPostgresExtension("pg_trgm");
         // Прогрев индексов поиска при запуске сайта (D49a): после перезапуска базы первые поиски шли 1–8 с
         modelBuilder.HasPostgresExtension("pg_prewarm");
+
+        // Номера квитанций пакетов — по порядку, без повторов (шаг h)
+        modelBuilder.HasSequence<int>(Configurations.PackageOrderConfiguration.ReceiptSequence);
 
         // Все настройки таблиц лежат в папке Configurations, по файлу на сущность
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(GesetzPortalDbContext).Assembly);

@@ -75,6 +75,8 @@ public class VisibleLanguagesTests
         Assert.False(json.RootElement.GetProperty("LegalPages").GetProperty("Enabled").GetBoolean());
         // Редакционная проверка и сообщения об ошибках (D46) — только локально у владельца
         Assert.False(json.RootElement.GetProperty("Editorial").GetProperty("Enabled").GetBoolean());
+        // Платные пакеты (шаг h) — только локально: тестовый банк, письма в журнал; после заключения юриста по RDG (D29)
+        Assert.False(json.RootElement.GetProperty("Packages").GetProperty("Enabled").GetBoolean());
         Assert.Equal("Off", json.RootElement.GetProperty("QueryRewrite").GetProperty("Provider").GetString());
     }
 

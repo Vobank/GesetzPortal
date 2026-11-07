@@ -1,0 +1,82 @@
+@page "/{Lang}/konto/quittung/{Id:guid}"
+@using GesetzPortal.Core.Packages
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Packages
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject CreditLedger Ledger
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Квитанция (шаг h, 07.11.2026): номер по порядку, дата, продавец (места [Name], [Anschrift], [E-Mail]), сумма без НДС,
+   НДС и итого. Какие реквизиты нужны в счёте (§ 14 UStG, Kleinbetragsrechnung § 33 UStDV) и нужен ли НДС вообще
+   (Kleinunternehmer, § 19 UStG) — вопрос к налоговому консультанту. Тестовая оплата помечена. *@
+
+<PageTitle>@X("receipt") – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-narrow packages-page">
+    <Trail UpHref="@($"/{Lang}/konto")" UpLabel="@X("accountTitle")"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(X("accountTitle"), $"/{Lang}/konto"), new TrailItem(X("receipt"))])" />
+
+    @if (_order is { ReceiptNumber: { } number, PaidAt: { } paidAt } o)
+    {
+        var vat = PackageOffer.VatPart(o.PriceCents, o.VatPercent);
+        <article class="receipt" lang="@Offer.TextLanguage(Lang)">
+            <p class="topic-draft">@X("draft")</p>
+            @if (o.PaymentProvider == TestPaymentProvider.ProviderName)
+            {
+                <p class="receipt__test">@X("receiptTest")</p>
+            }
+            <h1>@X("receiptTitle", number)</h1>
+            <p>@X("receiptSeller")</p>
+            <dl class="order-summary">
+                <dt>@X("receiptDate")</dt>
+                <dd>@PackageEndpoints.BerlinTime(paidAt)</dd>
+                <dt>@X("orderPackage")</dt>
+                <dd>@X($"packageName_{o.PackageCode}") · @X("credits", o.Credits)</dd>
+                <dt>@X("receiptNet")</dt>
+                <dd>@Offer.Money(o.PriceCents - vat, Lang)</dd>
+                <dt>@X("receiptVat", o.VatPercent)</dt>
+                <dd>@Offer.Money(vat, Lang)</dd>
+                <dt>@X("receiptGross")</dt>
+                <dd><strong>@Offer.Money(o.PriceCents, Lang)</strong></dd>
+                @if (o.Status == PackageOrderStatus.Withdrawn)
+                {
+                    <dt>@X("status_Withdrawn")</dt>
+                    <dd>@PackageEndpoints.BerlinTime(o.WithdrawnAt!.Value) · −@Offer.Money(o.RefundCents ?? 0, Lang)</dd>
+                }
+            </dl>
+            <p class="note">@o.Id.ToString("N")</p>
+        </article>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [Parameter] public Guid Id { get; set; }
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+
+    private PackageOrder? _order;
+
+    private string X(string key, params object[] args) => Offer.Text(Lang, key, args);
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang))
+        {
+            Nav.NotFound();
+            return;
+        }
+        var ct = HttpContext?.RequestAborted ?? default;
+        if (await AccountSession.CurrentAsync(HttpContext, Ledger, ct) is not { } account)
+        {
+            Nav.NavigateTo($"/{Lang}/konto/anmelden");
+            return;
+        }
+        _order = await Ledger.FindOrderAsync(Id, account.Id, ct);
+        if (_order?.ReceiptNumber is null) Nav.NotFound();
+    }
+}

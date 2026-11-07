@@ -1,0 +1,71 @@
+@page "/{Lang}/pakete"
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Packages
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Пакеты ответов (шаг h, 07.11.2026). Цены и все тексты — Infrastructure/Packages/packages.json (одно место, черновик);
+   de и ru, остальные языки — немецкий. На запущенном сайте выключено (Packages:Enabled). *@
+
+<PageTitle>@X("packagesTitle") – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-reading packages-page">
+    <Trail UpHref="@($"/{Lang}")" UpLabel="@T["NavHome"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(X("packagesTitle"))])" />
+
+    <div lang="@TextLang">
+    <p class="topic-draft">@X("draft")</p>
+
+    <header class="page-head">
+        <h1>@X("packagesTitle")</h1>
+        <p class="lede">@X("packagesLead")</p>
+    </header>
+
+    <ul class="package-list">
+        @foreach (var p in Offer.Packages)
+        {
+            <li class="package">
+                <h2>@X($"packageName_{p.Code}")</h2>
+                <p class="package__credits">@X("credits", p.Credits)</p>
+                <p class="package__price">@X("price", Offer.Money(p.PriceCents, Lang), Offer.VatPercent)</p>
+                <p class="package__each">@X("perAnswer", Offer.Money((int)Math.Round(p.PriceCents / (decimal)p.Credits), Lang))</p>
+                <a class="button" href="@($"/{Lang}/pakete/bestellen/{p.Code}")">@X("choose")</a>
+            </li>
+        }
+    </ul>
+
+    @if (Offer.FreeCreditsOnSignup > 0)
+    {
+        <p>@X("freeCredits", Offer.FreeCreditsOnSignup)</p>
+    }
+    @if (!Offer.ChargeRefusals)
+    {
+        <p class="note">@X("noChargeRefusals")</p>
+    }
+
+    <section class="package-withdrawal">
+        <h2>@X("withdrawalInfoTitle")</h2>
+        <p>@X("withdrawalInfo")</p>
+    </section>
+
+    <p><a href="@($"/{Lang}/konto")">@X("accountTitle") →</a></p>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+
+    private string TextLang => Offer.TextLanguage(Lang);
+
+    private string X(string key, params object[] args) => Offer.Text(Lang, key, args);
+
+    protected override void OnInitialized()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) Nav.NotFound();
+    }
+}

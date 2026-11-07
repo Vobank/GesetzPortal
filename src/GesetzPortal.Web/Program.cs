@@ -45,6 +45,17 @@ builder.Services.AddSingleton(builder.Configuration.GetSection(GesetzPortal.Web.
 // Impressum и Datenschutz (шаг b выходных 07.11.2026) — черновики, на запущенном сайте выключены
 builder.Services.AddSingleton(builder.Configuration.GetSection(GesetzPortal.Web.Legal.LegalPagesOptions.Section).Get<GesetzPortal.Web.Legal.LegalPagesOptions>()
     ?? new GesetzPortal.Web.Legal.LegalPagesOptions());
+// Платные пакеты (шаг h): цены и тексты — packages.json; оплата — только тестовый банк, письма — только в журнал
+var packageOptions = builder.Configuration.GetSection(GesetzPortal.Web.Packages.PackageOptions.Section).Get<GesetzPortal.Web.Packages.PackageOptions>()
+    ?? new GesetzPortal.Web.Packages.PackageOptions();
+if (packageOptions.Enabled && builder.Environment.IsProduction())
+    throw new InvalidOperationException("Packages:Enabled в рабочем режиме: нет почтового и платёжного сервиса (только заглушки) и нет заключения юриста — выключите.");
+builder.Services.AddSingleton(packageOptions);
+builder.Services.AddSingleton(GesetzPortal.Infrastructure.Packages.PackageOffer.Load());
+builder.Services.AddTransient<GesetzPortal.Infrastructure.Packages.CreditLedger>();
+builder.Services.AddTransient<GesetzPortal.Infrastructure.Packages.LoginLinks>();
+builder.Services.AddSingleton<GesetzPortal.Infrastructure.Packages.IPackageMailer, GesetzPortal.Infrastructure.Packages.DevelopmentLogMailer>();
+builder.Services.AddSingleton<GesetzPortal.Infrastructure.Packages.IPaymentProvider, GesetzPortal.Infrastructure.Packages.TestPaymentProvider>();
 // Редакционная проверка и сообщения об ошибках для владельца (D46) — только локально, файлы репозитория
 var editorialOptions = builder.Configuration.GetSection(GesetzPortal.Web.Editorial.EditorialOptions.Section).Get<GesetzPortal.Web.Editorial.EditorialOptions>()
     ?? new GesetzPortal.Web.Editorial.EditorialOptions();
@@ -209,6 +220,7 @@ app.MapPost("/{lang}/suchen", async (string lang, HttpContext context, SearchQue
 // «Сообщить об ошибке»: адрес страницы и текст человека
 ErrorReports.Map(app);
 GesetzPortal.Web.Editorial.EditorialAccess.Map(app);
+GesetzPortal.Web.Packages.PackageEndpoints.Map(app, packageOptions);
 
 // Проверка здоровья (D31): 200 — сайт и база работают, 503 — база недоступна. Для Docker и мониторинга; без подробностей.
 app.MapGet("/health", async (GesetzPortal.Infrastructure.Reading.SiteHealth health, HttpContext context) =>

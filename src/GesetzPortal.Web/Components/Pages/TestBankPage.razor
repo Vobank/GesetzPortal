@@ -1,0 +1,69 @@
+@page "/{Lang}/pakete/testbank/{Id:guid}"
+@using GesetzPortal.Core.Packages
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Packages
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject CreditLedger Ledger
+@inject IWebHostEnvironment Env
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* «Тестовый банк» (шаг h, 07.11.2026, решение владельца: оплата — только заглушка в коде, никаких аккаунтов у платёжных
+   сервисов). Здесь потом будет страница настоящего платёжного сервиса. В рабочем режиме страницы нет. *@
+
+<PageTitle>@X("testBankTitle") – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-narrow packages-page">
+    @if (_order is { } o)
+    {
+        <div class="testbank" lang="@Offer.TextLanguage(Lang)">
+            <p class="topic-draft">@X("draft")</p>
+            <header class="page-head">
+                <h1>@X("testBankTitle")</h1>
+                <p class="lede">@X("testBankLead")</p>
+            </header>
+            <p>@X($"packageName_{o.PackageCode}") · @X("credits", o.Credits)</p>
+            <p><strong>@Offer.Money(o.PriceCents, Lang)</strong></p>
+            <form method="post" action="@($"/{Lang}/konto-aktion/testbank/{o.Id:N}/bezahlen")">
+                <AntiforgeryToken />
+                <button class="button" type="submit">@X("testBankPay")</button>
+            </form>
+            <form method="post" action="@($"/{Lang}/konto-aktion/testbank/{o.Id:N}/abbrechen")">
+                <AntiforgeryToken />
+                <button class="button-secondary" type="submit">@X("testBankCancel")</button>
+            </form>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [Parameter] public Guid Id { get; set; }
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+
+    private PackageOrder? _order;
+
+    private string X(string key, params object[] args) => Offer.Text(Lang, key, args);
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Options.Enabled || Env.IsProduction() || !SupportedLanguages.IsSupported(Lang))
+        {
+            Nav.NotFound();
+            return;
+        }
+        var ct = HttpContext?.RequestAborted ?? default;
+        if (await AccountSession.CurrentAsync(HttpContext, Ledger, ct) is not { } account)
+        {
+            Nav.NavigateTo($"/{Lang}/konto/anmelden");
+            return;
+        }
+        _order = await Ledger.FindOrderAsync(Id, account.Id, ct);
+        if (_order is null || _order.PaymentProvider != TestPaymentProvider.ProviderName) Nav.NotFound();
+        else if (_order.Status != PackageOrderStatus.Pending) Nav.NavigateTo($"/{Lang}/konto");
+    }
+}

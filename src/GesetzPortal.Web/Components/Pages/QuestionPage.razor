@@ -11,6 +11,9 @@
 @inject SearchQueryStore Store
 @inject NavigationManager Nav
 @inject ILogger<QuestionPage> Logger
+@inject GesetzPortal.Web.Packages.PackageOptions Packages
+@inject GesetzPortal.Infrastructure.Packages.PackageOffer Offer
+@inject GesetzPortal.Infrastructure.Packages.CreditLedger Ledger
 @inject IStringLocalizer<SharedResource> T
 
 <PageTitle>@T["QuestionHeading"] – GesetzPortal</PageTitle>
@@ -54,7 +57,25 @@
             <p class="question-form__what">@T["GetAnswerWhat"]</p>
             @* Заметное уведомление ДО отправки (решение владельца 03.11.2026) *@
             <p class="consult-notice" role="note">@T["ConsultationNotice"]</p>
-            <p class="get-answer__price"><strong>@T["GetAnswerPriceLabel"]</strong> <span class="get-answer__placeholder">@T["GetAnswerPricePlaceholder"]</span></p>
+            @if (Packages.ChargeQuestions)
+            {
+                @* Пакеты (шаг h): одна консультация из пакета; без входа или без остатка — ссылки, а не ответ *@
+                <p class="get-answer__price" lang="@Offer.TextLanguage(Lang)">
+                    @if (_balance is { } balance)
+                    {
+                        @Offer.Text(Lang, "perAnswerCharged") <text> </text>@Offer.Text(Lang, "creditsLeft", balance)
+                        <text> · </text><a href="@($"/{Lang}/pakete")">@Offer.Text(Lang, "buyMore")</a>
+                    }
+                    else
+                    {
+                        @Offer.Text(Lang, "needLogin") <text> </text><a href="@LoginUrl">@Offer.Text(Lang, "loginTitle")</a>
+                    }
+                </p>
+            }
+            else
+            {
+                <p class="get-answer__price"><strong>@T["GetAnswerPriceLabel"]</strong> <span class="get-answer__placeholder">@T["GetAnswerPricePlaceholder"]</span></p>
+            }
             <button class="button" type="submit">@T["QuestionButton"]</button>
         </form>
     }
@@ -71,6 +92,14 @@
 
         case State.RateLimited:
             <p class="answer-message">@T["AnswerRateLimited"]</p>
+            break;
+
+        case State.NeedLogin:
+            <p class="answer-message" lang="@Offer.TextLanguage(Lang)">@Offer.Text(Lang, "needLogin") <a href="@LoginUrl">@Offer.Text(Lang, "loginTitle")</a></p>
+            break;
+
+        case State.NeedCredits:
+            <p class="answer-message" lang="@Offer.TextLanguage(Lang)">@Offer.Text(Lang, "needCredits") <a href="@($"/{Lang}/pakete")">@Offer.Text(Lang, "buyMore")</a></p>
             break;
 
         case State.Unavailable:
@@ -193,7 +222,32 @@
 
     [CascadingParameter] public HttpContext? HttpContext { get; set; }
 
-    private enum State { None, Working, RateLimited, Unavailable, OffTopic, Unreliable, NoBasis, Answer }
+    private enum State { None, Working, RateLimited, NeedLogin, NeedCredits, Unavailable, OffTopic, Unreliable, NoBasis, Answer }
+
+    // Пакеты (шаг h): остаток того, кто вошёл (null — не вошёл); списание до вызова модели, возврат — если ответа не было
+    private int? _balance;
+    private Guid? _accountId;
+    private long? _consumption;
+
+    private string LoginUrl => $"/{Lang}/konto/anmelden?zurueck={Uri.EscapeDataString($"/{Lang}/frage")}";
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Packages.ChargeQuestions) return;
+        var account = await GesetzPortal.Web.Packages.AccountSession.CurrentAsync(HttpContext, Ledger, HttpContext?.RequestAborted ?? default);
+        _accountId = account?.Id;
+        if (account is not null) _balance = await Ledger.BalanceAsync(account.Id, HttpContext?.RequestAborted ?? default);
+    }
+
+    /// <summary>Ответа по существу не было — консультация возвращается (packages.json: chargeRefusals).</summary>
+    private async Task RefundAsync(string note)
+    {
+        if (_accountId is { } account && _consumption is { } id && !Offer.ChargeRefusals)
+        {
+            await Ledger.RefundAsync(account, id, note, CancellationToken.None);
+            _consumption = null;
+        }
+    }
 
     private State _state;
     private ConsultationResult? _result;
@@ -222,6 +276,21 @@
             return;
         }
 
+        if (Packages.ChargeQuestions)
+        {
+            if (_accountId is not { } account)
+            {
+                _state = State.NeedLogin;
+                return;
+            }
+            _consumption = await Ledger.TryConsumeAsync(account, HttpContext?.RequestAborted ?? default);
+            if (_consumption is null)
+            {
+                _state = State.NeedCredits;
+                return;
+            }
+        }
+
         // Страница уходит сразу со строкой «Auskunft wird erstellt …», ответ дописывается (StreamRendering)
         _state = State.Working;
         await Task.Yield();
@@ -241,6 +310,7 @@
                 Logger.LogWarning(new EventId(4101, "InventedCitation"),
                     "Консультация: выдуманная норма {Citation} — ответ не показан (модель {Model})", invented.Text, result.Model);
                 _state = State.Unreliable;
+                await RefundAsync("Unreliable");
                 return;
             }
 
@@ -259,10 +329,12 @@
                     break;
                 case ConsultationStatus.OffTopic:
                     _state = State.OffTopic;
+                    await RefundAsync("OffTopic");
                     break;
                 default:
                     _area = await AreaOfAsync(result.Hints.Select(h => h.LawSlug).FirstOrDefault());
                     _state = State.NoBasis;
+                    await RefundAsync(result.Status.ToString());
                     break;
             }
         }
@@ -270,6 +342,7 @@
         {
             Logger.LogWarning("Консультация недоступна: {Error}", ex.GetType().Name);
             _state = State.Unavailable;
+            await RefundAsync("Unavailable");
         }
     }
 
