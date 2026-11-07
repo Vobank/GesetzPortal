@@ -70,6 +70,19 @@ public sealed record SearchResult(string Query, IReadOnlyList<SearchHit> Hits, b
     IReadOnlyList<float>? QueryEmbedding = null)
 {
     // QueryEmbedding — вектор исходного вопроса (bge-m3, свой сервер): для определения темы (D37) без второго расчёта
+    /// <summary>Сколько норм назвала модель (вариант «Norms»), какие из них есть в базе, и её строка как есть.</summary>
+    public int NormCandidatesClaimed { get; init; }
+    public IReadOnlyList<int> NormCandidates { get; init; } = [];
+    /// <summary>Нормы модели, далёкие от вопроса по смыслу (S21): не выше 6-го места.</summary>
+    public IReadOnlyList<int> NormCandidatesFar { get; init; } = [];
+    public string? NormCandidatesText { get; init; }
+
+    /// <summary>
+    /// Вектор вопроса после исправления транслита, раскладки (S17) и опечаток (S14c), если исправлялся: тема и право земель по нему, когда
+    /// по исходному не определились (o4-7: «deti ne chodad v schkoly» — 0,576 при пороге 0,60, кириллицей — 0,656).
+    /// </summary>
+    public IReadOnlyList<float>? NormalizedQueryEmbedding { get; init; }
+
     public IReadOnlyList<SynonymMatch> Terms => Synonyms ?? [];
 
     /// <summary>
@@ -183,9 +196,14 @@ public sealed partial class LawSearch(
         var rewritten = rewrite?.Query;
         if (rewritten is not null && string.Equals(rewritten, query, StringComparison.OrdinalIgnoreCase)) rewritten = null;
         var rewrittenRanking = rewritten is null ? null : await RankAsync(rewritten, sources, scope, ct);
-        var ranking = rewrittenRanking is null ? main : Merge(main, rewrittenRanking, searchOptions.RewriteWeight);
+        var ranking = main;
+        IReadOnlyList<float>? normalizedVector = null;
         if (normalized is not null && searchOptions.ScriptNormalization == ScriptNormalization.Merge)
-            ranking = Merge(ranking, await RankAsync(normalized, sources, scope, ct));
+        {
+            var normalizedRanking = await RankAsync(normalized, sources, scope, ct);
+            normalizedVector = normalizedRanking.QueryVector;
+            ranking = Merge(ranking, normalizedRanking);
+        }
         // Без модели (замер «потолка», вариант «в»): без приветствий, по частям — каждая часть ещё одним списком
         if (searchOptions.SplitQuestion && QuestionSplitter.Split(normalized ?? query) is { } parts)
             foreach (var part in parts)
@@ -193,7 +211,36 @@ public sealed partial class LawSearch(
         // Опечатки (S14c): исправленный по словарю вопрос — ещё один список, исходный не заменяется
         var forTypos = normalized ?? query;
         var corrected = searchOptions.UseTypoCorrection && HasCyrillic(forTypos) ? (await TypoCorrectorAsync(ct)).Correct(forTypos) : null;
-        if (corrected is not null) ranking = Merge(ranking, await RankAsync(corrected, sources, scope, ct));
+        if (corrected is not null)
+        {
+            var correctedRanking = await RankAsync(corrected, sources, scope, ct);
+            // Для темы и права земель — вектор самого исправленного текста (транслит и опечатки)
+            normalizedVector = correctedRanking.QueryVector ?? normalizedVector;
+            ranking = Merge(ranking, correctedRanking);
+        }
+        // Переписанный вопрос и нормы-кандидаты — после всех списков по исходному вопросу (S20): Merge считает только места,
+        // и каждое следующее объединение с весом 1 (транслит, опечатки) уравнивало накопленный список с новым — вес 3
+        // «размывался» (o4-9: модель назвала все три нужные нормы, а на странице их не было в первых 20)
+        if (rewrittenRanking is not null) ranking = Merge(ranking, rewrittenRanking, searchOptions.RewriteWeight);
+        // Нормы-кандидаты модели (вариант «Norms»): каждая проверяется по базе — несуществующие выброшены; найденные — ещё
+        // один список с тем же весом, что переписанный вопрос (не как прямая ссылка: модель может ошибиться)
+        // Защита (решение владельца 07.11.2026, S21): поднимается только норма, которую и поиск по смыслу считает достаточно
+        // близкой к вопросу (абзац или паспорт, по исходному или исправленному тексту); остальные — с 6-го места, ниже пятёрки
+        var claimed = 0;
+        var candidateIds = new List<int>();
+        var candidateDistances = new Dictionary<int, double>();
+        var farIds = new List<int>();
+        // Только поиск по всем законам (страница сайта): консультация ищет по ядру (S10), норма модели могла бы оказаться вне него
+        if (rewrite is { Norms: { } normsText } && scope == SearchScope.AllLaws)
+        {
+            claimed = ReferenceExtractor.Extract(normsText).Count(r => r.LawAbbreviation is not null);
+            candidateIds = await CitedNormsAsync(normsText, ct);
+            candidateDistances = await CandidateDistancesAsync(candidateIds, [main.QueryVector, normalizedVector], ct);
+            var close = candidateIds.Where(id => candidateDistances.TryGetValue(id, out var d) && d <= searchOptions.CandidateMaxDistance).ToList();
+            farIds = [.. candidateIds.Except(close)];
+            if (close.Count > 0)
+                ranking = Merge(ranking, new Ranking([.. close.Select(id => (id, new Candidate()))], [], false), searchOptions.RewriteWeight);
+        }
         // Бытовые слова → термин закона (S16c): немецкие термины словаря, найденные в вопросе («алименты» → Unterhalt),
         // — ещё один список поиска, как переписанный вопрос, но без модели и без передачи данных
         var expansion = searchOptions.UseSynonyms && searchOptions.DictionaryExpansion && rewritten is null
@@ -209,6 +256,12 @@ public sealed partial class LawSearch(
         var top = searchOptions.MainLawsBlock != MainLawsBlock.Off && scope == SearchScope.AllLaws
             ? await MainLawsFirstAsync(ranking.Ordered, limit, ct)
             : ranking.Ordered.Take(limit).ToList();
+        if (farIds.Count > 0)
+        {
+            var byId = top.ToDictionary(t => t.NormId, t => t.Candidate);
+            top = [.. PlaceFarCandidates([.. top.Select(t => t.NormId)], farIds, searchOptions.FarCandidatePosition, limit)
+                .Select(id => (id, byId.GetValueOrDefault(id) ?? new Candidate { Distance = candidateDistances.GetValueOrDefault(id) }))];
+        }
 
         // Словарь синонимов: нормы терминов добавляются после найденного, найденное не вытесняется.
         // Слова ищутся и в переписанном запросе («Mietkaution», «Schwarzfahren»), но подсказка на странице
@@ -224,7 +277,69 @@ public sealed partial class LawSearch(
 
         var hits = await BuildHitsAsync(top, ranking.Subsections, ct);
         return new SearchResult(query, hits, ranking.MeaningUsed, matches, rewritten, dictionaryIds, Closeness(main),
-            rewrittenRanking is null ? null : Closeness(rewrittenRanking), notLegal, main.QueryVector);
+            rewrittenRanking is null ? null : Closeness(rewrittenRanking), notLegal, main.QueryVector)
+        {
+            NormCandidatesClaimed = claimed,
+            NormCandidates = candidateIds,
+            NormCandidatesFar = farIds,
+            NormCandidatesText = rewrite?.Norms,
+            NormalizedQueryEmbedding = normalizedVector,
+        };
+    }
+
+    /// <summary>
+    /// Нормы модели, далёкие от вопроса (S21), — сразу после первых <paramref name="position"/> − 1 мест, в порядке модели.
+    /// Норма, которая и без того в первых местах (нашлась обычным поиском), остаётся на своём месте.
+    /// </summary>
+    public static List<int> PlaceFarCandidates(IReadOnlyList<int> top, IReadOnlyList<int> far, int position, int limit)
+    {
+        var head = Math.Max(0, position - 1);
+        var keep = top.Take(head).ToHashSet();
+        var moving = far.Where(id => !keep.Contains(id)).Distinct().ToList();
+        var rest = top.Where(id => !moving.Contains(id)).ToList();
+        rest.InsertRange(Math.Min(head, rest.Count), moving);
+        return [.. rest.Take(limit)];
+    }
+
+    /// <summary>
+    /// Близость норм модели к вопросу (S21): наименьшее косинусное расстояние по абзацам действующей редакции и по русскому
+    /// паспорту — до каждого из векторов (исходный вопрос, исправленный транслит и опечатки). Норм не больше пяти — точный
+    /// перебор их абзацев, без индекса.
+    /// </summary>
+    private async Task<Dictionary<int, double>> CandidateDistancesAsync(List<int> normIds, IEnumerable<IReadOnlyList<float>?> vectors,
+        CancellationToken ct)
+    {
+        var result = new Dictionary<int, double>();
+        if (normIds.Count == 0) return result;
+        var ids = normIds.ToArray();
+        foreach (var v in vectors)
+        {
+            if (v is null || v.Count == 0) continue;
+            var vector = new Vector(v.ToArray());
+            var rows = await db.Database.SqlQuery<CandidateDistanceRow>($"""
+                SELECT x."NormId", MIN(x."Distance") AS "Distance" FROM (
+                    SELECT v."NormId", (e."Embedding" <=> {vector})::float8 AS "Distance"
+                    FROM "SubsectionEmbeddings" e
+                    JOIN "Subsections" s ON s."Id" = e."SubsectionId"
+                    JOIN "NormVersions" v ON v."Id" = s."NormVersionId" AND v."ValidTo" IS NULL
+                    WHERE e."Model" = {embeddings.Model} AND v."NormId" = ANY({ids})
+                    UNION ALL
+                    SELECT t."NormId", (t."Embedding" <=> {vector})::float8
+                    FROM "TranslatedNormTitles" t
+                    WHERE t."LanguageCode" = {TranslatedLanguage} AND t."Model" = {embeddings.Model} AND t."NormId" = ANY({ids})
+                ) x
+                GROUP BY x."NormId"
+                """).ToListAsync(ct);
+            foreach (var r in rows)
+                result[r.NormId] = result.TryGetValue(r.NormId, out var d) ? Math.Min(d, r.Distance) : r.Distance;
+        }
+        return result;
+    }
+
+    private sealed class CandidateDistanceRow
+    {
+        public int NormId { get; set; }
+        public double Distance { get; set; }
     }
 
     /// <summary>Запрос из немецких терминов словаря, найденных в вопросе (S16c); null — ничего не найдено.</summary>

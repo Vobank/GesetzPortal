@@ -18,4 +18,6 @@ public interface IQueryRewriter
 /// </summary>
 /// <param name="IsLegal">Модель считает текст вопросом, на который может ответить право Германии.</param>
 /// <param name="Query">Немецкий поисковый запрос; null — не правовой вопрос (модели незачем его писать).</param>
-public sealed record QueryRewrite(bool IsLegal, string? Query);
+/// <param name="Norms">Нормы-кандидаты модели («§ 123 StGB; § 19 StGB», вариант инструкций «Norms», замер 07.11.2026); каждая
+/// проверяется по базе, несуществующие выбрасываются.</param>
+public sealed record QueryRewrite(bool IsLegal, string? Query, string? Norms = null);

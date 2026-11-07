@@ -1,0 +1,270 @@
+{
+ "Смотри, хозяин хочет меня веселить, чтобы вселить своего друга.": {
+  "query": "Wohnraummiete Kündigung Vermieter berechtigtes Interesse Eigenbedarf Familienangehörige Kündigungsfrist Widerspruch Härte Räumung Rückgabe Wohnung",
+  "norms": "§ 573 BGB; § 573c BGB; § 574 BGB; § 546 BGB"
+ },
+ "Когода я виселялса хоть и квартира в хорошем состояние мне не. Вернули залог.": {
+  "query": "Mietkaution Rückzahlung Mietende Vermieter Wohnungsrückgabe Mietsache Zustand Abrechnung Frist Schönheitsreparaturen Einbehalt Ersatzansprüche",
+  "norms": "§ 551 BGB; § 546 BGB; § 548 BGB; § 273 BGB; § 556 BGB"
+ },
+ "Не могу понять, вроде работал хорошо, но меня уволили и не могу понять уволили ли меня законно или нет. Разве мне не должны были сообщить за какой-то определений срок?": {
+  "query": "Kündigung Arbeitsverhältnis Kündigungsfrist Schriftform Kündigungsschutz Arbeitgeber Arbeitnehmer Probezeit Klagefrist Kündigungsschutzklage",
+  "norms": "§ 622 BGB; § 623 BGB; § 1 KSchG; § 3 KSchG; § 626 BGB"
+ },
+ "Смотри я вот устроился на работу и мне ин7интересно сколько у меня отпускных дней. Не мог бы ли ти мне подсказать сколько итх у меня. Если я. Не использовал все свои отпускные дни в конце года мог у ли я ими воспользоваться в следуйшем году?": {
+  "query": "Urlaubsanspruch Mindesturlaub Werktage Wartezeit Übertragung Folgejahr Übertragungszeitraum 31. März Verfall Urlaubsabgeltung",
+  "norms": "§ 3 BUrlG; § 7 BUrlG; § 4 BUrlG; § 5 BUrlG"
+ },
+ "Я беженец и должен был сегодня пойти на назначений термин, но мне как-то урезали ежемесячную выплату.": {
+  "query": "Asylbewerberleistungsgesetz Leistungskürzung Leistungseinschränkung Mitwirkungspflicht Termin Versäumnis Grundleistungen Ermessen Anhörung Rücknahme",
+  "norms": "§ 1a AsylbLG; § 1 AsylbLG; § 66 SGB I; § 60 SGB I"
+ },
+ "Кто в германии может получить пособие? Кем нужно для этого быть?": {
+  "query": "Sozialleistungen Anspruchsberechtigte Voraussetzungen Staatsangehörigkeit Aufenthaltserlaubnis gewöhnlicher Aufenthalt Erwerbsfähigkeit Hilfebedürftigkeit Bürgergeld Kindergeld",
+  "norms": "§ 7 SGB II; § 30 SGB I; § 62 EStG; § 7 SGB XII; § 1 AsylbLG"
+ },
+ "Я беженец с Украине проживающий в германии уже 4 года. Меня интересует то, что хотел бы продлить срок продолжительного вида жжительства.  Могу ли я это сделать и что мне для этого нужно.": {
+  "query": "Verlängerung Aufenthaltserlaubnis vorübergehender Schutz Ukraine Niederlassungserlaubnis Daueraufenthalt Voraussetzungen Lebensunterhalt Sprachkenntnisse Ausländerbehörde",
+  "norms": "§ 24 AufenthG; § 26 AufenthG; § 9 AufenthG; § 9a AufenthG"
+ },
+ "Я в данный момент находился беженцам из Израиля и мне отказали в убежище. Что мне делать?": {
+  "query": "Asylantrag abgelehnt Klage Verwaltungsgericht Klagefrist Eilantrag Abschiebungsandrohung Bescheid Bundesamt Rechtsbehelf Asylverfahren",
+  "norms": "§ 74 AsylG; § 36 AsylG; § 34 AsylG; § 38 AsylG"
+ },
+ "Как получить мне как беженцу с Украине гражданство в германии и что для этого требуется? Сколько мне нужно тут прожить?": {
+  "query": "Einbürgerung Voraussetzungen Aufenthaltsdauer Anspruch Lebensunterhalt Sprachkenntnisse Integrationskurs Staatsangehörigkeit Ausländer Flüchtling Schutzstatus Mehrstaatigkeit",
+  "norms": "§ 10 StAG; § 8 StAG; § 12 StAG"
+ },
+ "Я каждый день езжу на роботу на метро, но у меня списуют налог за то, что я езжу на машине, могу ли я вернуть этот налог или вообще его не платить?": {
+  "query": "Entfernungspauschale Arbeitsweg Werbungskosten Lohnsteuer öffentliche Verkehrsmittel Steuererklärung Veranlagung Erstattung",
+  "norms": "§ 9 EStG; § 39b EStG; § 42 AO"
+ },
+ "Я проникал на заброшенную клинику в швартсвальде с друзьями и походу полиция как-то об этом узнала. Мне пришлось от них письмо, что делать? Должен ли я прийти в полицию или мне нужно вообще скриватса?": {
+  "query": "Hausfriedensbruch Strafanzeige Vorladung Polizei Beschuldigter Aussageverweigerungsrecht Belehrung Strafverfahren Einstellung Geringfügigkeit",
+  "norms": "§ 123 StGB; § 136 StPO; § 163a StPO; § 153 StPO"
+ },
+ "Мой друг ехал в трамвае и тут в друг зашли канролери. Они решили проверить у всех билеты. Но у него его не оказалось.": {
+  "query": "Fahrkarte fehlt Kontrolle Straßenbahn erhöhtes Beförderungsentgelt Schwarzfahren Erschleichen von Leistungen Fahrgast ohne gültigen Fahrausweis",
+  "norms": "§ 265a StGB"
+ },
+ "Ко мне по делу пришол отказ из ведомства. Я вообще ничего об этом не знаю. Как его обжаловать?": {
+  "query": "Widerspruch Ablehnungsbescheid Behörde Frist Rechtsbehelf Verwaltungsakt Rechtsbehelfsbelehrung Verwaltungsgericht Klage",
+  "norms": "§ 70 VwGO; § 58 VwGO; § 74 VwGO; § 35 VwVfG"
+ },
+ "Я ехал в зоне 30 54 километра в час и ко мне пришло штраф. Что мне с ним делать и могу ли я что-то с этим порделоть? Например добиться снижения штрафа?": {
+  "query": "Geschwindigkeitsüberschreitung innerorts Tempo 30 Bußgeldbescheid Einspruch Geldbuße Verwarnungsgeld Fahrverbot Punkte Bußgeldkatalog",
+  "norms": "§ 3 Abs. 3 StVO; § 24 StVG; § 67 OWiG; § 17 OWiG; § 66 OWiG"
+ },
+ "Сламалса кран от канализации в доме, он был старим. То есть я его Никак не мог сломать. Могу ли я меньше платить?": {
+  "query": "Mietminderung Mangel Wohnung Wasserhahn Abfluss Spüle defekt Vermieter Instandhaltungspflicht Mietzahlung Anzeigepflicht",
+  "norms": "§ 536 BGB; § 535 BGB; § 536c BGB; § 536b BGB"
+ },
+ "Смотри, я сейчас работаю по контракту и у меня не полный рабочий день, а хотел бы перейти на полный рабочий день?": {
+  "query": "Teilzeit Vollzeit Verlängerung der Arbeitszeit Arbeitnehmer Anspruch Arbeitgeber Ablehnung Mitteilung Arbeitsplatz Teilzeitbeschäftigung",
+  "norms": "§ 9a TzBfG; § 7 TzBfG"
+ },
+ "Я например, если стану жить за счет пособия. Я буду платить за жилье со своего кармана или мне будет его оплачивать джобцентр?": {
+  "query": "Bürgergeld Kosten der Unterkunft Miete Jobcenter Übernahme angemessene Wohnungsgröße Heizkosten Leistungsberechtigter",
+  "norms": "§ 22 SGB II; § 19 SGB II; § 7 SGB II"
+ },
+ "У меня есть дети, за которых я получаю каждый месяц Киндергельд на сколько у меня от них меньше налогов я плачу?": {
+  "query": "Kindergeld Kinderfreibetrag Familienleistungsausgleich Einkommensteuer Günstigerprüfung Kinderfreibetrag Freibetrag Kinder Steuerermäßigung Veranlagung",
+  "norms": "§ 31 EStG; § 32 EStG; § 66 EStG; § 62 EStG"
+ },
+ "Джобцентр прислал письмо что я получил лишние деньги и теперь должен их вернуть. Я правда обязан всё отдать?": {
+  "query": "Überzahlung Bürgergeld Jobcenter Erstattung Rückforderung Aufhebung Bewilligungsbescheid Änderung der Verhältnisse Einkommen Anhörung Ratenzahlung Aufrechnung Widerspruch",
+  "norms": "§ 50 SGB X; § 48 SGB X; § 45 SGB X; § 42a SGB II; § 40 SGB II"
+ },
+ "Сколько у меня времени чтобы оспорить решение джобцентра? Письмо пришло неделю назад": {
+  "query": "Widerspruch Bescheid Jobcenter Frist Rechtsbehelfsbelehrung Zustellung Bekanntgabe Monat SGB II",
+  "norms": "§ 84 SGG; § 37 SGB X; § 86 SGG; § 39 SGB X"
+ },
+ "Хозяин квартиры хочет поднять квартплату уже второй раз. Может он поднимать сколько хочет?": {
+  "query": "Mieterhöhung Wohnraum Vergleichsmiete ortsübliche Miete Sperrfrist 15 Monate Kappungsgrenze Zustimmung Mieter Begründung Mietspiegel",
+  "norms": "§ 558 BGB; § 558a BGB; § 558 Abs. 3 BGB; § 557 BGB; § 558c BGB"
+ },
+ "Хочу съехать с квартиры. За сколько месяцев надо предупредить хозяина?": {
+  "query": "Mietverhältnis Wohnraum ordentliche Kündigung Mieter Kündigungsfrist drei Monate Mietvertrag unbefristet Kündigungsschreiben",
+  "norms": "§ 573c BGB; § 542 BGB"
+ },
+ "Я заболел и сижу дома с больничным. Сколько недель мне должен платить зарплату работодатель?": {
+  "query": "Entgeltfortzahlung im Krankheitsfall Arbeitnehmer Arbeitsunfähigkeit sechs Wochen Arbeitgeber Dauer Lohnfortzahlung",
+  "norms": "§ 3 EFZG; § 3 Abs. 1 EFZG; § 5 EFZG"
+ },
+ "Работаю на минижобе, платят 9 евро в час. Это вообще законно?": {
+  "query": "Mindestlohn Minijob Stundenlohn Unterschreitung Mindestlohngesetz Anspruch Nachzahlung Arbeitgeber Ordnungswidrigkeit Geringfügige Beschäftigung",
+  "norms": "§ 1 MiLoG; § 3 MiLoG; § 20 MiLoG; § 21 MiLoG"
+ },
+ "Начальник заставляет работать по 12 часов каждый день. Сколько часов в день можно работать по закону?": {
+  "query": "Arbeitszeit Höchstarbeitszeit täglich acht Stunden Ruhepause Ruhezeit Arbeitszeitgesetz Überstunden Werktag",
+  "norms": "§ 3 ArbZG; § 4 ArbZG; § 5 ArbZG; § 2 ArbZG"
+ },
+ "Я беременна, а на работе намекают что уволят. Они имеют право?": {
+  "query": "Kündigung Schwangerschaft Arbeitnehmerin Mutterschutz Kündigungsverbot Arbeitgeber Zustimmung Aufsichtsbehörde",
+  "norms": "§ 17 MuSchG; § 9 MuSchG; § 15 MuSchG"
+ },
+ "У меня через месяц кончается вид на жительство. Когда подавать на продление и что будет если не успеют до окончания?": {
+  "query": "Aufenthaltserlaubnis Verlängerung Antrag Frist Ablauf Gültigkeit Fortgeltungswirkung Ausländerbehörde Versäumnis",
+  "norms": "§ 81 AufenthG; § 81 Abs. 4 AufenthG; § 81 Abs. 3 AufenthG"
+ },
+ "Мне предложили работу в Германии, я инженер с дипломом. Какая нужна зарплата для голубой карты?": {
+  "query": "Blaue Karte EU Gehaltsgrenze Hochschulabschluss Beschäftigung Arbeitsvertrag Mindestgehalt Ingenieur Aufenthaltserlaubnis Hochqualifizierte",
+  "norms": "§ 19a AufenthG; § 18b AufenthG"
+ },
+ "Хочу забрать жену к себе в Германию. Что для этого нужно?": {
+  "query": "Familiennachzug Ehegatte Aufenthaltserlaubnis Voraussetzungen Lebensunterhalt Wohnraum Deutschkenntnisse Visum Ehefrau",
+  "norms": "§ 27 AufenthG; § 28 AufenthG; § 29 AufenthG; § 30 AufenthG; § 5 AufenthG"
+ },
+ "Через сколько лет можно получить бессрочный вид на жительство?": {
+  "query": "Niederlassungserlaubnis Voraussetzungen Aufenthaltstitel Aufenthaltszeit Lebensunterhalt Sicherung Integration Sprachkenntnisse Aufenthaltsgesetz",
+  "norms": "§ 9 AufenthG; § 9a AufenthG; § 26 AufenthG; § 28 AufenthG"
+ },
+ "Я забыл сдать налоговую декларацию вовремя. Будет штраф?": {
+  "query": "Verspätungszuschlag Einkommensteuererklärung Frist Versäumnis Steuerpflichtiger Festsetzung",
+  "norms": "§ 152 AO; § 149 AO; § 25 EStG"
+ },
+ "Сколько месяцев можно получать элтернгельд после рождения ребенка?": {
+  "query": "Elterngeld Bezugszeitraum Lebensmonate Kind Geburt Partnermonate Elterngeldbezug Dauer Anspruch Elternteil",
+  "norms": "§ 4 BEEG; § 4b BEEG; § 1 BEEG"
+ },
+ "Мы с мужем развелись, сколько он должен платить на ребенка алиментов?": {
+  "query": "Unterhalt minderjähriges Kind Barunterhalt Elternteil Trennung Scheidung Höhe Düsseldorfer Tabelle Bedarf Kindesunterhalt",
+  "norms": "§ 1601 BGB; § 1602 BGB; § 1603 BGB; § 1606 BGB; § 1612a BGB"
+ },
+ "Хотим развестись. Правда что надо год жить отдельно?": {
+  "query": "Ehescheidung Scheitern der Ehe Trennungsjahr Getrenntleben Antrag Scheidung",
+  "norms": "§ 1565 BGB; § 1566 BGB; § 1567 BGB"
+ },
+ "До какого возраста платят киндергельд, если ребенок учится в университете?": {
+  "query": "Kindergeld Altersgrenze 25 Jahre Berufsausbildung Studium Kind Anspruch Einkommensteuergesetz Berufsausbildungsverhältnis",
+  "norms": "§ 32 EStG; § 63 EStG; § 66 EStG"
+ },
+ "Купил куртку в интернет-магазине, она не понравилась. Могу я её вернуть просто так?": {
+  "query": "Widerruf Fernabsatzvertrag Online-Kauf Rückgabe Verbraucher Frist Rücksendung Kosten",
+  "norms": "§ 355 BGB; § 312g BGB; § 357 BGB; § 356 BGB"
+ },
+ "Меня поймали в супермаркете, я взял шоколадку и не заплатил. Что мне теперь будет?": {
+  "query": "Ladendiebstahl geringwertige Sache Diebstahl Wegnahme fremde bewegliche Sache Strafantrag Geldstrafe Einstellung geringe Schuld Strafverfahren",
+  "norms": "§ 242 StGB; § 248a StGB; § 153 StPO; § 153a StPO; § 40 StGB"
+ },
+ "Переехал на новую квартиру. За сколько дней нужно прописаться?": {
+  "query": "Anmeldung Wohnungswechsel Meldepflicht Bezug neue Wohnung Frist Meldebehörde Wohnungsgeber",
+  "norms": "§ 17 BMG; § 19 BMG"
+ },
+ "Съехал с квартиры, а хозяин требует заплатить за покраску стен и потертый пол. Я обязан?": {
+  "query": "Mietvertrag Beendigung Mietverhältnis Schönheitsreparaturen Rückgabe Mietsache Abnutzung vertragsgemäßer Gebrauch Schadensersatz Vermieter Kaution Abzug Renovierung Wohnung",
+  "norms": "§ 538 BGB; § 546 BGB; § 307 BGB; § 280 BGB"
+ },
+ "Соседи сверху каждую ночь шумят, жить невозможно. Можно платить за квартиру меньше?": {
+  "query": "Mietminderung Lärmbelästigung Nachbarn Wohnung Mangel Mietvertrag Vermieter Ruhestörung Nachtruhe Gebrauchstauglichkeit",
+  "norms": "§ 536 BGB; § 536c BGB; § 535 BGB; § 541 BGB; § 823 BGB"
+ },
+ "Хозяин продает квартиру, в которой я живу. Новый владелец может меня выгнать?": {
+  "query": "Verkauf Mietwohnung Erwerber Eintritt Mietverhältnis Kauf bricht nicht Miete Kündigung Eigentümerwechsel Kündigungsschutz Vermieter berechtigtes Interesse Eigenbedarf Kündigungsfrist",
+  "norms": "§ 566 BGB; § 573 BGB; § 573c BGB"
+ },
+ "Работодатель уже два месяца не платит зарплату. Что мне делать?": {
+  "query": "Arbeitgeber Zahlungsverzug Lohn Gehalt ausstehend Arbeitnehmer Zurückbehaltungsrecht Kündigung fristlos Schadensersatz",
+  "norms": "§ 614 BGB; § 273 BGB; § 323 BGB; § 626 BGB; § 611a BGB"
+ },
+ "Меня уволили, сколько у меня времени чтобы пойти в суд?": {
+  "query": "Kündigung Kündigungsschutzklage Frist drei Wochen Arbeitsgericht Zugang Kündigungsschreiben Arbeitnehmer Klage",
+  "norms": "§ 4 KSchG; § 13 KSchG; § 7 KSchG; § 1 KSchG; § 17 TzBfG"
+ },
+ "У меня испытательный срок. За сколько дней меня могут уволить?": {
+  "query": "Probezeit Kündigung Kündigungsfrist Arbeitsverhältnis Probezeit sechs Monate Arbeitgeber Arbeitnehmer Kündigungsschutz Wartezeit",
+  "norms": "§ 622 BGB; § 1 KSchG; § 626 BGB"
+ },
+ "Я студент из другой страны, учусь в Германии. Сколько мне можно работать?": {
+  "query": "Studierende Drittstaatsangehörige Erwerbstätigkeit Arbeitszeit Aufenthaltserlaubnis Studium Nebentätigkeit Tage Jahr",
+  "norms": "§ 16b AufenthG"
+ },
+ "Какой уровень немецкого нужен, чтобы получить гражданство?": {
+  "query": "Einbürgerung Voraussetzungen Sprachkenntnisse Niveau B1 Deutsch Gemeinsamer europäischer Referenzrahmen Nachweis Staatsangehörigkeit Einbürgerungsanspruch",
+  "norms": "§ 10 StAG; § 8 StAG; § 9 StAG"
+ },
+ "Хочу привезти жену и детей. Нужна ли для этого квартира определенного размера?": {
+  "query": "Familiennachzug Ehegatte minderjährige Kinder ausreichender Wohnraum Lebensunterhalt Sicherung Aufenthaltserlaubnis",
+  "norms": "§ 29 AufenthG; § 5 AufenthG; § 2 AufenthG; § 27 AufenthG"
+ },
+ "Я сам уволился с работы. Мне дадут пособие по безработице сразу?": {
+  "query": "Arbeitslosengeld Anspruch Sperrzeit Eigenkündigung Arbeitsagentur Anmeldung Wartezeit Ruhen",
+  "norms": "§ 137 SGB III; § 159 SGB III; § 142 SGB III; § 38 SGB III"
+ },
+ "Сколько денег можно иметь на счете, чтобы джобцентр платил пособие?": {
+  "query": "Bürgergeld Vermögen Schonvermögen Freibetrag Hilfebedürftigkeit Leistungsberechtigte Jobcenter Grundfreibetrag Altersvorsorge Barvermögen Bankguthaben",
+  "norms": "§ 12 SGB II; § 9 SGB II; § 7 SGB II"
+ },
+ "Получаю пособие от джобцентра и нашел подработку. Сколько денег мне оставят?": {
+  "query": "Bürgergeld Hinzuverdienst Erwerbseinkommen Freibetrag Anrechnung Einkommen Absetzbeträge Erwerbstätigkeit Grundsicherung Jobcenter",
+  "norms": "§ 11b SGB II; § 11 SGB II; § 11a SGB II"
+ },
+ "Можно ли вернуть часть налогов за свою учебу?": {
+  "query": "Einkommensteuer Werbungskosten Studium Erstausbildung Berufsausbildung Sonderausgaben Steuererklärung Rückerstattung",
+  "norms": "§ 9 EStG; § 9 Abs. 1 Satz 3 Nr. 5 EStG; § 10 Abs. 1 Nr. 7 EStG; § 32 Abs. 4 EStG; § 10 Abs. 1 EStG"
+ },
+ "Пришел штраф за неправильную парковку, но я не согласен. Как его оспорить?": {
+  "query": "Verwarnungsgeld Parkverstoß Einspruch Bußgeldbescheid Frist Anhörung Rechtsbehelf Ordnungswidrigkeit Halteranhörung",
+  "norms": "§ 67 OWiG; § 69 OWiG; § 66 OWiG; § 56 OWiG; § 24 StVG"
+ },
+ "Сколько штрафных баллов во Фленсбурге нужно, чтобы отобрали права?": {
+  "query": "Punktsystem Fahreignungsregister Verkehrszentralregister Punkte Entziehung Fahrerlaubnis Fahreignung Tilgung",
+  "norms": "§ 4 StVG; § 3 StVG; § 2 StVG"
+ },
+ "Меня оскорбили в интернете. Можно подать заявление в полицию?": {
+  "query": "Beleidigung Internet Strafanzeige Polizei Strafantrag Antragsdelikt Verjährung",
+  "norms": "§ 185 StGB; § 194 StGB; § 130 StGB; § 166 StGB"
+ },
+ "С какого возраста ребенку можно подрабатывать?": {
+  "query": "Kinderarbeit Mindestalter Jugendarbeitsschutz leichte Tätigkeiten Einwilligung Erziehungsberechtigte Beschäftigung Kind 13 Jahre Arbeitszeit",
+  "norms": "§ 5 JArbSchG; § 2 JArbSchG; § 7 JArbSchG"
+ },
+ "Бывший муж не платит деньги на ребенка. Может государство помочь?": {
+  "query": "Unterhaltsvorschuss alleinerziehender Elternteil Kind Unterhaltspflichtiger zahlt nicht Staat Vorschusszahlung Jugendamt Rückgriff",
+  "norms": "§ 1 UVG; § 2 UVG; § 7 UVG"
+ },
+ "Купил телевизор, через четыре месяца он сломался. Магазин говорит, что я сам виноват. Кто должен доказывать?": {
+  "query": "Verbrauchsgüterkauf Sachmangel Beweislast Vermutung Mangel bei Gefahrübergang Gewährleistung Verkäufer Nacherfüllung",
+  "norms": "§ 477 BGB; § 476 BGB; § 434 BGB; § 437 BGB; § 439 BGB"
+ },
+ "Ребенок заболел, а мне нужно на работу. Сколько дней можно остаться с ним дома и кто за это платит?": {
+  "query": "Kinderkrankengeld Freistellung Arbeitnehmer Erkrankung Kind Arbeitgeber Entgeltfortzahlung Krankenkasse Anspruch Arbeitstage",
+  "norms": "§ 45 SGB V; § 616 BGB; § 275 Abs. 3 SGB V"
+ },
+ "Смотри, я тут ищу квартииру.  Я папа двоих детей без мами в евроса.юзе проживаю на данний момент в лагере для беженцов. Нашел квартирниу, но она сстоит на 30 евро дороже от той суми кавтороя мне пологаетсма. Что я могу сделоть?": {
+  "query": "Kosten der Unterkunft Angemessenheit Mietobergrenze Alleinerziehender Vater Zusicherung Umzug Jobcenter Sozialamt Asylbewerber Gemeinschaftsunterkunft Wohnungsmiete Übernahme Mehrkosten",
+  "norms": "§ 22 SGB II; § 22 Abs. 4 SGB II; § 35 SGB XII; § 3 AsylbLG; § 22 Abs. 1 SGB II"
+ },
+ "Приве. Помогу пожалуйсто мнге с моим вопросом у менря тут есть   вопрос насчет того,  что мой  син полезит в швардсвальт клиник и  меня вот сейчас интересует тот момет, что будет за то, что  он туда залезит и вдруг чтото онг там нарушит или его там поймает полиция. Такжде меня инетересует являетсо ли  ето  законгнгим или пративо законним.": {
+  "query": "Hausfriedensbruch Einbruch Diebstahl Jugendlicher Strafunmündigkeit Strafverfolgung Polizei Festnahme",
+  "norms": "§ 123 StGB; § 243 StGB; § 19 StGB; § 3 JGG; § 1 JGG"
+ },
+ "Смотри, у меня синр тут устраиваетса работотьт ьв страхавую кампанию 1 5 лет. Может ли он  там работать и сколько он там должен получать минимум в час и то, какую суму ты дучше советуеш там получать.": {
+  "query": "Jugendarbeitsschutz Beschäftigung Kinder unter 15 Jahren Vollzeitschulpflicht Arbeitszeit Mindestlohn Jugendliche Versicherung Ausnahmen",
+  "norms": "§ 5 JArbSchG; § 2 JArbSchG; § 8 JArbSchG; § 22 MiLoG; § 14 JArbSchG"
+ },
+ "Halo? schau mal ich wertde z/b/ an der StreaSE VON POLI ZEI GESTOPT/ uND MEINE FRSAGE IST? WAS DURFDEN SIE MACHEN UND WAS NICHT/ KOANST DU MIR BITTE DAMIT HELFEN/": {
+  "query": "Identitätsfeststellung Anhaltung Polizeibeamter Durchsuchung Personen Grenzen Befugnisse Strafverfolgung Festnahme",
+  "norms": "§ 163b StPO; § 127 StPO; § 23 BPolG"
+ },
+ "Was werde ich bekommen? wenn ich in der Stadt bin bisschen zu schnell gefahreen asnstadt 40  67 und bin an der rote ampel durch gefachren/": {
+  "query": "Geschwindigkeitsüberschreitung innerorts Rotlichtverstoß Bußgeld Fahrverbot Punkte Verkehrszentralregister Regelgeschwindigkeit Lichtzeichen Ordnungswidrigkeit",
+  "norms": "§ 3 StVO; § 37 StVO; § 25 StVG; § 4 StVG; § 24 StVG"
+ },
+ "Sm,otri? ja tyt interesyjus odnim woprosom o tom? skolko mojna perebivat v germanii? esli ja begenez&": {
+  "query": "Asylbewerber Aufenthaltsgestattung Dauer Aufenthalt Flüchtling Duldung Asylverfahren Aufenthaltserlaubnis Schutzstatus",
+  "norms": "§ 55 AsylG; § 60a AufenthG; § 25 AufenthG; § 26 AsylG; § 7 AsylG"
+ },
+ "Что мне делоть, если пришла повестка от полиции на допрос из за того, что меня хочит снова опросить сотрудник полиции по причине того, что я личнго увидел совершение преступление лично своими глазами а также стал ясен пен свидетелем.": {
+  "query": "Zeuge Vorladung Polizei Vernehmung Erscheinungspflicht Aussagepflicht Zeugnisverweigerungsrecht Auskunftsverweigerungsrecht Ordnungsgeld Nichterscheinen",
+  "norms": "§ 48 StPO; § 161a StPO; § 55 StPO; § 52 StPO; § 70 StPO"
+ },
+ "Как правильтно поступить, с тирмином в джоп центер если, я не могу найти то, на сколько мне к ниму идти.": {
+  "query": "Meldetermin Jobcenter Einladung Meldepflicht Termin Versäumnis Pflichtverletzung Rechtsfolgen Sanktion Bürgergeld",
+  "norms": "§ 59 SGB II; § 32 SGB II; § 309 SGB III"
+ },
+ "Смотри, мне и моим друзьям по 15 и 14 лет ми полезли в борльници ми зхаберем папку какуюто с дакументами. Больница заброшена уже очень довно, поетому нам кажетса, что нычего  тут такого страшного нету. Срещ ег ьщоуыср ылфыфек ефлоу зщ ещьн, что в друг чтото произайдет нас там дагонит полиция в моменти того, как ми будем бижать с клиникти и она нас там вдпруг дагонит. И я также  являюсь не гравжданином германии а они такими являютса.": {
+  "query": "Hausfriedensbruch Diebstahl Minderjährige Strafmündigkeit Jugendliche Verantwortlichkeit Ausländer Ausweisung Aufenthalt Strafverfahren",
+  "norms": "§ 123 StGB; § 242 StGB; § 19 StGB; § 3 JGG; § 53 AufenthG"
+ }
+}

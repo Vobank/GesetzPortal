@@ -131,14 +131,15 @@ public static partial class ScriptNormalizer
         var sb = new StringBuilder();
         for (var i = 0; i < lower.Length;)
         {
-            // «je»: в начале слова — е («jesli»), внутри — же («mojesch», «takje», «uje»); «sch» в конце — ш («mojesch»)
+            // «je»: в начале слова — е («jesli»), внутри — же («mojesch», «takje», «uje»); «sch» в конце — ш («mojesch»),
+            // перед согласной — тоже ш («schkoly» → «школы»: «щк» в русском не бывает)
             if (string.CompareOrdinal(lower, i, "je", 0, 2) == 0)
             {
                 sb.Append(i == 0 ? "е" : "же");
                 i += 2;
                 continue;
             }
-            if (string.CompareOrdinal(lower, i, "sch", 0, 3) == 0 && i + 3 == lower.Length)
+            if (string.CompareOrdinal(lower, i, "sch", 0, 3) == 0 && (i + 3 == lower.Length || !Vowels.Contains(lower[i + 3])))
             {
                 sb.Append('ш');
                 i += 3;

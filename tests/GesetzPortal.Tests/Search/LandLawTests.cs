@@ -50,6 +50,30 @@ public class LandLawTests(ITestOutputHelper output)
         Assert.True(right >= 30, $"верная тема {right} из {positives.Count}");
         Assert.True(falsePositives <= 1, $"ложно {falsePositives}");
     }
+
+    /// <summary>
+    /// Транслит (S20): исправленный текст o4-7 ближе к теме «школа», чем исходный (0,593 против 0,576; порог 0,60 пока не
+    /// набирается — known-issues); федеральный вопрос транслитом (o4-6, «сколько можно пробыть беженцу») правом земель не
+    /// становится ни по исходному, ни по исправленному тексту.
+    /// </summary>
+    [SearchQualityFact]
+    public async Task Translit_question_is_closer_to_land_topic_after_normalization()
+    {
+        var options = new EmbeddingOptions();
+        var client = new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(options), options);
+        var matcher = new LandLawMatcher(new LandLawCatalog(), client);
+        async Task<IReadOnlyList<float>> VectorAsync(string text) => (await client.EmbedAsync([text], default))[0];
+
+        const string school = "Chto mojno sdelot? esli moi deti ne chodad v schkoly vb germanie i obazan li on tzda tochno hodit.";
+        var before = (await matcher.ScoresAsync(await VectorAsync(school), default)).First(s => s.Topic.Key == "schule").Score;
+        var after = await matcher.ScoresAsync(await VectorAsync(ScriptNormalizer.Normalize(school)!), default);
+        Assert.Equal("schule", after[0].Topic.Key);
+        Assert.True(after[0].Score > before, $"после {after[0].Score:F3}, до {before:F3}");
+
+        const string refugee = "Sm,otri? ja tyt interesyjus odnim woprosom o tom? skolko mojna perebivat v germanii? esli ja begenez&";
+        Assert.Null(await matcher.MatchAsync(await VectorAsync(refugee), default));
+        Assert.Null(await matcher.MatchAsync(await VectorAsync(ScriptNormalizer.Normalize(refugee)!), default));
+    }
 }
 
 public class LandLawDbTests

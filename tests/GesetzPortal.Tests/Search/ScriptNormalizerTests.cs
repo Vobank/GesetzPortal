@@ -31,6 +31,15 @@ public class ScriptNormalizerTests
         Assert.Contains("если я", result);
     }
 
+    [Fact]
+    public void Translit_school_question_becomes_cyrillic()
+    {
+        // Вопрос владельца o4-7: по исходному тексту надпись «право земель» не срабатывала (S20)
+        var result = ScriptNormalizer.Normalize("Chto mojno sdelot? esli moi deti ne chodad v schkoly vb germanie i obazan li on tzda tochno hodit.")!;
+        Assert.Contains("дети", result);
+        Assert.Contains("школ", result);
+    }
+
     [Theory]
     [InlineData("Halo? schau mal ich wertde z/b/ an der StreaSE VON POLI ZEI GESTOPT/ uND MEINE FRSAGE IST? WAS DURFDEN SIE MACHEN")]
     [InlineData("Was werde ich bekommen? wenn ich in der Stadt bin bisschen zu schnell gefahreen")]

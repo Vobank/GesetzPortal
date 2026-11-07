@@ -338,4 +338,5 @@
   <data name="SearchPreciseWhereLocal" xml:space="preserve"><value>Pitanje se obrađuje na našem poslužitelju i ne prosljeđuje se dalje.</value><comment>не проверено</comment></data>
   <data name="SearchPreciseWhereAnthropic" xml:space="preserve"><value>Za to se pitanje prosljeđuje tvrtki Anthropic (SAD).</value><comment>не проверено</comment></data>
   <data name="SearchPreciseButton" xml:space="preserve"><value>Traži preciznije (uz pomoć UI)</value><comment>не проверено</comment></data>
+  <data name="SearchAiPicked" xml:space="preserve"><value>Moguće odgovarajuće odredbe. Odabrano uz pomoć UI – provjerite tekst odredbe.</value><comment>не проверено</comment></data>
 </root>

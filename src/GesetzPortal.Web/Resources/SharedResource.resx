@@ -336,4 +336,5 @@
   <data name="SearchPreciseWhereLocal" xml:space="preserve"><value>Die Frage wird auf unserem Server verarbeitet und nicht weitergegeben.</value></data>
   <data name="SearchPreciseWhereAnthropic" xml:space="preserve"><value>Die Frage wird dafür an Anthropic (USA) übermittelt.</value></data>
   <data name="SearchPreciseButton" xml:space="preserve"><value>Genauer suchen (mit KI)</value></data>
+  <data name="SearchAiPicked" xml:space="preserve"><value>Möglicherweise passende Vorschriften. Mit Hilfe von KI ausgewählt – prüfen Sie den Text der Vorschrift.</value></data>
 </root>

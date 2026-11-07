@@ -338,4 +338,5 @@
   <data name="SearchPreciseWhereLocal" xml:space="preserve"><value>A pergunta é processada no nosso servidor e não é transmitida.</value><comment>не проверено</comment></data>
   <data name="SearchPreciseWhereAnthropic" xml:space="preserve"><value>Para isso, a pergunta é transmitida à Anthropic (EUA).</value><comment>не проверено</comment></data>
   <data name="SearchPreciseButton" xml:space="preserve"><value>Pesquisar com mais precisão (com IA)</value><comment>не проверено</comment></data>
+  <data name="SearchAiPicked" xml:space="preserve"><value>Normas possivelmente pertinentes. Selecionadas com a ajuda de IA – verifique o texto da norma.</value><comment>не проверено</comment></data>
 </root>

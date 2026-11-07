@@ -15,9 +15,10 @@ using Pgvector;
 /// </summary>
 static class MissAnalysis
 {
-    public static async Task<int> RunAsync(GesetzPortalDbContext db, LawSearch search, string reportPath, IEnumerable<string> files)
+    public static async Task<int> RunAsync(GesetzPortalDbContext db, LawSearch search, string reportPath, IEnumerable<string> files,
+        LandLawMatcher? landLaw = null)
     {
-        var questions = new List<(string Set, string Id, string Text, string[] Expected)>();
+        var questions = new List<(string Set, string Id, string Text, string[] Expected, string[] Acceptable)>();
         var noBasis = new List<(string Id, string Text)>(); // основания в базе нет — что показывает сайт (не в счёте)
         var tagsOf = new Dictionary<string, string[]>();     // «tags»: translit, layout — отдельные строки итога
         foreach (var f in files)
@@ -30,16 +31,19 @@ static class MissAnalysis
                     noBasis.Add((qid, q.GetProperty("question").GetString()!));
                     continue;
                 }
+                // «acceptable» — нормы, которые тоже подходят (не ошибка в первых 5, S21); отмечаются до запуска модели
                 questions.Add((Path.GetFileNameWithoutExtension(f), qid, q.GetProperty("question").GetString()!,
-                    [.. q.GetProperty("expected").EnumerateArray().Select(e => e.GetString()!)]));
+                    [.. q.GetProperty("expected").EnumerateArray().Select(e => e.GetString()!)],
+                    q.TryGetProperty("acceptable", out var ac) ? [.. ac.EnumerateArray().Select(e => e.GetString()!)] : []));
             }
 
         var conn = (NpgsqlConnection)db.Database.GetDbConnection();
         await conn.OpenAsync();
         var rows = new StringBuilder();
         var details = new StringBuilder();
-        var totals = new Dictionary<string, int[]>(); // набор → [вопросов, в5, в10, в20, закон в 5]
-        foreach (var (set, id, text, expected) in questions)
+        var totals = new Dictionary<string, int[]>(); // набор → [вопросов, в5, в10, в20, закон в 5, чужих в 5, из них от модели]
+        int claimedTotal = 0, foundTotal = 0;          // нормы-кандидаты модели: названо / есть в базе
+        foreach (var (set, id, text, expected, acceptable) in questions)
         {
             var r = await search.SearchAsync(text, 20, CancellationToken.None, scope: SearchScope.AllLaws);
             var found = r.Hits.Where(h => !h.BySynonym).ToList();
@@ -49,11 +53,16 @@ static class MissAnalysis
             var rank = Rank(found);
             var laws = expected.Select(e => e.Split('/')[0]).ToHashSet();
             var lawIn5 = found.Take(5).Any(h => laws.Contains(h.LawSlug));
+            // Ошибки (S21): нормы в первых 5, которых нет ни в эталоне, ни в «тоже подходит»; отдельно — названные моделью
+            var fitting = expected.Concat(acceptable).ToHashSet();
+            var foreign = found.Take(5).Where(h => !fitting.Contains($"{h.LawSlug}/{h.Segment}")).ToList();
+            var foreignByModel = foreign.Where(h => r.NormCandidates.Contains(h.NormId)).ToList();
             var inDictionary = (r.DictionaryNormIds ?? []).Count > 0 && await AnyExpectedAsync(conn, expected, r.DictionaryNormIds!);
             foreach (var key in new[] { set }.Concat(tagsOf.GetValueOrDefault(id, []).Select(tag => "  в т. ч. " + tag)))
             {
-                var t = totals.TryGetValue(key, out var a) ? a : totals[key] = new int[5];
+                var t = totals.TryGetValue(key, out var a) ? a : totals[key] = new int[7];
                 t[0]++; if (rank is > 0 and <= 5) t[1]++; if (rank is > 0 and <= 10) t[2]++; if (rank > 0) t[3]++; if (lawIn5) t[4]++;
+                t[5] += foreign.Count; t[6] += foreignByModel.Count;
             }
 
             // Нужная норма по смыслу: место среди всех норм по ближайшему абзацу и среди паспортов
@@ -74,6 +83,15 @@ static class MissAnalysis
             details.Append("По смыслу (косинусное расстояние, меньше — ближе; место среди всех норм): " + string.Join("; ", meaning) + "\n\n");
             details.Append($"Паспорт {expected[0]}: {passport ?? "нет"}\n\n");
             if (r.Rewritten is { } rewritten) details.Append($"Переписано моделью: «{rewritten}»\n\n");
+            if (r.NormCandidatesText is { } cand)
+            {
+                details.Append($"Нормы-кандидаты модели: «{cand}» — названо {r.NormCandidatesClaimed}, есть в базе {r.NormCandidates.Count}\n\n");
+                claimedTotal += r.NormCandidatesClaimed;
+                foundTotal += r.NormCandidates.Count;
+                if (r.NormCandidatesFar.Count > 0) details.Append($"Далёкие по смыслу (не выше 6-го места): {r.NormCandidatesFar.Count}\n\n");
+                if (foreignByModel.Count > 0)
+                    details.Append("В первых 5 от модели, но не в эталоне: " + string.Join("; ", foreignByModel.Select(h => h.Citation.ToString())) + "\n\n");
+            }
             if (r.Terms.Count > 0) details.Append("Слова словаря: " + string.Join(", ", r.Terms.Select(s => s.Matched + " → " + s.Term)) + "\n\n");
         }
 
@@ -83,13 +101,20 @@ static class MissAnalysis
             var r = await search.SearchAsync(text, 20, CancellationToken.None, scope: SearchScope.AllLaws);
             var defaults = new SearchOptions();
             var relevant = r.HasRelevantHits(defaults.MaxRelevantDistance, defaults.MaxRelevantRewrittenDistance);
-            noBasisRows.Append($"| {id} | {(relevant ? "нормы как подходящие" : "«Подходящих норм не нашли»")} | {r.MeaningCloseness:F3} | " +
+            // Надпись о праве земель (Q27) — как на странице: по исходному вопросу, иначе по исправленному (S20)
+            var land = landLaw is null || r.Hits.Any(h => h.ByCitation) ? null
+                : await landLaw.MatchAsync(r.QueryEmbedding, CancellationToken.None) ?? await landLaw.MatchAsync(r.NormalizedQueryEmbedding, CancellationToken.None);
+            var sees = land is not null ? $"надпись «право земель: {land.Topic.Key}» ({land.Similarity:F3})"
+                : relevant ? "нормы как подходящие" : "«Подходящих норм не нашли»";
+            noBasisRows.Append($"| {id} | {sees} | {r.MeaningCloseness:F3} | " +
                                $"{Escape(string.Join("; ", r.Hits.Where(h => !h.BySynonym).Take(5).Select(h => h.Citation.ToString())))} |\n");
         }
 
-        var head = new StringBuilder("| Набор | Вопросов | В первых 5 | В первых 10 | В первых 20 | Верный закон в первых 5 |\n|---|---|---|---|---|---|\n");
+        // «Чужих в 5» — нормы вне эталона и «тоже подходит» (где «тоже подходит» не отмечено, число завышено); «от модели» —
+        // из них названные моделью (S21)
+        var head = new StringBuilder("| Набор | Вопросов | В первых 5 | В первых 10 | В первых 20 | Верный закон в первых 5 | Чужих в 5 | из них от модели |\n|---|---|---|---|---|---|---|---|\n");
         foreach (var (set, t) in totals)
-            head.Append($"| {set} | {t[0]} | {t[1]} | {t[2]} | {t[3]} | {t[4]} |\n");
+            head.Append($"| {set} | {t[0]} | {t[1]} | {t[2]} | {t[3]} | {t[4]} | {t[5]} | {t[6]} |\n");
         var report = "# Разбор поиска (как на сайте: 20 результатов, без переписывания)\n\n" + head +
                      "\n## Все вопросы\n\n| № | Место | В 10 | В 20 | Закон в 5 | Норма в словаре | Первые 5 |\n|---|---|---|---|---|---|---|\n" + rows +
                      (noBasis.Count == 0 ? "" : "\n## Основания в базе нет (не в счёте) — что показывает сайт\n\n" +
@@ -97,6 +122,7 @@ static class MissAnalysis
                      "\n## Подробно\n\n" + details;
         await File.WriteAllTextAsync(reportPath, report);
         Console.WriteLine(head);
+        if (claimedTotal > 0) Console.WriteLine($"Нормы-кандидаты модели: названо {claimedTotal}, есть в базе {foundTotal}");
         return 0;
     }
 

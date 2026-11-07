@@ -37,10 +37,11 @@ public sealed class QueryRewriteOptions
     public string KeepAlive { get; set; } = "30m";
 
     /// <summary>
-    /// Инструкции: "Default" — 5–15 юридических слов; "Short" — 5–8 ключевых слов без общих (длинный запрос Haiku
-    /// размывал поиск, контрольный ctl-1).
+    /// Инструкции: "Norms" — юридические слова и до 5 норм-кандидатов, каждая проверяется по базе (по умолчанию, решение
+    /// владельца 07.11.2026, S21); "Default" — только 5–15 юридических слов; "Short" — 5–8 ключевых слов без общих
+    /// (длинный запрос Haiku размывал поиск, контрольный ctl-1).
     /// </summary>
-    public string Prompt { get; set; } = "Default";
+    public string Prompt { get; set; } = "Norms";
 
     /// <summary>
     /// Когда переписывать (решение владельца 07.11.2026, P9): "OnRequest" — только по кнопке «Искать точнее» с подписью, что
@@ -81,9 +82,29 @@ public static partial class QueryRewritePrompt
         "Mietsache'). Leave out general words that fit almost any legal question (Anspruch, Voraussetzungen, Gesetz, Frist, Antrag, " +
         "Recht, Regelung, Person) unless they are the core of the question. Do not name paragraph numbers." + Format;
 
+    /// <summary>
+    /// Вариант с нормами-кандидатами (замер 07.11.2026, задание владельца): как <see cref="System"/>, плюс третья строка до 5
+    /// норм; код проверяет каждую по базе и выбрасывает несуществующие.
+    /// </summary>
+    public const string Norms =
+        "You turn a layperson's question about German law (any language, may contain typos) into a short German search query " +
+        "for a database of German federal statutes. Correct typos, identify what the person actually asks, and write 5-15 German " +
+        "legal terms as they appear in statute texts (e.g. 'Kündigung Eigenbedarf Vermieter Familienangehörige'). " +
+        "Do not name paragraph numbers in the query." +
+        " Answer in exactly three lines. Line 1: 'LEGAL: yes' if the text is a question or a problem that German law can " +
+        "answer (rights and duties, contracts, rent, work, money, family, authorities, residence, asylum, taxes, fines, " +
+        "courts, also when badly written or in another language), otherwise 'LEGAL: no' (greetings, nonsense, recipes, " +
+        "weather, sports, trivia). Line 2: 'QUERY: ' followed by the search query; leave it empty if LEGAL is no. " +
+        "Line 3: 'NORMS: ' followed by up to 5 provisions of German federal law that most likely answer the question, as " +
+        "citations separated by semicolons, e.g. '§ 573 BGB; § 573c BGB'. Only federal law; leave it empty if you are unsure.";
+
     /// <summary>Инструкции по названию из настройки <see cref="QueryRewriteOptions.Prompt"/>.</summary>
-    public static string For(string? name) =>
-        string.Equals(name?.Trim(), "Short", StringComparison.OrdinalIgnoreCase) ? Short : System;
+    public static string For(string? name) => name?.Trim().ToLowerInvariant() switch
+    {
+        "short" => Short,
+        "norms" => Norms,
+        _ => System,
+    };
 
     /// <summary>
     /// Ответ модели → признак и запрос. Строки «LEGAL: yes/no» нет — считаем правовым (модель не ответила по формату,
@@ -94,9 +115,15 @@ public static partial class QueryRewritePrompt
         var legal = LegalRegex().Match(reply);
         var isLegal = !legal.Success || legal.Groups[1].Value.ToLowerInvariant() is "yes" or "ja" or "true";
         if (!isLegal) return new QueryRewrite(false, null);
-        var query = Clean(LegalRegex().Replace(reply, ""));
-        return query is null ? null : new QueryRewrite(true, query);
+        // Строка «NORMS: …» (вариант «Norms») — отдельно, до очистки запроса (иначе её приняли бы за запрос)
+        var normsMatch = NormsRegex().Match(reply);
+        var norms = normsMatch.Success && normsMatch.Groups[1].Value.Trim().Length > 0 ? normsMatch.Groups[1].Value.Trim() : null;
+        var query = Clean(NormsRegex().Replace(LegalRegex().Replace(reply, ""), ""));
+        return query is null ? null : new QueryRewrite(true, query, norms);
     }
+
+    [GeneratedRegex(@"^[\s*#>-]*norms?\s*:\s*\**(.*)$", RegexOptions.IgnoreCase | RegexOptions.Multiline)]
+    private static partial Regex NormsRegex();
 
     [GeneratedRegex(@"^[\s*#>-]*(?:legal|rechtsfrage|rechtlich)\s*:\s*\**\s*(yes|no|ja|nein|true|false)\b.*$", RegexOptions.IgnoreCase | RegexOptions.Multiline)]
     private static partial Regex LegalRegex();

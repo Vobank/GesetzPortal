@@ -104,6 +104,15 @@ public sealed class SearchOptions
     /// </summary>
     public double RewriteWeight { get; set; } = 3.0;
 
+    /// <summary>
+    /// Норма, названная моделью («Искать точнее», вариант Norms), поднимается в первую пятёрку, только если расстояние по
+    /// смыслу до вопроса (абзац или паспорт) не больше этого (решение владельца 07.11.2026, S21; порог — по замеру).
+    /// </summary>
+    public double CandidateMaxDistance { get; set; } = 0.55;
+
+    /// <summary>С какого места идут далёкие нормы модели (S21): 6 — сразу после первой пятёрки.</summary>
+    public int FarCandidatePosition { get; set; } = 6;
+
     /// <summary>Убрать приветствия и искать по частям вопроса (замер «потолка», вариант «в», 07.11.2026) — только для замера.</summary>
     public bool SplitQuestion { get; set; }
 

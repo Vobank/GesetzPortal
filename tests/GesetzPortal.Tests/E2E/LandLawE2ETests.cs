@@ -65,9 +65,12 @@ public class PreciseSearchE2ETests(SiteFixture site)
         await Assertions.Expect(box).ToBeVisibleAsync();
         await Assertions.Expect(box).ToContainTextAsync("ИИ");
         Assert.Equal(0, await page.Locator(".search-rewritten").CountAsync()); // без нажатия модель не вызывается
+        Assert.Equal(0, await page.Locator(".search-ai-note").CountAsync());
         await box.Locator("button").ClickAsync();
         await page.WaitForURLAsync(new System.Text.RegularExpressions.Regex("/ru/suche/"));
         await Assertions.Expect(page.Locator("section.search-precise")).ToHaveCountAsync(0);
         Assert.True(await page.Locator("a.search-results__link").CountAsync() > 0);
+        // Нейтральная подпись (S21): без «для вашего случая»
+        await Assertions.Expect(page.Locator(".search-ai-note")).ToHaveTextAsync("Возможно, подходящие нормы. Подобрано с помощью ИИ — проверяйте текст нормы.");
     }
 }

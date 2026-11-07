@@ -397,7 +397,7 @@ Entscheidungen genießen keinen urheberrechtlichen Schutz."
 - D4. RDG: Ist die Anzeige von Entscheidungen neben einer Vorschrift – ohne Bewertung, als allgemeine Information, nicht
   zum Fall einer bestimmten Person – unbedenklich?
 
-### Stufe E – geplante Funktionen (Ergänzung 07.11.2026; Stufe A betrifft nur E1–E3)
+### Stufe E – geplante Funktionen (Ergänzung 07.11.2026; Stufe A betrifft nur E1–E3 und E7)
 
 Der Betreiber baut die übrigen Funktionen jetzt lokal fertig (nichts ist öffentlich); Sie sollen am Ende die fertige
 Website im Ganzen prüfen. Die folgenden Fragen betreffen Funktionen, die bisher nicht beschrieben waren.
@@ -417,6 +417,18 @@ Website im Ganzen prüfen. Die folgenden Fragen betreffen Funktionen, die bisher
   nach dem Absenden?
 - E3. **Suche mit KI-Verständnis der Frage** (Messung 07.11.2026: deutlich bessere Treffer): Variante Claude Haiku über Amazon
   Bedrock mit Verarbeitung nur in der EU (Vertrag mit AWS) statt Anthropic-API (USA) – ändert das die Antwort auf A16?
+- E7. **„Genauer suchen“: KI nennt Vorschriften zur konkreten Frage** (gebaut, lokal; Ergänzung 07.11.2026): Nur wenn der
+  Nutzer selbst auf „Genauer suchen (mit KI)“ klickt, liest ein Sprachmodell seine Frage (oft eine Schilderung des eigenen
+  Falls), ergänzt Rechtsbegriffe und nennt bis zu 5 Vorschriften, die die Frage wahrscheinlich betreffen. Jede genannte
+  Vorschrift wird mit der Datenbank abgeglichen (nicht vorhandene werden verworfen); nach oben (unter die ersten 5) kommt sie
+  nur, wenn auch die Bedeutungssuche sie für hinreichend nah an der Frage hält, sonst weiter unten. Angezeigt wird nur die
+  Trefferliste mit dem amtlichen Wortlaut – **keine Antwort, keine Würdigung, keine Aussage „für Ihren Fall“**. Über der Liste
+  steht: „Möglicherweise passende Vorschriften. Mit Hilfe von KI ausgewählt – prüfen Sie den Text der Vorschrift.“
+  **Frage:** Ist diese Auswahl von Vorschriften zu einem konkreten, vom Nutzer geschilderten Sachverhalt noch Suche
+  (Rechtsinformation), oder schon eine Rechtsdienstleistung im Sinne von § 2 Abs. 1 RDG („rechtliche Prüfung des Einzelfalls“)?
+  Genügen der Hinweis über der Liste und die Kennzeichnung als KI, oder sind weitere Vorkehrungen nötig (z. B. kein Hinweis
+  auf die eigene Lage, andere Formulierung, nur bei abstrakten Fragen)? Ändert sich die Antwort, wenn die Funktion
+  kostenlos bleibt?
 
 **Für Stufe C (kostenpflichtige Pakete; Bezahlung zunächst nur im Testmodus, kein echtes Zahlungskonto):**
 - E4. **Konto per E-Mail** (geplant): Anmeldung nur mit E-Mail-Adresse (Link zum Anmelden), gespeichert: E-Mail, Guthaben,

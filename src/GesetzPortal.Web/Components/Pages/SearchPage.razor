@@ -163,6 +163,7 @@
             @if (result.Hits.Count > 0)
             {
                 <h2 class="search-results__heading">@T["SearchMaybeRelated"]</h2>
+                @AiPicked()
                 @MachineNote()
                 @Terms(result)
                 @Hits(first, PhoneCount)
@@ -173,6 +174,7 @@
         else
         {
             <h2 class="search-results__heading">@T["SearchFound"] <span class="count">@result.Hits.Count</span></h2>
+            @AiPicked()
             @MachineNote()
             @Terms(result)
             @Hits(first, PhoneCount)
@@ -397,6 +399,15 @@
     /// <summary>Переводы заголовков найденных норм (Q22): (закон, немецкий заголовок) → перевод (для ядра — с учётом закона).</summary>
     private IReadOnlyDictionary<(string LawSlug, string Text), string> _titles = new Dictionary<(string, string), string>();
 
+    /// <summary>
+    /// После «Искать точнее» (модель переписала вопрос или назвала нормы) — нейтральная подпись над результатами (решение
+    /// владельца 07.11.2026, S21): «Возможно, подходящие нормы. Подобрано с помощью ИИ — проверяйте текст нормы».
+    /// </summary>
+    private RenderFragment AiPicked() => __builder =>
+    {
+        if (_result is { } r && (r.Rewritten is not null || r.NormCandidates.Count > 0)) { <p class="search-ai-note">@T["SearchAiPicked"]</p> }
+    };
+
     /// <summary>Одна пометка над списком: переводы заголовков — автоматические.</summary>
     private RenderFragment MachineNote() => __builder =>
     {
@@ -428,11 +439,15 @@
             _result = await Search.SearchAsync(Q, limit: 20, CancellationToken.None,
                 allowRewrite: !RewriteOptions.OnRequest || _precise);
             // Тема — только если страницы тем включены (на сервере выключены — строка не показывается)
-            if (TopicPages.Enabled) _topic = await TopicMatcher.MatchAsync(_result.QueryEmbedding, CancellationToken.None);
+            // Не определилась по исходному вопросу — по исправленному транслиту или раскладке (S20)
+            if (TopicPages.Enabled)
+                _topic = await TopicMatcher.MatchAsync(_result.QueryEmbedding, CancellationToken.None)
+                    ?? await TopicMatcher.MatchAsync(_result.NormalizedQueryEmbedding, CancellationToken.None);
             // Право земель (Q27) — прямая ссылка на норму («§ 573 BGB») важнее догадки о теме
             if (SearchOptions.LandLawHints && !_result.Hits.Any(h => h.ByCitation))
             {
-                _land = await LandLaw.MatchAsync(_result.QueryEmbedding, CancellationToken.None);
+                _land = await LandLaw.MatchAsync(_result.QueryEmbedding, CancellationToken.None)
+                    ?? await LandLaw.MatchAsync(_result.NormalizedQueryEmbedding, CancellationToken.None);
                 if (_land is { } match) _landNorms = await TopicNorms.ResolveAsync(match.Topic.Federal.Select(LandTopic.TopicRef), CancellationToken.None);
             }
             _lawsByName = await Reader.FindLawsByNameAsync(Q, 3, CancellationToken.None);

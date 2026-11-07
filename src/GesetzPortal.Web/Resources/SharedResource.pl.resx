@@ -338,4 +338,5 @@
   <data name="SearchPreciseWhereLocal" xml:space="preserve"><value>Pytanie jest przetwarzane na naszym serwerze i nigdzie nie jest przekazywane.</value><comment>не проверено</comment></data>
   <data name="SearchPreciseWhereAnthropic" xml:space="preserve"><value>W tym celu pytanie jest przekazywane firmie Anthropic (USA).</value><comment>не проверено</comment></data>
   <data name="SearchPreciseButton" xml:space="preserve"><value>Szukaj dokładniej (z pomocą AI)</value><comment>не проверено</comment></data>
+  <data name="SearchAiPicked" xml:space="preserve"><value>Możliwie pasujące przepisy. Wybrane z pomocą AI – sprawdzaj tekst przepisu.</value><comment>не проверено</comment></data>
 </root>

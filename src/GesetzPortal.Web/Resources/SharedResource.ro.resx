@@ -338,4 +338,5 @@
   <data name="SearchPreciseWhereLocal" xml:space="preserve"><value>Întrebarea este prelucrată pe serverul nostru și nu este transmisă mai departe.</value><comment>не проверено</comment></data>
   <data name="SearchPreciseWhereAnthropic" xml:space="preserve"><value>Pentru aceasta, întrebarea este transmisă companiei Anthropic (SUA).</value><comment>не проверено</comment></data>
   <data name="SearchPreciseButton" xml:space="preserve"><value>Căutare mai precisă (cu IA)</value><comment>не проверено</comment></data>
+  <data name="SearchAiPicked" xml:space="preserve"><value>Prevederi posibil relevante. Selectate cu ajutorul IA – verificați textul prevederii.</value><comment>не проверено</comment></data>
 </root>

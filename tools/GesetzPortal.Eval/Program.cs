@@ -122,6 +122,9 @@ var searchOptions = new SearchOptions
     UseSynonyms = Environment.GetEnvironmentVariable("GESETZPORTAL_SYNONYMS") is not ("0" or "false"),
     LawImportanceWeight = importanceWeight,
     MainLawsBlock = mainBlock,
+    // GESETZPORTAL_CANDIDATE_MAX_DISTANCE — порог близости норм модели (S21), для подбора
+    CandidateMaxDistance = double.TryParse(Environment.GetEnvironmentVariable("GESETZPORTAL_CANDIDATE_MAX_DISTANCE"), System.Globalization.NumberStyles.Float,
+        System.Globalization.CultureInfo.InvariantCulture, out var cmd) ? cmd : new SearchOptions().CandidateMaxDistance,
 };
 var search = new LawSearch(db, new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions),
     embeddingOptions, searchOptions, new SynonymDictionary(), NullLogger<LawSearch>.Instance,
@@ -142,7 +145,8 @@ if (args[0] == "miss-analysis")
     var missCode = await MissAnalysis.RunAsync(db, new LawSearch(db, new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions),
         embeddingOptions, searchOptions, new SynonymDictionary(), NullLogger<LawSearch>.Instance,
         // GESETZPORTAL_MISS_REWRITE — переписывание вопроса для замера «потолка» (ollama:gemma4:12b | anthropic:claude-haiku-5-5); по умолчанию — нет, как на сервере
-        CreateRewriter(Environment.GetEnvironmentVariable("GESETZPORTAL_MISS_REWRITE") ?? "none")), dir, args.Skip(2));
+        CreateRewriter(Environment.GetEnvironmentVariable("GESETZPORTAL_MISS_REWRITE") ?? "none")), dir, args.Skip(2),
+        new LandLawMatcher(new LandLawCatalog(), new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions)));
     if (CostLimitedChatModel.Calls > 0)
         Console.WriteLine($"Платный API: вызовов {CostLimitedChatModel.Calls}, токенов {CostLimitedChatModel.InputTokens} + {CostLimitedChatModel.OutputTokens}, ≈ ${CostLimitedChatModel.SpentUsd():F4}");
     return missCode;
@@ -667,7 +671,9 @@ IQueryRewriter? CreateRewriter(string source)
     // Claude через платный API — только с согласия владельца (замер «потолка» 07.11.2026, предел $1): счётчик стоимости
     if (source.StartsWith("anthropic:", StringComparison.OrdinalIgnoreCase))
     {
-        var rewriteOptions = new QueryRewriteOptions { Provider = "Anthropic", Model = source["anthropic:".Length..], TimeoutSeconds = 60 };
+        // GESETZPORTAL_REWRITE_PROMPT=Norms — термины и до 5 норм-кандидатов (замер 07.11.2026)
+        var rewriteOptions = new QueryRewriteOptions { Provider = "Anthropic", Model = source["anthropic:".Length..], TimeoutSeconds = 60,
+            Prompt = Environment.GetEnvironmentVariable("GESETZPORTAL_REWRITE_PROMPT") ?? "Default" };
         return new QueryRewriter(rewriteOptions, NullLogger<QueryRewriter>.Instance, _ => new CostLimitedChatModel(
             GesetzPortal.Ai.DependencyInjection.CreateModel(new ConsultationOptions
             {
@@ -678,8 +684,13 @@ IQueryRewriter? CreateRewriter(string source)
         return new QueryRewriter(new QueryRewriteOptions { Provider = "Ollama", Model = source["ollama-short:".Length..], Prompt = "Short" },
             NullLogger<QueryRewriter>.Instance);
     if (source.StartsWith("ollama:", StringComparison.OrdinalIgnoreCase))
-        return new QueryRewriter(new QueryRewriteOptions { Provider = "Ollama", Model = source["ollama:".Length..] },
+        return new QueryRewriter(new QueryRewriteOptions { Provider = "Ollama", Model = source["ollama:".Length..],
+            Prompt = Environment.GetEnvironmentVariable("GESETZPORTAL_REWRITE_PROMPT") ?? "Default" },
             NullLogger<QueryRewriter>.Instance);
+    // file-norms:<путь> — сохранённые ответы модели с нормами-кандидатами ({вопрос: {query, norms}}): повтор замера без
+    // платного API (подбор порога S21)
+    if (source.StartsWith("file-norms:", StringComparison.OrdinalIgnoreCase))
+        return new FixedNormsRewriter(JsonSerializer.Deserialize<Dictionary<string, CachedRewrite>>(File.ReadAllText(source["file-norms:".Length..]), json)!);
     if (source.StartsWith("file:", StringComparison.OrdinalIgnoreCase))
         return new FixedRewriter(JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(source["file:".Length..]), json)!);
     throw new ArgumentException($"Источник переписывания: none | ollama:<модель> | file:<путь>, а не «{source}»");
@@ -809,6 +820,14 @@ sealed class FixedRewriter(Dictionary<string, string> rewrites) : IQueryRewriter
     public Task<QueryRewrite?> RewriteAsync(string query, CancellationToken ct) =>
         Task.FromResult(rewrites.TryGetValue(query, out var r) ? new QueryRewrite(true, r) : null);
 }
+
+sealed class FixedNormsRewriter(Dictionary<string, CachedRewrite> rewrites) : IQueryRewriter
+{
+    public Task<QueryRewrite?> RewriteAsync(string query, CancellationToken ct) =>
+        Task.FromResult(rewrites.TryGetValue(query, out var r) && r.Query is not null ? new QueryRewrite(true, r.Query, r.Norms) : null);
+}
+
+record CachedRewrite(string? Query, string? Norms);
 
 record Review(string Id, string Model, string Verdict, string Comment);
 
