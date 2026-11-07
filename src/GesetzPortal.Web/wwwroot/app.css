@@ -531,20 +531,24 @@ h1:focus { outline: none; }
     line-height: 1.35;
 }
 
-/* Темы: на телефоне в один столбец, дальше 2 и 4 */
-.topics__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+/* Темы (10 плиток, решение владельца 07.11.2026): на телефоне и планшете 2 в ряд, на широком экране 5 в ряд */
+.topics__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 .topic {
     border: 1px solid var(--rule);
     border-radius: var(--radius);
     padding: var(--space-4) var(--space-4) var(--space-2);
     background: var(--paper);
+    /* Узкая плитка: длинные немецкие слова переносятся, а не вылезают за край */
+    overflow-wrap: break-word;
+    hyphens: auto;
 }
 .topic h3 { font-size: 1.125rem; margin-block-end: var(--space-1); }
 .topic ul { list-style: none; margin: 0; padding: 0; }
 .topic li + li { border-block-start: 1px solid var(--rule); }
 .topic a {
     display: flex;
-    align-items: center;
+    /* «›» — у первой строки вопроса, а не посередине (в узких плитках вопрос в 2–3 строки) */
+    align-items: baseline;
     min-height: var(--tap);
     padding-block: var(--space-2);
     line-height: 1.35;
@@ -553,6 +557,13 @@ h1:focus { outline: none; }
 }
 .topic a::before { content: "›"; color: var(--accent); margin-inline-end: var(--space-2); font-weight: 600; }
 .topic a:hover { color: var(--accent); text-decoration: underline; }
+@media (max-width: 39.99rem) {
+    .topics__grid { gap: var(--space-2); }
+    .topic { padding: var(--space-3) var(--space-3) var(--space-1); }
+    .topic h3 { font-size: 1rem; }
+    .topic a { font-size: 0.875rem; }
+    .topic a::before { margin-inline-end: var(--space-1); }
+}
 
 /* Основные законы: сокращение крупно, немецкое название, перевод */
 .home-laws__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
@@ -589,14 +600,14 @@ h1:focus { outline: none; }
 .home .answer-help { border-block-start: 0; padding-block-start: 0; }
 
 @media (min-width: 40rem) {
-    .topics__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .home-laws__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 64rem) {
     .home > section { margin-block-end: 5.5rem; }
     .hero { padding-block-start: var(--space-6); }
     .hero h1 { font-size: 2.75rem; }
-    .topics__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .topics__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); }
+    .topic { padding-inline: var(--space-3); }
     .home-laws__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 

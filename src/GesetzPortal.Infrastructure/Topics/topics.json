@@ -291,8 +291,8 @@
         "de": "Familie, Trennung, Unterhalt"
       },
       "lead": {
-        "ru": "Алименты на детей, развод, забота о ребёнке после расставания и Elterngeld.",
-        "de": "Kindesunterhalt, Scheidung, Sorge und Umgang nach der Trennung, Elterngeld."
+        "ru": "Алименты на детей и Unterhaltsvorschuss, развод, забота о ребёнке после расставания и Elterngeld.",
+        "de": "Kindesunterhalt und Unterhaltsvorschuss, Scheidung, Sorge und Umgang nach der Trennung, Elterngeld."
       },
       "deadlines": [
         {
@@ -308,6 +308,13 @@
           "norms": [
             "bgb 1613 1"
           ]
+        },
+        {
+          "ru": "Unterhaltsvorschuss задним числом платят самое большее за один месяц до месяца, в котором подано заявление, — подавайте его сразу.",
+          "de": "Unterhaltsvorschuss wird rückwirkend höchstens für den Monat vor dem Antragsmonat gezahlt – sofort beantragen.",
+          "norms": [
+            "uhvorschg 4 2"
+          ]
         }
       ],
       "points": [
@@ -321,17 +328,22 @@
           ]
         },
         {
-          "ru": "Алименты считают в процентах от «минимального содержания» ребёнка; оно растёт с возрастом: до 6 лет, с 6 до 12 лет, с 12 лет.",
-          "de": "Unterhalt wird als Prozentsatz des Mindestunterhalts verlangt; er steigt in drei Altersstufen: bis 6, von 6 bis 12 und ab 12 Jahren.",
+          "ru": "Алименты считают в процентах от «минимального содержания» ребёнка; оно растёт с возрастом: до 6 лет, с 6 до 12 лет, с 12 лет. Kindergeld уменьшает сумму, которая нужна ребёнку: если один родитель заботится о ребёнке, на алименты засчитывают половину Kindergeld.",
+          "de": "Unterhalt wird als Prozentsatz des Mindestunterhalts verlangt; er steigt in drei Altersstufen: bis 6, von 6 bis 12 und ab 12 Jahren. Das Kindergeld mindert den Barbedarf des Kindes: Betreut ein Elternteil das Kind, wird es zur Hälfte angerechnet.",
           "norms": [
-            "bgb 1612a 1"
+            "bgb 1612a 1",
+            "bgb 1612b 1"
           ]
         },
         {
-          "ru": "Kindergeld уменьшает сумму, которая нужна ребёнку: если один родитель заботится о ребёнке, на алименты засчитывают половину Kindergeld.",
-          "de": "Das Kindergeld mindert den Barbedarf des Kindes: Betreut ein Elternteil das Kind, wird es zur Hälfte angerechnet.",
+          "ru": "Если второй родитель не платит алименты или платит меньше минимального содержания, ребёнок может получать от государства Unterhaltsvorschuss. До 12 лет — если он живёт с одним родителем, который не состоит в браке, разведён, овдовел или живёт отдельно от супруга. С 12 до 18 лет — только если ребёнок не получает Grundsicherungsgeld от Jobcenter (или выплата помогает без него обойтись) либо доход этого родителя — не меньше 600 евро в месяц. Платят минимальное содержание за вычетом Kindergeld на первого ребёнка. Заявление подаёт письменно родитель, у которого живёт ребёнок, в ведомство, которое определяет закон земли.",
+          "de": "Zahlt der andere Elternteil keinen oder zu wenig Unterhalt, kann das Kind Unterhaltsvorschuss erhalten: bis zum 12. Geburtstag, wenn es bei einem ledigen, verwitweten, geschiedenen oder dauernd getrennt lebenden Elternteil lebt; von 12 bis 18 nur, wenn es kein Grundsicherungsgeld vom Jobcenter bezieht (oder die Leistung den Bezug vermeidet) oder dieser Elternteil mindestens 600 Euro Einkommen hat. Gezahlt wird der Mindestunterhalt abzüglich des Kindergeldes für ein erstes Kind. Den schriftlichen Antrag stellt der Elternteil, bei dem das Kind lebt, bei der nach Landesrecht zuständigen Stelle.",
           "norms": [
-            "bgb 1612b 1"
+            "uhvorschg 1 1",
+            "uhvorschg 1 1a",
+            "uhvorschg 2 1",
+            "uhvorschg 2 2",
+            "uhvorschg 9 1"
           ]
         },
         {
