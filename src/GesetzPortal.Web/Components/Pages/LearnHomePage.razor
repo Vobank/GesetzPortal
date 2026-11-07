@@ -15,6 +15,9 @@
     <Trail UpHref="@($"/{Lang}")" UpLabel="@T["NavHome"]"
            Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["LearnTitle"], null)])" />
 
+    @* Черновик (задание владельца 07.11.2026): пояснения не проверены владельцем; на запущенном сайте обучение выключено *@
+    <p class="topic-draft">@T["LearnDraft"]</p>
+
     <header class="page-head">
         <h1>@T["LearnTitle"]</h1>
         <p class="lede">@T["LearnLead"]</p>

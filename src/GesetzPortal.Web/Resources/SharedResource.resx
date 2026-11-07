@@ -348,4 +348,5 @@
   <data name="Topic_Youth_Q1" xml:space="preserve"><value>Was droht meinem Sohn, wenn ihn die Polizei erwischt?</value></data>
   <data name="Topic_Youth_Q2" xml:space="preserve"><value>Darf mein Kind mit 15 arbeiten?</value></data>
   <data name="Topic_Youth_Q3" xml:space="preserve"><value>Müssen Eltern für Schäden ihres Kindes zahlen?</value></data>
+  <data name="LearnDraft" xml:space="preserve"><value>Entwurf – Erläuterungen noch nicht redaktionell geprüft, nicht veröffentlicht.</value></data>
 </root>

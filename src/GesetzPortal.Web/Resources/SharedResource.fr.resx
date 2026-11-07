@@ -350,4 +350,5 @@
   <data name="Topic_Youth_Q1" xml:space="preserve"><value>Que risque mon fils si la police l’attrape ?</value><comment>не проверено</comment></data>
   <data name="Topic_Youth_Q2" xml:space="preserve"><value>Mon enfant peut-il travailler à 15 ans ?</value><comment>не проверено</comment></data>
   <data name="Topic_Youth_Q3" xml:space="preserve"><value>Les parents paient-ils les dommages causés par leur enfant ?</value><comment>не проверено</comment></data>
+  <data name="LearnDraft" xml:space="preserve"><value>Brouillon – explications pas encore vérifiées par la rédaction, non publié.</value><comment>не проверено</comment></data>
 </root>

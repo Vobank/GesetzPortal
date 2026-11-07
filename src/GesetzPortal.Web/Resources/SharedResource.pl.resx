@@ -350,4 +350,5 @@
   <data name="Topic_Youth_Q1" xml:space="preserve"><value>Co grozi mojemu synowi, jeśli złapie go policja?</value><comment>не проверено</comment></data>
   <data name="Topic_Youth_Q2" xml:space="preserve"><value>Czy moje dziecko może pracować w wieku 15 lat?</value><comment>не проверено</comment></data>
   <data name="Topic_Youth_Q3" xml:space="preserve"><value>Czy rodzice płacą za szkody wyrządzone przez dziecko?</value><comment>не проверено</comment></data>
+  <data name="LearnDraft" xml:space="preserve"><value>Wersja robocza – objaśnienia nie zostały jeszcze sprawdzone przez redakcję, nieopublikowane.</value><comment>не проверено</comment></data>
 </root>

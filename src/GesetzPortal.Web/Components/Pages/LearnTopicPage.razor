@@ -17,6 +17,9 @@
     <Trail UpHref="@LearnLinks.Home(Lang)" UpLabel="@T["LearnTitle"]"
            Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["LearnTitle"], LearnLinks.Home(Lang)), new TrailItem(Title, null)])" />
 
+    @* Черновик (задание владельца 07.11.2026): пояснения не проверены владельцем; на запущенном сайте обучение выключено *@
+    <p class="topic-draft">@T["LearnDraft"]</p>
+
     <header class="page-head">
         <h1>@Title</h1>
         @if (_questions.Count > 0)

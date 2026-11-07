@@ -350,4 +350,5 @@
   <data name="Topic_Youth_Q1" xml:space="preserve"><value>Що буде синові, якщо його спіймає поліція?</value><comment>не проверено</comment></data>
   <data name="Topic_Youth_Q2" xml:space="preserve"><value>Чи може дитина працювати в 15 років?</value><comment>не проверено</comment></data>
   <data name="Topic_Youth_Q3" xml:space="preserve"><value>Чи платять батьки за шкоду, заподіяну дитиною?</value><comment>не проверено</comment></data>
+  <data name="LearnDraft" xml:space="preserve"><value>Чернетка — пояснення ще не перевірені редакцією, не опубліковано.</value><comment>не проверено</comment></data>
 </root>

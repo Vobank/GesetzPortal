@@ -348,4 +348,5 @@
   <data name="Topic_Youth_Q1" xml:space="preserve"><value>Что будет сыну, если его поймает полиция?</value></data>
   <data name="Topic_Youth_Q2" xml:space="preserve"><value>Может ли ребёнок работать в 15 лет?</value></data>
   <data name="Topic_Youth_Q3" xml:space="preserve"><value>Платят ли родители за ущерб от ребёнка?</value></data>
+  <data name="LearnDraft" xml:space="preserve"><value>Черновик — пояснения ещё не проверены редакцией, не опубликовано.</value></data>
 </root>

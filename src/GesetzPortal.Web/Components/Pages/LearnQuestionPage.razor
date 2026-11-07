@@ -21,6 +21,9 @@
         <Trail UpHref="@TopicHref" UpLabel="@TopicTitle"
                Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["LearnTitle"], LearnLinks.Home(Lang)), new TrailItem(TopicTitle, TopicHref), new TrailItem(T["LearnQuestionOf", _position + 1, _sequence.Count], null)])" />
 
+        @* Черновик (задание владельца 07.11.2026): пояснения не проверены владельцем; на запущенном сайте обучение выключено *@
+        <p class="topic-draft">@T["LearnDraft"]</p>
+
         <p class="learn-question__position">@T["LearnQuestionOf", _position + 1, _sequence.Count] · @TopicTitle</p>
         <h1 class="visually-hidden">@T["LearnQuestionOf", _position + 1, _sequence.Count]</h1>
 

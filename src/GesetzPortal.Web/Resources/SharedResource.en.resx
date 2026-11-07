@@ -348,4 +348,5 @@
   <data name="Topic_Youth_Q1" xml:space="preserve"><value>What happens to my son if the police catch him?</value><comment>не проверено</comment></data>
   <data name="Topic_Youth_Q2" xml:space="preserve"><value>May my child work at 15?</value><comment>не проверено</comment></data>
   <data name="Topic_Youth_Q3" xml:space="preserve"><value>Do parents pay for damage caused by their child?</value><comment>не проверено</comment></data>
+  <data name="LearnDraft" xml:space="preserve"><value>Draft – explanations not yet reviewed by the editors, not published.</value><comment>не проверено</comment></data>
 </root>

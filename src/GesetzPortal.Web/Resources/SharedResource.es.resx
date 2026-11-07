@@ -350,4 +350,5 @@
   <data name="Topic_Youth_Q1" xml:space="preserve"><value>¿Qué le pasa a mi hijo si lo atrapa la policía?</value><comment>не проверено</comment></data>
   <data name="Topic_Youth_Q2" xml:space="preserve"><value>¿Puede mi hijo trabajar con 15 años?</value><comment>не проверено</comment></data>
   <data name="Topic_Youth_Q3" xml:space="preserve"><value>¿Pagan los padres los daños que causa su hijo?</value><comment>не проверено</comment></data>
+  <data name="LearnDraft" xml:space="preserve"><value>Borrador: explicaciones aún no revisadas por la redacción, no publicado.</value><comment>не проверено</comment></data>
 </root>

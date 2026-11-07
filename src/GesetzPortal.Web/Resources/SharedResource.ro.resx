@@ -350,4 +350,5 @@
   <data name="Topic_Youth_Q1" xml:space="preserve"><value>Ce se întâmplă cu fiul meu dacă îl prinde poliția?</value><comment>не проверено</comment></data>
   <data name="Topic_Youth_Q2" xml:space="preserve"><value>Poate copilul meu să lucreze la 15 ani?</value><comment>не проверено</comment></data>
   <data name="Topic_Youth_Q3" xml:space="preserve"><value>Plătesc părinții pentru pagubele produse de copil?</value><comment>не проверено</comment></data>
+  <data name="LearnDraft" xml:space="preserve"><value>Ciornă – explicațiile nu au fost încă verificate de redacție, nepublicat.</value><comment>не проверено</comment></data>
 </root>

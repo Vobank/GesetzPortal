@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using GesetzPortal.Core.Learning;
 using GesetzPortal.Infrastructure.Learning;
 
@@ -254,4 +255,32 @@ public class EinbuergerungstestCatalogTests
     [InlineData("Bild 2", "2")]
     public void Normalize_ignores_typography(string a, string b) =>
         Assert.Equal(BamfCatalogText.Normalize(a), BamfCatalogText.Normalize(b));
+}
+
+/// <summary>
+/// Шаг d выходных 07.11.2026: каждая ссылка пояснений теста («gg/20») — действующая норма в базе (раньше проверялся только
+/// формат; сверка по базе была при записи). Нужна база.
+/// </summary>
+public class EinbuergerungstestNormsDbTests(Xunit.Abstractions.ITestOutputHelper output)
+{
+    [GesetzPortal.Tests.Translation.DbFact]
+    public async Task Every_explanation_norm_exists_in_the_database()
+    {
+        var connection = Environment.GetEnvironmentVariable("GESETZPORTAL_DB")
+            ?? "Host=localhost;Port=5432;Database=gesetzportal;Username=gesetzportal;Password=dev_password_change_me";
+        await using var db = new GesetzPortal.Infrastructure.Persistence.GesetzPortalDbContext(
+            new Microsoft.EntityFrameworkCore.DbContextOptionsBuilder<GesetzPortal.Infrastructure.Persistence.GesetzPortalDbContext>()
+                .UseNpgsql(connection, o => o.UseVector()).Options);
+        var refs = EinbuergerungstestCatalog.Load().Questions.SelectMany(q => q.Norms ?? []).Distinct().ToList();
+        var missing = new List<string>();
+        foreach (var r in refs)
+        {
+            var (law, number) = (r.Split('/')[0], r.Split('/')[1]);
+            var exists = await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.AnyAsync(db.Norms,
+                n => n.Law.Slug == law && n.Number == number && n.Versions.Any(v => v.ValidTo == null && !v.IsRepealed));
+            if (!exists) missing.Add(r);
+        }
+        output.WriteLine($"ссылок {refs.Count}, нет в базе: {string.Join(", ", missing)}");
+        Assert.Empty(missing);
+    }
 }
