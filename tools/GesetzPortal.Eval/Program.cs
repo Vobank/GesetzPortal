@@ -109,6 +109,9 @@ var searchOptions = new SearchOptions
     DictionaryExpansion = Environment.GetEnvironmentVariable("GESETZPORTAL_DICT_EXPANSION") is { } de ? de == "1" : new SearchOptions().DictionaryExpansion,
     DictionaryExpansionWeight = double.TryParse(Environment.GetEnvironmentVariable("GESETZPORTAL_DICT_WEIGHT"), System.Globalization.NumberStyles.Float,
         System.Globalization.CultureInfo.InvariantCulture, out var dw) ? dw : new SearchOptions().DictionaryExpansionWeight,
+    // GESETZPORTAL_SCRIPT = Off | Merge | Replace — транслит и раскладка (S17), для замера
+    ScriptNormalization = Enum.TryParse<ScriptNormalization>(Environment.GetEnvironmentVariable("GESETZPORTAL_SCRIPT"), true, out var sn)
+        ? sn : new SearchOptions().ScriptNormalization,
     WithinLawWindow = int.TryParse(Environment.GetEnvironmentVariable("GESETZPORTAL_WITHIN_LAW"), out var wl) ? wl : new SearchOptions().WithinLawWindow,
     WithinLawMinGap = double.TryParse(Environment.GetEnvironmentVariable("GESETZPORTAL_WITHIN_LAW_GAP"), System.Globalization.NumberStyles.Float,
         System.Globalization.CultureInfo.InvariantCulture, out var wg) ? wg : new SearchOptions().WithinLawMinGap,

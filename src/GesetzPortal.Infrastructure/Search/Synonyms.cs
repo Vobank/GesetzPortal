@@ -84,8 +84,25 @@ public sealed class SearchOptions
     /// <summary>Вес списка по терминам словаря относительно исходного вопроса (S16c).</summary>
     public double DictionaryExpansionWeight { get; set; } = 1.0;
 
+    /// <summary>
+    /// Транслит и неправильная раскладка → кириллица перед поиском (S17, 07.11.2026, <see cref="ScriptNormalizer"/>).
+    /// Замер на четырёх наборах: Off, Merge и Replace — одинаково (ни один набор не хуже и не лучше); из 1 416 текстов
+    /// репозитория меняются только 3 помеченных вопроса. Оставлен Merge — исходный вопрос не теряется.
+    /// </summary>
+    public ScriptNormalization ScriptNormalization { get; set; } = ScriptNormalization.Merge;
+
     /// <summary>Прогреть индексы поиска в базе при запуске сайта (D49a; на сервере — true, локально и в тестах — нет).</summary>
     public bool PrewarmOnStart { get; set; }
+}
+
+/// <summary>Что делать с вопросом в транслите или неправильной раскладке (S17).</summary>
+public enum ScriptNormalization
+{
+    Off,
+    /// <summary>Исправленный вопрос — ещё один список поиска, исходный остаётся.</summary>
+    Merge,
+    /// <summary>Искать по исправленному вопросу вместо исходного.</summary>
+    Replace,
 }
 
 /// <summary>Как выделять нормы главных законов в выдаче.</summary>

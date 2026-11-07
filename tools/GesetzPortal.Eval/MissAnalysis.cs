@@ -18,11 +18,19 @@ static class MissAnalysis
     public static async Task<int> RunAsync(GesetzPortalDbContext db, LawSearch search, string reportPath, IEnumerable<string> files)
     {
         var questions = new List<(string Set, string Id, string Text, string[] Expected)>();
+        var noBasis = new List<(string Id, string Text)>(); // основания в базе нет — что показывает сайт (не в счёте)
+        var tagsOf = new Dictionary<string, string[]>();     // «tags»: translit, layout — отдельные строки итога
         foreach (var f in files)
             foreach (var q in JsonDocument.Parse(await File.ReadAllTextAsync(f)).RootElement.EnumerateArray())
             {
-                if (q.TryGetProperty("expectNoBasis", out var nb) && nb.GetBoolean()) continue;
-                questions.Add((Path.GetFileNameWithoutExtension(f), q.GetProperty("id").GetString()!, q.GetProperty("question").GetString()!,
+                var qid = q.GetProperty("id").GetString()!;
+                if (q.TryGetProperty("tags", out var tg)) tagsOf[qid] = [.. tg.EnumerateArray().Select(x => x.GetString()!)];
+                if (q.TryGetProperty("expectNoBasis", out var nb) && nb.GetBoolean())
+                {
+                    noBasis.Add((qid, q.GetProperty("question").GetString()!));
+                    continue;
+                }
+                questions.Add((Path.GetFileNameWithoutExtension(f), qid, q.GetProperty("question").GetString()!,
                     [.. q.GetProperty("expected").EnumerateArray().Select(e => e.GetString()!)]));
             }
 
@@ -42,8 +50,11 @@ static class MissAnalysis
             var laws = expected.Select(e => e.Split('/')[0]).ToHashSet();
             var lawIn5 = found.Take(5).Any(h => laws.Contains(h.LawSlug));
             var inDictionary = (r.DictionaryNormIds ?? []).Count > 0 && await AnyExpectedAsync(conn, expected, r.DictionaryNormIds!);
-            var t = totals.TryGetValue(set, out var a) ? a : totals[set] = new int[5];
-            t[0]++; if (rank is > 0 and <= 5) t[1]++; if (rank is > 0 and <= 10) t[2]++; if (rank > 0) t[3]++; if (lawIn5) t[4]++;
+            foreach (var key in new[] { set }.Concat(tagsOf.GetValueOrDefault(id, []).Select(tag => "  в т. ч. " + tag)))
+            {
+                var t = totals.TryGetValue(key, out var a) ? a : totals[key] = new int[5];
+                t[0]++; if (rank is > 0 and <= 5) t[1]++; if (rank is > 0 and <= 10) t[2]++; if (rank > 0) t[3]++; if (lawIn5) t[4]++;
+            }
 
             // Нужная норма по смыслу: место среди всех норм по ближайшему абзацу и среди паспортов
             var vector = new Vector(r.QueryEmbedding!.ToArray());
@@ -65,11 +76,23 @@ static class MissAnalysis
             if (r.Terms.Count > 0) details.Append("Слова словаря: " + string.Join(", ", r.Terms.Select(s => s.Matched + " → " + s.Term)) + "\n\n");
         }
 
+        var noBasisRows = new StringBuilder();
+        foreach (var (id, text) in noBasis)
+        {
+            var r = await search.SearchAsync(text, 20, CancellationToken.None, scope: SearchScope.AllLaws);
+            var defaults = new SearchOptions();
+            var relevant = r.HasRelevantHits(defaults.MaxRelevantDistance, defaults.MaxRelevantRewrittenDistance);
+            noBasisRows.Append($"| {id} | {(relevant ? "нормы как подходящие" : "«Подходящих норм не нашли»")} | {r.MeaningCloseness:F3} | " +
+                               $"{Escape(string.Join("; ", r.Hits.Where(h => !h.BySynonym).Take(5).Select(h => h.Citation.ToString())))} |\n");
+        }
+
         var head = new StringBuilder("| Набор | Вопросов | В первых 5 | В первых 10 | В первых 20 | Верный закон в первых 5 |\n|---|---|---|---|---|---|\n");
         foreach (var (set, t) in totals)
             head.Append($"| {set} | {t[0]} | {t[1]} | {t[2]} | {t[3]} | {t[4]} |\n");
         var report = "# Разбор поиска (как на сайте: 20 результатов, без переписывания)\n\n" + head +
                      "\n## Все вопросы\n\n| № | Место | В 10 | В 20 | Закон в 5 | Норма в словаре | Первые 5 |\n|---|---|---|---|---|---|---|\n" + rows +
+                     (noBasis.Count == 0 ? "" : "\n## Основания в базе нет (не в счёте) — что показывает сайт\n\n" +
+                        "| № | Что видит человек | Близость пяти ближайших (порог 0,52) | Первые 5 |\n|---|---|---|---|\n" + noBasisRows) +
                      "\n## Подробно\n\n" + details;
         await File.WriteAllTextAsync(reportPath, report);
         Console.WriteLine(head);

@@ -166,7 +166,10 @@ public sealed partial class LawSearch(
         if (query.Length > 500) query = query[..500];
         if (query.Length == 0) return new(query, [], false);
 
-        var main = await RankAsync(query, sources, scope, ct);
+        // Транслит и неправильная раскладка → кириллица (S17): Replace — искать по исправленному, Merge — ещё одним списком
+        var normalized = searchOptions.ScriptNormalization != ScriptNormalization.Off ? ScriptNormalizer.Normalize(query) : null;
+        var main = await RankAsync(normalized is not null && searchOptions.ScriptNormalization == ScriptNormalization.Replace ? normalized : query,
+            sources, scope, ct);
 
         // Переписанный вопрос (S8): второй список норм, объединение RRF. Прямые ссылки («§ 573 BGB») и запрос
         // из одного слова не переписываются — там человек уже назвал, что ищет.
@@ -181,8 +184,11 @@ public sealed partial class LawSearch(
         if (rewritten is not null && string.Equals(rewritten, query, StringComparison.OrdinalIgnoreCase)) rewritten = null;
         var rewrittenRanking = rewritten is null ? null : await RankAsync(rewritten, sources, scope, ct);
         var ranking = rewrittenRanking is null ? main : Merge(main, rewrittenRanking);
+        if (normalized is not null && searchOptions.ScriptNormalization == ScriptNormalization.Merge)
+            ranking = Merge(ranking, await RankAsync(normalized, sources, scope, ct));
         // Опечатки (S14c): исправленный по словарю вопрос — ещё один список, исходный не заменяется
-        var corrected = searchOptions.UseTypoCorrection && HasCyrillic(query) ? (await TypoCorrectorAsync(ct)).Correct(query) : null;
+        var forTypos = normalized ?? query;
+        var corrected = searchOptions.UseTypoCorrection && HasCyrillic(forTypos) ? (await TypoCorrectorAsync(ct)).Correct(forTypos) : null;
         if (corrected is not null) ranking = Merge(ranking, await RankAsync(corrected, sources, scope, ct));
         // Бытовые слова → термин закона (S16c): немецкие термины словаря, найденные в вопросе («алименты» → Unterhalt),
         // — ещё один список поиска, как переписанный вопрос, но без модели и без передачи данных
@@ -206,7 +212,7 @@ public sealed partial class LawSearch(
         var dictionary = searchOptions.UseSynonyms ? await synonyms.GetAsync(db, ct) : [];
         var matches = searchOptions.UseSynonyms ? SynonymMatcher.Match(query, dictionary) : [];
         var rewriteMatches = searchOptions.UseSynonyms && rewritten is not null ? SynonymMatcher.Match(rewritten, dictionary) : [];
-        var correctedMatches = searchOptions.UseSynonyms && corrected is not null ? SynonymMatcher.Match(corrected, dictionary) : [];
+        var correctedMatches = searchOptions.UseSynonyms && (corrected ?? normalized) is { } fixedText ? SynonymMatcher.Match(fixedText, dictionary) : [];
         var dictionaryIds = matches.Concat(rewriteMatches).Concat(correctedMatches).SelectMany(m => m.NormIds).Distinct().ToList();
         var foundIds = top.Select(t => t.NormId).ToHashSet();
         var synonymIds = dictionaryIds.Where(id => !foundIds.Contains(id)).Take(searchOptions.MaxSynonymNorms).ToList();
