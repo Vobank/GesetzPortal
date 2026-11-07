@@ -336,5 +336,8 @@
   <data name="SearchPreciseWhereLocal" xml:space="preserve"><value>The question is processed on our server and not passed on.</value></data>
   <data name="SearchPreciseWhereAnthropic" xml:space="preserve"><value>For this, the question is sent to Anthropic (USA).</value></data>
   <data name="SearchPreciseButton" xml:space="preserve"><value>Search more precisely (with AI)</value></data>
+  <data name="FooterImpressum" xml:space="preserve"><value>Legal notice (Impressum)</value><comment>не проверено</comment></data>
+  <data name="FooterPrivacy" xml:space="preserve"><value>Privacy</value><comment>не проверено</comment></data>
+  <data name="LegalDraft" xml:space="preserve"><value>Draft, not reviewed: the operator will complete this text and a lawyer will review it. Square brackets are placeholders. The text is shown in German.</value><comment>не проверено</comment></data>
   <data name="SearchAiPicked" xml:space="preserve"><value>Possibly relevant provisions. Selected with the help of AI – check the text of the provision.</value><comment>не проверено</comment></data>
 </root>

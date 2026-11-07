@@ -338,5 +338,8 @@
   <data name="SearchPreciseWhereLocal" xml:space="preserve"><value>Pitanje se obrađuje na našem poslužitelju i ne prosljeđuje se dalje.</value><comment>не проверено</comment></data>
   <data name="SearchPreciseWhereAnthropic" xml:space="preserve"><value>Za to se pitanje prosljeđuje tvrtki Anthropic (SAD).</value><comment>не проверено</comment></data>
   <data name="SearchPreciseButton" xml:space="preserve"><value>Traži preciznije (uz pomoć UI)</value><comment>не проверено</comment></data>
+  <data name="FooterImpressum" xml:space="preserve"><value>Impresum (Impressum)</value><comment>не проверено</comment></data>
+  <data name="FooterPrivacy" xml:space="preserve"><value>Zaštita podataka</value><comment>не проверено</comment></data>
+  <data name="LegalDraft" xml:space="preserve"><value>Nacrt, nije provjereno: tekst će dopuniti vlasnik stranice, a provjerit će ga odvjetnik. Uglate zagrade su mjesta za podatke. Tekst je na njemačkom.</value><comment>не проверено</comment></data>
   <data name="SearchAiPicked" xml:space="preserve"><value>Moguće odgovarajuće odredbe. Odabrano uz pomoć UI – provjerite tekst odredbe.</value><comment>не проверено</comment></data>
 </root>

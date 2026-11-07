@@ -338,5 +338,8 @@
   <data name="SearchPreciseWhereLocal" xml:space="preserve"><value>Soru sunucumuzda işlenir ve kimseye iletilmez.</value><comment>не проверено</comment></data>
   <data name="SearchPreciseWhereAnthropic" xml:space="preserve"><value>Bunun için soru Anthropic şirketine (ABD) iletilir.</value><comment>не проверено</comment></data>
   <data name="SearchPreciseButton" xml:space="preserve"><value>Daha kesin ara (yapay zekâ ile)</value><comment>не проверено</comment></data>
+  <data name="FooterImpressum" xml:space="preserve"><value>Künye (Impressum)</value><comment>не проверено</comment></data>
+  <data name="FooterPrivacy" xml:space="preserve"><value>Gizlilik</value><comment>не проверено</comment></data>
+  <data name="LegalDraft" xml:space="preserve"><value>Taslak, kontrol edilmedi: Metni site sahibi tamamlayacak ve bir avukat kontrol edecek. Köşeli parantezler yer tutucudur. Metin Almanca gösterilir.</value><comment>не проверено</comment></data>
   <data name="SearchAiPicked" xml:space="preserve"><value>Muhtemelen ilgili hükümler. Yapay zekâ yardımıyla seçildi – hükmün metnini kontrol edin.</value><comment>не проверено</comment></data>
 </root>

@@ -42,6 +42,9 @@ builder.Services.AddSingleton(builder.Configuration.GetSection(GesetzPortal.Web.
     ?? new GesetzPortal.Web.Learning.LearningOptions());
 builder.Services.AddSingleton(builder.Configuration.GetSection(GesetzPortal.Web.Learning.LettersOptions.Section).Get<GesetzPortal.Web.Learning.LettersOptions>()
     ?? new GesetzPortal.Web.Learning.LettersOptions());
+// Impressum и Datenschutz (шаг b выходных 07.11.2026) — черновики, на запущенном сайте выключены
+builder.Services.AddSingleton(builder.Configuration.GetSection(GesetzPortal.Web.Legal.LegalPagesOptions.Section).Get<GesetzPortal.Web.Legal.LegalPagesOptions>()
+    ?? new GesetzPortal.Web.Legal.LegalPagesOptions());
 // Редакционная проверка и сообщения об ошибках для владельца (D46) — только локально, файлы репозитория
 var editorialOptions = builder.Configuration.GetSection(GesetzPortal.Web.Editorial.EditorialOptions.Section).Get<GesetzPortal.Web.Editorial.EditorialOptions>()
     ?? new GesetzPortal.Web.Editorial.EditorialOptions();

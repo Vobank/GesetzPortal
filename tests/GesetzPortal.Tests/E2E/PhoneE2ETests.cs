@@ -283,6 +283,34 @@ public class PhoneE2ETests(SiteFixture site)
         Assert.Equal(0, await site.CountTestReportsAsync());
     }
 
+    /// <summary>
+    /// Юридические страницы (шаг b выходных 07.11.2026): ссылки в подвале, пометка «черновик», места для личных данных —
+    /// [Name], [Anschrift], [E-Mail] (личные данные не выдумываем); на русской — ссылка на немецкий текст.
+    /// </summary>
+    [E2EFact]
+    public async Task Legal_pages_from_the_footer_are_drafts_with_placeholders()
+    {
+        var page = await site.PhoneAsync();
+        await page.GotoAsync(Url("/ru"));
+        await page.ClickAsync("footer a[href='/ru/impressum']");
+        await page.WaitForURLAsync(new Regex("/ru/impressum$"));
+        await Assertions.Expect(page.Locator(".topic-draft")).ToContainTextAsync("Черновик, не проверено");
+        await Assertions.Expect(page.Locator("article")).ToContainTextAsync("[Name]");
+        await Assertions.Expect(page.Locator("article")).ToContainTextAsync("[Anschrift]");
+        await Assertions.Expect(page.Locator("article")).ToContainTextAsync("[E-Mail]");
+        await AssertNoHorizontalScrollAsync(page);
+        await page.ClickAsync("article a[href='/de/impressum']");
+        await page.WaitForURLAsync(new Regex("/de/impressum$"));
+        await Assertions.Expect(page.Locator("h1")).ToHaveTextAsync("Impressum");
+        await Assertions.Expect(page.Locator(".topic-draft")).ToContainTextAsync("Entwurf, nicht geprüft");
+
+        await page.ClickAsync("footer a[href='/de/datenschutz']");
+        await page.WaitForURLAsync(new Regex("/de/datenschutz$"));
+        await Assertions.Expect(page.Locator("h1")).ToHaveTextAsync("Datenschutzerklärung");
+        await Assertions.Expect(page.Locator("article")).ToContainTextAsync("Genauer suchen");
+        await AssertNoHorizontalScrollAsync(page);
+    }
+
     [E2EFact]
     public async Task Letter_page_from_the_list_to_a_norm()
     {

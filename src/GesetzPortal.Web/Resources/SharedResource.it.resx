@@ -338,5 +338,8 @@
   <data name="SearchPreciseWhereLocal" xml:space="preserve"><value>La domanda viene elaborata sul nostro server e non viene trasmessa.</value><comment>не проверено</comment></data>
   <data name="SearchPreciseWhereAnthropic" xml:space="preserve"><value>A questo scopo la domanda viene trasmessa ad Anthropic (USA).</value><comment>не проверено</comment></data>
   <data name="SearchPreciseButton" xml:space="preserve"><value>Cerca in modo più preciso (con IA)</value><comment>не проверено</comment></data>
+  <data name="FooterImpressum" xml:space="preserve"><value>Note legali (Impressum)</value><comment>не проверено</comment></data>
+  <data name="FooterPrivacy" xml:space="preserve"><value>Privacy</value><comment>не проверено</comment></data>
+  <data name="LegalDraft" xml:space="preserve"><value>Bozza, non verificata: il testo sarà completato dal gestore e verificato da un avvocato. Le parentesi quadre sono segnaposto. Il testo è in tedesco.</value><comment>не проверено</comment></data>
   <data name="SearchAiPicked" xml:space="preserve"><value>Norme possibilmente pertinenti. Selezionate con l’aiuto dell’IA – verifichi il testo della norma.</value><comment>не проверено</comment></data>
 </root>

@@ -336,5 +336,8 @@
   <data name="SearchPreciseWhereLocal" xml:space="preserve"><value>Вопрос обрабатывается на нашем сервере и никуда не передаётся.</value></data>
   <data name="SearchPreciseWhereAnthropic" xml:space="preserve"><value>Для этого вопрос передаётся компании Anthropic (США).</value></data>
   <data name="SearchPreciseButton" xml:space="preserve"><value>Искать точнее (с помощью ИИ)</value></data>
+  <data name="FooterImpressum" xml:space="preserve"><value>Выходные данные (Impressum)</value></data>
+  <data name="FooterPrivacy" xml:space="preserve"><value>Защита данных</value></data>
+  <data name="LegalDraft" xml:space="preserve"><value>Черновик, не проверено: текст дополнит владелец сайта и проверит юрист. В квадратных скобках — места для данных.</value></data>
   <data name="SearchAiPicked" xml:space="preserve"><value>Возможно, подходящие нормы. Подобрано с помощью ИИ — проверяйте текст нормы.</value></data>
 </root>

@@ -5,6 +5,7 @@
 @inject SiteFacts Facts
 @inject GesetzPortal.Web.Learning.LearningOptions Learning
 @inject GesetzPortal.Web.Learning.LettersOptions Letters
+@inject GesetzPortal.Web.Legal.LegalPagesOptions LegalPages
 
 <a class="skip-link" href="#main">@T["SkipToContent"]</a>
 
@@ -121,6 +122,13 @@
                 @(" · ")@T["FooterUpdated", SiteLanguage.BerlinDate(updated)]
             }
         </p>
+        @if (LegalPages.Enabled)
+        {
+            <p class="site-footer__legal">
+                <a href="@GesetzPortal.Web.Legal.LegalLinks.Impressum(Lang.Code)">@T["FooterImpressum"]</a>
+                <a href="@GesetzPortal.Web.Legal.LegalLinks.Privacy(Lang.Code)">@T["FooterPrivacy"]</a>
+            </p>
+        }
         <ul class="site-footer__languages" aria-label="@T["Language"]">
             @foreach (var language in Visible.All)
             {

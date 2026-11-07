@@ -1,0 +1,88 @@
+@page "/{Lang}/impressum"
+@using GesetzPortal.Web.Legal
+@inject LegalPagesOptions Options
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Impressum (шаг b выходных 07.11.2026): текст — docs/legal/Impressum-Entwurf.de.md / .ru.md, без пояснений для юриста.
+   Черновик: личные данные — местами [Name], [Anschrift], [E-Mail] (заполняет владелец), проверяет юрист (A7). На
+   запущенном сайте выключено (LegalPages:Enabled). Юридическую силу имеет немецкий текст; ru — перевод, остальные
+   языки — немецкий. *@
+
+<PageTitle>Impressum – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-reading reading legal-page">
+    <Trail UpHref="@($"/{Lang}")" UpLabel="@T["NavHome"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["FooterImpressum"])])" />
+
+    <p class="topic-draft">@T["LegalDraft"]</p>
+
+    @if (Lang == "ru")
+    {
+        <article lang="ru">
+            <header class="page-head">
+                <h1>Impressum (выходные данные)</h1>
+                <p class="lede">Перевод для информации. Юридическую силу имеет <a href="@LegalLinks.Impressum("de")" hreflang="de">немецкий текст</a>.</p>
+            </header>
+
+            <h2>Сведения по § 5 DDG и § 18 Abs. 1 MStV</h2>
+            <p>[Name]<br />[Anschrift]<br />Германия</p>
+
+            <h2>Контакты</h2>
+            <p>E-mail: [E-Mail]</p>
+
+            <h2>Ответственный за содержание по § 18 Abs. 2 MStV</h2>
+            <p>[Name]<br />[Anschrift]</p>
+
+            <h2>О сайте</h2>
+            <p>Сайт даёт <strong>правовую информацию, а не юридическую консультацию</strong>. Тексты законов — из официального
+                источника gesetze-im-internet.de; юридическую силу имеет только официальный текст. Переводы заголовков и
+                терминов сделаны автоматически, служат только для ориентации и могут содержать ошибки.</p>
+
+            <h2>Использование ИИ</h2>
+            <p>Объяснения, переводы, страницы тем и словарь писем подготовлены с помощью ИИ и помечены на каждой странице
+                «Подготовлено с помощью ИИ». Тексты, проверенные редакцией, дополнительно помечены «проверено редакцией» с
+                датой.</p>
+        </article>
+    }
+    else
+    {
+        <article lang="de">
+            <header class="page-head">
+                <h1>Impressum</h1>
+            </header>
+
+            <h2>Angaben gemäß § 5 DDG und § 18 Abs. 1 MStV</h2>
+            <p>[Name]<br />[Anschrift]<br />Deutschland</p>
+
+            <h2>Kontakt</h2>
+            <p>E-Mail: [E-Mail]</p>
+
+            <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+            <p>[Name]<br />[Anschrift]</p>
+
+            <h2>Hinweise zum Angebot</h2>
+            <p>Diese Website bietet <strong>Rechtsinformation, keine Rechtsberatung</strong>. Die Gesetzestexte stammen aus der
+                amtlichen Quelle gesetze-im-internet.de; verbindlich ist allein der amtliche Wortlaut. Übersetzungen von
+                Überschriften und Begriffen sind automatisch erstellt, dienen ausschließlich der Orientierung und können
+                Fehler enthalten.</p>
+
+            <h2>Einsatz von KI</h2>
+            <p>Erläuterungen, Übersetzungen, Themenseiten und der Briefe-Ratgeber werden mit Hilfe von KI erstellt und sind auf
+                der jeweiligen Seite als „Erstellt mit Hilfe von KI“ gekennzeichnet. Texte, die die Redaktion geprüft hat,
+                tragen zusätzlich den Vermerk „redaktionell geprüft“ mit Datum.</p>
+        </article>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+
+    protected override void OnInitialized()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) Nav.NotFound();
+    }
+}

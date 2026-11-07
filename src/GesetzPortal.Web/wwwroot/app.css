@@ -1028,6 +1028,10 @@ a.gp-ref:hover { text-decoration-color: currentColor; }
 .site-footer__languages { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); list-style: none; margin: 0; padding: 0; }
 .site-footer__languages a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); min-width: var(--tap); }
 .site-footer__languages a[aria-current="true"] { color: var(--ink); font-weight: 600; text-decoration: none; }
+/* Impressum и Datenschutz (шаг b выходных 07.11.2026): цель нажатия не меньше 44 px (D47) */
+.site-footer__legal { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+.site-footer__legal a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.legal-page article h2 { font-family: var(--font-ui); font-size: 1.125rem; margin: var(--space-5) 0 var(--space-2); }
 
 /* ---------- Узкие экраны ---------- */
 

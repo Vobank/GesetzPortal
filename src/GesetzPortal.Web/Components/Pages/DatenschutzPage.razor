@@ -1,0 +1,196 @@
+@page "/{Lang}/datenschutz"
+@using GesetzPortal.Web.Legal
+@inject LegalPagesOptions Options
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Datenschutzerklärung (шаг b выходных 07.11.2026): текст — docs/legal/Datenschutz-Entwurf.de.md / .ru.md по тому, как сайт
+   устроен в коде (сроки — SearchQueryStore, SiteCookies, ImportWorker.DeleteOldErrorReportsAsync, learning.js), без
+   пояснений для юриста; правовые основания определяет юрист. Добавлено: «Искать точнее» (S19) и прогресс обучения в
+   браузере. Черновик: личные данные — [Name], [Anschrift], [E-Mail]; на запущенном сайте выключено (LegalPages:Enabled).
+   Юридическую силу имеет немецкий текст; ru — перевод, остальные языки — немецкий. *@
+
+<PageTitle>@T["FooterPrivacy"] – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-reading reading legal-page">
+    <Trail UpHref="@($"/{Lang}")" UpLabel="@T["NavHome"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["FooterPrivacy"])])" />
+
+    <p class="topic-draft">@T["LegalDraft"]</p>
+
+    @if (Lang == "ru")
+    {
+        <article lang="ru">
+            <header class="page-head">
+                <h1>Защита данных (Datenschutzerklärung)</h1>
+                <p class="lede">Перевод для информации. Юридическую силу имеет <a href="@LegalLinks.Privacy("de")" hreflang="de">немецкий текст</a>.</p>
+            </header>
+
+            <h2>1. Ответственный</h2>
+            <p>[Name], [Anschrift], e-mail: [E-Mail]</p>
+
+            <h2>2. Коротко</h2>
+            <p>Читать законы, искать нормы и пользоваться глоссарием можно <strong>без регистрации</strong>. Нет счётчиков
+                посещаемости и рекламных трекеров, нет встроенного чужого содержимого, нет внешних шрифтов — все шрифты на
+                нашем сервере.</p>
+
+            <h2>3. Хостинг и технические журналы</h2>
+            <ul>
+                <li>Сайт работает на сервере [хостер, центр обработки данных в ЕС].</li>
+                <li>При открытии страницы сервер технически обрабатывает IP-адрес, время, адрес страницы и сведения о браузере,
+                    чтобы показать страницу.</li>
+                <li>Технические журналы хранятся <strong>7 дней</strong> и удаляются автоматически. Вопросы поиска сайт в журналы
+                    не пишет (см. 4).</li>
+            </ul>
+
+            <h2>4. Поиск норм</h2>
+            <ul>
+                <li>Вопрос отправляется формой и <strong>не попадает в адрес страницы</strong>. Результаты открываются по
+                    короткому адресу со случайным номером.</li>
+                <li>Чтобы работали «назад» и повторное открытие, сервер держит вопрос <strong>только в оперативной
+                    памяти</strong>: не дольше 1 часа после последнего открытия и не дольше 6 часов вообще; после перезапуска
+                    сервера он стёрт. Ни в базу, ни в журналы вопрос не записывается.</li>
+                <li>Поиск идёт <strong>полностью на нашем сервере</strong> — по словам и по смыслу (модель, которая переводит
+                    текст в числа, работает у нас). Вопрос третьим лицам не передаётся — кроме «Искать точнее» (см. 5).</li>
+                <li>Защита от автоматических запросов: не больше 30 поисков в минуту с одного IP-адреса; адрес — только
+                    счётчик в оперативной памяти на минуту, не сохраняется.</li>
+                <li>При переходе с результатов на норму браузер сообщает только адрес сайта, а не страницу результатов.</li>
+            </ul>
+
+            <h2>5. «Искать точнее» (только если включено)</h2>
+            <ul>
+                <li>Только если вы сами нажмёте «Искать точнее»: языковая модель (ИИ) читает ваш вопрос и подбирает к нему
+                    юридические термины и нормы; найденные нормы проверяются по нашей базе. Перед кнопкой написано, где
+                    обрабатывается вопрос.</li>
+                <li>Если модель работает не на нашем сервере, вопрос передаётся [поставщик модели, место обработки]. Не
+                    указывайте имён, адресов и других личных данных.</li>
+                <li>Вопрос у нас не сохраняется — как при обычном поиске (см. 4).</li>
+            </ul>
+
+            <h2>6. Cookies и данные в браузере</h2>
+            <ul>
+                <li><code>gp_lang</code> — выбранный вами язык; только если вы выбрали язык в переключателе; 1 год.</li>
+                <li><code>gp_lang_hint</code> — подсказка «Эта страница есть и на …» закрыта; только если вы её закрыли; 1 год.</li>
+                <li><code>.AspNetCore.Antiforgery.*</code> — защита форм от подделки (технический); до закрытия браузера.</li>
+                <li>Подготовка к тесту на гражданство (если включена): ваш прогресс и карточки хранятся <strong>только в вашем
+                    браузере</strong> (localStorage) и на сервер не отправляются; удалить — кнопками «Удалить прогресс» и «Начать заново» или очисткой
+                    данных сайта в браузере.</li>
+            </ul>
+            <p>При первом посещении язык выбирается по настройке браузера, ничего не сохраняется.</p>
+
+            <h2>7. «Сообщить об ошибке»</h2>
+            <p>Сохраняются <strong>только ваш текст и адрес страницы</strong> с датой — без IP-адреса, имени и e-mail. Не
+                пишите в сообщении личные данные. Сообщения хранятся до разбора, <strong>не дольше 6 месяцев</strong>, потом
+                удаляются автоматически.</p>
+
+            <h2>8. Переводы заголовков</h2>
+            <p>Заголовки законов и норм (без личных данных) переведены автоматически сервисом ИИ (Anthropic). Данные
+                посетителей при этом не передаются.</p>
+
+            <h2>9. Ваши права</h2>
+            <p>Право на доступ к данным (ст. 15 DSGVO), исправление (ст. 16), удаление (ст. 17), ограничение обработки
+                (ст. 18), переносимость (ст. 20), возражение (ст. 21) и жалобу в надзорный орган (ст. 77). Так как к
+                вопросам поиска и сообщениям об ошибках мы не храним имён и контактов, связать такие записи с человеком мы,
+                как правило, не можем.</p>
+
+            <h2>10. Дата</h2>
+            <p>[Datum]</p>
+        </article>
+    }
+    else
+    {
+        <article lang="de">
+            <header class="page-head">
+                <h1>Datenschutzerklärung</h1>
+            </header>
+
+            <h2>1. Verantwortlicher</h2>
+            <p>[Name], [Anschrift], E-Mail: [E-Mail]</p>
+
+            <h2>2. Überblick</h2>
+            <p>Sie können Gesetze lesen, Vorschriften suchen und das Glossar nutzen, <strong>ohne sich anzumelden</strong>. Es
+                gibt keine Analyse- oder Werbe-Tracker, keine eingebundenen Inhalte Dritter und keine externen Schriften –
+                alle Schriften liegen auf unserem Server.</p>
+
+            <h2>3. Hosting und technische Protokolle</h2>
+            <ul>
+                <li>Die Website läuft auf einem Server bei [Hoster, Rechenzentrum in der EU].</li>
+                <li>Beim Aufruf einer Seite verarbeitet der Server technisch notwendige Daten (IP-Adresse, Zeitpunkt,
+                    aufgerufene Adresse, Browserangaben), um die Seite auszuliefern.</li>
+                <li>Technische Protokolle werden <strong>7 Tage</strong> aufbewahrt und danach automatisch gelöscht. Die Website
+                    schreibt keine Suchfragen in Protokolle (siehe 4).</li>
+            </ul>
+
+            <h2>4. Suche nach Vorschriften</h2>
+            <ul>
+                <li>Ihre Frage wird per Formular gesendet und <strong>nicht in die Adresse der Seite</strong> geschrieben. Die
+                    Ergebnisse öffnen sich unter einer kurzen Adresse mit einer zufälligen Nummer.</li>
+                <li>Damit „Zurück“ und erneutes Öffnen funktionieren, hält der Server die Frage <strong>nur im
+                    Arbeitsspeicher</strong>: höchstens 1 Stunde nach dem letzten Öffnen, längstens 6 Stunden; nach einem
+                    Neustart des Servers ist sie gelöscht. Sie wird nicht in einer Datenbank und nicht in Protokollen
+                    gespeichert.</li>
+                <li>Die Suche läuft <strong>vollständig auf unserem Server</strong> – nach Wörtern und nach Bedeutung (das
+                    Sprachmodell zur Umrechnung von Texten in Zahlen läuft bei uns). Die Frage wird nicht an Dritte
+                    übermittelt – außer bei „Genauer suchen“ (siehe 5).</li>
+                <li>Schutz vor automatisierten Abrufen: höchstens 30 Suchen pro Minute je IP-Adresse; die IP-Adresse dient nur
+                    als Zähler im Arbeitsspeicher für eine Minute und wird nicht gespeichert.</li>
+                <li>Beim Klick von den Ergebnissen auf eine Vorschrift übermittelt Ihr Browser nur die Adresse unserer Website,
+                    nicht die Ergebnisseite.</li>
+            </ul>
+
+            <h2>5. „Genauer suchen“ (nur wenn eingeschaltet)</h2>
+            <ul>
+                <li>Nur wenn Sie selbst auf „Genauer suchen“ klicken: Ein Sprachmodell (KI) liest Ihre Frage und ergänzt passende
+                    Rechtsbegriffe und Vorschriften; genannte Vorschriften werden mit unserer Datenbank abgeglichen. Vor der
+                    Schaltfläche steht, wo die Frage verarbeitet wird.</li>
+                <li>Läuft das Modell nicht auf unserem Server, wird die Frage an [Anbieter des Modells, Ort der Verarbeitung]
+                    übermittelt. Bitte keine Namen, Adressen oder andere persönliche Daten angeben.</li>
+                <li>Die Frage wird bei uns nicht gespeichert – wie bei der normalen Suche (siehe 4).</li>
+            </ul>
+
+            <h2>6. Cookies und Daten im Browser</h2>
+            <ul>
+                <li><code>gp_lang</code> – die von Ihnen gewählte Sprache; nur wenn Sie im Sprachwähler eine Sprache wählen;
+                    1 Jahr.</li>
+                <li><code>gp_lang_hint</code> – Hinweis „Diese Seite gibt es auch auf …“ ausgeblendet; nur wenn Sie den Hinweis
+                    schließen; 1 Jahr.</li>
+                <li><code>.AspNetCore.Antiforgery.*</code> – Schutz von Formularen vor Missbrauch (technisch); bis zum
+                    Schließen des Browsers.</li>
+                <li>Vorbereitung auf den Einbürgerungstest (wenn eingeschaltet): Ihr Lernstand und die Karteikarten werden
+                    <strong>nur in Ihrem Browser</strong> gespeichert (localStorage) und nicht an den Server gesendet; löschen
+                    mit „Fortschritt löschen“ bzw. „Neu beginnen“ oder durch Löschen der Website-Daten im Browser.</li>
+            </ul>
+            <p>Die Sprache wird beim ersten Besuch aus der Spracheinstellung Ihres Browsers gewählt, ohne etwas zu speichern.</p>
+
+            <h2>7. „Fehler melden“</h2>
+            <p>Gespeichert werden <strong>nur Ihr Text und die Adresse der Seite</strong> mit Datum – keine IP-Adresse, kein
+                Name, keine E-Mail. Bitte schreiben Sie keine persönlichen Daten in die Meldung. Meldungen werden bis zur
+                Bearbeitung aufbewahrt, <strong>höchstens 6 Monate</strong>, und danach automatisch gelöscht.</p>
+
+            <h2>8. Übersetzungen von Überschriften</h2>
+            <p>Überschriften der Gesetze und Vorschriften (keine personenbezogenen Daten) wurden mit einem KI-Dienst (Anthropic)
+                automatisch übersetzt. Dabei werden keine Daten der Besucher übermittelt.</p>
+
+            <h2>9. Ihre Rechte</h2>
+            <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der
+                Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21) sowie das Recht auf
+                Beschwerde bei einer Aufsichtsbehörde (Art. 77). Da wir zu Suchfragen und Fehlermeldungen keine Namen oder
+                Kontaktdaten speichern, können wir solche Einträge in der Regel keiner Person zuordnen.</p>
+
+            <h2>10. Stand</h2>
+            <p>[Datum]</p>
+        </article>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+
+    protected override void OnInitialized()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) Nav.NotFound();
+    }
+}
