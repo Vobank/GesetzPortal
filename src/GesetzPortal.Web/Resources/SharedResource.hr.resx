@@ -333,4 +333,9 @@
   <data name="LandLawFederal" xml:space="preserve"><value>Savezno pravo o toj temi:</value><comment>не проверено</comment></data>
   <data name="LandLawNoFederal" xml:space="preserve"><value>Nema odgovarajućih saveznih propisa.</value><comment>не проверено</comment></data>
   <data name="LandLawPortals" xml:space="preserve"><value>Zakoni vaše savezne zemlje – na službenim portalima</value><comment>не проверено</comment></data>
+  <data name="SearchPreciseTitle" xml:space="preserve"><value>Niste pronašli što ste tražili?</value><comment>не проверено</comment></data>
+  <data name="SearchPreciseNote" xml:space="preserve"><value>Možete tražiti preciznije: jezični model (UI) pročitat će vaše pitanje i dodati odgovarajuće pravne pojmove. Ne navodite imena, adrese ni druge osobne podatke.</value><comment>не проверено</comment></data>
+  <data name="SearchPreciseWhereLocal" xml:space="preserve"><value>Pitanje se obrađuje na našem poslužitelju i ne prosljeđuje se dalje.</value><comment>не проверено</comment></data>
+  <data name="SearchPreciseWhereAnthropic" xml:space="preserve"><value>Za to se pitanje prosljeđuje tvrtki Anthropic (SAD).</value><comment>не проверено</comment></data>
+  <data name="SearchPreciseButton" xml:space="preserve"><value>Traži preciznije (uz pomoć UI)</value><comment>не проверено</comment></data>
 </root>

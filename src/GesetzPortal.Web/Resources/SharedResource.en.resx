@@ -331,4 +331,9 @@
   <data name="LandLawFederal" xml:space="preserve"><value>Federal law on this topic:</value></data>
   <data name="LandLawNoFederal" xml:space="preserve"><value>There are no matching federal provisions.</value></data>
   <data name="LandLawPortals" xml:space="preserve"><value>Laws of your federal state – on the official portals</value></data>
+  <data name="SearchPreciseTitle" xml:space="preserve"><value>Not what you were looking for?</value></data>
+  <data name="SearchPreciseNote" xml:space="preserve"><value>You can search more precisely: a language model (AI) reads your question and adds matching legal terms. Please do not enter names, addresses or other personal data.</value></data>
+  <data name="SearchPreciseWhereLocal" xml:space="preserve"><value>The question is processed on our server and not passed on.</value></data>
+  <data name="SearchPreciseWhereAnthropic" xml:space="preserve"><value>For this, the question is sent to Anthropic (USA).</value></data>
+  <data name="SearchPreciseButton" xml:space="preserve"><value>Search more precisely (with AI)</value></data>
 </root>

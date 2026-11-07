@@ -198,7 +198,8 @@ app.MapPost("/{lang}/suchen", async (string lang, HttpContext context, SearchQue
     var question = form["q"].ToString().Trim();
     if (question.Length == 0) return Results.Redirect($"/{lang}/suche");
     // 303: после POST браузер открывает результаты обычным GET (кнопка «назад» не отправляет форму снова)
-    context.Response.Headers.Location = $"/{lang}/suche/{store.Add(question)}";
+    // «Искать точнее» (P9): та же форма с полем genauer=1 — вопрос перепишет модель
+    context.Response.Headers.Location = $"/{lang}/suche/{store.Add(question, form["genauer"] == "1")}";
     return Results.StatusCode(StatusCodes.Status303SeeOther);
 }).DisableAntiforgery();
 

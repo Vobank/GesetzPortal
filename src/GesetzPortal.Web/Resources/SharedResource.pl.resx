@@ -333,4 +333,9 @@
   <data name="LandLawFederal" xml:space="preserve"><value>Przepisy federalne na ten temat:</value><comment>не проверено</comment></data>
   <data name="LandLawNoFederal" xml:space="preserve"><value>Brak pasujących przepisów federalnych.</value><comment>не проверено</comment></data>
   <data name="LandLawPortals" xml:space="preserve"><value>Prawo Twojego kraju związkowego – na oficjalnych portalach</value><comment>не проверено</comment></data>
+  <data name="SearchPreciseTitle" xml:space="preserve"><value>Nie to, czego szukasz?</value><comment>не проверено</comment></data>
+  <data name="SearchPreciseNote" xml:space="preserve"><value>Możesz szukać dokładniej: model językowy (AI) przeczyta Twoje pytanie i doda pasujące terminy prawne. Nie podawaj nazwisk, adresów ani innych danych osobowych.</value><comment>не проверено</comment></data>
+  <data name="SearchPreciseWhereLocal" xml:space="preserve"><value>Pytanie jest przetwarzane na naszym serwerze i nigdzie nie jest przekazywane.</value><comment>не проверено</comment></data>
+  <data name="SearchPreciseWhereAnthropic" xml:space="preserve"><value>W tym celu pytanie jest przekazywane firmie Anthropic (USA).</value><comment>не проверено</comment></data>
+  <data name="SearchPreciseButton" xml:space="preserve"><value>Szukaj dokładniej (z pomocą AI)</value><comment>не проверено</comment></data>
 </root>

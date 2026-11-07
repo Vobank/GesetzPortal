@@ -21,12 +21,12 @@ public sealed class SearchQueryStore(IMemoryCache cache)
     public const int MaxLength = 500;
 
     /// <summary>Положить вопрос, вернуть номер для адреса (12 знаков, 72 случайных бита).</summary>
-    public string Add(string question)
+    public string Add(string question, bool precise = false)
     {
         var text = question.Trim();
         if (text.Length > MaxLength) text = text[..MaxLength];
         var id = Base64Url(RandomNumberGenerator.GetBytes(9));
-        cache.Set(Key(id), text, new MemoryCacheEntryOptions
+        cache.Set(Key(id), new Entry(text, precise), new MemoryCacheEntryOptions
         {
             SlidingExpiration = Lifetime,
             AbsoluteExpirationRelativeToNow = MaxLifetime,
@@ -36,13 +36,19 @@ public sealed class SearchQueryStore(IMemoryCache cache)
     }
 
     /// <summary>Вопрос по номеру; false — ссылка устарела или неверна.</summary>
-    public bool TryGet(string? id, out string question)
+    public bool TryGet(string? id, out string question) => TryGet(id, out question, out _);
+
+    /// <summary>Вопрос и пометка «Искать точнее» (переписать моделью, P9).</summary>
+    public bool TryGet(string? id, out string question, out bool precise)
     {
         question = "";
+        precise = false;
         if (string.IsNullOrEmpty(id) || id.Length > 32) return false;
-        if (cache.TryGetValue(Key(id), out string? text) && text is not null) { question = text; return true; }
+        if (cache.TryGetValue(Key(id), out Entry? entry) && entry is not null) { question = entry.Text; precise = entry.Precise; return true; }
         return false;
     }
+
+    private sealed record Entry(string Text, bool Precise);
 
     private static string Key(string id) => "suche:" + id;
 

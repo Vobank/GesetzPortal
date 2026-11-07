@@ -13,6 +13,7 @@
 @inject GesetzPortal.Infrastructure.Topics.TopicMatcher TopicMatcher
 @inject GesetzPortal.Infrastructure.Topics.TopicCatalog TopicCatalog
 @inject LandLawMatcher LandLaw
+@inject GesetzPortal.Ai.Search.QueryRewriteOptions RewriteOptions
 @inject LandLawCatalog LandLawCatalog
 @inject GesetzPortal.Infrastructure.Topics.TopicNorms TopicNorms
 @inject TopicPageOptions TopicPages
@@ -129,6 +130,7 @@
         @if (_land is { Topic.Federal.Count: 0 })
         {
             @* Федерального права по теме нет — случайные нормы не показываем (Q27) *@
+            @Precise()
             <HelpBlock />
         }
         else if (result.Hits.Count == 0 || !result.HasRelevantHits(SearchOptions.MaxRelevantDistance, SearchOptions.MaxRelevantRewrittenDistance))
@@ -156,6 +158,7 @@
                     }
                 </ul>
             </section>
+            @Precise()
             <HelpBlock />
             @if (result.Hits.Count > 0)
             {
@@ -174,6 +177,7 @@
             @Terms(result)
             @Hits(first, PhoneCount)
             @HowWeSearched(result)
+            @Precise()
 
             @if (QuestionPage.Enabled)
             {
@@ -357,6 +361,30 @@
     /// <summary>Тема вопроса по смыслу (D37); null — не похоже ни на одну или темы выключены.</summary>
     private GesetzPortal.Infrastructure.Topics.TopicMatcher.Match? _topic;
     private LandLawMatcher.Match? _land;
+    private bool _precise;
+
+    /// <summary>Показывать «Искать точнее»: модель настроена, режим «по кнопке», этот поиск ещё не «точнее» (P9).</summary>
+    private bool OfferPrecise => RewriteOptions.Enabled && RewriteOptions.OnRequest && !_precise && !string.IsNullOrWhiteSpace(Q);
+
+    /// <summary>
+    /// «Искать точнее» (решение владельца 07.11.2026, P9): тот же вопрос — формой POST с genauer=1; перед кнопкой — подпись,
+    /// что вопрос обработает ИИ и где. Вопрос в адрес не попадает (D24).
+    /// </summary>
+    private RenderFragment Precise() => __builder =>
+    {
+        if (!OfferPrecise) return;
+        var where = string.Equals(RewriteOptions.Provider.Trim(), "Anthropic", StringComparison.OrdinalIgnoreCase)
+            ? T["SearchPreciseWhereAnthropic"] : T["SearchPreciseWhereLocal"];
+        <section class="search-precise" aria-labelledby="search-precise">
+            <h2 id="search-precise">@T["SearchPreciseTitle"]</h2>
+            <p>@T["SearchPreciseNote"] @where</p>
+            <form method="post" action="@($"/{Lang}/suchen")">
+                <input type="hidden" name="q" value="@Q" />
+                <input type="hidden" name="genauer" value="1" />
+                <button class="button-secondary" type="submit">@T["SearchPreciseButton"]</button>
+            </form>
+        </section>
+    };
     private IReadOnlyDictionary<string, GesetzPortal.Infrastructure.Topics.TopicNorm> _landNorms = new Dictionary<string, GesetzPortal.Infrastructure.Topics.TopicNorm>();
 
     /// <summary>Примеры вопросов при слабых результатах — первые вопросы четырёх плиток (D37).</summary>
@@ -391,12 +419,14 @@
         }
         if (Id is not null)
         {
-            if (Store.TryGet(Id, out var stored)) Q = stored;
+            if (Store.TryGet(Id, out var stored, out var precise)) { Q = stored; _precise = precise; }
             else _expired = true;
         }
         if (!string.IsNullOrWhiteSpace(Q))
         {
-            _result = await Search.SearchAsync(Q, limit: 20, CancellationToken.None);
+            // Модель переписывает вопрос автоматически или только по кнопке «Искать точнее» (P9)
+            _result = await Search.SearchAsync(Q, limit: 20, CancellationToken.None,
+                allowRewrite: !RewriteOptions.OnRequest || _precise);
             // Тема — только если страницы тем включены (на сервере выключены — строка не показывается)
             if (TopicPages.Enabled) _topic = await TopicMatcher.MatchAsync(_result.QueryEmbedding, CancellationToken.None);
             // Право земель (Q27) — прямая ссылка на норму («§ 573 BGB») важнее догадки о теме

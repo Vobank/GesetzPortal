@@ -42,6 +42,14 @@ public sealed class QueryRewriteOptions
     /// </summary>
     public string Prompt { get; set; } = "Default";
 
+    /// <summary>
+    /// Когда переписывать (решение владельца 07.11.2026, P9): "OnRequest" — только по кнопке «Искать точнее» с подписью, что
+    /// вопрос обработает ИИ (по умолчанию; автоматический режим — только после ответа юриста); "Auto" — каждый поиск.
+    /// </summary>
+    public string Mode { get; set; } = "OnRequest";
+
+    public bool OnRequest => !string.Equals(Mode.Trim(), "Auto", StringComparison.OrdinalIgnoreCase);
+
     public bool Enabled => !string.Equals(Provider.Trim(), "Off", StringComparison.OrdinalIgnoreCase)
         && !string.IsNullOrWhiteSpace(Provider);
 }

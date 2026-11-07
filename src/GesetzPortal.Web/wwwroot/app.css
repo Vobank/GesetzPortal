@@ -1167,6 +1167,17 @@ a.gp-ref:hover { text-decoration-color: currentColor; }
 .search-none h2 { font-family: var(--font-ui); font-size: 1.25rem; margin: 0 0 var(--space-2); }
 .search-none p { margin: 0; color: var(--ink-soft); }
 
+/* «Искать точнее» (P9): по кнопке, с подписью, что вопрос обработает ИИ */
+.search-precise {
+    margin-block: var(--space-5) var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+}
+.search-precise h2 { font-family: var(--font-ui); font-size: 1.125rem; margin: 0 0 var(--space-2); }
+.search-precise p { margin: 0 0 var(--space-3); color: var(--ink-soft); }
+.search-precise button { min-height: var(--tap); }
+
 /* Вопрос о праве земель (Q27): та же рамка, что у «Подходящих норм не нашли»; порталы 16 земель — свёрнуто */
 .land-law {
     margin-block: var(--space-5) var(--space-4);

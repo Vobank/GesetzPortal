@@ -331,4 +331,9 @@
   <data name="LandLawFederal" xml:space="preserve"><value>Bundesrecht zum Thema:</value></data>
   <data name="LandLawNoFederal" xml:space="preserve"><value>Passende Vorschriften des Bundesrechts gibt es dazu nicht.</value></data>
   <data name="LandLawPortals" xml:space="preserve"><value>Gesetze Ihres Bundeslandes – auf den amtlichen Portalen</value></data>
+  <data name="SearchPreciseTitle" xml:space="preserve"><value>Nicht das Richtige dabei?</value></data>
+  <data name="SearchPreciseNote" xml:space="preserve"><value>Sie können genauer suchen: Ein Sprachmodell (KI) liest Ihre Frage und ergänzt passende Rechtsbegriffe. Bitte keine Namen, Adressen oder andere persönliche Daten angeben.</value></data>
+  <data name="SearchPreciseWhereLocal" xml:space="preserve"><value>Die Frage wird auf unserem Server verarbeitet und nicht weitergegeben.</value></data>
+  <data name="SearchPreciseWhereAnthropic" xml:space="preserve"><value>Die Frage wird dafür an Anthropic (USA) übermittelt.</value></data>
+  <data name="SearchPreciseButton" xml:space="preserve"><value>Genauer suchen (mit KI)</value></data>
 </root>
