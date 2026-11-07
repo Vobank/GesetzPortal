@@ -397,6 +397,36 @@ Entscheidungen genießen keinen urheberrechtlichen Schutz."
 - D4. RDG: Ist die Anzeige von Entscheidungen neben einer Vorschrift – ohne Bewertung, als allgemeine Information, nicht
   zum Fall einer bestimmten Person – unbedenklich?
 
+### Stufe E – geplante Funktionen (Ergänzung 07.11.2026; Stufe A betrifft nur E1–E3)
+
+Der Betreiber baut die übrigen Funktionen jetzt lokal fertig (nichts ist öffentlich); Sie sollen am Ende die fertige
+Website im Ganzen prüfen. Die folgenden Fragen betreffen Funktionen, die bisher nicht beschrieben waren.
+
+**Für Stufe A (kostenloses Nachschlagewerk):**
+- E1. **Hinweis „Landesrecht“** (gebaut, lokal): Erkennt die Suche, dass eine Frage vor allem Landesrecht betrifft (Schulpflicht,
+  Polizei, Kita, Bauordnung, Feiertage …), steht über den Ergebnissen: „Das regeln vor allem die Gesetze der Bundesländer. Auf
+  dieser Website steht nur Bundesrecht.“ – dazu Bundesrecht zum Thema oder „Passende Vorschriften des Bundesrechts gibt es
+  dazu nicht“ und Links auf die amtlichen Portale der 16 Länder. Ist dieser Hinweis ausreichend und haftungsrechtlich
+  unbedenklich (auch wenn die automatische Erkennung irrt)? Dürfen wir auf die Landesportale verlinken (teilweise von juris
+  betrieben)?
+- E2. **„Nicht gefunden? Frage senden“** (geplant, noch nicht gebaut): Der Nutzer schickt freiwillig die Frage, zu der nichts
+  gefunden wurde – nur Text, Sprache, Datum, angezeigte Vorschriften; ohne IP, Name, E-Mail; Speicherung 6 Monate; nur zur
+  Verbesserung der Suche. Reicht eine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) per Häkchen mit kurzem Text am Knopf? Fragen
+  können besondere Kategorien enthalten (Art. 9) – reicht der Hinweis „keine Namen, Adressen, Aktenzeichen, Gesundheitsdaten“,
+  oder ist eine ausdrückliche Einwilligung nach Art. 9 Abs. 2 lit. a nötig? Wie Löschung (Art. 17) ohne Identifizierung – Code
+  nach dem Absenden?
+- E3. **Suche mit KI-Verständnis der Frage** (Messung 07.11.2026: deutlich bessere Treffer): Variante Claude Haiku über Amazon
+  Bedrock mit Verarbeitung nur in der EU (Vertrag mit AWS) statt Anthropic-API (USA) – ändert das die Antwort auf A16?
+
+**Für Stufe C (kostenpflichtige Pakete; Bezahlung zunächst nur im Testmodus, kein echtes Zahlungskonto):**
+- E4. **Konto per E-Mail** (geplant): Anmeldung nur mit E-Mail-Adresse (Link zum Anmelden), gespeichert: E-Mail, Guthaben,
+  Käufe; keine Fragen und Antworten. Rechtsgrundlage, Speicherdauer, Löschung des Kontos?
+- E5. **Pakete digitaler Leistungen** (z. B. 5 Antworten): Widerrufsrecht bei digitalen Inhalten/Dienstleistungen (§ 356 Abs. 5
+  BGB, ausdrückliche Zustimmung und Bestätigung), Knopf „zahlungspflichtig bestellen“ (§ 312j Abs. 3 BGB), Preisangabe
+  (PAngV), Verfall nicht genutzter Antworten, Erstattung bei fehlgeschlagener Antwort – was ist nötig, welche AGB?
+- E6. **Zahlungsanbieter** (Stripe oder Merchant of Record wie Paddle): Rolle im Datenschutz, Angaben in der
+  Datenschutzerklärung; Rechnungen und Umsatzsteuer – an die Steuerberatung (`Fragen-Steuerberater.md`).
+
 Steuerliche Fragen (Gewerbe, Umsatzsteuer/OSS, Kleinunternehmer) gehen an eine Steuerberaterin / einen Steuerberater:
 `Fragen-Steuerberater.md`.
 
