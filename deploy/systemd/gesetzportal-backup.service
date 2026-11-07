@@ -1,0 +1,13 @@
+# Копия базы раз в сутки (D31) и копия вне сервера (D49). Установка — docs/launch-free-checklist-2026-11.md, раздел «Сервер».
+# Путь /opt/gesetzportal — клон репозитория на сервере (поменять, если другой).
+[Unit]
+Description=GesetzPortal: копия базы (pg_dump) и копия вне сервера (restic)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/gesetzportal
+ExecStart=/opt/gesetzportal/deploy/backup.sh
+# Копия вне сервера — после настройки restic (иначе закомментировать)
+ExecStart=/opt/gesetzportal/deploy/backup-offsite.sh

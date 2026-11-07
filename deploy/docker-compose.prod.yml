@@ -49,6 +49,8 @@ services:
       Embeddings__Endpoint: http://ollama:11434
       # Потоки Ollama на один расчёт = ядра сервера (D40): иначе при квоте процессора поиск замедляется в сотни раз
       Embeddings__NumThreads: ${EMBEDDINGS_THREADS:-4}
+      # Impressum и Datenschutz (D51): включить, когда владелец заполнит данные и юрист посмотрит текст (список запуска)
+      LegalPages__Enabled: ${LEGAL_PAGES_ENABLED:-false}
     # Наружу — только через Caddy (https); сам сайт слушает внутри сети Docker
     expose: ["8080"]
     # Ключи ASP.NET (формы «Сообщить об ошибке», cookies) переживают пересоздание контейнера (D39)

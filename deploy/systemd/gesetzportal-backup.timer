@@ -1,0 +1,11 @@
+# Каждый день в 03:30 (до обновления законов в 04:00, D36); пропущенный запуск — после включения сервера.
+[Unit]
+Description=GesetzPortal: копия базы каждый день
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target
