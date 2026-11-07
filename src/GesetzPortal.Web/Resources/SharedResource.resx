@@ -326,4 +326,9 @@
   <data name="EurLexSourceNote" xml:space="preserve"><value>© Europäische Union, https://eur-lex.europa.eu. Rechtsverbindlich ist nur die im Amtsblatt der Europäischen Union veröffentlichte Fassung.</value></data>
   <data name="SafeCountriesOtherEu" xml:space="preserve"><value>Es gibt auch eine Liste sicherer Herkunftsländer nach EU-Recht:</value></data>
   <data name="SafeCountriesOtherDe" xml:space="preserve"><value>Es gibt auch eine Liste sicherer Herkunftsstaaten nach deutschem Recht:</value></data>
+  <data name="LandLawTitle" xml:space="preserve"><value>Ihre Frage betrifft offenbar das Thema „{0}“</value></data>
+  <data name="LandLawText" xml:space="preserve"><value>Das regeln vor allem die Gesetze der Bundesländer. Auf dieser Website steht nur Bundesrecht.</value></data>
+  <data name="LandLawFederal" xml:space="preserve"><value>Bundesrecht zum Thema:</value></data>
+  <data name="LandLawNoFederal" xml:space="preserve"><value>Passende Vorschriften des Bundesrechts gibt es dazu nicht.</value></data>
+  <data name="LandLawPortals" xml:space="preserve"><value>Gesetze Ihres Bundeslandes – auf den amtlichen Portalen</value></data>
 </root>

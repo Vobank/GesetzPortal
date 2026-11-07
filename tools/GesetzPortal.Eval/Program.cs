@@ -81,7 +81,7 @@ if (args.Length < 2)
 }
 
 var dir = Path.GetFullPath(args[1]);
-if (args[0] is not ("classify-areas" or "miss-analysis" or "norm-titles")) Directory.CreateDirectory(dir); // у classify-areas и miss-analysis args[1] — файл
+if (args[0] is not ("classify-areas" or "miss-analysis" or "norm-titles" or "land-law-eval")) Directory.CreateDirectory(dir); // у classify-areas и miss-analysis args[1] — файл
 
 var connection = Environment.GetEnvironmentVariable("GESETZPORTAL_DB")
     ?? "Host=localhost;Port=5432;Database=gesetzportal;Username=gesetzportal;Password=dev_password_change_me";
@@ -126,6 +126,11 @@ var search = new LawSearch(db, new OllamaEmbeddingClient(OllamaEmbeddingClient.C
 // Русские заголовки для норм без заголовка — для паспортов поиска (S16, предложение 1), локальной gemma
 if (args is ["norm-titles", _, var titleLaws, ..])
     return await NormTitlesCommand.RunAsync(connection, dir, titleLaws);
+
+// Порог «вопрос о праве земель» (Q27)
+if (args is ["land-law-eval", _, var landPositives, ..])
+    return await LandLawEval.RunAsync(new OllamaEmbeddingClient(OllamaEmbeddingClient.CreateHttpClient(embeddingOptions), embeddingOptions),
+        dir, landPositives, args.Skip(3));
 
 // Разбор промахов поиска (06.11.2026): как на сайте — 20 результатов, без переписывания (как на сервере, S14)
 if (args[0] == "miss-analysis")

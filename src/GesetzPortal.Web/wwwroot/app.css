@@ -1167,6 +1167,21 @@ a.gp-ref:hover { text-decoration-color: currentColor; }
 .search-none h2 { font-family: var(--font-ui); font-size: 1.25rem; margin: 0 0 var(--space-2); }
 .search-none p { margin: 0; color: var(--ink-soft); }
 
+/* Вопрос о праве земель (Q27): та же рамка, что у «Подходящих норм не нашли»; порталы 16 земель — свёрнуто */
+.land-law {
+    margin-block: var(--space-5) var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border-inline-start: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+.land-law h2 { font-family: var(--font-ui); font-size: 1.25rem; margin: 0 0 var(--space-2); }
+.land-law p { margin: 0 0 var(--space-2); color: var(--ink-soft); }
+.land-law p a { display: inline-block; min-height: var(--tap); line-height: var(--tap); }
+.land-law__portals summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; color: var(--accent); }
+.land-law__portals ul { margin: var(--space-2) 0 0; padding: 0; list-style: none; columns: 2 12rem; column-gap: var(--space-5); }
+.land-law__portals li a { display: inline-flex; align-items: center; min-height: var(--tap); }
+
 /* ---------- Страницы чтения (D12, пункт 4.2): «где я», «Все законы», оглавление, норма ---------- */
 
 /* «Где я»: телефон — уровень выше и «Весь путь», компьютер — вся цепочка */

@@ -91,6 +91,12 @@ public sealed class SearchOptions
     /// </summary>
     public ScriptNormalization ScriptNormalization { get; set; } = ScriptNormalization.Merge;
 
+    /// <summary>
+    /// Надпись «это право земель» над результатами (Q27, решение владельца 07.11.2026): темы и порталы — Search/land-law.json,
+    /// порог — LandLawMatcher (0,60, подбор land-law-eval).
+    /// </summary>
+    public bool LandLawHints { get; set; } = true;
+
     /// <summary>Прогреть индексы поиска в базе при запуске сайта (D49a; на сервере — true, локально и в тестах — нет).</summary>
     public bool PrewarmOnStart { get; set; }
 }

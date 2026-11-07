@@ -22,6 +22,8 @@
     <EmbeddedResource Include="Letters\letters.json" />
     <!-- Русские заголовки норм без официального заголовка — только для паспортов поиска (S16), локальная модель, не проверено -->
     <EmbeddedResource Include="Search\norm-titles-ru.json" />
+    <!-- Темы права земель и порталы 16 земель (Q27): надпись над результатами поиска -->
+    <EmbeddedResource Include="Search\land-law.json" />
     <!-- Проверки текстов ИИ редакцией (D42, Art. 50 Abs. 4 AI Act): вид, адрес, язык, отпечаток текста, дата -->
     <EmbeddedResource Include="Editorial\editorial-reviews.json" />
     <!-- Отрасли всех законов (Q18): правила и локальная модель, переносится в базу импортёром -->

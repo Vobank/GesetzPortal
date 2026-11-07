@@ -328,4 +328,9 @@
   <data name="EurLexSourceNote" xml:space="preserve"><value>© Unione europea, https://eur-lex.europa.eu. Fa fede solo la versione pubblicata nella Gazzetta ufficiale dell’Unione europea.</value><comment>не проверено</comment></data>
   <data name="SafeCountriesOtherEu" xml:space="preserve"><value>Esiste anche un elenco di paesi di origine sicuri secondo il diritto dell’UE:</value><comment>не проверено</comment></data>
   <data name="SafeCountriesOtherDe" xml:space="preserve"><value>Esiste anche un elenco di paesi di origine sicuri secondo il diritto tedesco:</value><comment>не проверено</comment></data>
+  <data name="LandLawTitle" xml:space="preserve"><value>La sua domanda sembra riguardare il tema «{0}»</value><comment>не проверено</comment></data>
+  <data name="LandLawText" xml:space="preserve"><value>È disciplinato principalmente dalle leggi dei Länder. Questo sito contiene solo il diritto federale.</value><comment>не проверено</comment></data>
+  <data name="LandLawFederal" xml:space="preserve"><value>Diritto federale sul tema:</value><comment>не проверено</comment></data>
+  <data name="LandLawNoFederal" xml:space="preserve"><value>Non ci sono disposizioni federali pertinenti.</value><comment>не проверено</comment></data>
+  <data name="LandLawPortals" xml:space="preserve"><value>Leggi del suo Land – sui portali ufficiali</value><comment>не проверено</comment></data>
 </root>

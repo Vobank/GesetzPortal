@@ -12,6 +12,9 @@
 @inject SearchQueryStore Store
 @inject GesetzPortal.Infrastructure.Topics.TopicMatcher TopicMatcher
 @inject GesetzPortal.Infrastructure.Topics.TopicCatalog TopicCatalog
+@inject LandLawMatcher LandLaw
+@inject LandLawCatalog LandLawCatalog
+@inject GesetzPortal.Infrastructure.Topics.TopicNorms TopicNorms
 @inject TopicPageOptions TopicPages
 @inject NavigationManager Nav
 @inject IStringLocalizer<SharedResource> T
@@ -92,7 +95,43 @@
             <p class="search-topic">@T["SearchTopicGuess"] <a href="@($"/{Lang}/themen/{guess.Topic.Slug}")">«@T[$"Topic_{guess.Topic.Key}_Title"]»</a></p>
         }
 
-        @if (result.Hits.Count == 0 || !result.HasRelevantHits(SearchOptions.MaxRelevantDistance, SearchOptions.MaxRelevantRewrittenDistance))
+        @* Вопрос о праве земель (Q27): честно сказать, что на сайте только федеральное право, и дать порталы земель *@
+        @if (_land is { } land)
+        {
+            <section class="land-law" aria-labelledby="land-law">
+                <h2 id="land-law">@T["LandLawTitle", land.Topic.Name(Lang)]</h2>
+                <p>@T["LandLawText"]</p>
+                @if (_landNorms.Count > 0)
+                {
+                    <p>@T["LandLawFederal"]
+                        @foreach (var (n, i) in land.Topic.Federal.Select(r => _landNorms.GetValueOrDefault(LandTopic.TopicRef(r))).OfType<GesetzPortal.Infrastructure.Topics.TopicNorm>().Select((n, i) => (n, i)))
+                        {
+                            @(i == 0 ? " " : ", ")<a href="@Citation.UrlFor(Lang, n.LawSlug, n.Segment)" lang="de">@n.Label</a>
+                        }
+                    </p>
+                }
+                else
+                {
+                    <p><strong>@T["LandLawNoFederal"]</strong></p>
+                }
+                <details class="land-law__portals">
+                    <summary>@T["LandLawPortals"]</summary>
+                    <ul lang="de">
+                        @foreach (var portal in LandLawCatalog.Portals)
+                        {
+                            <li><a href="@portal.Url" rel="noopener external">@portal.State</a></li>
+                        }
+                    </ul>
+                </details>
+            </section>
+        }
+
+        @if (_land is { Topic.Federal.Count: 0 })
+        {
+            @* Федерального права по теме нет — случайные нормы не показываем (Q27) *@
+            <HelpBlock />
+        }
+        else if (result.Hits.Count == 0 || !result.HasRelevantHits(SearchOptions.MaxRelevantDistance, SearchOptions.MaxRelevantRewrittenDistance))
         {
             @* Подходящих норм нет (S13): платный ответ не предлагается — совет, темы, примеры вопросов (D37) и где помощь (D13) *@
             <section class="search-none" aria-labelledby="search-none">
@@ -317,6 +356,8 @@
 
     /// <summary>Тема вопроса по смыслу (D37); null — не похоже ни на одну или темы выключены.</summary>
     private GesetzPortal.Infrastructure.Topics.TopicMatcher.Match? _topic;
+    private LandLawMatcher.Match? _land;
+    private IReadOnlyDictionary<string, GesetzPortal.Infrastructure.Topics.TopicNorm> _landNorms = new Dictionary<string, GesetzPortal.Infrastructure.Topics.TopicNorm>();
 
     /// <summary>Примеры вопросов при слабых результатах — первые вопросы четырёх плиток (D37).</summary>
     private static readonly string[] ExampleTopics = ["Housing", "Work", "Jobcenter", "Letter"];
@@ -358,6 +399,12 @@
             _result = await Search.SearchAsync(Q, limit: 20, CancellationToken.None);
             // Тема — только если страницы тем включены (на сервере выключены — строка не показывается)
             if (TopicPages.Enabled) _topic = await TopicMatcher.MatchAsync(_result.QueryEmbedding, CancellationToken.None);
+            // Право земель (Q27) — прямая ссылка на норму («§ 573 BGB») важнее догадки о теме
+            if (SearchOptions.LandLawHints && !_result.Hits.Any(h => h.ByCitation))
+            {
+                _land = await LandLaw.MatchAsync(_result.QueryEmbedding, CancellationToken.None);
+                if (_land is { } match) _landNorms = await TopicNorms.ResolveAsync(match.Topic.Federal.Select(LandTopic.TopicRef), CancellationToken.None);
+            }
             _lawsByName = await Reader.FindLawsByNameAsync(Q, 3, CancellationToken.None);
             _titles = await Titles.GetForLawsAsync(Lang, _result.Hits.Select(h => (h.LawSlug, h.NormTitle)), CancellationToken.None);
         }

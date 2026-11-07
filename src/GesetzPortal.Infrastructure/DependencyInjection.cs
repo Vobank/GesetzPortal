@@ -72,6 +72,9 @@ public static class DependencyInjection
         // Тема вопроса по смыслу (D37): векторы тем считаются один раз
         services.TryAddSingleton<Topics.TopicCatalog>();
         services.AddSingleton<Topics.TopicMatcher>();
+        // Вопросы о праве земель (Q27): темы и порталы 16 земель
+        services.TryAddSingleton<LandLawCatalog>();
+        services.AddSingleton<LandLawMatcher>();
         return services;
     }
 
