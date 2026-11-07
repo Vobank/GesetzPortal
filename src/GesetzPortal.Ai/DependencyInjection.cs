@@ -19,7 +19,7 @@ public static class DependencyInjection
     {
         options ??= new ConsultationOptions();
         services.AddSingleton(options);
-        services.AddSingleton<IChatModel>(_ => CreateModel(options));
+        services.AddSingleton<IChatModel>(sp => CreateConsultationModel(options, sp.GetService<ILoggerFactory>()));
         services.AddSingleton<TermGlossary>();
         services.Add(new ServiceDescriptor(typeof(ConsultationService), typeof(ConsultationService), lifetime));
         return services;
@@ -37,6 +37,35 @@ public static class DependencyInjection
         if (options.Enabled)
             services.AddSingleton<IQueryRewriter>(sp => new QueryRewriter(options, sp.GetRequiredService<ILogger<QueryRewriter>>()));
         return services;
+    }
+
+    /// <summary>
+    /// Модель консультации для сайта (шаг f выходных 07.11.2026): основная и (если задана) запасная, у обеих — общий
+    /// дневной предел расходов <see cref="ConsultationOptions.DailyBudgetUsd"/>.
+    /// </summary>
+    public static IChatModel CreateConsultationModel(ConsultationOptions options, ILoggerFactory? loggers = null,
+        ConsultationBudget? budget = null, Func<ConsultationOptions, IChatModel>? create = null)
+    {
+        create ??= CreateModel;
+        budget ??= new ConsultationBudget(options.DailyBudgetUsd);
+        IChatModel Budgeted(IChatModel m) => new BudgetedChatModel(m, budget,
+            options.InputPricePerMTok is { } i && options.OutputPricePerMTok is { } o ? (i, o) : ModelPrices.For(m.Name));
+
+        var primary = Budgeted(create(options));
+        if (string.IsNullOrWhiteSpace(options.FallbackModel)) return primary;
+        var fallbackOptions = new ConsultationOptions
+        {
+            Provider = string.IsNullOrWhiteSpace(options.FallbackProvider) ? options.Provider : options.FallbackProvider,
+            Model = options.FallbackModel.Trim(),
+            Endpoint = options.Endpoint,
+            ContextTokens = options.ContextTokens,
+            MaxAnswerTokens = options.MaxAnswerTokens,
+            Think = options.Think,
+            Temperature = options.Temperature,
+            KeepAlive = options.KeepAlive,
+            Effort = options.Effort,
+        };
+        return new FallbackChatModel(primary, Budgeted(create(fallbackOptions)), loggers?.CreateLogger<FallbackChatModel>());
     }
 
     public static IChatModel CreateModel(ConsultationOptions options) =>

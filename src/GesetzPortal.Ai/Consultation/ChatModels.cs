@@ -6,7 +6,9 @@ namespace GesetzPortal.Ai.Consultation;
 
 /// <summary>Ответ языковой модели.</summary>
 /// <param name="StopReason">Почему модель остановилась: "stop", "length", "refusal" …</param>
-public sealed record ChatReply(string Text, int? InputTokens, int? OutputTokens, TimeSpan Duration, string? StopReason);
+/// <param name="AnsweredBy">Какая модель ответила, если не основная (запасная, <see cref="FallbackChatModel"/>).</param>
+public sealed record ChatReply(string Text, int? InputTokens, int? OutputTokens, TimeSpan Duration, string? StopReason,
+    string? AnsweredBy = null);
 
 /// <summary>Языковая модель для консультации: локальная (Ollama) или через API (Anthropic).</summary>
 public interface IChatModel
