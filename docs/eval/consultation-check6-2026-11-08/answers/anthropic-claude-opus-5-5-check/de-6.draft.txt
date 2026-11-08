@@ -1,0 +1,28 @@
+STATUS: ANSWER
+Ja. Hat die Wohnung einen Mangel, der ihre Tauglichkeit zum vertragsgemäßen Gebrauch mindert, müssen Sie nur eine angemessen herabgesetzte Miete zahlen. Ist die Tauglichkeit ganz aufgehoben, müssen Sie gar keine Miete zahlen. Dafür müssen Sie den Mangel dem Vermieter rechtzeitig anzeigen.
+FRIST: Den Mangel müssen Sie dem Vermieter unverzüglich anzeigen (§ 536c Abs. 1 BGB).
+
+**Voraussetzungen und Umfang der Minderung**
+- Hat die Mietsache bei der Überlassung einen Mangel oder entsteht er während der Mietzeit, gilt Folgendes (§ 536 Abs. 1 BGB):
+  - Solange die Tauglichkeit **aufgehoben** ist, sind Sie von der Miete befreit.
+  - Solange sie **gemindert** ist, schulden Sie nur eine angemessen herabgesetzte Miete.
+- Eine **unerhebliche** Minderung der Tauglichkeit bleibt außer Betracht (§ 536 Abs. 1 Satz 3 BGB).
+- Dasselbe gilt, wenn eine zugesicherte Eigenschaft fehlt oder später wegfällt (§ 536 Abs. 2 BGB). Es gilt auch, wenn Ihnen der Gebrauch durch das Recht eines Dritten entzogen wird (§ 536 Abs. 3 BGB).
+- **Ausnahme:** Beruht die Beeinträchtigung auf einer energetischen Modernisierung, bleibt sie drei Monate lang außer Betracht (§ 536 Abs. 1a BGB).
+
+**Mängelanzeige**
+Zeigt sich ein Mangel während der Mietzeit, müssen Sie ihn dem Vermieter unverzüglich anzeigen (§ 536c Abs. 1 BGB). Unterlassen Sie die Anzeige und konnte der Vermieter deshalb keine Abhilfe schaffen, gilt Folgendes (§ 536c Abs. 2 BGB):
+- Sie können die Rechte aus § 536 BGB nicht geltend machen, also auch nicht mindern.
+- Sie sind dem Vermieter zum Schadensersatz verpflichtet.
+
+**Abweichende Vereinbarungen**
+- Bei Wohnraum ist eine Vereinbarung unwirksam, die zum Nachteil des Mieters von diesen Regeln abweicht (§ 536 Abs. 4 BGB). Das Minderungsrecht kann im Mietvertrag also nicht wirksam ausgeschlossen werden.
+- Hat der Vermieter den Mangel arglistig verschwiegen, kann er sich ohnehin nicht auf einen Ausschluss berufen (§ 536d BGB).
+
+**Weitere Rechte**
+Neben der Minderung kommen in Betracht (§ 536a BGB):
+- Schadensersatz, etwa wenn der Mangel schon bei Vertragsschluss vorhanden war oder der Vermieter mit der Beseitigung in Verzug ist (§ 536a Abs. 1 BGB),
+- Selbstbeseitigung des Mangels mit Aufwendungsersatz (§ 536a Abs. 2 BGB).
+
+Normen: § 536 BGB; § 536a BGB; § 536c BGB; § 536d BGB
+CHECK: § 536b BGB; § 555b BGB

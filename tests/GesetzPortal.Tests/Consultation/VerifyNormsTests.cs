@@ -57,4 +57,32 @@ public class VerifyNormsDbTests
         Assert.Contains("130 km/h", added[1].Text);
         Assert.Contains("BABRiGeschwV", added[1].Citation);
     }
+
+    [SearchQualityFact]
+    public async Task Norms_outside_the_core_are_counted_for_the_lawyer_core_norms_are_not()
+    {
+        var connection = Environment.GetEnvironmentVariable("GESETZPORTAL_DB")
+            ?? "Host=localhost;Port=5432;Database=gesetzportal;Username=gesetzportal;Password=dev_password_change_me";
+        await using var db = new GesetzPortalDbContext(new DbContextOptionsBuilder<GesetzPortalDbContext>()
+            .UseNpgsql(connection, npgsql => npgsql.UseVector()).Options);
+        var options = new ConsultationOptions();
+        var service = new ConsultationService(db, null!, DependencyInjection.CreateModel(options), options);
+        var added = await service.ResolveRequestedAsync(["§ 23 KSchG", "§ 1 BABRiGeschwV"], [], CancellationToken.None);
+
+        async Task<int> Count(string law) =>
+            await db.OutsideCoreNormCounts.AsNoTracking().Where(c => c.LawAbbreviation == law).SumAsync(c => (int?)c.Count) ?? 0;
+        var before = (await Count("BABRiGeschwV 1978"), await Count("KSchG"));
+        await service.CountOutsideCoreAsync(added, CancellationToken.None);
+        try
+        {
+            Assert.Equal(before.Item1 + 1, await Count("BABRiGeschwV 1978"));   // постановление вне ядра — записано
+            Assert.Equal(before.Item2, await Count("KSchG"));                    // закон ядра — нет
+        }
+        finally
+        {
+            // Проверка не оставляет следов в счётчике для юриста
+            await db.Database.ExecuteSqlRawAsync("""UPDATE "OutsideCoreNormCounts" SET "Count" = "Count" - 1 WHERE "LawAbbreviation" = 'BABRiGeschwV 1978' AND "Norm" = '§ 1' AND "Date" = (SELECT max("Date") FROM "OutsideCoreNormCounts")""");
+            await db.Database.ExecuteSqlRawAsync("""DELETE FROM "OutsideCoreNormCounts" WHERE "Count" <= 0""");
+        }
+    }
 }

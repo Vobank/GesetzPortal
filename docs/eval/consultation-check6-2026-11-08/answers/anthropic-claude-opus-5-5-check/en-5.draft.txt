@@ -1,0 +1,29 @@
+STATUS: ANSWER
+An objection (Widerspruch) against an administrative act (Verwaltungsakt) must be filed within one month after the administrative act was notified (bekanntgegeben) to the person affected (§ 70 Abs. 1 Satz 1 VwGO).
+
+FRIST: Objection (Widerspruch): within one month after notification of the administrative act (§ 70 Abs. 1 Satz 1 VwGO).
+
+**Start of the deadline**
+The one-month period begins once the administrative act "dem Beschwerten bekanntgegeben worden ist", that is, once it has been notified to the person it burdens (§ 70 Abs. 1 Satz 1 VwGO).
+
+**Form and where to file**
+The objection must be filed with the authority that issued the administrative act. It can be filed in any of these ways (§ 70 Abs. 1 Satz 1 VwGO):
+- in writing,
+- in electronic form under § 3a Abs. 2 VwVfG,
+- in a form replacing the written form under § 3a Abs. 3 VwVfG and § 9a Abs. 5 OZG, or
+- by having it recorded in writing at the authority ("zur Niederschrift").
+
+The deadline is also met if the objection is filed with the authority responsible for issuing the objection decision (Widerspruchsbescheid) (§ 70 Abs. 1 Satz 2 VwGO).
+
+**Exceptions to the deadline**
+§ 70 Abs. 2 VwGO states that §§ 58 and 60 Abs. 1 to 4 VwGO apply accordingly. These sections can modify the deadline, for example when the information about available legal remedies is missing or wrong, or when the deadline was missed through no fault of the person. Their wording is not among the available provisions, so their exact content cannot be explained here.
+
+**If the authority does not decide**
+If the authority does not decide on the objection within a reasonable time and without sufficient reason, a court action is admissible. As a rule, it cannot be filed before three months have passed since the objection was filed (§ 75 Satz 1 and 2 VwGO).
+
+**Different procedure for fining notices**
+For a regulatory fining notice (Bußgeldbescheid), a different remedy applies: the objection to the regulatory fining notice (Einspruch gegen den Bußgeldbescheid). Its deadline is two weeks after service (§ 67 Abs. 1 Satz 1 OWiG).
+
+Normen: § 70 Abs. 1, Abs. 2 VwGO; § 75 VwGO; § 67 Abs. 1 OWiG
+
+CHECK: § 58 VwGO; § 60 VwGO; § 68 VwGO

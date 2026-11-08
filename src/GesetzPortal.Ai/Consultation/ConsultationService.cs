@@ -356,6 +356,28 @@ public sealed partial class ConsultationService(GesetzPortalDbContext db, LawSea
             .ToList();
     }
 
+    /// <summary>Нормы вне ядра консультации среди добавленных вторым заходом — в счётчик для юриста (C15).</summary>
+    public async Task CountOutsideCoreAsync(IReadOnlyList<ContextNorm> added, CancellationToken ct)
+    {
+        var ids = added.Select(n => n.NormId).ToList();
+        var outside = await db.Norms.AsNoTracking()
+            .Where(n => ids.Contains(n.Id) && !n.Law.IsConsultationEnabled)
+            .Select(n => n.Id)
+            .ToListAsync(ct);
+        var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, Berlin).DateTime);
+        foreach (var n in added.Where(n => outside.Contains(n.NormId)))
+        {
+            // Citation: «§ 1 BABRiGeschwV 1978» → норма «§ 1», закон «BABRiGeschwV 1978»
+            var parts = n.Citation.Split(' ', 3);
+            var norm = parts.Length == 3 ? $"{parts[0]} {parts[1]}" : n.Citation;
+            var law = parts.Length == 3 ? parts[2] : n.LawSlug;
+            await db.Database.ExecuteSqlAsync($"""
+                INSERT INTO "OutsideCoreNormCounts" ("Date", "LawAbbreviation", "Norm", "Count") VALUES ({today}, {law}, {norm}, 1)
+                ON CONFLICT ("Date", "LawAbbreviation", "Norm") DO UPDATE SET "Count" = "OutsideCoreNormCounts"."Count" + 1
+                """, ct);
+        }
+    }
+
     /// <summary>
     /// Ответ со вторым заходом: черновик с правилом CHECK → нормы из базы → ответ заново с ними (в конце &lt;norms&gt; того же
     /// запроса). Ничего не названо или ничего не нашлось — ответом остаётся черновик (без строки CHECK).
@@ -369,6 +391,8 @@ public sealed partial class ConsultationService(GesetzPortalDbContext db, LawSea
         var added = requested.Count > 0 ? await ResolveRequestedAsync(requested, context.Norms, ct) : [];
         if (added.Count == 0)
             return (context, draft with { Reply = draft.Reply with { Text = draftText } }, added, draft.Reply.Text);
+
+        if (options.CountOutsideCore) await CountOutsideCoreAsync(added, ct);
 
         var extended = context with
         {

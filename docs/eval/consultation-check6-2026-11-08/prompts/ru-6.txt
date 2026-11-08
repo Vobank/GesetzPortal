@@ -1,0 +1,56 @@
+<norms>
+[1] § 517 ZPO – Berufungsfrist (Zivilprozessordnung)
+Die Berufungsfrist beträgt einen Monat; sie ist eine Notfrist und beginnt mit der Zustellung des in vollständiger Form abgefassten Urteils, spätestens aber mit dem Ablauf von fünf Monaten nach der Verkündung.
+
+[2] § 519 ZPO – Berufungsschrift (Zivilprozessordnung)
+(1) Die Berufung wird durch Einreichung der Berufungsschrift bei dem Berufungsgericht eingelegt.
+(2) Die Berufungsschrift muss enthalten:
+1. die Bezeichnung des Urteils, gegen das die Berufung gerichtet wird;
+2. die Erklärung, dass gegen dieses Urteil Berufung eingelegt werde.
+(3) Mit der Berufungsschrift soll eine Ausfertigung oder beglaubigte Abschrift des angefochtenen Urteils vorgelegt werden.
+(4) Die allgemeinen Vorschriften über die vorbereitenden Schriftsätze sind auch auf die Berufungsschrift anzuwenden.
+
+[3] § 520 ZPO – Berufungsbegründung (Zivilprozessordnung)
+(1) Der Berufungskläger muss die Berufung begründen.
+(2) Die Frist für die Berufungsbegründung beträgt zwei Monate und beginnt mit der Zustellung des in vollständiger Form abgefassten Urteils, spätestens aber mit Ablauf von fünf Monaten nach der Verkündung. Die Frist kann auf Antrag von dem Vorsitzenden verlängert werden, wenn der Gegner einwilligt. Ohne Einwilligung kann die Frist um bis zu einem Monat verlängert werden, wenn nach freier Überzeugung des Vorsitzenden der Rechtsstreit durch die Verlängerung nicht verzögert wird oder wenn der Berufungskläger erhebliche Gründe darlegt.
+(3) Die Berufungsbegründung ist, sofern sie nicht bereits in der Berufungsschrift enthalten ist, in einem Schriftsatz bei dem Berufungsgericht einzureichen. Die Berufungsbegründung muss enthalten:
+1. die Erklärung, inwieweit das Urteil angefochten wird und welche Abänderungen des Urteils beantragt werden (Berufungsanträge);
+2. die Bezeichnung der Umstände, aus denen sich die Rechtsverletzung und deren Erheblichkeit für die angefochtene Entscheidung ergibt;
+3. die Bezeichnung konkreter Anhaltspunkte, die Zweifel an der Richtigkeit oder Vollständigkeit der Tatsachenfeststellungen im angefochtenen Urteil begründen und deshalb eine erneute Feststellung gebieten;
+4. die Bezeichnung der neuen Angriffs- und Verteidigungsmittel sowie der Tatsachen, auf Grund derer die neuen Angriffs- und Verteidigungsmittel nach § 531 Abs. 2 zuzulassen sind.
+(4) Die Berufungsbegründung soll ferner enthalten:
+1. die Angabe des Wertes des nicht in einer bestimmten Geldsumme bestehenden Beschwerdegegenstandes, wenn von ihm die Zulässigkeit der Berufung abhängt;
+2. eine Äußerung dazu, ob einer Entscheidung der Sache durch den Einzelrichter Gründe entgegenstehen.
+(5) Die allgemeinen Vorschriften über die vorbereitenden Schriftsätze sind auch auf die Berufungsbegründung anzuwenden.
+
+[4] § 548 ZPO – Revisionsfrist (Zivilprozessordnung)
+Die Frist für die Einlegung der Revision (Revisionsfrist) beträgt einen Monat; sie ist eine Notfrist und beginnt mit der Zustellung des in vollständiger Form abgefassten Berufungsurteils, spätestens aber mit dem Ablauf von fünf Monaten nach der Verkündung.
+
+[5] § 569 ZPO – Frist und Form (Zivilprozessordnung)
+(1) Die sofortige Beschwerde ist, soweit keine andere Frist bestimmt ist, binnen einer Notfrist von zwei Wochen bei dem Gericht, dessen Entscheidung angefochten wird, oder bei dem Beschwerdegericht einzulegen. Die Notfrist beginnt, soweit nichts anderes bestimmt ist, mit der Zustellung der Entscheidung, spätestens mit dem Ablauf von fünf Monaten nach der Verkündung des Beschlusses. Liegen die Erfordernisse der Nichtigkeits- oder der Restitutionsklage vor, so kann die Beschwerde auch nach Ablauf der Notfrist innerhalb der für diese Klagen geltenden Notfristen erhoben werden.
+(2) Die Beschwerde wird durch Einreichung einer Beschwerdeschrift eingelegt. Die Beschwerdeschrift muss die Bezeichnung der angefochtenen Entscheidung sowie die Erklärung enthalten, dass Beschwerde gegen diese Entscheidung eingelegt werde.
+(3) Die Beschwerde kann auch durch Erklärung zu Protokoll der Geschäftsstelle eingelegt werden, wenn
+1. der Rechtsstreit im ersten Rechtszug nicht als Anwaltsprozess zu führen ist oder war,
+2. die Beschwerde die Prozesskostenhilfe betrifft oder
+3. sie von einem Zeugen, Sachverständigen oder Dritten im Sinne der §§ 142, 144 erhoben wird.
+
+[6] § 314 StPO – Form und Frist (Strafprozeßordnung)
+(1) Die Berufung muß bei dem Gericht des ersten Rechtszuges binnen einer Woche nach Verkündung des Urteils zu Protokoll der Geschäftsstelle oder schriftlich eingelegt werden.
+(2) Hat die Verkündung des Urteils nicht in Anwesenheit des Angeklagten stattgefunden, so beginnt für diesen die Frist mit der Zustellung, sofern nicht in den Fällen der §§ 234, 387 Abs. 1, § 411 Abs. 2 und § 428 Absatz 1 Satz 1 die Verkündung in Anwesenheit des Verteidigers mit nachgewiesener Vertretungsvollmacht stattgefunden hat.
+
+</norms>
+
+<glossary>
+Translations of German legal terms into the language of the question (website glossary, not a legal provision; do not cite it):
+- Berufung → апелляция (срок — один месяц)
+- Zustellung → официальное вручение
+- Frist → срок
+- Antrag → заявление (ходатайство)
+- Klage → иск
+- Prozesskostenhilfe → помощь в оплате судебных расходов
+- Zeuge → свидетель
+</glossary>
+
+<question>
+Какой срок подачи апелляционной жалобы на решение суда по гражданскому делу?
+</question>

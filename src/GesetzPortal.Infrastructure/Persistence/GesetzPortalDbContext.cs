@@ -25,6 +25,9 @@ public sealed class GesetzPortalDbContext(DbContextOptions<GesetzPortalDbContext
 
     public DbSet<GesetzPortal.Core.Consultation.RefusalLawCount> RefusalLawCounts => Set<GesetzPortal.Core.Consultation.RefusalLawCount>();
 
+    /// <summary>Нормы вне ядра, принесённые вторым заходом (C15) — для юриста.</summary>
+    public DbSet<GesetzPortal.Core.Consultation.OutsideCoreNormCount> OutsideCoreNormCounts => Set<GesetzPortal.Core.Consultation.OutsideCoreNormCount>();
+
     public DbSet<GesetzPortal.Core.Translation.TitleTranslation> TitleTranslations => Set<GesetzPortal.Core.Translation.TitleTranslation>();
 
     // Платные пакеты (шаг h, 07.11.2026)

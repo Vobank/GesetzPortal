@@ -1,0 +1,15 @@
+STATUS: ANSWER
+An objection (Widerspruch) against an administrative act (Verwaltungsakt) must be filed within one month after the act has been notified to the person affected. If the instruction on legal remedies was missing or incorrect, the deadline extends to one year.
+
+FRIST: Objection (Widerspruch): within one month after notification of the administrative act (§ 70 Abs. 1 VwGO); one year if the instruction on legal remedies was missing or incorrect (§ 70 Abs. 2 VwGO in conjunction with § 58 Abs. 2 VwGO).
+
+**Reasoning**
+
+- **Basic deadline:** Under § 70 Abs. 1 Satz 1 VwGO the objection must be raised "innerhalb eines Monats, nachdem der Verwaltungsakt dem Beschwerten bekanntgegeben worden ist." The person affected (Beschwerter) must file it with the authority that issued the act.
+- **Form:** It may be filed in writing, electronically under § 3a Abs. 2 or Abs. 3 VwVfG and § 9a Abs. 5 OZG, or by having it recorded at the authority (zur Niederschrift) (§ 70 Abs. 1 Satz 1 VwGO).
+- **Alternative place of filing:** The deadline is also met if the objection is filed with the authority that has to issue the objection decision (Widerspruchsbescheid) (§ 70 Abs. 1 Satz 2 VwGO).
+- **Missing or incorrect instruction on legal remedies (Rechtsbehelfsbelehrung):** § 70 Abs. 2 VwGO applies § 58 VwGO accordingly. The deadline only starts if the person was instructed in writing or electronically about the remedy, the authority, its seat and the deadline (§ 58 Abs. 1 VwGO). If this instruction was missing or incorrect, the objection can be filed within one year of service, announcement or proclamation. Exceptions apply for force majeure (höhere Gewalt) or a written or electronic statement that no remedy is available (§ 58 Abs. 2 VwGO).
+- **Missed deadline through no fault of one's own:** A person who was prevented from meeting the deadline without fault can apply for reinstatement (Wiedereinsetzung in den vorigen Stand) (§ 60 Abs. 1 VwGO, applied via § 70 Abs. 2 VwGO). The application must be made within two weeks after the obstacle ceases, and the missed objection must be filed within that period (§ 60 Abs. 2 VwGO). After one year from the end of the missed deadline the application is generally inadmissible (§ 60 Abs. 3 VwGO).
+- **Why it matters:** As a rule, the objection proceedings (Vorverfahren) must be carried out before an action for annulment (Anfechtungsklage) can be brought, unless an exception applies (§ 68 Abs. 1 VwGO).
+
+Normen: § 70 Abs. 1, Abs. 2 VwGO; § 58 Abs. 1, Abs. 2 VwGO; § 60 Abs. 1–3 VwGO; § 68 Abs. 1 VwGO

@@ -72,11 +72,12 @@ public static partial class ConsultationPrompt
     /// (несуществующие выбрасывает), и ответ пишется заново с ними.
     /// </summary>
     public const string CheckRule = """
-        9. After everything else, if a complete answer needs provisions that are NOT in <norms> — for example a neighbouring
-           section of the same law (scope, thresholds, exceptions, deadlines) or an ordinance (Verordnung) — add one last
-           line "CHECK: " with up to 5 such provisions in citation format, separated by semicolons, for example
-           "CHECK: § 23 KSchG; § 1 BABRiGeschwV". The website will look them up and give you their text. Name only
-           provisions you expect to exist, and do not cite them in the answer itself. If nothing is missing, write no CHECK line.
+        9. Only if your answer would be wrong or misleading without a provision that is NOT in <norms> — because a condition,
+           threshold, exception or deadline that decides the person's question is probably in that provision (for example
+           the size threshold of a law in a neighbouring section, or an ordinance) — add one last line "CHECK: " with at
+           most 3 such provisions in citation format, separated by semicolons, for example "CHECK: § 23 KSchG". The website
+           will look them up and give you their text. Do NOT ask for provisions for completeness, background, related
+           procedures or further rights; most questions need no CHECK line. If in doubt, write no CHECK line.
         """;
 
     /// <summary>Инструкции черновика: обычные + правило 9 (CHECK).</summary>

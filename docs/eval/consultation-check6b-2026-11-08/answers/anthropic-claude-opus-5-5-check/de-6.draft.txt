@@ -1,0 +1,18 @@
+STATUS: ANSWER
+Ja. Hat die Wohnung einen Mangel, der ihre Tauglichkeit zum vertragsgemäßen Gebrauch mindert, müssen Sie für diese Zeit nur eine angemessen herabgesetzte Miete zahlen. Ist die Tauglichkeit ganz aufgehoben, müssen Sie gar keine Miete zahlen. Voraussetzung ist unter anderem, dass Sie den Mangel dem Vermieter anzeigen.
+FRIST: Mängelanzeige an den Vermieter: unverzüglich (§ 536c Abs. 1 BGB).
+
+**Begründung**
+
+- **Grundsatz:** Nach § 536 Abs. 1 Satz 1 BGB sind Sie von der Miete befreit, solange ein Mangel die Tauglichkeit der Wohnung zum vertragsgemäßen Gebrauch aufhebt. Ist die Tauglichkeit nur gemindert, ist nach § 536 Abs. 1 Satz 2 BGB „nur eine angemessen herabgesetzte Miete zu entrichten“. Das gilt für Mängel, die schon bei der Übergabe bestanden, und für Mängel, die während der Mietzeit entstehen.
+- **Unerhebliche Mängel:** Eine unerhebliche Minderung der Tauglichkeit „bleibt außer Betracht“ (§ 536 Abs. 1 Satz 3 BGB). Bei Kleinigkeiten gibt es also keine Minderung.
+- **Fehlende zugesicherte Eigenschaft:** Die Minderung gilt auch, wenn eine zugesicherte Eigenschaft fehlt oder später wegfällt (§ 536 Abs. 2 BGB).
+- **Rechte Dritter:** Die Minderung gilt entsprechend, wenn Ihnen der vertragsgemäße Gebrauch durch das Recht eines Dritten ganz oder teilweise entzogen wird (§ 536 Abs. 3 BGB).
+- **Ausnahme energetische Modernisierung:** Beruht die Beeinträchtigung auf einer Maßnahme der energetischen Modernisierung, bleibt sie drei Monate lang außer Betracht (§ 536 Abs. 1a BGB).
+- **Mängelanzeige:** Zeigt sich ein Mangel während der Mietzeit, müssen Sie ihn dem Vermieter unverzüglich anzeigen (§ 536c Abs. 1 BGB). Unterlassen Sie die Anzeige, gilt § 536c Abs. 2 BGB:
+  - Sie schulden dem Vermieter Ersatz des daraus entstehenden Schadens.
+  - Soweit der Vermieter deshalb nicht Abhilfe schaffen konnte, können Sie die Rechte aus § 536 BGB nicht geltend machen.
+- **Kein Ausschluss durch den Vertrag:** Bei Wohnraum ist eine Vereinbarung, die zum Nachteil des Mieters von § 536 BGB abweicht, unwirksam (§ 536 Abs. 4 BGB). Hat der Vermieter einen Mangel arglistig verschwiegen, kann er sich auf einen vertraglichen Ausschluss oder eine Beschränkung Ihrer Rechte nicht berufen (§ 536d BGB).
+- **Weitere Rechte:** Neben der Minderung können unter den Voraussetzungen des § 536a Abs. 1 BGB Schadensersatzansprüche bestehen, etwa wenn der Vermieter mit der Beseitigung des Mangels in Verzug ist.
+
+Normen: § 536 Abs. 1, 1a, 2, 3, 4 BGB; § 536a Abs. 1 BGB; § 536c Abs. 1, 2 BGB; § 536d BGB

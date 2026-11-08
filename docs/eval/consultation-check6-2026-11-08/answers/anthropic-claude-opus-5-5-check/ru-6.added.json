@@ -1,0 +1,42 @@
+[
+  {
+    "normId": 3383,
+    "lawSlug": "zpo",
+    "segment": "511",
+    "citation": "§ 511 ZPO",
+    "title": "Statthaftigkeit der Berufung",
+    "lawTitle": "Zivilprozessordnung"
+  },
+  {
+    "normId": 3890,
+    "lawSlug": "zpo",
+    "segment": "222",
+    "citation": "§ 222 ZPO",
+    "title": "Fristberechnung",
+    "lawTitle": "Zivilprozessordnung"
+  },
+  {
+    "normId": 3892,
+    "lawSlug": "zpo",
+    "segment": "224",
+    "citation": "§ 224 ZPO",
+    "title": "Fristkürzung; Fristverlängerung",
+    "lawTitle": "Zivilprozessordnung"
+  },
+  {
+    "normId": 3901,
+    "lawSlug": "zpo",
+    "segment": "233",
+    "citation": "§ 233 ZPO",
+    "title": "Wiedereinsetzung in den vorigen Stand",
+    "lawTitle": "Zivilprozessordnung"
+  },
+  {
+    "normId": 3902,
+    "lawSlug": "zpo",
+    "segment": "234",
+    "citation": "§ 234 ZPO",
+    "title": "Wiedereinsetzungsfrist",
+    "lawTitle": "Zivilprozessordnung"
+  }
+]

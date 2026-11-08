@@ -43,8 +43,15 @@ public sealed class ConsultationOptions
     /// </summary>
     public bool VerifyNorms { get; set; }
 
+    /// <summary>
+    /// Платная модель (Anthropic) в режиме разработки — только если явно включено этим флагом (решение владельца 08.11.2026:
+    /// «когда я сам пробую сайт у себя, консультация по умолчанию отвечает бесплатной gemma; Opus — только если я явно
+    /// включу»). Без флага сайт в разработке с платной моделью не запускается.
+    /// </summary>
+    public bool PaidModelConfirmed { get; set; }
+
     /// <summary>Сколько норм из строки CHECK добавлять, не больше.</summary>
-    public int MaxCheckNorms { get; set; } = 5;
+    public int MaxCheckNorms { get; set; } = 3;
 
     /// <summary>
     /// Предел текста всех норм вместе (~14 тыс. токенов немецкого текста). Если нормы длиннее, самые длинные
@@ -67,6 +74,9 @@ public sealed class ConsultationOptions
 
     /// <summary>Считать отказы по законам подсказок (только сокращение закона и дата, Q19).</summary>
     public bool CountRefusals { get; set; } = true;
+
+    /// <summary>Считать нормы вне ядра, которые принёс второй заход (C15; программа пробы — не считает).</summary>
+    public bool CountOutsideCore { get; set; } = true;
 
     /// <summary>
     /// Предел токенов ответа. У рассуждающих моделей (gpt-oss) сюда входит и рассуждение, поэтому для них

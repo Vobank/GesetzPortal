@@ -81,7 +81,7 @@ if (args.Length < 2)
 }
 
 var dir = Path.GetFullPath(args[1]);
-if (args[0] is not ("classify-areas" or "miss-analysis" or "norm-titles" or "land-law-eval")) Directory.CreateDirectory(dir); // у classify-areas и miss-analysis args[1] — файл
+if (args[0] is not ("classify-areas" or "miss-analysis" or "norm-titles" or "land-law-eval" or "outside-core")) Directory.CreateDirectory(dir); // у classify-areas и miss-analysis args[1] — файл
 
 var connection = Environment.GetEnvironmentVariable("GESETZPORTAL_DB")
     ?? "Host=localhost;Port=5432;Database=gesetzportal;Username=gesetzportal;Password=dev_password_change_me";
@@ -154,6 +154,25 @@ if (args[0] == "miss-analysis")
 
 switch (args[0])
 {
+    case "outside-core":
+    {
+        // Нормы вне ядра, принесённые вторым заходом на сайте (C15), — отчёт для юриста; args[1] — файл .md
+        var rows = await db.OutsideCoreNormCounts.AsNoTracking().ToListAsync();
+        var report = new StringBuilder();
+        report.AppendLine($"# Нормы вне ядра консультации, принесённые вторым заходом — {DateTime.Now:dd.MM.yyyy}");
+        report.AppendLine();
+        report.AppendLine("Решение владельца 08.11.2026: нормы для второго захода — из всех законов, каждая сверяется с базой; записываем, " +
+            "из каких законов вне ядра они приходят, — для юриста. Только закон, норма и число раз — без вопросов и данных людей.");
+        report.AppendLine();
+        report.AppendLine("| Закон | Норма | Раз | Первый день | Последний день |");
+        report.AppendLine("|---|---|---|---|---|");
+        foreach (var g in rows.GroupBy(r => (r.LawAbbreviation, r.Norm)).OrderByDescending(g => g.Sum(r => r.Count)).ThenBy(g => g.Key.LawAbbreviation))
+            report.AppendLine($"| {g.Key.LawAbbreviation} | {g.Key.Norm} | {g.Sum(r => r.Count)} | {g.Min(r => r.Date):dd.MM.yyyy} | {g.Max(r => r.Date):dd.MM.yyyy} |");
+        if (rows.Count == 0) report.AppendLine("| — | — | 0 | | |");
+        await File.WriteAllTextAsync(dir, report.ToString());
+        Console.WriteLine($"Строк: {rows.Count} → {dir}");
+        return 0;
+    }
     case "prepare":
         await PrepareAsync(args.Skip(2).ToList());
         return 0;
@@ -294,6 +313,7 @@ async Task RunAsync(string provider, string modelName, string think, int maxToke
     // GESETZPORTAL_VERIFY_NORMS=1 — второй заход (C15): ответы — в answers/<модель>-check/
     var verify = Environment.GetEnvironmentVariable("GESETZPORTAL_VERIFY_NORMS") == "1";
     options.VerifyNorms = verify;
+    options.CountOutsideCore = false;   // замеры не попадают в счётчик для юриста
     var verifyService = verify ? new ConsultationService(db, search, model, options) : null;
     var outDir = Path.Combine(dir, "answers", SafeName(model.Name) + (verify ? "-check" : ""));
     Directory.CreateDirectory(outDir);
@@ -308,7 +328,18 @@ async Task RunAsync(string provider, string modelName, string think, int maxToke
         var context = new ConsultationContext(p.Question,
             p.Norms.Select(n => new ContextNorm(n.NormId, n.LawSlug, n.Segment, n.Citation, n.Title, n.LawTitle, "")).ToList(), system, p.User);
         LanguageCheckedReply checkedReply;
-        if (verifyService is not null)
+        if (verifyService is not null && Environment.GetEnvironmentVariable("GESETZPORTAL_VERIFY_DRAFT_ONLY") == "1")
+        {
+            // Только черновик (дёшево): попросит ли модель нормы и какие нашлись — без второго вызова
+            var draftReply = await ConsultationService.CompleteAsync(model, context with { System = ConsultationPrompt.SystemWithCheck },
+                p.Lang, options.RetryWrongLanguage, CancellationToken.None);
+            var (_, requested) = ConsultationPrompt.SplitCheck(draftReply.Reply.Text);
+            var found = await verifyService.ResolveRequestedAsync(requested, context.Norms, CancellationToken.None);
+            Console.WriteLine($"{p.Id}: CHECK — {(requested.Count == 0 ? "нет" : string.Join("; ", requested))}; найдено в базе: " +
+                (found.Count == 0 ? "—" : string.Join(", ", found.Select(n => n.Citation))));
+            checkedReply = draftReply;
+        }
+        else if (verifyService is not null)
         {
             // Второй заход (C15): черновик — в <id>.draft.txt, добавленные нормы — в <id>.added.json
             var (_, reply2, added, draftText) = await verifyService.CompleteWithCheckAsync(context, p.Lang, CancellationToken.None);

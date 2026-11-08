@@ -1,0 +1,32 @@
+STATUS: ANSWER
+If your employment has lasted without interruption for more than six months in the same establishment or company, a notice of termination (Kündigung) that is not socially justified (sozial ungerechtfertigt) is legally ineffective. To be justified, it must be based on reasons relating to your person or your conduct, or on urgent operational requirements.
+
+**Reasoning**
+
+- **Basic rule:** Under § 1 Abs. 1 KSchG, a notice of termination is "rechtsunwirksam, wenn sie sozial ungerechtfertigt ist." This applies only to an employee whose employment has lasted "ohne Unterbrechung länger als sechs Monate" in the same establishment or company.
+
+- **What makes a notice of termination socially justified:** Under § 1 Abs. 2 Satz 1 KSchG, it must be based on one of these:
+  - reasons relating to the employee's person,
+  - reasons relating to the employee's conduct, or
+  - urgent operational requirements that prevent further employment in the establishment.
+
+- **When it is unjustified anyway:**
+  - Under § 1 Abs. 2 Satz 2 KSchG, it is also unjustified if you could be employed at another workplace in the same establishment or company and the works council (Betriebsrat) objected in writing in time.
+  - The same applies if you could be employed after reasonable retraining or under changed conditions and you have agreed to this (§ 1 Abs. 2 Satz 3 KSchG).
+
+- **Burden of proof:** The employer must prove the facts that justify the notice of termination (§ 1 Abs. 2 Satz 4 KSchG).
+
+- **Operational reasons and social selection:** If you are dismissed for operational reasons, the notice of termination is still unjustified if the employer did not adequately consider these factors (§ 1 Abs. 3 Satz 1 KSchG):
+  - length of service,
+  - age,
+  - maintenance obligations,
+  - severe disability.
+
+  On request, the employer must tell you the reasons for its selection. In this case, however, you bear the burden of proving the facts that make the selection appear unjustified (§ 1 Abs. 3 Satz 3 KSchG).
+
+- **Special protection:** Members of a works council and certain other employee representatives can generally only be dismissed for an important reason without a notice period (Kündigungsfrist), and only with the required consent (§ 15 Abs. 1 KSchG).
+
+The provisions available here do not say whether this protection depends on the size of the business. They also do not set a deadline for challenging a notice of termination.
+
+Normen: § 1 Abs. 1, Abs. 2, Abs. 3 KSchG; § 15 Abs. 1 KSchG
+CHECK: § 23 KSchG; § 4 KSchG

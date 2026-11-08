@@ -1,0 +1,26 @@
+[
+  {
+    "normId": 2351,
+    "lawSlug": "bgb",
+    "segment": "549",
+    "citation": "§ 549 BGB",
+    "title": "Auf Wohnraummietverhältnisse anwendbare Vorschriften",
+    "lawTitle": "Bürgerliches Gesetzbuch"
+  },
+  {
+    "normId": 2573,
+    "lawSlug": "bgb",
+    "segment": "568",
+    "citation": "§ 568 BGB",
+    "title": "Form und Inhalt der Kündigung",
+    "lawTitle": "Bürgerliches Gesetzbuch"
+  },
+  {
+    "normId": 2587,
+    "lawSlug": "bgb",
+    "segment": "575",
+    "citation": "§ 575 BGB",
+    "title": "Zeitmietvertrag",
+    "lawTitle": "Bürgerliches Gesetzbuch"
+  }
+]

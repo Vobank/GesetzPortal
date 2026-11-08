@@ -121,6 +121,38 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                     b.ToTable("ConsultationCases");
                 });
 
+            modelBuilder.Entity("GesetzPortal.Core.Consultation.OutsideCoreNormCount", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("Count")
+                        .HasColumnType("integer");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<string>("LawAbbreviation")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Norm")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Date", "LawAbbreviation", "Norm")
+                        .IsUnique();
+
+                    b.ToTable("OutsideCoreNormCounts");
+                });
+
             modelBuilder.Entity("GesetzPortal.Core.Consultation.RefusalLawCount", b =>
                 {
                     b.Property<long>("Id")

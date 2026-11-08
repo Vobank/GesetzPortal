@@ -1,0 +1,34 @@
+[
+  {
+    "normId": 2581,
+    "lawSlug": "bgb",
+    "segment": "573c",
+    "citation": "§ 573c BGB",
+    "title": "Fristen der ordentlichen Kündigung",
+    "lawTitle": "Bürgerliches Gesetzbuch"
+  },
+  {
+    "normId": 2585,
+    "lawSlug": "bgb",
+    "segment": "574b",
+    "citation": "§ 574b BGB",
+    "title": "Form und Frist des Widerspruchs",
+    "lawTitle": "Bürgerliches Gesetzbuch"
+  },
+  {
+    "normId": 2573,
+    "lawSlug": "bgb",
+    "segment": "568",
+    "citation": "§ 568 BGB",
+    "title": "Form und Inhalt der Kündigung",
+    "lawTitle": "Bürgerliches Gesetzbuch"
+  },
+  {
+    "normId": 2584,
+    "lawSlug": "bgb",
+    "segment": "574a",
+    "citation": "§ 574a BGB",
+    "title": "Fortsetzung des Mietverhältnisses nach Widerspruch",
+    "lawTitle": "Bürgerliches Gesetzbuch"
+  }
+]

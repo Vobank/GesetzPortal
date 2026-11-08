@@ -1,0 +1,68 @@
+<norms>
+[1] § 573 BGB – Ordentliche Kündigung des Vermieters (Bürgerliches Gesetzbuch)
+(1) Der Vermieter kann nur kündigen, wenn er ein berechtigtes Interesse an der Beendigung des Mietverhältnisses hat. Die Kündigung zum Zwecke der Mieterhöhung ist ausgeschlossen.
+(2) Ein berechtigtes Interesse des Vermieters an der Beendigung des Mietverhältnisses liegt insbesondere vor, wenn
+1. der Mieter seine vertraglichen Pflichten schuldhaft nicht unerheblich verletzt hat,
+2. der Vermieter die Räume als Wohnung für sich, seine Familienangehörigen oder Angehörige seines Haushalts benötigt oder
+3. der Vermieter durch die Fortsetzung des Mietverhältnisses an einer angemessenen wirtschaftlichen Verwertung des Grundstücks gehindert und dadurch erhebliche Nachteile erleiden würde; die Möglichkeit, durch eine anderweitige Vermietung als Wohnraum eine höhere Miete zu erzielen, bleibt außer Betracht; der Vermieter kann sich auch nicht darauf berufen, dass er die Mieträume im Zusammenhang mit einer beabsichtigten oder nach Überlassung an den Mieter erfolgten Begründung von Wohnungseigentum veräußern will.
+(3) Die Gründe für ein berechtigtes Interesse des Vermieters sind in dem Kündigungsschreiben anzugeben. Andere Gründe werden nur berücksichtigt, soweit sie nachträglich entstanden sind.
+(4) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.
+
+[2] § 573a BGB – Erleichterte Kündigung des Vermieters (Bürgerliches Gesetzbuch)
+(1) Ein Mietverhältnis über eine Wohnung in einem vom Vermieter selbst bewohnten Gebäude mit nicht mehr als zwei Wohnungen kann der Vermieter auch kündigen, ohne dass es eines berechtigten Interesses im Sinne des § 573 bedarf. Die Kündigungsfrist verlängert sich in diesem Fall um drei Monate.
+(2) Absatz 1 gilt entsprechend für Wohnraum innerhalb der vom Vermieter selbst bewohnten Wohnung, sofern der Wohnraum nicht nach § 549 Abs. 2 Nr. 2 vom Mieterschutz ausgenommen ist.
+(3) In dem Kündigungsschreiben ist anzugeben, dass die Kündigung auf die Voraussetzungen des Absatzes 1 oder 2 gestützt wird.
+(4) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.
+
+[3] § 573b BGB – Teilkündigung des Vermieters (Bürgerliches Gesetzbuch)
+(1) Der Vermieter kann nicht zum Wohnen bestimmte Nebenräume oder Teile eines Grundstücks ohne ein berechtigtes Interesse im Sinne des § 573 kündigen, wenn er die Kündigung auf diese Räume oder Grundstücksteile beschränkt und sie dazu verwenden will,
+1. Wohnraum zum Zwecke der Vermietung zu schaffen oder
+2. den neu zu schaffenden und den vorhandenen Wohnraum mit Nebenräumen oder Grundstücksteilen auszustatten.
+(2) Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig.
+(3) Verzögert sich der Beginn der Bauarbeiten, so kann der Mieter eine Verlängerung des Mietverhältnisses um einen entsprechenden Zeitraum verlangen.
+(4) Der Mieter kann eine angemessene Senkung der Miete verlangen.
+(5) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.
+
+[4] § 574 BGB – Widerspruch des Mieters gegen die Kündigung (Bürgerliches Gesetzbuch)
+(1) Der Mieter kann der Kündigung des Vermieters widersprechen und von ihm die Fortsetzung des Mietverhältnisses verlangen, wenn die Beendigung des Mietverhältnisses für den Mieter, seine Familie oder einen anderen Angehörigen seines Haushalts eine Härte bedeuten würde, die auch unter Würdigung der berechtigten Interessen des Vermieters nicht zu rechtfertigen ist. Dies gilt nicht, wenn ein Grund vorliegt, der den Vermieter zur außerordentlichen fristlosen Kündigung berechtigt.
+(2) Eine Härte liegt auch vor, wenn angemessener Ersatzwohnraum zu zumutbaren Bedingungen nicht beschafft werden kann.
+(3) Bei der Würdigung der berechtigten Interessen des Vermieters werden nur die in dem Kündigungsschreiben nach § 573 Abs. 3 angegebenen Gründe berücksichtigt, außer wenn die Gründe nachträglich entstanden sind.
+(4) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.
+
+[5] § 556 HGB – Kündigung (Handelsgesetzbuch)
+Ein auf unbestimmte Zeit eingegangenes Mietverhältnis kann spätestens am ersten Werktag einer Woche zum Ablauf des folgenden Sonnabends gekündigt werden. Ist die Miete nach Monaten oder längeren Zeitabschnitten bemessen, ist die ordentliche Kündigung zum Ablauf eines Kalendervierteljahrs zulässig.
+
+[6] § 543 BGB – Außerordentliche fristlose Kündigung aus wichtigem Grund (Bürgerliches Gesetzbuch)
+(1) Jede Vertragspartei kann das Mietverhältnis aus wichtigem Grund außerordentlich fristlos kündigen. Ein wichtiger Grund liegt vor, wenn dem Kündigenden unter Berücksichtigung aller Umstände des Einzelfalls, insbesondere eines Verschuldens der Vertragsparteien, und unter Abwägung der beiderseitigen Interessen die Fortsetzung des Mietverhältnisses bis zum Ablauf der Kündigungsfrist oder bis zur sonstigen Beendigung des Mietverhältnisses nicht zugemutet werden kann.
+(2) Ein wichtiger Grund liegt insbesondere vor, wenn
+1. dem Mieter der vertragsgemäße Gebrauch der Mietsache ganz oder zum Teil nicht rechtzeitig gewährt oder wieder entzogen wird,
+2. der Mieter die Rechte des Vermieters dadurch in erheblichem Maße verletzt, dass er die Mietsache durch Vernachlässigung der ihm obliegenden Sorgfalt erheblich gefährdet oder sie unbefugt einem Dritten überlässt oder
+3. der Mieter
+a) für zwei aufeinander folgende Termine mit der Entrichtung der Miete oder eines nicht unerheblichen Teils der Miete in Verzug ist oder
+b) in einem Zeitraum, der sich über mehr als zwei Termine erstreckt, mit der Entrichtung der Miete in Höhe eines Betrages in Verzug ist, der die Miete für zwei Monate erreicht.
+Im Falle des Satzes 1 Nr. 3 ist die Kündigung ausgeschlossen, wenn der Vermieter vorher befriedigt wird. Sie wird unwirksam, wenn sich der Mieter von seiner Schuld durch Aufrechnung befreien konnte und unverzüglich nach der Kündigung die Aufrechnung erklärt.
+(3) Besteht der wichtige Grund in der Verletzung einer Pflicht aus dem Mietvertrag, so ist die Kündigung erst nach erfolglosem Ablauf einer zur Abhilfe bestimmten angemessenen Frist oder nach erfolgloser Abmahnung zulässig. Dies gilt nicht, wenn
+1. eine Frist oder Abmahnung offensichtlich keinen Erfolg verspricht,
+2. die sofortige Kündigung aus besonderen Gründen unter Abwägung der beiderseitigen Interessen gerechtfertigt ist oder
+3. der Mieter mit der Entrichtung der Miete im Sinne des Absatzes 2 Nr. 3 in Verzug ist.
+(4) Auf das dem Mieter nach Absatz 2 Nr. 1 zustehende Kündigungsrecht sind die §§ 536b und 536d entsprechend anzuwenden. Ist streitig, ob der Vermieter den Gebrauch der Mietsache rechtzeitig gewährt oder die Abhilfe vor Ablauf der hierzu bestimmten Frist bewirkt hat, so trifft ihn die Beweislast.
+
+</norms>
+
+<glossary>
+Translations of German legal terms into the language of the question (website glossary, not a legal provision; do not cite it):
+- Eigenbedarf → собственные нужды арендодателя (жильё нужно самому арендодателю, членам его семьи или его домохозяйства)
+- Zahlungsverzug des Mieters → задолженность по аренде (долг за два месяца может стать основанием для расторжения без срока)
+- Fristlose Kündigung → расторжение без соблюдения срока
+- Abmahnung → предупреждение (о нарушении)
+- Widerspruch gegen die Kündigung → возражение против расторжения (по причине тяжёлых последствий)
+- Vermieter → наймодатель (арендодатель)
+- Kündigung → расторжение договора (уведомление о расторжении) (в трудовых отношениях со стороны работодателя — увольнение)
+- Mieter → наниматель (арендатор)
+- Mieterhöhung → повышение арендной платы
+- Begründung → обоснование решения
+</glossary>
+
+<question>
+Может ли арендодатель расторгнуть договор аренды квартиры, если она нужна ему самому?
+</question>

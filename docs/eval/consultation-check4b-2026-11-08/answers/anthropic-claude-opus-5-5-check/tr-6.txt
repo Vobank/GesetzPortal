@@ -1,0 +1,25 @@
+STATUS: ANSWER
+İş ilişkiniz aynı işletmede veya işletmede kesintisiz olarak altı aydan uzun sürdüyse, işverenin yaptığı fesih (Kündigung) sosyal açıdan haklı değilse geçersizdir. Fesih ancak kişinize, davranışınıza veya acil işletme gereklerine dayanabilir. İş ilişkiniz altı aydan kısa sürdüyse, § 1 KSchG'deki bu koruma uygulanmaz.
+
+FRIST: Feshin geçersizliğini ileri sürmek için yazılı fesih bildiriminin size ulaşmasından itibaren üç hafta içinde iş mahkemesine (Arbeitsgericht) tespit davası açmanız gerekir (§ 4 Satz 1 KSchG).
+
+**Gerekçe**
+
+- Altı aydan uzun süren iş ilişkisinde fesih, „sozial ungerechtfertigt“ ise „rechtsunwirksam“ olur (§ 1 Abs. 1 KSchG).
+- Fesih, aşağıdaki nedenlerden birine dayanmıyorsa sosyal açıdan haklı değildir (§ 1 Abs. 2 Satz 1 KSchG):
+  - çalışanın kişiliğinde yatan nedenler,
+  - çalışanın davranışında yatan nedenler,
+  - işe devamı engelleyen acil işletme gerekleri (dringende betriebliche Erfordernisse).
+- Feshi gerektiren olguları işveren ispatlamak zorundadır (§ 1 Abs. 2 Satz 4 KSchG).
+- İşletme gereklerine dayanan fesihte işveren sosyal seçim (soziale Auswahl) yapmalıdır. Bu seçimde kıdem, yaş, bakım yükümlülükleri ve ağır engellilik dikkate alınır (§ 1 Abs. 3 Satz 1 KSchG).
+- Haklı nedenle bildirimsiz fesih (außerordentliche Kündigung) için de önemli bir sebep (wichtiger Grund) gerekir. Bu sebep, iş ilişkisinin fesih bildirim süresi (Kündigungsfrist) sonuna kadar sürdürülmesini makul olmaktan çıkarmalıdır (§ 626 Abs. 1 BGB). Böyle bir feshin geçersizliği de § 4 Satz 1 KSchG'deki süre içinde ileri sürülmelidir (§ 13 Abs. 1 Satz 2 KSchG).
+- § 1 KSchG'nin koruması yoksa sunulan hükümler yalnızca fesih bildirim sürelerini düzenler:
+  - genel süre: ayın 15'ine veya ay sonuna dört hafta (§ 622 Abs. 1 BGB),
+  - kıdeme göre daha uzun süreler (§ 622 Abs. 2 BGB),
+  - kararlaştırılmış deneme süresinde iki hafta (§ 622 Abs. 3 BGB).
+- İşyeri temsilciliği (Betriebsrat) üyeleri gibi bazı kişiler için olağan fesih kural olarak yasaktır (§ 15 Abs. 1 KSchG).
+
+Kanunun uygulanması işletmenin büyüklüğüne bağlı olabilir. Bu koşul burada sunulan hükümlerde yer almıyor.
+
+Normen: § 1 Abs. 1, 2, 3 KSchG; § 4 KSchG; § 13 Abs. 1 KSchG; § 15 Abs. 1 KSchG; § 622 Abs. 1–3 BGB; § 626 Abs. 1 BGB
+CHECK: § 23 KSchG

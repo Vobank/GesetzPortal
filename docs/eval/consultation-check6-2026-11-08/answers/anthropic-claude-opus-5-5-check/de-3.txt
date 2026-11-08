@@ -1,0 +1,30 @@
+STATUS: ANSWER
+Eine Befristung ohne sachlichen Grund ist nur kalendermäßig (mit festem Enddatum) zulässig. Grundsätzlich gilt sie bis zu zwei Jahren mit höchstens drei Verlängerungen und nur bei einer Neueinstellung. Für neu gegründete Unternehmen, ältere zuvor beschäftigungslose Arbeitnehmer und geförderte Beschäftigung nach SGB II gelten längere Höchstdauern.
+
+**Grundregel**
+- Ohne sachlichen Grund ist die kalendermäßige Befristung bis zu zwei Jahren zulässig. Innerhalb dieser Gesamtdauer darf der Vertrag höchstens dreimal verlängert werden (§ 14 Abs. 2 Satz 1 TzBfG).
+- Das gilt nicht, wenn mit demselben Arbeitgeber „bereits zuvor ein befristetes oder unbefristetes Arbeitsverhältnis bestanden hat“ (§ 14 Abs. 2 Satz 2 TzBfG).
+- Ein Tarifvertrag kann die Anzahl der Verlängerungen oder die Höchstdauer abweichend festlegen. Nicht tarifgebundene Arbeitgeber und Arbeitnehmer können im Geltungsbereich des Tarifvertrags dessen Anwendung vereinbaren (§ 14 Abs. 2 Satz 3 und 4 TzBfG).
+
+**Neu gegründete Unternehmen**
+- In den ersten vier Jahren nach der Gründung ist die sachgrundlose Befristung bis zu vier Jahren zulässig, mit mehrfacher Verlängerung innerhalb dieser Dauer (§ 14 Abs. 2a Satz 1 TzBfG).
+- Das gilt nicht für Neugründungen im Zusammenhang mit der rechtlichen Umstrukturierung von Unternehmen und Konzernen (§ 14 Abs. 2a Satz 2 TzBfG).
+- Das Verbot der Vorbeschäftigung gilt entsprechend (§ 14 Abs. 2a Satz 4 TzBfG).
+
+**Ältere Arbeitnehmer**
+- Eine Befristung bis zu fünf Jahren ist zulässig, wenn zwei Voraussetzungen erfüllt sind (§ 14 Abs. 3 TzBfG):
+  - Der Arbeitnehmer hat bei Beginn des Arbeitsverhältnisses das 52. Lebensjahr vollendet.
+  - Er war unmittelbar davor mindestens vier Monate beschäftigungslos, hat Transferkurzarbeitergeld bezogen oder an einer öffentlich geförderten Beschäftigungsmaßnahme nach SGB II oder III teilgenommen.
+- Beschäftigungslos ist, wer „nicht in einem Beschäftigungsverhältnis steht“ (§ 138 Abs. 1 Nr. 1 SGB III).
+- Innerhalb der fünf Jahre ist eine mehrfache Verlängerung zulässig.
+
+**Geförderte Beschäftigung („Teilhabe am Arbeitsmarkt“)**
+- Mit einer zugewiesenen erwerbsfähigen leistungsberechtigten Person ist eine Befristung bis zu fünf Jahren zulässig, wenn der Arbeitgeber einen Zuschuss nach § 16i Abs. 1 SGB II erhält.
+- Eine Verlängerung ist dabei höchstens einmal erlaubt (§ 16i Abs. 8 SGB II).
+
+**Form und Folgen**
+- Jede Befristung bedarf zu ihrer Wirksamkeit der Schriftform (§ 14 Abs. 4 TzBfG).
+- Ist die Befristung unwirksam, gilt der Vertrag als auf unbestimmte Zeit geschlossen (§ 16 Satz 1 TzBfG).
+- Wer die Unwirksamkeit geltend machen will, muss innerhalb von drei Wochen nach dem vereinbarten Ende Klage beim Arbeitsgericht erheben (§ 17 Satz 1 TzBfG).
+
+Normen: § 14 Abs. 2, 2a, 3, 4 TzBfG; § 16 TzBfG; § 17 TzBfG; § 138 Abs. 1 SGB III; § 16i Abs. 1, 8 SGB II

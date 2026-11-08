@@ -1,0 +1,22 @@
+STATUS: ANSWER
+Elimdeki hükümler otoyolda (Autobahn) yalnızca belirli araç türleri için kesin bir azami hız (zulässige Höchstgeschwindigkeit) öngörüyor: kamyonlar, römorklu araçlar ve otobüsler. Römorksuz binek otomobiller (Personenkraftwagen) için genel bir sınır bu hükümlerde yer almıyor. Yetkili makamlar ise trafik işaretleriyle belirli yol kesimlerine hız sınırı koyabilir.
+
+**Gerekçe**
+
+**1. Belirli araçlar için sabit sınırlar**
+§ 18 Abs. 5 Satz 2 StVO'ya göre otoyollarda azami hız „auch unter günstigsten Umständen“ (en uygun koşullarda bile) şöyledir:
+- **80 km/h:** İzin verilen toplam ağırlığı (zulässige Gesamtmasse) 3,5 tonu aşan motorlu araçlar (binek otomobiller hariç), römorklu binek otomobiller, kamyonlar, karavanlar ve çekiciler, ayrıca römorksuz veya yalnızca bagaj römorklu otobüsler (Kraftomnibusse) (§ 18 Abs. 5 Satz 2 Nr. 1 StVO).
+- **60 km/h:** Römorklu motosikletler, iki römorklu çekiciler ve römorklu ya da ayakta yolcu taşıyan otobüsler (§ 18 Abs. 5 Satz 2 Nr. 2 StVO).
+- **100 km/h:** Emniyet kemeri, hız sınırlayıcı gibi özel teknik şartları karşılayan römorksuz otobüsler (§ 18 Abs. 5 Satz 2 Nr. 3 StVO).
+
+**2. Yerleşim yeri içindeki otoyollar**
+Kapalı yerleşim yerleri (geschlossene Ortschaften) içindeki otoyollarda da 50 km/h'den hızlı gidilebilir (§ 18 Abs. 5 Satz 1 StVO).
+
+**3. Trafik işaretleriyle konan sınırlar**
+Trafik makamları (Straßenverkehrsbehörden) güvenlik veya trafik düzeni gibi nedenlerle belirli yolların kullanımını kısıtlayabilir (§ 45 Abs. 1 StVO). Bunu kural olarak trafik işaretleri ve trafik düzenekleriyle yaparlar (§ 45 Abs. 4 StVO). Yani otoyolun belirli kesimlerinde işaretle gösterilen bir hız sınırı geçerli olabilir.
+
+**4. Binek otomobiller**
+Elimdeki hükümlerde römorksuz binek otomobiller için otoyolda genel bir azami hız bulunmuyor. Ancak § 45 Abs. 8 StVO, otoyol dışındaki yollarla ilgili olarak § 3 Abs. 3 StVO'ya atıf yapıyor. Genel hız kurallarının otoyollar için de geçerli olup olmadığı bu hükme bağlı ve bu hüküm elimde yok.
+
+Normen: § 18 Abs. 5 StVO; § 45 Abs. 1, 4, 8 StVO
+CHECK: § 3 StVO

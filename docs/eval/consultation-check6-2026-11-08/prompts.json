@@ -1,0 +1,368 @@
+[
+  {
+    "id": "de-3",
+    "lang": "de",
+    "question": "Wann ist die Befristung eines Arbeitsvertrags ohne sachlichen Grund zulässig?",
+    "expected": [
+      "tzbfg/14"
+    ],
+    "expectNoBasis": false,
+    "norms": [
+      {
+        "normId": 6584,
+        "lawSlug": "tzbfg",
+        "segment": "14",
+        "citation": "§ 14 TzBfG",
+        "title": "Zulässigkeit der Befristung",
+        "lawTitle": "Gesetz über Teilzeitarbeit und befristete Arbeitsverträge"
+      },
+      {
+        "normId": 6585,
+        "lawSlug": "tzbfg",
+        "segment": "15",
+        "citation": "§ 15 TzBfG",
+        "title": "Ende des befristeten Arbeitsvertrages",
+        "lawTitle": "Gesetz über Teilzeitarbeit und befristete Arbeitsverträge"
+      },
+      {
+        "normId": 6265,
+        "lawSlug": "sgb-ii",
+        "segment": "16i",
+        "citation": "§ 16i SGB II",
+        "title": "Teilhabe am Arbeitsmarkt",
+        "lawTitle": "Sozialgesetzbuch Zweites Buch – Grundsicherung für Arbeitsuchende"
+      },
+      {
+        "normId": 6586,
+        "lawSlug": "tzbfg",
+        "segment": "16",
+        "citation": "§ 16 TzBfG",
+        "title": "Folgen unwirksamer Befristung",
+        "lawTitle": "Gesetz über Teilzeitarbeit und befristete Arbeitsverträge"
+      },
+      {
+        "normId": 6573,
+        "lawSlug": "tzbfg",
+        "segment": "4",
+        "citation": "§ 4 TzBfG",
+        "title": "Verbot der Diskriminierung",
+        "lawTitle": "Gesetz über Teilzeitarbeit und befristete Arbeitsverträge"
+      },
+      {
+        "normId": 6572,
+        "lawSlug": "tzbfg",
+        "segment": "3",
+        "citation": "§ 3 TzBfG",
+        "title": "Begriff des befristet beschäftigten Arbeitnehmers",
+        "lawTitle": "Gesetz über Teilzeitarbeit und befristete Arbeitsverträge"
+      }
+    ],
+    "user": "<norms>\r\n[1] § 14 TzBfG – Zulässigkeit der Befristung (Gesetz über Teilzeitarbeit und befristete Arbeitsverträge)\r\n(1) Die Befristung eines Arbeitsvertrages ist zulässig, wenn sie durch einen sachlichen Grund gerechtfertigt ist. Ein sachlicher Grund liegt insbesondere vor, wenn\n1. der betriebliche Bedarf an der Arbeitsleistung nur vorübergehend besteht,\n2. die Befristung im Anschluss an eine Ausbildung oder ein Studium erfolgt, um den Übergang des Arbeitnehmers in eine Anschlussbeschäftigung zu erleichtern,\n3. der Arbeitnehmer zur Vertretung eines anderen Arbeitnehmers beschäftigt wird,\n4. die Eigenart der Arbeitsleistung die Befristung rechtfertigt,\n5. die Befristung zur Erprobung erfolgt,\n6. in der Person des Arbeitnehmers liegende Gründe die Befristung rechtfertigen,\n7. der Arbeitnehmer aus Haushaltsmitteln vergütet wird, die haushaltsrechtlich für eine befristete Beschäftigung bestimmt sind, und er entsprechend beschäftigt wird oder\n8. die Befristung auf einem gerichtlichen Vergleich beruht.\n(2) Die kalendermäßige Befristung eines Arbeitsvertrages ohne Vorliegen eines sachlichen Grundes ist bis zur Dauer von zwei Jahren zulässig; bis zu dieser Gesamtdauer von zwei Jahren ist auch die höchstens dreimalige Verlängerung eines kalendermäßig befristeten Arbeitsvertrages zulässig. Eine Befristung nach Satz 1 ist nicht zulässig, wenn mit demselben Arbeitgeber bereits zuvor ein befristetes oder unbefristetes Arbeitsverhältnis bestanden hat. Durch Tarifvertrag kann die Anzahl der Verlängerungen oder die Höchstdauer der Befristung abweichend von Satz 1 festgelegt werden. Im Geltungsbereich eines solchen Tarifvertrages können nicht tarifgebundene Arbeitgeber und Arbeitnehmer die Anwendung der tariflichen Regelungen vereinbaren.\n(2a) In den ersten vier Jahren nach der Gründung eines Unternehmens ist die kalendermäßige Befristung eines Arbeitsvertrages ohne Vorliegen eines sachlichen Grundes bis zur Dauer von vier Jahren zulässig; bis zu dieser Gesamtdauer von vier Jahren ist auch die mehrfache Verlängerung eines kalendermäßig befristeten Arbeitsvertrages zulässig. Dies gilt nicht für Neugründungen im Zusammenhang mit der rechtlichen Umstrukturierung von Unternehmen und Konzernen. Maßgebend für den Zeitpunkt der Gründung des Unternehmens ist die Aufnahme einer Erwerbstätigkeit, die nach § 138 der Abgabenordnung der Gemeinde oder dem Finanzamt mitzuteilen ist. Auf die Befristung eines Arbeitsvertrages nach Satz 1 findet Absatz 2 Satz 2 bis 4 entsprechende Anwendung.\n(3) Die kalendermäßige Befristung eines Arbeitsvertrages ohne Vorliegen eines sachlichen Grundes ist bis zu einer Dauer von fünf Jahren zulässig, wenn der Arbeitnehmer bei Beginn des befristeten Arbeitsverhältnisses das 52. Lebensjahr vollendet hat und unmittelbar vor Beginn des befristeten Arbeitsverhältnisses mindestens vier Monate beschäftigungslos im Sinne des § 138 Absatz 1 Nummer 1 des Dritten Buches Sozialgesetzbuch gewesen ist, Transferkurzarbeitergeld bezogen oder an einer öffentlich geförderten Beschäftigungsmaßnahme nach dem Zweiten oder Dritten Buch Sozialgesetzbuch teilgenommen hat. Bis zu der Gesamtdauer von fünf Jahren ist auch die mehrfache Verlängerung des Arbeitsvertrages zulässig.\n(4) Die Befristung eines Arbeitsvertrages bedarf zu ihrer Wirksamkeit der Schriftform.\r\n\r\n[2] § 15 TzBfG – Ende des befristeten Arbeitsvertrages (Gesetz über Teilzeitarbeit und befristete Arbeitsverträge)\r\n(1) Ein kalendermäßig befristeter Arbeitsvertrag endet mit Ablauf der vereinbarten Zeit.\n(2) Ein zweckbefristeter Arbeitsvertrag endet mit Erreichen des Zwecks, frühestens jedoch zwei Wochen nach Zugang der schriftlichen Unterrichtung des Arbeitnehmers durch den Arbeitgeber über den Zeitpunkt der Zweckerreichung.\n(3) Wird für ein befristetes Arbeitsverhältnis eine Probezeit vereinbart, so muss diese im Verhältnis zu der erwarteten Dauer der Befristung und der Art der Tätigkeit stehen.\n(4) Ein befristetes Arbeitsverhältnis unterliegt nur dann der ordentlichen Kündigung, wenn dies einzelvertraglich oder im anwendbaren Tarifvertrag vereinbart ist.\n(5) Ist das Arbeitsverhältnis für die Lebenszeit einer Person oder für längere Zeit als fünf Jahre eingegangen, so kann es von dem Arbeitnehmer nach Ablauf von fünf Jahren gekündigt werden. Die Kündigungsfrist beträgt sechs Monate.\n(6) Wird das Arbeitsverhältnis nach Ablauf der Zeit, für die es eingegangen ist, oder nach Zweckerreichung mit Wissen des Arbeitgebers fortgesetzt, so gilt es als auf unbestimmte Zeit verlängert, wenn der Arbeitgeber nicht unverzüglich widerspricht oder dem Arbeitnehmer die Zweckerreichung nicht unverzüglich mitteilt.\r\n\r\n[3] § 16i SGB II – Teilhabe am Arbeitsmarkt (Sozialgesetzbuch Zweites Buch – Grundsicherung für Arbeitsuchende)\r\n(1) Zur Förderung von Teilhabe am Arbeitsmarkt können Arbeitgeber für die Beschäftigung von zugewiesenen erwerbsfähigen Leistungsberechtigten Zuschüsse zum Arbeitsentgelt erhalten, wenn sie mit einer erwerbsfähigen leistungsberechtigten Person ein sozialversicherungspflichtiges Arbeitsverhältnis begründen.\n(2) Der Zuschuss nach Absatz 1 beträgt\n1. in den ersten beiden Jahren des Arbeitsverhältnisses 100 Prozent,\n2. im dritten Jahr des Arbeitsverhältnisses 90 Prozent,\n3. im vierten Jahr des Arbeitsverhältnisses 80 Prozent,\n4. im fünften Jahr des Arbeitsverhältnisses 70 Prozent\nder Höhe des Mindestlohns nach § 1 Absatz 2 Satz 1 des Mindestlohngesetzes in Verbindung mit der auf der Grundlage des § 11 Absatz 1 Satz 1 des Mindestlohngesetzes jeweils erlassenen Verordnung zuzüglich des auf dieser Basis berechneten pauschalierten Anteils des Arbeitgebers am Gesamtsozialversicherungsbeitrag abzüglich des Beitrags zur Arbeitsförderung. Ist der Arbeitgeber durch oder aufgrund eines Tarifvertrages oder nach kirchlichen Arbeitsrechtsregelungen zur Zahlung eines höheren Arbeitsentgelts verpflichtet, bemisst sich der Zuschuss nach Satz 1 auf Grundlage des zu zahlenden Arbeitsentgelts. § 91 Absatz 1 des Dritten Buches findet mit der Maßgabe entsprechende Anwendung, dass nur der pauschalierte Anteil des Arbeitgebers am Gesamtsozialversicherungsbeitrag abzüglich des Beitrags zur Arbeitsförderung zu berücksichtigen ist. Der Zuschuss bemisst sich nach der im Arbeitsvertrag vereinbarten Arbeitszeit. § 22 Absatz 4 Satz 1 des Mindestlohngesetzes gilt nicht für Arbeitsverhältnisse, für die der Arbeitgeber einen Zuschuss nach Absatz 1 erhält.\n(3) Eine erwerbsfähige leistungsberechtigte Person kann einem Arbeitgeber zugewiesen werden, wenn\n1. sie das 25. Lebensjahr vollendet hat,\n2. sie für insgesamt mindestens sechs Jahre innerhalb der letzten sieben Jahre Leistungen zur Sicherung des Lebensunterhalts nach diesem Buch erhalten hat,\n3. sie in dieser Zeit nicht oder nur kurzzeitig sozialversicherungspflichtig oder geringfügig beschäftigt oder selbständig tätig war und\n4. für sie Zuschüsse an Arbeitgeber nach Absatz 1 noch nicht für eine Dauer von fünf Jahren erbracht worden sind.\nIn der Regel soll die erwerbsfähige leistungsberechtigte Person bereits für einen Zeitraum von mindestens zwei Monaten eine ganzheitliche Unterstützung erhalten haben. Abweichend von Satz 1 Nummer 2 kann eine erwerbsfähige leistungsberechtigte Person, die in den letzten fünf Jahren Leistungen zur Sicherung des Lebensunterhalts nach diesem Buch erhalten hat, einem Arbeitgeber zugewiesen werden, wenn sie in einer Bedarfsgemeinschaft mit mindestens einem minderjährigen Kind lebt oder schwerbehindert im Sinne des § 2 Absatz 2 und 3 des Neunten Buches ist.\n(4) Während einer Förderung nach Absatz 1 soll eine erforderliche ganzheitliche beschäftigungsbegleitende Betreuung durch die Agentur für Arbeit oder einen durch diese beauftragten Dritten erbracht werden. Im ersten Jahr der Beschäftigung in einem Arbeitsverhältnis nach Absatz 1 hat der Arbeitgeber die Arbeitnehmerin oder den Arbeitnehmer in angemessenem Umfang für eine ganzheitliche beschäftigungsbegleitende Betreuung nach Satz 1 unter Fortzahlung des Arbeitsentgelts freizustellen. Begründet die Arbeitnehmerin oder der Arbeitnehmer im Anschluss an eine nach Absatz 1 geförderte Beschäftigung ein sozialversicherungspflichtiges Arbeitsverhältnis bei einem anderen Arbeitgeber, so können Leistungen nach Satz 1 bis zu sechs Monate nach Aufnahme der Anschlussbeschäftigung erbracht werden, auch wenn die Hilfebedürftigkeit während der Förderung nach Absatz 1 entfallen ist, sofern sie ohne die Aufnahme der Anschlussbeschäftigung erneut eintreten würde; § 16g Absatz 2 bleibt im Übrigen unberührt.\n(5) Angemessene Zeiten einer erforderlichen Weiterbildung oder eines betrieblichen Praktikums bei einem anderen Arbeitgeber, für die der Arbeitgeber die Arbeitnehmerin oder den Arbeitnehmer unter Fortzahlung des Arbeitsentgelts freistellt, sind förderfähig. Für Weiterbildung nach Satz 1 kann der Arbeitgeber je Förderfall Zuschüsse zu den Weiterbildungskosten von insgesamt bis zu 3 000 Euro erhalten.\n(6) Die Agentur für Arbeit soll die Arbeitnehmerin oder den Arbeitnehmer umgehend abberufen, wenn sie diese Person in eine zumutbare Arbeit oder Ausbildung vermitteln kann oder die Förderung aus anderen Gründen beendet wird. Die Arbeitnehmerin oder der Arbeitnehmer kann das Arbeitsverhältnis ohne Einhaltung einer Frist kündigen, wenn sie oder er eine Arbeit oder Ausbildung aufnehmen kann, an einer Maßnahme der Berufsausbildung oder beruflichen Weiterbildung zum Erwerb eines Berufsabschlusses teilnehmen kann oder nach Satz 1 abberufen wird. Der Arbeitgeber kann das Arbeitsverhältnis ohne Einhaltung einer Frist kündigen, wenn die Arbeitnehmerin oder der Arbeitnehmer nach Satz 1 abberufen wird.\n(7) Die Zahlung eines Zuschusses nach Absatz 1 ist ausgeschlossen, wenn zu vermuten ist, dass der Arbeitgeber\n1. die Beendigung eines anderen Arbeitsverhältnisses veranlasst hat, um einen Zuschuss nach Absatz 1 zu erhalten, oder\n2. eine bisher für das Arbeitsverhältnis erbrachte Förderung ohne besonderen Grund nicht mehr in Anspruch nimmt.\n(8) Die Befristung eines Arbeitsvertrages mit einer zugewiesenen erwerbsfähigen leistungsberechtigten Person im Sinne von Absatz 3 ist bis zu einer Dauer von fünf Jahren zulässig, wenn dem Arbeitgeber zur Förderung der Teilhabe am Arbeitsmarkt ein Zuschuss zum Arbeitsentgelt nach Absatz 1 gewährt wird. Bis zu der Gesamtdauer von fünf Jahren ist auch die höchstens einmalige Verlängerung des Arbeitsvertrages zulässig.\n(9) Zu den Einsatzfeldern der nach Absatz 1 geförderten Arbeitsverhältnisse hat die Agentur für Arbeit jährlich eine Stellungnahme der Vertreterinnen und Vertreter der Sozialpartner im Örtlichen Beirat, insbesondere zu möglichen Wettbewerbsverzerrungen sowie Verdrängungseffekten, einzuholen. Die Stellungnahme muss einvernehmlich erfolgen. Eine von der Stellungnahme abweichende Festlegung der Einsatzfelder hat die Agentur für Arbeit schriftlich zu begründen. § 18d Satz 2 gilt entsprechend.\n(10) Abweichend von Absatz 3 Nummer 2 und 3 kann eine erwerbsfähige leistungsberechtigte Person auch dann einem Arbeitgeber zugewiesen werden, wenn sie seit dem 1. Januar 2015 für mehr als sechs Monate in einem Arbeitsverhältnis beschäftigt war, das durch einen Zuschuss nach § 16e in der bis zum 31. Dezember 2018 geltenden Fassung oder im Rahmen des Bundesprogramms „Soziale Teilhabe am Arbeitsmarkt“ gefördert wurde, und sie dieses Arbeitsverhältnis nicht selbst gekündigt hat. Zeiten eines nach § 16e in der bis zum 31. Dezember 2018 geltenden Fassung oder nach dem Bundesprogramm „Soziale Teilhabe am Arbeitsmarkt“ geförderten Arbeitsverhältnisses werden bei der Ermittlung der Förderdauer und Förderhöhe nach Absatz 2 Satz 1 berücksichtigt und auf die Förderdauer nach Absatz 3 Nummer 4 angerechnet.\r\n\r\n[4] § 16 TzBfG – Folgen unwirksamer Befristung (Gesetz über Teilzeitarbeit und befristete Arbeitsverträge)\r\nIst die Befristung rechtsunwirksam, so gilt der befristete Arbeitsvertrag als auf unbestimmte Zeit geschlossen; er kann vom Arbeitgeber frühestens zum vereinbarten Ende ordentlich gekündigt werden, sofern nicht nach § 15 Absatz 4 die ordentliche Kündigung zu einem früheren Zeitpunkt möglich ist. Ist die Befristung nur wegen des Mangels der Schriftform unwirksam, kann der Arbeitsvertrag auch vor dem vereinbarten Ende ordentlich gekündigt werden.\r\n\r\n[5] § 4 TzBfG – Verbot der Diskriminierung (Gesetz über Teilzeitarbeit und befristete Arbeitsverträge)\r\n(1) Ein teilzeitbeschäftigter Arbeitnehmer darf wegen der Teilzeitarbeit nicht schlechter behandelt werden als ein vergleichbarer vollzeitbeschäftigter Arbeitnehmer, es sei denn, dass sachliche Gründe eine unterschiedliche Behandlung rechtfertigen. Einem teilzeitbeschäftigten Arbeitnehmer ist Arbeitsentgelt oder eine andere teilbare geldwerte Leistung mindestens in dem Umfang zu gewähren, der dem Anteil seiner Arbeitszeit an der Arbeitszeit eines vergleichbaren vollzeitbeschäftigten Arbeitnehmers entspricht.\n(2) Ein befristet beschäftigter Arbeitnehmer darf wegen der Befristung des Arbeitsvertrages nicht schlechter behandelt werden, als ein vergleichbarer unbefristet beschäftigter Arbeitnehmer, es sei denn, dass sachliche Gründe eine unterschiedliche Behandlung rechtfertigen. Einem befristet beschäftigten Arbeitnehmer ist Arbeitsentgelt oder eine andere teilbare geldwerte Leistung, die für einen bestimmten Bemessungszeitraum gewährt wird, mindestens in dem Umfang zu gewähren, der dem Anteil seiner Beschäftigungsdauer am Bemessungszeitraum entspricht. Sind bestimmte Beschäftigungsbedingungen von der Dauer des Bestehens des Arbeitsverhältnisses in demselben Betrieb oder Unternehmen abhängig, so sind für befristet beschäftigte Arbeitnehmer dieselben Zeiten zu berücksichtigen wie für unbefristet beschäftigte Arbeitnehmer, es sei denn, dass eine unterschiedliche Berücksichtigung aus sachlichen Gründen gerechtfertigt ist.\r\n\r\n[6] § 3 TzBfG – Begriff des befristet beschäftigten Arbeitnehmers (Gesetz über Teilzeitarbeit und befristete Arbeitsverträge)\r\n(1) Befristet beschäftigt ist ein Arbeitnehmer mit einem auf bestimmte Zeit geschlossenen Arbeitsvertrag. Ein auf bestimmte Zeit geschlossener Arbeitsvertrag (befristeter Arbeitsvertrag) liegt vor, wenn seine Dauer kalendermäßig bestimmt ist (kalendermäßig befristeter Arbeitsvertrag) oder sich aus Art, Zweck oder Beschaffenheit der Arbeitsleistung ergibt (zweckbefristeter Arbeitsvertrag).\n(2) Vergleichbar ist ein unbefristet beschäftigter Arbeitnehmer des Betriebes mit der gleichen oder einer ähnlichen Tätigkeit. Gibt es im Betrieb keinen vergleichbaren unbefristet beschäftigten Arbeitnehmer, so ist der vergleichbare unbefristet beschäftigte Arbeitnehmer auf Grund des anwendbaren Tarifvertrages zu bestimmen; in allen anderen Fällen ist darauf abzustellen, wer im jeweiligen Wirtschaftszweig üblicherweise als vergleichbarer unbefristet beschäftigter Arbeitnehmer anzusehen ist.\r\n\r\n</norms>\r\n\r\n<question>\r\nWann ist die Befristung eines Arbeitsvertrags ohne sachlichen Grund zulässig?\r\n</question>\r\n",
+    "searchQuery": "Befristung Arbeitsvertrag sachlicher Grund Befristungsverbot Fortsetzungsklausel"
+  },
+  {
+    "id": "ru-2",
+    "lang": "ru",
+    "question": "Может ли арендодатель расторгнуть договор аренды квартиры, если она нужна ему самому?",
+    "expected": [
+      "bgb/573"
+    ],
+    "expectNoBasis": false,
+    "norms": [
+      {
+        "normId": 2578,
+        "lawSlug": "bgb",
+        "segment": "573",
+        "citation": "§ 573 BGB",
+        "title": "Ordentliche Kündigung des Vermieters",
+        "lawTitle": "Bürgerliches Gesetzbuch"
+      },
+      {
+        "normId": 2579,
+        "lawSlug": "bgb",
+        "segment": "573a",
+        "citation": "§ 573a BGB",
+        "title": "Erleichterte Kündigung des Vermieters",
+        "lawTitle": "Bürgerliches Gesetzbuch"
+      },
+      {
+        "normId": 2580,
+        "lawSlug": "bgb",
+        "segment": "573b",
+        "citation": "§ 573b BGB",
+        "title": "Teilkündigung des Vermieters",
+        "lawTitle": "Bürgerliches Gesetzbuch"
+      },
+      {
+        "normId": 2583,
+        "lawSlug": "bgb",
+        "segment": "574",
+        "citation": "§ 574 BGB",
+        "title": "Widerspruch des Mieters gegen die Kündigung",
+        "lawTitle": "Bürgerliches Gesetzbuch"
+      },
+      {
+        "normId": 5545,
+        "lawSlug": "hgb",
+        "segment": "556",
+        "citation": "§ 556 HGB",
+        "title": "Kündigung",
+        "lawTitle": "Handelsgesetzbuch"
+      },
+      {
+        "normId": 1715,
+        "lawSlug": "bgb",
+        "segment": "543",
+        "citation": "§ 543 BGB",
+        "title": "Außerordentliche fristlose Kündigung aus wichtigem Grund",
+        "lawTitle": "Bürgerliches Gesetzbuch"
+      }
+    ],
+    "user": "<norms>\r\n[1] § 573 BGB – Ordentliche Kündigung des Vermieters (Bürgerliches Gesetzbuch)\r\n(1) Der Vermieter kann nur kündigen, wenn er ein berechtigtes Interesse an der Beendigung des Mietverhältnisses hat. Die Kündigung zum Zwecke der Mieterhöhung ist ausgeschlossen.\n(2) Ein berechtigtes Interesse des Vermieters an der Beendigung des Mietverhältnisses liegt insbesondere vor, wenn\n1. der Mieter seine vertraglichen Pflichten schuldhaft nicht unerheblich verletzt hat,\n2. der Vermieter die Räume als Wohnung für sich, seine Familienangehörigen oder Angehörige seines Haushalts benötigt oder\n3. der Vermieter durch die Fortsetzung des Mietverhältnisses an einer angemessenen wirtschaftlichen Verwertung des Grundstücks gehindert und dadurch erhebliche Nachteile erleiden würde; die Möglichkeit, durch eine anderweitige Vermietung als Wohnraum eine höhere Miete zu erzielen, bleibt außer Betracht; der Vermieter kann sich auch nicht darauf berufen, dass er die Mieträume im Zusammenhang mit einer beabsichtigten oder nach Überlassung an den Mieter erfolgten Begründung von Wohnungseigentum veräußern will.\n(3) Die Gründe für ein berechtigtes Interesse des Vermieters sind in dem Kündigungsschreiben anzugeben. Andere Gründe werden nur berücksichtigt, soweit sie nachträglich entstanden sind.\n(4) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.\r\n\r\n[2] § 573a BGB – Erleichterte Kündigung des Vermieters (Bürgerliches Gesetzbuch)\r\n(1) Ein Mietverhältnis über eine Wohnung in einem vom Vermieter selbst bewohnten Gebäude mit nicht mehr als zwei Wohnungen kann der Vermieter auch kündigen, ohne dass es eines berechtigten Interesses im Sinne des § 573 bedarf. Die Kündigungsfrist verlängert sich in diesem Fall um drei Monate.\n(2) Absatz 1 gilt entsprechend für Wohnraum innerhalb der vom Vermieter selbst bewohnten Wohnung, sofern der Wohnraum nicht nach § 549 Abs. 2 Nr. 2 vom Mieterschutz ausgenommen ist.\n(3) In dem Kündigungsschreiben ist anzugeben, dass die Kündigung auf die Voraussetzungen des Absatzes 1 oder 2 gestützt wird.\n(4) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.\r\n\r\n[3] § 573b BGB – Teilkündigung des Vermieters (Bürgerliches Gesetzbuch)\r\n(1) Der Vermieter kann nicht zum Wohnen bestimmte Nebenräume oder Teile eines Grundstücks ohne ein berechtigtes Interesse im Sinne des § 573 kündigen, wenn er die Kündigung auf diese Räume oder Grundstücksteile beschränkt und sie dazu verwenden will,\n1. Wohnraum zum Zwecke der Vermietung zu schaffen oder\n2. den neu zu schaffenden und den vorhandenen Wohnraum mit Nebenräumen oder Grundstücksteilen auszustatten.\n(2) Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig.\n(3) Verzögert sich der Beginn der Bauarbeiten, so kann der Mieter eine Verlängerung des Mietverhältnisses um einen entsprechenden Zeitraum verlangen.\n(4) Der Mieter kann eine angemessene Senkung der Miete verlangen.\n(5) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.\r\n\r\n[4] § 574 BGB – Widerspruch des Mieters gegen die Kündigung (Bürgerliches Gesetzbuch)\r\n(1) Der Mieter kann der Kündigung des Vermieters widersprechen und von ihm die Fortsetzung des Mietverhältnisses verlangen, wenn die Beendigung des Mietverhältnisses für den Mieter, seine Familie oder einen anderen Angehörigen seines Haushalts eine Härte bedeuten würde, die auch unter Würdigung der berechtigten Interessen des Vermieters nicht zu rechtfertigen ist. Dies gilt nicht, wenn ein Grund vorliegt, der den Vermieter zur außerordentlichen fristlosen Kündigung berechtigt.\n(2) Eine Härte liegt auch vor, wenn angemessener Ersatzwohnraum zu zumutbaren Bedingungen nicht beschafft werden kann.\n(3) Bei der Würdigung der berechtigten Interessen des Vermieters werden nur die in dem Kündigungsschreiben nach § 573 Abs. 3 angegebenen Gründe berücksichtigt, außer wenn die Gründe nachträglich entstanden sind.\n(4) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.\r\n\r\n[5] § 556 HGB – Kündigung (Handelsgesetzbuch)\r\nEin auf unbestimmte Zeit eingegangenes Mietverhältnis kann spätestens am ersten Werktag einer Woche zum Ablauf des folgenden Sonnabends gekündigt werden. Ist die Miete nach Monaten oder längeren Zeitabschnitten bemessen, ist die ordentliche Kündigung zum Ablauf eines Kalendervierteljahrs zulässig.\r\n\r\n[6] § 543 BGB – Außerordentliche fristlose Kündigung aus wichtigem Grund (Bürgerliches Gesetzbuch)\r\n(1) Jede Vertragspartei kann das Mietverhältnis aus wichtigem Grund außerordentlich fristlos kündigen. Ein wichtiger Grund liegt vor, wenn dem Kündigenden unter Berücksichtigung aller Umstände des Einzelfalls, insbesondere eines Verschuldens der Vertragsparteien, und unter Abwägung der beiderseitigen Interessen die Fortsetzung des Mietverhältnisses bis zum Ablauf der Kündigungsfrist oder bis zur sonstigen Beendigung des Mietverhältnisses nicht zugemutet werden kann.\n(2) Ein wichtiger Grund liegt insbesondere vor, wenn\n1. dem Mieter der vertragsgemäße Gebrauch der Mietsache ganz oder zum Teil nicht rechtzeitig gewährt oder wieder entzogen wird,\n2. der Mieter die Rechte des Vermieters dadurch in erheblichem Maße verletzt, dass er die Mietsache durch Vernachlässigung der ihm obliegenden Sorgfalt erheblich gefährdet oder sie unbefugt einem Dritten überlässt oder\n3. der Mieter\na) für zwei aufeinander folgende Termine mit der Entrichtung der Miete oder eines nicht unerheblichen Teils der Miete in Verzug ist oder\nb) in einem Zeitraum, der sich über mehr als zwei Termine erstreckt, mit der Entrichtung der Miete in Höhe eines Betrages in Verzug ist, der die Miete für zwei Monate erreicht.\nIm Falle des Satzes 1 Nr. 3 ist die Kündigung ausgeschlossen, wenn der Vermieter vorher befriedigt wird. Sie wird unwirksam, wenn sich der Mieter von seiner Schuld durch Aufrechnung befreien konnte und unverzüglich nach der Kündigung die Aufrechnung erklärt.\n(3) Besteht der wichtige Grund in der Verletzung einer Pflicht aus dem Mietvertrag, so ist die Kündigung erst nach erfolglosem Ablauf einer zur Abhilfe bestimmten angemessenen Frist oder nach erfolgloser Abmahnung zulässig. Dies gilt nicht, wenn\n1. eine Frist oder Abmahnung offensichtlich keinen Erfolg verspricht,\n2. die sofortige Kündigung aus besonderen Gründen unter Abwägung der beiderseitigen Interessen gerechtfertigt ist oder\n3. der Mieter mit der Entrichtung der Miete im Sinne des Absatzes 2 Nr. 3 in Verzug ist.\n(4) Auf das dem Mieter nach Absatz 2 Nr. 1 zustehende Kündigungsrecht sind die §§ 536b und 536d entsprechend anzuwenden. Ist streitig, ob der Vermieter den Gebrauch der Mietsache rechtzeitig gewährt oder die Abhilfe vor Ablauf der hierzu bestimmten Frist bewirkt hat, so trifft ihn die Beweislast.\r\n\r\n</norms>\r\n\r\n<glossary>\r\nTranslations of German legal terms into the language of the question (website glossary, not a legal provision; do not cite it):\r\n- Eigenbedarf → собственные нужды арендодателя (жильё нужно самому арендодателю, членам его семьи или его домохозяйства)\r\n- Zahlungsverzug des Mieters → задолженность по аренде (долг за два месяца может стать основанием для расторжения без срока)\r\n- Fristlose Kündigung → расторжение без соблюдения срока\r\n- Abmahnung → предупреждение (о нарушении)\r\n- Widerspruch gegen die Kündigung → возражение против расторжения (по причине тяжёлых последствий)\r\n- Vermieter → наймодатель (арендодатель)\r\n- Kündigung → расторжение договора (уведомление о расторжении) (в трудовых отношениях со стороны работодателя — увольнение)\r\n- Mieter → наниматель (арендатор)\r\n- Mieterhöhung → повышение арендной платы\r\n- Begründung → обоснование решения\r\n</glossary>\r\n\r\n<question>\r\nМожет ли арендодатель расторгнуть договор аренды квартиры, если она нужна ему самому?\r\n</question>\r\n",
+    "searchQuery": "Kündigung Mietvertrag Eigenbedarf Vermieter Wohnung"
+  },
+  {
+    "id": "uk-4",
+    "lang": "uk",
+    "question": "Який строк попередження має орендар при розірванні договору оренди квартири?",
+    "expected": [
+      "bgb/573c"
+    ],
+    "expectNoBasis": false,
+    "norms": [
+      {
+        "normId": 2589,
+        "lawSlug": "bgb",
+        "segment": "576",
+        "citation": "§ 576 BGB",
+        "title": "Fristen der ordentlichen Kündigung bei Werkmietwohnungen",
+        "lawTitle": "Bürgerliches Gesetzbuch"
+      },
+      {
+        "normId": 1728,
+        "lawSlug": "bgb",
+        "segment": "580a",
+        "citation": "§ 580a BGB",
+        "title": "Kündigungsfristen",
+        "lawTitle": "Bürgerliches Gesetzbuch"
+      },
+      {
+        "normId": 2369,
+        "lawSlug": "bgb",
+        "segment": "563",
+        "citation": "§ 563 BGB",
+        "title": "Eintrittsrecht bei Tod des Mieters",
+        "lawTitle": "Bürgerliches Gesetzbuch"
+      },
+      {
+        "normId": 2581,
+        "lawSlug": "bgb",
+        "segment": "573c",
+        "citation": "§ 573c BGB",
+        "title": "Fristen der ordentlichen Kündigung",
+        "lawTitle": "Bürgerliches Gesetzbuch"
+      },
+      {
+        "normId": 1715,
+        "lawSlug": "bgb",
+        "segment": "543",
+        "citation": "§ 543 BGB",
+        "title": "Außerordentliche fristlose Kündigung aus wichtigem Grund",
+        "lawTitle": "Bürgerliches Gesetzbuch"
+      },
+      {
+        "normId": 1727,
+        "lawSlug": "bgb",
+        "segment": "580",
+        "citation": "§ 580 BGB",
+        "title": "Außerordentliche Kündigung bei Tod des Mieters",
+        "lawTitle": "Bürgerliches Gesetzbuch"
+      }
+    ],
+    "user": "<norms>\r\n[1] § 576 BGB – Fristen der ordentlichen Kündigung bei Werkmietwohnungen (Bürgerliches Gesetzbuch)\r\n(1) Ist Wohnraum mit Rücksicht auf das Bestehen eines Dienstverhältnisses vermietet, so kann der Vermieter nach Beendigung des Dienstverhältnisses abweichend von § 573c Abs. 1 Satz 2 mit folgenden Fristen kündigen:\n1. bei Wohnraum, der dem Mieter weniger als zehn Jahre überlassen war, spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats, wenn der Wohnraum für einen anderen zur Dienstleistung Verpflichteten benötigt wird;\n2. spätestens am dritten Werktag eines Kalendermonats zum Ablauf dieses Monats, wenn das Dienstverhältnis seiner Art nach die Überlassung von Wohnraum erfordert hat, der in unmittelbarer Beziehung oder Nähe zur Arbeitsstätte steht, und der Wohnraum aus dem gleichen Grund für einen anderen zur Dienstleistung Verpflichteten benötigt wird.\n(2) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.\r\n\r\n[2] § 580a BGB – Kündigungsfristen (Bürgerliches Gesetzbuch)\r\n(1) Bei einem Mietverhältnis über Grundstücke, über Räume, die keine Geschäftsräume sind, ist die ordentliche Kündigung zulässig,\n1. wenn die Miete nach Tagen bemessen ist, an jedem Tag zum Ablauf des folgenden Tages;\n2. wenn die Miete nach Wochen bemessen ist, spätestens am ersten Werktag einer Woche zum Ablauf des folgenden Sonnabends;\n3. wenn die Miete nach Monaten oder längeren Zeitabschnitten bemessen ist, spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats, bei einem Mietverhältnis über gewerblich genutzte unbebaute Grundstücke jedoch nur zum Ablauf eines Kalendervierteljahrs.\n(2) Bei einem Mietverhältnis über Geschäftsräume ist die ordentliche Kündigung spätestens am dritten Werktag eines Kalendervierteljahres zum Ablauf des nächsten Kalendervierteljahrs zulässig.\n(3) Bei einem Mietverhältnis über bewegliche Sachen oder digitale Produkte ist die ordentliche Kündigung zulässig,\n1. wenn die Miete nach Tagen bemessen ist, an jedem Tag zum Ablauf des folgenden Tages;\n2. wenn die Miete nach längeren Zeitabschnitten bemessen ist, spätestens am dritten Tag vor dem Tag, mit dessen Ablauf das Mietverhältnis enden soll.\nDie Vorschriften über die Beendigung von Verbraucherverträgen über digitale Produkte bleiben unberührt.\n(4) Absatz 1 Nr. 3, Absatz 2 und 3 Nr. 2 sind auch anzuwenden, wenn ein Mietverhältnis außerordentlich mit der gesetzlichen Frist gekündigt werden kann.\r\n\r\n[3] § 563 BGB – Eintrittsrecht bei Tod des Mieters (Bürgerliches Gesetzbuch)\r\n(1) Der Ehegatte oder Lebenspartner, der mit dem Mieter einen gemeinsamen Haushalt führt, tritt mit dem Tod des Mieters in das Mietverhältnis ein.\n(2) Leben in dem gemeinsamen Haushalt Kinder des Mieters, treten diese mit dem Tod des Mieters in das Mietverhältnis ein, wenn nicht der Ehegatte oder Lebenspartner eintritt. Andere Familienangehörige, die mit dem Mieter einen gemeinsamen Haushalt führen, treten mit dem Tod des Mieters in das Mietverhältnis ein, wenn nicht der Ehegatte oder der Lebenspartner eintritt. Dasselbe gilt für Personen, die mit dem Mieter einen auf Dauer angelegten gemeinsamen Haushalt führen.\n(3) Erklären eingetretene Personen im Sinne des Absatzes 1 oder 2 innerhalb eines Monats, nachdem sie vom Tod des Mieters Kenntnis erlangt haben, dem Vermieter, dass sie das Mietverhältnis nicht fortsetzen wollen, gilt der Eintritt als nicht erfolgt. Für geschäftsunfähige oder in der Geschäftsfähigkeit beschränkte Personen gilt § 210 entsprechend. Sind mehrere Personen in das Mietverhältnis eingetreten, so kann jeder die Erklärung für sich abgeben.\n(4) Der Vermieter kann das Mietverhältnis innerhalb eines Monats, nachdem er von dem endgültigen Eintritt in das Mietverhältnis Kenntnis erlangt hat, außerordentlich mit der gesetzlichen Frist kündigen, wenn in der Person des Eingetretenen ein wichtiger Grund vorliegt.\n(5) Eine abweichende Vereinbarung zum Nachteil des Mieters oder solcher Personen, die nach Absatz 1 oder 2 eintrittsberechtigt sind, ist unwirksam.\r\n\r\n[4] § 573c BGB – Fristen der ordentlichen Kündigung (Bürgerliches Gesetzbuch)\r\n(1) Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig. Die Kündigungsfrist für den Vermieter verlängert sich nach fünf und acht Jahren seit der Überlassung des Wohnraums um jeweils drei Monate.\n(2) Bei Wohnraum, der nur zum vorübergehenden Gebrauch vermietet worden ist, kann eine kürzere Kündigungsfrist vereinbart werden.\n(3) Bei Wohnraum nach § 549 Abs. 2 Nr. 2 ist die Kündigung spätestens am 15. eines Monats zum Ablauf dieses Monats zulässig.\n(4) Eine zum Nachteil des Mieters von Absatz 1 oder 3 abweichende Vereinbarung ist unwirksam.\r\n\r\n[5] § 543 BGB – Außerordentliche fristlose Kündigung aus wichtigem Grund (Bürgerliches Gesetzbuch)\r\n(1) Jede Vertragspartei kann das Mietverhältnis aus wichtigem Grund außerordentlich fristlos kündigen. Ein wichtiger Grund liegt vor, wenn dem Kündigenden unter Berücksichtigung aller Umstände des Einzelfalls, insbesondere eines Verschuldens der Vertragsparteien, und unter Abwägung der beiderseitigen Interessen die Fortsetzung des Mietverhältnisses bis zum Ablauf der Kündigungsfrist oder bis zur sonstigen Beendigung des Mietverhältnisses nicht zugemutet werden kann.\n(2) Ein wichtiger Grund liegt insbesondere vor, wenn\n1. dem Mieter der vertragsgemäße Gebrauch der Mietsache ganz oder zum Teil nicht rechtzeitig gewährt oder wieder entzogen wird,\n2. der Mieter die Rechte des Vermieters dadurch in erheblichem Maße verletzt, dass er die Mietsache durch Vernachlässigung der ihm obliegenden Sorgfalt erheblich gefährdet oder sie unbefugt einem Dritten überlässt oder\n3. der Mieter\na) für zwei aufeinander folgende Termine mit der Entrichtung der Miete oder eines nicht unerheblichen Teils der Miete in Verzug ist oder\nb) in einem Zeitraum, der sich über mehr als zwei Termine erstreckt, mit der Entrichtung der Miete in Höhe eines Betrages in Verzug ist, der die Miete für zwei Monate erreicht.\nIm Falle des Satzes 1 Nr. 3 ist die Kündigung ausgeschlossen, wenn der Vermieter vorher befriedigt wird. Sie wird unwirksam, wenn sich der Mieter von seiner Schuld durch Aufrechnung befreien konnte und unverzüglich nach der Kündigung die Aufrechnung erklärt.\n(3) Besteht der wichtige Grund in der Verletzung einer Pflicht aus dem Mietvertrag, so ist die Kündigung erst nach erfolglosem Ablauf einer zur Abhilfe bestimmten angemessenen Frist oder nach erfolgloser Abmahnung zulässig. Dies gilt nicht, wenn\n1. eine Frist oder Abmahnung offensichtlich keinen Erfolg verspricht,\n2. die sofortige Kündigung aus besonderen Gründen unter Abwägung der beiderseitigen Interessen gerechtfertigt ist oder\n3. der Mieter mit der Entrichtung der Miete im Sinne des Absatzes 2 Nr. 3 in Verzug ist.\n(4) Auf das dem Mieter nach Absatz 2 Nr. 1 zustehende Kündigungsrecht sind die §§ 536b und 536d entsprechend anzuwenden. Ist streitig, ob der Vermieter den Gebrauch der Mietsache rechtzeitig gewährt oder die Abhilfe vor Ablauf der hierzu bestimmten Frist bewirkt hat, so trifft ihn die Beweislast.\r\n\r\n[6] § 580 BGB – Außerordentliche Kündigung bei Tod des Mieters (Bürgerliches Gesetzbuch)\r\nStirbt der Mieter, so ist sowohl der Erbe als auch der Vermieter berechtigt, das Mietverhältnis innerhalb eines Monats, nachdem sie vom Tod des Mieters Kenntnis erlangt haben, außerordentlich mit der gesetzlichen Frist zu kündigen.\r\n\r\n</norms>\r\n\r\n<glossary>\r\nTranslations of German legal terms into the language of the question (website glossary, not a legal provision; do not cite it):\r\n- Kündigung → розірвання договору (повідомлення про розірвання) (у трудових відносинах з боку роботодавця — звільнення)\r\n- Kündigungsfrist → строк попередження про розірвання\r\n</glossary>\r\n\r\n<question>\r\nЯкий строк попередження має орендар при розірванні договору оренди квартири?\r\n</question>\r\n",
+    "searchQuery": "Kündigungsfrist Mietvertrag Wohnung Mieter Frist Wohnraum"
+  },
+  {
+    "id": "en-5",
+    "lang": "en",
+    "question": "What is the deadline for filing an objection against an administrative act?",
+    "expected": [
+      "vwgo/70"
+    ],
+    "expectNoBasis": false,
+    "norms": [
+      {
+        "normId": 7069,
+        "lawSlug": "vwgo",
+        "segment": "70",
+        "citation": "§ 70 VwGO",
+        "title": null,
+        "lawTitle": "Verwaltungsgerichtsordnung"
+      },
+      {
+        "normId": 7344,
+        "lawSlug": "owig",
+        "segment": "69",
+        "citation": "§ 69 OWiG",
+        "title": "Zwischenverfahren",
+        "lawTitle": "Gesetz über Ordnungswidrigkeiten"
+      },
+      {
+        "normId": 7074,
+        "lawSlug": "vwgo",
+        "segment": "75",
+        "citation": "§ 75 VwGO",
+        "title": null,
+        "lawTitle": "Verwaltungsgerichtsordnung"
+      },
+      {
+        "normId": 7342,
+        "lawSlug": "owig",
+        "segment": "67",
+        "citation": "§ 67 OWiG",
+        "title": "Form und Frist",
+        "lawTitle": "Gesetz über Ordnungswidrigkeiten"
+      },
+      {
+        "normId": 6928,
+        "lawSlug": "vwvfg",
+        "segment": "53",
+        "citation": "§ 53 VwVfG",
+        "title": "Hemmung der Verjährung durch Verwaltungsakt",
+        "lawTitle": "Verwaltungsverfahrensgesetz"
+      },
+      {
+        "normId": 4958,
+        "lawSlug": "stpo",
+        "segment": "410",
+        "citation": "§ 410 StPO",
+        "title": "Einspruch; Form und Frist des Einspruchs; Rechtskraft",
+        "lawTitle": "Strafprozeßordnung"
+      }
+    ],
+    "user": "<norms>\r\n[1] § 70 VwGO (Verwaltungsgerichtsordnung)\r\n(1) Der Widerspruch ist innerhalb eines Monats, nachdem der Verwaltungsakt dem Beschwerten bekanntgegeben worden ist, schriftlich, in elektronischer Form nach § 3a Absatz 2 des Verwaltungsverfahrensgesetzes, schriftformersetzend nach § 3a Absatz 3 des Verwaltungsverfahrensgesetzes und § 9a Absatz 5 des Onlinezugangsgesetzes oder zur Niederschrift bei der Behörde zu erheben, die den Verwaltungsakt erlassen hat. Die Frist wird auch durch Einlegung bei der Behörde, die den Widerspruchsbescheid zu erlassen hat, gewahrt.\n(2) §§ 58 und 60 Abs. 1 bis 4 gelten entsprechend.\r\n\r\n[2] § 69 OWiG – Zwischenverfahren (Gesetz über Ordnungswidrigkeiten)\r\n(1) Ist der Einspruch nicht rechtzeitig, nicht in der vorgeschriebenen Form oder sonst nicht wirksam eingelegt, so verwirft ihn die Verwaltungsbehörde als unzulässig. Gegen den Bescheid ist innerhalb von zwei Wochen nach Zustellung der Antrag auf gerichtliche Entscheidung nach § 62 zulässig.\n(2) Ist der Einspruch zulässig, so prüft die Verwaltungsbehörde, ob sie den Bußgeldbescheid aufrechterhält oder zurücknimmt. Zu diesem Zweck kann sie\n1. weitere Ermittlungen anordnen oder selbst vornehmen,\n2. von Behörden und sonstigen Stellen die Abgabe von Erklärungen über dienstliche Wahrnehmungen, Untersuchungen und Erkenntnisse (§ 77a Abs. 2) verlangen.\nDie Verwaltungsbehörde kann auch dem Betroffenen Gelegenheit geben, sich innerhalb einer zu bestimmenden Frist dazu zu äußern, ob und welche Tatsachen und Beweismittel er im weiteren Verfahren zu seiner Entlastung vorbringen will; dabei ist er darauf hinzuweisen, daß es ihm nach dem Gesetz freistehe, sich zu der Beschuldigung zu äußern oder nicht zur Sache auszusagen.\n(3) Die Verwaltungsbehörde übersendet die Akten über die Staatsanwaltschaft an das Amtsgericht, wenn sie den Bußgeldbescheid nicht zurücknimmt und nicht nach Absatz 1 Satz 1 verfährt; sie vermerkt die Gründe dafür in den Akten, soweit dies nach der Sachlage angezeigt ist. Die Entscheidung über einen Antrag auf Akteneinsicht und deren Gewährung (§ 49 Abs. 1 dieses Gesetzes, § 147 der Strafprozessordnung) erfolgen vor Übersendung der Akten.\n(4) Mit dem Eingang der Akten bei der Staatsanwaltschaft gehen die Aufgaben der Verfolgungsbehörde auf sie über. Die Staatsanwaltschaft legt die Akten dem Richter beim Amtsgericht vor, wenn sie weder das Verfahren einstellt noch weitere Ermittlungen durchführt.\n(5) Bei offensichtlich ungenügender Aufklärung des Sachverhalts kann der Richter beim Amtsgericht die Sache unter Angabe der Gründe mit Zustimmung der Staatsanwaltschaft an die Verwaltungsbehörde zurückverweisen; diese wird mit dem Eingang der Akten wieder für die Verfolgung und Ahndung zuständig. Verneint der Richter beim Amtsgericht bei erneuter Übersendung den hinreichenden Tatverdacht einer Ordnungswidrigkeit, so kann er die Sache durch Beschluß endgültig an die Verwaltungsbehörde zurückgeben. Der Beschluß ist unanfechtbar.\r\n\r\n[3] § 75 VwGO (Verwaltungsgerichtsordnung)\r\nIst über einen Widerspruch oder über einen Antrag auf Vornahme eines Verwaltungsakts ohne zureichenden Grund in angemessener Frist sachlich nicht entschieden worden, so ist die Klage abweichend von § 68 zulässig. Die Klage kann nicht vor Ablauf von drei Monaten seit der Einlegung des Widerspruchs oder seit dem Antrag auf Vornahme des Verwaltungsakts erhoben werden, außer wenn wegen besonderer Umstände des Falles eine kürzere Frist geboten ist. Liegt ein zureichender Grund dafür vor, daß über den Widerspruch noch nicht entschieden oder der beantragte Verwaltungsakt noch nicht erlassen ist, so setzt das Gericht das Verfahren bis zum Ablauf einer von ihm bestimmten Frist, die verlängert werden kann, aus. Wird dem Widerspruch innerhalb der vom Gericht gesetzten Frist stattgegeben oder der Verwaltungsakt innerhalb dieser Frist erlassen, so ist die Hauptsache für erledigt zu erklären.\r\n\r\n[4] § 67 OWiG – Form und Frist (Gesetz über Ordnungswidrigkeiten)\r\n(1) Der Betroffene kann gegen den Bußgeldbescheid innerhalb von zwei Wochen nach Zustellung schriftlich oder zur Niederschrift bei der Verwaltungsbehörde, die den Bußgeldbescheid erlassen hat, Einspruch einlegen. Die §§ 297 bis 300 und 302 der Strafprozeßordnung über Rechtsmittel gelten entsprechend.\n(2) Der Einspruch kann auf bestimmte Beschwerdepunkte beschränkt werden.\r\n\r\n[5] § 53 VwVfG – Hemmung der Verjährung durch Verwaltungsakt (Verwaltungsverfahrensgesetz)\r\n(1) Ein Verwaltungsakt, der zur Feststellung oder Durchsetzung des Anspruchs eines öffentlich-rechtlichen Rechtsträgers erlassen wird, hemmt die Verjährung dieses Anspruchs. Die Hemmung endet mit Eintritt der Unanfechtbarkeit des Verwaltungsaktes oder sechs Monate nach seiner anderweitigen Erledigung.\n(2) Ist ein Verwaltungsakt im Sinne des Absatzes 1 unanfechtbar geworden, beträgt die Verjährungsfrist 30 Jahre. Soweit der Verwaltungsakt einen Anspruch auf künftig fällig werdende regelmäßig wiederkehrende Leistungen zum Inhalt hat, bleibt es bei der für diesen Anspruch geltenden Verjährungsfrist.\r\n\r\n[6] § 410 StPO – Einspruch; Form und Frist des Einspruchs; Rechtskraft (Strafprozeßordnung)\r\n(1) Der Angeklagte kann gegen den Strafbefehl innerhalb von zwei Wochen nach Zustellung bei dem Gericht, das den Strafbefehl erlassen hat, schriftlich oder zu Protokoll der Geschäftsstelle Einspruch einlegen. Die §§ 297 bis 300 und § 302 Abs. 1 Satz 1, Abs. 2 gelten entsprechend.\n(2) Der Einspruch kann auf bestimmte Beschwerdepunkte beschränkt werden.\n(3) Soweit gegen einen Strafbefehl nicht rechtzeitig Einspruch erhoben worden ist, steht er einem rechtskräftigen Urteil gleich.\r\n\r\n</norms>\r\n\r\n<glossary>\r\nTranslations of German legal terms into the language of the question (website glossary, not a legal provision; do not cite it):\r\n- Einspruch gegen den Bußgeldbescheid → objection to the regulatory fining notice\r\n- Widerspruch → objection\r\n- Verwaltungsakt → administrative act\r\n- Bußgeldbescheid → regulatory fining notice\r\n- Ordnungswidrigkeit → regulatory offence\r\n</glossary>\r\n\r\n<question>\r\nWhat is the deadline for filing an objection against an administrative act?\r\n</question>\r\n",
+    "searchQuery": "Widerspruch Frist Verwaltungsakt Einspruchfrist Verwaltungsbescheid"
+  },
+  {
+    "id": "de-6",
+    "lang": "de",
+    "question": "Darf ich die Miete mindern, wenn die Wohnung einen Mangel hat?",
+    "expected": [
+      "bgb/536"
+    ],
+    "expectNoBasis": false,
+    "norms": [
+      {
+        "normId": 1704,
+        "lawSlug": "bgb",
+        "segment": "536",
+        "citation": "§ 536 BGB",
+        "title": "Mietminderung bei Sach- und Rechtsmängeln",
+        "lawTitle": "Bürgerliches Gesetzbuch"
+      },
+      {
+        "normId": 1705,
+        "lawSlug": "bgb",
+        "segment": "536a",
+        "citation": "§ 536a BGB",
+        "title": "Schadens- und Aufwendungsersatzanspruch des Mieters wegen eines Mangels",
+        "lawTitle": "Bürgerliches Gesetzbuch"
+      },
+      {
+        "normId": 1708,
+        "lawSlug": "bgb",
+        "segment": "536d",
+        "citation": "§ 536d BGB",
+        "title": "Vertraglicher Ausschluss von Rechten des Mieters wegen eines Mangels",
+        "lawTitle": "Bürgerliches Gesetzbuch"
+      },
+      {
+        "normId": 1707,
+        "lawSlug": "bgb",
+        "segment": "536c",
+        "citation": "§ 536c BGB",
+        "title": "Während der Mietzeit auftretende Mängel; Mängelanzeige durch den Mieter",
+        "lawTitle": "Bürgerliches Gesetzbuch"
+      },
+      {
+        "normId": 2580,
+        "lawSlug": "bgb",
+        "segment": "573b",
+        "citation": "§ 573b BGB",
+        "title": "Teilkündigung des Vermieters",
+        "lawTitle": "Bürgerliches Gesetzbuch"
+      },
+      {
+        "normId": 2549,
+        "lawSlug": "bgb",
+        "segment": "556b",
+        "citation": "§ 556b BGB",
+        "title": "Fälligkeit der Miete, Aufrechnungs- und Zurückbehaltungsrecht",
+        "lawTitle": "Bürgerliches Gesetzbuch"
+      }
+    ],
+    "user": "<norms>\r\n[1] § 536 BGB – Mietminderung bei Sach- und Rechtsmängeln (Bürgerliches Gesetzbuch)\r\n(1) Hat die Mietsache zur Zeit der Überlassung an den Mieter einen Mangel, der ihre Tauglichkeit zum vertragsgemäßen Gebrauch aufhebt, oder entsteht während der Mietzeit ein solcher Mangel, so ist der Mieter für die Zeit, in der die Tauglichkeit aufgehoben ist, von der Entrichtung der Miete befreit. Für die Zeit, während der die Tauglichkeit gemindert ist, hat er nur eine angemessen herabgesetzte Miete zu entrichten. Eine unerhebliche Minderung der Tauglichkeit bleibt außer Betracht.\n(1a) Für die Dauer von drei Monaten bleibt eine Minderung der Tauglichkeit außer Betracht, soweit diese auf Grund einer Maßnahme eintritt, die einer energetischen Modernisierung nach § 555b Nummer 1 dient.\n(2) Absatz 1 Satz 1 und 2 gilt auch, wenn eine zugesicherte Eigenschaft fehlt oder später wegfällt.\n(3) Wird dem Mieter der vertragsgemäße Gebrauch der Mietsache durch das Recht eines Dritten ganz oder zum Teil entzogen, so gelten die Absätze 1 und 2 entsprechend.\n(4) Bei einem Mietverhältnis über Wohnraum ist eine zum Nachteil des Mieters abweichende Vereinbarung unwirksam.\r\n\r\n[2] § 536a BGB – Schadens- und Aufwendungsersatzanspruch des Mieters wegen eines Mangels (Bürgerliches Gesetzbuch)\r\n(1) Ist ein Mangel im Sinne des § 536 bei Vertragsschluss vorhanden oder entsteht ein solcher Mangel später wegen eines Umstands, den der Vermieter zu vertreten hat, oder kommt der Vermieter mit der Beseitigung eines Mangels in Verzug, so kann der Mieter unbeschadet der Rechte aus § 536 Schadensersatz verlangen.\n(2) Der Mieter kann den Mangel selbst beseitigen und Ersatz der erforderlichen Aufwendungen verlangen, wenn\n1. der Vermieter mit der Beseitigung des Mangels in Verzug ist oder\n2. die umgehende Beseitigung des Mangels zur Erhaltung oder Wiederherstellung des Bestands der Mietsache notwendig ist.\r\n\r\n[3] § 536d BGB – Vertraglicher Ausschluss von Rechten des Mieters wegen eines Mangels (Bürgerliches Gesetzbuch)\r\nAuf eine Vereinbarung, durch die die Rechte des Mieters wegen eines Mangels der Mietsache ausgeschlossen oder beschränkt werden, kann sich der Vermieter nicht berufen, wenn er den Mangel arglistig verschwiegen hat.\r\n\r\n[4] § 536c BGB – Während der Mietzeit auftretende Mängel; Mängelanzeige durch den Mieter (Bürgerliches Gesetzbuch)\r\n(1) Zeigt sich im Laufe der Mietzeit ein Mangel der Mietsache oder wird eine Maßnahme zum Schutz der Mietsache gegen eine nicht vorhergesehene Gefahr erforderlich, so hat der Mieter dies dem Vermieter unverzüglich anzuzeigen. Das Gleiche gilt, wenn ein Dritter sich ein Recht an der Sache anmaßt.\n(2) Unterlässt der Mieter die Anzeige, so ist er dem Vermieter zum Ersatz des daraus entstehenden Schadens verpflichtet. Soweit der Vermieter infolge der Unterlassung der Anzeige nicht Abhilfe schaffen konnte, ist der Mieter nicht berechtigt,\n1. die in § 536 bestimmten Rechte geltend zu machen,\n2. nach § 536a Abs. 1 Schadensersatz zu verlangen oder\n3. ohne Bestimmung einer angemessenen Frist zur Abhilfe nach § 543 Abs. 3 Satz 1 zu kündigen.\r\n\r\n[5] § 573b BGB – Teilkündigung des Vermieters (Bürgerliches Gesetzbuch)\r\n(1) Der Vermieter kann nicht zum Wohnen bestimmte Nebenräume oder Teile eines Grundstücks ohne ein berechtigtes Interesse im Sinne des § 573 kündigen, wenn er die Kündigung auf diese Räume oder Grundstücksteile beschränkt und sie dazu verwenden will,\n1. Wohnraum zum Zwecke der Vermietung zu schaffen oder\n2. den neu zu schaffenden und den vorhandenen Wohnraum mit Nebenräumen oder Grundstücksteilen auszustatten.\n(2) Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig.\n(3) Verzögert sich der Beginn der Bauarbeiten, so kann der Mieter eine Verlängerung des Mietverhältnisses um einen entsprechenden Zeitraum verlangen.\n(4) Der Mieter kann eine angemessene Senkung der Miete verlangen.\n(5) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.\r\n\r\n[6] § 556b BGB – Fälligkeit der Miete, Aufrechnungs- und Zurückbehaltungsrecht (Bürgerliches Gesetzbuch)\r\n(1) Die Miete ist zu Beginn, spätestens bis zum dritten Werktag der einzelnen Zeitabschnitte zu entrichten, nach denen sie bemessen ist.\n(2) Der Mieter kann entgegen einer vertraglichen Bestimmung gegen eine Mietforderung mit einer Forderung auf Grund der §§ 536a, 539 oder aus ungerechtfertigter Bereicherung wegen zu viel gezahlter Miete aufrechnen oder wegen einer solchen Forderung ein Zurückbehaltungsrecht ausüben, wenn er seine Absicht dem Vermieter mindestens einen Monat vor der Fälligkeit der Miete in Textform angezeigt hat. Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.\r\n\r\n</norms>\r\n\r\n<terms>\r\nWords in the question that the law names differently (website glossary, not a legal provision; do not cite it):\r\n- \"Miete mindern\" → Mietminderung\r\n</terms>\r\n\r\n<question>\r\nDarf ich die Miete mindern, wenn die Wohnung einen Mangel hat?\r\n</question>\r\n",
+    "searchQuery": "Mietminderung Mangel Wohnung Rechtsprechung Vermieterung Mieteinheit"
+  },
+  {
+    "id": "ru-6",
+    "lang": "ru",
+    "question": "Какой срок подачи апелляционной жалобы на решение суда по гражданскому делу?",
+    "expected": [
+      "zpo/517"
+    ],
+    "expectNoBasis": false,
+    "norms": [
+      {
+        "normId": 3389,
+        "lawSlug": "zpo",
+        "segment": "517",
+        "citation": "§ 517 ZPO",
+        "title": "Berufungsfrist",
+        "lawTitle": "Zivilprozessordnung"
+      },
+      {
+        "normId": 3391,
+        "lawSlug": "zpo",
+        "segment": "519",
+        "citation": "§ 519 ZPO",
+        "title": "Berufungsschrift",
+        "lawTitle": "Zivilprozessordnung"
+      },
+      {
+        "normId": 3392,
+        "lawSlug": "zpo",
+        "segment": "520",
+        "citation": "§ 520 ZPO",
+        "title": "Berufungsbegründung",
+        "lawTitle": "Zivilprozessordnung"
+      },
+      {
+        "normId": 3420,
+        "lawSlug": "zpo",
+        "segment": "548",
+        "citation": "§ 548 ZPO",
+        "title": "Revisionsfrist",
+        "lawTitle": "Zivilprozessordnung"
+      },
+      {
+        "normId": 4171,
+        "lawSlug": "zpo",
+        "segment": "569",
+        "citation": "§ 569 ZPO",
+        "title": "Frist und Form",
+        "lawTitle": "Zivilprozessordnung"
+      },
+      {
+        "normId": 4856,
+        "lawSlug": "stpo",
+        "segment": "314",
+        "citation": "§ 314 StPO",
+        "title": "Form und Frist",
+        "lawTitle": "Strafprozeßordnung"
+      }
+    ],
+    "user": "<norms>\r\n[1] § 517 ZPO – Berufungsfrist (Zivilprozessordnung)\r\nDie Berufungsfrist beträgt einen Monat; sie ist eine Notfrist und beginnt mit der Zustellung des in vollständiger Form abgefassten Urteils, spätestens aber mit dem Ablauf von fünf Monaten nach der Verkündung.\r\n\r\n[2] § 519 ZPO – Berufungsschrift (Zivilprozessordnung)\r\n(1) Die Berufung wird durch Einreichung der Berufungsschrift bei dem Berufungsgericht eingelegt.\n(2) Die Berufungsschrift muss enthalten:\n1. die Bezeichnung des Urteils, gegen das die Berufung gerichtet wird;\n2. die Erklärung, dass gegen dieses Urteil Berufung eingelegt werde.\n(3) Mit der Berufungsschrift soll eine Ausfertigung oder beglaubigte Abschrift des angefochtenen Urteils vorgelegt werden.\n(4) Die allgemeinen Vorschriften über die vorbereitenden Schriftsätze sind auch auf die Berufungsschrift anzuwenden.\r\n\r\n[3] § 520 ZPO – Berufungsbegründung (Zivilprozessordnung)\r\n(1) Der Berufungskläger muss die Berufung begründen.\n(2) Die Frist für die Berufungsbegründung beträgt zwei Monate und beginnt mit der Zustellung des in vollständiger Form abgefassten Urteils, spätestens aber mit Ablauf von fünf Monaten nach der Verkündung. Die Frist kann auf Antrag von dem Vorsitzenden verlängert werden, wenn der Gegner einwilligt. Ohne Einwilligung kann die Frist um bis zu einem Monat verlängert werden, wenn nach freier Überzeugung des Vorsitzenden der Rechtsstreit durch die Verlängerung nicht verzögert wird oder wenn der Berufungskläger erhebliche Gründe darlegt.\n(3) Die Berufungsbegründung ist, sofern sie nicht bereits in der Berufungsschrift enthalten ist, in einem Schriftsatz bei dem Berufungsgericht einzureichen. Die Berufungsbegründung muss enthalten:\n1. die Erklärung, inwieweit das Urteil angefochten wird und welche Abänderungen des Urteils beantragt werden (Berufungsanträge);\n2. die Bezeichnung der Umstände, aus denen sich die Rechtsverletzung und deren Erheblichkeit für die angefochtene Entscheidung ergibt;\n3. die Bezeichnung konkreter Anhaltspunkte, die Zweifel an der Richtigkeit oder Vollständigkeit der Tatsachenfeststellungen im angefochtenen Urteil begründen und deshalb eine erneute Feststellung gebieten;\n4. die Bezeichnung der neuen Angriffs- und Verteidigungsmittel sowie der Tatsachen, auf Grund derer die neuen Angriffs- und Verteidigungsmittel nach § 531 Abs. 2 zuzulassen sind.\n(4) Die Berufungsbegründung soll ferner enthalten:\n1. die Angabe des Wertes des nicht in einer bestimmten Geldsumme bestehenden Beschwerdegegenstandes, wenn von ihm die Zulässigkeit der Berufung abhängt;\n2. eine Äußerung dazu, ob einer Entscheidung der Sache durch den Einzelrichter Gründe entgegenstehen.\n(5) Die allgemeinen Vorschriften über die vorbereitenden Schriftsätze sind auch auf die Berufungsbegründung anzuwenden.\r\n\r\n[4] § 548 ZPO – Revisionsfrist (Zivilprozessordnung)\r\nDie Frist für die Einlegung der Revision (Revisionsfrist) beträgt einen Monat; sie ist eine Notfrist und beginnt mit der Zustellung des in vollständiger Form abgefassten Berufungsurteils, spätestens aber mit dem Ablauf von fünf Monaten nach der Verkündung.\r\n\r\n[5] § 569 ZPO – Frist und Form (Zivilprozessordnung)\r\n(1) Die sofortige Beschwerde ist, soweit keine andere Frist bestimmt ist, binnen einer Notfrist von zwei Wochen bei dem Gericht, dessen Entscheidung angefochten wird, oder bei dem Beschwerdegericht einzulegen. Die Notfrist beginnt, soweit nichts anderes bestimmt ist, mit der Zustellung der Entscheidung, spätestens mit dem Ablauf von fünf Monaten nach der Verkündung des Beschlusses. Liegen die Erfordernisse der Nichtigkeits- oder der Restitutionsklage vor, so kann die Beschwerde auch nach Ablauf der Notfrist innerhalb der für diese Klagen geltenden Notfristen erhoben werden.\n(2) Die Beschwerde wird durch Einreichung einer Beschwerdeschrift eingelegt. Die Beschwerdeschrift muss die Bezeichnung der angefochtenen Entscheidung sowie die Erklärung enthalten, dass Beschwerde gegen diese Entscheidung eingelegt werde.\n(3) Die Beschwerde kann auch durch Erklärung zu Protokoll der Geschäftsstelle eingelegt werden, wenn\n1. der Rechtsstreit im ersten Rechtszug nicht als Anwaltsprozess zu führen ist oder war,\n2. die Beschwerde die Prozesskostenhilfe betrifft oder\n3. sie von einem Zeugen, Sachverständigen oder Dritten im Sinne der §§ 142, 144 erhoben wird.\r\n\r\n[6] § 314 StPO – Form und Frist (Strafprozeßordnung)\r\n(1) Die Berufung muß bei dem Gericht des ersten Rechtszuges binnen einer Woche nach Verkündung des Urteils zu Protokoll der Geschäftsstelle oder schriftlich eingelegt werden.\n(2) Hat die Verkündung des Urteils nicht in Anwesenheit des Angeklagten stattgefunden, so beginnt für diesen die Frist mit der Zustellung, sofern nicht in den Fällen der §§ 234, 387 Abs. 1, § 411 Abs. 2 und § 428 Absatz 1 Satz 1 die Verkündung in Anwesenheit des Verteidigers mit nachgewiesener Vertretungsvollmacht stattgefunden hat.\r\n\r\n</norms>\r\n\r\n<glossary>\r\nTranslations of German legal terms into the language of the question (website glossary, not a legal provision; do not cite it):\r\n- Berufung → апелляция (срок — один месяц)\r\n- Zustellung → официальное вручение\r\n- Frist → срок\r\n- Antrag → заявление (ходатайство)\r\n- Klage → иск\r\n- Prozesskostenhilfe → помощь в оплате судебных расходов\r\n- Zeuge → свидетель\r\n</glossary>\r\n\r\n<question>\r\nКакой срок подачи апелляционной жалобы на решение суда по гражданскому делу?\r\n</question>\r\n",
+    "searchQuery": "Berufungsfrist Zivilprozessordnung Frist Einlegung Berufung"
+  }
+]

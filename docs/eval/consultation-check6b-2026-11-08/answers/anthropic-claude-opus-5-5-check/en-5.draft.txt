@@ -1,0 +1,22 @@
+STATUS: ANSWER
+An objection (Widerspruch) against an administrative act (Verwaltungsakt) must be filed within one month after the administrative act has been notified to the person affected (§ 70 Abs. 1 VwGO).
+
+FRIST: Objection (Widerspruch): within one month after notification of the administrative act (§ 70 Abs. 1 VwGO).
+
+**Reasoning**
+
+- **Deadline:** The law says: „Der Widerspruch ist innerhalb eines Monats, nachdem der Verwaltungsakt dem Beschwerten bekanntgegeben worden ist, … zu erheben" (§ 70 Abs. 1 Satz 1 VwGO). The period starts with notification (Bekanntgabe) to the burdened person (Beschwerter).
+- **Form:** The objection may be filed:
+  - in writing,
+  - in electronic form under § 3a Abs. 2 VwVfG,
+  - in a form replacing the written form under § 3a Abs. 3 VwVfG and § 9a Abs. 5 OZG, or
+  - by having it recorded (zur Niederschrift) at the authority (§ 70 Abs. 1 Satz 1 VwGO).
+- **Where to file:** The objection goes to the authority that issued the administrative act (§ 70 Abs. 1 Satz 1 VwGO). The deadline is also met if the objection is filed with the authority that has to issue the objection decision (Widerspruchsbescheid) (§ 70 Abs. 1 Satz 2 VwGO).
+- **Exceptions:** §§ 58 and 60 Abs. 1 to 4 VwGO apply accordingly (§ 70 Abs. 2 VwGO). The provisions available here do not show what those sections say. They may change the deadline in certain cases.
+- **If no decision is made:** If the authority does not decide on the objection within a reasonable time without sufficient reason, a court action may be brought. As a rule, this is possible only after three months from filing the objection (§ 75 Satz 1 und 2 VwGO).
+
+Note: An objection (Einspruch) against a regulatory fining notice (Bußgeldbescheid) follows different rules. There the deadline is two weeks after service (§ 67 Abs. 1 OWiG). If you meant that case, please clarify.
+
+Normen: § 70 Abs. 1, Abs. 2 VwGO; § 75 VwGO; § 67 Abs. 1 OWiG
+
+CHECK: § 58 VwGO; § 60 VwGO

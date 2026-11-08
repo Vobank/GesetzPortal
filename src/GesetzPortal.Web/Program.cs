@@ -33,8 +33,14 @@ builder.Services.AddQueryRewrite(builder.Configuration.GetSection(QueryRewriteOp
 
 // Консультация «Frage zum Bundesrecht» (C11): модель — секция "Consultation" (для разработки — gemma локально),
 // страница и ограничение числа вопросов — секция "QuestionPage"
-builder.Services.AddConsultation(builder.Configuration.GetSection(ConsultationOptions.Section).Get<ConsultationOptions>(),
-    ServiceLifetime.Transient);
+var consultationOptions = builder.Configuration.GetSection(ConsultationOptions.Section).Get<ConsultationOptions>() ?? new ConsultationOptions();
+// У себя (Development) — бесплатная gemma; платная модель — только явным флагом и с дневным пределом (владелец 08.11.2026)
+if (builder.Environment.IsDevelopment() && consultationOptions.Provider.Equals("Anthropic", StringComparison.OrdinalIgnoreCase)
+    && (!consultationOptions.PaidModelConfirmed || consultationOptions.DailyBudgetUsd <= 0))
+    throw new InvalidOperationException(
+        "Консультация у себя — платная модель Anthropic без явного включения. Это платно: запустите с " +
+        "--Consultation:PaidModelConfirmed=true и --Consultation:DailyBudgetUsd=<предел в $> или уберите Consultation:Provider=Anthropic (по умолчанию — бесплатная gemma).");
+builder.Services.AddConsultation(consultationOptions, ServiceLifetime.Transient);
 var questionPage = builder.Configuration.GetSection(QuestionPageOptions.Section).Get<QuestionPageOptions>() ?? new QuestionPageOptions();
 builder.Services.AddSingleton(questionPage);
 builder.Services.AddSingleton(builder.Configuration.GetSection(TopicPageOptions.Section).Get<TopicPageOptions>() ?? new TopicPageOptions());
@@ -102,6 +108,10 @@ builder.Services.AddWebEncoders(options => options.TextEncoderSettings = new Tex
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
 var app = builder.Build();
+// Какая модель отвечает на вопросы — видно в окне сайта при запуске (бесплатно или платно)
+app.Logger.LogInformation("Консультация отвечает: {Provider} {Model} — {Cost}", consultationOptions.Provider, consultationOptions.Model,
+    consultationOptions.Provider.Equals("Anthropic", StringComparison.OrdinalIgnoreCase)
+        ? $"ПЛАТНО, предел ${consultationOptions.DailyBudgetUsd} в день" : "бесплатно (локально)");
 
 // За прокси-сервером (Caddy на том же сервере) — настоящий адрес посетителя и https
 SecurityHeaders.UseForwardedHeaders(app);

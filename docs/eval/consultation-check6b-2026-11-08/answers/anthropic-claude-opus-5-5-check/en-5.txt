@@ -1,0 +1,30 @@
+STATUS: ANSWER
+
+An objection (Widerspruch) against an administrative act (Verwaltungsakt) must be filed within one month after the administrative act was notified to the affected person (§ 70 Abs. 1 VwGO). This period starts only if the person received correct instructions on legal remedies. Otherwise a one-year period applies (§ 70 Abs. 2 VwGO in conjunction with § 58 VwGO).
+
+FRIST: Objection (Widerspruch): within one month after notification of the administrative act (§ 70 Abs. 1 VwGO); one year if the instructions on legal remedies were missing or incorrect (§ 58 Abs. 2 VwGO in conjunction with § 70 Abs. 2 VwGO).
+
+**Reasoning**
+
+1. **Basic deadline and form:** Under § 70 Abs. 1 Satz 1 VwGO, the objection must be filed "innerhalb eines Monats, nachdem der Verwaltungsakt dem Beschwerten bekanntgegeben worden ist". It must be filed with the authority that issued the administrative act. Accepted forms are:
+   - in writing,
+   - in certain electronic forms,
+   - on record at that authority (zur Niederschrift).
+   
+   Filing with the authority that is to issue the decision on the objection (Widerspruchsbescheid) also meets the deadline (§ 70 Abs. 1 Satz 2 VwGO).
+
+2. **Instructions on legal remedies (Rechtsbehelfsbelehrung):** § 70 Abs. 2 VwGO declares § 58 VwGO applicable accordingly. The deadline begins to run only if the person was informed in writing or electronically about the following (§ 58 Abs. 1 VwGO):
+   - the legal remedy,
+   - the authority where it must be filed and its seat,
+   - the deadline.
+   
+   If these instructions were not given or were incorrect, the objection can be filed within one year of service, notification or announcement (§ 58 Abs. 2 VwGO). There are exceptions, for example force majeure (höhere Gewalt).
+
+3. **Missed deadline: reinstatement (Wiedereinsetzung in den vorigen Stand):** § 70 Abs. 2 VwGO also refers to § 60 Abs. 1 bis 4 VwGO. If someone was prevented from meeting the deadline through no fault of their own, reinstatement is granted on application (§ 60 Abs. 1 VwGO). The rules are:
+   - The application must be filed within two weeks after the obstacle ceases to exist.
+   - The missed objection must be filed within that same period (§ 60 Abs. 2 VwGO).
+   - After one year from the end of the missed deadline, the application is generally inadmissible (§ 60 Abs. 3 VwGO).
+
+4. **No decision on the objection:** If the authority does not decide on the objection within a reasonable time without sufficient reason, an action (Klage) can be brought. As a rule, this is possible only after three months from filing the objection (§ 75 VwGO).
+
+Normen: § 70 Abs. 1, Abs. 2 VwGO; § 58 Abs. 1, Abs. 2 VwGO; § 60 Abs. 1, Abs. 2, Abs. 3 VwGO; § 75 VwGO
