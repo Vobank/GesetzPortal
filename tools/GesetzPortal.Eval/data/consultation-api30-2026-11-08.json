@@ -229,8 +229,11 @@
     "id": "nb-4",
     "lang": "tr",
     "question": "Almanya'da otoyolda hız sınırı var mı?",
-    "expected": [],
-    "expectNoBasis": true
+    "expected": [
+      "stvo/18",
+      "babrigeschwv-1978/1"
+    ],
+    "note": "Решение владельца 08.11.2026: вопрос с ответом (федеральное право): § 18 Abs. 5 StVO и Richtgeschwindigkeit 130 km/h (§ 1 BABRiGeschwV 1978)"
   },
   {
     "id": "nb-5",
