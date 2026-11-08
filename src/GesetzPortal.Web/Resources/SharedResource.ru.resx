@@ -38,7 +38,6 @@
   <data name="Subsection" xml:space="preserve"><value>абз.</value></data>
   <data name="GermanTextNote" xml:space="preserve"><value>Текст закона приведён на языке оригинала — немецком.</value></data>
   <data name="Language" xml:space="preserve"><value>Язык</value></data>
-  <data name="SuggestLanguage" xml:space="preserve"><value>Эта страница есть и на русском</value></data>
   <data name="Disclaimer" xml:space="preserve"><value>Правовая информация, а не юридическая консультация. Юридическую силу имеет только официальный немецкий текст.</value></data>
   <data name="SourceNote" xml:space="preserve"><value>Источник текстов законов: gesetze-im-internet.de</value></data>
   <data name="NotFoundTitle" xml:space="preserve"><value>Страница не найдена</value></data>
@@ -57,7 +56,6 @@
   <data name="NormStatus" xml:space="preserve"><value>Редакция закона</value></data>
   <data name="LastChecked" xml:space="preserve"><value>Последняя сверка с gesetze-im-internet.de</value></data>
   <data name="StatusNote" xml:space="preserve"><value>Дата показывает, когда мы последний раз сверяли текст с официальным источником, — а не с какого момента действует норма.</value></data>
-  <data name="CloseHint" xml:space="preserve"><value>Закрыть</value></data>
   <data name="SearchSynonym" xml:space="preserve"><value>«{0}» в законе называется: {1}.</value></data>
   <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Подсказка из словаря сайта, ещё не проверена юристом.</value></data>
   <data name="SearchFromDictionary" xml:space="preserve"><value>из словаря</value></data>
@@ -178,8 +176,8 @@
   <data name="Topic_Tax_Q3" xml:space="preserve"><value>Обязан ли я подавать налоговую декларацию?</value></data>
   <data name="LawName_bgb" xml:space="preserve"><value>Гражданский кодекс</value></data>
   <data name="LawName_stgb" xml:space="preserve"><value>Уголовный кодекс</value></data>
-  <data name="LawName_gg" xml:space="preserve"><value>Основной закон (конституция)</value></data>
-  <data name="LawName_sgb_ii" xml:space="preserve"><value>Социальный кодекс, книга II — Grundsicherungsgeld</value></data>
+  <data name="LawName_gg" xml:space="preserve"><value>Основной закон</value></data>
+  <data name="LawName_sgb_ii" xml:space="preserve"><value>Базовое обеспечение для ищущих работу</value></data>
   <data name="LawName_aufenthg" xml:space="preserve"><value>Закон о пребывании иностранцев</value></data>
   <data name="LawName_kschg" xml:space="preserve"><value>Закон о защите от увольнения</value></data>
   <data name="LawName_zpo" xml:space="preserve"><value>Гражданский процессуальный кодекс</value></data>
@@ -387,4 +385,26 @@
   <data name="MissedErrorConsent" xml:space="preserve"><value>Без вашего согласия сохранить вопрос нельзя.</value></data>
   <data name="MissedErrorTooMany" xml:space="preserve"><value>Сейчас приходит очень много вопросов. Попробуйте позже.</value></data>
   <data name="MissedBack" xml:space="preserve"><value>Назад к поиску</value></data>
+  <data name="HomeSubtitle" xml:space="preserve"><value>Опишите ситуацию своими словами — покажем нормы, которые к ней относятся.</value></data>
+  <data name="HomeSubtitleMore" xml:space="preserve"><value>Тексты законов официальные, со ссылкой на первоисточник.</value></data>
+  <data name="HomeFree" xml:space="preserve"><value>Бесплатно и без регистрации.</value></data>
+  <data name="TrustStripLabel" xml:space="preserve"><value>Источник и обновление</value></data>
+  <data name="TrustStripSource" xml:space="preserve"><value>Официальные тексты: gesetze-im-internet.de</value></data>
+  <data name="LawsAndRegulationsCount" xml:space="preserve"><value>{0} закон и постановление|{0} закона и постановления|{0} законов и постановлений</value></data>
+  <data name="TopicsHeading" xml:space="preserve"><value>С чем вы пришли?</value></data>
+  <data name="TopicsLede" xml:space="preserve"><value>Выберите тему — или просто опишите ситуацию в поле выше.</value></data>
+  <data name="HomeAllLawsLink" xml:space="preserve"><value>Все законы и постановления ({0})</value></data>
+  <data name="HomeTrust1" xml:space="preserve"><value>Тексты законов — с официального сайта gesetze-im-internet.de, регулярно обновляются.</value></data>
+  <data name="HomeTrust2" xml:space="preserve"><value>Каждая ссылка на норму проверяется программой — выдуманных параграфов не бывает.</value></data>
+  <data name="HomeTrust3" xml:space="preserve"><value>Это правовая информация, а не консультация адвоката. Юридическую силу имеет немецкий текст.</value></data>
+  <data name="HomeHelpHeading" xml:space="preserve"><value>Нужна помощь по вашему делу?</value></data>
+  <data name="HomeHelpIntro" xml:space="preserve"><value>Если дело срочное или речь идёт о суде, лучше обратиться к людям. Бесплатно или недорого помогают:</value></data>
+  <data name="HomeHelp1" xml:space="preserve"><value>Mieterverein — по аренде;</value></data>
+  <data name="HomeHelp2" xml:space="preserve"><value>Caritas, Diakonie и миграционные службы — по пособиям и пребыванию;</value></data>
+  <data name="HomeHelp3" xml:space="preserve"><value>адвокат — консультацию при небольшом доходе оплачивает Beratungshilfe, суд — Prozesskostenhilfe.</value></data>
+  <data name="HomeHelpLink" xml:space="preserve"><value>Где получить помощь</value></data>
+  <data name="HomeBlocksDraft" xml:space="preserve"><value>Черновик: тексты этих двух блоков ещё не проверены.</value></data>
+  <data name="LawName_stag" xml:space="preserve"><value>Закон о гражданстве</value></data>
+  <data name="FooterSource" xml:space="preserve"><value>Источник: gesetze-im-internet.de · состояние {0}</value></data>
+  <data name="HelpPageTitle" xml:space="preserve"><value>Где получить помощь</value></data>
 </root>

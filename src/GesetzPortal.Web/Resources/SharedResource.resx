@@ -38,7 +38,6 @@
   <data name="Subsection" xml:space="preserve"><value>Abs.</value></data>
   <data name="GermanTextNote" xml:space="preserve"><value></value></data>
   <data name="Language" xml:space="preserve"><value>Sprache</value></data>
-  <data name="SuggestLanguage" xml:space="preserve"><value>Diese Seite gibt es auch auf Deutsch</value></data>
   <data name="Disclaimer" xml:space="preserve"><value>Rechtsinformation, keine Rechtsberatung. Verbindlich ist allein der amtliche Wortlaut.</value></data>
   <data name="SourceNote" xml:space="preserve"><value>Quelle der Gesetzestexte: gesetze-im-internet.de</value></data>
   <data name="NotFoundTitle" xml:space="preserve"><value>Seite nicht gefunden</value></data>
@@ -57,7 +56,6 @@
   <data name="NormStatus" xml:space="preserve"><value>Stand des Gesetzes</value></data>
   <data name="LastChecked" xml:space="preserve"><value>Zuletzt mit gesetze-im-internet.de abgeglichen</value></data>
   <data name="StatusNote" xml:space="preserve"><value>Das Datum gibt an, wann wir den Text zuletzt mit der amtlichen Quelle verglichen haben – nicht, seit wann eine Vorschrift gilt.</value></data>
-  <data name="CloseHint" xml:space="preserve"><value>Hinweis schließen</value></data>
   <data name="SearchSynonym" xml:space="preserve"><value>„{0}“ heißt im Gesetz: {1}.</value></data>
   <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Hinweis aus dem Wörterbuch des Portals, noch nicht juristisch geprüft.</value></data>
   <data name="SearchFromDictionary" xml:space="preserve"><value>aus dem Wörterbuch</value></data>
@@ -387,4 +385,26 @@
   <data name="MissedErrorConsent" xml:space="preserve"><value>Ohne Ihr Einverständnis können wir die Frage nicht speichern.</value></data>
   <data name="MissedErrorTooMany" xml:space="preserve"><value>Gerade gehen sehr viele Fragen ein. Bitte versuchen Sie es später noch einmal.</value></data>
   <data name="MissedBack" xml:space="preserve"><value>Zurück zur Suche</value></data>
+  <data name="HomeSubtitle" xml:space="preserve"><value>Beschreiben Sie Ihre Situation in eigenen Worten – wir zeigen die Vorschriften, die dazu gehören.</value></data>
+  <data name="HomeSubtitleMore" xml:space="preserve"><value>Die Gesetzestexte sind amtlich, mit Verweis auf die Quelle.</value></data>
+  <data name="HomeFree" xml:space="preserve"><value>Kostenlos und ohne Anmeldung.</value></data>
+  <data name="TrustStripLabel" xml:space="preserve"><value>Quelle und Aktualisierung</value></data>
+  <data name="TrustStripSource" xml:space="preserve"><value>Amtliche Texte: gesetze-im-internet.de</value></data>
+  <data name="LawsAndRegulationsCount" xml:space="preserve"><value>{0} Gesetz oder Verordnung|{0} Gesetze und Verordnungen</value></data>
+  <data name="TopicsHeading" xml:space="preserve"><value>Worum geht es bei Ihnen?</value></data>
+  <data name="TopicsLede" xml:space="preserve"><value>Wählen Sie ein Thema – oder beschreiben Sie Ihre Situation oben im Feld.</value></data>
+  <data name="HomeAllLawsLink" xml:space="preserve"><value>Alle Gesetze und Verordnungen ({0})</value></data>
+  <data name="HomeTrust1" xml:space="preserve"><value>Die Gesetzestexte stammen von der amtlichen Seite gesetze-im-internet.de und werden regelmäßig aktualisiert.</value></data>
+  <data name="HomeTrust2" xml:space="preserve"><value>Jeder Verweis auf eine Vorschrift wird von einem Programm geprüft – erfundene Paragrafen gibt es nicht.</value></data>
+  <data name="HomeTrust3" xml:space="preserve"><value>Das ist eine rechtliche Information, keine anwaltliche Beratung. Rechtsverbindlich ist der deutsche Text.</value></data>
+  <data name="HomeHelpHeading" xml:space="preserve"><value>Brauchen Sie Hilfe in Ihrer Sache?</value></data>
+  <data name="HomeHelpIntro" xml:space="preserve"><value>Ist die Sache eilig oder geht es um ein Gericht, wenden Sie sich besser an Menschen. Kostenlos oder günstig helfen:</value></data>
+  <data name="HomeHelp1" xml:space="preserve"><value>Mietervereine – bei Miete;</value></data>
+  <data name="HomeHelp2" xml:space="preserve"><value>Caritas, Diakonie und Migrationsberatungen – bei Sozialleistungen und Aufenthalt;</value></data>
+  <data name="HomeHelp3" xml:space="preserve"><value>Rechtsanwältinnen und Rechtsanwälte – die Beratung bezahlt bei geringem Einkommen die Beratungshilfe, ein Gerichtsverfahren die Prozesskostenhilfe.</value></data>
+  <data name="HomeHelpLink" xml:space="preserve"><value>Wo Sie Hilfe bekommen</value></data>
+  <data name="HomeBlocksDraft" xml:space="preserve"><value>Entwurf: Die Texte dieser beiden Abschnitte sind noch nicht geprüft.</value></data>
+  <data name="LawName_stag" xml:space="preserve"><value></value></data>
+  <data name="FooterSource" xml:space="preserve"><value>Quelle: gesetze-im-internet.de · Stand {0}</value></data>
+  <data name="HelpPageTitle" xml:space="preserve"><value>Wo Sie Hilfe bekommen</value></data>
 </root>

@@ -12,24 +12,30 @@
 @font-face { font-family: "GP Serif"; src: url("fonts/GPSerif4-Semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "GP Serif"; src: url("fonts/GPSerif4-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 
-/* Палитра (контраст проверен, WCAG AA): бумага, чернила с лёгкой синевой, приглушённые линии.
-   Акцент — петроль (по умолчанию) или тёмный бордо: временная настройка Design:Accent до выбора владельца (D12). */
+/* Палитра — дизайн A «Справочник» (задание 09.11.2026, docs/design/2026-11-09-A/). Контраст проверен программой
+   (WCAG AA, отчёт docs/reports/design-A-2026-11-09.md): все пары текста ≥ 4,5:1. Рамка поля ввода — темнее, чем в
+   задании (#CFC8BA → #958E80, #3A4958 → #5B6A79): иначе 1,5–2:1 при норме 3:1 для элементов (WCAG 1.4.11).
+   --paper — фон страницы; --surface — шапка, карточки, подвал; --rule — тонкие линии; --rule-strong — рамка «таблеток». */
 :root {
-    --paper: #faf8f4;
-    --surface: #f3efe7;
-    --ink: #17202b;
-    --ink-soft: #4a5361;
-    --ink-faint: #646b77;
-    --rule: #e2ddd2;
-    --rule-strong: #c9c2b4;
+    --paper: #F8F6F1;
+    --surface: #FFFFFF;
+    --ink: #17212B;
+    --ink-soft: #3C4755;
+    --ink-faint: #586474;
+    --rule: #E4DFD4;
+    --rule-strong: #D9D3C6;
+    --underline: #CFC8BA;
 
-    --accent: #0b5a63;
-    --accent-hover: #08454c;
-    --accent-soft: #e3eeef;
-    --on-accent: #ffffff;
+    --accent: #0E5A5F;
+    --accent-hover: #0A4549;
+    --accent-soft: #E4EFEE;
+    --button: #0E5A5F;
+    --button-hover: #0A4549;
+    --on-accent: #FFFFFF;
+    --help-bg: #EEF4F3;
 
-    --field-bg: #ffffff;
-    --field-border: #7d838e;
+    --field-bg: #FFFFFF;
+    --field-border: #958E80;
 
     --danger: #a1342a;
     --deadline: #8a5600;
@@ -39,7 +45,11 @@
     --font-text: "GP Serif", "Noto Serif", Georgia, serif;
     --font-ui: "GP Sans", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
 
-    --radius: 6px;
+    /* Скругления: элементы — 10 px, плитки — 12 px, большие блоки — 16 px */
+    --radius: 10px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    /* Одна шкала отступов на всём сайте */
     --space-1: 0.25rem;
     --space-2: 0.5rem;
     --space-3: 0.75rem;
@@ -52,7 +62,7 @@
 
     --measure: 42rem;
     --wide: 60rem;
-    --frame: 72rem;
+    --frame: 70rem;
     --gutter: 1rem;
     --header-height: 3.5rem;
 
@@ -61,21 +71,25 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --paper: #16191e;
-        --surface: #1d2128;
-        --ink: #e7e4dd;
-        --ink-soft: #b9bcc2;
-        --ink-faint: #959aa3;
-        --rule: #30363f;
-        --rule-strong: #47505b;
+        --paper: #0F161D;
+        --surface: #151E27;
+        --ink: #E6EAEE;
+        --ink-soft: #C3CBD4;
+        --ink-faint: #A3AEBA;
+        --rule: #26323F;
+        --rule-strong: #33414F;
+        --underline: #3A4958;
 
-        --accent: #62b9c2;
-        --accent-hover: #8fd0d6;
-        --accent-soft: #1d3236;
-        --on-accent: #16191e;
+        --accent: #6CC6C1;
+        --accent-hover: #94DAD5;
+        --accent-soft: #17343A;
+        --button: #5BB8B2;
+        --button-hover: #7BCBC6;
+        --on-accent: #0A1C1C;
+        --help-bg: #14282D;
 
-        --field-bg: #20252c;
-        --field-border: #737b87;
+        --field-bg: #151E27;
+        --field-border: #5B6A79;
 
         --danger: #ec8d82;
         --deadline: #e6b863;
@@ -150,12 +164,12 @@ h1:focus { outline: none; }
     font: inherit;
     font-weight: 600;
     border-radius: var(--radius);
-    border: 1px solid var(--accent);
+    border: 1px solid var(--button);
     cursor: pointer;
     text-decoration: none;
 }
-.button { background: var(--accent); color: var(--on-accent); }
-.button:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
+.button { background: var(--button); color: var(--on-accent); }
+.button:hover { background: var(--button-hover); border-color: var(--button-hover); color: var(--on-accent); }
 .button-secondary { background: transparent; color: var(--accent); }
 .button-secondary:hover { background: var(--accent-soft); }
 
@@ -207,7 +221,7 @@ h1:focus { outline: none; }
     position: sticky;
     top: 0;
     z-index: 20;
-    background: var(--paper);
+    background: var(--surface);
     border-block-end: 1px solid var(--rule);
 }
 
@@ -224,18 +238,33 @@ h1:focus { outline: none; }
 .header-center { display: none; }
 .header-end { display: flex; align-items: center; gap: var(--space-2); }
 
+/* Знак «§» в петролевом квадрате + GesetzPortal (дизайн A) */
 .brand {
     display: inline-flex;
     align-items: center;
+    gap: var(--space-2);
     min-height: var(--tap);
     font-family: var(--font-text);
-    font-size: 1.25rem;
+    font-size: 1.1875rem;
     font-weight: 600;
+    letter-spacing: -0.01em;
     color: var(--ink);
     text-decoration: none;
     white-space: nowrap;
 }
 .brand:hover { color: var(--ink); }
+.brand__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 7px;
+    background: var(--button);
+    color: var(--on-accent);
+    font-size: 1.0625rem;
+    letter-spacing: 0;
+}
 
 /* Разделы прямо в шапке — только на компьютере */
 .site-nav { display: none; }
@@ -243,13 +272,14 @@ h1:focus { outline: none; }
     display: inline-flex;
     align-items: center;
     min-height: var(--tap);
-    padding-inline: var(--space-1);
-    color: var(--ink-soft);
+    padding: var(--space-2) 0.875rem;
+    border-radius: 8px;
+    color: var(--ink);
+    font-size: 1rem;
     text-decoration: none;
-    border-block-end: 2px solid transparent;
 }
-.site-nav a:hover { color: var(--ink); }
-.site-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; border-block-end-color: var(--accent); }
+.site-nav a:hover { background: var(--paper); color: var(--ink); }
+.site-nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 
 /* Поле с кнопкой — один элемент одной высоты (задание 08.11.2026): рамка у формы, при фокусе — одна рамка вокруг
    всего элемента, без зазора и без второй рамки у поля; заметная (3px, акцент) — для клавиатуры и слабого зрения.
@@ -289,13 +319,13 @@ h1:focus { outline: none; }
     font-size: 1rem;
     font-weight: 600;
     color: var(--on-accent);
-    background: var(--accent);
+    background: var(--button);
     border: 0;
     border-radius: 0;
     cursor: pointer;
 }
-.field-group button:hover { background: var(--accent-hover); }
-.field-group button:focus-visible { background: var(--accent-hover); text-decoration: underline; text-underline-offset: 0.2em; }
+.field-group button:hover { background: var(--button-hover); }
+.field-group button:focus-visible { background: var(--button-hover); text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* Поле поиска в шапке — на компьютере (от 75rem; на 64–75rem — значком) */
 .header-search { display: none; }
@@ -311,11 +341,12 @@ h1:focus { outline: none; }
     min-height: var(--tap);
     min-width: var(--tap);
     justify-content: center;
-    padding-inline: var(--space-2);
+    padding-inline: var(--space-3);
     border: 1px solid var(--rule-strong);
     border-radius: var(--radius);
+    background: var(--surface);
     color: var(--ink);
-    font-weight: 600;
+    font-size: 0.9375rem;
     cursor: pointer;
 }
 .header-toggle > summary::-webkit-details-marker { display: none; }
@@ -326,10 +357,9 @@ h1:focus { outline: none; }
     position: absolute;
     inset-inline: 0;
     top: 100%;
-    background: var(--paper);
-    border-block-end: 1px solid var(--rule-strong);
+    background: var(--surface);
+    border-block-end: 1px solid var(--rule);
     padding: var(--space-4) var(--gutter) var(--space-5);
-    box-shadow: 0 12px 24px -16px rgb(0 0 0 / 0.25);
 }
 
 .search-panel form { flex-direction: column; gap: var(--space-3); }
@@ -366,6 +396,9 @@ h1:focus { outline: none; }
 
 /* Компьютер — шапка во всю ширину: название у левого края, язык у правого, разделы и поиск — точно по центру */
 @media (min-width: 64rem) {
+    :root { --header-height: 4rem; }
+    .brand { font-size: 1.3125rem; gap: 0.625rem; }
+    .brand__mark { width: 1.875rem; height: 1.875rem; border-radius: 8px; font-size: 1.1875rem; }
     .site-header__inner {
         max-width: none;
         display: grid;
@@ -375,14 +408,14 @@ h1:focus { outline: none; }
     .header-start { margin-inline-end: 0; }
     .header-center { display: flex; align-items: center; gap: var(--space-5); }
     .header-end { justify-self: end; }
-    .site-nav { display: flex; gap: var(--space-4); }
+    .site-nav { display: flex; gap: var(--space-1); }
     .header-toggle--menu { display: none; }
     .header-lang { display: block; }
 }
 @media (min-width: 75rem) {
     .header-search { display: block; }
     .header-toggle--search { display: none; }
-    .site-nav { gap: var(--space-5); }
+    .site-nav { gap: var(--space-1); }
 }
 @media (max-width: 63.99rem) {
     .header-lang { display: none; }
@@ -397,22 +430,30 @@ h1:focus { outline: none; }
     min-height: var(--tap);
     min-width: var(--tap);
     padding-inline: var(--space-2);
-    border: 1px solid var(--rule-strong);
+    border: 1px solid transparent;
     border-radius: var(--radius);
     color: var(--ink);
     font-size: 0.9375rem;
     text-decoration: none;
     white-space: nowrap;
 }
-.header-account svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
-.header-account:hover, .header-account[aria-current] { border-color: var(--accent); color: var(--accent); }
+.header-account svg { width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.header-account:hover, .header-account[aria-current] { color: var(--accent); }
 .header-account__label { display: none; }
+@media (min-width: 64rem) {
+    .header-account { min-height: 2.5rem; padding-inline: 0.875rem; border-color: var(--rule-strong); }
+    .header-account svg { width: 1.125rem; height: 1.125rem; }
+    .header-account:hover, .header-account[aria-current] { border-color: var(--accent); }
+}
 @media (min-width: 64rem) and (max-width: 99.99rem) {
-    /* рядом с аккаунтом язык — только кодом («RU»), чтобы разделы и поиск остались точно по центру */
-    .lang-switch__name { display: none; }
+    /* Где в шапке есть поле поиска (не главная и не поиск), подписи «Войти» и языка — только значками,
+       чтобы разделы и поиск остались точно по центру */
+    .site-header--search .lang-switch__name { display: none; }
+}
+@media (min-width: 64rem) {
+    .site-header:not(.site-header--search) .header-account__label { display: inline; }
 }
 @media (min-width: 100rem) {
-    .header-account { padding-inline: var(--space-3); }
     .header-account__label { display: inline; }
 }
 
@@ -423,16 +464,17 @@ h1:focus { outline: none; }
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: var(--tap);
-    padding-inline: var(--space-3);
+    min-height: 2.5rem;
+    padding-inline: 0.875rem;
     border: 1px solid var(--rule-strong);
     border-radius: var(--radius);
     font-size: 0.9375rem;
-    color: var(--ink-soft);
+    color: var(--ink);
     cursor: pointer;
 }
 .lang-switch summary::-webkit-details-marker { display: none; }
-.lang-switch__code { font-weight: 600; color: var(--ink); }
+.lang-switch summary svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.lang-switch summary:hover, .lang-switch[open] summary { border-color: var(--accent); }
 .lang-switch__list {
     position: absolute;
     inset-inline-end: 0;
@@ -442,36 +484,13 @@ h1:focus { outline: none; }
     list-style: none;
     margin: 0;
     padding: var(--space-1) 0;
-    background: var(--paper);
-    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    border: 1px solid var(--rule);
     border-radius: var(--radius);
-    box-shadow: 0 12px 24px -16px rgb(0 0 0 / 0.25);
 }
 .lang-switch__list a { display: block; padding: var(--space-2) var(--space-4); color: var(--ink); text-decoration: none; }
-.lang-switch__list a:hover { background: var(--surface); }
+.lang-switch__list a:hover { background: var(--paper); }
 .lang-switch__list a[aria-current] { font-weight: 600; }
-
-.lang-hint {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: var(--space-4);
-    padding: var(--space-2) var(--gutter);
-    background: var(--surface);
-    border-block-end: 1px solid var(--rule);
-    font-size: 0.9375rem;
-}
-.lang-hint__close {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: var(--tap);
-    min-height: var(--tap);
-    color: var(--ink-faint);
-    text-decoration: none;
-    font-size: 1.25rem;
-}
-.lang-hint__close:hover { color: var(--ink); }
 
 /* ---------- Страница поиска ---------- */
 .search-form { margin-block: var(--space-4) var(--space-2); }
@@ -514,6 +533,7 @@ h1:focus { outline: none; }
     padding: var(--space-6) var(--gutter) var(--space-7);
 }
 .site-main:focus { outline: none; }
+.site-main--home { padding: 0; }
 
 .page-wide, .page-reading, .page-narrow { margin-inline: auto; }
 .page-wide { max-width: var(--wide); }
@@ -559,125 +579,274 @@ h1:focus { outline: none; }
 }
 .breadcrumb a { color: var(--ink-soft); }
 
-/* ---------- Главная (D4a, D12): вход для человека с вопросом. Сначала телефон ---------- */
+/* ---------- Главная — дизайн A «Справочник» (задание 09.11.2026, макеты docs/design/2026-11-09-A/). Сначала телефон ---------- */
 
-.home { max-width: var(--frame); margin-inline: auto; }
-.home > section { margin-block-end: var(--space-8); }
-.home h2 { font-size: 1.375rem; margin-block-end: var(--space-4); }
+.home { width: 100%; }
+.home__frame { max-width: var(--frame); margin-inline: auto; }
+.home h2 { font-family: var(--font-text); font-weight: 600; letter-spacing: -0.01em; }
+/* В узких местах (плашки, темы, плитки) — без переносов слов: перенос внутри вопроса читается хуже */
+.home .pill, .topic h3, .topic li, .home-laws__grid a, .trust-strip span { hyphens: manual; }
 
-.hero { max-width: 46rem; padding-block-start: var(--space-2); }
-.hero h1 { font-size: 1.875rem; line-height: 1.2; letter-spacing: -0.01em; margin-block-end: var(--space-5); }
-
+/* Главный блок: заголовок с засечками, подзаголовок, поле с кнопкой, «Бесплатно…», примеры «таблетками» */
+.hero { padding: 2.25rem var(--gutter) 2rem; }
+.hero__inner { max-width: 48.75rem; margin-inline: auto; }
+.hero h1 {
+    font-family: var(--font-text);
+    font-weight: 600;
+    font-size: 2.125rem;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+}
+.hero__lede { margin: 0.875rem 0 0; font-size: 1.0625rem; color: var(--ink-faint); }
+.hero__lede-more { display: none; }
+.hero__form { margin-block-start: 1.375rem; display: flex; flex-direction: column; gap: 0.625rem; }
 .hero__form textarea {
     display: block;
     width: 100%;
+    min-height: 6.25rem;
+    padding: 0.875rem var(--space-4);
     font: inherit;
     font-size: 1.0625rem;
     line-height: 1.45;
     color: var(--ink);
     background: var(--field-bg);
     border: 1.5px solid var(--field-border);
-    border-radius: var(--radius);
-    padding: var(--space-3) var(--space-4);
-    min-height: 6.5rem;
-    resize: vertical;
+    border-radius: 14px;
+    resize: none;
 }
-.hero__form textarea:hover { border-color: var(--ink-soft); }
 .hero__form textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
-.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-block-start: var(--space-3); }
-.hero__actions .button { font-size: 1.0625rem; }
-.hero__how { color: var(--ink-faint); font-size: 0.9375rem; }
+.hero__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: 3.25rem;
+    padding: 0 1.375rem;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--button);
+    color: var(--on-accent);
+    font: inherit;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.hero__button:hover { background: var(--button-hover); }
+.hero__button svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hero__free { margin: 0.625rem 0 0; font-size: 0.875rem; color: var(--ink-faint); text-align: center; }
+.hero__free-more { display: none; }
+.hero__examples { margin-block-start: 1.375rem; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.hero__examples-label { flex-basis: 100%; font-size: 0.9375rem; color: var(--ink-faint); }
 
-.hero__examples { margin-block-start: var(--space-5); }
-.hero__examples p { margin: 0 0 var(--space-1); font-size: 0.9375rem; color: var(--ink-faint); }
-.hero__examples ul { list-style: none; margin: 0; padding: 0; }
-.hero__examples a {
-    display: flex;
+/* «Таблетка»: пример вопроса, фильтр */
+.pill {
+    display: inline-flex;
     align-items: center;
     min-height: var(--tap);
-    padding-block: var(--space-1);
-    line-height: 1.35;
-}
-
-/* Темы (10 плиток, решение владельца 07.11.2026): на телефоне и планшете 2 в ряд, на широком экране 5 в ряд */
-.topics__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-.topic {
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
-    padding: var(--space-4) var(--space-4) var(--space-2);
-    background: var(--paper);
-    /* Узкая плитка: длинные немецкие слова переносятся, а не вылезают за край */
-    overflow-wrap: break-word;
-    hyphens: auto;
-}
-.topic h3 { font-size: 1.125rem; margin-block-end: var(--space-1); }
-.topic ul { list-style: none; margin: 0; padding: 0; }
-.topic li + li { border-block-start: 1px solid var(--rule); }
-.topic a {
-    display: flex;
-    /* «›» — у первой строки вопроса, а не посередине (в узких плитках вопрос в 2–3 строки) */
-    align-items: baseline;
-    min-height: var(--tap);
-    padding-block: var(--space-2);
-    line-height: 1.35;
-    color: var(--ink-soft);
+    padding: var(--space-1) 0.875rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.3;
     text-decoration: none;
 }
-.topic a::before { content: "›"; color: var(--accent); margin-inline-end: var(--space-2); font-weight: 600; }
-.topic a:hover { color: var(--accent); text-decoration: underline; }
-@media (max-width: 39.99rem) {
-    .topics__grid { gap: var(--space-2); }
-    .topic { padding: var(--space-3) var(--space-3) var(--space-1); }
-    .topic h3 { font-size: 1rem; }
-    .topic a { font-size: 0.875rem; }
-    .topic a::before { margin-inline-end: var(--space-1); }
-}
+.pill:hover { border-color: var(--accent); color: var(--ink); }
 
-/* Основные законы: сокращение крупно, немецкое название, перевод */
-.home-laws__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+/* Полоса доверия: источник, дата, число законов (из базы); на телефоне — без числа, в столбик */
+.trust-strip { background: var(--surface); border-block: 1px solid var(--rule); }
+.trust-strip__inner {
+    max-width: var(--frame);
+    margin-inline: auto;
+    padding: 0.875rem var(--gutter);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+}
+.trust-strip span { display: inline-flex; align-items: center; gap: var(--space-2); }
+.trust-strip svg { flex: none; width: 1.125rem; height: 1.125rem; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.trust-strip__count { display: none !important; }
+
+/* «С чем вы пришли?» — темы: значок в мягком квадрате, название с засечками, два вопроса; без «›» */
+.topics { padding: 2.25rem var(--gutter) var(--space-2); }
+.topics h2 { font-size: 1.6875rem; }
+.home__lede { margin: 0.375rem 0 0; font-size: 1rem; color: var(--ink-faint); }
+.topics__grid { margin-block-start: var(--space-4); display: grid; grid-template-columns: minmax(0, 1fr); }
+.topic { display: flex; gap: 0.875rem; padding: 1.125rem 0; border-block-start: 1px solid var(--rule); }
+.topic__icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+.topic__icon svg { width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.topic__body { min-width: 0; }
+.topic h3 { font-family: var(--font-text); font-size: 1.1875rem; font-weight: 600; line-height: 1.25; }
+/* Цель нажатия ≥ 44 px (проверка телефона, D47): поле нажатия шире видимого текста, вёрстка не меняется */
+.topic h3 a { display: inline-block; min-width: var(--tap); padding-block: 0.625rem; margin-block: -0.625rem; color: var(--ink); text-decoration: none; }
+.topic h3 a:hover { color: var(--accent); }
+.topic ul { margin: var(--space-2) 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.375rem; }
+.topic li a {
+    display: inline-block;
+    padding-block: 0.75rem;   /* цель нажатия ≥ 44 px; отрицательный отступ возвращает плотность макета */
+    margin-block: -0.5rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    text-decoration: underline;
+    text-decoration-color: var(--underline);
+    text-underline-offset: 3px;
+}
+.topic li a:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+/* Главные законы: на телефоне 8 плиток по 2 и кнопка «Все законы (N)»; на компьютере 12 по 4 и ссылка справа */
+.home-laws { padding: 2rem var(--gutter); }
+.home-laws__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.home-laws h2 { font-size: 1.6875rem; }
+.home-laws__all { display: none; font-size: 1rem; font-weight: 600; text-decoration: none; }
+.home-laws__grid { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; }
+.home-laws__grid li:nth-child(n + 9) { display: none; }
 .home-laws__grid a {
     display: flex;
     flex-direction: column;
     gap: 0.125rem;
     height: 100%;
-    padding: var(--space-3) var(--space-4);
+    padding: 0.875rem;
+    background: var(--surface);
     border: 1px solid var(--rule);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     text-decoration: none;
-    color: var(--ink);
 }
 .home-laws__grid a:hover { border-color: var(--accent); }
-.home-laws__abbr { font-size: 1.25rem; font-weight: 600; color: var(--accent); }
-/* Телефон: закон строкой — сокращение слева, названия справа (длинные немецкие слова не рвутся в узких карточках) */
-@media (max-width: 39.99rem) {
-    .home-laws__grid a { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); column-gap: var(--space-3); align-items: baseline; }
-    .home-laws__abbr { grid-row: span 2; font-size: 1.125rem; }
+.home-laws__abbr { font-family: var(--font-text); font-size: 1.25rem; font-weight: 600; color: var(--accent); }
+.home-laws__name { font-size: 0.875rem; line-height: 1.35; color: var(--ink-faint); overflow-wrap: break-word; }
+.home-laws__all-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-block-start: 0.875rem;
+    min-height: 3rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    font-weight: 600;
+    text-decoration: none;
 }
-.home-laws__title { font-family: var(--font-text); font-size: 0.9375rem; line-height: 1.35; }
-.home-laws__translation { font-size: 0.875rem; color: var(--ink-faint); line-height: 1.35; }
-.home-laws__more { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin-block-start: var(--space-4); }
-.home-laws__more a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; }
+.home-laws__all-button:hover { border-color: var(--accent); }
 
-/* Почему можно доверять */
-.trust ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); max-width: 46rem; }
-.trust li { padding-inline-start: var(--space-5); position: relative; color: var(--ink-soft); }
-.trust li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.55em; width: 0.6rem; height: 0.6rem; border-radius: 50%; border: 2px solid var(--accent); }
-
-.home .answer-help { max-width: 46rem; margin-block: 0 var(--space-8); }
-.home .answer-help h2 { font-size: 1.375rem; text-transform: none; letter-spacing: 0; color: var(--ink); margin-block-end: var(--space-3); }
-.home .answer-help { border-block-start: 0; padding-block-start: 0; }
+/* «Почему этому можно доверять» и «Нужна помощь»: белая карточка с тонкой линией и мягкий акцентный блок, без теней */
+.home-info { padding: var(--space-2) var(--gutter) 2.5rem; }
+.home-info__grid { display: grid; gap: 0.875rem; }
+.home-card {
+    padding: 1.375rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    color: var(--ink-soft);
+}
+.home-card h2 { font-size: 1.3125rem; color: var(--ink); }
+.home-card--help { background: var(--help-bg); border-color: transparent; }
+.home-card p { margin: 0.625rem 0 0; font-size: 1rem; }
+.home-card ul { margin: var(--space-3) 0 0; padding-inline-start: 1.25rem; display: flex; flex-direction: column; gap: 0.375rem; font-size: 1rem; }
+.home-card__link { display: inline-flex; align-items: center; min-height: var(--tap); margin-block-start: var(--space-2); font-weight: 600; text-decoration: none; }
+.checklist { list-style: none; padding: 0 !important; gap: var(--space-3) !important; }
+.checklist li { display: flex; gap: 0.625rem; }
+.checklist svg { flex: none; margin-block-start: 0.2rem; width: 1.125rem; height: 1.125rem; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.home-info__draft { margin: 0; }
 
 @media (min-width: 40rem) {
     .home-laws__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .home-laws__grid li:nth-child(n + 9) { display: list-item; }
+    .home-laws__all { display: inline; }
+    .home-laws__all-button { display: none; }
+}
+
+/* Компьютер: всё по центру, поле с кнопкой внутри, темы в две колонки, законы 4 в ряд */
+@media (min-width: 48rem) {
+    .hero { padding: 5.5rem var(--space-5) var(--space-8); text-align: center; }
+    .hero h1 { font-size: 3.5rem; line-height: 1.08; letter-spacing: -0.02em; }
+    .hero__lede { margin: 1.25rem auto 0; max-width: 38.125rem; font-size: 1.1875rem; }
+    .hero__lede-more { display: inline; }
+    .hero__form {
+        margin-block-start: 2.25rem;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-2);
+        padding: var(--space-2) var(--space-2) var(--space-2) 1.375rem;
+        background: var(--field-bg);
+        border: 1.5px solid var(--field-border);
+        border-radius: var(--radius-xl);
+        text-align: start;
+    }
+    .hero__form:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
+    .hero__form textarea {
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+        height: 3.25rem;
+        padding: 0.8rem 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        font-size: 1.125rem;
+        line-height: 1.5;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+    .hero__form textarea:focus-visible { outline: none; }
+    .hero__button { border-radius: 11px; }
+    .hero__free { margin-block-start: 0.875rem; font-size: 0.9375rem; }
+    .hero__free-more { display: inline; }
+    .hero__examples { margin-block-start: 1.75rem; justify-content: center; align-items: center; gap: 0.625rem; }
+    .hero__examples-label { flex-basis: auto; padding-inline-end: var(--space-1); }
+    .pill { min-height: 2.5rem; padding: var(--space-1) var(--space-4); }
+
+    .trust-strip__inner { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: var(--space-3) 2.75rem; padding: 1.125rem var(--space-5); }
+    .trust-strip__count { display: inline-flex !important; }
+
+    .topics { padding: 5rem var(--space-5) var(--space-5); }
+    .topics h2, .home-laws h2 { font-size: 2.125rem; }
+    .home__lede { margin-block-start: var(--space-2); font-size: 1.0625rem; }
+    .topics__grid { margin-block-start: var(--space-6); grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3.5rem; }
+    .topic { gap: 1.125rem; padding: var(--space-5) 0; }
+    .topic__icon { width: 2.875rem; height: 2.875rem; border-radius: var(--radius-lg); }
+    .topic__icon svg { width: 1.5rem; height: 1.5rem; }
+    .topic h3 { font-size: 1.3125rem; }
+    .topic ul { margin-block-start: 0.625rem; }
+    .topic li a { font-size: 1rem; }
+
+    .home-laws { padding: var(--space-8) var(--space-5) 4rem; }
+    .home-laws__grid { margin-block-start: var(--space-5); gap: var(--space-3); }
+    .home-laws__grid a { padding: var(--space-4) 1.125rem; }
+    .home-laws__abbr { font-size: 1.375rem; }
+    .home-laws__name { font-size: 0.9375rem; }
+
+    .home-info { padding: var(--space-4) var(--space-5) 5.5rem; }
+    .home-info__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+    .home-info__draft { grid-column: 1 / -1; }
+    .home-card { padding: var(--space-6); border-radius: var(--radius-xl); }
+    .home-card h2 { font-size: 1.5rem; }
+    .home-card p { margin-block-start: 0.875rem; font-size: 1.0625rem; }
+    .home-card ul { font-size: 1.0625rem; }
+    .checklist { margin-block-start: 1.125rem !important; gap: 0.875rem !important; }
+    .checklist svg { width: 1.25rem; height: 1.25rem; }
 }
 @media (min-width: 64rem) {
-    .home > section { margin-block-end: 5.5rem; }
-    .hero { padding-block-start: var(--space-6); }
-    .hero h1 { font-size: 2.75rem; }
-    .topics__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); }
-    .topic { padding-inline: var(--space-3); }
     .home-laws__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Страница «Где получить помощь» */
+.help-page__areas { padding-inline-start: 1.25rem; }
+.help-page .home-card { margin-block-start: var(--space-4); }
 
 /* ---------- Список законов ---------- */
 
@@ -1069,43 +1238,44 @@ a.gp-ref:hover { text-decoration-color: currentColor; }
 .incoming__title { color: var(--ink-soft); font-family: var(--font-text); }
 .incoming__more { font-size: 0.875rem; color: var(--ink-faint); }
 
-/* ---------- Подвал ---------- */
+/* ---------- Подвал — дизайн A: белая полоса, две строки (на телефоне источник — отдельной строкой) ---------- */
 
 .site-footer {
     margin-block-start: auto;
     border-block-start: 1px solid var(--rule);
     background: var(--surface);
-    color: var(--ink-soft);
-    font-size: 0.9375rem;
+    color: var(--ink-faint);
+    font-size: 0.875rem;
 }
-/* Компактный подвал (задание 08.11.2026): две строки, малые отступы; на компьютере — во всю ширину, как шапка */
 .site-footer__inner {
     max-width: calc(var(--frame) + 2 * var(--gutter));
     margin-inline: auto;
-    padding: var(--space-3) var(--gutter) var(--space-2);
+    padding: 1.125rem var(--gutter) var(--space-5);
     display: grid;
-    gap: var(--space-1);
-    font-size: 0.875rem;
+    gap: 0.625rem;
 }
 .site-footer p { margin: 0; }
-.site-footer__about { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); line-height: 1.45; }
+.site-footer__about { display: flex; flex-direction: column; gap: 0.625rem; line-height: 1.45; }
 .site-footer__unchecked { font-weight: 600; color: var(--ink); }
-.site-footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); }
-.site-footer__links > a, .site-footer__languages a {
+.site-footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) 1.125rem; }
+.site-footer__links > a, .site-footer__languages a, .site-footer__current {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: var(--tap);   /* телефон: 44 px для пальца (проверка PhoneAudit) */
     min-width: var(--tap);
 }
+.site-footer__current { color: var(--ink); font-weight: 600; }
+.site-footer__dot { display: none; }
 /* Список языков — «прозрачный»: языки идут в одном ряду с Impressum и Datenschutz и переносятся вместе с ними */
 .site-footer__languages { display: contents; list-style: none; }
-.site-footer__languages a[aria-current="true"] { color: var(--ink); font-weight: 600; text-decoration: none; }
-@media (min-width: 64rem) {
-    .site-footer__inner { max-width: none; padding-block: var(--space-3); }
-    .site-footer__links > a, .site-footer__languages a { min-height: 2rem; min-width: 0; }
-    /* черта между Impressum/Datenschutz и языками */
-    .site-footer__links > a:last-of-type { padding-inline-end: var(--space-4); border-inline-end: 1px solid var(--rule-strong); min-height: 1.25rem; }
+@media (min-width: 48rem) {
+    .site-footer__inner { padding: 1.25rem var(--space-5); gap: var(--space-2); }
+    .site-footer__about { display: block; }
+    .site-footer__about > span + span::before { content: " "; }
+    .site-footer__links { gap: 0.375rem 1.25rem; }
+    .site-footer__links > a, .site-footer__languages a, .site-footer__current { min-height: 1.75rem; min-width: 0; }
+    .site-footer__dot { display: inline; }
 }
 .legal-page article h2 { font-family: var(--font-ui); font-size: 1.125rem; margin: var(--space-5) 0 var(--space-2); }
 
@@ -1734,7 +1904,6 @@ details[open] > .chip-toggle::after { transform: translateY(0.12em) rotate(-135d
 
 /* ---------- Проверка доступности (03.11.2026): цели нажатия не меньше 44 px, длинные слова в узких колонках ---------- */
 .skip-link { min-height: var(--tap); display: inline-flex; align-items: center; }
-.lang-hint__link { display: inline-flex; align-items: center; min-height: var(--tap); }
 .search-page .search-results li { padding-block: var(--space-2) var(--space-4); }
 .search-page .search-results__link { padding-block: 0.6rem var(--space-1); min-height: var(--tap); }
 /* Оглавление: колонка заголовка может сжиматься, длинное немецкое слово переносится, а не вылезает за экран */

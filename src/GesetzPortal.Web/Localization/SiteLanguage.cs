@@ -61,6 +61,31 @@ public static class SiteLanguage
     public static string BerlinDate(DateTimeOffset value) =>
         TimeZoneInfo.ConvertTime(value, Berlin).ToString("d", CultureInfo.CurrentCulture);
 
+    /// <summary>
+    /// Число со словом в нужной форме (дизайн A, 09.11.2026): формы через «|» в строке интерфейса, «{0}» — число с
+    /// разделителем тысяч по языку страницы. Славянские языки (ru, uk, pl, hr) — три формы: «1 закон», «3 закона», «5 законов»;
+    /// остальные — две (одно / много); одна форма — для всех чисел.
+    /// </summary>
+    public static string Plural(int n, string forms) => Plural(n, forms, CultureInfo.CurrentUICulture);
+
+    public static string Plural(int n, string forms, CultureInfo culture)
+    {
+        var parts = forms.Split('|');
+        var lang = culture.TwoLetterISOLanguageName;
+        var index = parts.Length switch
+        {
+            1 => 0,
+            2 => n == 1 ? 0 : 1,
+            _ => lang switch
+            {
+                // польский: «1 ustawa», «2–4 ustawy», «5 ustaw» (и 12–14, и 22–24 → вторая форма только без «1x»)
+                "pl" => n == 1 ? 0 : n % 10 is >= 2 and <= 4 && n % 100 is < 12 or > 14 ? 1 : 2,
+                _ => n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 is >= 2 and <= 4 && n % 100 is < 12 or > 14 ? 1 : 2,
+            },
+        };
+        return string.Format(culture, parts[Math.Min(index, parts.Length - 1)], n.ToString("N0", culture));
+    }
+
     public static string AreaKey(LegalArea area) => $"Area_{area}";
 
     /// <summary>Отрасль в адресе: "?gebiet=zivilrecht".</summary>

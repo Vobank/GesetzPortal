@@ -9,6 +9,7 @@ namespace GesetzPortal.Tests.E2E;
 /// $env:GESETZPORTAL_DESIGN_PAGES="/ru,/ru/gesetze"; $env:GESETZPORTAL_DESIGN_WIDTHS="360,1920"   # по умолчанию 360, 768, 1280, 1920
 /// $env:GESETZPORTAL_DESIGN_FULL="1"   # вся страница, а не первый экран
 /// $env:GESETZPORTAL_DESIGN_ELEMENT=".site-footer"   # только этот элемент
+/// $env:GESETZPORTAL_DESIGN_THEMES="light,dark"   # темы (по умолчанию светлая); имя файла — «ширина-тема-адрес.png»
 /// dotnet test GesetzPortal.slnx --filter FullyQualifiedName~DesignShots
 /// </code>
 /// Имя файла: «ширина-адрес.png». Без GESETZPORTAL_DESIGN_SHOTS ничего не делает.
@@ -30,13 +31,17 @@ public class DesignShotsE2ETests(SiteFixture site)
         // GESETZPORTAL_DESIGN_ELEMENT=".site-footer" — снимок только этого элемента
         var element = Environment.GetEnvironmentVariable("GESETZPORTAL_DESIGN_ELEMENT");
 
+        var themes = (Environment.GetEnvironmentVariable("GESETZPORTAL_DESIGN_THEMES") ?? "light")
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        foreach (var theme in themes)
         foreach (var width in widths)
         {
             var phone = width < 600;
             await using var context = await site.Browser.NewContextAsync(new()
             {
                 ViewportSize = new() { Width = width, Height = phone ? 780 : width < 1000 ? 1024 : 1000 },
-                DeviceScaleFactor = phone ? 2 : 1, IsMobile = phone, HasTouch = phone, Locale = "ru-RU", ColorScheme = ColorScheme.Light,
+                DeviceScaleFactor = phone ? 2 : 1, IsMobile = phone, HasTouch = phone, Locale = "ru-RU",
+                ColorScheme = theme == "dark" ? ColorScheme.Dark : ColorScheme.Light,
             });
             var page = await context.NewPageAsync();
             foreach (var path in pages)
@@ -46,7 +51,7 @@ public class DesignShotsE2ETests(SiteFixture site)
                 // Полный адрес (file:///…/макет.html) — макеты вне сайта; иначе — путь на сайте
                 await page.GotoAsync(parts[0].Contains("://", StringComparison.Ordinal) ? parts[0] : site.BaseUrl + parts[0]);
                 if (parts.Length == 2) { await page.Locator(parts[1]).First.ClickAsync(); await page.WaitForTimeoutAsync(400); } // анимация
-                var name = $"{width}-{Slug(path)}.png";
+                var name = themes.Length > 1 ? $"{width}-{theme}-{Slug(path)}.png" : $"{width}-{Slug(path)}.png";
                 if (element is { Length: > 0 })
                     await page.Locator(element).First.ScreenshotAsync(new() { Path = Path.Combine(dir, name) });
                 else

@@ -11,14 +11,15 @@
 
 <a class="skip-link" href="#main">@T["SkipToContent"]</a>
 
-@* Шапка (D12, docs/design-brief.md, раздел 3; задание 08.11.2026): тонкая полоса, всегда видна.
+@* Шапка (дизайн A, 09.11.2026): знак «§» в квадрате и GesetzPortal слева, разделы по центру, справа «Войти» и язык.
+   Раньше (D12, задание 08.11.2026): тонкая полоса, всегда видна.
    Компьютер — во всю ширину: название слева у края, язык справа у края (позже рядом «Войти» / «Мой аккаунт»), разделы и
    поиск — по центру; на 64–75rem поиск — значком (поле не помещается). Телефон: «Поиск» и «Меню» (<details>, без JavaScript).
    В меню — только существующие страницы. *@
-<header class="site-header">
+<header class="site-header@(HasOwnSearchField ? "" : " site-header--search")">
     <div class="site-header__inner">
         <div class="header-start">
-            <a class="brand" href="@($"/{Lang.Code}")">GesetzPortal</a>
+            <a class="brand" href="@($"/{Lang.Code}")"><span class="brand__mark" aria-hidden="true">§</span><span class="brand__name">GesetzPortal</span></a>
             @* «Где я» при прокрутке (D12): страницы закона и нормы кладут сюда «BGB › § 573» (SectionContent); показывается,
                когда заголовок страницы ушёл под шапку (reading.js). Без JavaScript не показывается — есть цепочка над заголовком *@
             <div class="header-where"><SectionOutlet SectionName="@HeaderWhere" /></div>
@@ -125,17 +126,15 @@
     </div>
 </header>
 
-<LanguageHint />
-
-<main id="main" class="site-main" tabindex="-1">
+<main id="main" class="site-main@(Section == "home" ? " site-main--home" : "")" tabindex="-1">
     @Body
 </main>
 
 @* «Наверх» на длинных страницах (D12, раздел 3): появляется, когда заголовок страницы ушёл под шапку (reading.js) *@
 <a class="to-top" href="#main">↑ @T["ToTop"]</a>
 
-@* Подвал (задание 08.11.2026, п. 3): компактный, две строки. 1 — «Правовая информация…» и источник с датой;
-   2 — Impressum, Datenschutz и языки в один ряд (на телефоне переносится; ссылки — по 44 px для пальца). *@
+@* Подвал (дизайн A, 09.11.2026; задание 08.11.2026, п. 3): две строки. 1 — «Правовая информация…» и «Источник: … ·
+   состояние <дата>» (на телефоне — отдельной строкой); 2 — Impressum, Datenschutz и языки в один ряд, текущий — жирным. *@
 <footer class="site-footer">
     <div class="site-footer__inner">
         <p class="site-footer__about">
@@ -145,11 +144,14 @@
             {
                 <span class="site-footer__unchecked">@T["UiTranslationUnchecked"]</span>
             }
-            <span>
-                @T["SourceNote"]
+            <span class="site-footer__source">
                 @if (_updated is { } updated)
                 {
-                    @(" · ")@T["FooterUpdated", SiteLanguage.BerlinDate(updated)]
+                    @T["FooterSource", SiteLanguage.BerlinDate(updated)]
+                }
+                else
+                {
+                    @T["SourceNote"]
                 }
             </span>
         </p>
@@ -159,13 +161,23 @@
                 <a href="@GesetzPortal.Web.Legal.LegalLinks.Impressum(Lang.Code)">@T["FooterImpressum"]</a>
                 <a href="@GesetzPortal.Web.Legal.LegalLinks.Privacy(Lang.Code)">@T["FooterPrivacy"]</a>
             }
+            @if (LegalPages.Enabled)
+            {
+                <span class="site-footer__dot" aria-hidden="true">·</span>
+            }
             <ul class="site-footer__languages" aria-label="@T["Language"]">
                 @foreach (var language in Visible.All)
                 {
                     <li>
-                        <a href="@($"/sprache/{language.Code}?zurueck={Uri.EscapeDataString(CurrentPath)}")"
-                           hreflang="@language.Code" lang="@language.Code" rel="nofollow"
-                           aria-current="@(language == Lang ? "true" : null)">@language.NativeName</a>
+                        @if (language == Lang)
+                        {
+                            <span class="site-footer__current" lang="@language.Code" aria-current="true">@language.NativeName</span>
+                        }
+                        else
+                        {
+                            <a href="@($"/sprache/{language.Code}?zurueck={Uri.EscapeDataString(CurrentPath)}")"
+                               hreflang="@language.Code" lang="@language.Code" rel="nofollow">@language.NativeName</a>
+                        }
                     </li>
                 }
             </ul>

@@ -53,18 +53,14 @@ public class HeaderE2ETests(SiteFixture site)
     }
 
     [E2EFact]
-    public async Task Language_hint_disappears_once_the_visitor_reads_on_in_the_page_language()
+    public async Task No_language_hint_strip_even_when_the_browser_language_differs()
     {
-        // Браузер по-немецки, человек открыл русскую страницу по прямой ссылке — подсказка «есть и на немецком» уместна;
-        // прочитал дальше по-русски (ссылка внутри сайта) — язык выбран, подсказки больше нет и при новом прямом заходе
+        // Дизайн A (09.11.2026): полоски «This page is also available in …» нет совсем — язык выбирается переключателем
         await using var context = await site.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 1280, Height = 900 }, Locale = "de-DE" });
         var page = await context.NewPageAsync();
         await page.GotoAsync($"{site.BaseUrl}/ru/gesetze");
-        await Assertions.Expect(page.Locator(".lang-hint")).ToBeVisibleAsync();
-        await page.Locator(".site-nav a[href='/ru/glossar']").ClickAsync();
-        await page.WaitForURLAsync(new System.Text.RegularExpressions.Regex("/ru/glossar$"));
-        await page.GotoAsync($"{site.BaseUrl}/ru/gesetze/bgb");
         Assert.Equal(0, await page.Locator(".lang-hint").CountAsync());
+        Assert.Equal(1, await page.Locator(".site-header .lang-switch").CountAsync());
     }
 
     [E2EFact]

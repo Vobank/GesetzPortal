@@ -1,0 +1,38 @@
+@page "/{Lang}/hilfe"
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* «Где получить помощь» (дизайн A, 09.11.2026): ссылка «Где получить помощь →» с главной. Заранее написанные тексты по
+   отраслям (те же, что под ответом и в темах, C11) — без модели; черновик до проверки (задание 09.11.2026, п. 6). *@
+
+<PageTitle>@T["HelpPageTitle"] – GesetzPortal</PageTitle>
+
+<div class="page-reading help-page">
+    <nav class="back-link" aria-label="@T["Breadcrumb"]"><a href="@($"/{Lang}")">‹ @T["NavHome"]</a></nav>
+    <header class="page-head">
+        <h1>@T["HelpPageTitle"]</h1>
+        <p class="lede">@T["HomeHelpIntro"]</p>
+    </header>
+    <StatusNote Items="@([T["HomeBlocksDraft"].Value])" />
+    <div class="home-card home-card--help">
+        <p>@T["Help_General"]</p>
+        <ul class="help-page__areas">
+            @foreach (var key in Areas)
+            {
+                <li>@T[key]</li>
+            }
+        </ul>
+        <p class="note">@T["HelpNotPartners"]</p>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+
+    private static readonly string[] Areas = ["Help_Civil", "Help_Labour", "Help_Social", "Help_Migration", "Help_Tax", "Help_Criminal", "Help_Transport"];
+
+    protected override void OnInitialized()
+    {
+        if (!SupportedLanguages.IsSupported(Lang)) Nav.NotFound();
+    }
+}

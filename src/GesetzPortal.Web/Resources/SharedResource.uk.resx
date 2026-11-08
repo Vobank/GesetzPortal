@@ -40,7 +40,6 @@
   <data name="Subsection" xml:space="preserve"><value>абз.</value><comment>не проверено</comment></data>
   <data name="GermanTextNote" xml:space="preserve"><value>Текст закону наведено мовою оригіналу — німецькою.</value><comment>не проверено</comment></data>
   <data name="Language" xml:space="preserve"><value>Мова</value><comment>не проверено</comment></data>
-  <data name="SuggestLanguage" xml:space="preserve"><value>Ця сторінка є й українською</value><comment>не проверено</comment></data>
   <data name="Disclaimer" xml:space="preserve"><value>Правова інформація, а не юридична консультація. Юридично обов’язковим є лише офіційний німецький текст.</value><comment>не проверено</comment></data>
   <data name="SourceNote" xml:space="preserve"><value>Джерело текстів законів: gesetze-im-internet.de</value><comment>не проверено</comment></data>
   <data name="NotFoundTitle" xml:space="preserve"><value>Сторінку не знайдено</value><comment>не проверено</comment></data>
@@ -59,7 +58,6 @@
   <data name="NormStatus" xml:space="preserve"><value>Редакція закону</value><comment>не проверено</comment></data>
   <data name="LastChecked" xml:space="preserve"><value>Остання звірка з gesetze-im-internet.de</value><comment>не проверено</comment></data>
   <data name="StatusNote" xml:space="preserve"><value>Дата показує, коли ми востаннє звіряли текст з офіційним джерелом, — а не з якого моменту діє норма.</value><comment>не проверено</comment></data>
-  <data name="CloseHint" xml:space="preserve"><value>Закрити</value><comment>не проверено</comment></data>
   <data name="SearchSynonym" xml:space="preserve"><value>«{0}» у законі називається: {1}.</value><comment>не проверено</comment></data>
   <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Підказка зі словника сайту, ще не перевірена юристом.</value><comment>не проверено</comment></data>
   <data name="SearchFromDictionary" xml:space="preserve"><value>зі словника</value><comment>не проверено</comment></data>
@@ -389,4 +387,26 @@
   <data name="MissedErrorConsent" xml:space="preserve"><value>Без вашої згоди зберегти запитання неможливо.</value><comment>не проверено</comment></data>
   <data name="MissedErrorTooMany" xml:space="preserve"><value>Зараз надходить дуже багато запитань. Спробуйте пізніше.</value><comment>не проверено</comment></data>
   <data name="MissedBack" xml:space="preserve"><value>Назад до пошуку</value><comment>не проверено</comment></data>
+  <data name="HomeSubtitle" xml:space="preserve"><value>Опишіть ситуацію своїми словами — покажемо норми, які до неї стосуються.</value><comment>не проверено</comment></data>
+  <data name="HomeSubtitleMore" xml:space="preserve"><value>Тексти законів офіційні, з посиланням на першоджерело.</value><comment>не проверено</comment></data>
+  <data name="HomeFree" xml:space="preserve"><value>Безкоштовно й без реєстрації.</value><comment>не проверено</comment></data>
+  <data name="TrustStripLabel" xml:space="preserve"><value>Джерело та оновлення</value><comment>не проверено</comment></data>
+  <data name="TrustStripSource" xml:space="preserve"><value>Офіційні тексти: gesetze-im-internet.de</value><comment>не проверено</comment></data>
+  <data name="LawsAndRegulationsCount" xml:space="preserve"><value>{0} закон і постанова|{0} закони й постанови|{0} законів і постанов</value><comment>не проверено</comment></data>
+  <data name="TopicsHeading" xml:space="preserve"><value>З чим ви прийшли?</value><comment>не проверено</comment></data>
+  <data name="TopicsLede" xml:space="preserve"><value>Оберіть тему — або просто опишіть ситуацію в полі вище.</value><comment>не проверено</comment></data>
+  <data name="HomeAllLawsLink" xml:space="preserve"><value>Усі закони та постанови ({0})</value><comment>не проверено</comment></data>
+  <data name="HomeTrust1" xml:space="preserve"><value>Тексти законів — з офіційного сайту gesetze-im-internet.de, регулярно оновлюються.</value><comment>не проверено</comment></data>
+  <data name="HomeTrust2" xml:space="preserve"><value>Кожне посилання на норму перевіряє програма — вигаданих параграфів не буває.</value><comment>не проверено</comment></data>
+  <data name="HomeTrust3" xml:space="preserve"><value>Це правова інформація, а не консультація адвоката. Юридичну силу має німецький текст.</value><comment>не проверено</comment></data>
+  <data name="HomeHelpHeading" xml:space="preserve"><value>Потрібна допомога у вашій справі?</value><comment>не проверено</comment></data>
+  <data name="HomeHelpIntro" xml:space="preserve"><value>Якщо справа термінова або йдеться про суд, краще звернутися до людей. Безкоштовно або недорого допомагають:</value><comment>не проверено</comment></data>
+  <data name="HomeHelp1" xml:space="preserve"><value>Mieterverein — з питань оренди;</value><comment>не проверено</comment></data>
+  <data name="HomeHelp2" xml:space="preserve"><value>Caritas, Diakonie та міграційні служби — з питань допомоги й перебування;</value><comment>не проверено</comment></data>
+  <data name="HomeHelp3" xml:space="preserve"><value>адвокат — консультацію за невеликого доходу оплачує Beratungshilfe, суд — Prozesskostenhilfe.</value><comment>не проверено</comment></data>
+  <data name="HomeHelpLink" xml:space="preserve"><value>Де отримати допомогу</value><comment>не проверено</comment></data>
+  <data name="HomeBlocksDraft" xml:space="preserve"><value>Чернетка: тексти цих двох блоків ще не перевірено.</value><comment>не проверено</comment></data>
+  <data name="LawName_stag" xml:space="preserve"><value>Закон про громадянство</value><comment>не проверено</comment></data>
+  <data name="FooterSource" xml:space="preserve"><value>Джерело: gesetze-im-internet.de · стан {0}</value><comment>не проверено</comment></data>
+  <data name="HelpPageTitle" xml:space="preserve"><value>Де отримати допомогу</value><comment>не проверено</comment></data>
 </root>

@@ -40,7 +40,6 @@
   <data name="Subsection" xml:space="preserve"><value>fıkra</value><comment>не проверено</comment></data>
   <data name="GermanTextNote" xml:space="preserve"><value>Kanun metni orijinal dili olan Almanca ile gösterilmektedir.</value><comment>не проверено</comment></data>
   <data name="Language" xml:space="preserve"><value>Dil</value><comment>не проверено</comment></data>
-  <data name="SuggestLanguage" xml:space="preserve"><value>Bu sayfa Türkçe olarak da mevcut</value><comment>не проверено</comment></data>
   <data name="Disclaimer" xml:space="preserve"><value>Hukuki bilgidir, hukuki danışmanlık değildir. Yalnızca resmî Almanca metin bağlayıcıdır.</value><comment>не проверено</comment></data>
   <data name="SourceNote" xml:space="preserve"><value>Kanun metinlerinin kaynağı: gesetze-im-internet.de</value><comment>не проверено</comment></data>
   <data name="NotFoundTitle" xml:space="preserve"><value>Sayfa bulunamadı</value><comment>не проверено</comment></data>
@@ -59,7 +58,6 @@
   <data name="NormStatus" xml:space="preserve"><value>Kanunun güncelliği</value><comment>не проверено</comment></data>
   <data name="LastChecked" xml:space="preserve"><value>gesetze-im-internet.de ile son karşılaştırma</value><comment>не проверено</comment></data>
   <data name="StatusNote" xml:space="preserve"><value>Tarih, metni resmî kaynakla en son ne zaman karşılaştırdığımızı gösterir — hükmün ne zamandan beri yürürlükte olduğunu değil.</value><comment>не проверено</comment></data>
-  <data name="CloseHint" xml:space="preserve"><value>Kapat</value><comment>не проверено</comment></data>
   <data name="SearchSynonym" xml:space="preserve"><value>“{0}” kanunda şöyle geçer: {1}.</value><comment>не проверено</comment></data>
   <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Sitenin sözlüğünden bir not; henüz bir hukukçu tarafından kontrol edilmedi.</value><comment>не проверено</comment></data>
   <data name="SearchFromDictionary" xml:space="preserve"><value>sözlükten</value><comment>не проверено</comment></data>
@@ -389,4 +387,26 @@
   <data name="MissedErrorConsent" xml:space="preserve"><value>Onayınız olmadan soruyu kaydedemeyiz.</value><comment>не проверено</comment></data>
   <data name="MissedErrorTooMany" xml:space="preserve"><value>Şu anda çok fazla soru geliyor. Lütfen daha sonra tekrar deneyin.</value><comment>не проверено</comment></data>
   <data name="MissedBack" xml:space="preserve"><value>Aramaya dön</value><comment>не проверено</comment></data>
+  <data name="HomeSubtitle" xml:space="preserve"><value>Durumunuzu kendi sözlerinizle anlatın – ilgili hükümleri gösterelim.</value><comment>не проверено</comment></data>
+  <data name="HomeSubtitleMore" xml:space="preserve"><value>Kanun metinleri resmîdir, kaynağa bağlantı verilir.</value><comment>не проверено</comment></data>
+  <data name="HomeFree" xml:space="preserve"><value>Ücretsiz ve kayıt olmadan.</value><comment>не проверено</comment></data>
+  <data name="TrustStripLabel" xml:space="preserve"><value>Kaynak ve güncelleme</value><comment>не проверено</comment></data>
+  <data name="TrustStripSource" xml:space="preserve"><value>Resmî metinler: gesetze-im-internet.de</value><comment>не проверено</comment></data>
+  <data name="LawsAndRegulationsCount" xml:space="preserve"><value>{0} kanun ve yönetmelik|{0} kanun ve yönetmelik</value><comment>не проверено</comment></data>
+  <data name="TopicsHeading" xml:space="preserve"><value>Hangi konuda geldiniz?</value><comment>не проверено</comment></data>
+  <data name="TopicsLede" xml:space="preserve"><value>Bir konu seçin – ya da durumunuzu yukarıdaki alana yazın.</value><comment>не проверено</comment></data>
+  <data name="HomeAllLawsLink" xml:space="preserve"><value>Tüm kanun ve yönetmelikler ({0})</value><comment>не проверено</comment></data>
+  <data name="HomeTrust1" xml:space="preserve"><value>Kanun metinleri resmî site gesetze-im-internet.de’den alınır ve düzenli olarak güncellenir.</value><comment>не проверено</comment></data>
+  <data name="HomeTrust2" xml:space="preserve"><value>Her hüküm atfı bir program tarafından kontrol edilir – uydurma madde olmaz.</value><comment>не проверено</comment></data>
+  <data name="HomeTrust3" xml:space="preserve"><value>Bu bir hukuki bilgilendirmedir, avukat danışmanlığı değildir. Hukuken bağlayıcı olan Almanca metindir.</value><comment>не проверено</comment></data>
+  <data name="HomeHelpHeading" xml:space="preserve"><value>Davanız için yardıma mı ihtiyacınız var?</value><comment>не проверено</comment></data>
+  <data name="HomeHelpIntro" xml:space="preserve"><value>Konu acilse veya mahkeme söz konusuysa insanlara başvurmanız daha iyi olur. Ücretsiz veya uygun fiyata yardım edenler:</value><comment>не проверено</comment></data>
+  <data name="HomeHelp1" xml:space="preserve"><value>Mieterverein – kira konularında;</value><comment>не проверено</comment></data>
+  <data name="HomeHelp2" xml:space="preserve"><value>Caritas, Diakonie ve göç danışma servisleri – sosyal yardımlar ve oturum konularında;</value><comment>не проверено</comment></data>
+  <data name="HomeHelp3" xml:space="preserve"><value>avukat – düşük gelirde danışmanlığı Beratungshilfe, mahkeme sürecini Prozesskostenhilfe karşılar.</value><comment>не проверено</comment></data>
+  <data name="HomeHelpLink" xml:space="preserve"><value>Nereden yardım alabilirsiniz</value><comment>не проверено</comment></data>
+  <data name="HomeBlocksDraft" xml:space="preserve"><value>Taslak: bu iki bölümün metinleri henüz kontrol edilmedi.</value><comment>не проверено</comment></data>
+  <data name="LawName_stag" xml:space="preserve"><value>Vatandaşlık Kanunu</value><comment>не проверено</comment></data>
+  <data name="FooterSource" xml:space="preserve"><value>Kaynak: gesetze-im-internet.de · durum {0}</value><comment>не проверено</comment></data>
+  <data name="HelpPageTitle" xml:space="preserve"><value>Nereden yardım alabilirsiniz</value><comment>не проверено</comment></data>
 </root>

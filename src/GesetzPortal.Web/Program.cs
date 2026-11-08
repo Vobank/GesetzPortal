@@ -177,15 +177,6 @@ app.Use(async (context, next) =>
     await next();
 });
 
-// Посетитель продолжил читать на языке страницы (переход внутри сайта) — язык выбран, подсказку о языке больше не
-// показывать (задание 08.11.2026, п. 4; SiteCookies.LanguageKeptWhileReading)
-app.Use(async (context, next) =>
-{
-    if (SiteCookies.LanguageKeptWhileReading(context) is { } kept && visible.IsVisible(kept))
-        SiteCookies.Remember(context, SiteCookies.Language, kept.Code);
-    await next();
-});
-
 // Язык страницы — из первого сегмента адреса ("/ru/…"); без него — немецкий
 var cultures = SupportedLanguages.All.Select(l => CultureInfo.GetCultureInfo(l.Code)).ToList();
 app.UseRequestLocalization(new RequestLocalizationOptions
@@ -241,13 +232,6 @@ app.MapGet("/sprache/{code}", (string code, string? zurueck, HttpContext context
     if (!SupportedLanguages.TryGet(code, out var language) || !visible.IsVisible(language)) return Results.NotFound();
     SiteCookies.Remember(context, SiteCookies.Language, language.Code);
     return Results.Redirect(SiteLanguage.SwitchTo(language, SiteCookies.LocalPath(zurueck)));
-});
-
-// Закрыть подсказку о языке и вернуться на ту же страницу
-app.MapGet("/sprache/hinweis-aus", (string? zurueck, HttpContext context) =>
-{
-    SiteCookies.Remember(context, SiteCookies.HintOff, "1");
-    return Results.Redirect("/" + SiteCookies.LocalPath(zurueck));
 });
 
 // Поиск (D24): вопрос приходит формой (POST), не в адресе; сайт открывает результаты по короткой ссылке со случайным

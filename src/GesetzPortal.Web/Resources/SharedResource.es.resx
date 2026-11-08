@@ -40,7 +40,6 @@
   <data name="Subsection" xml:space="preserve"><value>apdo.</value><comment>не проверено</comment></data>
   <data name="GermanTextNote" xml:space="preserve"><value>El texto legal se muestra en su idioma original, el alemán.</value><comment>не проверено</comment></data>
   <data name="Language" xml:space="preserve"><value>Idioma</value><comment>не проверено</comment></data>
-  <data name="SuggestLanguage" xml:space="preserve"><value>Esta página también está disponible en español</value><comment>не проверено</comment></data>
   <data name="Disclaimer" xml:space="preserve"><value>Información jurídica, no asesoramiento jurídico. Solo es vinculante el texto oficial en alemán.</value><comment>не проверено</comment></data>
   <data name="SourceNote" xml:space="preserve"><value>Fuente de los textos legales: gesetze-im-internet.de</value><comment>не проверено</comment></data>
   <data name="NotFoundTitle" xml:space="preserve"><value>Página no encontrada</value><comment>не проверено</comment></data>
@@ -59,7 +58,6 @@
   <data name="NormStatus" xml:space="preserve"><value>Versión de la ley</value><comment>не проверено</comment></data>
   <data name="LastChecked" xml:space="preserve"><value>Última comprobación con gesetze-im-internet.de</value><comment>не проверено</comment></data>
   <data name="StatusNote" xml:space="preserve"><value>La fecha indica cuándo comparamos el texto por última vez con la fuente oficial, no desde cuándo está vigente una disposición.</value><comment>не проверено</comment></data>
-  <data name="CloseHint" xml:space="preserve"><value>Cerrar</value><comment>не проверено</comment></data>
   <data name="SearchSynonym" xml:space="preserve"><value>«{0}» en la ley se denomina: {1}.</value><comment>не проверено</comment></data>
   <data name="SearchSynonymUnreviewed" xml:space="preserve"><value>Indicación del glosario del sitio, todavía no revisada por un jurista.</value><comment>не проверено</comment></data>
   <data name="SearchFromDictionary" xml:space="preserve"><value>del glosario</value><comment>не проверено</comment></data>
@@ -389,4 +387,26 @@
   <data name="MissedErrorConsent" xml:space="preserve"><value>Sin su consentimiento no podemos guardar la pregunta.</value><comment>не проверено</comment></data>
   <data name="MissedErrorTooMany" xml:space="preserve"><value>En este momento llegan muchísimas preguntas. Inténtelo más tarde.</value><comment>не проверено</comment></data>
   <data name="MissedBack" xml:space="preserve"><value>Volver a la búsqueda</value><comment>не проверено</comment></data>
+  <data name="HomeSubtitle" xml:space="preserve"><value>Describa su situación con sus propias palabras: le mostramos las normas que se aplican.</value><comment>не проверено</comment></data>
+  <data name="HomeSubtitleMore" xml:space="preserve"><value>Los textos legales son oficiales, con enlace a la fuente.</value><comment>не проверено</comment></data>
+  <data name="HomeFree" xml:space="preserve"><value>Gratis y sin registro.</value><comment>не проверено</comment></data>
+  <data name="TrustStripLabel" xml:space="preserve"><value>Fuente y actualización</value><comment>не проверено</comment></data>
+  <data name="TrustStripSource" xml:space="preserve"><value>Textos oficiales: gesetze-im-internet.de</value><comment>не проверено</comment></data>
+  <data name="LawsAndRegulationsCount" xml:space="preserve"><value>{0} ley y reglamento|{0} leyes y reglamentos</value><comment>не проверено</comment></data>
+  <data name="TopicsHeading" xml:space="preserve"><value>¿Qué le trae por aquí?</value><comment>не проверено</comment></data>
+  <data name="TopicsLede" xml:space="preserve"><value>Elija un tema – o simplemente describa su situación en el campo de arriba.</value><comment>не проверено</comment></data>
+  <data name="HomeAllLawsLink" xml:space="preserve"><value>Todas las leyes y reglamentos ({0})</value><comment>не проверено</comment></data>
+  <data name="HomeTrust1" xml:space="preserve"><value>Los textos legales proceden del sitio oficial gesetze-im-internet.de y se actualizan con regularidad.</value><comment>не проверено</comment></data>
+  <data name="HomeTrust2" xml:space="preserve"><value>Cada referencia a una norma la comprueba un programa: no hay artículos inventados.</value><comment>не проверено</comment></data>
+  <data name="HomeTrust3" xml:space="preserve"><value>Esto es información jurídica, no asesoramiento de un abogado. Solo el texto alemán es jurídicamente vinculante.</value><comment>не проверено</comment></data>
+  <data name="HomeHelpHeading" xml:space="preserve"><value>¿Necesita ayuda con su caso?</value><comment>не проверено</comment></data>
+  <data name="HomeHelpIntro" xml:space="preserve"><value>Si el asunto es urgente o hay un tribunal de por medio, es mejor acudir a personas. Ayudan gratis o a bajo coste:</value><comment>не проверено</comment></data>
+  <data name="HomeHelp1" xml:space="preserve"><value>Mieterverein – en materia de alquiler;</value><comment>не проверено</comment></data>
+  <data name="HomeHelp2" xml:space="preserve"><value>Caritas, Diakonie y los servicios de asesoramiento a migrantes – en prestaciones y residencia;</value><comment>не проверено</comment></data>
+  <data name="HomeHelp3" xml:space="preserve"><value>un abogado – con ingresos bajos, el asesoramiento lo paga la Beratungshilfe y el proceso judicial la Prozesskostenhilfe.</value><comment>не проверено</comment></data>
+  <data name="HomeHelpLink" xml:space="preserve"><value>Dónde obtener ayuda</value><comment>не проверено</comment></data>
+  <data name="HomeBlocksDraft" xml:space="preserve"><value>Borrador: los textos de estos dos apartados aún no se han revisado.</value><comment>не проверено</comment></data>
+  <data name="LawName_stag" xml:space="preserve"><value>Ley de nacionalidad</value><comment>не проверено</comment></data>
+  <data name="FooterSource" xml:space="preserve"><value>Fuente: gesetze-im-internet.de · estado {0}</value><comment>не проверено</comment></data>
+  <data name="HelpPageTitle" xml:space="preserve"><value>Dónde obtener ayuda</value><comment>не проверено</comment></data>
 </root>
