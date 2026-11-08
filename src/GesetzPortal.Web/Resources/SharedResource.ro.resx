@@ -133,6 +133,7 @@
   <data name="HomeLede" xml:space="preserve"><value>Descrieți întrebarea. Vă arătăm dispozițiile potrivite din dreptul federal.</value><comment>не проверено</comment></data>
   <data name="HomeQuestionLabel" xml:space="preserve"><value>Întrebarea dvs.</value><comment>не проверено</comment></data>
   <data name="HomePlaceholder" xml:space="preserve"><value>Descrieți situația cu propriile cuvinte – în orice limbă</value><comment>не проверено</comment></data>
+  <data name="HeaderPlaceholder" xml:space="preserve"><value>Situația dvs. cu propriile cuvinte</value><comment>не проверено</comment></data>
   <data name="HomeButton" xml:space="preserve"><value>Găsiți dispozițiile</value><comment>не проверено</comment></data>
   <data name="HomeHow" xml:space="preserve"><value>Mai întâi vă arătăm dispozițiile potrivite.</value><comment>не проверено</comment></data>
   <data name="HomeExamples" xml:space="preserve"><value>De exemplu:</value><comment>не проверено</comment></data>

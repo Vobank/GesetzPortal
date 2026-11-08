@@ -133,6 +133,7 @@
   <data name="HomeLede" xml:space="preserve"><value>Opišite svoje pitanje. Pokazat ćemo odgovarajuće propise saveznog prava.</value><comment>не проверено</comment></data>
   <data name="HomeQuestionLabel" xml:space="preserve"><value>Vaše pitanje</value><comment>не проверено</comment></data>
   <data name="HomePlaceholder" xml:space="preserve"><value>Opišite situaciju svojim riječima – na bilo kojem jeziku</value><comment>не проверено</comment></data>
+  <data name="HeaderPlaceholder" xml:space="preserve"><value>Vaša situacija vlastitim riječima</value><comment>не проверено</comment></data>
   <data name="HomeButton" xml:space="preserve"><value>Pronađi propise</value><comment>не проверено</comment></data>
   <data name="HomeHow" xml:space="preserve"><value>Najprije pokazujemo odgovarajuće propise.</value><comment>не проверено</comment></data>
   <data name="HomeExamples" xml:space="preserve"><value>Na primjer:</value><comment>не проверено</comment></data>

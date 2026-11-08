@@ -131,6 +131,7 @@
   <data name="HomeLede" xml:space="preserve"><value>Опишите свой вопрос. Мы покажем подходящие нормы федерального права.</value></data>
   <data name="HomeQuestionLabel" xml:space="preserve"><value>Ваш вопрос</value></data>
   <data name="HomePlaceholder" xml:space="preserve"><value>Опишите ситуацию своими словами — на любом языке</value></data>
+  <data name="HeaderPlaceholder" xml:space="preserve"><value>Ваша ситуация своими словами</value></data>
   <data name="HomeButton" xml:space="preserve"><value>Найти нормы</value></data>
   <data name="HomeHow" xml:space="preserve"><value>Сначала покажем подходящие нормы.</value></data>
   <data name="HomeExamples" xml:space="preserve"><value>Например:</value></data>

@@ -133,6 +133,7 @@
   <data name="HomeLede" xml:space="preserve"><value>Descreva a sua pergunta. Mostramos as normas pertinentes do direito federal.</value><comment>не проверено</comment></data>
   <data name="HomeQuestionLabel" xml:space="preserve"><value>A sua pergunta</value><comment>не проверено</comment></data>
   <data name="HomePlaceholder" xml:space="preserve"><value>Descreva a situação por palavras suas – em qualquer língua</value><comment>не проверено</comment></data>
+  <data name="HeaderPlaceholder" xml:space="preserve"><value>A sua situação por palavras suas</value><comment>не проверено</comment></data>
   <data name="HomeButton" xml:space="preserve"><value>Encontrar normas</value><comment>не проверено</comment></data>
   <data name="HomeHow" xml:space="preserve"><value>Primeiro mostramos as normas pertinentes.</value><comment>не проверено</comment></data>
   <data name="HomeExamples" xml:space="preserve"><value>Por exemplo:</value><comment>не проверено</comment></data>

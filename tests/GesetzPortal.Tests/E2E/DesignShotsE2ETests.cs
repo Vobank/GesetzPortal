@@ -1,0 +1,57 @@
+using Microsoft.Playwright;
+
+namespace GesetzPortal.Tests.E2E;
+
+/// <summary>
+/// Снимки страниц «до/после» для владельца (задание 08.11.2026): не проверка, а инструмент. Запуск:
+/// <code>
+/// $env:GESETZPORTAL_E2E="1"; $env:GESETZPORTAL_DESIGN_SHOTS="docs\design\2026-11-08\before"
+/// $env:GESETZPORTAL_DESIGN_PAGES="/ru,/ru/gesetze"; $env:GESETZPORTAL_DESIGN_WIDTHS="360,1920"   # по умолчанию 360, 768, 1280, 1920
+/// $env:GESETZPORTAL_DESIGN_FULL="1"   # вся страница, а не первый экран
+/// dotnet test GesetzPortal.slnx --filter FullyQualifiedName~DesignShots
+/// </code>
+/// Имя файла: «ширина-адрес.png». Без GESETZPORTAL_DESIGN_SHOTS ничего не делает.
+/// </summary>
+[Collection("E2E")]
+[Trait("Category", "E2E")]
+public class DesignShotsE2ETests(SiteFixture site)
+{
+    [E2EFact]
+    public async Task Save_design_shots()
+    {
+        if (Environment.GetEnvironmentVariable("GESETZPORTAL_DESIGN_SHOTS") is not { Length: > 0 } dir) return;
+        Directory.CreateDirectory(dir);
+        var pages = (Environment.GetEnvironmentVariable("GESETZPORTAL_DESIGN_PAGES") ?? "/ru,/de")
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        var widths = (Environment.GetEnvironmentVariable("GESETZPORTAL_DESIGN_WIDTHS") ?? "360,768,1280,1920")
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(int.Parse);
+        var full = Environment.GetEnvironmentVariable("GESETZPORTAL_DESIGN_FULL") == "1";
+
+        foreach (var width in widths)
+        {
+            var phone = width < 600;
+            await using var context = await site.Browser.NewContextAsync(new()
+            {
+                ViewportSize = new() { Width = width, Height = phone ? 780 : width < 1000 ? 1024 : 1000 },
+                DeviceScaleFactor = phone ? 2 : 1, IsMobile = phone, HasTouch = phone, Locale = "ru-RU", ColorScheme = ColorScheme.Light,
+            });
+            var page = await context.NewPageAsync();
+            foreach (var path in pages)
+            {
+                // «путь#селектор» — снимок после нажатия на элемент (например, фокус в поле поиска)
+                var parts = path.Split('#', 2);
+                await page.GotoAsync(site.BaseUrl + parts[0]);
+                if (parts.Length == 2) await page.Locator(parts[1]).First.ClickAsync();
+                var name = $"{width}-{Slug(path)}.png";
+                await page.ScreenshotAsync(new() { Path = Path.Combine(dir, name), FullPage = full });
+            }
+        }
+    }
+
+    private static string Slug(string path)
+    {
+        var s = new string(path.Trim('/').Select(c => char.IsLetterOrDigit(c) ? c : '-').ToArray()).Trim('-');
+        while (s.Contains("--", StringComparison.Ordinal)) s = s.Replace("--", "-", StringComparison.Ordinal);
+        return s.Length == 0 ? "start" : s;
+    }
+}

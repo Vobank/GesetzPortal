@@ -133,6 +133,7 @@
   <data name="HomeLede" xml:space="preserve"><value>Décrivez votre question. Nous affichons les dispositions pertinentes du droit fédéral.</value><comment>не проверено</comment></data>
   <data name="HomeQuestionLabel" xml:space="preserve"><value>Votre question</value><comment>не проверено</comment></data>
   <data name="HomePlaceholder" xml:space="preserve"><value>Décrivez la situation avec vos propres mots – dans toutes les langues</value><comment>не проверено</comment></data>
+  <data name="HeaderPlaceholder" xml:space="preserve"><value>Votre situation, avec vos mots</value><comment>не проверено</comment></data>
   <data name="HomeButton" xml:space="preserve"><value>Trouver les dispositions</value><comment>не проверено</comment></data>
   <data name="HomeHow" xml:space="preserve"><value>Nous affichons d’abord les dispositions pertinentes.</value><comment>не проверено</comment></data>
   <data name="HomeExamples" xml:space="preserve"><value>Par exemple :</value><comment>не проверено</comment></data>

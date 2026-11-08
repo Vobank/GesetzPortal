@@ -133,6 +133,7 @@
   <data name="HomeLede" xml:space="preserve"><value>Sorunuzu anlatın. Federal hukukun ilgili hükümlerini gösterelim.</value><comment>не проверено</comment></data>
   <data name="HomeQuestionLabel" xml:space="preserve"><value>Sorunuz</value><comment>не проверено</comment></data>
   <data name="HomePlaceholder" xml:space="preserve"><value>Durumu kendi sözlerinizle anlatın — her dilde</value><comment>не проверено</comment></data>
+  <data name="HeaderPlaceholder" xml:space="preserve"><value>Durumunuz, kendi sözlerinizle</value><comment>не проверено</comment></data>
   <data name="HomeButton" xml:space="preserve"><value>Hükümleri bul</value><comment>не проверено</comment></data>
   <data name="HomeHow" xml:space="preserve"><value>Önce ilgili hükümleri gösteriyoruz.</value><comment>не проверено</comment></data>
   <data name="HomeExamples" xml:space="preserve"><value>Örneğin:</value><comment>не проверено</comment></data>

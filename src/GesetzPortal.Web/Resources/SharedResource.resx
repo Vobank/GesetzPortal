@@ -131,6 +131,7 @@
   <data name="HomeLede" xml:space="preserve"><value>Beschreiben Sie Ihre Frage. Wir zeigen die passenden Vorschriften des Bundesrechts.</value></data>
   <data name="HomeQuestionLabel" xml:space="preserve"><value>Ihre Frage</value></data>
   <data name="HomePlaceholder" xml:space="preserve"><value>Beschreiben Sie die Situation mit eigenen Worten – in jeder Sprache</value></data>
+  <data name="HeaderPlaceholder" xml:space="preserve"><value>Ihre Situation in eigenen Worten</value></data>
   <data name="HomeButton" xml:space="preserve"><value>Vorschriften finden</value></data>
   <data name="HomeHow" xml:space="preserve"><value>Zuerst zeigen wir die passenden Vorschriften.</value></data>
   <data name="HomeExamples" xml:space="preserve"><value>Zum Beispiel:</value></data>

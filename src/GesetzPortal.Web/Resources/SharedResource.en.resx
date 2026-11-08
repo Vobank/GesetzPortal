@@ -131,6 +131,7 @@
   <data name="HomeLede" xml:space="preserve"><value>Describe your question. We show the matching provisions of federal law.</value></data>
   <data name="HomeQuestionLabel" xml:space="preserve"><value>Your question</value></data>
   <data name="HomePlaceholder" xml:space="preserve"><value>Describe the situation in your own words – in any language</value></data>
+  <data name="HeaderPlaceholder" xml:space="preserve"><value>Your situation in your own words</value></data>
   <data name="HomeButton" xml:space="preserve"><value>Find provisions</value></data>
   <data name="HomeHow" xml:space="preserve"><value>First we show the matching provisions.</value></data>
   <data name="HomeExamples" xml:space="preserve"><value>For example:</value></data>

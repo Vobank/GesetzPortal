@@ -133,6 +133,7 @@
   <data name="HomeLede" xml:space="preserve"><value>Опишіть своє запитання. Ми покажемо відповідні норми федерального права.</value><comment>не проверено</comment></data>
   <data name="HomeQuestionLabel" xml:space="preserve"><value>Ваше запитання</value><comment>не проверено</comment></data>
   <data name="HomePlaceholder" xml:space="preserve"><value>Опишіть ситуацію своїми словами — будь-якою мовою</value><comment>не проверено</comment></data>
+  <data name="HeaderPlaceholder" xml:space="preserve"><value>Ваша ситуація своїми словами</value><comment>не проверено</comment></data>
   <data name="HomeButton" xml:space="preserve"><value>Знайти норми</value><comment>не проверено</comment></data>
   <data name="HomeHow" xml:space="preserve"><value>Спершу покажемо відповідні норми.</value><comment>не проверено</comment></data>
   <data name="HomeExamples" xml:space="preserve"><value>Наприклад:</value><comment>не проверено</comment></data>
