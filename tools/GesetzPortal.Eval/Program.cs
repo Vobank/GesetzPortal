@@ -291,7 +291,11 @@ async Task RunAsync(string provider, string modelName, string think, int maxToke
     if (provider.Equals("Anthropic", StringComparison.OrdinalIgnoreCase) && runBudget <= 0)
         throw new InvalidOperationException("Платная модель: задайте GESETZPORTAL_RUN_BUDGET_USD (предел расходов на прогон).");
     var prompts = LoadPrompts();
-    var outDir = Path.Combine(dir, "answers", SafeName(model.Name));
+    // GESETZPORTAL_VERIFY_NORMS=1 — второй заход (C15): ответы — в answers/<модель>-check/
+    var verify = Environment.GetEnvironmentVariable("GESETZPORTAL_VERIFY_NORMS") == "1";
+    options.VerifyNorms = verify;
+    var verifyService = verify ? new ConsultationService(db, search, model, options) : null;
+    var outDir = Path.Combine(dir, "answers", SafeName(model.Name) + (verify ? "-check" : ""));
     Directory.CreateDirectory(outDir);
     var system = await File.ReadAllTextAsync(Path.Combine(dir, "system.txt"));
 
@@ -301,8 +305,21 @@ async Task RunAsync(string provider, string modelName, string think, int maxToke
         if (File.Exists(file)) continue;
 
         // Как на сайте: ответ не на языке вопроса — повторный запрос с напоминанием (C5)
-        var context = new ConsultationContext(p.Question, [], system, p.User);
-        var checkedReply = await ConsultationService.CompleteAsync(model, context, p.Lang, options.RetryWrongLanguage, CancellationToken.None);
+        var context = new ConsultationContext(p.Question,
+            p.Norms.Select(n => new ContextNorm(n.NormId, n.LawSlug, n.Segment, n.Citation, n.Title, n.LawTitle, "")).ToList(), system, p.User);
+        LanguageCheckedReply checkedReply;
+        if (verifyService is not null)
+        {
+            // Второй заход (C15): черновик — в <id>.draft.txt, добавленные нормы — в <id>.added.json
+            var (_, reply2, added, draftText) = await verifyService.CompleteWithCheckAsync(context, p.Lang, CancellationToken.None);
+            checkedReply = reply2;
+            await File.WriteAllTextAsync(Path.Combine(outDir, $"{p.Id}.draft.txt"), draftText);
+            await File.WriteAllTextAsync(Path.Combine(outDir, $"{p.Id}.added.json"), JsonSerializer.Serialize(
+                added.Select(n => new PromptNorm(n.NormId, n.LawSlug, n.Segment, n.Citation, n.Title, n.LawTitle)).ToList(), json));
+            if (added.Count > 0) Console.WriteLine($"{p.Id}: второй заход, добавлено: {string.Join(", ", added.Select(n => n.Citation))}");
+        }
+        else
+            checkedReply = await ConsultationService.CompleteAsync(model, context, p.Lang, options.RetryWrongLanguage, CancellationToken.None);
         if (checkedReply.FirstAttempt is { } first)
             await File.WriteAllTextAsync(Path.Combine(outDir, $"{p.Id}.first.txt"), first.Text);
         var reply = checkedReply.Reply;
@@ -431,14 +448,18 @@ async Task ScoreAsync()
             var metaFile = Path.Combine(answersRoot, modelDir, $"{p.Id}.meta.json");
             var meta = File.Exists(metaFile) ? JsonSerializer.Deserialize<Meta>(await File.ReadAllTextAsync(metaFile), json) : null;
 
-            var norms = p.Norms.Select(n => new ContextNorm(n.NormId, n.LawSlug, n.Segment, n.Citation, n.Title, n.LawTitle, "")).ToList();
+            // Нормы второго захода (C15) — тоже показаны модели
+            var addedFile = Path.Combine(answersRoot, modelDir, $"{p.Id}.added.json");
+            var added = File.Exists(addedFile) ? JsonSerializer.Deserialize<List<PromptNorm>>(await File.ReadAllTextAsync(addedFile), json)! : [];
+            var shownNorms = p.Norms.Concat(added).ToList();
+            var norms = shownNorms.Select(n => new ContextNorm(n.NormId, n.LawSlug, n.Segment, n.Citation, n.Title, n.LawTitle, "")).ToList();
             var context = new ConsultationContext(p.Question, norms, ConsultationPrompt.System, p.User);
             var result = await service.EvaluateAsync(context, modelDir,
                 new ChatReply(text, meta?.InputTokens, meta?.OutputTokens, TimeSpan.FromSeconds(meta?.Seconds ?? 0), meta?.StopReason),
                 CancellationToken.None);
 
             var key = (string slug, string segment) => $"{slug}/{segment}";
-            var expectedInContext = p.Expected.Any(e => p.Norms.Any(n => key(n.LawSlug, n.Segment) == e));
+            var expectedInContext = p.Expected.Any(e => shownNorms.Any(n => key(n.LawSlug, n.Segment) == e));
             var refused = result.Status is ConsultationStatus.NoBasis or ConsultationStatus.OffTopic;
             // Верно: отказ на вопрос без основания; ответ, если нужная норма найдена;
             // если поиск нужную норму не нашёл — верен и ответ по найденному, и честный отказ

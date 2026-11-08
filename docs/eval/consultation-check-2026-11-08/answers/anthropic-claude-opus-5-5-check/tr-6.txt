@@ -1,0 +1,15 @@
+STATUS: ANSWER
+Kural olarak hayır, ancak bu yalnızca Kündigungsschutzgesetz (KSchG) uygulanıyorsa geçerlidir. KSchG uygulanıyorsa, nedensiz bir işten çıkarma (Kündigung) sosyal açıdan haklı değildir (sozial ungerechtfertigt) ve hükümsüzdür (rechtsunwirksam). İş ilişkinizin süresi ve işyerinin büyüklüğü belirleyicidir.
+
+FRIST: Hükümsüzlüğü ileri sürmek için yazılı işten çıkarmanın tebliğinden itibaren üç hafta içinde iş mahkemesine (Arbeitsgericht) dava açılmalıdır (§ 4 Satz 1 KSchG).
+
+**Gerekçe:**
+
+- **KSchG'nin koruması:** İş ilişkisi aynı işletmede veya şirkette kesintisiz olarak altı aydan uzun sürmüşse, sosyal açıdan haklı olmayan işten çıkarma hükümsüzdür (§ 1 Abs. 1 KSchG). İşten çıkarma ancak şu nedenlerden birine dayanıyorsa haklıdır: çalışanın kişisinden kaynaklanan nedenler, çalışanın davranışından kaynaklanan nedenler veya acil işletme gereklilikleri („dringende betriebliche Erfordernisse“) (§ 1 Abs. 2 Satz 1 KSchG). İşten çıkarmayı gerektiren olguları işveren ispat etmek zorundadır (§ 1 Abs. 2 Satz 4 KSchG).
+- **İşyeri büyüklüğü:** Bu koruma, düzenli olarak beş veya daha az çalışanı olan işyerlerinde uygulanmaz. İş ilişkisi 31.12.2003'ten sonra başlamışsa sınır on çalışandır. Kısmi süreli çalışanlar 0,5 veya 0,75 olarak sayılır (§ 23 Abs. 1 KSchG). Ancak üç haftalık dava süresi küçük işyerlerinde de geçerlidir (§ 23 Abs. 1 Satz 2 KSchG).
+- **Süreyi kaçırmanın sonucu:** Dava zamanında açılmazsa işten çıkarma baştan itibaren geçerli sayılır (§ 7 KSchG).
+- **Her durumda geçerli şartlar:** İşten çıkarma yazılı şekilde (Schriftform) yapılmalıdır, elektronik form yeterli değildir (§ 623 BGB). Ayrıca fesih bildirim süresine (Kündigungsfrist) uyulmalıdır. Bu süre temel olarak dört haftadır ve kıdem arttıkça uzar (§ 622 Abs. 1, 2 BGB). Deneme süresinde iki haftadır (§ 622 Abs. 3 BGB).
+- **Haklı nedenle bildirimsiz fesih (außerordentliche Kündigung):** Bu fesih için önemli bir neden („wichtiger Grund“) gerekir. Fesih, ilgili olguların öğrenilmesinden itibaren iki hafta içinde yapılmalıdır (§ 626 Abs. 1, 2 BGB). Hükümsüzlüğü de yalnızca § 4 Satz 1 KSchG'ye göre dava yoluyla ileri sürülebilir (§ 13 Abs. 1 KSchG).
+- **Özel koruma:** Örneğin işçi temsilciliği (Betriebsrat) üyeleri ancak önemli bir neden varsa işten çıkarılabilir (§ 15 Abs. 1 KSchG).
+
+Normen: § 1 KSchG, § 4 KSchG, § 7 KSchG, § 13 KSchG, § 15 KSchG, § 23 KSchG, § 622 BGB, § 623 BGB, § 626 BGB

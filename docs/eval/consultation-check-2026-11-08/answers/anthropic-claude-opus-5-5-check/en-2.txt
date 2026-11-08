@@ -1,0 +1,29 @@
+STATUS: ANSWER
+If the Kündigungsschutzgesetz applies to you, a notice of termination (Kündigung) that is socially unjustified (sozial ungerechtfertigt) is legally ineffective. It applies if your employment has lasted more than six months and your workplace is above a certain size. However, you must challenge the termination in court in time, or it is treated as valid.
+
+FRIST: Action (Klage) at the Labour Court (Arbeitsgericht): within three weeks after receiving the written notice of termination (§ 4 Satz 1 KSchG).
+
+**When the protection applies**
+- The employment relationship must have lasted in the same business or company "ohne Unterbrechung länger als sechs Monate" (§ 1 Abs. 1 KSchG).
+- Size of the workplace (§ 23 Abs. 1 KSchG):
+  - The protection does not apply in workplaces that regularly employ five or fewer employees (§ 23 Abs. 1 Satz 2 KSchG).
+  - For employees whose employment began after 31 December 2003, it does not apply if there are ten or fewer employees (§ 23 Abs. 1 Satz 3 KSchG).
+  - Trainees are not counted. Part-time employees count as 0.5 if they work up to 20 hours a week and 0.75 if they work up to 30 hours (§ 23 Abs. 1 Satz 4 KSchG).
+
+**What counts as a socially justified reason**
+- A termination is socially justified only if it is based on one of three kinds of reasons (§ 1 Abs. 2 Satz 1 KSchG):
+  - reasons relating to the employee's person,
+  - reasons relating to the employee's conduct, or
+  - urgent operational requirements.
+- It is also unjustified if you could continue working elsewhere in the business, including after retraining or on changed terms, under the conditions of § 1 Abs. 2 Satz 2 und 3 KSchG.
+- The employer must prove the facts that justify the termination (§ 1 Abs. 2 Satz 4 KSchG).
+- Termination for operational reasons is still unjustified if the employer did not properly consider four social factors (§ 1 Abs. 3 KSchG): length of service, age, maintenance obligations and severe disability.
+
+**Deadline and its consequence**
+- If you do not file the action within the three-week deadline, the termination "gilt … als von Anfang an rechtswirksam" (§ 7 KSchG). This means it counts as valid from the start, even if it was unjustified.
+
+**Special cases**
+- Termination for good cause without notice (fristlose Kündigung aus wichtigem Grund) follows separate rules. It is only possible within two weeks after the employer learns of the relevant facts (§ 626 Abs. 1 und 2 BGB).
+- Members of a works council (Betriebsrat) and some other employee representatives have additional protection (§ 15 KSchG).
+
+Normen: § 1 KSchG, § 4 KSchG, § 7 KSchG, § 15 KSchG, § 23 KSchG, § 626 BGB

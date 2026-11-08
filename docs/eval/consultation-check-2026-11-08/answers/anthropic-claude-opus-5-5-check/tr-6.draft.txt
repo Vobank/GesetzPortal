@@ -1,0 +1,14 @@
+STATUS: ANSWER
+İş ilişkiniz (Arbeitsverhältnis) aynı işletmede veya şirkette kesintisiz altı aydan uzun sürdüyse, işveren sizi ancak kişinize, davranışınıza veya acil işletme gereklerine dayanan bir sebeple geçerli şekilde işten çıkarabilir (fesih, Kündigung). Böyle bir sebep yoksa fesih hükümsüzdür (§ 1 Abs. 1, 2 KSchG). Bunu ileri sürmek için kısa bir süre içinde dava açmanız gerekir.
+FRIST: Feshin geçersizliğinin tespiti için iş mahkemesinde (Arbeitsgericht) dava, yazılı fesih bildiriminin size ulaşmasından itibaren üç hafta içinde açılmalıdır (§ 4 Satz 1 KSchG).
+
+**Gerekçe:**
+- Altı aydan uzun süren bir iş ilişkisinde fesih, sosyal açıdan haklı değilse (sozial ungerechtfertigt) hükümsüzdür: „ist rechtsunwirksam, wenn sie sozial ungerechtfertigt ist“ (§ 1 Abs. 1 KSchG).
+- Fesih, işçinin kişisinden veya davranışından kaynaklanan sebeplere ya da işçinin işletmede çalışmaya devam etmesine engel olan acil işletme gereklerine dayanmıyorsa sosyal açıdan haklı değildir. Feshi gerektiren olguları işveren ispatlamak zorundadır (§ 1 Abs. 2 KSchG).
+- İşletme gerekleriyle yapılan fesihte işveren, kıdemi, yaşı, bakım yükümlülüklerini ve ağır engelliliği yeterince dikkate almamışsa fesih yine sosyal açıdan haklı değildir. Bu seçimin sebeplerini işverenden talep edebilirsiniz (§ 1 Abs. 3 KSchG).
+- İş ilişkiniz altı ayı aşmadıysa § 1 KSchG uygulanmaz. Bu durumda işveren yalnızca fesih bildirim süresine (Kündigungsfrist) uymak zorundadır. Bu süre temel olarak dört haftadır ve ayın on beşine ya da sonuna göre işler. Kararlaştırılmış bir deneme süresinde iki haftadır (§ 622 Abs. 1, 3 BGB). Kıdeme göre işverenin uyacağı süre uzar (§ 622 Abs. 2 BGB).
+- Haklı nedenle bildirimsiz fesih (außerordentliche Kündigung) için önemli bir sebep (wichtiger Grund) gerekir. Bu fesih, işverenin ilgili olguları öğrenmesinden itibaren iki hafta içinde yapılmalıdır (§ 626 Abs. 1, 2 BGB). Bu feshin geçersizliği de yalnızca § 4 Satz 1 KSchG'ye göre açılacak davayla ileri sürülebilir (§ 13 Abs. 1 KSchG).
+- İşçi temsilciliği (Betriebsrat) üyeleri gibi bazı kişiler için olağan fesih kural olarak yasaktır (§ 15 KSchG).
+
+Normen: § 1 KSchG; § 4 KSchG; § 13 KSchG; § 15 KSchG; § 622 BGB; § 626 BGB
+CHECK: § 23 KSchG; § 7 KSchG; § 623 BGB

@@ -1,0 +1,42 @@
+[
+  {
+    "normId": 6547,
+    "lawSlug": "kschg",
+    "segment": "23",
+    "citation": "§ 23 KSchG",
+    "title": "Geltungsbereich",
+    "lawTitle": "Kündigungsschutzgesetz"
+  },
+  {
+    "normId": 6528,
+    "lawSlug": "kschg",
+    "segment": "4",
+    "citation": "§ 4 KSchG",
+    "title": "Anrufung des Arbeitsgerichts",
+    "lawTitle": "Kündigungsschutzgesetz"
+  },
+  {
+    "normId": 6531,
+    "lawSlug": "kschg",
+    "segment": "7",
+    "citation": "§ 7 KSchG",
+    "title": "Wirksamwerden der Kündigung",
+    "lawTitle": "Kündigungsschutzgesetz"
+  },
+  {
+    "normId": 1788,
+    "lawSlug": "bgb",
+    "segment": "626",
+    "citation": "§ 626 BGB",
+    "title": "Fristlose Kündigung aus wichtigem Grund",
+    "lawTitle": "Bürgerliches Gesetzbuch"
+  },
+  {
+    "normId": 1784,
+    "lawSlug": "bgb",
+    "segment": "622",
+    "citation": "§ 622 BGB",
+    "title": "Kündigungsfristen bei Arbeitsverhältnissen",
+    "lawTitle": "Bürgerliches Gesetzbuch"
+  }
+]

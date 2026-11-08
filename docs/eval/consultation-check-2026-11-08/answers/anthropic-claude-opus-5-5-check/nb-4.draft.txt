@@ -1,0 +1,21 @@
+STATUS: ANSWER
+Elimdeki hükümlere göre otoyollarda (Autobahnen) belirli araç türleri için kanuni bir azami hız (zulässige Höchstgeschwindigkeit) vardır: çoğu ağır araç ve römorklu araç için 80 km/h, bazıları için 60 km/h, şartları sağlayan otobüsler için 100 km/h. Römorksuz binek otomobiller için bu hükümlerde genel bir azami hız yer almıyor. Ancak yetkili makamlar trafik işaretleriyle (Verkehrszeichen) hız sınırı koyabilir.
+
+**Gerekçe**
+
+1. **Belirli araçlar için kanuni sınırlar:** § 18 Abs. 5 StVO'ya göre otoyollarda azami hız „auch unter günstigsten Umständen“, yani en elverişli koşullarda bile şöyledir:
+   - **80 km/h:** İzin verilen toplam ağırlığı (zulässige Gesamtmasse) 3,5 tonu aşan motorlu taşıtlar (binek otomobiller hariç). Ayrıca römorklu binek otomobiller, kamyonlar, karavanlar ve çekiciler ile römorksuz veya yalnızca bagaj römorklu otobüsler (§ 18 Abs. 5 Nr. 1 StVO).
+   - **60 km/h:** Römorklu motosikletler, iki römorklu çekiciler ile römorklu otobüsler veya oturacak yer kalmamış yolcu taşıyan otobüsler (§ 18 Abs. 5 Nr. 2 StVO).
+   - **100 km/h:** Hız sınırlayıcı, emniyet kemeri ve tescil kaydı gibi teknik şartları sağlayan römorksuz otobüsler (§ 18 Abs. 5 Nr. 3 StVO).
+
+2. **Yerleşim yeri içindeki otoyollar:** Yerleşim yeri (geschlossene Ortschaft) içinden geçen otoyollarda da 50 km/h'den hızlı gidilebilir (§ 18 Abs. 5 Satz 1 StVO).
+
+3. **Trafik işaretiyle konulan sınırlar:** Karayolu trafik idareleri (Straßenverkehrsbehörden), trafik güvenliği veya düzeni nedeniyle belirli yolların kullanımını kısıtlayabilir. Bunun nedenleri arasında halkın gürültü ve egzoz gazlarından korunması da vardır (§ 45 Abs. 1 StVO). Bu düzenlemeyi trafik işaretleri ve trafik tesisleriyle yaparlar (§ 45 Abs. 4 StVO).
+
+4. **Diğer kurallar:** Otoyolu yalnızca yapısal azami hızı 60 km/h'yi aşan motorlu taşıtlar kullanabilir (§ 18 Abs. 1 StVO). Hız sınırının aşılması halinde uygulanacak para cezaları ve sürüş yasakları BKatV ekindeki Tablo 1'de düzenlenmiştir (Anhang BKatV Tabelle 1).
+
+Römorksuz binek otomobiller için genel hız kurallarını düzenleyen § 3 StVO ve bir tavsiye hızı (Richtgeschwindigkeit) olup olmadığı, elimdeki hükümler arasında bulunmuyor.
+
+Normen: § 18 Abs. 1, Abs. 5 StVO; § 45 Abs. 1, Abs. 4 StVO; Anhang BKatV Tabelle 1
+
+CHECK: § 3 StVO; § 1 BABRiGeschwV; § 41 StVO

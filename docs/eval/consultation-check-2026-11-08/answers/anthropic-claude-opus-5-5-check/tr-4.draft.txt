@@ -1,0 +1,25 @@
+STATUS: ANSWER
+Kısaca: Almanya'da beş yıldır yasal olarak olağan ikametgâhı (gewöhnlicher Aufenthalt) bulunan bir yabancı, kimliği ve vatandaşlığı açıksa ve § 10 Abs. 1 StAG'daki şartları karşılıyorsa, başvuru üzerine vatandaşlığa alınır (Einbürgerung). Alman vatandaşlarının eşleri için daha kısa süreler geçerlidir. Ayrıca takdire bağlı bir vatandaşlığa alınma yolu da vardır.
+
+**1. Genel hak (§ 10 StAG)**
+- Beş yıllık yasal ikamet ve hukuki işlem ehliyeti (handlungsfähig) ya da yasal temsil gerekir (§ 10 Abs. 1 Satz 1 StAG).
+- Başvuran, özgürlükçü demokratik temel düzene (freiheitliche demokratische Grundordnung) bağlılığını beyan etmelidir. Ayrıca anayasaya aykırı faaliyetler yürütmediğini açıklamalıdır (§ 10 Abs. 1 Satz 1 Nr. 1 StAG).
+- Almanya'nın nasyonal sosyalizmden doğan tarihî sorumluluğunu, özellikle Yahudi yaşamının korunmasını kabul etmelidir (§ 10 Abs. 1 Satz 1 Nr. 1a StAG).
+- Süresiz bir oturum hakkı, Mavi Kart AB veya kanunda sayılmayan amaçlar için verilmiş bir oturum hakkı belgesi (Aufenthaltstitel) gerekir (§ 10 Abs. 1 Satz 1 Nr. 2 StAG).
+- Kendisinin ve bakmakla yükümlü olduğu aile bireylerinin geçimini SGB II veya SGB XII yardımı almadan sağlayabilmelidir. Bunun istisnaları vardır, örneğin son 24 ayın en az 20'sinde tam zamanlı çalışmış olmak (§ 10 Abs. 1 Satz 1 Nr. 3 StAG).
+- Cezai mahkûmiyeti bulunmamalıdır (§ 10 Abs. 1 Satz 1 Nr. 5 StAG).
+- Yeterli Almanca bilgisi gerekir. Bu, B1 düzeyinde bir dil sınavıyla karşılanır (§ 10 Abs. 1 Satz 1 Nr. 6, Abs. 4 Satz 1 StAG). Ağır durumlarda günlük hayatta sözlü olarak anlaşabilmek yeterli olabilir (§ 10 Abs. 4a StAG).
+- Hukuk ve toplum düzeni hakkında bilgi gerekir. Bu bilgi kural olarak vatandaşlık testiyle (Einbürgerungstest) kanıtlanır. Hazırlık kurslarına katılım zorunlu değildir (§ 10 Abs. 1 Satz 1 Nr. 7, Abs. 5 StAG).
+- Hastalık, engellilik veya yaş nedeniyle dil ve bilgi şartlarından muaf tutulmak mümkündür (§ 10 Abs. 6 StAG).
+- Eş ve reşit olmayan çocuklar, beş yıl şartını henüz doldurmamış olsalar bile birlikte vatandaşlığa alınabilir (§ 10 Abs. 2 StAG).
+
+**2. Alman vatandaşlarının eşleri (§ 9 StAG)**
+- Üç yıllık yasal ikamet ve iki yıllık evlilik yeterlidir. Diğer şartlar § 10 Abs. 1 StAG'daki gibidir (§ 9 Abs. 1 Satz 1 StAG).
+- Evlilik üç yıldır sürüyorsa, kamu yararı gerekçesiyle ikamet süresi kısaltılabilir (§ 9 Abs. 1 Satz 2 StAG).
+
+**3. Takdire bağlı vatandaşlığa alınma (§ 8 StAG)**
+- Şartlar şunlardır: yasal ikamet, açıklığa kavuşmuş kimlik, sabıkasızlık, kendi konutu veya barınağı olması ve geçimini sağlayabilmesi (§ 8 Abs. 1 StAG).
+- Kamu yararı veya özel bir mağduriyet (besondere Härte) halinde bazı şartlardan vazgeçilebilir (§ 8 Abs. 2 StAG).
+
+Normen: § 8 Abs. 1, 2 StAG; § 9 Abs. 1 StAG; § 10 Abs. 1, 2, 4, 4a, 5, 6 StAG
+CHECK: § 34 StAG; § 11 StAG; § 12 StAG; § 12a StAG; § 1 EinbTestV

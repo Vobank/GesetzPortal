@@ -66,8 +66,53 @@ public static partial class ConsultationPrompt
            Only a deadline that the provisions state; otherwise no such line.
         """;
 
+    /// <summary>
+    /// Второй заход (C15, решение владельца 08.11.2026): правило 9 для черновика — модель называет нормы, которых нет среди
+    /// показанных и которые нужны для полного ответа (соседние нормы, постановления). Код достаёт их текст из базы
+    /// (несуществующие выбрасывает), и ответ пишется заново с ними.
+    /// </summary>
+    public const string CheckRule = """
+        9. After everything else, if a complete answer needs provisions that are NOT in <norms> — for example a neighbouring
+           section of the same law (scope, thresholds, exceptions, deadlines) or an ordinance (Verordnung) — add one last
+           line "CHECK: " with up to 5 such provisions in citation format, separated by semicolons, for example
+           "CHECK: § 23 KSchG; § 1 BABRiGeschwV". The website will look them up and give you their text. Name only
+           provisions you expect to exist, and do not cite them in the answer itself. If nothing is missing, write no CHECK line.
+        """;
+
+    /// <summary>Инструкции черновика: обычные + правило 9 (CHECK).</summary>
+    public static string SystemWithCheck => System.TrimEnd() + "\n" + CheckRule;
+
+    /// <summary>Строка «CHECK: …» из ответа: текст без неё и названные нормы (каждая — как написала модель).</summary>
+    public static (string Text, IReadOnlyList<string> Requested) SplitCheck(string reply)
+    {
+        var requested = new List<string>();
+        var text = CheckLineRegex().Replace(reply, m =>
+        {
+            requested.AddRange(m.Groups["list"].Value.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+            return "";
+        });
+        return (text.TrimEnd(), requested);
+    }
+
+    /// <summary>Нормы второго захода — в конец &lt;norms&gt; того же запроса (термины и глоссарий не меняются).</summary>
+    public static string AppendNorms(string user, int shownCount, IReadOnlyList<ContextNorm> added)
+    {
+        var i = user.IndexOf("</norms>", StringComparison.Ordinal);
+        if (i < 0 || added.Count == 0) return user;
+        var sb = new StringBuilder();
+        for (var k = 0; k < added.Count; k++)
+        {
+            var n = added[k];
+            var title = n.Title is null ? "" : $" – {n.Title}";
+            sb.AppendLine($"[{shownCount + k + 1}] {n.Citation}{title} ({n.LawTitle}) — added on request (CHECK)");
+            sb.AppendLine(n.Text.Trim());
+            sb.AppendLine();
+        }
+        return user[..i] + sb + user[i..];
+    }
+
     public static string BuildUser(string question, IReadOnlyList<ContextNorm> norms, IReadOnlyList<ContextTerm>? terms = null,
-        IReadOnlyList<SelectedTerm>? glossary = null)
+        IReadOnlyList<SelectedTerm>? glossary = null, IReadOnlyList<(string Question, string Answer)>? earlier = null)
     {
         var sb = new StringBuilder();
         sb.AppendLine("<norms>");
@@ -101,6 +146,19 @@ public static partial class ConsultationPrompt
             sb.AppendLine("</glossary>");
             sb.AppendLine();
         }
+        if (earlier is { Count: > 0 })
+        {
+            // Уточнение в «деле» (Q28): только чтобы понять вопрос; это не нормы и не источник ссылок
+            sb.AppendLine("<case>");
+            sb.AppendLine("The question below is a follow-up in the same case. Earlier in this case (for understanding only; it is not a legal provision, do not cite from it, cite only <norms>):");
+            for (var i = 0; i < earlier.Count; i++)
+            {
+                sb.AppendLine($"Question {i + 1}: {earlier[i].Question.Trim()}");
+                sb.AppendLine($"Short answer {i + 1}: {earlier[i].Answer.Trim()}");
+            }
+            sb.AppendLine("</case>");
+            sb.AppendLine();
+        }
         sb.AppendLine("<question>");
         sb.AppendLine(question.Trim());
         sb.AppendLine("</question>");
@@ -130,6 +188,10 @@ public static partial class ConsultationPrompt
 
     /// <summary>Где искать строку статуса: служебная заметка перед ней — одна-две фразы.</summary>
     public const int StatusSearchChars = 600;
+
+    // «CHECK: § 23 KSchG; § 1 BABRiGeschwV» — строка в любом месте ответа, возможно в ** **
+    [GeneratedRegex(@"^[ \t*`_#>]*CHECK\s*:\s*[*`_]*(?<list>[^\r\n]*)\r?\n?", RegexOptions.IgnoreCase | RegexOptions.Multiline)]
+    private static partial Regex CheckLineRegex();
 
     // Строка статуса может быть в ** ** или ` ` — модели любят оформление; начало строки, не обязательно первой
     [GeneratedRegex(@"^[ \t*`_#>]*STATUS\s*:\s*(?<s>ANSWER|NO_BASIS|OFF_TOPIC)\b[*`_]*[^\n]*", RegexOptions.IgnoreCase | RegexOptions.Multiline)]

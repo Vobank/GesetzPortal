@@ -1,0 +1,26 @@
+[
+  {
+    "normId": 6547,
+    "lawSlug": "kschg",
+    "segment": "23",
+    "citation": "§ 23 KSchG",
+    "title": "Geltungsbereich",
+    "lawTitle": "Kündigungsschutzgesetz"
+  },
+  {
+    "normId": 6531,
+    "lawSlug": "kschg",
+    "segment": "7",
+    "citation": "§ 7 KSchG",
+    "title": "Wirksamwerden der Kündigung",
+    "lawTitle": "Kündigungsschutzgesetz"
+  },
+  {
+    "normId": 1785,
+    "lawSlug": "bgb",
+    "segment": "623",
+    "citation": "§ 623 BGB",
+    "title": "Schriftform der Kündigung",
+    "lawTitle": "Bürgerliches Gesetzbuch"
+  }
+]

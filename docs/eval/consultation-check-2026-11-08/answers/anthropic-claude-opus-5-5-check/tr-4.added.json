@@ -1,0 +1,34 @@
+[
+  {
+    "normId": 6158,
+    "lawSlug": "stag",
+    "segment": "34",
+    "citation": "§ 34 StAG",
+    "title": null,
+    "lawTitle": "Staatsangehörigkeitsgesetz"
+  },
+  {
+    "normId": 6134,
+    "lawSlug": "stag",
+    "segment": "11",
+    "citation": "§ 11 StAG",
+    "title": null,
+    "lawTitle": "Staatsangehörigkeitsgesetz"
+  },
+  {
+    "normId": 6136,
+    "lawSlug": "stag",
+    "segment": "12a",
+    "citation": "§ 12a StAG",
+    "title": null,
+    "lawTitle": "Staatsangehörigkeitsgesetz"
+  },
+  {
+    "normId": 36258,
+    "lawSlug": "einbtestv",
+    "segment": "1",
+    "citation": "§ 1 EinbTestV",
+    "title": "Einbürgerungstest und Einbürgerungskurs",
+    "lawTitle": "Verordnung zu Einbürgerungstest und Einbürgerungskurs"
+  }
+]

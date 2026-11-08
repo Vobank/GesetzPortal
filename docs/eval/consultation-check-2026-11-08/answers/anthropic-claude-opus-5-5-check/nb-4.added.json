@@ -1,0 +1,26 @@
+[
+  {
+    "normId": 7368,
+    "lawSlug": "stvo",
+    "segment": "3",
+    "citation": "§ 3 StVO",
+    "title": "Geschwindigkeit",
+    "lawTitle": "Straßenverkehrs-Ordnung"
+  },
+  {
+    "normId": 17819,
+    "lawSlug": "babrigeschwv-1978",
+    "segment": "1",
+    "citation": "§ 1 BABRiGeschwV 1978",
+    "title": null,
+    "lawTitle": "Verordnung über eine allgemeine Richtgeschwindigkeit auf Autobahnen und ähnlichen Straßen"
+  },
+  {
+    "normId": 7410,
+    "lawSlug": "stvo",
+    "segment": "41",
+    "citation": "§ 41 StVO",
+    "title": "Vorschriftzeichen",
+    "lawTitle": "Straßenverkehrs-Ordnung"
+  }
+]

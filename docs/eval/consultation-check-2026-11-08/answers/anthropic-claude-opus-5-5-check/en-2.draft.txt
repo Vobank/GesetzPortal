@@ -1,0 +1,24 @@
+STATUS: ANSWER
+Under § 1 KSchG, a notice of termination (Kündigung) that is socially unjustified (sozial ungerechtfertigt) is legally ineffective (rechtsunwirksam). This protection applies only if your employment in the same establishment (Betrieb) or company (Unternehmen) has lasted without interruption for more than six months. Other conditions, such as the size of the business, are not covered by the provisions available here.
+
+**Reasoning**
+
+- **Basic rule:** A notice of termination is ineffective if it is socially unjustified and your employment has existed "ohne Unterbrechung länger als sechs Monate" (§ 1 Abs. 1 KSchG).
+- **What counts as justified:** A notice of termination is socially unjustified unless it is based on one of three kinds of reasons (§ 1 Abs. 2 Satz 1 KSchG):
+  - reasons in your person,
+  - reasons in your conduct, or
+  - urgent operational requirements (dringende betriebliche Erfordernisse) that prevent your continued employment.
+- **Further cases of unjustified termination:** A notice of termination is also socially unjustified in certain further cases (§ 1 Abs. 2 Satz 2 und 3 KSchG). One example is when you could continue working at another workplace in the same establishment or company and the works council (Betriebsrat) has objected in writing on that ground.
+- **Burden of proof:** The employer must prove the facts that justify the notice of termination (§ 1 Abs. 2 Satz 4 KSchG).
+- **Operational reasons and social selection:** If the notice of termination is based on operational reasons, the employer must make a social selection (soziale Auswahl). It must take into account:
+  - length of service,
+  - age,
+  - maintenance obligations, and
+  - severe disability.
+
+  Otherwise the notice of termination is still socially unjustified (§ 1 Abs. 3 Satz 1 KSchG). On request, the employer must give you the reasons for its selection. Here, however, you must prove the facts showing a faulty selection (§ 1 Abs. 3 Satz 1 und 3 KSchG).
+- **Special protection for employee representatives:** Some employees have stronger protection, for example works council members, election board members and election candidates. For them, ordinary notice of termination is generally inadmissible (unzulässig). Termination is only possible for an important reason (wichtiger Grund) without a notice period (Kündigungsfrist), and generally only with the required consent (§ 15 Abs. 1 und 3 KSchG).
+
+Normen: § 1 Abs. 1, 2, 3 KSchG; § 15 Abs. 1, 3 KSchG
+
+CHECK: § 23 KSchG; § 4 KSchG; § 7 KSchG; § 626 BGB; § 622 BGB

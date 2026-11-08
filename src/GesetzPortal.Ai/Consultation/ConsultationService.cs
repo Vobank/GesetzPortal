@@ -12,6 +12,16 @@ namespace GesetzPortal.Ai.Consultation;
 public sealed record ConsultationContext(string Question, IReadOnlyList<ContextNorm> Norms, string System, string User,
     string? SearchQuery = null);
 
+/// <summary>
+/// Уточнение в «деле» (Q28): прошлые вопросы и краткие выводы ответов. Модели — только для понимания вопроса, ссылки —
+/// только на нормы из &lt;norms&gt;; поиск — по первому вопросу вместе с уточнением.
+/// </summary>
+public sealed record CaseHistory(IReadOnlyList<(string Question, string Answer)> Earlier)
+{
+    /// <summary>Текст для поиска норм: первый вопрос дела и уточнение.</summary>
+    public string SearchText(string followUp) => Earlier.Count == 0 ? followUp : $"{Earlier[0].Question}\n{followUp}";
+}
+
 /// <summary>Ответ модели после проверки языка; <paramref name="FirstAttempt"/> — первый ответ, если был повторный запрос.</summary>
 public sealed record LanguageCheckedReply(ChatReply Reply, ChatReply? FirstAttempt)
 {
@@ -46,7 +56,7 @@ public sealed record ConsultationResult(
 /// Консультация по схеме RAG (решение D2): поиск норм ядра → инструкции + найденные нормы → модель →
 /// статус ответа и проверка каждой ссылки по базе. Поиск может дополнительно искать по переписанному вопросу (S8).
 /// </summary>
-public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch search, IChatModel model, ConsultationOptions options,
+public sealed partial class ConsultationService(GesetzPortalDbContext db, LawSearch search, IChatModel model, ConsultationOptions options,
     TermGlossary? glossary = null)
 {
     private readonly TermGlossary _glossary = glossary ?? new TermGlossary();
@@ -54,11 +64,12 @@ public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch sear
     public string ModelName => model.Name;
 
     /// <summary>Поиск норм и подготовка запроса к модели (без вызова модели).</summary>
-    public async Task<ConsultationContext> PrepareAsync(string question, CancellationToken ct)
+    public async Task<ConsultationContext> PrepareAsync(string question, CancellationToken ct, CaseHistory? history = null)
     {
+        var searchText = history?.SearchText(question) ?? question;
         // Поиск только по законам ядра (S3a): иначе нормы остальных ~6100 законов занимали бы места среди найденного
         // и вытесняли нормы ядра. С запасом — для норм словаря и на случай, если проверка ниже что-то отбросит
-        var found = await search.SearchAsync(question, options.ContextNorms * 2, ct, scope: SearchScope.ConsultationCore);
+        var found = await search.SearchAsync(searchText, options.ContextNorms * 2, ct, scope: SearchScope.ConsultationCore);
         var normIds = found.Hits.Select(h => h.NormId).Where(id => id > 0).ToList();
 
         // Вторая проверка: прямая ссылка в вопросе («§ 1 PatG») и нормы словаря могут быть вне ядра
@@ -95,15 +106,20 @@ public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch sear
             : [];
 
         return new ConsultationContext(question, norms, ConsultationPrompt.System,
-            ConsultationPrompt.BuildUser(question, norms, terms, glossaryTerms), found.Rewritten);
+            ConsultationPrompt.BuildUser(question, norms, terms, glossaryTerms, history?.Earlier), found.Rewritten);
     }
 
     /// <param name="pageLanguage">Язык страницы: запасной вариант, если язык вопроса не определился.</param>
-    public async Task<ConsultationResult> AnswerAsync(string question, string? pageLanguage, CancellationToken ct)
+    /// <param name="history">Уточнение в «деле»: прошлые вопросы и выводы (Q28).</param>
+    public async Task<ConsultationResult> AnswerAsync(string question, string? pageLanguage, CancellationToken ct, CaseHistory? history = null)
     {
-        var context = await PrepareAsync(question, ct);
+        var context = await PrepareAsync(question, ct, history);
         var expected = AnswerLanguage.DetectQuestion(question) ?? pageLanguage;
-        var reply = await CompleteAsync(model, context, expected, options.RetryWrongLanguage, ct);
+        LanguageCheckedReply reply;
+        if (options.VerifyNorms)
+            (context, reply, _, _) = await CompleteWithCheckAsync(context, expected, ct);   // второй заход (C15)
+        else
+            reply = await CompleteAsync(model, context, expected, options.RetryWrongLanguage, ct);
 
         var result = await EvaluateAsync(context, model.Name, reply.Reply, ct);
         var answerLanguage = AnswerLanguage.DetectAnswer(reply.Reply.Text);
@@ -237,6 +253,14 @@ public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch sear
                 if (key is not null) lawByKey.TryAdd(ReferenceExtractor.NormalizeAbbreviation(key), (l.Id, l.Slug));
         }
 
+        // Сокращение без года («BABRiGeschwV» для «BABRiGeschwV 1978»): только если такой закон один (C15, CHECK)
+        foreach (var group in lawByKey.Where(k => YearSuffix().IsMatch(k.Key)).ToList()
+                     .GroupBy(k => YearSuffix().Replace(k.Key, "")))
+        {
+            if (group.Key.Length > 0 && char.IsLetter(group.Key[^1]) && group.Select(g => g.Value.Id).Distinct().Count() == 1)
+                lawByKey.TryAdd(group.Key, group.First().Value);
+        }
+
         var normByKey = norms
             .GroupBy(n => (n.LawId, n.Kind, n.Number!))
             .ToDictionary(g => g.Key, g => g.First().Id);
@@ -283,4 +307,77 @@ public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch sear
 
     private static string Truncate(string text, int max) =>
         text.Length <= max ? text : text[..max].TrimEnd() + " […]";
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"(19|20)\d\d$")]
+    private static partial System.Text.RegularExpressions.Regex YearSuffix();
+
+    // ---------- Второй заход (C15): нормы, которые модель назвала в строке CHECK ----------
+
+    /// <summary>
+    /// Нормы из строки «CHECK:» черновика → текст действующей редакции из базы (все законы, не только ядро). Несуществующие,
+    /// уже показанные и повторы отбрасываются; не больше <see cref="ConsultationOptions.MaxCheckNorms"/>.
+    /// </summary>
+    public async Task<IReadOnlyList<ContextNorm>> ResolveRequestedAsync(IEnumerable<string> requested, IReadOnlyList<ContextNorm> shown,
+        CancellationToken ct)
+    {
+        var directory = await NormDirectoryAsync(ct);
+        var ids = new List<int>();
+        foreach (var item in requested)
+        {
+            foreach (var r in ReferenceExtractor.Extract(item))
+            {
+                if (r.IsExternal || r.LawAbbreviation is null) continue;
+                if (directory.Resolve(r.LawAbbreviation, r.Kind, r.NormNumber) is not { } found) continue;
+                if (shown.Any(n => n.NormId == found.NormId) || ids.Contains(found.NormId)) continue;
+                ids.Add(found.NormId);
+            }
+            if (ids.Count >= options.MaxCheckNorms) break;
+        }
+        if (ids.Count == 0) return [];
+        ids = ids.Take(options.MaxCheckNorms).ToList();
+
+        var rows = await db.Norms.AsNoTracking()
+            .Where(n => ids.Contains(n.Id))
+            .Select(n => new { n.Id, n.Kind, n.Number, n.Title, n.Law.Slug, n.Law.Abbreviation, n.Law.OfficialAbbreviation, LawTitle = n.Law.Title })
+            .ToListAsync(ct);
+        var texts = (await db.Subsections.AsNoTracking()
+                .Where(s => ids.Contains(s.NormVersion.NormId) && s.NormVersion.ValidTo == null)
+                .OrderBy(s => s.Order)
+                .Select(s => new { s.NormVersion.NormId, s.Text })
+                .ToListAsync(ct))
+            .GroupBy(s => s.NormId)
+            .ToDictionary(g => g.Key, g => string.Join("\n", g.Select(s => s.Text)));
+
+        return ids.Select(id => rows.First(r => r.Id == id))
+            .Where(r => texts.ContainsKey(r.Id))
+            .Select(r => new ContextNorm(r.Id, r.Slug, r.Number!,
+                $"{(r.Kind == NormKind.Article ? "Art." : "§")} {r.Number} {LawNames.DisplayAbbreviation(r.OfficialAbbreviation, r.Abbreviation)}",
+                r.Title, r.LawTitle, Truncate(texts[r.Id], options.MaxCharsPerNorm)))
+            .ToList();
+    }
+
+    /// <summary>
+    /// Ответ со вторым заходом: черновик с правилом CHECK → нормы из базы → ответ заново с ними (в конце &lt;norms&gt; того же
+    /// запроса). Ничего не названо или ничего не нашлось — ответом остаётся черновик (без строки CHECK).
+    /// </summary>
+    public async Task<(ConsultationContext Context, LanguageCheckedReply Reply, IReadOnlyList<ContextNorm> Added, string Draft)> CompleteWithCheckAsync(
+        ConsultationContext context, string? expectedLanguage, CancellationToken ct)
+    {
+        var draft = await CompleteAsync(model, context with { System = ConsultationPrompt.SystemWithCheck }, expectedLanguage,
+            options.RetryWrongLanguage, ct);
+        var (draftText, requested) = ConsultationPrompt.SplitCheck(draft.Reply.Text);
+        var added = requested.Count > 0 ? await ResolveRequestedAsync(requested, context.Norms, ct) : [];
+        if (added.Count == 0)
+            return (context, draft with { Reply = draft.Reply with { Text = draftText } }, added, draft.Reply.Text);
+
+        var extended = context with
+        {
+            Norms = context.Norms.Concat(added).ToList(),
+            User = ConsultationPrompt.AppendNorms(context.User, context.Norms.Count, added),
+        };
+        var final = await CompleteAsync(model, extended, expectedLanguage, options.RetryWrongLanguage, ct);
+        var combined = Combine(draft.Reply, final.Reply);
+        return (extended, new LanguageCheckedReply(combined with { Text = ConsultationPrompt.SplitCheck(combined.Text).Text }, final.FirstAttempt), added,
+            draft.Reply.Text);
+    }
 }
