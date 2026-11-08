@@ -119,7 +119,7 @@
   {
     "term": "Außerordentliche Kündigung",
     "norm": "bgb/626",
-    "definition": "Kündigung aus wichtigem Grund ohne Einhaltung einer Kündigungsfrist (§ 626 BGB; für Mietverhältnisse § 543 BGB).",
+    "definition": "Kündigung aus einem besonderen gesetzlichen Grund statt der ordentlichen Kündigung. Meist fristlos aus wichtigem Grund (§ 626 BGB; für Mietverhältnisse § 543 BGB), in einigen gesetzlich geregelten Fällen mit gesetzlicher Frist (§ 573d BGB).",
     "reviewed": false,
     "translations": {
       "en": {
@@ -127,7 +127,8 @@
         "source": "BMJ"
       },
       "ru": {
-        "text": "расторжение без соблюдения срока по важной причине",
+        "text": "чрезвычайное расторжение договора",
+        "note": "обычно без соблюдения срока по важной причине; в некоторых случаях, предусмотренных законом (например, в аренде), — с законным сроком",
         "source": "draft"
       },
       "uk": {
@@ -800,8 +801,8 @@
   },
   {
     "term": "Asylantrag",
-    "norm": "asylg/13",
-    "definition": "Antrag auf Asyl und internationalen Schutz; er kann auf die Zuerkennung internationalen Schutzes beschränkt werden (§ 13 AsylG).",
+    "norm": "asylg/1",
+    "definition": "Antrag auf Schutz vor politischer Verfolgung (Asylberechtigung, Art. 16a GG) oder auf internationalen Schutz nach der Verordnung (EU) 2024/1347 (§ 1 Abs. 1 AsylG). Der Antrag kann auf den internationalen Schutz beschränkt werden (§ 13 Abs. 1 AsylG).",
     "reviewed": false,
     "translations": {
       "en": {
@@ -877,11 +878,11 @@
         "source": "draft"
       },
       "ro": {
-        "text": "îndepărtare forțată (expulzare)",
+        "text": "îndepărtare forțată (sub escortă)",
         "source": "draft"
       },
       "it": {
-        "text": "espulsione coattiva",
+        "text": "allontanamento coattivo (accompagnamento alla frontiera)",
         "source": "draft"
       },
       "es": {
@@ -1537,7 +1538,7 @@
   {
     "term": "Erhöhtes Beförderungsentgelt",
     "norm": "befbedv/9",
-    "definition": "Zusätzliches Entgelt bei Fahrt ohne gültigen Fahrausweis in Straßenbahn, Obus und Linienbus, bis zu 60 Euro (§ 9 BefBedV).",
+    "definition": "Zusätzliches Entgelt in Straßenbahn, Obus und Linienbus, wenn der Fahrgast keinen gültigen Fahrausweis hat, ihn nicht entwertet oder nicht vorzeigt: bis zu 60 Euro oder das Doppelte des Fahrpreises, wenn dieses höher ist (§ 9 BefBedV). Wer eine persönliche Zeitkarte nur nicht dabeihatte und sie binnen einer Woche nachweist, zahlt 7 Euro.",
     "reviewed": false,
     "translations": {
       "en": {
@@ -1627,7 +1628,7 @@
   {
     "term": "Fristende",
     "norm": "bgb/188",
-    "definition": "Letzter Tag einer Frist; fällt er auf einen Sonnabend, Sonntag oder Feiertag, endet die Frist am nächsten Werktag.",
+    "definition": "Letzter Tag einer Frist (§ 188 BGB); fällt er auf einen Sonnabend, Sonntag oder Feiertag, endet die Frist am nächsten Werktag (§ 193 BGB, § 31 Abs. 3 VwVfG).",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -1644,7 +1645,7 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "объявление (вручение) решения",
+        "text": "доведение решения до сведения (Bekanntgabe)",
         "note": "по почте решение обычно считается полученным на четвёртый день после отправки",
         "source": "draft"
       }
@@ -1779,7 +1780,7 @@
   {
     "term": "Eilverfahren",
     "norm": "vwgo/123",
-    "definition": "Gerichtliches Verfahren zur vorläufigen Regelung in dringenden Fällen (einstweilige Anordnung).",
+    "definition": "Gerichtliches Verfahren des vorläufigen Rechtsschutzes in dringenden Fällen. Gegen einen sofort vollziehbaren Bescheid: Antrag auf Anordnung oder Wiederherstellung der aufschiebenden Wirkung (§ 80 Abs. 5 VwGO, im Sozialrecht § 86b SGG); sonst einstweilige Anordnung (§ 123 VwGO).",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -1791,7 +1792,7 @@
   {
     "term": "Wiedereinsetzung in den vorigen Stand",
     "norm": "vwvfg/32",
-    "definition": "Nachholen einer versäumten Frist, wenn man sie ohne Verschulden versäumt hat.",
+    "definition": "Auf Antrag wird eine ohne Verschulden versäumte gesetzliche Frist so behandelt, als wäre sie eingehalten. Antrag und versäumte Handlung innerhalb von zwei Wochen nach Wegfall des Hindernisses, höchstens ein Jahr nach Fristende (§ 32 VwVfG).",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -2016,7 +2017,8 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "принудительный штраф",
+        "text": "принудительный денежный платёж (Zwangsgeld)",
+        "note": "не наказание за нарушение, а средство заставить выполнить обязанность (до 25 000 евро, § 11 VwVG)",
         "source": "draft"
       }
     }
@@ -2485,7 +2487,7 @@
   {
     "term": "Probezeit",
     "norm": "bgb/622",
-    "definition": "Vereinbarte Erprobungszeit zu Beginn des Arbeitsverhältnisses, höchstens sechs Monate, mit Kündigungsfrist von zwei Wochen.",
+    "definition": "Vereinbarte Erprobungszeit zu Beginn des Arbeitsverhältnisses. Während der Probezeit, längstens in den ersten sechs Monaten, kann mit einer Frist von zwei Wochen gekündigt werden (§ 622 Abs. 3 BGB).",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -2585,7 +2587,7 @@
   {
     "term": "Ruhepause",
     "norm": "arbzg/4",
-    "definition": "Unterbrechung der Arbeit von mindestens 30 Minuten bei mehr als sechs Stunden Arbeit.",
+    "definition": "Im Voraus feststehende Unterbrechung der Arbeit: insgesamt mindestens 30 Minuten bei mehr als sechs bis neun Stunden und 45 Minuten bei mehr als neun Stunden Arbeit. Sie kann in Abschnitte von mindestens 15 Minuten geteilt werden (§ 4 ArbZG).",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -2608,12 +2610,12 @@
   },
   {
     "term": "Teilzeitarbeit",
-    "norm": "tzbfg/8",
+    "norm": "tzbfg/2",
     "definition": "Arbeit mit kürzerer regelmäßiger Wochenarbeitszeit als vergleichbare Vollzeitbeschäftigte.",
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "работа на неполный рабочий день",
+        "text": "работа на условиях неполного рабочего времени",
         "source": "draft"
       }
     }
@@ -2887,7 +2889,7 @@
   {
     "term": "Bedarfsgemeinschaft",
     "norm": "sgb-ii/7",
-    "definition": "Personen, die zusammen leben und gemeinsam für ihren Lebensunterhalt einstehen.",
+    "definition": "Erwerbsfähige Leistungsberechtigte mit ihren Partnern (auch unverheirateten im gemeinsamen Haushalt) und den im Haushalt lebenden unverheirateten Kindern unter 25 Jahren (§ 7 Abs. 3 SGB II). Beim Grundsicherungsgeld werden Einkommen und Vermögen der Mitglieder gemeinsam berücksichtigt (§ 9 Abs. 2 SGB II).",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -3103,7 +3105,7 @@
   {
     "term": "Sozialhilfe",
     "norm": "sgb-xii/8",
-    "definition": "Leistungen für Menschen, die ihren Lebensunterhalt nicht selbst decken können und nicht erwerbsfähig sind.",
+    "definition": "Staatliche Leistungen nach dem SGB XII für Menschen, die ihren Bedarf nicht aus eigenen Kräften und Mitteln decken können. Dazu gehören unter anderem Hilfe zum Lebensunterhalt, Grundsicherung im Alter und bei Erwerbsminderung, Hilfen zur Gesundheit und Hilfe zur Pflege (§ 8 SGB XII).",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -3199,7 +3201,8 @@
   },
   {
     "term": "Sozialgericht",
-    "definition": "Gericht für Streitigkeiten in Angelegenheiten der Sozialversicherung und Grundsicherung.",
+    "norm": "sgg/51",
+    "definition": "Gericht für Streitigkeiten in Angelegenheiten der Sozialversicherung, der Grundsicherung für Arbeitsuchende, der Sozialhilfe und der Leistungen nach dem Asylbewerberleistungsgesetz (§ 51 SGG).",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -3223,12 +3226,12 @@
   {
     "term": "Fiktionsbescheinigung",
     "norm": "aufenthg/81",
-    "definition": "Bescheinigung, dass der bisherige Aufenthaltstitel bis zur Entscheidung über den Verlängerungsantrag fortgilt.",
+    "definition": "Bescheinigung über die Wirkung eines Antrags auf einen Aufenthaltstitel (§ 81 Abs. 5 AufenthG). Bis zur Entscheidung gilt der Aufenthalt als erlaubt oder der bisherige Titel als fortbestehend; bei verspätetem Antrag gilt die Abschiebung als ausgesetzt.",
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "справка о продолжении действия разрешения на пребывание",
-        "note": "выдаётся, если вы вовремя подали заявление о продлении: прежнее разрешение считается действующим до решения ведомства (§ 81 Abs. 4 и 5 AufenthG)",
+        "text": "Fiktionsbescheinigung — справка о действии поданного заявления на вид на жительство",
+        "note": "выдаётся после подачи заявления о выдаче или продлении вида на жительство: до решения ведомства пребывание считается разрешённым или прежнее разрешение — действующим (§ 81 Abs. 3–5 AufenthG)",
         "source": "draft"
       }
     }
@@ -3248,7 +3251,7 @@
   {
     "term": "Blaue Karte EU",
     "norm": "aufenthg/18g",
-    "definition": "Aufenthaltstitel für Fachkräfte mit Hochschulabschluss und bestimmtem Mindestgehalt.",
+    "definition": "Aufenthaltstitel für Fachkräfte mit akademischer Ausbildung und Mindestgehalt; mit Zustimmung der Bundesagentur für Arbeit auch für IT-Spezialisten ohne Abschluss mit mindestens drei Jahren Berufserfahrung (§ 18g AufenthG).",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -3309,7 +3312,7 @@
   {
     "term": "Lebensunterhalt sichern",
     "norm": "aufenthg/2",
-    "definition": "Fähigkeit, den Lebensunterhalt ohne Inanspruchnahme öffentlicher Mittel zu bestreiten.",
+    "definition": "Fähigkeit, den Lebensunterhalt einschließlich ausreichenden Krankenversicherungsschutzes ohne Inanspruchnahme öffentlicher Mittel zu bestreiten (§ 2 Abs. 3 AufenthG).",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -3333,7 +3336,7 @@
   {
     "term": "Ausweisung",
     "norm": "aufenthg/53",
-    "definition": "Behördliche Entscheidung, die den Aufenthalt beendet, wenn der Aufenthalt die öffentliche Sicherheit gefährdet.",
+    "definition": "Behördliche Entscheidung, die den Aufenthalt beendet, wenn der Aufenthalt die öffentliche Sicherheit und Ordnung oder sonstige erhebliche Interessen gefährdet. Sie setzt eine Abwägung voraus, in der das Interesse an der Ausreise überwiegen muss (§ 53 AufenthG).",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -3382,7 +3385,7 @@
   {
     "term": "Wohnsitzauflage",
     "norm": "aufenthg/12a",
-    "definition": "Verpflichtung, den Wohnsitz in einem bestimmten Land oder Ort zu nehmen.",
+    "definition": "Verpflichtung, den Wohnsitz in einem bestimmten Land oder Ort zu nehmen. Nach § 12a AufenthG gilt sie grundsätzlich drei Jahre für anerkannte Schutzberechtigte und Personen mit bestimmten humanitären Aufenthaltserlaubnissen; Ausnahmen gelten unter anderem bei Arbeit oder Ausbildung.",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -3431,7 +3434,7 @@
   {
     "term": "Daueraufenthalt-EU",
     "norm": "aufenthg/9a",
-    "definition": "Unbefristeter Aufenthaltstitel nach fünf Jahren rechtmäßigem Aufenthalt, der in der EU gilt.",
+    "definition": "Unbefristeter Aufenthaltstitel, in der Regel nach fünf Jahren Aufenthalt mit Aufenthaltstitel; er ist der Niederlassungserlaubnis gleichgestellt (§ 9a AufenthG). Er gilt in Deutschland und erleichtert den Umzug in andere EU-Staaten.",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -3625,12 +3628,12 @@
   {
     "term": "Offensichtlich unbegründeter Asylantrag",
     "norm": "asylg/30",
-    "definition": "Ablehnung, bei der die Ausreisefrist und die Klagefrist besonders kurz sind.",
+    "definition": "Unbegründeter Asylantrag, bei dem zusätzlich einer der Umstände nach Art. 42 Abs. 1 der Verordnung (EU) 2024/1348 vorliegt (§ 30 AsylG). Folge: kurze Fristen, teils keine Ausreisefrist (§ 38 Abs. 4 AsylG); die genaue Frist steht in der Rechtsbehelfsbelehrung.",
     "reviewed": false,
     "translations": {
       "ru": {
         "text": "явно необоснованное ходатайство об убежище",
-        "note": "срок для иска — одна неделя",
+        "note": "сроки короткие, иногда одна неделя; точный срок — в разъяснении о праве на обжалование в решении",
         "source": "draft"
       }
     }
@@ -3736,7 +3739,7 @@
   {
     "term": "Gesundheitsversorgung für Asylsuchende",
     "norm": "asylblg/4",
-    "definition": "Behandlung bei akuten Erkrankungen und Schmerzen sowie bei Schwangerschaft.",
+    "definition": "Behandlung akuter Erkrankungen und Schmerzzustände, Schutzimpfungen und Vorsorgeuntersuchungen sowie Hilfe bei Schwangerschaft und Geburt (§ 4 AsylbLG). Minderjährige erhalten Hilfen zur Gesundheit wie in der Sozialhilfe.",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -3797,7 +3800,7 @@
   {
     "term": "Fahrverbot",
     "norm": "stvg/25",
-    "definition": "Verbot, für ein bis drei Monate Kraftfahrzeuge zu führen.",
+    "definition": "Verbot, für eine bestimmte Zeit Kraftfahrzeuge zu führen: im Bußgeldverfahren ein bis drei Monate (§ 25 StVG), bei Straftaten ein bis sechs Monate (§ 44 StGB).",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -3922,7 +3925,8 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "право отказаться от показаний",
+        "text": "право свидетеля отказаться от дачи показаний (свидетельский иммунитет)",
+        "note": "у близких родственников обвиняемого (§ 52 StPO); не путать с правом самого обвиняемого не давать показаний (Aussageverweigerungsrecht)",
         "source": "draft"
       }
     }
@@ -4015,7 +4019,7 @@
   {
     "term": "Strafaussetzung zur Bewährung",
     "norm": "stgb/56",
-    "definition": "Aussetzung der Vollstreckung einer Freiheitsstrafe unter Bewährungsauflagen.",
+    "definition": "Aussetzung der Vollstreckung einer Freiheitsstrafe zur Bewährung, gegebenenfalls mit Auflagen und Weisungen.",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -4031,7 +4035,7 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "справка об отсутствии судимости",
+        "text": "справка о наличии или отсутствии судимости (Führungszeugnis)",
         "source": "draft"
       }
     }
@@ -4099,11 +4103,11 @@
   {
     "term": "Trunkenheit im Verkehr",
     "norm": "stgb/316",
-    "definition": "Führen eines Fahrzeugs trotz alkoholbedingter Fahruntüchtigkeit.",
+    "definition": "Führen eines Fahrzeugs trotz Fahruntüchtigkeit infolge von Alkohol oder anderen berauschenden Mitteln.",
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "вождение в нетрезвом виде",
+        "text": "управление транспортным средством в состоянии опьянения",
         "source": "draft"
       }
     }
@@ -4115,8 +4119,8 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "судебный приказ о взыскании",
-        "note": "возражение — в течение двух недель",
+        "text": "судебное требование об уплате долга (Mahnbescheid)",
+        "note": "ещё не исполнительный документ: суд не проверял требование; возражение — в течение двух недель после вручения, иначе может быть выдан Vollstreckungsbescheid",
         "source": "draft"
       }
     }
@@ -4128,7 +4132,7 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "возражение против судебного приказа",
+        "text": "возражение против судебного требования об уплате (Widerspruch gegen den Mahnbescheid)",
         "source": "draft"
       }
     }
@@ -4208,7 +4212,7 @@
   {
     "term": "Prozesskostenhilfe",
     "norm": "zpo/114",
-    "definition": "Staatliche Unterstützung für Gerichtskosten bei geringem Einkommen.",
+    "definition": "Staatliche Unterstützung für die Kosten eines Gerichtsverfahrens (Gerichtskosten und beigeordneter Anwalt), wenn man sie nicht, nur teilweise oder nur in Raten aufbringen kann. Voraussetzung: hinreichende Aussicht auf Erfolg und keine Mutwilligkeit (§ 114 ZPO).",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -4414,7 +4418,7 @@
   {
     "term": "Ehegattensplitting",
     "norm": "estg/32a",
-    "definition": "Verfahren, bei dem das gemeinsame Einkommen von Ehegatten halbiert besteuert und verdoppelt wird.",
+    "definition": "Verfahren, bei dem die Steuer für die Hälfte des gemeinsamen zu versteuernden Einkommens der Ehegatten berechnet und dann verdoppelt wird (§ 32a Abs. 5 EStG).",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -4623,7 +4627,8 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "гарантийные права покупателя",
+        "text": "права покупателя при недостатках товара (по закону)",
+        "note": "не путать с добровольной гарантией продавца или изготовителя (Garantie, § 443 BGB)",
         "source": "draft"
       }
     }
@@ -4680,7 +4685,7 @@
   {
     "term": "Unterhalt",
     "norm": "bgb/1601",
-    "definition": "Pflicht von Verwandten in gerader Linie, einander Unterhalt zu gewähren.",
+    "definition": "Leistungen zur Deckung des Lebensbedarfs, die Verwandte in gerader Linie (§ 1601 BGB) und Ehegatten einander schulden, auch bei Trennung und unter Umständen nach der Scheidung (§§ 1360, 1361, 1569 BGB).",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -4739,6 +4744,7 @@
   },
   {
     "term": "Rechtsanwalt",
+    "norm": "brao/3",
     "definition": "Unabhängiger Berater und Vertreter in allen Rechtsangelegenheiten.",
     "reviewed": false,
     "translations": {
@@ -4750,6 +4756,7 @@
   },
   {
     "term": "Rechtsberatung",
+    "norm": "rdg/2",
     "definition": "Prüfung und Beratung in einer konkreten fremden Rechtsangelegenheit (Rechtsdienstleistung).",
     "reviewed": false,
     "translations": {
@@ -4775,7 +4782,7 @@
   {
     "term": "Verwaltungsgericht",
     "norm": "vwgo/45",
-    "definition": "Gericht der ersten Instanz für öffentlich-rechtliche Streitigkeiten.",
+    "definition": "Gericht der ersten Instanz für öffentlich-rechtliche Streitigkeiten, soweit sie nicht anderen Gerichten zugewiesen sind (§ 40 VwGO). Streit mit dem Jobcenter oder Sozialamt gehört vor das Sozialgericht, Steuerstreit vor das Finanzgericht.",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -4838,7 +4845,7 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "ведомство по делам молодёжи",
+        "text": "ведомство по делам детей и молодёжи (Jugendamt)",
         "source": "draft"
       }
     }
@@ -4857,11 +4864,24 @@
   },
   {
     "term": "Standesamt",
+    "norm": "pstg/1",
     "definition": "Behörde für Geburten, Eheschließungen und Sterbefälle.",
     "reviewed": false,
     "translations": {
       "ru": {
         "text": "ЗАГС (Standesamt)",
+        "source": "draft"
+      }
+    }
+  },
+  {
+    "term": "Rechtliche Betreuung",
+    "norm": "bgb/1814",
+    "definition": "Vom Betreuungsgericht angeordnete rechtliche Unterstützung eines Volljährigen, der wegen Krankheit oder Behinderung seine Angelegenheiten nicht selbst besorgen kann; dafür wird ein rechtlicher Betreuer bestellt. Nicht dasselbe wie Vormundschaft (für Minderjährige ohne elterliche Sorge, § 1773 BGB) oder Pflegschaft (für einzelne Angelegenheiten, § 1809 BGB).",
+    "reviewed": false,
+    "translations": {
+      "ru": {
+        "text": "правовое попечение (Betreuung)",
         "source": "draft"
       }
     }

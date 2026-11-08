@@ -499,6 +499,19 @@ Häkchen) stehen in einer Datei und lassen sich nach Ihrer Prüfung ohne Program
   Klagefrist zwei Wochen ab Zustellung, eine Woche nur in den Fällen des § 34a Abs. 3 und des Art. 67 Abs. 7 lit. a VO
   2024/1348 (Ablehnung u. a. als unzulässig oder (offensichtlich) unbegründet im beschleunigten Verfahren). Wie formuliert
   man das für Laien richtig und kurz?
+  **Unser Vorschlag (08.11.2026, wartet auf Ihre Prüfung; noch nicht auf der Seite)** — nach dem aktuellen Text von § 74
+  Abs. 1, § 36 Abs. 2, § 34a Abs. 3 und § 75 AsylG sowie Art. 67 Abs. 7, Art. 68 Abs. 3 VO (EU) 2024/1348:
+  1. „Klage gegen die Entscheidung des Bundesamts – innerhalb von zwei Wochen nach Zustellung. Nur eine Woche gilt bei einer
+     Überstellung in einen anderen EU-Staat und bei einer Ablehnung im beschleunigten Verfahren.“
+  2. „Hält die Klage die Abschiebung nicht auf – das steht im Bescheid –, stellen Sie innerhalb einer Woche nach Bekanntgabe
+     einen Eilantrag beim Verwaltungsgericht. Das gilt etwa bei einer Überstellung in einen anderen EU-Staat, bei einem
+     unzulässigen Antrag und bei einer Ablehnung im beschleunigten Verfahren.“
+  3. „Fehlt die Rechtsbehelfsbelehrung oder ist sie falsch, gilt eine Frist von höchstens drei Monaten (nicht ein Jahr).“
+  Fragen dazu: Ist „Ablehnung im beschleunigten Verfahren“ als Kurzform für Art. 67 Abs. 7 lit. a VO 2024/1348 (Ablehnung
+  als unzulässig, stillschweigend zurückgenommen, unbegründet oder offensichtlich unbegründet, wenn ein Umstand nach Art. 42
+  Abs. 1 oder 3 vorliegt) vertretbar? Deckt Satz 2 die Fälle des Art. 68 Abs. 3 (u. a. Grenzverfahren, Folgeantrag)
+  ausreichend ab, oder muss „etwa“ genauer werden?
+- E21. **Bekanntgabefiktion bei Landesbehörden** (08.11.2026, Brief „Auskunftssperre“ an die Meldebehörde): Für Bescheide der Meldebehörde (Ausführung des BMG) gilt nach § 1 Abs. 3 VwVfG das Verwaltungsverfahrensgesetz des Landes. Gilt inzwischen in allen Ländern die Bekanntgabefiktion am vierten Tag nach Aufgabe zur Post (wie § 41 Abs. 2 VwVfG des Bundes), oder gibt es noch Länder mit drei Tagen? Dürfen wir allgemein schreiben: „in der Regel am vierten Tag; maßgeblich ist das Verwaltungsverfahrensgesetz Ihres Landes“?
 - E14. **Beispiel einer Auskunft auf der Paketseite** (08.11.2026): Wir zeigen eine echte, unveränderte Auskunft der
   KI (Frage zur Mietminderung) als Beispiel, gekennzeichnet als „echte Auskunft, redaktionell nicht geprüft“. Ist das als
   Werbung zulässig (UWG, Irreführung; RDG — wirkt es wie Rechtsberatung)? Muss die Kennzeichnung anders lauten?

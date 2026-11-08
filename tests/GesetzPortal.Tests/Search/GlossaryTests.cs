@@ -17,7 +17,8 @@ public class GlossaryTests
     [Fact]
     public void Glossary_has_three_hundred_terms_without_repeats()
     {
-        Assert.Equal(300, File.Count);
+        // 300 + «Rechtliche Betreuung» (решение владельца 08.11.2026: Betreuung, Vormundschaft и Pflegschaft не путать)
+        Assert.Equal(301, File.Count);
         Assert.Equal(File.Count, File.Select(e => GlossarySync.Slugify(e.Term)).Distinct().Count());
     }
 

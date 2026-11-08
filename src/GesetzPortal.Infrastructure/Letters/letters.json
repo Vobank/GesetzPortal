@@ -891,10 +891,12 @@
      ]
     },
     {
-     "de": "Gegen den späteren Bescheid können Sie innerhalb eines Monats Widerspruch einlegen.",
-     "ru": "Против последующего решения (Bescheid) можно подать возражение в течение месяца.",
+     "de": "Gegen den späteren Bescheid können Sie innerhalb eines Monats Widerspruch einlegen. Beim Kindergeld der Familienkasse heißt er in der Regel Einspruch.",
+     "ru": "Против последующего решения (Bescheid) можно подать возражение (Widerspruch) в течение месяца. По Kindergeld в семейной кассе (Familienkasse) оно, как правило, называется Einspruch.",
      "refs": [
-      "sgg 84 1"
+      "sgg 84 1",
+      "ao 347 1",
+      "ao 355 1"
      ]
     }
    ],
@@ -1977,11 +1979,13 @@
      },
      "text": "Ihr Grundsicherungsgeld mindert sich um 30 Prozent des für Sie maßgebenden Regelbedarfs.",
      "note": {
-      "de": "Die Minderung beträgt 30 Prozent des Regelbedarfs. Auch bei mehreren Pflichtverletzungen sind es zusammen höchstens 30 Prozent.",
-      "ru": "Снижение — 30 % от Regelbedarf. Даже при нескольких нарушениях в сумме не больше 30 %.",
+      "de": "Die Minderung beträgt 30 Prozent des Regelbedarfs. Auch bei mehreren Pflichtverletzungen sind es zusammen höchstens 30 Prozent. Anders nach drei versäumten Meldeterminen hintereinander (ohne wichtigen Grund, trotz Belehrung): Dann gelten Sie als nicht erreichbar. Einen Monat lang entfällt der Regelbedarf, Miete und Heizung werden noch gezahlt. Danach entfallen die Leistungen ganz (bis zum Ende des Bewilligungszeitraums). Melden Sie sich persönlich beim Jobcenter, gelten Sie wieder als erreichbar. Tun Sie das innerhalb dieses Monats, gelten Sie als durchgehend erreichbar und der Regelbedarf wird nur gemindert.",
+      "ru": "Снижение — 30 % от Regelbedarf. Даже при нескольких нарушениях в сумме не больше 30 %. Иначе — после трёх пропущенных подряд явок по вызову (без уважительной причины и после разъяснения последствий): тогда вы считаетесь недоступным для Jobcenter (nicht erreichbar). Месяц Regelbedarf не платят, жильё и отопление ещё оплачивают. Затем выплаты прекращаются полностью (до конца срока, на который они назначены). Если лично явиться в Jobcenter, вы снова считаетесь доступным. Если сделать это в течение того месяца, вы считаетесь доступным всё время, а Regelbedarf только снижают.",
       "refs": [
        "sgb-ii 31a 1",
-       "sgb-ii 31a 4"
+       "sgb-ii 31a 4",
+       "sgb-ii 7b 4",
+       "sgb-ii 32 3"
       ]
      }
     },
@@ -2153,10 +2157,11 @@
      ]
     },
     {
-     "de": "Ausnahme: Ist die Miete mehr als eineinhalbmal so hoch wie angemessen, wird der Teil darüber auch in der Karenzzeit nicht übernommen.",
-     "ru": "Исключение: если квартплата больше чем в полтора раза превышает уместную, превышение не оплачивают и в льготный период.",
+     "de": "Ausnahmen: Ist die Miete mehr als eineinhalbmal so hoch wie angemessen, wird der Teil darüber auch in der Karenzzeit nicht übernommen. Liegt sie über einer festgelegten Obergrenze pro Quadratmeter oder über der Mietpreisbremse, gilt die Karenzzeit für den Teil darüber nicht.",
+     "ru": "Исключения: если квартплата больше чем в полтора раза превышает уместную, превышение не оплачивают и в льготный период. Если она выше установленного предела за квадратный метр или выше, чем позволяет ограничение цен на аренду (Mietpreisbremse), льготный период для превышения не действует.",
      "refs": [
-      "sgb-ii 22 1"
+      "sgb-ii 22 1",
+      "bgb 556d 1"
      ]
     }
    ],
@@ -4836,7 +4841,7 @@
       "de": "Kopf",
       "ru": "Заголовок"
      },
-     "text": "Bescheid für 2025 über Einkommensteuer und Solidaritätszuschlag — Datum: 3. März 2026",
+     "text": "Bescheid für 2025 über Einkommensteuer und Solidaritätszuschlag — Datum: 9. März 2026",
      "note": {
       "de": "Kam der Bescheid per Post, gilt er am vierten Tag nach der Aufgabe zur Post als bekannt gegeben. Ab dann läuft die Einspruchsfrist.",
       "ru": "Если решение пришло почтой, оно считается врученным на четвёртый день после сдачи на почту. С этого дня идёт срок для возражения.",
@@ -4922,8 +4927,8 @@
      ]
     },
     {
-     "de": "Beispiel: Zur Post gegeben am 3. März, bekannt gegeben am 7. März. Der Einspruch muss bis zum 7. April beim Finanzamt sein.",
-     "ru": "Пример: сдано на почту 3 марта — считается врученным 7 марта. Возражение должно поступить в Finanzamt до 7 апреля включительно.",
+     "de": "Beispiel: Zur Post gegeben am Montag, 9. März, bekannt gegeben am Freitag, 13. März. Der Einspruch muss bis zum 13. April beim Finanzamt sein.",
+     "ru": "Пример: сдано на почту в понедельник 9 марта — считается врученным в пятницу 13 марта. Возражение должно поступить в Finanzamt до 13 апреля включительно.",
      "refs": [
       "ao 122 2",
       "ao 108 1",
@@ -5901,7 +5906,7 @@
       "de": "Belehrung: Angehörige",
       "ru": "Разъяснение: родственники"
      },
-     "text": "Sind Sie mit der Person, die gefahren ist, verlobt, verheiratet oder verwandt, können Sie die Aussage verweigern.",
+     "text": "Sind Sie mit der Person, die gefahren ist, verlobt, verheiratet, verpartnert, nah verwandt oder verschwägert (§ 52 StPO), können Sie die Aussage verweigern.",
      "note": {
       "de": "Verlobte, Ehe- und Lebenspartner sowie nahe Verwandte und Verschwägerte dürfen das Zeugnis verweigern.",
       "ru": "Жених или невеста, супруги и зарегистрированные партнёры, а также близкие родственники и свойственники вправе отказаться от показаний.",
@@ -6502,10 +6507,10 @@
       "de": "Belehrung für Zeugen",
       "ru": "Разъяснение для свидетелей"
      },
-     "text": "Sind Sie mit der beschuldigten Person verlobt, verheiratet oder verwandt, haben Sie ein Zeugnisverweigerungsrecht.",
+     "text": "Sind Sie mit der beschuldigten Person verlobt, verheiratet, verpartnert, nah verwandt oder verschwägert (§ 52 StPO), haben Sie ein Zeugnisverweigerungsrecht.",
      "note": {
-      "de": "Verlobte, Ehe- und Lebenspartner und nahe Verwandte dürfen die Aussage verweigern. Jeder Zeuge darf Fragen ablehnen, die ihn selbst belasten würden.",
-      "ru": "Жених или невеста, супруги, партнёры и близкие родственники вправе отказаться от показаний. Любой свидетель может не отвечать на вопросы, которые его самого изобличают.",
+      "de": "Verlobte, Ehe- und Lebenspartner sowie nahe Verwandte und Verschwägerte dürfen die Aussage verweigern. Jeder Zeuge darf Fragen ablehnen, die ihn selbst belasten würden.",
+      "ru": "Жених или невеста, супруги, партнёры, а также близкие родственники и свойственники вправе отказаться от показаний. Любой свидетель может не отвечать на вопросы, которые его самого изобличают.",
       "refs": [
        "stpo 52 1",
        "stpo 55 1"
@@ -7336,8 +7341,8 @@
      ]
     },
     {
-     "de": "Weisen Sie nicht innerhalb eines Monats nach der Vermögensauskunft die volle Zahlung nach, wird die Eintragung angeordnet. Das gilt nicht, solange ein Zahlungsplan läuft.",
-     "ru": "Если в течение месяца после декларации не подтвердить полную оплату, назначают внесение в реестр должников. Пока действует план платежей, это правило не применяется.",
+     "de": "Zeigt die Vermögensauskunft, dass eine Vollstreckung den Gläubiger offensichtlich nicht voll befriedigen kann, wird die Eintragung sofort angeordnet. Sonst wird sie angeordnet, wenn Sie nicht innerhalb eines Monats nach der Vermögensauskunft die volle Zahlung nachweisen (außer solange ein Zahlungsplan läuft).",
+     "ru": "Если из декларации видно, что взыскание явно не покроет долг полностью, внесение в реестр должников назначают сразу. Иначе его назначают, если в течение месяца после декларации не подтвердить полную оплату (кроме времени, пока действует план платежей).",
      "refs": [
       "zpo 882c 1"
      ]

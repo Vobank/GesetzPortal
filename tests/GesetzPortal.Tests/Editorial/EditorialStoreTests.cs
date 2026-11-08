@@ -51,7 +51,7 @@ public sealed class EditorialStoreTests : IDisposable
         var all = EditorialTexts.All();
         Assert.Equal(43, all.Count(t => t.Kind == AiContentKind.Letter && t.Lang == "ru"));
         Assert.Equal(460, all.Count(t => t.Kind == AiContentKind.TestExplanation && t.Lang == "de"));
-        Assert.Equal(300, all.Count(t => t.Kind == AiContentKind.Glossary && t.Lang == "ru"));
+        Assert.Equal(301, all.Count(t => t.Kind == AiContentKind.Glossary && t.Lang == "ru"));
         Assert.All(all, t => Assert.Equal(EditorialReviews.Hash(t.Parts), t.Hash));
     }
 

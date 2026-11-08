@@ -21,7 +21,7 @@
         { "ru": "Расторжение арендодателем: письмо не позже третьего рабочего дня месяца — договор кончается в конце месяца, следующего за следующим (письмо до 3 января — договор кончается 31 марта); через 5 и 8 лет аренды — на 3 месяца позже.",
           "de": "Kündigung durch den Vermieter: spätestens am dritten Werktag eines Monats zum Ende des übernächsten Monats; nach fünf und acht Jahren jeweils drei Monate länger.",
           "norms": ["bgb 573c 1"] },
-        { "ru": "Возражение против расторжения из-за тяжёлого положения — письменно, не позже чем за два месяца до окончания аренды.",
+        { "ru": "Возражение против расторжения из-за тяжёлого положения — в текстовой форме (подойдёт и e-mail), не позже чем за два месяца до окончания аренды.",
           "de": "Widerspruch gegen die Kündigung wegen Härte – in Textform spätestens zwei Monate vor Ende des Mietverhältnisses.",
           "norms": ["bgb 574 1", "bgb 574b 1", "bgb 574b 2"] }
       ],
@@ -38,8 +38,8 @@
           "de": "Kündigen darf der Vermieter nur mit berechtigtem Interesse, z. B. Eigenbedarf. Die Gründe gehören ins Kündigungsschreiben; die Kündigung muss schriftlich sein.", "norms": ["bgb 573 1", "bgb 573 2", "bgb 573 3", "bgb 568 1"] },
         { "ru": "Залог — не больше трёх месячных плат без коммунальных платежей, платить можно тремя частями; арендодатель хранит его отдельно от своих денег.",
           "de": "Die Kaution beträgt höchstens drei Monatsmieten ohne Betriebskosten, zahlbar in drei Raten; der Vermieter legt sie getrennt von seinem Vermögen an.", "norms": ["bgb 551 1", "bgb 551 2", "bgb 551 3"] },
-        { "ru": "Расчёт коммунальных платежей — раз в год и не позже 12 месяцев после окончания периода; позже арендодатель доплату требовать уже не может.",
-          "de": "Die Betriebskostenabrechnung kommt jährlich, spätestens zwölf Monate nach Ende des Abrechnungszeitraums; danach sind Nachforderungen in der Regel ausgeschlossen.", "norms": ["bgb 556 3"] }
+        { "ru": "Расчёт коммунальных платежей — раз в год и не позже 12 месяцев после окончания периода; позже арендодатель доплату требовать уже не может (кроме случаев, когда он не виноват в опоздании).",
+          "de": "Die Betriebskostenabrechnung kommt jährlich, spätestens zwölf Monate nach Ende des Abrechnungszeitraums; danach sind Nachforderungen ausgeschlossen (außer der Vermieter hat die Verspätung nicht zu vertreten).", "norms": ["bgb 556 3"] }
       ],
       "help": [
         { "name": "Mieterverein", "ru": "союз квартиросъёмщиков: консультирует своих членов по аренде, помогает в спорах с арендодателем", "de": "berät Mitglieder zu allen Mietfragen und unterstützt bei Streit mit dem Vermieter", "norms": ["rdg 7 1"] },
@@ -55,8 +55,8 @@
       "deadlines": [
         { "ru": "Оспорить увольнение можно только иском в трудовой суд — в течение трёх недель после получения письма.",
           "de": "Gegen eine Kündigung hilft nur eine Klage beim Arbeitsgericht – innerhalb von drei Wochen nach Zugang.", "norms": ["kschg 4"] },
-        { "ru": "Сократить рабочее время: заявите работодателю письменно не позже чем за три месяца.",
-          "de": "Verringerung der Arbeitszeit: spätestens drei Monate vorher in Textform beantragen.", "norms": ["tzbfg 8 2"] }
+        { "ru": "Сократить рабочее время (если вы работаете у этого работодателя больше шести месяцев и у него обычно больше 15 работников, не считая учеников): заявите работодателю в текстовой форме (подойдёт и e-mail) не позже чем за три месяца.",
+          "de": "Verringerung der Arbeitszeit (wenn das Arbeitsverhältnis länger als sechs Monate besteht und der Arbeitgeber in der Regel mehr als 15 Arbeitnehmer ohne Auszubildende beschäftigt): spätestens drei Monate vorher in Textform beantragen.", "norms": ["tzbfg 8 2", "tzbfg 8 1", "tzbfg 8 7"] }
       ],
       "points": [
         { "ru": "Увольнение действует только на бумаге с собственноручной подписью; увольнение по e-mail или в мессенджере недействительно.",
@@ -71,8 +71,8 @@
           "de": "Bei Krankheit zahlt der Arbeitgeber bis zu sechs Wochen weiter, wenn das Arbeitsverhältnis länger als vier Wochen besteht.", "norms": ["entgfg 3 1", "entgfg 3 3"] },
         { "ru": "Минимальная зарплата — 13,90 € брутто в час с 1 января 2026 года, 14,60 € — с 1 января 2027 года.",
           "de": "Der Mindestlohn beträgt 13,90 Euro brutto je Stunde ab 1. Januar 2026 und 14,60 Euro ab 1. Januar 2027.", "norms": ["milog 1 1", "milov5 1"] },
-        { "ru": "Хотите работать больше часов — сообщите письменно: при свободном месте работодатель должен предпочесть вас. Сократить время на срок от года до пяти лет можно в фирмах больше чем с 45 работниками.",
-          "de": "Wer länger arbeiten möchte, teilt das in Textform mit: Bei einem freien Arbeitsplatz ist er bevorzugt zu berücksichtigen. Eine befristete Verringerung (ein bis fünf Jahre) gibt es in Betrieben mit mehr als 45 Beschäftigten.", "norms": ["tzbfg 9", "tzbfg 9a 1"] }
+        { "ru": "Хотите работать больше часов — сообщите работодателю в текстовой форме (подойдёт и e-mail). При подходящем свободном месте он должен предпочесть вас, если вы подходите не хуже других кандидатов (кроме случаев, когда мешают срочные нужды предприятия или пожелания других работников с неполным днём). Сократить время на срок от года до пяти лет можно в фирмах больше чем с 45 работниками.",
+          "de": "Wer länger arbeiten möchte, teilt das in Textform mit. Bei einem passenden freien Arbeitsplatz ist er dann bevorzugt zu berücksichtigen, wenn er mindestens gleich geeignet ist (außer bei dringenden betrieblichen Gründen oder Arbeitszeitwünschen anderer Teilzeitkräfte). Eine befristete Verringerung (ein bis fünf Jahre) gibt es in Betrieben mit mehr als 45 Beschäftigten.", "norms": ["tzbfg 9", "tzbfg 9a 1"] }
       ],
       "help": [
         { "name": "Gewerkschaft", "ru": "профсоюз: консультирует своих членов и может представлять их в трудовом суде", "de": "berät Mitglieder und kann sie vor dem Arbeitsgericht vertreten", "norms": ["rdg 7 1", "arbgg 11 2"] },
@@ -296,8 +296,8 @@
       },
       "deadlines": [
         {
-          "ru": "Elterngeld задним числом платят только за три месяца жизни ребёнка до месяца, когда пришло заявление, — подавайте его вовремя.",
-          "de": "Elterngeld wird rückwirkend nur für die letzten drei Lebensmonate vor dem Monat gezahlt, in dem der Antrag eingeht – rechtzeitig beantragen.",
+          "ru": "Elterngeld задним числом платят только за три месяца жизни ребёнка до начала того месяца жизни, в котором пришло заявление, — подавайте его вовремя.",
+          "de": "Elterngeld wird rückwirkend nur für die letzten drei Lebensmonate vor dem Lebensmonat gezahlt, in dem der Antrag eingeht – rechtzeitig beantragen.",
           "norms": [
             "beeg 7 1"
           ]
@@ -357,10 +357,11 @@
           ]
         },
         {
-          "ru": "В деле о разводе в семейном суде нужен адвокат.",
-          "de": "Im Scheidungsverfahren vor dem Familiengericht ist ein Rechtsanwalt vorgeschrieben.",
+          "ru": "Кто подаёт заявление о разводе, должен действовать в семейном суде через адвоката. Супругу, который только соглашается на развод, адвокат не нужен.",
+          "de": "Wer die Scheidung beantragt, muss sich vor dem Familiengericht durch einen Rechtsanwalt vertreten lassen. Wer nur zustimmt, braucht keinen.",
           "norms": [
-            "famfg 114 1"
+            "famfg 114 1",
+            "famfg 114 4"
           ]
         },
         {
@@ -401,8 +402,8 @@
         },
         {
           "name": "Rechtsanwalt für Familienrecht",
-          "ru": "адвокат по семейному праву — в деле о разводе обязателен",
-          "de": "im Scheidungsverfahren vorgeschrieben",
+          "ru": "адвокат (лучше — по семейному праву); для подачи заявления о разводе адвокат обязателен",
+          "de": "für den Scheidungsantrag vorgeschrieben (jeder Rechtsanwalt, ein Fachanwalt ist nicht Pflicht)",
           "norms": [
             "famfg 114 1"
           ]
