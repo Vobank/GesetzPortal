@@ -370,4 +370,5 @@
   <data name="LearnAskAbout" xml:space="preserve"><value>Perguntar sobre esta pergunta</value><comment>не проверено</comment></data>
   <data name="LearnAskTemplate" xml:space="preserve"><value>Pergunta {0} do teste «Leben in Deutschland»: «{1}» Porque é que «{2}» está certo?</value><comment>не проверено</comment></data>
   <data name="LearnPathNoScript" xml:space="preserve"><value>O histórico é mostrado pelo navegador; sem JavaScript não é visível.</value><comment>не проверено</comment></data>
+  <data name="UiTranslationUnchecked" xml:space="preserve"><value>Tradução da interface não verificada</value><comment>не проверено</comment></data>
 </root>

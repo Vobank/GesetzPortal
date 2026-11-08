@@ -370,4 +370,5 @@
   <data name="LearnAskAbout" xml:space="preserve"><value>Bu soruyu sor</value><comment>не проверено</comment></data>
   <data name="LearnAskTemplate" xml:space="preserve"><value>“Leben in Deutschland” testinin {0}. sorusu: “{1}” Neden “{2}” doğru?</value><comment>не проверено</comment></data>
   <data name="LearnPathNoScript" xml:space="preserve"><value>Geçmiş tarayıcıda gösterilir; JavaScript olmadan görünmez.</value><comment>не проверено</comment></data>
+  <data name="UiTranslationUnchecked" xml:space="preserve"><value>Arayüz çevirisi kontrol edilmedi</value><comment>не проверено</comment></data>
 </root>

@@ -370,4 +370,5 @@
   <data name="LearnAskAbout" xml:space="preserve"><value>Întreabă despre această întrebare</value><comment>не проверено</comment></data>
   <data name="LearnAskTemplate" xml:space="preserve"><value>Întrebarea {0} din testul „Leben in Deutschland”: „{1}” De ce este corect „{2}”?</value><comment>не проверено</comment></data>
   <data name="LearnPathNoScript" xml:space="preserve"><value>Istoricul este afișat de browser; fără JavaScript nu se vede.</value><comment>не проверено</comment></data>
+  <data name="UiTranslationUnchecked" xml:space="preserve"><value>Traducerea interfeței nu a fost verificată</value><comment>не проверено</comment></data>
 </root>

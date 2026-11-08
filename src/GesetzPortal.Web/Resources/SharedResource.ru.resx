@@ -368,4 +368,5 @@
   <data name="LearnAskAbout" xml:space="preserve"><value>Спросить про этот вопрос</value></data>
   <data name="LearnAskTemplate" xml:space="preserve"><value>Вопрос {0} теста «Leben in Deutschland»: «{1}» Почему верный ответ — «{2}»?</value></data>
   <data name="LearnPathNoScript" xml:space="preserve"><value>Историю показывает браузер; без JavaScript её не видно.</value></data>
+  <data name="UiTranslationUnchecked" xml:space="preserve"><value>Перевод интерфейса не проверен</value></data>
 </root>

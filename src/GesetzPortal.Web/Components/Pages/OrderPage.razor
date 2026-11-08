@@ -39,18 +39,18 @@
 
             <section class="package-withdrawal">
                 <h2>@X("withdrawalInfoTitle")</h2>
-                <p>@X("withdrawalInfo")</p>
+                <p lang="@Offer.TextLanguage(Lang, "withdrawalInfo")">@X("withdrawalInfo")</p>
             </section>
 
             <form class="package-form" method="post" action="@($"/{Lang}/konto-aktion/bestellen/{p.Code}")">
                 <AntiforgeryToken />
                 @if (Fehler == "verzicht")
                 {
-                    <p class="answer-message" role="alert">@X("waiverRequired")</p>
+                    <p class="answer-message" role="alert" lang="@Offer.TextLanguage(Lang, "waiverRequired")">@X("waiverRequired")</p>
                 }
                 <label class="checkbox">
                     <input type="checkbox" name="verzicht" value="1" required aria-invalid="@(Fehler == "verzicht" ? "true" : null)" />
-                    <span>@X("waiver")</span>
+                    <span lang="@Offer.TextLanguage(Lang, "waiver")">@X("waiver")</span>
                 </label>
                 <button class="button order-button" type="submit">@X("orderButton")</button>
             </form>

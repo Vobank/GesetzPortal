@@ -30,7 +30,7 @@
 
             @if (o.Status == PackageOrderStatus.Withdrawn)
             {
-                <p class="answer-message" role="status">@X("withdrawDone", PackageEndpoints.BerlinTime(o.WithdrawnAt!.Value), email, _unused, Offer.Money(o.RefundCents ?? 0, Lang))</p>
+                <p class="answer-message" role="status" lang="@Offer.TextLanguage(Lang, "withdrawDone")">@X("withdrawDone", PackageEndpoints.BerlinTime(o.WithdrawnAt!.Value), email, _unused, Offer.Money(o.RefundCents ?? 0, Lang))</p>
                 <p><a href="@($"/{Lang}/konto")">@X("accountTitle") →</a></p>
             }
             else if (_canWithdraw)

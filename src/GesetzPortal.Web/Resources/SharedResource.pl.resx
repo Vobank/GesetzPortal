@@ -370,4 +370,5 @@
   <data name="LearnAskAbout" xml:space="preserve"><value>Zapytaj o to pytanie</value><comment>не проверено</comment></data>
   <data name="LearnAskTemplate" xml:space="preserve"><value>Pytanie {0} z testu „Leben in Deutschland”: „{1}” Dlaczego poprawna odpowiedź to „{2}”?</value><comment>не проверено</comment></data>
   <data name="LearnPathNoScript" xml:space="preserve"><value>Historię pokazuje przeglądarka; bez JavaScriptu jej nie widać.</value><comment>не проверено</comment></data>
+  <data name="UiTranslationUnchecked" xml:space="preserve"><value>Tłumaczenie interfejsu niesprawdzone</value><comment>не проверено</comment></data>
 </root>

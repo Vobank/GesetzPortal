@@ -23,6 +23,31 @@ public class PackageOfferTests
         Assert.All(Offer.Texts.Values.SelectMany(t => t.Values), v => Assert.False(string.IsNullOrWhiteSpace(v)));
     }
 
+    // Задание 08.11.2026 (g): короткие тексты — на 10 языков (не проверено); юридические остаются немецкими
+    private static readonly string[] LegalGermanOnly = ["withdrawalInfo", "waiver", "waiverRequired", "withdrawDone"];
+
+    [Fact]
+    public void Other_languages_translate_short_texts_keep_placeholders_and_leave_legal_texts_german()
+    {
+        var de = Offer.Texts["de"];
+        foreach (var (lang, texts) in Offer.Texts.Where(t => t.Key is not ("de" or "ru")))
+        {
+            Assert.All(texts.Keys, k => Assert.True(de.ContainsKey(k), $"{lang}: лишний ключ {k}"));
+            Assert.All(LegalGermanOnly, k => Assert.False(texts.ContainsKey(k), $"{lang}: юридический текст {k} переведён"));
+            Assert.Equal(de.Count - LegalGermanOnly.Length, texts.Count);
+            foreach (var (key, value) in texts)
+            {
+                var placeholders = System.Text.RegularExpressions.Regex.Matches(de[key], @"\{\d\}|\[[A-Za-z-]+\]").Select(m => m.Value).Order();
+                Assert.Equal(placeholders, System.Text.RegularExpressions.Regex.Matches(value, @"\{\d\}|\[[A-Za-z-]+\]").Select(m => m.Value).Order());
+            }
+            Assert.Contains("zahlungspflichtig bestellen", texts["orderButton"]);
+            Assert.StartsWith("Vertrag widerrufen", texts["withdrawButton"]);
+            Assert.StartsWith("Widerruf bestätigen", texts["withdrawConfirm"]);
+            Assert.Equal("de", Offer.TextLanguage(lang, "withdrawalInfo"));
+            Assert.Equal(lang, Offer.TextLanguage(lang, "orderButton"));
+        }
+    }
+
     [Fact]
     public void Button_texts_follow_the_wording_of_the_law()
     {
@@ -47,10 +72,13 @@ public class PackageOfferTests
     }
 
     [Fact]
-    public void Other_languages_show_german_and_money_is_formatted()
+    public void Other_languages_keep_legal_texts_german_and_money_is_formatted()
     {
-        Assert.Equal(Offer.Text("de", "orderButton"), Offer.Text("uk", "orderButton"));
-        Assert.Equal("de", Offer.TextLanguage("tr"));
+        // 08.11.2026: короткие тексты переведены (не проверено), юридические — по-немецки; языка без текстов нет
+        Assert.Contains("zahlungspflichtig bestellen", Offer.Text("uk", "orderButton"));
+        Assert.Equal(Offer.Text("de", "withdrawalInfo"), Offer.Text("uk", "withdrawalInfo"));
+        Assert.Equal("tr", Offer.TextLanguage("tr"));
+        Assert.Equal("de", Offer.TextLanguage("xx"));
         Assert.Equal("4,99 €", Offer.Money(499, "de"));
         Assert.Equal("Ответов: 5", Offer.Text("ru", "credits", 5));
     }

@@ -47,6 +47,13 @@ public sealed class PackageOffer
     /// <summary>Язык, на котором реально показан текст (для атрибута lang).</summary>
     public string TextLanguage(string lang) => Texts.ContainsKey(lang) ? lang : "de";
 
+    /// <summary>
+    /// Язык конкретного текста: юридические тексты (право отзыва, согласие) на 10 языках не переводятся до проверки
+    /// владельцем и юристом (задание 08.11.2026) — показываются по-немецки, с lang="de".
+    /// </summary>
+    public string TextLanguage(string lang, string key) =>
+        Texts.TryGetValue(lang, out var own) && own.ContainsKey(key) ? lang : "de";
+
     /// <summary>Сумма для людей: «4,99 €».</summary>
     public string Money(int cents, string lang) =>
         (cents / 100m).ToString("C", MoneyCulture(lang));

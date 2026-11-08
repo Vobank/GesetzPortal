@@ -98,7 +98,7 @@
         @* Право отзыва — одной строкой; полный текст — по «Подробнее» и обязательно на шаге заказа (OrderPage) *@
         <details class="package-withdrawal">
             <summary>@X("withdrawalShort", Offer.WithdrawalDays) <span class="package-withdrawal__more">@X("withdrawalMore")</span></summary>
-            <p>@X("withdrawalInfo")</p>
+            <p lang="@Offer.TextLanguage(Lang, "withdrawalInfo")">@X("withdrawalInfo")</p>
             <p>@X("withdrawalAtOrder")</p>
         </details>
 

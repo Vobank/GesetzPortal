@@ -370,4 +370,5 @@
   <data name="LearnAskAbout" xml:space="preserve"><value>Pitaj o ovom pitanju</value><comment>не проверено</comment></data>
   <data name="LearnAskTemplate" xml:space="preserve"><value>Pitanje {0} iz testa „Leben in Deutschland”: „{1}” Zašto je točno „{2}”?</value><comment>не проверено</comment></data>
   <data name="LearnPathNoScript" xml:space="preserve"><value>Povijest prikazuje preglednik; bez JavaScripta nije vidljiva.</value><comment>не проверено</comment></data>
+  <data name="UiTranslationUnchecked" xml:space="preserve"><value>Prijevod sučelja nije provjeren</value><comment>не проверено</comment></data>
 </root>

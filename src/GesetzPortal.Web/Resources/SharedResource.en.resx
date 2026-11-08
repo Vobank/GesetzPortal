@@ -368,4 +368,5 @@
   <data name="LearnAskAbout" xml:space="preserve"><value>Ask about this question</value></data>
   <data name="LearnAskTemplate" xml:space="preserve"><value>Question {0} of the “Leben in Deutschland” test: “{1}” Why is “{2}” correct?</value></data>
   <data name="LearnPathNoScript" xml:space="preserve"><value>Your history is shown by the browser; it is not visible without JavaScript.</value></data>
+  <data name="UiTranslationUnchecked" xml:space="preserve"><value>Interface translation not reviewed</value><comment>не проверено</comment></data>
 </root>

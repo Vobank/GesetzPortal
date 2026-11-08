@@ -140,6 +140,11 @@
     <div class="site-footer__inner">
         <p class="site-footer__about">
             <span>@T["Disclaimer"]</span>
+            @* Перевод интерфейса не проверен (задание 08.11.2026, g): все языки, кроме немецкого и русского *@
+            @if (Lang.Code is not ("de" or "ru"))
+            {
+                <span class="site-footer__unchecked">@T["UiTranslationUnchecked"]</span>
+            }
             <span>
                 @T["SourceNote"]
                 @if (_updated is { } updated)

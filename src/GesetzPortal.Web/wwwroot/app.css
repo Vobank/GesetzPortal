@@ -1089,6 +1089,7 @@ a.gp-ref:hover { text-decoration-color: currentColor; }
 }
 .site-footer p { margin: 0; }
 .site-footer__about { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); line-height: 1.45; }
+.site-footer__unchecked { font-weight: 600; color: var(--ink); }
 .site-footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); }
 .site-footer__links > a, .site-footer__languages a {
     display: inline-flex;
