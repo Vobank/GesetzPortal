@@ -5,6 +5,23 @@
 > где цифру посчитали мы сами (например, без НДС из цены с НДС) — **[расчёт]**. Перед заказом цены сверить ещё раз.
 > Более раннее сравнение — `docs/hosting-2026-11.md` (01.11.2026); что изменилось — в разделе 5.
 
+## 0. Цены на 08.11.2026 — по поиску в интернете (задание владельца, ничего не заказано)
+
+Владелец 08.11.2026: «Hetzner поднял цены облака в июне 2026, 4 vCPU / 8 ГБ (CPX32) теперь около €36 без НДС… текущие
+цены с НДС, только поиском в интернете». Страницы провайдеров **не открывались** — только результаты поиска (сторонние
+обзоры и трекеры цен, у OVH — его собственный блог). Перед заказом сверить на странице провайдера.
+
+| Сервер 4 vCPU / 8 ГБ | Без НДС | **С НДС 19 %** | Источник и оговорки |
+|---|---|---|---|
+| **Hetzner Cloud CPX32** (общие ядра AMD) | €35,49 (часть источников — €35,99) | **≈ €42,23** (≈ €42,83 при €35,99) [расчёт] | Повышение 15.06.2026 для новых заказов: было €13,99 (с 01.04.2026), до того €10,49 — [northflank](https://northflank.com/blog/hetzner-cloud-server-price-increases), [wz-it](https://wz-it.com/en/blog/hetzner-price-increase-june-2026-cpx-ccx-alternatives/), [cloudtally](https://cloudtally.eu/hetzner-cloud-prices), [devshot](https://devshot.co/blog/hetzner-cloud-pricing). Дешёвые линии CX/CAX подорожали меньше, но для новых заказов почти недоступны. |
+| **netcup VPS 1000 G12.5** (общие ядра) | €14,01 (1 мес.), €12,18 (12 мес.), €10,35 (24 мес.) | **≈ €16,67 / €14,49 / €12,32** [расчёт; совпадает с нашей таблицей 04.11 «с НДС»] | Трекер цен, 06.11.2026 — [netcupvoucher](https://netcupvoucher.com/blog/netcup-pricing-2026), [servercalc](https://servercalc.com/news/netcup-price-increase-2026/) (повышение 22.09.2026: VPS до +40 %, root-серверы +70–110 %). |
+| netcup RS 1000 G12.5 (выделенные ядра) | ≈ €18,26 (12 мес.) — €25,00 по разным источникам | **≈ €21,73–29,75** [расчёт] | [rackdiff](https://rackdiff.com/en/provider/netcup), [valebyte](https://valebyte.com/en/blog/netcup-review-2026-the-price-performance-king-and-its-fine-print/) — данные расходятся, сверить. |
+| **OVHcloud VPS-2** (4 vCore, 8 ГБ, 75 ГБ NVMe) | €9,99 (было €6,99) | **≈ €11,89** [расчёт] | Блог OVHcloud о смене цен — [blog.ovhcloud.com](https://blog.ovhcloud.com/en/posts/pricing-evolution-of-public-cloud-bare-metal-and-vps-at-ovhcloud/); ЦОД в Германии — [ovhcloud.com](https://www.ovhcloud.com/en/vps/vps-deutschland/). Один трекер пишет «sold out / deprecated» — [vpsium](https://vpsium.com/en/product/ovhcloud-vps-2), [vpsbenchmarks](https://www.vpsbenchmarks.com/hosters/ovhcloud/plans/vps-2). |
+
+**Вывод для списка запуска:** Hetzner CPX32 теперь ≈ **€42 в месяц с НДС** (было в плане ≈ €25). netcup VPS 1000 —
+≈ €17 (помесячно) или ≈ €14,50 (договор на 12 мес.); OVH VPS-2 — ≈ €12, но, возможно, уже не продаётся. Выбор (Q3) —
+за владельцем; ничего не заказано.
+
 ## 1. Что нужно
 
 По замеру нагрузки 04.11.2026 (`docs/eval/load-2026-11-04/README.md`, решение D40):
