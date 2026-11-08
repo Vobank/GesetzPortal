@@ -18,7 +18,7 @@
         { "ru": "Повышение до местного уровня: подумать можно до конца второго месяца после получения письма; если согласились — новая плата с третьего месяца.",
           "de": "Mieterhöhung auf die Vergleichsmiete: Bedenkzeit bis zum Ende des zweiten Monats nach Zugang; bei Zustimmung gilt die neue Miete ab dem dritten Monat.",
           "norms": ["bgb 558b 1", "bgb 558b 2"] },
-        { "ru": "Расторжение арендодателем: письмо не позже третьего рабочего дня месяца — договор кончается в конце следующего за ним месяца; через 5 и 8 лет аренды — на 3 месяца позже.",
+        { "ru": "Расторжение арендодателем: письмо не позже третьего рабочего дня месяца — договор кончается в конце месяца, следующего за следующим (письмо до 3 января — договор кончается 31 марта); через 5 и 8 лет аренды — на 3 месяца позже.",
           "de": "Kündigung durch den Vermieter: spätestens am dritten Werktag eines Monats zum Ende des übernächsten Monats; nach fünf und acht Jahren jeweils drei Monate länger.",
           "norms": ["bgb 573c 1"] },
         { "ru": "Возражение против расторжения из-за тяжёлого положения — письменно, не позже чем за два месяца до окончания аренды.",
@@ -63,8 +63,8 @@
           "de": "Eine Kündigung ist nur schriftlich mit eigenhändiger Unterschrift wirksam; per E-Mail oder Messenger ist sie unwirksam.", "norms": ["bgb 623", "bgb 126 1"] },
         { "ru": "Если вы работаете больше шести месяцев и закон о защите от увольнения применяется (как правило, в фирмах больше чем с десятью работниками), нужна причина: ваше поведение, ваша личность или нужды предприятия.",
           "de": "Nach mehr als sechs Monaten im Betrieb und wenn das Kündigungsschutzgesetz gilt (in der Regel bei mehr als zehn Beschäftigten), braucht die Kündigung einen Grund: Verhalten, Person oder dringende betriebliche Erfordernisse.", "norms": ["kschg 1 1", "kschg 1 2", "kschg 23 1"] },
-        { "ru": "Срок предупреждения — от четырёх недель; чем дольше вы работаете, тем он длиннее.",
-          "de": "Die Kündigungsfrist beträgt mindestens vier Wochen und wird mit der Beschäftigungsdauer länger.", "norms": ["bgb 622 1", "bgb 622 2"] },
+        { "ru": "Срок предупреждения обычно четыре недели (в испытательный срок — две); при увольнении работодателем он тем длиннее, чем дольше вы работаете.",
+          "de": "Die Kündigungsfrist beträgt in der Regel vier Wochen (in der Probezeit zwei Wochen); kündigt der Arbeitgeber, wird sie mit der Beschäftigungsdauer länger.", "norms": ["bgb 622 1", "bgb 622 2", "bgb 622 3"] },
         { "ru": "Отпуск — не меньше 24 рабочих дней в году при шестидневной неделе (рабочими считаются все дни, кроме воскресений и праздников), то есть четыре недели; при пятидневной неделе это 20 дней. Перенести на следующий год можно только по уважительной причине и до конца марта.",
           "de": "Der Urlaub beträgt mindestens 24 Werktage (alle Tage außer Sonn- und Feiertagen), also vier Wochen; bei einer Fünf-Tage-Woche sind das 20 Arbeitstage. Übertragung ins nächste Jahr nur aus dringenden Gründen und bis Ende März.", "norms": ["burlg 3 1", "burlg 3 2", "burlg 7 3"] },
         { "ru": "При болезни работодатель платит зарплату до шести недель, если вы работаете у него больше четырёх недель.",
@@ -336,7 +336,7 @@
           ]
         },
         {
-          "ru": "Если второй родитель не платит алименты или платит меньше минимального содержания, ребёнок может получать от государства Unterhaltsvorschuss. До 12 лет — если он живёт с одним родителем, который не состоит в браке, разведён, овдовел или живёт отдельно от супруга. С 12 до 18 лет — только если ребёнок не получает Grundsicherungsgeld от Jobcenter (или выплата помогает без него обойтись) либо доход этого родителя — не меньше 600 евро в месяц. Платят минимальное содержание за вычетом Kindergeld на первого ребёнка. Заявление подаёт письменно родитель, у которого живёт ребёнок, в ведомство, которое определяет закон земли.",
+          "ru": "Если второй родитель не платит алименты, платит нерегулярно или меньше суммы самого Unterhaltsvorschuss, ребёнок может получать от государства Unterhaltsvorschuss. До 12 лет — если он живёт с одним родителем, который не состоит в браке, разведён, овдовел или живёт отдельно от супруга. С 12 до 18 лет — только если ребёнок не получает Grundsicherungsgeld от Jobcenter (или выплата помогает без него обойтись) либо доход этого родителя — не меньше 600 евро в месяц. Платят минимальное содержание за вычетом Kindergeld на первого ребёнка. Заявление подаёт письменно родитель, у которого живёт ребёнок, в ведомство, которое определяет закон земли.",
           "de": "Zahlt der andere Elternteil keinen oder zu wenig Unterhalt, kann das Kind Unterhaltsvorschuss erhalten: bis zum 12. Geburtstag, wenn es bei einem ledigen, verwitweten, geschiedenen oder dauernd getrennt lebenden Elternteil lebt; von 12 bis 18 nur, wenn es kein Grundsicherungsgeld vom Jobcenter bezieht (oder die Leistung den Bezug vermeidet) oder dieser Elternteil mindestens 600 Euro Einkommen hat. Gezahlt wird der Mindestunterhalt abzüglich des Kindergeldes für ein erstes Kind. Den schriftlichen Antrag stellt der Elternteil, bei dem das Kind lebt, bei der nach Landesrecht zuständigen Stelle.",
           "norms": [
             "uhvorschg 1 1",

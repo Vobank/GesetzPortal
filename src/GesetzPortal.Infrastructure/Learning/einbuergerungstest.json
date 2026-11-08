@@ -1914,12 +1914,10 @@
    "answer": 2,
    "answerCertain": true,
    "topic": "grundrechte",
-   "norms": [
-    "gg/104"
-   ],
+   "norms": ["gg/104", "stpo/127"],
    "explanation": {
-    "de": "Nur der Staat darf Menschen festnehmen, und nur nach dem Gesetz. Über eine Haft muss ein Richter entscheiden (Art. 104 GG). Eine Privatpolizei darf niemanden verhaften. Kritik an der Regierung und friedliche Demonstrationen sind erlaubt.",
-    "ru": "Задерживать людей может только государство и только по закону. О лишении свободы решает судья (Art. 104 GG). Частная полиция никого арестовывать не может. Критика правительства и мирные демонстрации разрешены."
+    "de": "Die Freiheit eines Menschen darf nur aufgrund eines Gesetzes beschränkt werden. Über eine Haft muss ein Richter entscheiden (Art. 104 GG). Eine Privatpolizei darf niemanden verhaften. Wer jemanden auf frischer Tat erwischt, darf ihn nur vorläufig festhalten (§ 127 Abs. 1 StPO). Kritik an der Regierung und friedliche Demonstrationen sind erlaubt.",
+    "ru": "Ограничить свободу человека можно только на основании закона. О лишении свободы решает судья (Art. 104 GG). Частная полиция никого арестовывать не может. Застав человека на месте преступления, любой может лишь временно задержать его (§ 127 Abs. 1 StPO). Критика правительства и мирные демонстрации разрешены."
    }
   },
   {
@@ -2085,12 +2083,10 @@
    "answer": 3,
    "answerCertain": true,
    "topic": "staat",
-   "norms": [
-    "gg/40"
-   ],
+   "norms": ["gg/40", "btgo-2025/1"],
    "explanation": {
-    "de": "Der Bundestag wählt seinen Präsidenten selbst (Art. 40 GG). Meistens kommt er aus der stärksten Fraktion. Der älteste Abgeordnete leitet nur die erste Sitzung.",
-    "ru": "Бундестаг сам выбирает своего председателя (Art. 40 GG). Обычно это депутат самой сильной фракции. Самый старший депутат лишь открывает первое заседание."
+    "de": "Der Bundestag wählt seinen Präsidenten selbst (Art. 40 GG). Meistens kommt er aus der stärksten Fraktion. Die erste Sitzung leitet bis zur Wahl der Alterspräsident – das Mitglied, das dem Bundestag am längsten angehört (§ 1 Abs. 2 GO-BT).",
+    "ru": "Бундестаг сам выбирает своего председателя (Art. 40 GG). Обычно это депутат самой сильной фракции. Первое заседание до выборов председателя ведёт старейшина (Alterspräsident) — депутат, дольше всех состоящий в Бундестаге (§ 1 Abs. 2 GO-BT)."
    }
   },
   {
@@ -3467,13 +3463,10 @@
    "answer": 3,
    "answerCertain": true,
    "topic": "wahlen",
-   "norms": [
-    "bwahlg/11",
-    "bwahlg/37"
-   ],
+   "norms": ["bwahlg/11", "bwahlg/37", "bwahlg/14"],
    "explanation": {
-    "de": "Wahlhelfer arbeiten ehrenamtlich im Wahllokal (§ 11 BWahlG). Nach dem Ende der Wahl zählen sie die Stimmen (§ 37 BWahlG). In der Wahlkabine hilft niemand: Die Wahl ist geheim.",
-    "ru": "Помощники на выборах работают добровольно на избирательном участке (§ 11 BWahlG). После окончания голосования они считают голоса (§ 37 BWahlG). В кабине для голосования никто не помогает: выборы тайные."
+    "de": "Wahlhelfer arbeiten ehrenamtlich im Wahllokal (§ 11 BWahlG). Nach dem Ende der Wahl zählen sie die Stimmen (§ 37 BWahlG). Beim Ausfüllen des Stimmzettels helfen sie nicht: Die Wahl ist geheim. Wer nicht lesen kann oder eine Behinderung hat, darf sich aber helfen lassen (§ 14 Abs. 5 BWahlG).",
+    "ru": "Помощники на выборах работают добровольно на избирательном участке (§ 11 BWahlG). После окончания голосования они считают голоса (§ 37 BWahlG). Заполнять бюллетень они не помогают: выборы тайные. Только тот, кто не умеет читать или из-за инвалидности не может проголосовать сам, может взять помощника по своему выбору (§ 14 Abs. 5 BWahlG)."
    }
   },
   {
@@ -3896,12 +3889,10 @@
    "answer": 2,
    "answerCertain": true,
    "topic": "wahlen",
-   "norms": [
-    "bwahlg/1"
-   ],
+   "norms": ["bwahlg/1", "bwahlg/6"],
    "explanation": {
-    "de": "Bei der Bundestagswahl gibt es zwei Stimmen (§ 1 BWahlG). Mit der Erststimme wählt man einen Kandidaten im Wahlkreis: Das ist Mehrheitswahl. Mit der Zweitstimme wählt man eine Partei: Das ist Verhältniswahl.",
-    "ru": "На выборах в Бундестаг два голоса (§ 1 BWahlG). Первым голосом выбирают кандидата в округе — это мажоритарная система. Вторым голосом выбирают партию — это пропорциональная система."
+    "de": "Bei der Bundestagswahl gibt es zwei Stimmen (§ 1 BWahlG). Mit der Erststimme wählt man einen Kandidaten im Wahlkreis: Es gewinnt, wer die meisten Stimmen hat (Mehrheitswahl). Einen Sitz bekommt er aber nur, wenn die Zweitstimmen seiner Partei ihn decken (§ 6 Abs. 1 BWahlG). Mit der Zweitstimme wählt man eine Partei: Das ist Verhältniswahl.",
+    "ru": "На выборах в Бундестаг два голоса (§ 1 BWahlG). Первым голосом выбирают кандидата в округе — побеждает набравший больше всех (мажоритарный принцип); но место он получает, только если его покрывают вторые голоса его партии (§ 6 Abs. 1 BWahlG). Вторым голосом выбирают партию — это пропорциональная система."
    }
   },
   {
@@ -6863,12 +6854,10 @@
    "answer": 2,
    "answerCertain": true,
    "topic": "europa",
-   "norms": [
-    "euwg/2"
-   ],
+   "norms": ["euwg/1"],
    "explanation": {
-    "de": "Bei der Europawahl wählt man die Abgeordneten des Europäischen Parlaments (§ 2 EuWG). Die Europäische Kommission wird nicht direkt gewählt.",
-    "ru": "На европейских выборах выбирают депутатов Европейского парламента (§ 2 EuWG). Европейскую комиссию напрямую не выбирают."
+    "de": "Bei der Europawahl wählt man die Abgeordneten des Europäischen Parlaments, aus Deutschland 96 für fünf Jahre (§ 1 EuWG). Die Europäische Kommission wird nicht direkt gewählt.",
+    "ru": "На европейских выборах выбирают депутатов Европейского парламента — от Германии 96 на пять лет (§ 1 EuWG). Европейскую комиссию напрямую не выбирают."
    }
   },
   {
@@ -7317,8 +7306,8 @@
     "agg/1"
    ],
    "explanation": {
-    "de": "Gute Ausbildung bringt die besten Chancen auf eine gut bezahlte Arbeit. Religion, Geschlecht oder Parteimitgliedschaft dürfen bei der Stellenvergabe keine Rolle spielen (§ 1 AGG).",
-    "ru": "Лучшие шансы на хорошо оплачиваемую работу даёт хорошее образование. Религия, пол или членство в партии не должны влиять на приём на работу (§ 1 AGG)."
+    "de": "Gute Ausbildung bringt die besten Chancen auf eine gut bezahlte Arbeit. Religion oder Geschlecht dürfen bei der Stellenvergabe keine Rolle spielen (§ 1 AGG). Auch die Mitgliedschaft in einer Partei ist kein Grund für eine Einstellung.",
+    "ru": "Лучшие шансы на хорошо оплачиваемую работу даёт хорошее образование. Религия или пол не должны влиять на приём на работу (§ 1 AGG). Членство в партии тоже не причина для найма."
    }
   },
   {
@@ -10015,7 +10004,7 @@
    "topic": "land",
    "norms": [],
    "explanation": {
-    "de": "Bremen liegt im Nordwesten. Es besteht aus zwei Städten: Bremen und Bremerhaven an der Nordsee. Beide liegen in Niedersachsen. In Deutschland grenzt es nur an Niedersachsen.",
+    "de": "Bremen liegt im Nordwesten. Es besteht aus zwei Städten: Bremen und Bremerhaven an der Nordsee. Beide sind ganz von Niedersachsen umgeben. In Deutschland grenzt es nur an Niedersachsen.",
     "ru": "Бремен находится на северо-западе Германии. Это два города: Бремен и Бремерхафен на Северном море. Оба окружены Нижней Саксонией. Внутри Германии граничит только с одной землёй: Нижняя Саксония."
    }
   },
