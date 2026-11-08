@@ -17,7 +17,7 @@
     <Trail UpHref="@($"/{Lang}")" UpLabel="@T["NavHome"]"
            Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["LettersHeading"])])" />
 
-    <p class="topic-draft">@T["LettersDraft"]</p>
+    <AiNotice Draft="@([T["LettersDraft"].Value])" />
 
     <header class="page-head">
         <h1>@T["LettersHeading"]</h1>
@@ -41,7 +41,6 @@
     }
 
     <p class="note">@T["LettersNotAdvice"]</p>
-    <AiNotice />
 </div>
 
 @code {

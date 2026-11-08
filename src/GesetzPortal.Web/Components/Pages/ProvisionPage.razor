@@ -48,8 +48,8 @@
                 @if (norm.Title is { } t2 && _titles.TryGetValue(t2, out var translated))
                 {
                     @* Перевод заголовка на язык интерфейса (Q22); текст нормы не переводится *@
-                    <p class="title-translation title-translation--head" lang="@Lang">@translated <span class="machine-mark">· @T["TitleMachineTranslated"]</span></p>
-                <p class="machine-note machine-note--head" lang="@Lang">@T["TranslationOrientation"]</p>
+                    <p class="title-translation title-translation--head" lang="@Lang">@translated</p>
+                    <StatusNote Class="status-note--head" Items="@([T["TitlesMachineNote"].Value, T["TranslationOrientation"].Value])" />
                 }
                 @Neighbours(norm, "neighbours")
                 @* По состоянию на: отметка «Stand» с gesetze-im-internet.de и дата нашей последней сверки.

@@ -27,13 +27,10 @@
         <Trail UpHref="@LetterLinks.Home(Lang)" UpLabel="@T["LettersHeading"]"
                Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["LettersHeading"], LetterLinks.Home(Lang)), new TrailItem(letter.Title.For(lang), null, lang)])" />
 
-        <p class="topic-draft">
-            @T["LettersDraft"]
-            @if (lang == "de")
-            {
-                <span> · @T["TopicGermanUnchecked"]</span>
-            }
-        </p>
+        @* Одна пометка на страницу (задание 08.11.2026, п. 7) *@
+        <AiNotice Draft="@([T["LettersDraft"].Value, lang == "de" ? T["TopicGermanUnchecked"].Value : null])"
+                  ReviewedOn="@EditorialRegistry.Reviews().ReviewedOn(AiContentKind.Letter, letter.Key, lang, AiContentParts.Letter(letter, lang))"
+                  LawTextBinding="true" />
 
         <header class="page-head" lang="@lang">
             <p class="letter-sender">@T["LettersSender", letter.Sender.For(lang)]</p>
@@ -116,8 +113,6 @@
             </section>
         }
 
-        <AiNotice ReviewedOn="@EditorialRegistry.Reviews().ReviewedOn(AiContentKind.Letter, letter.Key, lang, AiContentParts.Letter(letter, lang))"
-                  LawTextBinding="true" />
         <p class="report-link"><a href="@ErrorReports.LinkFor(Lang, LetterLinks.Letter(Lang, letter.Key))">@T["ReportError"]</a></p>
     </div>
 }

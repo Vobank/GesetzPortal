@@ -268,7 +268,7 @@
             }
             @if (result.Terms.Any(t => !t.IsReviewed))
             {
-                <p class="note">@T["SearchSynonymUnreviewed"]</p>
+                <StatusNote Items="@([T["SearchSynonymUnreviewed"].Value])" />
             }
         </div>
     };
@@ -411,7 +411,7 @@
     /// <summary>Одна пометка над списком: переводы заголовков — автоматические.</summary>
     private RenderFragment MachineNote() => __builder =>
     {
-        if (_titles.Count > 0) { <p class="machine-note">@T["TitlesMachineNote"] @T["TranslationOrientation"]</p> }
+        if (_titles.Count > 0) { <StatusNote Items="@([T["TitlesMachineNote"].Value, T["TranslationOrientation"].Value])" /> }
     };
 
     private SearchResult? _result;

@@ -25,7 +25,7 @@
     {
         var vat = PackageOffer.VatPart(o.PriceCents, o.VatPercent);
         <article class="receipt" lang="@Offer.TextLanguage(Lang)">
-            <p class="topic-draft">@X("draft")</p>
+            <StatusNote Items="@([X("draft")])" />
             @if (o.PaymentProvider == TestPaymentProvider.ProviderName)
             {
                 <p class="receipt__test">@X("receiptTest")</p>

@@ -32,7 +32,7 @@ public class PackagesE2ETests(SiteFixture site)
         {
             var page = await site.PhoneAsync();
             await page.GotoAsync(Url("/ru/pakete"));
-            await Assertions.Expect(page.Locator(".topic-draft")).ToContainTextAsync("Черновик, не проверено");
+            await Assertions.Expect(page.Locator(".status-note")).ToContainTextAsync("Черновик, не проверено");
             await Assertions.Expect(page.Locator(".package")).ToHaveCountAsync(offer.Packages.Count);
             await AssertNoHorizontalScrollAsync(page);
 

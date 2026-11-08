@@ -25,14 +25,11 @@
         <Trail UpHref="@($"/{Lang}#themen")" UpLabel="@T["NavTopics"]"
                Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["NavTopics"], $"/{Lang}#themen"), new TrailItem(topic.Title.For(lang), null, lang)])" />
 
-        @* Черновик: только для проверки (юрист, носитель немецкого) *@
-        <p class="topic-draft">
-            @T["TopicDraft"]
-            @if (lang == "de")
-            {
-                <span> · @T["TopicGermanUnchecked"]</span>
-            }
-        </p>
+        @* Одна пометка на страницу (задание 08.11.2026, п. 7): черновик, немецкий не проверен носителем, подготовлено с ИИ *@
+        <AiNotice Draft="@([T["TopicDraft"].Value, lang == "de" ? T["TopicGermanUnchecked"].Value : null])"
+                  ReviewedOn="@EditorialRegistry.Reviews().ReviewedOn(
+                      GesetzPortal.Infrastructure.Editorial.AiContentKind.Topic, topic.Slug, lang,
+                      GesetzPortal.Infrastructure.Editorial.AiContentParts.Topic(topic, lang))" />
         @if (_review.Count > 0)
         {
             <div class="topic-review" role="note">
@@ -111,9 +108,6 @@
         </section>
 
         <p class="topic-footer">@T["TopicFooter", Catalog.CheckedOn.ToString("dd.MM.yyyy")]</p>
-        <AiNotice ReviewedOn="@EditorialRegistry.Reviews().ReviewedOn(
-            GesetzPortal.Infrastructure.Editorial.AiContentKind.Topic, topic.Slug, lang,
-            GesetzPortal.Infrastructure.Editorial.AiContentParts.Topic(topic, lang))" />
         <p class="report-link"><a href="@ErrorReports.LinkFor(Lang, $"/{Lang}/themen/{Slug}")">@T["ReportError"]</a></p>
     </div>
 }

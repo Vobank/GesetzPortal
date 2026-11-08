@@ -244,7 +244,7 @@ public class PhoneE2ETests(SiteFixture site)
         await Assertions.Expect(page.Locator("#letter-K")).ToBeInViewportAsync();
         var entry = page.Locator(".glossary__entry", new() { Has = page.Locator("dt:text-is('Kündigung')") });
         await Assertions.Expect(entry.Locator(".glossary__translation")).ToContainTextAsync("расторжение");
-        await Assertions.Expect(page.Locator(".ai-notice").First).ToContainTextAsync("с помощью ИИ");
+        await Assertions.Expect(page.Locator(".status-note").First).ToContainTextAsync("с помощью ИИ");
         await AssertNoHorizontalScrollAsync(page);
     }
 
@@ -289,7 +289,7 @@ public class PhoneE2ETests(SiteFixture site)
         // На странице письма — сразу «проверено редакцией <дата>» (локально реестр читается из файла)
         var reviewUrl = page.Url;
         await page.ClickAsync("a:text-is('открыть на сайте')");
-        await Assertions.Expect(page.Locator(".ai-notice")).ToContainTextAsync("проверено редакцией");
+        await Assertions.Expect(page.Locator(".status-note")).ToContainTextAsync("проверено редакцией");
         await page.GotoAsync(reviewUrl);
         await page.FillAsync("#remark", "Проверка E2E: замечание");
         await page.ClickAsync("form[action$='/redaktion/bemerkung'] button");
@@ -337,7 +337,7 @@ public class PhoneE2ETests(SiteFixture site)
         await page.GotoAsync(Url("/ru"));
         await page.ClickAsync("footer a[href='/ru/impressum']");
         await page.WaitForURLAsync(new Regex("/ru/impressum$"));
-        await Assertions.Expect(page.Locator(".topic-draft")).ToContainTextAsync("Черновик, не проверено");
+        await Assertions.Expect(page.Locator(".status-note")).ToContainTextAsync("Черновик, не проверено");
         await Assertions.Expect(page.Locator("article")).ToContainTextAsync("[Name]");
         await Assertions.Expect(page.Locator("article")).ToContainTextAsync("[Anschrift]");
         await Assertions.Expect(page.Locator("article")).ToContainTextAsync("[E-Mail]");
@@ -345,7 +345,7 @@ public class PhoneE2ETests(SiteFixture site)
         await page.ClickAsync("article a[href='/de/impressum']");
         await page.WaitForURLAsync(new Regex("/de/impressum$"));
         await Assertions.Expect(page.Locator("h1")).ToHaveTextAsync("Impressum");
-        await Assertions.Expect(page.Locator(".topic-draft")).ToContainTextAsync("Entwurf, nicht geprüft");
+        await Assertions.Expect(page.Locator(".status-note")).ToContainTextAsync("Entwurf, nicht geprüft");
 
         await page.ClickAsync("footer a[href='/de/datenschutz']");
         await page.WaitForURLAsync(new Regex("/de/datenschutz$"));
@@ -364,7 +364,7 @@ public class PhoneE2ETests(SiteFixture site)
         await page.WaitForURLAsync(new Regex($"/ru/briefe/{first.Key}$"));
         await Assertions.Expect(page.Locator(".letter-short")).ToContainTextAsync(first.Short.Ru);
         await Assertions.Expect(page.Locator(".letter-sample__part")).ToHaveCountAsync(first.Sample.Count);
-        await Assertions.Expect(page.Locator(".ai-notice")).ToContainTextAsync("Подготовлено с помощью ИИ");
+        await Assertions.Expect(page.Locator(".status-note")).ToContainTextAsync("Подготовлено с помощью ИИ");
         await AssertNoHorizontalScrollAsync(page);
         await page.Locator(".letter-short .topic-refs a").First.ClickAsync();
         await page.WaitForURLAsync(new Regex("/ru/gesetze/"));

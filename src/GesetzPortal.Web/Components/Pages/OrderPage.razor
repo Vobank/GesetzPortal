@@ -24,7 +24,7 @@
     @if (_account is { } account && _package is { } p)
     {
         <div lang="@Offer.TextLanguage(Lang)">
-            <p class="topic-draft">@X("draft")</p>
+            <StatusNote Items="@([X("draft")])" />
 
             <header class="page-head"><h1>@X("orderTitle")</h1></header>
 

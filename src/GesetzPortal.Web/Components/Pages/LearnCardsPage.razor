@@ -18,7 +18,7 @@
            Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["LearnTitle"], LearnLinks.Home(Lang)), new TrailItem(T["CardsTitle"])])" />
 
     @* Черновик (задание владельца 07.11.2026): пояснения не проверены владельцем; на запущенном сайте обучение выключено *@
-    <p class="topic-draft">@T["LearnDraft"]</p>
+    <StatusNote Items="@([T["LearnDraft"].Value, T["GlossaryAiNote"].Value])" />
 
     <header class="page-head">
         <h1>@T["CardsTitle"]</h1>
@@ -71,7 +71,6 @@
     <p class="learn-progress-note" hidden data-cards-reset-box>
         <button type="button" class="button-secondary" data-cards-reset>@T["CardsReset"]</button>
     </p>
-    <p class="ai-notice">@T["GlossaryAiNote"]</p>
 </div>
 
 @code {

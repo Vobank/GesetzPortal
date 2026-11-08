@@ -23,7 +23,7 @@
     @if (_account is { } account)
     {
         <div lang="@Offer.TextLanguage(Lang)">
-            <p class="topic-draft">@X("draft")</p>
+            <StatusNote Items="@([X("draft")])" />
 
             <header class="page-head">
                 <h1>@X("accountTitle")</h1>

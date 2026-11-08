@@ -1,0 +1,39 @@
+@* Пометка честности — один вид на всём сайте (задание владельца 08.11.2026, п. 7): «черновик / не проверено /
+   подготовлено с помощью ИИ / перевод автоматический». Спокойная строка мелким шрифтом с одним и тем же значком
+   (кружок с «i»), без рамок и пунктира. По возможности — одна на страницу: несколько пометок страницы собираются в одну
+   строку (Parts — через « · »). Честность не убирается — только порядок. *@
+
+<p class="status-note @Class" lang="@Lang">
+    <svg class="status-note__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" /><path d="M8 7.2v4M8 4.9v.1" /></svg>
+    <span>
+        @if (ChildContent is not null)
+        {
+            @ChildContent
+        }
+        @for (var i = 0; i < Parts.Count; i++)
+        {
+            @if (i > 0 || ChildContent is not null)
+            {
+                @* После законченной фразы — просто пробел, иначе « · » *@
+                @(i > 0 && Parts[i - 1].EndsWith('.') ? " " : " · ")
+            }
+            @Parts[i]
+        }
+    </span>
+</p>
+
+@code {
+    /// <summary>Текст пометки (можно с разметкой).</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Несколько пометок одной строкой через « · » (пустые пропускаются).</summary>
+    [Parameter] public IEnumerable<string?>? Items { get; set; }
+
+    /// <summary>Дополнительный класс (место на странице).</summary>
+    [Parameter] public string? Class { get; set; }
+
+    /// <summary>Язык текста пометки, если он отличается от языка страницы (тексты пакетов — de/ru).</summary>
+    [Parameter] public string? Lang { get; set; }
+
+    private IReadOnlyList<string> Parts => (Items ?? []).Where(s => !string.IsNullOrWhiteSpace(s)).Select(s => s!.Trim()).ToList();
+}

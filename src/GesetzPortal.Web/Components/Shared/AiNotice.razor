@@ -1,22 +1,10 @@
 @inject IStringLocalizer<SharedResource> T
 
 @* Пометка текста, подготовленного с помощью ИИ (Art. 50 Abs. 4 AI Act, D42): «Подготовлено с помощью ИИ» или, если
-   редакция проверила именно этот текст, «…, проверено редакцией <дата>». Спокойная строка мелким шрифтом, без значков. *@
+   редакция проверила именно этот текст, «…, проверено редакцией <дата>». Вид — общая пометка StatusNote (задание
+   08.11.2026, п. 7); Draft — «черновик» той же страницы в той же строке, чтобы пометка на странице была одна. *@
 
-<p class="ai-notice">
-    @if (ReviewedOn is { } date)
-    {
-        @T["AiPreparedReviewed", date.ToString("dd.MM.yyyy")]
-    }
-    else
-    {
-        @T["AiPrepared"]
-    }
-    @if (LawTextBinding)
-    {
-        @(" ")@T["AiLawTextBinding"]
-    }
-</p>
+<StatusNote Class="@Class" Items="@Items" />
 
 @code {
     /// <summary>Дата проверки редакцией (из реестра <c>EditorialReviews</c>); null — не проверено.</summary>
@@ -24,4 +12,15 @@
 
     /// <summary>Добавить «Юридическую силу имеет только текст закона».</summary>
     [Parameter] public bool LawTextBinding { get; set; }
+
+    /// <summary>Пометки «черновик / не проверено» той же страницы — в начало строки.</summary>
+    [Parameter] public IEnumerable<string?>? Draft { get; set; }
+
+    [Parameter] public string? Class { get; set; }
+
+    private IEnumerable<string?> Items =>
+        (Draft ?? []).Concat([
+            ReviewedOn is { } date ? T["AiPreparedReviewed", date.ToString("dd.MM.yyyy")].Value : T["AiPrepared"].Value,
+            LawTextBinding ? T["AiLawTextBinding"].Value : null,
+        ]);
 }

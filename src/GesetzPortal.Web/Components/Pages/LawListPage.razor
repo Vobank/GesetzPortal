@@ -104,7 +104,7 @@
                         }
                     </nav>
                     @* Отрасли расставлены правилами и локальной моделью (Q18) — честно говорим, что не проверено *@
-                    <p class="note area-note">@T["AreasUnreviewed"]</p>
+                    <StatusNote Items="@([T["AreasUnreviewed"].Value])" />
 
                     <p class="filter-label" aria-hidden="true">@T["KindFilter"]</p>
                     <nav class="kind-filter chips" aria-label="@T["KindFilter"]">
@@ -176,7 +176,7 @@
             @* Пометка о машинном переводе названий — под списком, чтобы список начинался на первом экране *@
             @if (_titles.Count > 0)
             {
-                <p class="machine-note">@T["TitlesMachineNote"] @T["TranslationOrientation"]</p>
+                <StatusNote Class="status-note--after" Items="@([T["TitlesMachineNote"].Value, T["TranslationOrientation"].Value])" />
             }
         }
 

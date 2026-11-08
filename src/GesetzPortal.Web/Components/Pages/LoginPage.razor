@@ -23,7 +23,7 @@
            Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(X("loginTitle"))])" />
 
     <div lang="@Offer.TextLanguage(Lang)">
-        <p class="topic-draft">@X("draft")</p>
+        <StatusNote Items="@([X("draft")])" />
 
         @if (Token is not null)
         {

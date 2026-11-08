@@ -30,8 +30,8 @@
             <h1 lang="de" data-where>@law.Title</h1>
             @if (_titles.TryGetValue(law.Title, out var lawTitle))
             {
-                <p class="title-translation title-translation--head" lang="@Lang">@lawTitle <span class="machine-mark">· @T["TitleMachineTranslated"]</span></p>
-                <p class="machine-note machine-note--head" lang="@Lang">@T["TranslationOrientation"]</p>
+                <p class="title-translation title-translation--head" lang="@Lang">@lawTitle</p>
+                <StatusNote Class="status-note--head" Items="@([T["TitlesMachineNote"].Value, T["TranslationOrientation"].Value])" />
             }
             @if (law.ShortTitle is { } shortTitle && shortTitle != law.Title)
             {
@@ -110,9 +110,10 @@
 
         <section class="law-outline" aria-labelledby="contents">
             <h2 id="contents">@T["Contents"] <span class="count">@T["ProvisionCount", outline.NormCount]</span></h2>
-            @if (_titles.Count > 0)
+            @* Пометка о машинном переводе — одна на страницу: если её уже нет под названием закона *@
+            @if (_titles.Count > 0 && !_titles.ContainsKey(law.Title))
             {
-                <p class="machine-note">@T["TitlesMachineNote"] @T["TranslationOrientation"]</p>
+                <StatusNote Items="@([T["TitlesMachineNote"].Value, T["TranslationOrientation"].Value])" />
             }
             <div lang="de">
                 <OutlineList Items="outline.Items" Lang="@Lang" Slug="@law.Slug" Collapse="@(outline.NormCount > 300)" Translations="_titles" />

@@ -23,11 +23,8 @@
         <p class="lede">@T["GlossaryIntro"]</p>
     </header>
 
-    @if (_entries.Any(e => e.Translation is not null && !e.TranslationReviewed))
-    {
-        <p class="note">@T["GlossaryNote"] @T["TranslationOrientation"]</p>
-    }
-    <p class="ai-notice">@T["GlossaryAiNote"]</p>
+    @* Одна пометка на страницу (задание 08.11.2026, п. 7): черновые переводы и подготовка с ИИ *@
+    <StatusNote Items="@([_entries.Any(e => e.Translation is not null && !e.TranslationReviewed) ? T["GlossaryNote"].Value + " " + T["TranslationOrientation"].Value : null, T["GlossaryAiNote"].Value])" />
 
     @if (_groups.Count > 1)
     {
@@ -70,7 +67,7 @@
                             }
                             @if (ReviewedOn(e) is { } reviewed)
                             {
-                                <p class="ai-notice">@T["GlossaryReviewedOn", reviewed.ToString("dd.MM.yyyy")]</p>
+                                <StatusNote Items="@([T["GlossaryReviewedOn", reviewed.ToString("dd.MM.yyyy")].Value])" />
                             }
                             <p class="glossary__links">
                                 @if (e.NormLawSlug is { } law && e.NormSegment is { } segment)

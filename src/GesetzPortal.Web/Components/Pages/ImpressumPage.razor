@@ -18,7 +18,7 @@
     <Trail UpHref="@($"/{Lang}")" UpLabel="@T["NavHome"]"
            Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["FooterImpressum"])])" />
 
-    <p class="topic-draft">@T["LegalDraft"]</p>
+    <StatusNote Items="@([T["LegalDraft"].Value])" />
 
     @if (Lang == "ru")
     {

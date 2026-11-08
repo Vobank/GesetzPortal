@@ -26,7 +26,7 @@
            Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(X("packagesTitle"))])" />
 
     <div lang="@TextLang">
-        <p class="topic-draft">@X("draft")</p>
+        <StatusNote Items="@([X("draft")])" />
 
         <header class="page-head">
             <h1>@X("packagesTitle")</h1>
