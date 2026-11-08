@@ -44,7 +44,7 @@
         "source": "draft"
       },
       "es": {
-        "text": "resolución del contrato con preaviso",
+        "text": "extinción unilateral del contrato (denuncia)",
         "note": "en el contrato de trabajo, por el empleador: despido",
         "source": "draft"
       },
@@ -2267,7 +2267,7 @@
   {
     "term": "Untervermietung",
     "norm": "bgb/540",
-    "definition": "Überlassung der gemieteten Wohnung oder eines Teils an Dritte; braucht meist die Erlaubnis des Vermieters.",
+    "definition": "Überlassung der gemieteten Wohnung oder eines Teils an Dritte; braucht die Erlaubnis des Vermieters. Bei berechtigtem Interesse an der Überlassung eines Teils kann der Mieter die Erlaubnis verlangen (§ 553 BGB).",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -2645,7 +2645,7 @@
   {
     "term": "Arbeitsunfähigkeit",
     "norm": "entgfg/5",
-    "definition": "Unfähigkeit, wegen Krankheit die Arbeit zu leisten; ab dem vierten Tag ist eine ärztliche Bescheinigung vorzulegen.",
+    "definition": "Unfähigkeit, wegen Krankheit die Arbeit zu leisten; dauert sie länger als drei Kalendertage, muss sie ärztlich festgestellt werden. Gesetzlich Versicherte legen keine Bescheinigung mehr vor – der Arbeitgeber ruft sie elektronisch ab; sonst ist die Bescheinigung vorzulegen.",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -2994,8 +2994,8 @@
   },
   {
     "term": "Karenzzeit",
-    "norm": "sgb-ii/12",
-    "definition": "Erstes Jahr des Leistungsbezugs mit erleichterten Regeln für Vermögen und Unterkunftskosten.",
+    "norm": "sgb-ii/22",
+    "definition": "Erstes Jahr des Leistungsbezugs: Die tatsächlichen Unterkunftskosten werden anerkannt, höchstens bis zum Eineinhalbfachen der angemessenen Kosten; selbst genutztes Wohneigentum zählt in dieser Zeit nicht als Vermögen.",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -3337,7 +3337,7 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "решение о лишении права на пребывание (выдворение)",
+        "text": "решение о высылке (лишение права на пребывание)",
         "note": "не путать с Abschiebung (депортация) — это уже принудительная отправка из страны",
         "source": "draft"
       }
@@ -3540,7 +3540,7 @@
   {
     "term": "Ankunftsnachweis",
     "norm": "asylg/63a",
-    "definition": "Bescheinigung über die Meldung als Asylsuchender bis zur Asylantragstellung.",
+    "definition": "Bescheinigung über die Meldung als Asylantragsteller; sie wird bei der Registrierung des Asylantrags ausgestellt und gilt bis zu seiner förmlichen Einreichung.",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -3600,8 +3600,8 @@
   },
   {
     "term": "Dublin-Verfahren",
-    "norm": "asylg/29",
-    "definition": "Prüfung, welcher EU-Staat für den Asylantrag zuständig ist.",
+    "norm": "asylg/34a",
+    "definition": "Prüfung, welcher EU-Staat für den Asylantrag zuständig ist – heute nach der Verordnung (EU) 2024/1351 (früher Dublin-III-Verordnung); sie kann mit einer Überstellung in diesen Staat enden.",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -3613,7 +3613,7 @@
   {
     "term": "Unzulässiger Asylantrag",
     "norm": "asylg/29",
-    "definition": "Asylantrag, der ohne inhaltliche Prüfung abgelehnt wird, z. B. weil ein anderer Staat zuständig ist.",
+    "definition": "Asylantrag, der ohne inhaltliche Prüfung abgelehnt wird, z. B. weil ein anderer EU-Staat bereits internationalen Schutz gewährt hat oder ein sicherer Drittstaat besteht.",
     "reviewed": false,
     "translations": {
       "ru": {
@@ -4473,7 +4473,7 @@
   },
   {
     "term": "Finanzamt",
-    "norm": "ao/17",
+    "norm": "fvg/2",
     "definition": "Örtliche Steuerbehörde.",
     "reviewed": false,
     "translations": {
@@ -4696,7 +4696,7 @@
     "reviewed": false,
     "translations": {
       "ru": {
-        "text": "родительская забота (опека)",
+        "text": "родительская забота (родительские права и обязанности)",
         "source": "draft"
       }
     }
@@ -4716,7 +4716,7 @@
   {
     "term": "Grundrechte",
     "norm": "gg/1",
-    "definition": "Im Grundgesetz garantierte Rechte jedes Menschen gegenüber dem Staat.",
+    "definition": "Im Grundgesetz garantierte Rechte gegenüber dem Staat; die meisten stehen jedem Menschen zu, einige (z. B. Art. 8, 9, 11, 12 GG) nur Deutschen.",
     "reviewed": false,
     "translations": {
       "ru": {

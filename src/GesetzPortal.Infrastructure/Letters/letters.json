@@ -667,8 +667,8 @@
      ]
     },
     {
-     "de": "Widerspruch: innerhalb eines Monats nach Bekanntgabe. Bei Sozialleistungen und Bekanntgabe im Ausland sind es drei Monate.",
-     "ru": "Возражение: в течение месяца после Bekanntgabe. По социальным выплатам при получении решения за границей — три месяца.",
+     "de": "Widerspruch: innerhalb eines Monats nach Bekanntgabe. In Sachen vor dem Sozialgericht (z. B. Jobcenter, Rente, Krankenkasse) sind es bei Bekanntgabe im Ausland drei Monate.",
+     "ru": "Возражение: в течение месяца после Bekanntgabe. По делам социального суда (например, Jobcenter, пенсия, больничная касса) при получении решения за границей — три месяца.",
      "refs": [
       "vwgo 70 1",
       "sgg 84 1"
@@ -694,15 +694,16 @@
      ]
     },
     {
-     "de": "Haben Sie die Frist ohne eigene Schuld versäumt, gibt es Wiedereinsetzung. Den Antrag stellen Sie bei Sozialleistungen innerhalb eines Monats nach Wegfall des Hindernisses, sonst innerhalb von zwei Wochen.",
-     "ru": "Если вы пропустили срок не по своей вине, можно просить о восстановлении срока (Wiedereinsetzung). По социальным выплатам — в течение месяца после того, как препятствие отпало, в остальных случаях — в течение двух недель.",
+     "de": "Haben Sie die Frist ohne eigene Schuld versäumt, gibt es Wiedereinsetzung. Den Antrag stellen Sie in Sachen vor dem Sozialgericht und bei Steuern oder Kindergeld innerhalb eines Monats nach Wegfall des Hindernisses. Sonst, etwa beim Wohngeld oder bei der Ausländerbehörde, sind es zwei Wochen.",
+     "ru": "Если вы пропустили срок не по своей вине, можно просить о восстановлении срока (Wiedereinsetzung). По делам социального суда, а также по налогам и Kindergeld — в течение месяца после того, как препятствие отпало, в остальных случаях (например, Wohngeld, ведомство по делам иностранцев) — в течение двух недель.",
      "refs": [
       "sgg 84 2",
       "sgg 67 1",
       "sgg 67 2",
       "vwgo 70 2",
       "vwgo 60 1",
-      "vwgo 60 2"
+      "vwgo 60 2",
+      "ao 110 2"
      ]
     }
    ],
@@ -1204,11 +1205,13 @@
      },
      "text": "Kommen Sie wiederholt ohne wichtigen Grund nicht, wird Ihr Grundsicherungsgeld gemindert.",
      "note": {
-      "de": "Wer wiederholt ohne wichtigen Grund nicht kommt, bekommt einen Monat lang 30 Prozent weniger Regelbedarf.",
-      "ru": "Кто повторно не приходит без уважительной причины, в течение месяца получает на 30 % меньше базовой ставки (Regelbedarf).",
+      "de": "Wer wiederholt ohne wichtigen Grund nicht kommt, bekommt einen Monat lang 30 Prozent weniger Regelbedarf. Wer drei Termine hintereinander ohne wichtigen Grund versäumt, gilt als nicht erreichbar. Dann entfällt der Anspruch; einen Monat lang gibt es kein Geld für den Regelbedarf, nur für Unterkunft und Heizung. Wer sich in diesem Monat persönlich beim Jobcenter meldet, gilt als durchgehend erreichbar.",
+      "ru": "Кто повторно не приходит без уважительной причины, в течение месяца получает на 30 % меньше базовой ставки (Regelbedarf). Кто пропустил три встречи подряд без уважительной причины, считается «недосягаемым» (nicht erreichbar): право на пособие прекращается, месяц не платят базовую ставку — только жильё и отопление. Если в этот месяц лично прийти в Jobcenter, вы считаетесь досягаемым всё время.",
       "refs": [
        "sgb-ii 32 1",
-       "sgb-ii 32 2"
+       "sgb-ii 32 2",
+       "sgb-ii 7b 4",
+       "sgb-ii 32 3"
       ]
      }
     }
@@ -2806,7 +2809,7 @@
      ]
     },
     {
-     "de": "Endet eine Frist an einem Samstag, Sonntag oder Feiertag, endet sie erst am nächsten Werktag. Ausnahme: Die Behörde hat ausdrücklich einen festen Tag genannt.",
+     "de": "Endet eine Frist an einem Samstag, Sonntag oder Feiertag, endet sie erst am nächsten Werktag. Ausnahme: Die Behörde hat einen festen Tag als Fristende genannt und dabei ausdrücklich auf diese Regel hingewiesen.",
      "ru": "Если срок кончается в субботу, воскресенье или праздник, он переносится на следующий рабочий день. Исключение — ведомство прямо назвало конкретный день со ссылкой на это правило.",
      "refs": [
       "vwvfg 31 3"
@@ -6656,7 +6659,7 @@
       "de": "Anspruch",
       "ru": "Требование"
      },
-     "text": "Hauptforderung: Warenlieferung laut Rechnung vom 3. Januar, 249,00 Euro. Zinsen seit dem 3. Februar. Kosten des Verfahrens: 36,00 Euro.",
+     "text": "Hauptforderung: Warenlieferung laut Rechnung vom 3. Januar, 249,00 Euro. Zinsen seit dem 3. Februar. Kosten des Verfahrens: 38,00 Euro.",
      "note": {
       "de": "Hauptforderung und Nebenforderungen müssen einzeln genannt sein. Prüfen Sie jeden Betrag.",
       "ru": "Основной долг и дополнительные суммы должны быть указаны отдельно. Проверьте каждую сумму.",
@@ -7486,16 +7489,17 @@
       "de": "Beitragssätze",
       "ru": "Ставки взносов"
      },
-     "text": "Krankenversicherung: ermäßigter Beitragssatz 14,0 % plus Zusatzbeitrag 2,9 %. Pflegeversicherung: 3,4 % plus 0,6 % Beitragszuschlag für Kinderlose. Ihren Monatsbeitrag finden Sie in der Anlage.",
+     "text": "Krankenversicherung: ermäßigter Beitragssatz 14,0 % plus Zusatzbeitrag 2,9 %. Pflegeversicherung: 3,6 % plus 0,6 % Beitragszuschlag für Kinderlose. Ihren Monatsbeitrag finden Sie in der Anlage.",
      "note": {
-      "de": "Der allgemeine Beitragssatz beträgt 14,6 Prozent. Ohne Anspruch auf Krankengeld gilt der ermäßigte Satz von 14,0 Prozent. Den Zusatzbeitrag bestimmt jede Krankenkasse in ihrer Satzung. In der Pflegeversicherung sind es 3,4 Prozent, Kinderlose ab 23 Jahren zahlen 0,6 Punkte mehr.",
-      "ru": "Общая ставка — 14,6 %. Если права на пособие по болезни (Krankengeld) нет, действует сниженная ставка 14,0 %. Дополнительный взнос (Zusatzbeitrag) каждая касса устанавливает в своём уставе. В страховании по уходу — 3,4 %; бездетные старше 23 лет платят на 0,6 процентного пункта больше.",
+      "de": "Der allgemeine Beitragssatz beträgt 14,6 Prozent. Ohne Anspruch auf Krankengeld gilt der ermäßigte Satz von 14,0 Prozent. Den Zusatzbeitrag bestimmt jede Krankenkasse in ihrer Satzung. In der Pflegeversicherung sind es 3,6 Prozent (durch Verordnung festgesetzt), Kinderlose ab 23 Jahren zahlen 0,6 Punkte mehr.",
+      "ru": "Общая ставка — 14,6 %. Если права на пособие по болезни (Krankengeld) нет, действует сниженная ставка 14,0 %. Дополнительный взнос (Zusatzbeitrag) каждая касса устанавливает в своём уставе. В страховании по уходу — 3,6 % (ставка установлена постановлением); бездетные старше 23 лет платят на 0,6 процентного пункта больше.",
       "refs": [
        "sgb-v 241",
        "sgb-v 243",
        "sgb-v 242 1",
        "sgb-xi 55 1",
-       "sgb-xi 55 3"
+       "sgb-xi 55 3",
+       "pbav-2025 1 1"
       ]
      }
     },
