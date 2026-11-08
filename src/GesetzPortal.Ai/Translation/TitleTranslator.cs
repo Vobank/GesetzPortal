@@ -118,7 +118,8 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
         $"You translate headings of sections of German federal statutes and titles of German statutes into {target.EnglishName} " +
         "for a legal information website for laypeople and lawyers. Translate precisely, using established terminology for " +
         "German law in that language; keep German legal concepts recognisable (do not localise them to another country's law). " +
-        "No explanations and no German words in the output, except abbreviations that appear in the heading. " +
+        "No explanations and no German words in the output, except abbreviations that appear in the heading and German terms " +
+        "that the Glossary line requires in brackets (for example 'опекун (Vormund)'); write such a term in brackets only once, at its first mention. " +
         "Input: numbered lines 'N. context | heading'. The context is the statute's abbreviation or the part of the " +
         "statute's table of contents the heading belongs to; if the input starts with a line 'Statute: …', all headings " +
         "come from that statute. A line 'Glossary: …' gives the required translations of legal terms: use them. Use the statute and the context to choose the term that fits this area of law; " +
@@ -254,6 +255,8 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
     /// <summary>
     /// Проверка перевода программой; null — годится, иначе причина. Не пустой; не длиннее втрое (+40 знаков); для языков
     /// не на латинице — без латинских слов из 3+ букв, которых нет в немецком заголовке (проба: «right-жалобы» у Sonnet).
+    /// Немецкое слово в скобках, которого требует глоссарий («опекун (Vormund)» к «Vormunds», «(Betreuter)» к «Betreuten»),
+    /// проходит, если в заголовке есть слово с тем же началом (первые 7 букв; D66c, 08.11.2026).
     /// </summary>
     public static string? Check(string source, string translation, Language target)
     {
@@ -269,10 +272,19 @@ public sealed partial class TitleTranslator(IChatModel model, TitleTranslationOp
         if (target.Code is "ru" or "uk")
         {
             foreach (Match w in LatinWordRegex().Matches(translation))
-                if (!source.Contains(w.Value, StringComparison.OrdinalIgnoreCase)) return $"латинское слово «{w.Value}»";
+                if (!source.Contains(w.Value, StringComparison.OrdinalIgnoreCase) && !FromSource(source, w.Value))
+                    return $"латинское слово «{w.Value}»";
             if (!CyrillicRegex().IsMatch(translation)) return "нет кириллицы";
         }
         return null;
+    }
+
+    /// <summary>Немецкий термин в скобках — другая форма слова из заголовка: «Betreuter» к «Betreuten» (одинаковое начало).</summary>
+    private static bool FromSource(string source, string word)
+    {
+        if (word.Length < 6) return false;
+        var stem = word[..Math.Min(word.Length, 7)];
+        return LatinWordRegex().Matches(source).Any(m => m.Value.StartsWith(stem, StringComparison.OrdinalIgnoreCase));
     }
 
     private static string OneLine(string text) => SpacesRegex().Replace(text, " ").Trim();

@@ -59,6 +59,10 @@ public class TitleTranslatorTests(Xunit.Abstractions.ITestOutputHelper output)
     [InlineData("Datenübermittlung", "Глава 2. Регистр › Раздел 2. Передача данных", false)]                 // путь раздела
     [InlineData("Teil 2 Allgemeine Vorschriften", "Часть 2. Общие положения", true)]                          // обозначение есть в заголовке
     [InlineData("Vergütung/Auslagen", "Вознаграждение / расходы", true)]
+    // D66c: немецкое слово в скобках, которого требует глоссарий, — другая форма слова из заголовка
+    [InlineData("Bestellung eines Vormunds", "Назначение опекуна (Vormund)", true)]
+    [InlineData("Mittellosigkeit des Betreuten", "Отсутствие средств у лица под правовым попечением (Betreuter)", true)]
+    [InlineData("Ende der Pflegschaft", "Окончание опеки (Vormundschaft)", false)]   // чужое немецкое слово — нет
     public void Translation_is_checked(string source, string translation, bool ok) =>
         Assert.Equal(ok, TitleTranslator.Check(source, translation, Ru) is null);
 
@@ -176,6 +180,16 @@ public class TitleTranslatorTests(Xunit.Abstractions.ITestOutputHelper output)
     [InlineData("Zuständigkeit der Länder", "gg", "land", true)]
     [InlineData("Landgericht", "zpo", "land", false)]
     [InlineData("Landwirtschaftliche Betriebe", "estg", "land", false)]
+    // Правила из проверок содержания 08.11.2026 (D66b, D66c)
+    [InlineData("Entlassung des Betreuers", "bgb", "betreuung", true)]
+    [InlineData("Mitteilungen an das Betreuungsgericht", "famfg", "betreuung", true)]
+    [InlineData("Auswahl des Vormunds", "bgb", "vormundschaft", true)]
+    [InlineData("Pflegschaft für Minderjährige", "bgb", "pflegschaft", true)]
+    [InlineData("Beitragssatz der Pflegeversicherung", "sgb-xi", "pflegschaft", false)]
+    [InlineData("Fahrlässige Tötung", "stgb", "toetung", true)]
+    [InlineData("Fahrlässige Tötung", "owig", "toetung", false)]
+    [InlineData("Ladung des Angeklagten", "stpo", "angeklagter", true)]
+    [InlineData("Terminsbestimmung", "zpo", "termin", true)]
     public void Translation_rules_apply_by_word_and_law(string heading, string law, string ruleId, bool applies)
     {
         var rule = TranslationGlossary.Load().Rules.Single(r => r.Id == ruleId);

@@ -1,6 +1,8 @@
 // Правила перевода заголовков (решение владельца 03.11.2026): подсказка модели, когда в заголовке пакета встречается слово.
 // pattern — регулярное выражение (без учёта регистра); lawPrefixes — только для законов, адрес или сокращение которых
 // начинается так (пусто — для всех); hint — подсказка по языкам. Дополняет глоссарий сайта (LegalTerms) и важнее его.
+// С 08.11.2026 (D66b, D66c) — термины, которые модель путала по итогам проверок содержания; опека (Vormundschaft),
+// попечительство (Pflegschaft) и правовое попечение (Betreuung) — с немецким словом в скобках (решение владельца).
 [
   {
     "id": "leistungen-sozialrecht",
@@ -18,6 +20,158 @@
     "hint": {
       "ru": "Land, Landes-, Länder = федеральная земля, федеральные земли (субъект ФРГ, не «земля» в смысле почвы; «auf Landesebene» = «на уровне федеральной земли»)",
       "uk": "Land, Landes-, Länder = федеральна земля, федеральні землі (суб'єкт ФРН; «auf Landesebene» = «на рівні федеральної землі»)"
+    }
+  },
+  {
+    "id": "vormundschaft",
+    "pattern": "\\b(Vormund\\w*|Mündel\\w*|Berufsvormund\\w*|Amtsvormund\\w*)",
+    "lawPrefixes": [],
+    "hint": {
+      "ru": "Vormundschaft = опека (Vormundschaft); Vormund = опекун (Vormund); Mündel = подопечный (Mündel). Немецкое слово — в скобках при первом упоминании в заголовке. Опека — только Vormundschaft (над несовершеннолетними); не путать с Pflegschaft и Betreuung"
+    }
+  },
+  {
+    "id": "pflegschaft",
+    "pattern": "\\b(Pflegschaft\\w*|Pfleger|Pflegers|Pflegern|Ergänzungspfleger\\w*|Dauerpflegschaft\\w*)\\b",
+    "lawPrefixes": [],
+    "hint": {
+      "ru": "Pflegschaft = попечительство (Pflegschaft); Pfleger (назначенный судом) = попечитель (Pfleger); Ergänzungspfleger = дополнительный попечитель (Ergänzungspfleger). Немецкое слово — в скобках при первом упоминании. Pflegeperson = приёмный родитель (Pflegeperson); Pflege = уход (без скобок)"
+    }
+  },
+  {
+    "id": "betreuung",
+    "pattern": "(Betreu\\w*|\\w+betreu\\w*)",
+    "lawPrefixes": [],
+    "hint": {
+      "ru": "Rechtliche Betreuung (над совершеннолетними, BGB, BtOG, FamFG, VBVG) = правовое попечение (Betreuung); Betreuer = правовой попечитель (Betreuer); Betreuter = лицо под правовым попечением (Betreuter); Betreuungsgericht = суд по делам правового попечения (Betreuungsgericht); Betreuungsbehörde = орган правового попечения (Betreuungsbehörde); Betreuungsverein = объединение правовых попечителей (Betreuungsverein); Betreuungsverfügung = распоряжение о правовом попечении (Betreuungsverfügung). Немецкое слово — в скобках при первом упоминании. Никогда не «опека» (это Vormundschaft). Если Betreuung значит уход, присмотр или обслуживание (ärztliche Betreuung, Kinderbetreuung, Betreuungsleistungen in der Pflege) — уход, присмотр, обслуживание, без скобок"
+    }
+  },
+  {
+    "id": "angeklagter",
+    "pattern": "\\b(Angeklagt\\w*|Angeschuldigt\\w*|Mitangeklagt\\w*)",
+    "lawPrefixes": [],
+    "hint": {
+      "ru": "Angeklagter = подсудимый (после открытия основного производства); Mitangeklagter = другой подсудимый; Angeschuldigter = обвиняемый (после предъявления обвинения)"
+    }
+  },
+  {
+    "id": "termin",
+    "pattern": "\\b(Termin\\w*|Verkündungstermin\\w*|Hauptverhandlungstermin\\w*)",
+    "lawPrefixes": [],
+    "hint": {
+      "ru": "Termin = (судебное) заседание, дата заседания — не «срок»; срок — это Frist"
+    }
+  },
+  {
+    "id": "toetung",
+    "pattern": "\\b(Totschlag\\w*|Tötung\\w*|Mord\\w*)",
+    "lawPrefixes": ["stgb"],
+    "hint": {
+      "ru": "Mord = убийство при отягчающих обстоятельствах; Totschlag = простое убийство; fahrlässige Tötung = причинение смерти по неосторожности (не «убийство по неосторожности»)"
+    }
+  },
+  {
+    "id": "heilung",
+    "pattern": "\\bHeilung\\w*",
+    "lawPrefixes": [],
+    "hint": {
+      "ru": "Heilung (порока, недействительности) = устранение порока / недействительности — не «исцеление»"
+    }
+  },
+  {
+    "id": "hemmung",
+    "pattern": "\\b(Ablaufhemmung\\w*|Hemmung\\w*)",
+    "lawPrefixes": [],
+    "hint": {
+      "ru": "Hemmung (der Verjährung, einer Frist) = приостановление течения срока; Ablaufhemmung = отсрочка окончания срока"
+    }
+  },
+  {
+    "id": "mahnbescheid",
+    "pattern": "\\b(Mahnbescheid\\w*|Mahnverfahren\\w*|Vollstreckungsbescheid\\w*)",
+    "lawPrefixes": [],
+    "hint": {
+      "ru": "Mahnbescheid = судебное требование об уплате долга (не «судебный приказ»: он ещё не исполнительный документ); Vollstreckungsbescheid = исполнительное решение по требованию об уплате; Mahnverfahren = упрощённое производство о взыскании"
+    }
+  },
+  {
+    "id": "zwangsgeld",
+    "pattern": "\\bZwangsgeld\\w*",
+    "lawPrefixes": [],
+    "hint": {
+      "ru": "Zwangsgeld = принудительный денежный платёж (средство принуждения, не «штраф»; штраф — Geldbuße, Geldstrafe)"
+    }
+  },
+  {
+    "id": "zustellung",
+    "pattern": "\\b(Zustellung\\w*|Bekanntgabe\\w*)",
+    "lawPrefixes": [],
+    "hint": {
+      "ru": "Zustellung = официальное вручение; Bekanntgabe = доведение до сведения (не «вручение»)"
+    }
+  },
+  {
+    "id": "ausweisung",
+    "pattern": "\\b(Ausweisung\\w*|Abschiebung\\w*|Zurückweisung\\w*|Zurückschiebung\\w*)",
+    "lawPrefixes": ["aufenthg", "asylg", "freizüg", "freizueg"],
+    "hint": {
+      "ru": "Ausweisung = решение о высылке (прекращает право на пребывание); Abschiebung = депортация, принудительная высылка; Zurückweisung = отказ во въезде на границе; Zurückschiebung = возвращение (после незаконного въезда)"
+    }
+  },
+  {
+    "id": "untersuchungsausschuss",
+    "pattern": "\\bUntersuchungsausschu\\w*",
+    "lawPrefixes": [],
+    "hint": {
+      "ru": "Untersuchungsausschuss = парламентская комиссия по расследованию (не «следственный комитет»)"
+    }
+  },
+  {
+    "id": "geschaeftsbesorgung",
+    "pattern": "\\bGeschäftsbesorgung\\w*",
+    "lawPrefixes": [],
+    "hint": {
+      "ru": "Geschäftsbesorgung = ведение (чужих) дел; Geschäftsbesorgungsvertrag = договор о ведении дел (не «договор оказания услуг» — это Dienstvertrag)"
+    }
+  },
+  {
+    "id": "leistungsfaehigkeit",
+    "pattern": "\\bLeistungsfähigkeit\\w*",
+    "lawPrefixes": ["bgb"],
+    "hint": {
+      "ru": "Leistungsfähigkeit (в алиментном праве) = способность предоставлять содержание (не «платёжеспособность» — это Zahlungsfähigkeit)"
+    }
+  },
+  {
+    "id": "sorge",
+    "pattern": "\\b(elterliche\\w* Sorge|Sorgerecht\\w*|Personensorge\\w*|Vermögenssorge\\w*)",
+    "lawPrefixes": [],
+    "hint": {
+      "ru": "elterliche Sorge = родительская забота; Sorgerecht = право родительской заботы; Personensorge = забота о личности ребёнка; Vermögenssorge = забота об имуществе (не «опека»)"
+    }
+  },
+  {
+    "id": "grundsicherungsgeld",
+    "pattern": "\\b(Grundsicherungsgeld\\w*|Grundsicherung für Arbeitsuchende|Bürgergeld\\w*)",
+    "lawPrefixes": [],
+    "hint": {
+      "ru": "Grundsicherungsgeld (до 1.7.2026 — Bürgergeld) = базовое пособие для ищущих работу (не «пособие по безработице» — это Arbeitslosengeld, SGB III)"
+    }
+  },
+  {
+    "id": "gewaehrleistung",
+    "pattern": "\\b(Gewährleistung\\w*|Garantie\\w*)",
+    "lawPrefixes": ["bgb", "hgb"],
+    "hint": {
+      "ru": "Gewährleistung = права при недостатках (по закону); Garantie = добровольная гарантия продавца или изготовителя"
+    }
+  },
+  {
+    "id": "jugendamt",
+    "pattern": "\\bJugendamt\\w*|\\bJugendämter\\w*",
+    "lawPrefixes": [],
+    "hint": {
+      "ru": "Jugendamt = ведомство по делам детей и молодёжи"
     }
   }
 ]
