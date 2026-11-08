@@ -350,4 +350,10 @@
   <data name="Topic_Youth_Q2" xml:space="preserve"><value>Может ли ребёнок работать в 15 лет?</value></data>
   <data name="Topic_Youth_Q3" xml:space="preserve"><value>Платят ли родители за ущерб от ребёнка?</value></data>
   <data name="LearnDraft" xml:space="preserve"><value>Черновик — пояснения ещё не проверены редакцией, не опубликовано.</value></data>
+  <data name="FiltersButton" xml:space="preserve"><value>Фильтры</value></data>
+  <data name="FiltersClose" xml:space="preserve"><value>Закрыть фильтры</value></data>
+  <data name="FiltersActive" xml:space="preserve"><value>Выбранные фильтры</value></data>
+  <data name="FilterRemove" xml:space="preserve"><value>Снять фильтр «{0}»</value></data>
+  <data name="FiltersReset" xml:space="preserve"><value>Сбросить все</value></data>
+  <data name="MainLawsMore" xml:space="preserve"><value>ещё {0}</value></data>
 </root>

@@ -32,7 +32,7 @@
     @if (_groups.Count > 1)
     {
         <p class="filter-label" aria-hidden="true">@T["GlossaryLetters"]</p>
-        <nav class="alphabet" aria-label="@T["GlossaryLetters"]">
+        <nav class="alphabet chips" aria-label="@T["GlossaryLetters"]">
             @foreach (var g in _groups)
             {
                 <a href="@($"/{Lang}/glossar#letter-{g.Key}")">@g.Key</a>

@@ -352,4 +352,10 @@
   <data name="Topic_Youth_Q2" xml:space="preserve"><value>Чи може дитина працювати в 15 років?</value><comment>не проверено</comment></data>
   <data name="Topic_Youth_Q3" xml:space="preserve"><value>Чи платять батьки за шкоду, заподіяну дитиною?</value><comment>не проверено</comment></data>
   <data name="LearnDraft" xml:space="preserve"><value>Чернетка — пояснення ще не перевірені редакцією, не опубліковано.</value><comment>не проверено</comment></data>
+  <data name="FiltersButton" xml:space="preserve"><value>Фільтри</value><comment>не проверено</comment></data>
+  <data name="FiltersClose" xml:space="preserve"><value>Закрити фільтри</value><comment>не проверено</comment></data>
+  <data name="FiltersActive" xml:space="preserve"><value>Вибрані фільтри</value><comment>не проверено</comment></data>
+  <data name="FilterRemove" xml:space="preserve"><value>Зняти фільтр «{0}»</value><comment>не проверено</comment></data>
+  <data name="FiltersReset" xml:space="preserve"><value>Скинути все</value><comment>не проверено</comment></data>
+  <data name="MainLawsMore" xml:space="preserve"><value>ще {0}</value><comment>не проверено</comment></data>
 </root>

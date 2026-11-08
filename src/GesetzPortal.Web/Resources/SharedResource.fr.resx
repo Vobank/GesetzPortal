@@ -352,4 +352,10 @@
   <data name="Topic_Youth_Q2" xml:space="preserve"><value>Mon enfant peut-il travailler à 15 ans ?</value><comment>не проверено</comment></data>
   <data name="Topic_Youth_Q3" xml:space="preserve"><value>Les parents paient-ils les dommages causés par leur enfant ?</value><comment>не проверено</comment></data>
   <data name="LearnDraft" xml:space="preserve"><value>Brouillon – explications pas encore vérifiées par la rédaction, non publié.</value><comment>не проверено</comment></data>
+  <data name="FiltersButton" xml:space="preserve"><value>Filtres</value><comment>не проверено</comment></data>
+  <data name="FiltersClose" xml:space="preserve"><value>Fermer les filtres</value><comment>не проверено</comment></data>
+  <data name="FiltersActive" xml:space="preserve"><value>Filtres choisis</value><comment>не проверено</comment></data>
+  <data name="FilterRemove" xml:space="preserve"><value>Retirer le filtre « {0} »</value><comment>не проверено</comment></data>
+  <data name="FiltersReset" xml:space="preserve"><value>Tout effacer</value><comment>не проверено</comment></data>
+  <data name="MainLawsMore" xml:space="preserve"><value>{0} de plus</value><comment>не проверено</comment></data>
 </root>

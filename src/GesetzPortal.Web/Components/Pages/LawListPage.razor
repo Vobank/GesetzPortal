@@ -26,15 +26,19 @@
             <p class="lede">@T["LawsIntro"]</p>
         </header>
 
+        @* Задание владельца 08.11.2026, п. 6: сверху — поиск закона и короткий ряд главных законов (12, остальные — «ещё»);
+           отрасль, вид акта и буква — в «Фильтры» (на телефоне — выезжающая панель, без JavaScript: <details>);
+           выбранные фильтры — над списком, снимаются одним нажатием; список начинается на первом экране. *@
+
         @* Поиск по названию и сокращению (Q17): обычная форма, работает без JavaScript. Отрасль и вид акта сохраняются,
            буква и страница — нет: найденное идёт по совпадению, а не по алфавиту *@
         <form class="law-finder" action="@($"/{Lang}/gesetze")" method="get" role="search">
             <label for="law-finder-q">@T["LawFinderLabel"]</label>
-            <div class="law-finder__row">
+            <div class="field-group">
                 <input id="law-finder-q" type="search" name="q" value="@Q" maxlength="200" autocomplete="off" />
                 @if (_area is { } a) { <input type="hidden" name="gebiet" value="@SiteLanguage.AreaSlug(a)" /> }
                 @if (_kind is { } k) { <input type="hidden" name="art" value="@SiteLanguage.KindSlug(k)" /> }
-                <button class="button" type="submit">@T["LawFinderButton"]</button>
+                <button type="submit">@T["LawFinderButton"]</button>
             </div>
         </form>
 
@@ -42,68 +46,109 @@
         {
             <section class="main-laws" aria-labelledby="main-laws-heading">
                 <h2 id="main-laws-heading">@T["MainLaws"]</h2>
-                <ul>
-                    @foreach (var law in dir.MainLaws)
+                <ul class="chips">
+                    @foreach (var law in dir.MainLaws.Take(MainLawsShown))
                     {
                         <li><a href="@Citation.UrlFor(Lang, law.Slug)" title="@law.Title" lang="de">@law.Abbreviation</a></li>
+                    }
+                    @if (dir.MainLaws.Count > MainLawsShown)
+                    {
+                        <li class="main-laws__more">
+                            <details>
+                                <summary class="chip-toggle">@T["MainLawsMore", dir.MainLaws.Count - MainLawsShown]</summary>
+                                <ul class="chips">
+                                    @foreach (var law in dir.MainLaws.Skip(MainLawsShown))
+                                    {
+                                        <li><a href="@Citation.UrlFor(Lang, law.Slug)" title="@law.Title" lang="de">@law.Abbreviation</a></li>
+                                    }
+                                </ul>
+                            </details>
+                        </li>
                     }
                 </ul>
             </section>
         }
 
-        @* Фильтры — плашками с подписями (D12): нажимать пальцем, текущий выбор залит *@
-        <p class="filter-label" aria-hidden="true">@T["AreaFilter"]</p>
-        <nav class="area-filter chips" aria-label="@T["AreaFilter"]">
-            <a href="@Url(area: null)" aria-current="@(_area is null ? "page" : null)">
-                @T["AllAreas"] <span class="count">@dir.Areas.Values.Sum()</span>
-            </a>
-            @foreach (var area in SiteLanguage.AreaOrder.Where(a => dir.Areas.GetValueOrDefault(a) > 0 || a == _area))
+        @* Число актов и «Фильтры» — одной строкой: так список начинается на первом экране и на телефоне *@
+        <div class="list-toolbar">
+            @if (!string.IsNullOrWhiteSpace(Q))
             {
-                <a href="@Url(area: area)" aria-current="@(_area == area ? "page" : null)">
-                    @T[SiteLanguage.AreaKey(area)] <span class="count">@dir.Areas.GetValueOrDefault(area)</span>
-                </a>
+                <p class="list-summary">@T["LawsFoundFor", dir.Total, Q.Trim()]</p>
             }
-        </nav>
-        @* Отрасли расставлены правилами и локальной моделью (Q18) — честно говорим, что не проверено *@
-        <p class="note area-note">@T["AreasUnreviewed"]</p>
-
-        <div class="list-filters">
-            <p class="filter-label" aria-hidden="true">@T["KindFilter"]</p>
-            <nav class="kind-filter chips" aria-label="@T["KindFilter"]">
-                <a href="@Url(kind: null)" aria-current="@(_kind is null ? "page" : null)">
-                    @T["Kind_All"] <span class="count">@dir.Kinds.Values.Sum()</span>
-                </a>
-                @foreach (var kind in new[] { LawKind.Law, LawKind.Ordinance, LawKind.Other })
-                {
-                    <a href="@Url(kind: kind)" aria-current="@(_kind == kind ? "page" : null)">
-                        @T[SiteLanguage.KindKey(kind)] <span class="count">@dir.Kinds.GetValueOrDefault(kind)</span>
-                    </a>
-                }
-            </nav>
-
-            @* Алфавит — по сокращению; при поиске по названию не показывается: там порядок — по совпадению *@
-            @if (string.IsNullOrWhiteSpace(Q))
+            else
             {
-                <p class="filter-label" aria-hidden="true">@T["Alphabet"]</p>
-                <nav class="alphabet" aria-label="@T["Alphabet"]">
-                    <a href="@Url(letter: null)" aria-current="@(_letter is null ? "page" : null)">@T["Kind_All"]</a>
-                    @foreach (var (letter, count) in dir.Letters)
+                <p class="list-summary">@T["LawsFound", dir.Total]</p>
+            }
+            <details class="filters">
+                <summary class="chip-toggle filters__toggle">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
+                    <span class="filters__open-label">@T["FiltersButton"]</span>
+                    @if (Active.Count > 0)
                     {
-                        <a href="@Url(letter: letter)" aria-current="@(_letter == letter ? "page" : null)"
-                           title="@count">@SiteLanguage.LetterLabel(letter)</a>
+                        <span class="filters__count">@Active.Count</span>
                     }
-                </nav>
+                    <span class="filters__close-label">× @T["FiltersClose"]</span>
+                </summary>
+                <div class="filters__panel">
+                    @* Фильтры — плашками с подписями (D12): нажимать пальцем, текущий выбор залит *@
+                    <p class="filter-label" aria-hidden="true">@T["AreaFilter"]</p>
+                    <nav class="area-filter chips" aria-label="@T["AreaFilter"]">
+                        <a href="@Url(area: null)" aria-current="@(_area is null ? "page" : null)">
+                            @T["AllAreas"] <span class="count">@dir.Areas.Values.Sum()</span>
+                        </a>
+                        @foreach (var area in SiteLanguage.AreaOrder.Where(a => dir.Areas.GetValueOrDefault(a) > 0 || a == _area))
+                        {
+                            <a href="@Url(area: area)" aria-current="@(_area == area ? "page" : null)">
+                                @T[SiteLanguage.AreaKey(area)] <span class="count">@dir.Areas.GetValueOrDefault(area)</span>
+                            </a>
+                        }
+                    </nav>
+                    @* Отрасли расставлены правилами и локальной моделью (Q18) — честно говорим, что не проверено *@
+                    <p class="note area-note">@T["AreasUnreviewed"]</p>
+
+                    <p class="filter-label" aria-hidden="true">@T["KindFilter"]</p>
+                    <nav class="kind-filter chips" aria-label="@T["KindFilter"]">
+                        <a href="@Url(kind: null)" aria-current="@(_kind is null ? "page" : null)">
+                            @T["Kind_All"] <span class="count">@dir.Kinds.Values.Sum()</span>
+                        </a>
+                        @foreach (var kind in new[] { LawKind.Law, LawKind.Ordinance, LawKind.Other })
+                        {
+                            <a href="@Url(kind: kind)" aria-current="@(_kind == kind ? "page" : null)">
+                                @T[SiteLanguage.KindKey(kind)] <span class="count">@dir.Kinds.GetValueOrDefault(kind)</span>
+                            </a>
+                        }
+                    </nav>
+
+                    @* Алфавит — по сокращению; при поиске по названию не показывается: там порядок — по совпадению *@
+                    @if (string.IsNullOrWhiteSpace(Q))
+                    {
+                        <p class="filter-label" aria-hidden="true">@T["Alphabet"]</p>
+                        <nav class="alphabet chips" aria-label="@T["Alphabet"]">
+                            <a href="@Url(letter: null)" aria-current="@(_letter is null ? "page" : null)">@T["Kind_All"]</a>
+                            @foreach (var (letter, count) in dir.Letters)
+                            {
+                                <a href="@Url(letter: letter)" aria-current="@(_letter == letter ? "page" : null)"
+                                   title="@count">@SiteLanguage.LetterLabel(letter)</a>
+                            }
+                        </nav>
+                    }
+                </div>
+            </details>
+
+            @if (Active.Count > 0)
+            {
+                <div class="active-filters" role="group" aria-label="@T["FiltersActive"]">
+                    @foreach (var (label, href) in Active)
+                    {
+                        <a class="chip-remove" href="@href" aria-label="@T["FilterRemove", label]">@label <span aria-hidden="true">×</span></a>
+                    }
+                    @if (Active.Count > 1)
+                    {
+                        <a class="active-filters__reset" href="@($"/{Lang}/gesetze")">@T["FiltersReset"]</a>
+                    }
+                </div>
             }
         </div>
-
-        @if (!string.IsNullOrWhiteSpace(Q))
-        {
-            <p class="list-summary">@T["LawsFoundFor", dir.Total, Q.Trim()]</p>
-        }
-        else
-        {
-            <p class="list-summary">@T["LawsFound", dir.Total]</p>
-        }
 
         @if (dir.Laws.Count == 0)
         {
@@ -111,10 +156,6 @@
         }
         else
         {
-            @if (_titles.Count > 0)
-            {
-                <p class="machine-note">@T["TitlesMachineNote"] @T["TranslationOrientation"]</p>
-            }
             <ul class="law-list">
                 @foreach (var law in dir.Laws)
                 {
@@ -132,6 +173,11 @@
                     </li>
                 }
             </ul>
+            @* Пометка о машинном переводе названий — под списком, чтобы список начинался на первом экране *@
+            @if (_titles.Count > 0)
+            {
+                <p class="machine-note">@T["TitlesMachineNote"] @T["TranslationOrientation"]</p>
+            }
         }
 
         @if (dir.PageCount > 1)
@@ -190,6 +236,23 @@
 
         _page = await Reader.GetDirectoryAsync(new LawDirectoryFilter(Q, _area, _kind, _letter, PageNumber ?? 1), CancellationToken.None);
         _titles = await Titles.GetAsync(Lang, _page.Laws.Select(l => l.Title), CancellationToken.None);
+    }
+
+    /// <summary>Главных законов видно сразу (остальные — «ещё N»; задание 08.11.2026).</summary>
+    private const int MainLawsShown = 12;
+
+    /// <summary>Выбранные фильтры и поиск по названию: подпись и адрес без этого фильтра.</summary>
+    private List<(string Label, string Href)> Active
+    {
+        get
+        {
+            var list = new List<(string, string)>();
+            if (!string.IsNullOrWhiteSpace(Q)) list.Add(($"«{Q.Trim()}»", SiteLanguage.LawListUrl(Lang, null, _area, _kind, _letter, 1)));
+            if (_area is { } a) list.Add((T[SiteLanguage.AreaKey(a)], Url(area: null)));
+            if (_kind is { } k) list.Add((T[SiteLanguage.KindKey(k)], Url(kind: null)));
+            if (_letter is { } l) list.Add(($"{T["Alphabet"]}: {SiteLanguage.LetterLabel(l)}", Url(letter: null)));
+            return list;
+        }
     }
 
     /// <summary>Переводы названий законов (Q22).</summary>

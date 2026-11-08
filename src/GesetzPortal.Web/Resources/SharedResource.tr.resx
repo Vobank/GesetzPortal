@@ -352,4 +352,10 @@
   <data name="Topic_Youth_Q2" xml:space="preserve"><value>Çocuğum 15 yaşında çalışabilir mi?</value><comment>не проверено</comment></data>
   <data name="Topic_Youth_Q3" xml:space="preserve"><value>Ebeveynler çocuklarının verdiği zararı öder mi?</value><comment>не проверено</comment></data>
   <data name="LearnDraft" xml:space="preserve"><value>Taslak – açıklamalar henüz editörlerce kontrol edilmedi, yayımlanmadı.</value><comment>не проверено</comment></data>
+  <data name="FiltersButton" xml:space="preserve"><value>Filtreler</value><comment>не проверено</comment></data>
+  <data name="FiltersClose" xml:space="preserve"><value>Filtreleri kapat</value><comment>не проверено</comment></data>
+  <data name="FiltersActive" xml:space="preserve"><value>Seçili filtreler</value><comment>не проверено</comment></data>
+  <data name="FilterRemove" xml:space="preserve"><value>“{0}” filtresini kaldır</value><comment>не проверено</comment></data>
+  <data name="FiltersReset" xml:space="preserve"><value>Tümünü temizle</value><comment>не проверено</comment></data>
+  <data name="MainLawsMore" xml:space="preserve"><value>{0} tane daha</value><comment>не проверено</comment></data>
 </root>

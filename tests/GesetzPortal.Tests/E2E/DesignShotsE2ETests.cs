@@ -44,7 +44,7 @@ public class DesignShotsE2ETests(SiteFixture site)
                 // «путь#селектор» — снимок после нажатия на элемент (например, фокус в поле поиска)
                 var parts = path.Split('#', 2);
                 await page.GotoAsync(site.BaseUrl + parts[0]);
-                if (parts.Length == 2) await page.Locator(parts[1]).First.ClickAsync();
+                if (parts.Length == 2) { await page.Locator(parts[1]).First.ClickAsync(); await page.WaitForTimeoutAsync(400); } // анимация
                 var name = $"{width}-{Slug(path)}.png";
                 if (element is { Length: > 0 })
                     await page.Locator(element).First.ScreenshotAsync(new() { Path = Path.Combine(dir, name) });

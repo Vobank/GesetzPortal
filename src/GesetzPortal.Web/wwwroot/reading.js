@@ -31,6 +31,16 @@
         observer.observe(marker);
     }
 
+    // «Фильтры» на телефоне (задание 08.11.2026, п. 6): панель на <details> работает и без JavaScript; с ним — закрывается
+    // нажатием на затемнение вокруг панели и клавишей Esc
+    document.addEventListener('click', e => {
+        if (e.target instanceof HTMLDetailsElement && e.target.matches('details.filters[open]')) e.target.open = false;
+    });
+    document.addEventListener('keydown', e => {
+        const open = document.querySelector('details.filters[open]');
+        if (e.key === 'Escape' && open) { open.open = false; open.querySelector('summary')?.focus(); }
+    });
+
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
     // Переходы по ссылкам Blazor делает без перезагрузки страницы (enhanced navigation)

@@ -352,4 +352,10 @@
   <data name="Topic_Youth_Q2" xml:space="preserve"><value>Smije li moje dijete raditi s 15 godina?</value><comment>не проверено</comment></data>
   <data name="Topic_Youth_Q3" xml:space="preserve"><value>Plaćaju li roditelji štetu koju prouzroči dijete?</value><comment>не проверено</comment></data>
   <data name="LearnDraft" xml:space="preserve"><value>Nacrt – objašnjenja još nije provjerila redakcija, nije objavljeno.</value><comment>не проверено</comment></data>
+  <data name="FiltersButton" xml:space="preserve"><value>Filtri</value><comment>не проверено</comment></data>
+  <data name="FiltersClose" xml:space="preserve"><value>Zatvori filtre</value><comment>не проверено</comment></data>
+  <data name="FiltersActive" xml:space="preserve"><value>Odabrani filtri</value><comment>не проверено</comment></data>
+  <data name="FilterRemove" xml:space="preserve"><value>Ukloni filtar „{0}”</value><comment>не проверено</comment></data>
+  <data name="FiltersReset" xml:space="preserve"><value>Poništi sve</value><comment>не проверено</comment></data>
+  <data name="MainLawsMore" xml:space="preserve"><value>još {0}</value><comment>не проверено</comment></data>
 </root>
