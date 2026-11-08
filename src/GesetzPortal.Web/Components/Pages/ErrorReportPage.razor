@@ -32,6 +32,7 @@
             <p class="answer-message" role="status">@T["ReportErrorTooMany"]</p>
         }
         <form class="report-form" method="post" action="@($"/{Lang}/fehler-senden")">
+            <AntiforgeryToken />
             <input type="hidden" name="seite" value="@_page" />
             @if (_page != "")
             {

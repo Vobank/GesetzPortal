@@ -79,6 +79,9 @@ automatisch übersetzt. Dabei werden **keine Daten der Besucher** übermittelt.
   automatisch gelöscht; Sie können ihn jederzeit selbst löschen – sofort und endgültig; mit dem Konto werden alle Fälle
   gelöscht. In verschlüsselten Datensicherungen bleibt Gelöschtes höchstens 35 Tage (Abschnitt 9). [Besondere Kategorien,
   Art. 9 DSGVO – Anwalt, E16.]
+- **Kostenlose Auskünfte nur einmal je Adresse:** Damit die kostenlosen Auskünfte nicht mehrfach bezogen werden (z. B. mit
+  „name+1@…“ oder durch Löschen und erneutes Anmelden), speichern wir einen Prüfwert (SHA-256-Hash) der vereinheitlichten
+  E-Mail-Adresse – nicht die Adresse selbst. Er bleibt auch nach dem Löschen des Kontos [Speicherdauer – Anwalt, E19].
 - Zur Begrenzung (höchstens [5] Fragen in [10] Minuten) wird die IP-Adresse **nur im Arbeitsspeicher**, höchstens
   10 Minuten, verarbeitet.
 - [Rechtsgrundlage, Drittlandübermittlung, ggf. Einwilligung, Datenschutz-Folgenabschätzung – Anwalt]

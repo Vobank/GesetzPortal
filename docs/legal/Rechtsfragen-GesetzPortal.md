@@ -485,6 +485,12 @@ Häkchen) stehen in einer Datei und lassen sich nach Ihrer Prüfung ohne Program
   des Betreibers) legt nicht ein Jurist fest, sondern Claude Code (KI) — vor dem Lauf des Modells, in einem eigenen Commit.
   Bitte prüfen Sie eine **Stichprobe** (z. B. 10 Fragen): Sind die erwarteten Vorschriften richtig und vollständig? Die
   Liste: `tools/GesetzPortal.Eval/data/` und `tests/GesetzPortal.Tests/Search/`.
+- E19. **Hash der E-Mail-Adresse gegen Mehrfachbezug** (08.11.2026): Die kostenlosen Auskünfte (3 je neuem Konto) sollen
+  nur einmal je Adresse gelten. Dafür speichern wir einen SHA-256-Hash der vereinheitlichten Adresse (Kleinbuchstaben, ohne
+  „+Zusatz“, bei Gmail ohne Punkte) — nicht die Adresse selbst; er bleibt auch nach dem Löschen des Kontos. Ist das ein
+  personenbezogenes Datum (pseudonym, da Adressen durchprobiert werden können)? Rechtsgrundlage (berechtigtes Interesse,
+  Art. 6 Abs. 1 lit. f DSGVO)? Welche Speicherdauer ist angemessen (Vorschlag: 12 Monate oder solange das kostenlose Angebot
+  besteht)? Reicht der Hinweis in der Datenschutzerklärung?
 - E14. **Beispiel einer Auskunft auf der Paketseite** (08.11.2026): Wir zeigen eine echte, unveränderte Auskunft der
   KI (Frage zur Mietminderung) als Beispiel, gekennzeichnet als „echte Auskunft, redaktionell nicht geprüft“. Ist das als
   Werbung zulässig (UWG, Irreführung; RDG — wirkt es wie Rechtsberatung)? Muss die Kennzeichnung anders lauten?

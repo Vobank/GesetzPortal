@@ -45,6 +45,8 @@
   <data name="SourceNote" xml:space="preserve"><value>Fonte dei testi di legge: gesetze-im-internet.de</value><comment>не проверено</comment></data>
   <data name="NotFoundTitle" xml:space="preserve"><value>Pagina non trovata</value><comment>не проверено</comment></data>
   <data name="NotFoundText" xml:space="preserve"><value>La pagina richiesta non esiste. Forse l’indirizzo contiene un errore.</value><comment>не проверено</comment></data>
+  <data name="ErrorPageTitle" xml:space="preserve"><value>Si è verificato un errore</value><comment>не проверено</comment></data>
+  <data name="ErrorPageText" xml:space="preserve"><value>Non è stato possibile visualizzare la pagina. Riprovi più tardi.</value><comment>не проверено</comment></data>
   <data name="BackToLaws" xml:space="preserve"><value>Tutte le leggi</value><comment>не проверено</comment></data>
   <data name="Breadcrumb" xml:space="preserve"><value>Percorso di navigazione</value><comment>не проверено</comment></data>
   <data name="SearchPlaceholder" xml:space="preserve"><value>Cerca nelle leggi</value><comment>не проверено</comment></data>

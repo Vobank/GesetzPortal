@@ -14,7 +14,8 @@ public sealed class EditorialOptions
 {
     public const string Section = "Editorial";
 
-    public bool Enabled { get; set; } = true;
+    /// <summary>По умолчанию выключено; включено только в appsettings.Development.json (проверка безопасности 08.11.2026).</summary>
+    public bool Enabled { get; set; }
 
     /// <summary>Папка репозитория; пусто — ищется вверх от папки сайта (GesetzPortal.slnx). Для проверок — временная папка.</summary>
     public string? RepositoryPath { get; set; }
@@ -35,7 +36,7 @@ public static class EditorialAccess
     /// <summary>Можно ли открыть страницы редакции: настройка включена, файлы репозитория есть, запрос с этого компьютера.</summary>
     public static bool Allowed(HttpContext? context, EditorialOptions options, EditorialRepository repository) =>
         options.Enabled && repository.Store is not null
-        && context?.Connection.RemoteIpAddress is { } ip && IPAddress.IsLoopback(ip);
+        && context is not null && GesetzPortal.Web.Consultation.SecurityHeaders.ConnectionAddress(context) is { } ip && IPAddress.IsLoopback(ip);
 
     public static DateOnly TodayBerlin() =>
         DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, TimeZoneInfo.FindSystemTimeZoneById("Europe/Berlin")).DateTime);

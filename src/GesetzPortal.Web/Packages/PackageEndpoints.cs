@@ -14,16 +14,21 @@ public static class PackageEndpoints
     public static void Map(WebApplication app, PackageOptions options)
     {
         // Ссылка для входа на e-mail
-        app.MapPost("/{lang}/konto-aktion/link-senden", (string lang, HttpContext context, CreditLedger ledger, LoginLinks links, IPackageMailer mailer) =>
+        app.MapPost("/{lang}/konto-aktion/link-senden", (string lang, HttpContext context, CreditLedger ledger, LoginLinks links, IPackageMailer mailer,
+                LoginLinkLimiter limiter) =>
             Guarded(context, lang, options, async form =>
             {
                 var back = AccountSession.LocalReturn(form["zurueck"]);
                 if (CreditLedger.NormalizeEmail(form["email"]) is not { } email)
                     return SeeOther(context, $"/{lang}/konto/anmelden?fehler=email{Back(back)}");
                 // Ответ одинаковый, есть аккаунт или нет и сработал ли предел ссылок: по нему нельзя узнать чужой адрес
-                if (await links.CreateAsync(email, context.RequestAborted) is { } token)
+                if (limiter.TryAcquire(GesetzPortal.Web.Consultation.SecurityHeaders.ClientKey(context.Connection.RemoteIpAddress))
+                    && await links.CreateAsync(email, context.RequestAborted) is { } token)
                 {
-                    var url = $"{context.Request.Scheme}://{context.Request.Host}/{lang}/konto/anmelden/{token}{(back is null ? "" : "?zurueck=" + Uri.EscapeDataString(back))}";
+                    // Адрес сайта — из настройки Seo:PublicBaseUrl, если задан: заголовок Host подделывается (проверка 08.11.2026)
+                    var site = context.RequestServices.GetRequiredService<GesetzPortal.Web.Consultation.SeoOptions>().PublicBaseUrl is { Length: > 0 } configured
+                        ? configured.TrimEnd('/') : $"{context.Request.Scheme}://{context.Request.Host}";
+                    var url = $"{site}/{lang}/konto/anmelden/{token}{(back is null ? "" : "?zurueck=" + Uri.EscapeDataString(back))}";
                     await mailer.SendLoginLinkAsync(email, url, context.RequestAborted);
                     DevelopmentLoginLink.Remember(context, url); // только в Development: ссылка — прямо на странице
                 }
@@ -38,15 +43,18 @@ public static class PackageEndpoints
                 if (await links.RedeemAsync(token, context.RequestAborted) is not { } email)
                     return SeeOther(context, $"/{lang}/konto/anmelden?fehler=link");
                 var account = await ledger.SignInAsync(email, context.RequestAborted);
-                AccountSession.SignIn(context, account.Id);
+                AccountSession.SignIn(context, account);
                 return SeeOther(context, AccountSession.LocalReturn(form["zurueck"]) ?? $"/{lang}/konto");
             }));
 
-        app.MapPost("/{lang}/konto-aktion/abmelden", (string lang, HttpContext context) =>
-            Guarded(context, lang, options, _ =>
+        app.MapPost("/{lang}/konto-aktion/abmelden", (string lang, HttpContext context, CreditLedger ledger) =>
+            Guarded(context, lang, options, async _ =>
             {
+                // «Выйти» — на всех устройствах: копии cookie перестают действовать (проверка безопасности 08.11.2026)
+                if (await AccountSession.CurrentAsync(context, ledger, context.RequestAborted) is { } account)
+                    await ledger.EndSessionsAsync(account.Id, context.RequestAborted);
                 AccountSession.SignOut(context);
-                return Task.FromResult(SeeOther(context, $"/{lang}"));
+                return SeeOther(context, $"/{lang}");
             }));
 
         // «Zahlungspflichtig bestellen»: заказ с отметкой согласия → платёжный сервис (сейчас — тестовый банк)
@@ -68,7 +76,7 @@ public static class PackageEndpoints
             HttpContext context, CreditLedger ledger, IWebHostEnvironment env) =>
             Guarded(context, lang, options, async _ =>
             {
-                if (env.IsProduction()) return Results.NotFound();
+                if (!env.IsDevelopment()) return Results.NotFound();
                 if (await AccountSession.CurrentAsync(context, ledger, context.RequestAborted) is not { } account) return SeeOther(context, $"/{lang}/konto/anmelden");
                 if (await ledger.FindOrderAsync(id, account.Id, context.RequestAborted) is not { PaymentProvider: TestPaymentProvider.ProviderName } order)
                     return Results.NotFound();
@@ -99,7 +107,7 @@ public static class PackageEndpoints
         app.MapPost("/{lang}/konto-aktion/loeschen", (string lang, HttpContext context, CreditLedger ledger) =>
             Guarded(context, lang, options, async form =>
             {
-                if (AccountSession.AccountId(context) is not { } id) return SeeOther(context, $"/{lang}/konto/anmelden");
+                if (await AccountSession.CurrentAsync(context, ledger, context.RequestAborted) is not { Id: var id }) return SeeOther(context, $"/{lang}/konto/anmelden");
                 if (form["bestaetigt"] != "1") return SeeOther(context, $"/{lang}/konto?fehler=loeschen#loeschen");
                 await ledger.DeleteAccountAsync(id, context.RequestAborted);
                 AccountSession.SignOut(context);
@@ -108,10 +116,10 @@ public static class PackageEndpoints
 
         // Удалить «дело» (Q28): после подтверждения на странице «Удалить? Это нельзя отменить.» — сразу и целиком
         app.MapPost("/{lang}/konto-aktion/fall-loeschen/{id:guid}", (string lang, Guid id, HttpContext context,
-                GesetzPortal.Infrastructure.Cases.CaseStore cases) =>
+                GesetzPortal.Infrastructure.Cases.CaseStore cases, CreditLedger ledger) =>
             Guarded(context, lang, options, async _ =>
             {
-                if (AccountSession.AccountId(context) is not { } account) return SeeOther(context, $"/{lang}/konto/anmelden");
+                if (await AccountSession.CurrentAsync(context, ledger, context.RequestAborted) is not { Id: var account }) return SeeOther(context, $"/{lang}/konto/anmelden");
                 await cases.DeleteAsync(account, id, context.RequestAborted);
                 return SeeOther(context, $"/{lang}/konto/fragen?geloescht=1");
             }));

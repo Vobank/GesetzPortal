@@ -45,6 +45,8 @@
   <data name="SourceNote" xml:space="preserve"><value>Джерело текстів законів: gesetze-im-internet.de</value><comment>не проверено</comment></data>
   <data name="NotFoundTitle" xml:space="preserve"><value>Сторінку не знайдено</value><comment>не проверено</comment></data>
   <data name="NotFoundText" xml:space="preserve"><value>Такої сторінки немає. Можливо, в адресі помилка.</value><comment>не проверено</comment></data>
+  <data name="ErrorPageTitle" xml:space="preserve"><value>Сталася помилка</value><comment>не проверено</comment></data>
+  <data name="ErrorPageText" xml:space="preserve"><value>Сторінку не вдалося показати. Спробуйте ще раз пізніше.</value><comment>не проверено</comment></data>
   <data name="BackToLaws" xml:space="preserve"><value>До всіх законів</value><comment>не проверено</comment></data>
   <data name="Breadcrumb" xml:space="preserve"><value>Навігація</value><comment>не проверено</comment></data>
   <data name="SearchPlaceholder" xml:space="preserve"><value>Пошук у законах</value><comment>не проверено</comment></data>

@@ -51,7 +51,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        if (!Options.Enabled || Env.IsProduction() || !SupportedLanguages.IsSupported(Lang))
+        if (!Options.Enabled || !Env.IsDevelopment() || !SupportedLanguages.IsSupported(Lang))
         {
             Nav.NotFound();
             return;

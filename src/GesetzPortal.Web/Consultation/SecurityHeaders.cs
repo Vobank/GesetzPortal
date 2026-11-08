@@ -41,8 +41,23 @@ public static class SecurityHeaders
     /// ограничения поиска (найдено проверкой рабочего режима 04.11.2026). Сайт наружу не открыт (только через Caddy),
     /// поэтому подставить чужой адрес извне нельзя.
     /// </summary>
-    public static void UseForwardedHeaders(WebApplication app) =>
+    public static void UseForwardedHeaders(WebApplication app)
+    {
+        // Адрес самого соединения — до замены на X-Forwarded-For: по нему пускают в редакцию (только этот компьютер).
+        // Иначе любой узел частной сети прислал бы «X-Forwarded-For: 127.0.0.1» (проверка безопасности 08.11.2026)
+        app.Use(async (context, next) =>
+        {
+            context.Items[ConnectionAddressKey] = context.Connection.RemoteIpAddress;
+            await next();
+        });
         app.UseForwardedHeaders(ForwardedOptions());
+    }
+
+    private const string ConnectionAddressKey = "gp-connection-address";
+
+    /// <summary>Адрес, с которого пришло соединение (без учёта X-Forwarded-For).</summary>
+    public static System.Net.IPAddress? ConnectionAddress(HttpContext context) =>
+        context.Items.TryGetValue(ConnectionAddressKey, out var value) ? value as System.Net.IPAddress : context.Connection.RemoteIpAddress;
 
     public static ForwardedHeadersOptions ForwardedOptions()
     {
@@ -71,7 +86,7 @@ public static class SecurityHeaders
         {
             var kind = Kind(context.Request.Path.Value ?? "", context.Request.Method);
             if (kind is null) return RateLimitPartition.GetNoLimiter("");
-            var key = kind + ":" + (context.Connection.RemoteIpAddress?.ToString() ?? "-");
+            var key = kind + ":" + ClientKey(context.Connection.RemoteIpAddress);
             return kind == "fehler"
                 ? RateLimitPartition.GetFixedWindowLimiter(key, _ => new FixedWindowRateLimiterOptions
                     { PermitLimit = ErrorReportsPer10Minutes, Window = TimeSpan.FromMinutes(10), QueueLimit = 0 })
@@ -92,12 +107,26 @@ public static class SecurityHeaders
         };
     });
 
+    /// <summary>
+    /// Ключ посетителя для ограничений частоты: IPv4 — адрес, IPv6 — сеть /64 (у одного подключения обычно целая /64, адрес в
+    /// ней можно менять на каждый запрос; проверка безопасности 08.11.2026). Только ключ счётчика в памяти, нигде не пишется.
+    /// </summary>
+    public static string ClientKey(System.Net.IPAddress? address)
+    {
+        if (address is null) return "-";
+        if (address.IsIPv4MappedToIPv6) address = address.MapToIPv4();
+        if (address.AddressFamily != System.Net.Sockets.AddressFamily.InterNetworkV6) return address.ToString();
+        var bytes = address.GetAddressBytes();
+        Array.Clear(bytes, 8, 8);
+        return new System.Net.IPAddress(bytes) + "/64";
+    }
+
     /// <summary>Что ограничивать: поиск (POST /{язык}/suchen и GET /{язык}/suche…) и отправку сообщения об ошибке.</summary>
     public static string? Kind(string path, string method)
     {
         var segments = path.Split('/', StringSplitOptions.RemoveEmptyEntries);
         if (segments.Length < 2) return null;
-        return segments[1] switch
+        return segments[1].ToLowerInvariant() switch
         {
             "suchen" when HttpMethods.IsPost(method) => "suche",
             "suche" when HttpMethods.IsGet(method) && segments.Length <= 3 => "suche",

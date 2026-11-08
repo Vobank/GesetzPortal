@@ -229,7 +229,7 @@
         if (question.Length == 0) return;
         if (question.Length > PageOptions.MaxQuestionLength) question = question[..PageOptions.MaxQuestionLength];
 
-        var client = HttpContext?.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        var client = GesetzPortal.Web.Consultation.SecurityHeaders.ClientKey(HttpContext?.Connection.RemoteIpAddress);
         if (!Limiter.TryAcquire(client))
         {
             _state = State.RateLimited;

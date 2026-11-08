@@ -14,8 +14,9 @@ using Microsoft.AspNetCore.Localization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddRazorComponents()
-    .AddInteractiveServerComponents();
+// Только серверный рендеринг (и потоковый вывод): интерактивных компонентов нет, поэтому концентратор /_blazor не
+// подключается — меньше открытых точек (проверка безопасности 08.11.2026)
+builder.Services.AddRazorComponents();
 
 // База данных (PostgreSQL + pgvector) и чтение законов
 // Своё соединение с базой у каждого компонента (W12): Blazor строит макет и страницу одновременно, а один DbContext
@@ -54,13 +55,16 @@ builder.Services.AddSingleton(builder.Configuration.GetSection(GesetzPortal.Web.
 // Платные пакеты (шаг h): цены и тексты — packages.json; оплата — только тестовый банк, письма — только в журнал
 var packageOptions = builder.Configuration.GetSection(GesetzPortal.Web.Packages.PackageOptions.Section).Get<GesetzPortal.Web.Packages.PackageOptions>()
     ?? new GesetzPortal.Web.Packages.PackageOptions();
-if (packageOptions.Enabled && builder.Environment.IsProduction())
-    throw new InvalidOperationException("Packages:Enabled в рабочем режиме: нет почтового и платёжного сервиса (только заглушки) и нет заключения юриста — выключите.");
+// Не только Production: любой режим, кроме Development (Staging и т. п.), — заглушки почты и оплаты недопустимы
+// (проверка безопасности 08.11.2026)
+if (packageOptions.Enabled && !builder.Environment.IsDevelopment())
+    throw new InvalidOperationException("Packages:Enabled не в режиме Development: нет почтового и платёжного сервиса (только заглушки) и нет заключения юриста — выключите.");
 builder.Services.AddSingleton(packageOptions);
 builder.Services.AddSingleton(GesetzPortal.Infrastructure.Packages.PackageOffer.Load());
 builder.Services.AddSingleton(GesetzPortal.Infrastructure.Packages.AnswerExamples.Load());
 builder.Services.AddTransient<GesetzPortal.Infrastructure.Packages.CreditLedger>();
 builder.Services.AddTransient<GesetzPortal.Infrastructure.Packages.LoginLinks>();
+builder.Services.AddSingleton<GesetzPortal.Web.Packages.LoginLinkLimiter>();
 // «Дела» (Q28): вопрос и уточнения; удаление по сроку — фоновая очистка (только при включённых пакетах)
 builder.Services.AddTransient<GesetzPortal.Infrastructure.Cases.CaseStore>();
 if (packageOptions.Enabled) builder.Services.AddHostedService<GesetzPortal.Web.Cases.CaseCleanupService>();
@@ -193,11 +197,22 @@ app.MapStaticAssets();
 app.Use(async (context, next) =>
 {
     var segments = (context.Request.Path.Value ?? "").Split('/', StringSplitOptions.RemoveEmptyEntries);
-    if (segments.Length == 2 && segments[1] == "frage" && (!questionPage.Enabled || !SupportedLanguages.IsSupported(segments[0])))
+    // Регистр букв не важен: маршруты Blazor его не различают (/de/Frage — та же страница; проверка безопасности 08.11.2026)
+    var section = segments.Length >= 2 ? segments[1].ToLowerInvariant() : "";
+    // Пакеты, вход, аккаунт и «дела» выключены (на сервере) — тоже 404 здесь: у страницы дела потоковый вывод
+    if ((section is "konto" or "pakete" or "konto-aktion") && !packageOptions.Enabled)
     {
         context.Response.StatusCode = StatusCodes.Status404NotFound;
         return;
     }
+    if (segments.Length == 2 && section == "frage" && (!questionPage.Enabled || !SupportedLanguages.IsSupported(segments[0])))
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return;
+    }
+    // Аккаунт, дела, вопрос и результаты поиска — не в кэш браузера: на общем компьютере после «Выйти» кнопка «Назад»
+    // не покажет чужой вопрос (проверка безопасности 08.11.2026)
+    if (section is "konto" or "frage" or "suche" or "nachfrage") context.Response.Headers.CacheControl = "no-store";
     await next();
 });
 
@@ -254,9 +269,7 @@ app.MapGet("/health", async (GesetzPortal.Infrastructure.Reading.SiteHealth heal
         : Results.Text("database unavailable", "text/plain", statusCode: StatusCodes.Status503ServiceUnavailable);
 });
 
-app.MapRazorComponents<App>()
-    // Свой frame-ancestors Blazor не добавляет: запрет встраивания уже в общей CSP (D30)
-    .AddInteractiveServerRenderMode(options => options.ContentSecurityFrameAncestorsPolicy = null);
+app.MapRazorComponents<App>();
 
 app.Run();
 

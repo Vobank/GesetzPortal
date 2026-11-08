@@ -49,6 +49,15 @@ public sealed class PackageOrderConfiguration : IEntityTypeConfiguration<Package
     }
 }
 
+public sealed class FreeGrantClaimConfiguration : IEntityTypeConfiguration<FreeGrantClaim>
+{
+    public void Configure(EntityTypeBuilder<FreeGrantClaim> b)
+    {
+        b.Property(x => x.EmailHash).HasMaxLength(64);
+        b.HasIndex(x => x.EmailHash).IsUnique();
+    }
+}
+
 public sealed class LoginTokenConfiguration : IEntityTypeConfiguration<LoginToken>
 {
     public void Configure(EntityTypeBuilder<LoginToken> b)

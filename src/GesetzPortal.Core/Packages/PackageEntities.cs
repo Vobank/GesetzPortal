@@ -15,6 +15,24 @@ public sealed class CustomerAccount
     public DateTimeOffset CreatedAt { get; set; }
 
     public DateTimeOffset? DeletedAt { get; set; }
+
+    /// <summary>
+    /// Версия входа: «Выйти» увеличивает её — все копии cookie входа (другие устройства) перестают действовать
+    /// (проверка безопасности 08.11.2026).
+    /// </summary>
+    public int SessionVersion { get; set; }
+}
+
+/// <summary>
+/// Бесплатные ответы уже выданы этому адресу (проверка безопасности 08.11.2026): только SHA-256 от приведённого адреса
+/// (нижний регистр, без «+метки», у Gmail — без точек), без самого адреса. Остаётся и после удаления аккаунта — иначе
+/// «удалить → войти снова» или «имя+1@…» дают бесплатные ответы по кругу. [Срок хранения — вопрос юристу, E19.]
+/// </summary>
+public sealed class FreeGrantClaim
+{
+    public long Id { get; set; }
+    public required string EmailHash { get; set; }
+    public DateTimeOffset ClaimedAt { get; set; }
 }
 
 /// <summary>Вид записи в журнале консультаций.</summary>

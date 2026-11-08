@@ -3,6 +3,7 @@ using GesetzPortal.Infrastructure.Packages;
 using GesetzPortal.Infrastructure.Persistence;
 using GesetzPortal.Tests.Translation;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
 
 namespace GesetzPortal.Tests.Packages;
@@ -339,6 +340,92 @@ public class CreditLedgerDbTests
             Assert.Null(tokens[^1]);
             time.Now = time.Now.AddMinutes(offer.LoginLinkMinutes + 1);
             Assert.Null(await links.RedeemAsync(tokens[0]!, CancellationToken.None));
+        });
+    }
+
+    // Проверка безопасности 08.11.2026 (D67): бесплатные — один раз на адрес; «Выйти» и удаление гасят все копии cookie
+    [DbFact]
+    public async Task Free_answers_once_per_address_and_sign_out_ends_all_sessions()
+    {
+        await WithTempDatabaseAsync(async options =>
+        {
+            var offer = PackageOffer.Load();
+            var time = new ManualTime(new DateTimeOffset(2026, 11, 8, 12, 0, 0, TimeSpan.Zero));
+            var ct = CancellationToken.None;
+            CreditLedger Ledger(GesetzPortalDbContext db) => new(db, offer, time);
+
+            // Ссылка показывает, для какого адреса она, и при этом не тратится
+            await using (var db = new GesetzPortalDbContext(options))
+            {
+                var links = new LoginLinks(db, offer, time);
+                var token = (await links.CreateAsync("anna@example.de", ct))!;
+                Assert.Equal("anna@example.de", await links.EmailForAsync(token, ct));
+                Assert.Equal("anna@example.de", await links.RedeemAsync(token, ct));
+                Assert.Null(await links.EmailForAsync(token, ct));
+            }
+
+            Guid first;
+            await using (var db = new GesetzPortalDbContext(options))
+            {
+                first = (await Ledger(db).SignInAsync("anna@example.de", ct)).Id;
+                Assert.Equal(offer.FreeCreditsOnSignup, await Ledger(db).BalanceAsync(first, ct));
+                // В базе — только хеш адреса
+                Assert.Equal(CreditLedger.EmailHash("anna@example.de"), (await db.FreeGrantClaims.SingleAsync()).EmailHash);
+            }
+
+            // «+метка» и другой регистр — тот же адрес для бесплатных
+            await using (var db = new GesetzPortalDbContext(options))
+            {
+                var tagged = (await Ledger(db).SignInAsync("Anna+2@example.de", ct)).Id;
+                Assert.NotEqual(first, tagged);
+                Assert.Equal(0, await Ledger(db).BalanceAsync(tagged, ct));
+            }
+
+            // Cookie входа: действует, пока версия входа совпадает
+            var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
+                .AddSingleton<Microsoft.AspNetCore.DataProtection.IDataProtectionProvider>(new Microsoft.AspNetCore.DataProtection.EphemeralDataProtectionProvider())
+                .BuildServiceProvider();
+            Microsoft.AspNetCore.Http.DefaultHttpContext WithCookie(string? value)
+            {
+                var context = new Microsoft.AspNetCore.Http.DefaultHttpContext { RequestServices = services };
+                if (value is not null) context.Request.Headers.Cookie = $"{GesetzPortal.Web.Packages.AccountSession.Cookie}={value}";
+                return context;
+            }
+            string cookie;
+            await using (var db = new GesetzPortalDbContext(options))
+            {
+                var signIn = WithCookie(null);
+                GesetzPortal.Web.Packages.AccountSession.SignIn(signIn, (await Ledger(db).FindAsync(first, ct))!);
+                var header = signIn.Response.Headers.SetCookie.ToString();
+                cookie = header[(header.IndexOf('=') + 1)..header.IndexOf(';')];
+                Assert.Equal(first, (await GesetzPortal.Web.Packages.AccountSession.CurrentAsync(WithCookie(cookie), Ledger(db), ct))?.Id);
+                Assert.Null(await GesetzPortal.Web.Packages.AccountSession.CurrentAsync(WithCookie("поддельная"), Ledger(db), ct));
+            }
+            // «Выйти» на одном устройстве — копия cookie на другом больше не действует
+            await using (var db = new GesetzPortalDbContext(options))
+            {
+                await Ledger(db).EndSessionsAsync(first, ct);
+                Assert.Null(await GesetzPortal.Web.Packages.AccountSession.CurrentAsync(WithCookie(cookie), Ledger(db), ct));
+            }
+
+            // Удалить аккаунт и войти снова — новых бесплатных нет; удаление — целиком
+            await using (var db = new GesetzPortalDbContext(options))
+            {
+                var version = (await db.CustomerAccounts.AsNoTracking().SingleAsync(a => a.Id == first)).SessionVersion;
+                await Ledger(db).DeleteAccountAsync(first, ct);
+                var deleted = await db.CustomerAccounts.AsNoTracking().SingleAsync(a => a.Id == first);
+                Assert.Null(deleted.Email);
+                Assert.Equal(version + 1, deleted.SessionVersion);
+            }
+            await using (var db = new GesetzPortalDbContext(options))
+            {
+                var again = (await Ledger(db).SignInAsync("anna@example.de", ct)).Id;
+                Assert.NotEqual(first, again);
+                Assert.Equal(0, await Ledger(db).BalanceAsync(again, ct));
+                // Другой человек — как обычно с бесплатными
+                var other = (await Ledger(db).SignInAsync("bob@example.de", ct)).Id;
+                Assert.Equal(offer.FreeCreditsOnSignup, await Ledger(db).BalanceAsync(other, ct));
+            }
         });
     }
 

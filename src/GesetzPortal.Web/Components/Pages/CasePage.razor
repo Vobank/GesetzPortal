@@ -157,7 +157,7 @@
         if (question.Length == 0) return;
         if (question.Length > PageOptions.MaxQuestionLength) question = question[..PageOptions.MaxQuestionLength];
 
-        if (!Limiter.TryAcquire(HttpContext?.Connection.RemoteIpAddress?.ToString() ?? "unknown"))
+        if (!Limiter.TryAcquire(GesetzPortal.Web.Consultation.SecurityHeaders.ClientKey(HttpContext?.Connection.RemoteIpAddress)))
         {
             _state = State.RateLimited;
             return;
@@ -196,7 +196,8 @@
         catch (Exception ex) when (ex is not OperationCanceledException || !Ct.IsCancellationRequested)
         {
             // Любой сбой — честное «Сервис сейчас недоступен» и возврат ответа, а не зависшая страница
-            Logger.LogWarning(ex, "Уточнение недоступно: {Error}", ex.GetType().Name);
+            // Только тип ошибки (проверка безопасности 08.11.2026): в сообщении может оказаться часть запроса к модели
+            Logger.LogWarning("Уточнение недоступно: {Error}", ex.GetType().Name);
             _error = ex.ToString();
             _state = State.Unavailable;
         }

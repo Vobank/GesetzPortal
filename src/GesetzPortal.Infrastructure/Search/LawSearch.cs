@@ -702,7 +702,8 @@ public sealed partial class LawSearch(
             // Без Ollama сайт продолжает работать: остаётся поиск по словам. Минуту не пробуем снова,
             // чтобы каждый поиск не ждал отказа в соединении.
             _meaningUnavailableUntil = DateTimeOffset.UtcNow.AddMinutes(1);
-            logger.LogWarning("Смысловой поиск недоступен на минуту: {Message}", ex.Message);
+            // Только тип ошибки: в сообщении Ollama может оказаться часть текста запроса (проверка безопасности 08.11.2026)
+            logger.LogWarning("Смысловой поиск недоступен на минуту: {Error}", ex.GetType().Name);
             return ([], false, null);
         }
 

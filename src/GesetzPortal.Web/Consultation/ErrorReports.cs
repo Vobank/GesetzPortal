@@ -31,6 +31,16 @@ public static class ErrorReports
             ErrorReportLimiter limiter) =>
         {
             if (!SupportedLanguages.IsSupported(lang)) return Results.NotFound();
+            // Форму нельзя отправить с чужой страницы (проверка безопасности 08.11.2026): иначе чужой сайт заполнял бы базу
+            // сообщениями от браузеров своих посетителей и исчерпывал общий предел
+            try
+            {
+                await context.RequestServices.GetRequiredService<Microsoft.AspNetCore.Antiforgery.IAntiforgery>().ValidateRequestAsync(context);
+            }
+            catch (Microsoft.AspNetCore.Antiforgery.AntiforgeryValidationException)
+            {
+                return Results.BadRequest();
+            }
             var form = await context.Request.ReadFormAsync();
             var page = PathOnly(form["seite"].ToString());
             var text = form["text"].ToString().Trim();

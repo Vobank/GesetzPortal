@@ -45,6 +45,8 @@
   <data name="SourceNote" xml:space="preserve"><value>Sursa textelor legilor: gesetze-im-internet.de</value><comment>не проверено</comment></data>
   <data name="NotFoundTitle" xml:space="preserve"><value>Pagina nu a fost găsită</value><comment>не проверено</comment></data>
   <data name="NotFoundText" xml:space="preserve"><value>Această pagină nu există. Poate adresa este scrisă greșit.</value><comment>не проверено</comment></data>
+  <data name="ErrorPageTitle" xml:space="preserve"><value>A apărut o eroare</value><comment>не проверено</comment></data>
+  <data name="ErrorPageText" xml:space="preserve"><value>Pagina nu a putut fi afișată. Încercați din nou mai târziu.</value><comment>не проверено</comment></data>
   <data name="BackToLaws" xml:space="preserve"><value>Toate legile</value><comment>не проверено</comment></data>
   <data name="Breadcrumb" xml:space="preserve"><value>Cale de navigare</value><comment>не проверено</comment></data>
   <data name="SearchPlaceholder" xml:space="preserve"><value>Caută în legi</value><comment>не проверено</comment></data>

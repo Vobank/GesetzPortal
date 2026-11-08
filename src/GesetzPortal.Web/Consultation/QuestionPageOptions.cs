@@ -8,7 +8,8 @@ public sealed class QuestionPageOptions
 {
     public const string Section = "QuestionPage";
 
-    public bool Enabled { get; set; } = true;
+    /// <summary>По умолчанию выключено; включено только в appsettings.Development.json (проверка безопасности 08.11.2026).</summary>
+    public bool Enabled { get; set; }
 
     /// <summary>Сколько вопросов с одного адреса за <see cref="Window"/> (решение владельца: 5 за 10 минут — для разработки).</summary>
     public int MaxQuestions { get; set; } = 5;

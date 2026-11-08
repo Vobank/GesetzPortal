@@ -25,6 +25,29 @@ public sealed class CreditLedger(GesetzPortalDbContext db, PackageOffer offer, T
             ? email : null;
     }
 
+    /// <summary>
+    /// Адрес для учёта бесплатных ответов: «Name+metka@x.de» = «name@x.de»; у Gmail точки в имени не важны
+    /// («a.b@gmail.com» = «ab@gmail.com», googlemail.com = gmail.com).
+    /// </summary>
+    public static string CanonicalEmail(string email)
+    {
+        var at = email.LastIndexOf('@');
+        if (at <= 0) return email.ToLowerInvariant();
+        var local = email[..at].ToLowerInvariant();
+        var domain = email[(at + 1)..].ToLowerInvariant();
+        var plus = local.IndexOf('+');
+        if (plus > 0) local = local[..plus];
+        if (domain is "gmail.com" or "googlemail.com")
+        {
+            local = local.Replace(".", "", StringComparison.Ordinal);
+            domain = "gmail.com";
+        }
+        return local + "@" + domain;
+    }
+
+    public static string EmailHash(string email) =>
+        Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(CanonicalEmail(email))));
+
     /// <summary>Вход по e-mail: найти аккаунт или создать (с бесплатными консультациями).</summary>
     public async Task<CustomerAccount> SignInAsync(string email, CancellationToken ct)
     {
@@ -36,8 +59,13 @@ public sealed class CreditLedger(GesetzPortalDbContext db, PackageOffer offer, T
         db.CustomerAccounts.Add(account);
         // Бесплатные — пока не достигнут общий месячный потолок (Q4, вариант 3). Два входа в одну секунду могут превысить
         // потолок на одну раздачу — допустимо (это предел расходов, а не счёт)
-        if (offer.FreeCreditsOnSignup > 0 && await FreeAvailableAsync(ct))
+        // Один раз на адрес: «+метка», точки Gmail и «удалить → войти снова» новых бесплатных не дают (проверка 08.11.2026)
+        var hash = EmailHash(email);
+        if (offer.FreeCreditsOnSignup > 0 && await FreeAvailableAsync(ct) && !await db.FreeGrantClaims.AnyAsync(c => c.EmailHash == hash, ct))
+        {
             db.CreditEntries.Add(new CreditEntry { AccountId = account.Id, Kind = CreditEntryKind.FreeGrant, Credits = offer.FreeCreditsOnSignup, CreatedAt = now });
+            db.FreeGrantClaims.Add(new FreeGrantClaim { EmailHash = hash, ClaimedAt = now });
+        }
         try
         {
             await db.SaveChangesAsync(ct);
@@ -239,8 +267,11 @@ public sealed class CreditLedger(GesetzPortalDbContext db, PackageOffer offer, T
     /// </summary>
     public async Task DeleteAccountAsync(Guid accountId, CancellationToken ct)
     {
+        // Одной транзакцией: адрес, ссылки входа и «дела» — всё или ничего (проверка безопасности 08.11.2026)
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
         var account = await db.CustomerAccounts.FirstOrDefaultAsync(a => a.Id == accountId && a.DeletedAt == null, ct);
         if (account is null) return;
+        account.SessionVersion += 1;   // копии cookie входа больше не действуют
         var email = account.Email;
         account.Email = null;
         account.DeletedAt = time.GetUtcNow();
@@ -248,7 +279,12 @@ public sealed class CreditLedger(GesetzPortalDbContext db, PackageOffer offer, T
         if (email is not null) await db.LoginTokens.Where(t => t.Email == email).ExecuteDeleteAsync(ct);
         // «Дела» с вопросами и ответами — тоже сразу (Q28)
         await db.ConsultationCases.Where(c => c.AccountId == accountId).ExecuteDeleteAsync(ct);
+        await tx.CommitAsync(ct);
     }
+
+    /// <summary>«Выйти»: все копии cookie входа (на всех устройствах) перестают действовать.</summary>
+    public Task EndSessionsAsync(Guid accountId, CancellationToken ct) =>
+        db.CustomerAccounts.Where(a => a.Id == accountId).ExecuteUpdateAsync(s => s.SetProperty(a => a.SessionVersion, a => a.SessionVersion + 1), ct);
 
     private async Task<bool> LockAccountAsync(Guid accountId, CancellationToken ct) =>
         await db.CustomerAccounts.FromSql($"""SELECT * FROM "CustomerAccounts" WHERE "Id" = {accountId} AND "DeletedAt" IS NULL FOR UPDATE""")

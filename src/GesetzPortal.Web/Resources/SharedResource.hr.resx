@@ -45,6 +45,8 @@
   <data name="SourceNote" xml:space="preserve"><value>Izvor tekstova zakona: gesetze-im-internet.de</value><comment>не проверено</comment></data>
   <data name="NotFoundTitle" xml:space="preserve"><value>Stranica nije pronađena</value><comment>не проверено</comment></data>
   <data name="NotFoundText" xml:space="preserve"><value>Tražena stranica ne postoji. Možda je adresa pogrešno napisana.</value><comment>не проверено</comment></data>
+  <data name="ErrorPageTitle" xml:space="preserve"><value>Došlo je do pogreške</value><comment>не проверено</comment></data>
+  <data name="ErrorPageText" xml:space="preserve"><value>Stranicu nije bilo moguće prikazati. Pokušajte ponovno kasnije.</value><comment>не проверено</comment></data>
   <data name="BackToLaws" xml:space="preserve"><value>Svi zakoni</value><comment>не проверено</comment></data>
   <data name="Breadcrumb" xml:space="preserve"><value>Navigacijski put</value><comment>не проверено</comment></data>
   <data name="SearchPlaceholder" xml:space="preserve"><value>Pretraži zakone</value><comment>не проверено</comment></data>

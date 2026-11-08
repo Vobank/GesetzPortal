@@ -45,7 +45,8 @@ public sealed class OllamaChatModel(HttpClient http, ConsultationOptions options
         if (!response.IsSuccessStatusCode)
         {
             var body = await response.Content.ReadAsStringAsync(ct);
-            throw new HttpRequestException($"Ollama ответила {(int)response.StatusCode}: {body}");
+            // Не больше 200 знаков ответа: в нём может оказаться часть запроса (проверка безопасности 08.11.2026)
+            throw new HttpRequestException($"Ollama ответила {(int)response.StatusCode}: {(body.Length > 200 ? body[..200] + "…" : body)}");
         }
 
         var result = await response.Content.ReadFromJsonAsync<ChatResponse>(ct)

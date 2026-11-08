@@ -43,6 +43,8 @@
   <data name="SourceNote" xml:space="preserve"><value>Quelle der Gesetzestexte: gesetze-im-internet.de</value></data>
   <data name="NotFoundTitle" xml:space="preserve"><value>Seite nicht gefunden</value></data>
   <data name="NotFoundText" xml:space="preserve"><value>Die angeforderte Seite gibt es nicht. Vielleicht ist die Adresse falsch geschrieben.</value></data>
+  <data name="ErrorPageTitle" xml:space="preserve"><value>Ein Fehler ist aufgetreten</value></data>
+  <data name="ErrorPageText" xml:space="preserve"><value>Die Seite konnte nicht angezeigt werden. Bitte versuchen Sie es später erneut.</value></data>
   <data name="BackToLaws" xml:space="preserve"><value>Zur Gesetzesübersicht</value></data>
   <data name="Breadcrumb" xml:space="preserve"><value>Navigationspfad</value></data>
   <data name="SearchPlaceholder" xml:space="preserve"><value>In Gesetzen suchen</value></data>

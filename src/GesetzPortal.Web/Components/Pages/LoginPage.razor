@@ -30,6 +30,9 @@
             <header class="page-head"><h1>@X("loginConfirmTitle")</h1></header>
             @if (_tokenValid)
             {
+                @* Видно, в какой аккаунт вход (проверка безопасности 08.11.2026): чужую ссылку на свой адрес не подсунуть *@
+                <p class="lede">@X("loginConfirmFor", _tokenEmail!)</p>
+                <p class="note">@X("loginConfirmNotYou")</p>
                 <form method="post" action="@($"/{Lang}/konto-aktion/anmelden/{Token}")">
                     <AntiforgeryToken />
                     <input type="hidden" name="zurueck" value="@Zurueck" />
@@ -92,6 +95,7 @@
     [CascadingParameter] private HttpContext? HttpContext { get; set; }
 
     private bool _tokenValid;
+    private string? _tokenEmail;
     private string? _devLink;
 
     private string? Zurueck => AccountSession.LocalReturn(ZurueckQuery);
@@ -105,7 +109,11 @@
             Nav.NotFound();
             return;
         }
-        if (Token is not null) _tokenValid = await Links.IsValidAsync(Token, CancellationToken.None);
+        if (Token is not null)
+        {
+            _tokenEmail = await Links.EmailForAsync(Token, CancellationToken.None);
+            _tokenValid = _tokenEmail is not null;
+        }
         if (Gesendet == "1") _devLink = DevelopmentLoginLink.Take(HttpContext);
     }
 }

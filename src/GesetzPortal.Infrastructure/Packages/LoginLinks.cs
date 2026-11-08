@@ -42,6 +42,15 @@ public sealed class LoginLinks(GesetzPortalDbContext db, PackageOffer offer, Tim
         return await db.LoginTokens.AnyAsync(t => t.TokenHash == hash && t.UsedAt == null && t.ExpiresAt > now, ct);
     }
 
+    /// <summary>Для какого адреса действующая ссылка (null — неверна, устарела, использована). Ссылку не тратит.</summary>
+    public async Task<string?> EmailForAsync(string token, CancellationToken ct)
+    {
+        var hash = Hash(token);
+        var now = time.GetUtcNow();
+        return await db.LoginTokens.Where(t => t.TokenHash == hash && t.UsedAt == null && t.ExpiresAt > now)
+            .Select(t => t.Email).FirstOrDefaultAsync(ct);
+    }
+
     /// <summary>Использовать ссылку: e-mail или null (неверна, устарела, уже использована).</summary>
     public async Task<string?> RedeemAsync(string token, CancellationToken ct)
     {

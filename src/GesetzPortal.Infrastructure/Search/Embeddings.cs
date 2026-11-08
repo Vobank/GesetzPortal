@@ -88,7 +88,7 @@ public sealed class OllamaEmbeddingClient(HttpClient http, EmbeddingOptions opti
         {
             var body = await response.Content.ReadAsStringAsync(ct);
             throw new HttpRequestException(
-                $"Ollama ответила {(int)response.StatusCode}: {body}. Запущен ли контейнер и скачана ли модель {options.Model}?");
+                $"Ollama ответила {(int)response.StatusCode}: {(body.Length > 200 ? body[..200] + "…" : body)}. Запущен ли контейнер и скачана ли модель {options.Model}?");
         }
 
         var result = await response.Content.ReadFromJsonAsync<EmbedResponse>(ct)

@@ -183,7 +183,12 @@ public sealed class QueryRewriter(QueryRewriteOptions options, ILogger<QueryRewr
     Func<double, IChatModel>? createModel = null) : IQueryRewriter
 {
     private const int CacheSize = 2000;
-    private readonly ConcurrentDictionary<string, QueryRewrite> _cache = new(StringComparer.Ordinal);
+
+    /// <summary>Сколько вопрос живёт в кэше: как поиск по короткой ссылке — час (D24; проверка безопасности 08.11.2026).</summary>
+    public static readonly TimeSpan CacheLifetime = TimeSpan.FromHours(1);
+
+    private readonly ConcurrentDictionary<string, (QueryRewrite Result, DateTimeOffset Added)> _cache = new(StringComparer.Ordinal);
+    private DateTimeOffset _lastSweep = DateTimeOffset.UtcNow;
     private readonly Lazy<IChatModel> _model = new(() => (createModel ?? (t => CreateModel(options, t)))(0));
     private readonly Lazy<IChatModel> _retryModel = new(() => (createModel ?? (t => CreateModel(options, t)))(0.4));
 
@@ -192,7 +197,8 @@ public sealed class QueryRewriter(QueryRewriteOptions options, ILogger<QueryRewr
     public async Task<QueryRewrite?> RewriteAsync(string query, CancellationToken ct)
     {
         if (!options.Enabled) return null;
-        if (_cache.TryGetValue(query, out var cached)) return cached;
+        var now = DateTimeOffset.UtcNow;
+        if (_cache.TryGetValue(query, out var cached) && now - cached.Added < CacheLifetime) return cached.Result;
 
         var result = await TryAsync(_model.Value, query, ct) ?? await TryAsync(_retryModel.Value, query, ct);
         if (result is null)
@@ -203,7 +209,14 @@ public sealed class QueryRewriter(QueryRewriteOptions options, ILogger<QueryRewr
         }
 
         if (_cache.Count >= CacheSize) _cache.Clear();
-        _cache[query] = result;
+        else if (now - _lastSweep > TimeSpan.FromMinutes(10))
+        {
+            // Старые вопросы удаляются из памяти, даже если их больше не спрашивают
+            _lastSweep = now;
+            foreach (var (key, entry) in _cache)
+                if (now - entry.Added >= CacheLifetime) _cache.TryRemove(key, out _);
+        }
+        _cache[query] = (result, now);
         return result;
     }
 
@@ -218,7 +231,8 @@ public sealed class QueryRewriter(QueryRewriteOptions options, ILogger<QueryRewr
         }
         catch (Exception ex) when (!ct.IsCancellationRequested)
         {
-            logger.LogWarning("Модель переписывания ({Model}) не ответила: {Message}", model.Name, ex.Message);
+            // Только тип ошибки: в сообщении модели может оказаться часть вопроса (проверка безопасности 08.11.2026)
+            logger.LogWarning("Модель переписывания ({Model}) не ответила: {Error}", model.Name, ex.GetType().Name);
             return null;
         }
     }
