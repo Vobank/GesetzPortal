@@ -88,7 +88,7 @@
             </ul>
             <form class="search-question topic-ask" action="@($"/{Lang}/suchen")" method="post" role="search">
                 <label for="topic-q">@T["TopicAsk"]</label>
-                <textarea id="topic-q" name="q" rows="2" maxlength="500" placeholder="@T["HomePlaceholder"]" required></textarea>
+                <textarea id="topic-q" name="q" rows="2" maxlength="500" placeholder="@T["HomePlaceholder"]" required data-enter-submits></textarea>
                 <button class="button" type="submit">@T["HomeButton"]</button>
             </form>
         </section>

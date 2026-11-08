@@ -98,7 +98,6 @@
   <data name="QuestionIntro" xml:space="preserve"><value>La réponse repose exclusivement sur les lois principales (p. ex. BGB, StGB, SGB II, AufenthG) et indique la disposition pour chaque affirmation. Vous pouvez poser votre question dans toutes les langues.</value><comment>не проверено</comment></data>
   <data name="QuestionLabel" xml:space="preserve"><value>Votre question</value><comment>не проверено</comment></data>
   <data name="QuestionButton" xml:space="preserve"><value>Obtenir la réponse</value><comment>не проверено</comment></data>
-  <data name="QuestionWorking" xml:space="preserve"><value>Réponse en préparation …</value><comment>не проверено</comment></data>
   <data name="AnswerUnderstood" xml:space="preserve"><value>Comment la question a été comprise</value><comment>не проверено</comment></data>
   <data name="AnswerResult" xml:space="preserve"><value>Résultat</value><comment>не проверено</comment></data>
   <data name="AnswerFrist" xml:space="preserve"><value>Délai</value><comment>не проверено</comment></data>
@@ -409,4 +408,11 @@
   <data name="LawName_stag" xml:space="preserve"><value>Loi sur la nationalité</value><comment>не проверено</comment></data>
   <data name="FooterSource" xml:space="preserve"><value>Source : gesetze-im-internet.de · état au {0}</value><comment>не проверено</comment></data>
   <data name="HelpPageTitle" xml:space="preserve"><value>Où obtenir de l’aide</value><comment>не проверено</comment></data>
+  <data name="EnterHint" xml:space="preserve"><value>Entrée – envoyer, Maj+Entrée – nouvelle ligne</value><comment>не проверено</comment></data>
+  <data name="AnswerStepSearch" xml:space="preserve"><value>Recherche des dispositions</value><comment>не проверено</comment></data>
+  <data name="AnswerStepAnswer" xml:space="preserve"><value>Préparation de la réponse</value><comment>не проверено</comment></data>
+  <data name="AnswerStepCheck" xml:space="preserve"><value>Vérification des renvois</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNote" xml:space="preserve"><value>En général 15 à 30 secondes, parfois jusqu’à une minute.</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNorms" xml:space="preserve"><value>Dispositions trouvées – la réponse s’appuie sur elles</value><comment>не проверено</comment></data>
+  <data name="AnswerTimeout" xml:space="preserve"><value>Le service n’a pas répondu, la réponse n’a pas été décomptée – veuillez réessayer.</value><comment>не проверено</comment></data>
 </root>

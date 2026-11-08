@@ -27,6 +27,11 @@
             <p class="lede">@X("casesLead", Offer.CaseRetentionMonths)</p>
         </header>
 
+        @if (Abgelaufen == "1")
+        {
+            @* Ответ до входа хранится час (уточнение, 09.11.2026) *@
+            <p class="answer-message" role="status">@X("pendingExpired")</p>
+        }
         @if (Geloescht == "1")
         {
             <p class="answer-message" role="status">@X("caseDeleted")</p>
@@ -60,6 +65,7 @@
     [Parameter] public string Lang { get; set; } = "";
     [CascadingParameter] private HttpContext? HttpContext { get; set; }
     [SupplyParameterFromQuery(Name = "geloescht")] public string? Geloescht { get; set; }
+    [SupplyParameterFromQuery(Name = "abgelaufen")] public string? Abgelaufen { get; set; }
 
     private IReadOnlyList<CaseSummary> _cases = [];
 

@@ -28,6 +28,9 @@ public sealed record LanguageCheckedReply(ChatReply Reply, ChatReply? FirstAttem
     public bool Retried => FirstAttempt is not null;
 }
 
+/// <summary>Этап ответа для страницы ожидания: ищем нормы → готовим ответ → проверяем ссылки.</summary>
+public enum ConsultationStage { Searching, Answering, Checking }
+
 public sealed record ConsultationResult(
     ConsultationContext Context,
     string Model,
@@ -114,9 +117,15 @@ public sealed partial class ConsultationService(GesetzPortalDbContext db, LawSea
 
     /// <param name="pageLanguage">Язык страницы: запасной вариант, если язык вопроса не определился.</param>
     /// <param name="history">Уточнение в «деле»: прошлые вопросы и выводы (Q28).</param>
-    public async Task<ConsultationResult> AnswerAsync(string question, string? pageLanguage, CancellationToken ct, CaseHistory? history = null)
+    /// <param name="onStage">
+    /// Этапы для страницы ожидания (замечание владельца 09.11.2026): нормы найдены — <see cref="ConsultationStage.Answering"/>
+    /// (с найденными нормами), ответ модели получен — <see cref="ConsultationStage.Checking"/> (проверка ссылок).
+    /// </param>
+    public async Task<ConsultationResult> AnswerAsync(string question, string? pageLanguage, CancellationToken ct, CaseHistory? history = null,
+        Func<ConsultationStage, ConsultationContext, Task>? onStage = null)
     {
         var context = await PrepareAsync(question, ct, history);
+        if (onStage is not null) await onStage(ConsultationStage.Answering, context);
         var expected = AnswerLanguage.DetectQuestion(question) ?? pageLanguage;
         LanguageCheckedReply reply;
         if (options.VerifyNorms)
@@ -124,6 +133,7 @@ public sealed partial class ConsultationService(GesetzPortalDbContext db, LawSea
         else
             reply = await CompleteAsync(model, context, expected, options.RetryWrongLanguage, ct);
 
+        if (onStage is not null) await onStage(ConsultationStage.Checking, context);
         var result = await EvaluateAsync(context, model.Name, reply.Reply, ct);
         var answerLanguage = AnswerLanguage.DetectAnswer(reply.Reply.Text);
 

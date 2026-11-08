@@ -16,6 +16,7 @@
 @inject GesetzPortal.Infrastructure.Packages.CreditLedger Ledger
 @inject GesetzPortal.Infrastructure.Cases.CaseStore Cases
 @inject GesetzPortal.Web.Learning.LearningOptions Learning
+@inject GesetzPortal.Web.Cases.PendingAnswers Pending
 @inject IStringLocalizer<SharedResource> T
 
 <PageTitle>@T["QuestionHeading"] – GesetzPortal</PageTitle>
@@ -85,11 +86,14 @@
     @switch (_state)
     {
         case State.Working:
-            <section class="answer-working" role="status">
-                <h2>@T["QuestionLabel"]</h2>
-                <blockquote>@Question</blockquote>
-                <p>@T["QuestionWorking"]</p>
-            </section>
+            @* Этапы и найденные нормы — пока ответ готовится (09.11.2026) *@
+            <AnswerProgress Lang="@Lang" Question="@Question" Stage="_stage" Norms="_waitNorms" />
+            break;
+
+        case State.Timeout:
+            @* Дольше 90 секунд — честно: сервис не ответил, ответ из пакета не списан (возвращён) *@
+            <p class="answer-message" role="alert">@T["AnswerTimeout"]</p>
+            <p><a href="@SearchUrl">@T["AnswerSearchAll"]</a></p>
             break;
 
         case State.RateLimited:
@@ -155,13 +159,23 @@
 
         case State.Answer when _result is { } r && _rendered is { } view:
             <AnswerView Lang="@Lang" Question="@r.Context.Question" Sections="view.Sections" Html="view.Html" Cited="view.Cited" Other="view.Other" />
-            @if (_savedCase is { } saved)
+            @* Под каждым ответом — «Задать уточняющий вопрос» (09.11.2026): вошёл — ответ уже дело, уточнение там; не вошёл —
+               объяснение и «Войти», после входа — этот же ответ, сохранённый делом (PendingAnswers) *@
+            @if (Packages.Enabled)
             {
-                @* «Дело» (Q28): ответ сохранён в аккаунте — уточнение и возврат к ответу там *@
-                <p class="case-saved" lang="@Offer.TextLanguage(Lang)">
-                    @Offer.Text(Lang, "caseSaved", saved.Number)
-                    <a href="@($"/{Lang}/konto/fragen/{saved.Id:N}")">@Offer.Text(Lang, "caseAskMore") →</a>
-                </p>
+                <section class="follow-up-block" aria-labelledby="follow-up-title" lang="@Offer.TextLanguage(Lang)">
+                    <h2 id="follow-up-title">@Offer.Text(Lang, "caseAskMore")</h2>
+                    @if (_savedCase is { } saved)
+                    {
+                        <p>@Offer.Text(Lang, "caseSaved", saved.Number)</p>
+                        <a class="button" href="@($"/{Lang}/konto/fragen/{saved.Id:N}#nachfrage")">@Offer.Text(Lang, "caseAskMore")</a>
+                    }
+                    else if (_pendingId is { } pending)
+                    {
+                        <p>@Offer.Text(Lang, "followUpLoginNote")</p>
+                        <a class="button" href="@($"/{Lang}/konto/anmelden?zurueck={Uri.EscapeDataString($"/{Lang}/konto/fragen/uebernehmen/{pending}")}")">@Offer.Text(Lang, "headerLogin")</a>
+                    }
+                </section>
             }
             <HelpBlock Area="_area" />
             <Disclaimer />
@@ -180,7 +194,11 @@
 
     [CascadingParameter] public HttpContext? HttpContext { get; set; }
 
-    private enum State { None, Working, RateLimited, NeedLogin, NeedCredits, Unavailable, OffTopic, Unreliable, NoBasis, Answer }
+    private enum State { None, Working, Timeout, RateLimited, NeedLogin, NeedCredits, Unavailable, OffTopic, Unreliable, NoBasis, Answer }
+
+    // Ожидание: этап и найденные нормы (09.11.2026)
+    private ConsultationStage _stage;
+    private IReadOnlyList<ContextNorm>? _waitNorms;
 
     // Пакеты (шаг h): остаток того, кто вошёл (null — не вошёл); списание до вызова модели, возврат — если ответа не было
     private int? _balance;
@@ -217,6 +235,9 @@
     private LegalArea? _area;
     private GesetzPortal.Core.Cases.ConsultationCase? _savedCase;
 
+    /// <summary>Номер ответа того, кто не вошёл (в памяти до входа, 09.11.2026); null — вошёл или пакеты выключены.</summary>
+    private string? _pendingId;
+
     /// <summary>Те же нормы на странице поиска — по короткой ссылке, вопрос не в адресе (D24).</summary>
     private string SearchUrl => string.IsNullOrWhiteSpace(Question) ? $"/{Lang}/suche" : $"/{Lang}/suche/{Store.Add(Question)}";
 
@@ -251,13 +272,31 @@
             }
         }
 
-        // Страница уходит сразу со строкой «Auskunft wird erstellt …», ответ дописывается (StreamRendering)
+        // Страница уходит сразу с этапами «Ищем нормы → …»; нормы и этапы, а потом ответ дописываются (StreamRendering)
+        // Не вошёл: номер для «войти и задать уточнение» — cookie ставится сейчас, до потокового вывода страницы
+        if (Packages.Enabled && _accountId is null && HttpContext is { } http)
+        {
+            _pendingId = GesetzPortal.Web.Cases.PendingAnswers.NewId();
+            GesetzPortal.Web.Cases.PendingAnswers.Remember(http, _pendingId);
+        }
+
         _state = State.Working;
+        _stage = ConsultationStage.Searching;
         await Task.Yield();
 
+        // Не дольше 90 секунд: дальше — «Сервис не ответил, ответ не списан» (09.11.2026)
+        var aborted = HttpContext?.RequestAborted ?? default;
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(aborted);
+        timeout.CancelAfter(AnswerProgress.Timeout);
         try
         {
-            var result = await Consultation.AnswerAsync(question, Lang, HttpContext?.RequestAborted ?? default);
+            var result = await Consultation.AnswerAsync(question, Lang, timeout.Token, onStage: async (stage, context) =>
+            {
+                _stage = stage;
+                _waitNorms = context.Norms;
+                StateHasChanged();
+                await Task.Yield();
+            });
             _result = result;
             // В журнал — без текста вопроса и ответа (C11)
             Logger.LogInformation("Консультация: статус {Status}, язык {Language}, ссылок {Citations}, {Seconds:F1} с, модель {Model}, «я» в ответе: {FirstPerson}",
@@ -285,6 +324,8 @@
                     if (_accountId is { } owner)
                         _savedCase = await Cases.CreateAsync(owner, Lang,
                             GesetzPortal.Web.Cases.CaseAnswer.ToEntry(question, result, charged: _consumption is not null), CancellationToken.None);
+                    else if (_pendingId is { } pendingId)
+                        Pending.Put(pendingId, Lang, GesetzPortal.Web.Cases.CaseAnswer.ToEntry(question, result, charged: false));
                     break;
                 case ConsultationStatus.OffTopic:
                     _state = State.OffTopic;
@@ -296,6 +337,12 @@
                     await RefundAsync(result.Status.ToString());
                     break;
             }
+        }
+        catch (OperationCanceledException) when (timeout.IsCancellationRequested && !aborted.IsCancellationRequested)
+        {
+            Logger.LogWarning("Консультация: нет ответа за {Seconds} с", AnswerProgress.Timeout.TotalSeconds);
+            _state = State.Timeout;
+            await RefundAsync("Timeout");
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or InvalidOperationException)
         {

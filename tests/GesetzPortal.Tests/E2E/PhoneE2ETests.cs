@@ -80,6 +80,9 @@ public sealed class SiteFixture : IAsyncLifetime
         return await context.NewPageAsync();
     }
 
+    /// <summary>Настройки пакетов запущенного в проверке сайта (проверки одной коллекции идут по очереди — можно менять на время).</summary>
+    public GesetzPortal.Web.Packages.PackageOptions Packages => _factory!.Services.GetRequiredService<GesetzPortal.Web.Packages.PackageOptions>();
+
     /// <summary>Письма пакетов, «отправленные» сайтом во время проверок.</summary>
     public CapturingMailer Mail { get; } = new();
 

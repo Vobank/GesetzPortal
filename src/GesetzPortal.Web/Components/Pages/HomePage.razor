@@ -23,12 +23,13 @@
             <p class="hero__lede">@T["HomeSubtitle"] <span class="hero__lede-more">@T["HomeSubtitleMore"]</span></p>
             <form class="hero__form" action="@($"/{Lang}/suchen")" method="post" role="search">
                 <label class="visually-hidden" for="home-q">@T["HomeQuestionLabel"]</label>
-                <textarea id="home-q" name="q" rows="1" maxlength="500" placeholder="@T["HomePlaceholder"]" required></textarea>
+                <textarea id="home-q" name="q" rows="1" maxlength="500" placeholder="@T["HomePlaceholder"]" required data-enter-submits aria-describedby="home-q-hint"></textarea>
                 <button class="hero__button" type="submit">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 11m-7 0a7 7 0 1 0 14 0 7 7 0 1 0-14 0M20 20l-4-4" /></svg>
                     @T["HomeButton"]
                 </button>
             </form>
+            <p class="enter-hint" id="home-q-hint">@T["EnterHint"]</p>
             <p class="hero__free">@T["HomeFree"] <span class="hero__free-more">@T["HomeHow"]</span></p>
             <div class="hero__examples">
                 <span class="hero__examples-label">@T["HomeExamples"]</span>

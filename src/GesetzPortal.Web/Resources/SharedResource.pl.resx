@@ -98,7 +98,6 @@
   <data name="QuestionIntro" xml:space="preserve"><value>Odpowiedź opiera się wyłącznie na podstawowych ustawach (np. BGB, StGB, SGB II, AufenthG) i przy każdym stwierdzeniu podaje przepis. Pytać można w każdym języku.</value><comment>не проверено</comment></data>
   <data name="QuestionLabel" xml:space="preserve"><value>Twoje pytanie</value><comment>не проверено</comment></data>
   <data name="QuestionButton" xml:space="preserve"><value>Uzyskaj odpowiedź</value><comment>не проверено</comment></data>
-  <data name="QuestionWorking" xml:space="preserve"><value>Odpowiedź jest przygotowywana …</value><comment>не проверено</comment></data>
   <data name="AnswerUnderstood" xml:space="preserve"><value>Jak zrozumiano pytanie</value><comment>не проверено</comment></data>
   <data name="AnswerResult" xml:space="preserve"><value>Wynik</value><comment>не проверено</comment></data>
   <data name="AnswerFrist" xml:space="preserve"><value>Termin</value><comment>не проверено</comment></data>
@@ -409,4 +408,11 @@
   <data name="LawName_stag" xml:space="preserve"><value>Ustawa o obywatelstwie</value><comment>не проверено</comment></data>
   <data name="FooterSource" xml:space="preserve"><value>Źródło: gesetze-im-internet.de · stan {0}</value><comment>не проверено</comment></data>
   <data name="HelpPageTitle" xml:space="preserve"><value>Gdzie uzyskać pomoc</value><comment>не проверено</comment></data>
+  <data name="EnterHint" xml:space="preserve"><value>Enter – wyślij, Shift+Enter – nowy wiersz</value><comment>не проверено</comment></data>
+  <data name="AnswerStepSearch" xml:space="preserve"><value>Szukamy przepisów</value><comment>не проверено</comment></data>
+  <data name="AnswerStepAnswer" xml:space="preserve"><value>Przygotowujemy odpowiedź</value><comment>не проверено</comment></data>
+  <data name="AnswerStepCheck" xml:space="preserve"><value>Sprawdzamy odesłania</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNote" xml:space="preserve"><value>Zwykle 15–30 sekund, czasem do minuty.</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNorms" xml:space="preserve"><value>Znalezione przepisy – odpowiedź opiera się na nich</value><comment>не проверено</comment></data>
+  <data name="AnswerTimeout" xml:space="preserve"><value>Usługa nie odpowiedziała, odpowiedź nie została pobrana – spróbuj ponownie.</value><comment>не проверено</comment></data>
 </root>

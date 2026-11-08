@@ -98,7 +98,6 @@
   <data name="QuestionIntro" xml:space="preserve"><value>Odgovor se temelji isključivo na temeljnim zakonima (npr. BGB, StGB, SGB II, AufenthG) i za svaku tvrdnju navodi propis. Pitati možete na bilo kojem jeziku.</value><comment>не проверено</comment></data>
   <data name="QuestionLabel" xml:space="preserve"><value>Vaše pitanje</value><comment>не проверено</comment></data>
   <data name="QuestionButton" xml:space="preserve"><value>Dobiti odgovor</value><comment>не проверено</comment></data>
-  <data name="QuestionWorking" xml:space="preserve"><value>Odgovor se priprema …</value><comment>не проверено</comment></data>
   <data name="AnswerUnderstood" xml:space="preserve"><value>Kako je pitanje shvaćeno</value><comment>не проверено</comment></data>
   <data name="AnswerResult" xml:space="preserve"><value>Zaključak</value><comment>не проверено</comment></data>
   <data name="AnswerFrist" xml:space="preserve"><value>Rok</value><comment>не проверено</comment></data>
@@ -409,4 +408,11 @@
   <data name="LawName_stag" xml:space="preserve"><value>Zakon o državljanstvu</value><comment>не проверено</comment></data>
   <data name="FooterSource" xml:space="preserve"><value>Izvor: gesetze-im-internet.de · stanje {0}</value><comment>не проверено</comment></data>
   <data name="HelpPageTitle" xml:space="preserve"><value>Gdje dobiti pomoć</value><comment>не проверено</comment></data>
+  <data name="EnterHint" xml:space="preserve"><value>Enter – pošalji, Shift+Enter – novi red</value><comment>не проверено</comment></data>
+  <data name="AnswerStepSearch" xml:space="preserve"><value>Tražimo propise</value><comment>не проверено</comment></data>
+  <data name="AnswerStepAnswer" xml:space="preserve"><value>Pripremamo odgovor</value><comment>не проверено</comment></data>
+  <data name="AnswerStepCheck" xml:space="preserve"><value>Provjeravamo upućivanja</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNote" xml:space="preserve"><value>Obično 15–30 sekundi, ponekad do minute.</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNorms" xml:space="preserve"><value>Pronađeni propisi – odgovor se temelji na njima</value><comment>не проверено</comment></data>
+  <data name="AnswerTimeout" xml:space="preserve"><value>Usluga nije odgovorila, odgovor nije naplaćen – pokušajte ponovno.</value><comment>не проверено</comment></data>
 </root>

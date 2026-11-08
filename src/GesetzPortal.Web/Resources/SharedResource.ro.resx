@@ -98,7 +98,6 @@
   <data name="QuestionIntro" xml:space="preserve"><value>Răspunsul se bazează exclusiv pe legile de bază (de ex. BGB, StGB, SGB II, AufenthG) și indică pentru fiecare afirmație dispoziția. Puteți întreba în orice limbă.</value><comment>не проверено</comment></data>
   <data name="QuestionLabel" xml:space="preserve"><value>Întrebarea dvs.</value><comment>не проверено</comment></data>
   <data name="QuestionButton" xml:space="preserve"><value>Obțineți răspunsul</value><comment>не проверено</comment></data>
-  <data name="QuestionWorking" xml:space="preserve"><value>Răspunsul se pregătește …</value><comment>не проверено</comment></data>
   <data name="AnswerUnderstood" xml:space="preserve"><value>Cum a fost înțeleasă întrebarea</value><comment>не проверено</comment></data>
   <data name="AnswerResult" xml:space="preserve"><value>Rezultat</value><comment>не проверено</comment></data>
   <data name="AnswerFrist" xml:space="preserve"><value>Termen</value><comment>не проверено</comment></data>
@@ -409,4 +408,11 @@
   <data name="LawName_stag" xml:space="preserve"><value>Legea cetățeniei</value><comment>не проверено</comment></data>
   <data name="FooterSource" xml:space="preserve"><value>Sursa: gesetze-im-internet.de · stare {0}</value><comment>не проверено</comment></data>
   <data name="HelpPageTitle" xml:space="preserve"><value>Unde găsiți ajutor</value><comment>не проверено</comment></data>
+  <data name="EnterHint" xml:space="preserve"><value>Enter – trimite, Shift+Enter – rând nou</value><comment>не проверено</comment></data>
+  <data name="AnswerStepSearch" xml:space="preserve"><value>Căutăm prevederi</value><comment>не проверено</comment></data>
+  <data name="AnswerStepAnswer" xml:space="preserve"><value>Pregătim răspunsul</value><comment>не проверено</comment></data>
+  <data name="AnswerStepCheck" xml:space="preserve"><value>Verificăm trimiterile</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNote" xml:space="preserve"><value>De obicei 15–30 de secunde, uneori până la un minut.</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNorms" xml:space="preserve"><value>Prevederi găsite – răspunsul se bazează pe ele</value><comment>не проверено</comment></data>
+  <data name="AnswerTimeout" xml:space="preserve"><value>Serviciul nu a răspuns, răspunsul nu a fost scăzut – încercați din nou.</value><comment>не проверено</comment></data>
 </root>

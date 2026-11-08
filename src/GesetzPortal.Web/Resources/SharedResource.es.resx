@@ -98,7 +98,6 @@
   <data name="QuestionIntro" xml:space="preserve"><value>La respuesta se basa exclusivamente en las leyes principales (p. ej., BGB, StGB, SGB II, AufenthG) e indica la norma de cada afirmación. Puede preguntar en cualquier idioma.</value><comment>не проверено</comment></data>
   <data name="QuestionLabel" xml:space="preserve"><value>Su pregunta</value><comment>не проверено</comment></data>
   <data name="QuestionButton" xml:space="preserve"><value>Obtener respuesta</value><comment>не проверено</comment></data>
-  <data name="QuestionWorking" xml:space="preserve"><value>Preparando la respuesta …</value><comment>не проверено</comment></data>
   <data name="AnswerUnderstood" xml:space="preserve"><value>Cómo se entendió la pregunta</value><comment>не проверено</comment></data>
   <data name="AnswerResult" xml:space="preserve"><value>Resultado</value><comment>не проверено</comment></data>
   <data name="AnswerFrist" xml:space="preserve"><value>Plazo</value><comment>не проверено</comment></data>
@@ -409,4 +408,11 @@
   <data name="LawName_stag" xml:space="preserve"><value>Ley de nacionalidad</value><comment>не проверено</comment></data>
   <data name="FooterSource" xml:space="preserve"><value>Fuente: gesetze-im-internet.de · estado {0}</value><comment>не проверено</comment></data>
   <data name="HelpPageTitle" xml:space="preserve"><value>Dónde obtener ayuda</value><comment>не проверено</comment></data>
+  <data name="EnterHint" xml:space="preserve"><value>Intro – enviar, Mayús+Intro – nueva línea</value><comment>не проверено</comment></data>
+  <data name="AnswerStepSearch" xml:space="preserve"><value>Buscamos normas</value><comment>не проверено</comment></data>
+  <data name="AnswerStepAnswer" xml:space="preserve"><value>Preparamos la respuesta</value><comment>не проверено</comment></data>
+  <data name="AnswerStepCheck" xml:space="preserve"><value>Comprobamos las referencias</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNote" xml:space="preserve"><value>Normalmente 15–30 segundos, a veces hasta un minuto.</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNorms" xml:space="preserve"><value>Normas encontradas: la respuesta se basa en ellas</value><comment>не проверено</comment></data>
+  <data name="AnswerTimeout" xml:space="preserve"><value>El servicio no respondió, la respuesta no se ha descontado; vuelva a intentarlo.</value><comment>не проверено</comment></data>
 </root>

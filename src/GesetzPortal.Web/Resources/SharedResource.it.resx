@@ -98,7 +98,6 @@
   <data name="QuestionIntro" xml:space="preserve"><value>La risposta si basa esclusivamente sulle leggi principali (ad es. BGB, StGB, SGB II, AufenthG) e indica la norma per ogni affermazione. Si può chiedere in qualsiasi lingua.</value><comment>не проверено</comment></data>
   <data name="QuestionLabel" xml:space="preserve"><value>La sua domanda</value><comment>не проверено</comment></data>
   <data name="QuestionButton" xml:space="preserve"><value>Ottieni la risposta</value><comment>не проверено</comment></data>
-  <data name="QuestionWorking" xml:space="preserve"><value>Risposta in preparazione …</value><comment>не проверено</comment></data>
   <data name="AnswerUnderstood" xml:space="preserve"><value>Come è stata intesa la domanda</value><comment>не проверено</comment></data>
   <data name="AnswerResult" xml:space="preserve"><value>Esito</value><comment>не проверено</comment></data>
   <data name="AnswerFrist" xml:space="preserve"><value>Termine</value><comment>не проверено</comment></data>
@@ -409,4 +408,11 @@
   <data name="LawName_stag" xml:space="preserve"><value>Legge sulla cittadinanza</value><comment>не проверено</comment></data>
   <data name="FooterSource" xml:space="preserve"><value>Fonte: gesetze-im-internet.de · aggiornato al {0}</value><comment>не проверено</comment></data>
   <data name="HelpPageTitle" xml:space="preserve"><value>Dove ricevere aiuto</value><comment>не проверено</comment></data>
+  <data name="EnterHint" xml:space="preserve"><value>Invio – invia, Maiusc+Invio – nuova riga</value><comment>не проверено</comment></data>
+  <data name="AnswerStepSearch" xml:space="preserve"><value>Cerchiamo le norme</value><comment>не проверено</comment></data>
+  <data name="AnswerStepAnswer" xml:space="preserve"><value>Prepariamo la risposta</value><comment>не проверено</comment></data>
+  <data name="AnswerStepCheck" xml:space="preserve"><value>Controlliamo i rimandi</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNote" xml:space="preserve"><value>Di solito 15–30 secondi, a volte fino a un minuto.</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNorms" xml:space="preserve"><value>Norme trovate – la risposta si basa su di esse</value><comment>не проверено</comment></data>
+  <data name="AnswerTimeout" xml:space="preserve"><value>Il servizio non ha risposto, la risposta non è stata scalata – riprovi.</value><comment>не проверено</comment></data>
 </root>

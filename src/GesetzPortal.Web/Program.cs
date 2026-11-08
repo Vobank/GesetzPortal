@@ -86,6 +86,9 @@ builder.Services.AddSingleton(sp => new GesetzPortal.Web.Editorial.EditorialRepo
 });
 builder.Services.AddSingleton<QuestionRateLimiter>();
 // Поиск по короткой ссылке (D24): вопрос — только в памяти сервера, недолго; отдельный кэш с пределом размера
+// Ответ того, кто не вошёл, — до входа (уточнение, 09.11.2026): только в памяти, час
+builder.Services.AddSingleton(new GesetzPortal.Web.Cases.PendingAnswers(new Microsoft.Extensions.Caching.Memory.MemoryCache(
+    new Microsoft.Extensions.Caching.Memory.MemoryCacheOptions { SizeLimit = 5_000 })));
 builder.Services.AddSingleton(new SearchQueryStore(new Microsoft.Extensions.Caching.Memory.MemoryCache(
     new Microsoft.Extensions.Caching.Memory.MemoryCacheOptions { SizeLimit = 20_000 })));
 builder.Services.AddSingleton<ErrorReportLimiter>();

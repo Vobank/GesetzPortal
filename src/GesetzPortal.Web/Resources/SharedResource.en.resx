@@ -96,7 +96,6 @@
   <data name="QuestionIntro" xml:space="preserve"><value>The answer is based exclusively on the core laws (e.g. BGB, StGB, SGB II, AufenthG) and names the provision for every statement. You can ask in any language.</value></data>
   <data name="QuestionLabel" xml:space="preserve"><value>Your question</value></data>
   <data name="QuestionButton" xml:space="preserve"><value>Get answer</value></data>
-  <data name="QuestionWorking" xml:space="preserve"><value>Preparing the answer …</value></data>
   <data name="AnswerUnderstood" xml:space="preserve"><value>How the question was understood</value></data>
   <data name="AnswerResult" xml:space="preserve"><value>Result</value></data>
   <data name="AnswerFrist" xml:space="preserve"><value>Deadline</value></data>
@@ -407,4 +406,11 @@
   <data name="LawName_stag" xml:space="preserve"><value>Nationality Act</value><comment>не проверено</comment></data>
   <data name="FooterSource" xml:space="preserve"><value>Source: gesetze-im-internet.de · as of {0}</value><comment>не проверено</comment></data>
   <data name="HelpPageTitle" xml:space="preserve"><value>Where to get help</value><comment>не проверено</comment></data>
+  <data name="EnterHint" xml:space="preserve"><value>Enter – send, Shift+Enter – new line</value><comment>не проверено</comment></data>
+  <data name="AnswerStepSearch" xml:space="preserve"><value>Finding provisions</value><comment>не проверено</comment></data>
+  <data name="AnswerStepAnswer" xml:space="preserve"><value>Preparing the answer</value><comment>не проверено</comment></data>
+  <data name="AnswerStepCheck" xml:space="preserve"><value>Checking references</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNote" xml:space="preserve"><value>Usually 15–30 seconds, sometimes up to a minute.</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNorms" xml:space="preserve"><value>Provisions found – the answer is based on them</value><comment>не проверено</comment></data>
+  <data name="AnswerTimeout" xml:space="preserve"><value>The service did not respond, no answer was deducted – please try again.</value><comment>не проверено</comment></data>
 </root>

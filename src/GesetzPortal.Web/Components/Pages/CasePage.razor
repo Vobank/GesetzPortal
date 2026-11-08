@@ -62,10 +62,11 @@
         @switch (_state)
         {
             case State.Working:
-                <section class="answer-working" role="status" lang="@TextLang">
-                    <blockquote>@FollowUp</blockquote>
-                    <p>@X("followUpWorking")</p>
-                </section>
+                @* Этапы и найденные нормы — пока уточнение готовится (09.11.2026) *@
+                <AnswerProgress Lang="@Lang" Question="@FollowUp" Stage="_stage" Norms="_waitNorms" />
+                break;
+            case State.Timeout:
+                <p class="answer-message" role="alert">@T["AnswerTimeout"]</p>
                 break;
             case State.Failed:
                 <p class="answer-message" lang="@TextLang">@X("followUpFailed")</p>
@@ -88,7 +89,7 @@
 
         @if (_state != State.Working)
         {
-            <section class="case-ask" lang="@TextLang">
+            <section class="case-ask" id="nachfrage" lang="@TextLang">
                 <h2>@X("followUpTitle")</h2>
                 <form method="post" @formname="nachfrage" @onsubmit="SubmitAsync">
                     <AntiforgeryToken />
@@ -112,7 +113,11 @@
     [CascadingParameter] private HttpContext? HttpContext { get; set; }
     [SupplyParameterFromForm(FormName = "nachfrage")] public string? FollowUp { get; set; }
 
-    private enum State { None, Working, Failed, Unavailable, RateLimited, NeedCredits }
+    private enum State { None, Working, Timeout, Failed, Unavailable, RateLimited, NeedCredits }
+
+    // Ожидание: этап и найденные нормы (09.11.2026)
+    private ConsultationStage _stage;
+    private IReadOnlyList<ContextNorm>? _waitNorms;
 
     private State _state;
     private string? _error;
@@ -176,11 +181,21 @@
         }
 
         _state = State.Working;
+        _stage = ConsultationStage.Searching;
         await Task.Yield();
 
+        // Не дольше 90 секунд: дальше — «Сервис не ответил, ответ не списан» (09.11.2026)
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(Ct);
+        timeout.CancelAfter(AnswerProgress.Timeout);
         try
         {
-            var result = await Consultation.AnswerAsync(question, Lang, Ct, CaseAnswer.History(item));
+            var result = await Consultation.AnswerAsync(question, Lang, timeout.Token, CaseAnswer.History(item), async (stage, context) =>
+            {
+                _stage = stage;
+                _waitNorms = context.Norms;
+                StateHasChanged();
+                await Task.Yield();
+            });
             Logger.LogInformation("Уточнение в деле: статус {Status}, ссылок {Citations}, {Seconds:F1} с, модель {Model}",
                 result.Status, result.Citations.Count, result.Duration.TotalSeconds, result.Model);
             if (result.Status == ConsultationStatus.Answer && result.Citations.All(c => c.Kind != CitationKind.Invented))
@@ -192,6 +207,11 @@
                 return;
             }
             _state = State.Failed;
+        }
+        catch (OperationCanceledException) when (timeout.IsCancellationRequested && !Ct.IsCancellationRequested)
+        {
+            Logger.LogWarning("Уточнение: нет ответа за {Seconds} с", AnswerProgress.Timeout.TotalSeconds);
+            _state = State.Timeout;
         }
         catch (Exception ex) when (ex is not OperationCanceledException || !Ct.IsCancellationRequested)
         {

@@ -96,7 +96,6 @@
   <data name="QuestionIntro" xml:space="preserve"><value>Die Auskunft stützt sich ausschließlich auf die Kerngesetze (z. B. BGB, StGB, SGB II, AufenthG) und nennt zu jeder Aussage die Vorschrift. Fragen können Sie in jeder Sprache stellen.</value></data>
   <data name="QuestionLabel" xml:space="preserve"><value>Ihre Frage</value></data>
   <data name="QuestionButton" xml:space="preserve"><value>Auskunft erstellen</value></data>
-  <data name="QuestionWorking" xml:space="preserve"><value>Auskunft wird erstellt …</value></data>
   <data name="AnswerUnderstood" xml:space="preserve"><value>So wurde die Frage verstanden</value></data>
   <data name="AnswerResult" xml:space="preserve"><value>Ergebnis</value></data>
   <data name="AnswerFrist" xml:space="preserve"><value>Frist</value></data>
@@ -407,4 +406,11 @@
   <data name="LawName_stag" xml:space="preserve"><value></value></data>
   <data name="FooterSource" xml:space="preserve"><value>Quelle: gesetze-im-internet.de · Stand {0}</value></data>
   <data name="HelpPageTitle" xml:space="preserve"><value>Wo Sie Hilfe bekommen</value></data>
+  <data name="EnterHint" xml:space="preserve"><value>Enter – senden, Umschalt+Enter – neue Zeile</value></data>
+  <data name="AnswerStepSearch" xml:space="preserve"><value>Vorschriften suchen</value></data>
+  <data name="AnswerStepAnswer" xml:space="preserve"><value>Auskunft vorbereiten</value></data>
+  <data name="AnswerStepCheck" xml:space="preserve"><value>Verweise prüfen</value></data>
+  <data name="AnswerWaitNote" xml:space="preserve"><value>Meist 15–30 Sekunden, manchmal bis zu einer Minute.</value></data>
+  <data name="AnswerWaitNorms" xml:space="preserve"><value>Gefundene Vorschriften – die Auskunft stützt sich auf sie</value></data>
+  <data name="AnswerTimeout" xml:space="preserve"><value>Der Dienst hat nicht geantwortet, die Auskunft wurde nicht abgebucht – versuchen Sie es bitte noch einmal.</value></data>
 </root>

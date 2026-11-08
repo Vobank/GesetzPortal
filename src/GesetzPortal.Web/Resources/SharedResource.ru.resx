@@ -96,7 +96,6 @@
   <data name="QuestionIntro" xml:space="preserve"><value>Ответ строится только на основных законах (например, BGB, StGB, SGB II, AufenthG) и к каждому утверждению указывает норму. Спрашивать можно на любом языке.</value></data>
   <data name="QuestionLabel" xml:space="preserve"><value>Ваш вопрос</value></data>
   <data name="QuestionButton" xml:space="preserve"><value>Получить ответ</value></data>
-  <data name="QuestionWorking" xml:space="preserve"><value>Ответ готовится …</value></data>
   <data name="AnswerUnderstood" xml:space="preserve"><value>Как понят вопрос</value></data>
   <data name="AnswerResult" xml:space="preserve"><value>Вывод</value></data>
   <data name="AnswerFrist" xml:space="preserve"><value>Срок</value></data>
@@ -407,4 +406,11 @@
   <data name="LawName_stag" xml:space="preserve"><value>Закон о гражданстве</value></data>
   <data name="FooterSource" xml:space="preserve"><value>Источник: gesetze-im-internet.de · состояние {0}</value></data>
   <data name="HelpPageTitle" xml:space="preserve"><value>Где получить помощь</value></data>
+  <data name="EnterHint" xml:space="preserve"><value>Enter — отправить, Shift+Enter — новая строка</value></data>
+  <data name="AnswerStepSearch" xml:space="preserve"><value>Ищем нормы</value></data>
+  <data name="AnswerStepAnswer" xml:space="preserve"><value>Готовим ответ</value></data>
+  <data name="AnswerStepCheck" xml:space="preserve"><value>Проверяем ссылки</value></data>
+  <data name="AnswerWaitNote" xml:space="preserve"><value>Обычно 15–30 секунд, иногда до минуты.</value></data>
+  <data name="AnswerWaitNorms" xml:space="preserve"><value>Найденные нормы — ответ готовится по ним</value></data>
+  <data name="AnswerTimeout" xml:space="preserve"><value>Сервис не ответил, ответ не списан, попробуйте ещё раз.</value></data>
 </root>

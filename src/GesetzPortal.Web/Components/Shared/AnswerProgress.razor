@@ -1,0 +1,58 @@
+@using GesetzPortal.Ai.Consultation
+@using GesetzPortal.Web.Consultation
+@inject IStringLocalizer<SharedResource> T
+
+@* Ожидание ответа (замечание владельца 09.11.2026): этапы «Ищем нормы → Готовим ответ → Проверяем ссылки» — в том порядке,
+   в каком они идут на самом деле; честное «обычно 15–30 секунд, иногда до минуты»; найденные нормы — сразу, как только
+   найдены (их можно открыть, пока ответ готовится). Текст ответа по буквам не выводится — только готовый ответ.
+   Страница обновляется потоковым выводом (StreamRendering). *@
+<section class="answer-progress" role="status" aria-live="polite">
+    @if (Question is { Length: > 0 })
+    {
+        <blockquote class="answer-progress__question">@Question</blockquote>
+    }
+    <ol class="answer-steps">
+        @foreach (var (stage, key) in Steps)
+        {
+            var state = stage < Stage ? "done" : stage == Stage ? "current" : "waiting";
+            <li class="answer-steps__step answer-steps__step--@state" aria-current="@(stage == Stage ? "step" : null)">
+                <span class="answer-steps__mark" aria-hidden="true"></span>
+                <span>@T[key]</span>
+            </li>
+        }
+    </ol>
+    <p class="answer-progress__note">@T["AnswerWaitNote"]</p>
+
+    @if (Norms is { Count: > 0 } norms)
+    {
+        <div class="answer-progress__norms">
+            <h2>@T["AnswerWaitNorms"]</h2>
+            <ul>
+                @foreach (var n in norms)
+                {
+                    <li>
+                        <a href="@Citation.UrlFor(Lang, n.LawSlug, n.Segment)" target="_blank" rel="noopener" lang="de">@n.Citation@((MarkupString)AnswerHtml.NewTabMarkup(T["NewTabHint"]))</a>
+                        @if (n.Title is { } title) { <span lang="de"> — @title</span> }
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+</section>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [Parameter] public string? Question { get; set; }
+    [Parameter] public ConsultationStage Stage { get; set; }
+    [Parameter] public IReadOnlyList<ContextNorm>? Norms { get; set; }
+
+    private static readonly (ConsultationStage Stage, string Key)[] Steps =
+    [
+        (ConsultationStage.Searching, "AnswerStepSearch"),
+        (ConsultationStage.Answering, "AnswerStepAnswer"),
+        (ConsultationStage.Checking, "AnswerStepCheck"),
+    ];
+
+    /// <summary>Сколько ждать ответ, прежде чем сказать «Сервис не ответил» (замечание владельца 09.11.2026).</summary>
+    public static readonly TimeSpan Timeout = TimeSpan.FromSeconds(90);
+}

@@ -98,7 +98,6 @@
   <data name="QuestionIntro" xml:space="preserve"><value>Yanıt yalnızca temel kanunlara (ör. BGB, StGB, SGB II, AufenthG) dayanır ve her ifade için ilgili hükmü belirtir. Her dilde soru sorabilirsiniz.</value><comment>не проверено</comment></data>
   <data name="QuestionLabel" xml:space="preserve"><value>Sorunuz</value><comment>не проверено</comment></data>
   <data name="QuestionButton" xml:space="preserve"><value>Yanıt al</value><comment>не проверено</comment></data>
-  <data name="QuestionWorking" xml:space="preserve"><value>Yanıt hazırlanıyor …</value><comment>не проверено</comment></data>
   <data name="AnswerUnderstood" xml:space="preserve"><value>Soru nasıl anlaşıldı</value><comment>не проверено</comment></data>
   <data name="AnswerResult" xml:space="preserve"><value>Sonuç</value><comment>не проверено</comment></data>
   <data name="AnswerFrist" xml:space="preserve"><value>Süre</value><comment>не проверено</comment></data>
@@ -409,4 +408,11 @@
   <data name="LawName_stag" xml:space="preserve"><value>Vatandaşlık Kanunu</value><comment>не проверено</comment></data>
   <data name="FooterSource" xml:space="preserve"><value>Kaynak: gesetze-im-internet.de · durum {0}</value><comment>не проверено</comment></data>
   <data name="HelpPageTitle" xml:space="preserve"><value>Nereden yardım alabilirsiniz</value><comment>не проверено</comment></data>
+  <data name="EnterHint" xml:space="preserve"><value>Enter – gönder, Shift+Enter – yeni satır</value><comment>не проверено</comment></data>
+  <data name="AnswerStepSearch" xml:space="preserve"><value>Hükümler aranıyor</value><comment>не проверено</comment></data>
+  <data name="AnswerStepAnswer" xml:space="preserve"><value>Yanıt hazırlanıyor</value><comment>не проверено</comment></data>
+  <data name="AnswerStepCheck" xml:space="preserve"><value>Atıflar kontrol ediliyor</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNote" xml:space="preserve"><value>Genellikle 15–30 saniye, bazen bir dakikaya kadar.</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNorms" xml:space="preserve"><value>Bulunan hükümler – yanıt bunlara dayanır</value><comment>не проверено</comment></data>
+  <data name="AnswerTimeout" xml:space="preserve"><value>Hizmet yanıt vermedi, yanıt düşülmedi – lütfen tekrar deneyin.</value><comment>не проверено</comment></data>
 </root>

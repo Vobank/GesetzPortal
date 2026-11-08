@@ -13,6 +13,20 @@ public static class PackageEndpoints
 {
     public static void Map(WebApplication app, PackageOptions options)
     {
+        // «Задать уточняющий вопрос» без входа (09.11.2026): после входа ответ из памяти сохраняется делом — и сразу к нему.
+        // GET — сюда ведёт возврат после входа; чужой номер не сработает: он должен совпасть с cookie этого браузера
+        app.MapGet("/{lang}/konto/fragen/uebernehmen/{id}", async (string lang, string id, HttpContext context, CreditLedger ledger,
+            GesetzPortal.Infrastructure.Cases.CaseStore cases, GesetzPortal.Web.Cases.PendingAnswers pending) =>
+        {
+            if (!options.Enabled || !SupportedLanguages.IsSupported(lang)) return Results.NotFound();
+            if (await AccountSession.CurrentAsync(context, ledger, context.RequestAborted) is not { } account)
+                return Results.Redirect($"/{lang}/konto/anmelden?zurueck={Uri.EscapeDataString($"/{lang}/konto/fragen/uebernehmen/{id}")}");
+            if (pending.Take(context, id) is not { } saved)
+                return Results.Redirect($"/{lang}/konto/fragen?abgelaufen=1");
+            var created = await cases.CreateAsync(account.Id, saved.Language, saved.Answer, context.RequestAborted);
+            return Results.Redirect($"/{lang}/konto/fragen/{created.Id:N}#nachfrage");
+        });
+
         // Ссылка для входа на e-mail
         app.MapPost("/{lang}/konto-aktion/link-senden", (string lang, HttpContext context, CreditLedger ledger, LoginLinks links, IPackageMailer mailer,
                 LoginLinkLimiter limiter) =>

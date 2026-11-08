@@ -45,7 +45,8 @@
     @* Вопрос — формой POST, не в адресе (D24); результаты — по короткой ссылке /suche/{номер} *@
     <form class="search-question" action="@($"/{Lang}/suchen")" method="post" role="search">
         <label class="visually-hidden" for="search-q">@T["HomeQuestionLabel"]</label>
-        <textarea id="search-q" name="q" rows="3" maxlength="500" placeholder="@T["HomePlaceholder"]" required>@Q</textarea>
+        <textarea id="search-q" name="q" rows="3" maxlength="500" placeholder="@T["HomePlaceholder"]" required data-enter-submits aria-describedby="search-q-hint">@Q</textarea>
+        <p class="enter-hint" id="search-q-hint">@T["EnterHint"]</p>
         <button class="button" type="submit">@T["HomeButton"]</button>
     </form>
 

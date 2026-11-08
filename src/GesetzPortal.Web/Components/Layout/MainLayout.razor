@@ -78,7 +78,7 @@
                         @* То же поле, что на главной: вопрос своими словами → найденные нормы (D13) *@
                         <form action="@($"/{Lang.Code}/suchen")" method="post">
                             <label class="visually-hidden" for="panel-q">@T["HomeQuestionLabel"]</label>
-                            <textarea id="panel-q" name="q" rows="3" maxlength="500" placeholder="@T["HomePlaceholder"]"></textarea>
+                            <textarea id="panel-q" name="q" rows="3" maxlength="500" placeholder="@T["HomePlaceholder"]" required data-enter-submits></textarea>
                             <button class="button" type="submit">@T["HomeButton"]</button>
                         </form>
                     </div>

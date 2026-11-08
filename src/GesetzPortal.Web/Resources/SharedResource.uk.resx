@@ -98,7 +98,6 @@
   <data name="QuestionIntro" xml:space="preserve"><value>Відповідь ґрунтується лише на основних законах (наприклад, BGB, StGB, SGB II, AufenthG) і до кожного твердження вказує норму. Запитувати можна будь-якою мовою.</value><comment>не проверено</comment></data>
   <data name="QuestionLabel" xml:space="preserve"><value>Ваше запитання</value><comment>не проверено</comment></data>
   <data name="QuestionButton" xml:space="preserve"><value>Отримати відповідь</value><comment>не проверено</comment></data>
-  <data name="QuestionWorking" xml:space="preserve"><value>Відповідь готується …</value><comment>не проверено</comment></data>
   <data name="AnswerUnderstood" xml:space="preserve"><value>Як зрозуміли запитання</value><comment>не проверено</comment></data>
   <data name="AnswerResult" xml:space="preserve"><value>Висновок</value><comment>не проверено</comment></data>
   <data name="AnswerFrist" xml:space="preserve"><value>Строк</value><comment>не проверено</comment></data>
@@ -409,4 +408,11 @@
   <data name="LawName_stag" xml:space="preserve"><value>Закон про громадянство</value><comment>не проверено</comment></data>
   <data name="FooterSource" xml:space="preserve"><value>Джерело: gesetze-im-internet.de · стан {0}</value><comment>не проверено</comment></data>
   <data name="HelpPageTitle" xml:space="preserve"><value>Де отримати допомогу</value><comment>не проверено</comment></data>
+  <data name="EnterHint" xml:space="preserve"><value>Enter — надіслати, Shift+Enter — новий рядок</value><comment>не проверено</comment></data>
+  <data name="AnswerStepSearch" xml:space="preserve"><value>Шукаємо норми</value><comment>не проверено</comment></data>
+  <data name="AnswerStepAnswer" xml:space="preserve"><value>Готуємо відповідь</value><comment>не проверено</comment></data>
+  <data name="AnswerStepCheck" xml:space="preserve"><value>Перевіряємо посилання</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNote" xml:space="preserve"><value>Зазвичай 15–30 секунд, іноді до хвилини.</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNorms" xml:space="preserve"><value>Знайдені норми — відповідь готується на їх основі</value><comment>не проверено</comment></data>
+  <data name="AnswerTimeout" xml:space="preserve"><value>Сервіс не відповів, відповідь не списано, спробуйте ще раз.</value><comment>не проверено</comment></data>
 </root>

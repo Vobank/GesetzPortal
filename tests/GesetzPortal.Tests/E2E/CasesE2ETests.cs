@@ -1,4 +1,4 @@
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 using Microsoft.Playwright;
 
 namespace GesetzPortal.Tests.E2E;
@@ -52,11 +52,14 @@ public class CasesE2ETests(SiteFixture site)
             await page.GotoAsync(Url("/ru/frage"));
             await page.FillAsync("#question", "Может ли арендодатель расторгнуть договор аренды квартиры, если она нужна ему самому?");
             await page.ClickAsync(".question-form button[type=submit]");
-            var saved = page.Locator(".case-saved a");
+            // Пока ответ готовится — этапы (замечание владельца 09.11.2026, п. 2)
+            await Assertions.Expect(page.Locator(".answer-steps")).ToBeVisibleAsync(new() { Timeout = 30_000 });
+            // Под ответом — «Задать уточняющий вопрос» (п. 3): вошёл — ответ уже дело
+            var saved = page.Locator(".follow-up-block a.button");
             await Assertions.Expect(saved).ToBeVisibleAsync(new() { Timeout = 180_000 });
-            await Assertions.Expect(page.Locator(".case-saved")).ToContainTextAsync("дело № 1");
+            await Assertions.Expect(page.Locator(".follow-up-block")).ToContainTextAsync("дело № 1");
             await saved.ClickAsync();
-            await page.WaitForURLAsync(new Regex("/ru/konto/fragen/[0-9a-f]{32}$"));
+            await page.WaitForURLAsync(new Regex("/ru/konto/fragen/[0-9a-f]{32}#nachfrage$"));
 
             await Assertions.Expect(page.Locator(".case-section")).ToHaveCountAsync(1);
             await Assertions.Expect(page.Locator(".case-ask__price")).ToContainTextAsync("бесплатно");
@@ -99,6 +102,67 @@ public class CasesE2ETests(SiteFixture site)
         }
         finally
         {
+            if (accountId is { } id) await site.DeleteTestAccountAsync(id);
+            await site.DeleteTestLoginLinksAsync(email);
+        }
+    }
+
+    /// <summary>
+    /// Не вошёл (замечание владельца 09.11.2026, п. 3): Enter в платном поле не отправляет; под ответом — «Задать уточняющий
+    /// вопрос» с «Войти»; после входа — тот же ответ, уже сохранённый делом, у формы уточнения. Ссылка срабатывает один раз.
+    /// </summary>
+    [E2EFact]
+    public async Task Anonymous_answer_is_saved_as_a_case_after_login()
+    {
+        var email = $"e2e-anon-{Guid.NewGuid():N}@example.de";
+        Guid? accountId = null;
+        var needCredits = site.Packages.QuestionsNeedCredits;
+        site.Packages.QuestionsNeedCredits = false;   // как на локальном сайте: вопрос без пакета
+        try
+        {
+            var page = await site.PhoneAsync();
+            page.SetDefaultTimeout(180_000);
+            await page.GotoAsync(Url("/ru/frage"));
+            var question = page.Locator("#question");
+            await question.FillAsync("Может ли арендодатель расторгнуть договор аренды квартиры, если она нужна ему самому?");
+            // Платное действие — только кнопкой: Enter переносит строку
+            await question.PressAsync("Enter");
+            Assert.Contains('\n', await question.InputValueAsync());
+            await Assertions.Expect(page.Locator(".answer-steps")).ToHaveCountAsync(0);
+
+            await page.ClickAsync(".question-form button[type=submit]");
+            await Assertions.Expect(page.Locator(".answer-steps")).ToBeVisibleAsync(new() { Timeout = 30_000 });
+            var login = page.Locator(".follow-up-block a.button");
+            await Assertions.Expect(login).ToBeVisibleAsync(new() { Timeout = 180_000 });
+            await Assertions.Expect(page.Locator(".follow-up-block")).ToContainTextAsync("войдите — ответ сохранится как дело");
+            // Куда ведёт возврат после входа — «сохранить этот ответ делом»
+            var href = await login.GetAttributeAsync("href") ?? "";
+            var claim = Url(Uri.UnescapeDataString(href[(href.IndexOf("zurueck=", StringComparison.Ordinal) + "zurueck=".Length)..]));
+            Assert.Matches("/ru/konto/fragen/uebernehmen/[A-Za-z0-9_-]{12}$", claim);
+            await ShotAsync(page, "ru-360-utochnenie-bez-vhoda");
+            await login.ClickAsync();
+
+            // Вход по ссылке из письма — и сразу к делу
+            await page.WaitForURLAsync(new Regex("/ru/konto/anmelden"));
+            await page.FillAsync("#email", email);
+            await page.ClickAsync(".package-form button[type=submit]");
+            await page.WaitForURLAsync(new Regex("gesendet=1"));
+            Assert.True(site.Mail.LoginLinks.TryGetValue(email, out var link));
+            await page.GotoAsync(link!);
+            await page.ClickAsync("form[action*='/konto-aktion/anmelden/'] button");
+            await page.WaitForURLAsync(new Regex("/ru/konto/fragen/[0-9a-f]{32}#nachfrage$"));
+            accountId = await site.AccountIdAsync(email);
+            await Assertions.Expect(page.Locator(".case-section")).ToHaveCountAsync(1);
+            await Assertions.Expect(page.Locator("#nachfrage #follow-up")).ToBeVisibleAsync();
+
+            // Повторно та же ссылка дело не создаёт
+            await page.GotoAsync(claim);
+            await page.WaitForURLAsync(new Regex("/ru/konto/fragen\\?abgelaufen=1$"));
+            await Assertions.Expect(page.Locator(".cases li")).ToHaveCountAsync(1);
+        }
+        finally
+        {
+            site.Packages.QuestionsNeedCredits = needCredits;
             if (accountId is { } id) await site.DeleteTestAccountAsync(id);
             await site.DeleteTestLoginLinksAsync(email);
         }

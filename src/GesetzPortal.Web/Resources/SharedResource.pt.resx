@@ -98,7 +98,6 @@
   <data name="QuestionIntro" xml:space="preserve"><value>A resposta baseia-se exclusivamente nas leis principais (p. ex. BGB, StGB, SGB II, AufenthG) e indica a norma de cada afirmação. Pode perguntar em qualquer língua.</value><comment>не проверено</comment></data>
   <data name="QuestionLabel" xml:space="preserve"><value>A sua pergunta</value><comment>не проверено</comment></data>
   <data name="QuestionButton" xml:space="preserve"><value>Obter resposta</value><comment>не проверено</comment></data>
-  <data name="QuestionWorking" xml:space="preserve"><value>A preparar a resposta …</value><comment>не проверено</comment></data>
   <data name="AnswerUnderstood" xml:space="preserve"><value>Como a pergunta foi entendida</value><comment>не проверено</comment></data>
   <data name="AnswerResult" xml:space="preserve"><value>Resultado</value><comment>не проверено</comment></data>
   <data name="AnswerFrist" xml:space="preserve"><value>Prazo</value><comment>не проверено</comment></data>
@@ -409,4 +408,11 @@
   <data name="LawName_stag" xml:space="preserve"><value>Lei da nacionalidade</value><comment>не проверено</comment></data>
   <data name="FooterSource" xml:space="preserve"><value>Fonte: gesetze-im-internet.de · estado em {0}</value><comment>не проверено</comment></data>
   <data name="HelpPageTitle" xml:space="preserve"><value>Onde obter ajuda</value><comment>не проверено</comment></data>
+  <data name="EnterHint" xml:space="preserve"><value>Enter – enviar, Shift+Enter – nova linha</value><comment>не проверено</comment></data>
+  <data name="AnswerStepSearch" xml:space="preserve"><value>A procurar normas</value><comment>не проверено</comment></data>
+  <data name="AnswerStepAnswer" xml:space="preserve"><value>A preparar a resposta</value><comment>не проверено</comment></data>
+  <data name="AnswerStepCheck" xml:space="preserve"><value>A verificar as referências</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNote" xml:space="preserve"><value>Normalmente 15–30 segundos, por vezes até um minuto.</value><comment>не проверено</comment></data>
+  <data name="AnswerWaitNorms" xml:space="preserve"><value>Normas encontradas – a resposta baseia-se nelas</value><comment>не проверено</comment></data>
+  <data name="AnswerTimeout" xml:space="preserve"><value>O serviço não respondeu, a resposta não foi descontada – tente novamente.</value><comment>не проверено</comment></data>
 </root>
