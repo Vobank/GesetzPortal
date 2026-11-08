@@ -491,6 +491,14 @@ Häkchen) stehen in einer Datei und lassen sich nach Ihrer Prüfung ohne Program
   personenbezogenes Datum (pseudonym, da Adressen durchprobiert werden können)? Rechtsgrundlage (berechtigtes Interesse,
   Art. 6 Abs. 1 lit. f DSGVO)? Welche Speicherdauer ist angemessen (Vorschlag: 12 Monate oder solange das kostenlose Angebot
   besteht)? Reicht der Hinweis in der Datenschutzerklärung?
+- E20. **Themenseite „Asyl“ zuerst vollständig prüfen** (08.11.2026, Wunsch des Betreibers): Die Seite ist am riskantesten –
+  eine falsche Frist kann einen Menschen die Abschiebung kosten. Seit der GEAS-Reform (AsylG in der Fassung ab 31.10.2026)
+  sind Fristen und Verweise neu geregelt (§ 36, § 61, § 74, § 75 AsylG; Verordnungen (EU) 2024/1348 und 2024/1351). Bitte
+  prüfen Sie die Seite vollständig vor allen anderen Themen; auf der Website ist sie ausgeschaltet. Offene Stelle: Wir
+  schreiben derzeit „Eilantrag gegen die Abschiebungsandrohung – innerhalb einer Woche“; nach § 74 Abs. 1 AsylG läuft die
+  Klagefrist zwei Wochen ab Zustellung, eine Woche nur in den Fällen des § 34a Abs. 3 und des Art. 67 Abs. 7 lit. a VO
+  2024/1348 (Ablehnung u. a. als unzulässig oder (offensichtlich) unbegründet im beschleunigten Verfahren). Wie formuliert
+  man das für Laien richtig und kurz?
 - E14. **Beispiel einer Auskunft auf der Paketseite** (08.11.2026): Wir zeigen eine echte, unveränderte Auskunft der
   KI (Frage zur Mietminderung) als Beispiel, gekennzeichnet als „echte Auskunft, redaktionell nicht geprüft“. Ist das als
   Werbung zulässig (UWG, Irreführung; RDG — wirkt es wie Rechtsberatung)? Muss die Kennzeichnung anders lauten?

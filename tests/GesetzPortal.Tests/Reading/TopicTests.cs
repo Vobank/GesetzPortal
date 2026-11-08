@@ -43,7 +43,7 @@ public class TopicTests(ITestOutputHelper output)
     public void Grundsicherungsgeld_and_owner_wording_are_used()
     {
         var jobcenter = Catalog.Find("jobcenter")!;
-        Assert.Contains("Grundsicherungsgeld (до июля 2026 — Bürgergeld)", jobcenter.Lead.Ru);
+        Assert.Contains("Grundsicherungsgeld (до 30 июня 2026 — Bürgergeld; в письмах до конца 2026 года может ещё стоять «Bürgergeld»)", jobcenter.Lead.Ru);
         Assert.StartsWith("Сроки очень короткие", Catalog.Find("asyl")!.Alert!.Ru);
         Assert.True(Catalog.Find("post-vom-amt")!.Stepwise);
     }

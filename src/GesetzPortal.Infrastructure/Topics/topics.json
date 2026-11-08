@@ -83,16 +83,16 @@
       "slug": "jobcenter", "key": "Jobcenter", "area": "Social",
       "title": { "ru": "Jobcenter и пособия", "de": "Jobcenter und Sozialleistungen" },
       "lead": {
-        "ru": "Grundsicherungsgeld (до июля 2026 — Bürgergeld) от Jobcenter: кто получает, что оплачивается, когда пособие уменьшают и как обжаловать решение.",
-        "de": "Grundsicherungsgeld (bis Juli 2026: Bürgergeld) vom Jobcenter: wer es bekommt, was gezahlt wird, wann gekürzt wird und wie man widerspricht.",
-        "norms": ["sgb-ii 19 1"] },
+        "ru": "Grundsicherungsgeld (до 30 июня 2026 — Bürgergeld; в письмах до конца 2026 года может ещё стоять «Bürgergeld») от Jobcenter: кто получает, что оплачивается, когда пособие уменьшают и как обжаловать решение.",
+        "de": "Grundsicherungsgeld (bis 30. Juni 2026: Bürgergeld; in Bescheiden kann bis Ende 2026 noch „Bürgergeld“ stehen) vom Jobcenter: wer es bekommt, was gezahlt wird, wann gekürzt wird und wie man widerspricht.",
+        "norms": ["sgb-ii 19 1", "sgb-ii 65a 4"] },
       "deadlines": [
         { "ru": "Возражение (Widerspruch) против решения Jobcenter — в течение месяца.",
           "de": "Widerspruch gegen einen Bescheid des Jobcenters – innerhalb eines Monats.", "norms": ["sgg 84 1"] },
         { "ru": "Пособие платят только с месяца подачи заявления — подавайте сразу.",
           "de": "Leistungen gibt es erst ab dem Monat der Antragstellung – also sofort beantragen.", "norms": ["sgb-ii 37 2"] },
-        { "ru": "Исправить неверное решение задним числом можно только за один год (в других социальных пособиях — за четыре).",
-          "de": "Rückwirkend korrigiert wird ein falscher Bescheid im SGB II nur für ein Jahr (bei anderen Sozialleistungen vier Jahre).", "norms": ["sgb-ii 40 1", "sgb-x 44 4"] }
+        { "ru": "Исправить неверное решение задним числом можно только за один год, считая от 1 января того года, в котором подано заявление о пересмотре (в других социальных пособиях — за четыре).",
+          "de": "Rückwirkend korrigiert wird ein falscher Bescheid im SGB II nur für ein Jahr, gerechnet ab dem 1. Januar des Jahres, in dem die Überprüfung beantragt wird (bei anderen Sozialleistungen vier Jahre).", "norms": ["sgb-ii 40 1", "sgb-x 44 4"] }
       ],
       "points": [
         { "ru": "Пособие получают трудоспособные люди от 15 лет до пенсионного возраста, которые нуждаются в помощи и обычно живут в Германии; для некоторых иностранцев есть исключения.",
@@ -126,8 +126,8 @@
           "de": "Verlängerung vor Ablauf beantragen – dann gilt der bisherige Titel bis zur Entscheidung fort; Sie erhalten eine Fiktionsbescheinigung.", "norms": ["aufenthg 81 4", "aufenthg 81 5"] }
       ],
       "points": [
-        { "ru": "Иностранцу для жизни в Германии нужен вид на жительство, если право ЕС или соглашения не говорят иного.",
-          "de": "Ausländer brauchen einen Aufenthaltstitel, soweit EU-Recht oder Abkommen nichts anderes bestimmen.", "norms": ["aufenthg 4 1"] },
+        { "ru": "Иностранцу для жизни в Германии нужен вид на жительство, если право ЕС, постановление правительства или соглашение ЕЭС с Турцией не говорят иного.",
+          "de": "Ausländer brauchen einen Aufenthaltstitel, soweit EU-Recht, eine Rechtsverordnung oder das Assoziationsabkommen EWG/Türkei nichts anderes bestimmen.", "norms": ["aufenthg 4 1"] },
         { "ru": "Обычный вид на жительство — срочный. Бессрочный (Niederlassungserlaubnis) — в частности после пяти лет с видом на жительство, при обеспеченном доходе, 60 месяцах пенсионных взносов и других условиях.",
           "de": "Die Aufenthaltserlaubnis ist befristet. Die Niederlassungserlaubnis gibt es u. a. nach fünf Jahren Aufenthaltserlaubnis, mit gesichertem Lebensunterhalt, 60 Monaten Rentenbeiträgen und weiteren Voraussetzungen.", "norms": ["aufenthg 7 1", "aufenthg 9 2"] },
         { "ru": "Работать можно, если закон не запрещает; разрешено ли и с какими ограничениями — написано в самом документе.",
@@ -173,11 +173,11 @@
           "de": "Zur Anhörung kann ein Bevollmächtigter oder Beistand mitkommen.", "norms": ["asylg 25 4"] },
         { "ru": "На время процедуры — пособия на еду, жильё, отопление, одежду, здоровье и личные нужды; через 36 месяцев — по правилам социальной помощи.",
           "de": "Während des Verfahrens Leistungen für Ernährung, Unterkunft, Heizung, Kleidung, Gesundheit und persönliche Bedürfnisse; nach 36 Monaten entsprechend der Sozialhilfe.", "norms": ["asylblg 3 1", "asylblg 2 1"] },
-        { "ru": "Работать в первые месяцы, как правило, нельзя; разрешение возможно через три месяца.",
-          "de": "In den ersten Monaten ist Arbeiten meist nicht erlaubt; eine Erlaubnis ist nach drei Monaten möglich.", "norms": ["asylg 61 1", "asylg 61 2"] }
+        { "ru": "Работать в первые месяцы, как правило, нельзя. Разрешение обычно возможно через три месяца, с согласия службы занятости; в «дублинских» случаях — через шесть. Не дают его людям из «безопасных стран происхождения» (заявление после 31 августа 2015 года) и в ускоренной процедуре.",
+          "de": "In den ersten Monaten ist Arbeiten meist nicht erlaubt. Eine Erlaubnis ist meist nach drei Monaten möglich, mit Zustimmung der Arbeitsagentur; in Dublin-Fällen nach sechs Monaten. Nicht erlaubt wird sie Menschen aus sicheren Herkunftsstaaten (Antrag nach dem 31. August 2015) und im beschleunigten Verfahren.", "norms": ["asylg 61 1", "asylg 61 2"] }
       ],
       "help": [
-        { "name": "Flüchtlingsberatung", "ru": "консультации для беженцев (часто при благотворительных организациях и советах по делам беженцев)", "de": "Beratungsstellen für Geflüchtete (oft bei Wohlfahrtsverbänden und Flüchtlingsräten)", "norms": ["rdg 8 1"] },
+        { "name": "Flüchtlingsberatung", "ru": "консультации для беженцев (часто при благотворительных организациях и советах по делам беженцев)", "de": "Beratungsstellen für Geflüchtete (oft bei Wohlfahrtsverbänden und Flüchtlingsräten)", "norms": ["rdg 8 1", "rdg 6 2"] },
         { "name": "Refugee Law Clinics", "ru": "бесплатные консультации студентов-юристов под руководством юристов", "de": "kostenlose Beratung durch Jurastudierende unter juristischer Anleitung", "norms": ["rdg 6 2"] },
         { "name": "Caritas, Diakonie, AWO, DRK (Sozialberatung)", "ru": "социальная консультация благотворительных организаций", "de": "Sozialberatung der Wohlfahrtsverbände", "norms": ["rdg 8 1"] }
       ]
@@ -193,8 +193,8 @@
           "de": "Übliche Frist: ein Monat – Widerspruch gegen Bescheide von Behörden und Jobcenter, Einspruch gegen Steuerbescheide.", "norms": ["vwgo 70 1", "sgg 84 1", "ao 355 1"] },
         { "ru": "Против штрафа (Bußgeldbescheid) — две недели.",
           "de": "Gegen einen Bußgeldbescheid – zwei Wochen.", "norms": ["owig 67 1"] },
-        { "ru": "Если в конце письма нет разъяснения о сроке или оно неверное, срок не начинается — обжаловать можно в течение года.",
-          "de": "Fehlt die Rechtsbehelfsbelehrung oder ist sie falsch, läuft die Frist nicht – dann gilt ein Jahr.", "norms": ["vwgo 58 1", "vwgo 58 2"] }
+        { "ru": "Если в решении ведомства нет разъяснения о сроке или оно неверное, месячный срок не начинается — обжаловать, как правило, можно в течение года (к штрафам Bußgeldbescheid это не относится).",
+          "de": "Fehlt bei einem Bescheid die Rechtsbehelfsbelehrung oder ist sie falsch, läuft die Monatsfrist nicht – dann gilt in der Regel ein Jahr (nicht beim Bußgeldbescheid).", "norms": ["vwgo 58 1", "vwgo 58 2"] }
       ],
       "stepwise": true,
       "points": [
@@ -204,8 +204,8 @@
           "de": "Was für ein Schreiben: Bescheid – Entscheidung über Ihren Fall; Anhörung – Gelegenheit zur Äußerung vor der Entscheidung; Mahnung – Zahlungserinnerung vor der Vollstreckung.", "norms": ["vwvfg 35", "vwvfg 28 1", "ao 259"] },
         { "ru": "Найдите срок в разъяснении в конце письма (Rechtsbehelfsbelehrung): что можно подать, куда и в какой срок.",
           "de": "Frist in der Rechtsbehelfsbelehrung am Ende suchen: welcher Rechtsbehelf, wo, in welcher Frist.", "norms": ["vwgo 58 1"] },
-        { "ru": "Как считается срок: письмо по почте считается полученным на 4-й день после отправки, от этого дня — месяц (или срок из разъяснения).",
-          "de": "Fristberechnung: Ein Brief per Post gilt am vierten Tag nach Aufgabe zur Post als bekannt gegeben; ab dann läuft ein Monat (oder die Frist aus der Belehrung).", "norms": ["vwvfg 41 2", "vwgo 70 1"] },
+        { "ru": "Как считается срок: письмо по почте считается полученным на 4-й день после отправки (при официальном вручении в жёлтом конверте — с даты вручения на конверте); от этого дня — месяц (или срок из разъяснения). Если письмо на самом деле пришло позже, считается более поздняя дата.",
+          "de": "Fristberechnung: Ein Brief per Post gilt am vierten Tag nach Aufgabe zur Post als bekannt gegeben (bei förmlicher Zustellung – gelber Umschlag – zählt das Zustelldatum); ab dann läuft ein Monat (oder die Frist aus der Belehrung). Kommt der Brief tatsächlich später an, zählt der spätere Tag.", "norms": ["vwvfg 41 2", "vwgo 70 1", "vwzg 3 2", "zpo 180"] },
         { "ru": "Ответьте письменно и подпишите; сохраните копию и подтверждение отправки. Обычный e-mail, как правило, не подходит: электронная форма требует квалифицированной электронной подписи или особых способов передачи.",
           "de": "Schriftlich antworten und unterschreiben; Kopie und Versandnachweis aufbewahren. Eine einfache E-Mail genügt in der Regel nicht: Die elektronische Form verlangt eine qualifizierte elektronische Signatur oder besondere Übermittlungswege.", "norms": ["vwgo 70 1", "vwvfg 3a 2", "vwvfg 3a 3"] },
         { "ru": "Иногда возражение не подают, а сразу идут в суд — если так установлено законом; это будет написано в разъяснении в конце письма.",
@@ -236,8 +236,8 @@
           "de": "Der Bußgeldbescheid nennt Tat, Beweismittel und Geldbuße; ohne Einspruch wird er rechtskräftig.", "norms": ["owig 66 1", "owig 66 2"] },
         { "ru": "Если вас подозревают, вы вправе молчать и до допроса поговорить с адвокатом — об этом обязаны сказать и в полиции.",
           "de": "Als Beschuldigter dürfen Sie schweigen und vorher einen Verteidiger befragen – darauf muss auch die Polizei hinweisen.", "norms": ["stpo 136 1", "stpo 163a 4"] },
-        { "ru": "Свидетель обязан прийти в полицию, если вызов идёт по поручению прокуратуры, но может не отвечать на вопросы, опасные для него или его близких.",
-          "de": "Zeugen müssen bei der Polizei erscheinen, wenn die Ladung auf einem Auftrag der Staatsanwaltschaft beruht, dürfen aber Fragen nicht beantworten, die sie oder Angehörige belasten würden.", "norms": ["stpo 163 3", "stpo 55 1"] },
+        { "ru": "Свидетель обязан прийти в полицию, если вызов идёт по поручению прокуратуры, но может не отвечать на вопросы, если ответ грозит ему или близким родственникам преследованием за преступление или нарушение.",
+          "de": "Zeugen müssen bei der Polizei erscheinen, wenn die Ladung auf einem Auftrag der Staatsanwaltschaft beruht, dürfen aber Fragen nicht beantworten, durch die sie oder nahe Angehörige in Gefahr kämen, wegen einer Straftat oder Ordnungswidrigkeit verfolgt zu werden.", "norms": ["stpo 163 3", "stpo 55 1"] },
         { "ru": "Проезд без билета: перевозчик вправе взять повышенную плату до 60 € (или двойную цену билета, если это больше); кроме того, возможно уголовное преследование.",
           "de": "Fahren ohne gültigen Fahrschein: Das Verkehrsunternehmen kann ein erhöhtes Beförderungsentgelt bis 60 Euro verlangen (oder den doppelten Fahrpreis, wenn höher); daneben ist Strafverfolgung möglich.", "norms": ["befbedv 9 1", "befbedv 9 2", "stgb 265a 1"] },
         { "ru": "Защитника можно взять на любом этапе; в тяжёлых случаях суд назначает его сам.",
@@ -476,10 +476,11 @@
           ]
         },
         {
-          "ru": "За ущерб, причинённый до 7 лет, ребёнок не отвечает; с 7 до 18 лет — отвечает, если понимал, что отвечает за свои действия. Родители возмещают ущерб, если не выполнили обязанность присмотра.",
-          "de": "Kinder unter sieben Jahren haften nicht für Schäden; von sieben bis 17 nur, wenn sie die nötige Einsicht hatten. Eltern haften, wenn sie ihre Aufsichtspflicht verletzt haben.",
+          "ru": "До 7 лет ребёнок за ущерб не отвечает, при ДТП с машиной или трамваем/поездом — до 10 лет (если не умышленно); до 18 лет не отвечает, если не понимал ответственности. Родители возмещают ущерб, если не докажут, что надлежаще присматривали.",
+          "de": "Kinder unter sieben haften nicht; bei Unfällen mit Auto oder Bahn auch nicht unter zehn (außer bei Vorsatz); bis 17 haften sie nicht, wenn ihnen die nötige Einsicht fehlte. Eltern haften, es sei denn, sie haben ihre Aufsichtspflicht erfüllt.",
           "norms": [
             "bgb 828 1",
+            "bgb 828 2",
             "bgb 828 3",
             "bgb 832 1"
           ]

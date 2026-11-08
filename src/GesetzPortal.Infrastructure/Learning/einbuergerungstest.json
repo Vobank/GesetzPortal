@@ -656,10 +656,12 @@
    "answer": 3,
    "answerCertain": true,
    "topic": "grundrechte",
-   "norms": [],
+   "norms": [
+    "gg/145"
+   ],
    "explanation": {
-    "de": "Die deutsche Verfassung heißt Grundgesetz. Es gilt seit dem 23. Mai 1949. Es enthält die Grundrechte, zum Beispiel die Menschenwürde und die Meinungsfreiheit. Es regelt auch, was Bundestag, Bundesrat, Bundesregierung, Bundespräsident und Bundesverfassungsgericht tun.",
-    "ru": "Конституция Германии называется Основной закон (Grundgesetz). Он действует с 23 мая 1949 года. В нём — основные права, например человеческое достоинство и свобода мнений. Он также определяет, чем занимаются Бундестаг, Бундесрат, федеральное правительство, Федеральный президент и Федеральный конституционный суд."
+    "de": "Die deutsche Verfassung heißt Grundgesetz. Es wurde am 23. Mai 1949 verkündet und trat mit Ablauf dieses Tages in Kraft (Art. 145 GG). Es enthält die Grundrechte, zum Beispiel die Menschenwürde und die Meinungsfreiheit. Es regelt auch, was Bundestag, Bundesrat, Bundesregierung, Bundespräsident und Bundesverfassungsgericht tun.",
+    "ru": "Конституция Германии называется Основной закон (Grundgesetz). Он был провозглашён 23 мая 1949 года и вступил в силу с окончанием этого дня (Art. 145 GG). В нём — основные права, например человеческое достоинство и свобода мнений. Он также определяет, чем занимаются Бундестаг, Бундесрат, федеральное правительство, Федеральный президент и Федеральный конституционный суд."
    }
   },
   {
@@ -817,11 +819,13 @@
    "topic": "grundrechte",
    "norms": [
     "gg/5",
-    "gg/19"
+    "gg/19",
+    "gg/79",
+    "gg/20"
    ],
    "explanation": {
-    "de": "Die Pressefreiheit ist ein Grundrecht (Art. 5 GG). Den Kern eines Grundrechts darf man nie abschaffen (Art. 19 Abs. 2 GG). Auch eine große Mehrheit im Bundestag kann die Pressefreiheit deshalb nicht abschaffen.",
-    "ru": "Свобода печати — основное право (Art. 5 GG). Суть основного права нельзя отменить ни в коем случае (Art. 19 Abs. 2 GG). Поэтому даже большое большинство в Бундестаге не может отменить свободу печати."
+    "de": "Die Pressefreiheit ist ein Grundrecht (Art. 5 GG). Ein Grundrecht darf in seinem Kern nicht angetastet werden (Art. 19 Abs. 2 GG). Ohne freie Presse gibt es keine Demokratie – und die Grundsätze der Demokratie darf nicht einmal eine Verfassungsänderung abschaffen (Art. 79 Abs. 3, Art. 20 GG).",
+    "ru": "Свобода печати — основное право (Art. 5 GG). Суть основного права затрагивать нельзя (Art. 19 Abs. 2 GG). Без свободной прессы нет демократии, а принципы демократии нельзя отменить даже изменением конституции (Art. 79 Abs. 3, Art. 20 GG)."
    }
   },
   {
@@ -913,8 +917,8 @@
     "gg/12"
    ],
    "explanation": {
-    "de": "Zwangsarbeit ist verboten (Art. 12 Abs. 3 GG). Jeder darf seinen Beruf frei wählen (Art. 12 Abs. 1 GG). Wehrdienst bei der Bundeswehr ist erlaubt. Auch im Ausland darf man arbeiten.",
-    "ru": "Принудительный труд запрещён (Art. 12 Abs. 3 GG). Каждый свободно выбирает профессию (Art. 12 Abs. 1 GG). Военная служба в бундесвере допустима. Работать за границей тоже можно."
+    "de": "Zwangsarbeit ist grundsätzlich verboten. Erlaubt ist sie nur bei einer vom Gericht angeordneten Haft (Art. 12 Abs. 3 GG). Auch sonst darf niemand zu einer bestimmten Arbeit gezwungen werden – außer bei allgemeinen Pflichten, die für alle gleich gelten (Art. 12 Abs. 2 GG). Jeder darf seinen Beruf frei wählen (Art. 12 Abs. 1 GG). Wehrdienst bei der Bundeswehr ist erlaubt. Auch im Ausland darf man arbeiten.",
+    "ru": "Принудительный труд в принципе запрещён. Допускается он только при лишении свободы по решению суда (Art. 12 Abs. 3 GG). И вообще никого нельзя заставить выполнять определённую работу — кроме общих обязанностей, одинаковых для всех (Art. 12 Abs. 2 GG). Каждый свободно выбирает профессию (Art. 12 Abs. 1 GG). Военная служба в бундесвере допустима. Работать за границей тоже можно."
    }
   },
   {
@@ -1087,9 +1091,7 @@
    "answer": 0,
    "answerCertain": true,
    "topic": "staat",
-   "norms": [
-    "gg/22"
-   ],
+   "norms": [],
    "explanation": {
     "de": "Das Bundeswappen zeigt einen schwarzen Adler auf goldgelbem Grund. Schnabel, Zunge und Krallen sind rot. Der Adler ist das Wappentier der Bundesrepublik.",
     "ru": "Федеральный герб — чёрный орёл на золотисто-жёлтом фоне. Клюв, язык и когти — красные. Орёл — геральдическое животное Федеративной Республики."
@@ -1914,7 +1916,10 @@
    "answer": 2,
    "answerCertain": true,
    "topic": "grundrechte",
-   "norms": ["gg/104", "stpo/127"],
+   "norms": [
+    "gg/104",
+    "stpo/127"
+   ],
    "explanation": {
     "de": "Die Freiheit eines Menschen darf nur aufgrund eines Gesetzes beschränkt werden. Über eine Haft muss ein Richter entscheiden (Art. 104 GG). Eine Privatpolizei darf niemanden verhaften. Wer jemanden auf frischer Tat erwischt, darf ihn nur vorläufig festhalten (§ 127 Abs. 1 StPO). Kritik an der Regierung und friedliche Demonstrationen sind erlaubt.",
     "ru": "Ограничить свободу человека можно только на основании закона. О лишении свободы решает судья (Art. 104 GG). Частная полиция никого арестовывать не может. Застав человека на месте преступления, любой может лишь временно задержать его (§ 127 Abs. 1 StPO). Критика правительства и мирные демонстрации разрешены."
@@ -2083,7 +2088,10 @@
    "answer": 3,
    "answerCertain": true,
    "topic": "staat",
-   "norms": ["gg/40", "btgo-2025/1"],
+   "norms": [
+    "gg/40",
+    "btgo-2025/1"
+   ],
    "explanation": {
     "de": "Der Bundestag wählt seinen Präsidenten selbst (Art. 40 GG). Meistens kommt er aus der stärksten Fraktion. Die erste Sitzung leitet bis zur Wahl der Alterspräsident – das Mitglied, das dem Bundestag am längsten angehört (§ 1 Abs. 2 GO-BT).",
     "ru": "Бундестаг сам выбирает своего председателя (Art. 40 GG). Обычно это депутат самой сильной фракции. Первое заседание до выборов председателя ведёт старейшина (Alterspräsident) — депутат, дольше всех состоящий в Бундестаге (§ 1 Abs. 2 GO-BT)."
@@ -3463,7 +3471,11 @@
    "answer": 3,
    "answerCertain": true,
    "topic": "wahlen",
-   "norms": ["bwahlg/11", "bwahlg/37", "bwahlg/14"],
+   "norms": [
+    "bwahlg/11",
+    "bwahlg/37",
+    "bwahlg/14"
+   ],
    "explanation": {
     "de": "Wahlhelfer arbeiten ehrenamtlich im Wahllokal (§ 11 BWahlG). Nach dem Ende der Wahl zählen sie die Stimmen (§ 37 BWahlG). Beim Ausfüllen des Stimmzettels helfen sie nicht: Die Wahl ist geheim. Wer nicht lesen kann oder eine Behinderung hat, darf sich aber helfen lassen (§ 14 Abs. 5 BWahlG).",
     "ru": "Помощники на выборах работают добровольно на избирательном участке (§ 11 BWahlG). После окончания голосования они считают голоса (§ 37 BWahlG). Заполнять бюллетень они не помогают: выборы тайные. Только тот, кто не умеет читать или из-за инвалидности не может проголосовать сам, может взять помощника по своему выбору (§ 14 Abs. 5 BWahlG)."
@@ -3889,7 +3901,10 @@
    "answer": 2,
    "answerCertain": true,
    "topic": "wahlen",
-   "norms": ["bwahlg/1", "bwahlg/6"],
+   "norms": [
+    "bwahlg/1",
+    "bwahlg/6"
+   ],
    "explanation": {
     "de": "Bei der Bundestagswahl gibt es zwei Stimmen (§ 1 BWahlG). Mit der Erststimme wählt man einen Kandidaten im Wahlkreis: Es gewinnt, wer die meisten Stimmen hat (Mehrheitswahl). Einen Sitz bekommt er aber nur, wenn die Zweitstimmen seiner Partei ihn decken (§ 6 Abs. 1 BWahlG). Mit der Zweitstimme wählt man eine Partei: Das ist Verhältniswahl.",
     "ru": "На выборах в Бундестаг два голоса (§ 1 BWahlG). Первым голосом выбирают кандидата в округе — побеждает набравший больше всех (мажоритарный принцип); но место он получает, только если его покрывают вторые голоса его партии (§ 6 Abs. 1 BWahlG). Вторым голосом выбирают партию — это пропорциональная система."
@@ -3925,8 +3940,8 @@
     "bwahlg/4"
    ],
    "explanation": {
-    "de": "Die Mindestgrenze heißt 5%-Hürde (§ 4 BWahlG). Eine Partei braucht mindestens 5 Prozent der Zweitstimmen, um in den Bundestag zu kommen. Für Parteien nationaler Minderheiten gilt sie nicht, zum Beispiel für den SSW der dänischen Minderheit.",
-    "ru": "Этот минимум называется пятипроцентным барьером (§ 4 BWahlG). Чтобы пройти в Бундестаг, партии нужно не меньше 5 % вторых голосов. Для партий национальных меньшинств он не действует — например, для SSW, партии датского меньшинства."
+    "de": "Die Mindestgrenze heißt 5%-Hürde (§ 4 BWahlG). Eine Partei braucht in der Regel mindestens 5 Prozent der Zweitstimmen, um in den Bundestag zu kommen. Für Parteien nationaler Minderheiten gilt sie nicht, zum Beispiel für den SSW der dänischen Minderheit.",
+    "ru": "Этот минимум называется пятипроцентным барьером (§ 4 BWahlG). Чтобы пройти в Бундестаг, партии, как правило, нужно не меньше 5 % вторых голосов. Для партий национальных меньшинств он не действует — например, для SSW, партии датского меньшинства."
    }
   },
   {
@@ -4474,8 +4489,8 @@
     "kschg/4"
    ],
    "explanation": {
-    "de": "Gegen eine ungerechte Kündigung kann man beim Arbeitsgericht klagen. Das heißt Kündigungsschutzklage. Die Klage muss man innerhalb von drei Wochen nach der Kündigung einreichen (§ 4 KSchG).",
-    "ru": "Против несправедливого увольнения можно подать иск в суд по трудовым спорам. Он называется иском о защите от увольнения. Подать его нужно в течение трёх недель после увольнения (§ 4 KSchG)."
+    "de": "Gegen eine ungerechte Kündigung kann man beim Arbeitsgericht klagen. Das heißt Kündigungsschutzklage. Die Klage muss man innerhalb von drei Wochen einreichen, nachdem man die schriftliche Kündigung bekommen hat (§ 4 KSchG).",
+    "ru": "Против несправедливого увольнения можно подать иск в суд по трудовым спорам. Он называется иском о защите от увольнения. Подать его нужно в течение трёх недель после того, как вы получили письменное уведомление об увольнении (§ 4 KSchG)."
    }
   },
   {
@@ -5137,8 +5152,8 @@
    "topic": "ns",
    "norms": [],
    "explanation": {
-    "de": "Claus Schenk Graf von Stauffenberg war Offizier. Am 20. Juli 1944 versuchte er, Hitler mit einer Bombe zu töten. Das Attentat misslang. Er wurde noch am selben Tag erschossen.",
-    "ru": "Клаус Шенк граф фон Штауффенберг был офицером. 20 июля 1944 года он пытался убить Гитлера с помощью бомбы. Покушение не удалось; его расстреляли в тот же день."
+    "de": "Claus Schenk Graf von Stauffenberg war Offizier. Am 20. Juli 1944 versuchte er, Hitler mit einer Bombe zu töten. Das Attentat misslang. Er wurde noch in der Nacht zum 21. Juli 1944 erschossen.",
+    "ru": "Клаус Шенк граф фон Штауффенберг был офицером. 20 июля 1944 года он пытался убить Гитлера с помощью бомбы. Покушение не удалось; его расстреляли в ту же ночь, на 21 июля 1944 года."
    }
   },
   {
@@ -5296,10 +5311,12 @@
    "answer": 2,
    "answerCertain": true,
    "topic": "teilung",
-   "norms": [],
+   "norms": [
+    "gg/145"
+   ],
    "explanation": {
-    "de": "Die Bundesrepublik Deutschland wurde 1949 gegründet. Am 23. Mai 1949 trat das Grundgesetz in Kraft.",
-    "ru": "Федеративная Республика Германия основана в 1949 году. 23 мая 1949 года вступил в силу Основной закон."
+    "de": "Die Bundesrepublik Deutschland wurde 1949 gegründet. Am 23. Mai 1949 wurde das Grundgesetz verkündet; mit Ablauf dieses Tages trat es in Kraft (Art. 145 GG).",
+    "ru": "Федеративная Республика Германия основана в 1949 году. 23 мая 1949 года Основной закон был провозглашён и с окончанием этого дня вступил в силу (Art. 145 GG)."
    }
   },
   {
@@ -6854,7 +6871,9 @@
    "answer": 2,
    "answerCertain": true,
    "topic": "europa",
-   "norms": ["euwg/1"],
+   "norms": [
+    "euwg/1"
+   ],
    "explanation": {
     "de": "Bei der Europawahl wählt man die Abgeordneten des Europäischen Parlaments, aus Deutschland 96 für fünf Jahre (§ 1 EuWG). Die Europäische Kommission wird nicht direkt gewählt.",
     "ru": "На европейских выборах выбирают депутатов Европейского парламента — от Германии 96 на пять лет (§ 1 EuWG). Европейскую комиссию напрямую не выбирают."
@@ -7582,7 +7601,7 @@
    "norms": [],
    "explanation": {
     "de": "In Deutschland gilt die Schulpflicht. Kinder müssen deshalb am Unterricht teilnehmen. Das nennt man Anwesenheitspflicht. Staatliche Schulen kosten kein Schulgeld.",
-    "ru": "В Германии действует обязательное школьное обучение, поэтому дети обязаны присутствовать на уроках. Государственные школы бесплатны."
+    "ru": "В Германии действует обязательное школьное обучение, поэтому дети обязаны присутствовать на уроках. Это называется Anwesenheitspflicht (обязанность присутствовать). Государственные школы бесплатны."
    }
   },
   {
@@ -7675,11 +7694,12 @@
     "jgg/1",
     "jgg/5",
     "jgg/10",
-    "jgg/13"
+    "jgg/13",
+    "jgg/17"
    ],
    "explanation": {
-    "de": "Ab 14 Jahren können Jugendliche für Straftaten bestraft werden (§ 19 StGB). Für sie gilt aber das Jugendstrafrecht (§ 1 JGG). Es setzt vor allem auf Erziehung. Der Richter kann zum Beispiel Arbeitsstunden, einen sozialen Trainingskurs oder Jugendarrest anordnen (§ 10, § 13 JGG). Jugendstrafe gibt es erst, wenn das nicht reicht (§ 5 JGG).",
-    "ru": "С 14 лет подростков можно наказать за преступления (§ 19 StGB). Но для них действует ювенальное уголовное право (§ 1 JGG), которое делает упор на воспитании. Судья может, например, назначить общественные работы, социальный тренинг или краткий арест для подростков — Jugendarrest (§ 10, § 13 JGG). Лишение свободы для подростков (Jugendstrafe) — только если этого недостаточно (§ 5 JGG)."
+    "de": "Ab 14 Jahren können Jugendliche für Straftaten bestraft werden (§ 19 StGB). Für sie gilt aber das Jugendstrafrecht (§ 1 JGG). Es setzt vor allem auf Erziehung. Der Richter kann zum Beispiel Arbeitsstunden, einen sozialen Trainingskurs oder Jugendarrest anordnen (§ 10, § 13 JGG). Jugendstrafe ist das schärfste Mittel; sie kommt nur in Frage, wenn mildere Maßnahmen nicht ausreichen (§ 5, § 13 JGG). Bei schädlichen Neigungen oder schwerer Schuld kann das Gericht sie auch sofort verhängen (§ 17 Abs. 2 JGG).",
+    "ru": "С 14 лет подростков можно наказать за преступления (§ 19 StGB). Но для них действует ювенальное уголовное право (§ 1 JGG), которое делает упор на воспитании. Судья может, например, назначить общественные работы, социальный тренинг или краткий арест для подростков — Jugendarrest (§ 10, § 13 JGG). Лишение свободы для подростков (Jugendstrafe) — самая строгая мера; её назначают, только если мягких мер недостаточно (§ 5, § 13 JGG). При «вредных наклонностях» (schädliche Neigungen) или тяжёлой вине суд может назначить её и сразу (§ 17 Abs. 2 JGG)."
    }
   },
   {
@@ -7796,10 +7816,12 @@
    "answer": 3,
    "answerCertain": true,
    "topic": "gesellschaft",
-   "norms": [],
+   "norms": [
+    "fev/7"
+   ],
    "explanation": {
-    "de": "Die theoretische Führerscheinprüfung kann man in Deutschland in vielen Sprachen machen. Es gibt mehr als zehn Sprachen zur Auswahl. Wie lange man in Deutschland lebt, spielt dafür keine Rolle.",
-    "ru": "Теоретический экзамен на водительские права в Германии можно сдать на многих языках — их больше десяти. Сколько лет вы живёте в Германии, значения не имеет."
+    "de": "Die theoretische Führerscheinprüfung kann man in Deutschland in vielen Sprachen machen. Es gibt mehr als zehn Sprachen zur Auswahl. Man muss nicht zehn Jahre in Deutschland leben; man braucht aber seinen ständigen Wohnsitz in Deutschland (§ 7 FeV).",
+    "ru": "Теоретический экзамен на водительские права в Германии можно сдать на многих языках — их больше десяти. Жить в Германии десять лет не нужно, но нужно постоянное место жительства в Германии (§ 7 FeV)."
    }
   },
   {
@@ -8237,8 +8259,8 @@
     "vwgo/70"
    ],
    "explanation": {
-    "de": "Gegen eine falsche Rechnung oder einen falschen Bescheid einer Behörde legt man Widerspruch ein (§ 68 VwGO). Dafür hat man meistens einen Monat Zeit (§ 70 VwGO). Die Rechnung einfach liegen zu lassen hilft nicht.",
-    "ru": "Против неверного счёта или решения ведомства подают возражение — Widerspruch (§ 68 VwGO). Срок обычно один месяц (§ 70 VwGO). Просто игнорировать счёт не поможет."
+    "de": "Gegen eine falsche Rechnung oder einen falschen Bescheid einer Behörde legt man normalerweise Widerspruch ein (§ 68 VwGO). Dafür hat man einen Monat Zeit (§ 70 VwGO). Was genau gilt, steht in der Rechtsbehelfsbelehrung am Ende des Bescheids. Die Rechnung einfach liegen zu lassen hilft nicht.",
+    "ru": "Против неверного счёта или решения ведомства обычно подают возражение — Widerspruch (§ 68 VwGO). Срок — один месяц (§ 70 VwGO). Что именно действует, написано в разъяснении о порядке обжалования (Rechtsbehelfsbelehrung) в конце решения. Просто игнорировать счёт не поможет."
    }
   },
   {
@@ -8427,8 +8449,8 @@
     "bgb/439"
    ],
    "explanation": {
-    "de": "Ist eine gekaufte Sache kaputt, kann man sie beim Verkäufer reklamieren (§ 437 BGB). Der Verkäufer muss sie dann reparieren oder eine neue Sache liefern (§ 439 BGB). Selbst einfach austauschen darf man sie nicht.",
-    "ru": "Если купленная вещь сломана, можно предъявить претензию продавцу (§ 437 BGB). Он должен её отремонтировать или заменить (§ 439 BGB). Самовольно обменять её нельзя."
+    "de": "Ist eine gekaufte Sache kaputt, kann man sie beim Verkäufer reklamieren (§ 437 BGB). Der Käufer kann dann wählen: Reparatur oder eine neue Sache (§ 439 BGB). Selbst einfach austauschen darf man sie nicht.",
+    "ru": "Если купленная вещь сломана, можно предъявить претензию продавцу (§ 437 BGB). Покупатель может выбрать: ремонт или замену на новую вещь (§ 439 BGB). Самовольно обменять её нельзя."
    }
   },
   {

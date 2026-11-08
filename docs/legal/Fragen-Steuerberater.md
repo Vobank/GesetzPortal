@@ -33,3 +33,9 @@ steuerlichen Bewertungen.** Aktuell: **für später** – relevant, sobald die k
    ([Name], [Anschrift]), Paket, Nettobetrag, 19 % MwSt. und Gesamtbetrag, abrufbar im Konto. Reicht das als
    Kleinbetragsrechnung (§ 33 UStDV, bis 250 €)? Was ändert sich bei der Kleinunternehmerregelung (dann ohne MwSt.-Ausweis)?
    Wie lange sind die Bestellungen aufzubewahren (§ 147 AO), auch wenn der Kunde sein Konto löscht?
+9. **Aufbewahrung nach Kontolöschung (Ergänzung 08.11.2026):** Löscht ein Kunde sein Konto, löschen wir sofort E-Mail-Adresse,
+   Anmeldelinks und gespeicherte Fragen. Für die Buchhaltung bleiben: Bestellung (Paket, Betrag, Datum, Zahlungsreferenz),
+   Quittung mit Nummer und – nach einem Widerruf – der im Widerrufsformular angegebene **Name** und die Erstattung. Welche
+   dieser Angaben müssen wir aufbewahren, und wie lange genau (6 oder 8/10 Jahre nach § 147 Abs. 3 AO; Beginn der Frist)?
+   Dürfen wir den Namen früher löschen oder durch eine Nummer ersetzen, wenn Quittung und Zahlung erhalten bleiben? Danach
+   möchten wir automatisch löschen; das wird in der Datenschutzerklärung beschrieben.
