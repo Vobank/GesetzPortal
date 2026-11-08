@@ -35,6 +35,9 @@ public class PackagesE2ETests(SiteFixture site)
             await Assertions.Expect(page.Locator(".status-note")).ToContainTextAsync("Черновик, не проверено");
             await Assertions.Expect(page.Locator(".package")).ToHaveCountAsync(offer.Packages.Count);
             await AssertNoHorizontalScrollAsync(page);
+            // «Войти» в шапке (значок на телефоне) — ко входу
+            await Assertions.Expect(page.Locator(".header-account")).ToHaveAttributeAsync("href", "/ru/konto/anmelden");
+            await Assertions.Expect(page.Locator(".header-account")).ToHaveAttributeAsync("aria-label", "Войти");
 
             // Выбор пакета без входа → вход, потом обратно к заказу
             await page.ClickAsync($"a[href='/ru/pakete/bestellen/{package.Code}']");
@@ -50,6 +53,9 @@ public class PackagesE2ETests(SiteFixture site)
             await page.ClickAsync("form[action*='/konto-aktion/anmelden/'] button");
             await page.WaitForURLAsync(new Regex($"/ru/pakete/bestellen/{package.Code}$"));
             accountId = await site.AccountIdAsync(email);
+            // После входа в шапке — «Мой аккаунт»
+            await Assertions.Expect(page.Locator(".header-account")).ToHaveAttributeAsync("href", "/ru/konto");
+            await Assertions.Expect(page.Locator(".header-account")).ToHaveAttributeAsync("aria-label", "Мой аккаунт");
 
             // Заказ: цена с НДС, право отзыва и кнопка по § 312j BGB; без отметки форма не уходит
             await Assertions.Expect(page.Locator(".order-summary")).ToContainTextAsync(offer.Money(package.PriceCents, "ru"));

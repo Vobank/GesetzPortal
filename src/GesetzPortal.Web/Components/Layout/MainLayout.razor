@@ -6,6 +6,8 @@
 @inject GesetzPortal.Web.Learning.LearningOptions Learning
 @inject GesetzPortal.Web.Learning.LettersOptions Letters
 @inject GesetzPortal.Web.Legal.LegalPagesOptions LegalPages
+@inject GesetzPortal.Web.Packages.PackageOptions Packages
+@inject GesetzPortal.Infrastructure.Packages.PackageOffer Offer
 
 <a class="skip-link" href="#main">@T["SkipToContent"]</a>
 
@@ -53,6 +55,16 @@
         </div>
 
         <div class="header-end">
+            @* «Войти» / «Мой аккаунт» — справа у края рядом с языком (задание 08.11.2026, п. 2; пакеты, шаг h).
+               Только когда пакеты включены (на запущенном сайте выключены). На телефоне и до 100rem — значком. *@
+            @if (Packages.Enabled)
+            {
+                <a class="header-account" href="@AccountHref" lang="@Offer.TextLanguage(Lang.Code)"
+                   aria-current="@(Section == "account" ? "page" : null)" aria-label="@AccountLabel" title="@AccountLabel">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.75" /><path d="M4.75 19.5c1.2-3.4 4-5 7.25-5s6.05 1.6 7.25 5" /></svg>
+                    <span class="header-account__label">@AccountLabel</span>
+                </a>
+            }
             <div class="header-lang"><LanguageSwitcher /></div>
 
             @if (!HasOwnSearchField)
@@ -90,6 +102,10 @@
                         @if (Letters.Enabled)
                         {
                             <li><a href="@GesetzPortal.Web.Learning.LetterLinks.Home(Lang.Code)" aria-current="@(Section == "letters" ? "page" : null)">@T["NavLetters"]</a></li>
+                        }
+                        @if (Packages.Enabled)
+                        {
+                            <li><a href="@AccountHref" lang="@Offer.TextLanguage(Lang.Code)" aria-current="@(Section == "account" ? "page" : null)">@AccountLabel</a></li>
                         }
                     </ul>
                     <p class="menu-panel__label">@T["Language"]</p>
@@ -178,9 +194,18 @@
         {
             var segments = Nav.ToBaseRelativePath(Nav.Uri).Split('?', '#')[0].Split('/', StringSplitOptions.RemoveEmptyEntries);
             if (segments.Length <= 1) return "home";
-            return segments[1] switch { "gesetze" => "laws", "glossar" => "glossary", "suche" => "search", "lernen" => "learn", "briefe" => "letters", _ => null };
+            return segments[1] switch { "gesetze" => "laws", "glossar" => "glossary", "suche" => "search", "lernen" => "learn", "briefe" => "letters", "konto" => "account", _ => null };
         }
     }
+
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
+    /// <summary>Вошёл ли посетитель (cookie аккаунта; без запроса к базе — шапка на каждой странице).</summary>
+    private bool SignedIn => Packages.Enabled && GesetzPortal.Web.Packages.AccountSession.AccountId(HttpContext) is not null;
+
+    private string AccountHref => SignedIn ? $"/{Lang.Code}/konto" : $"/{Lang.Code}/konto/anmelden";
+
+    private string AccountLabel => Offer.Text(Lang.Code, SignedIn ? "accountTitle" : "headerLogin");
 
     protected override async Task OnInitializedAsync() =>
         _updated = await Facts.LastUpdateAsync(CancellationToken.None);

@@ -388,6 +388,34 @@ h1:focus { outline: none; }
     .header-lang { display: none; }
 }
 
+/* «Войти» / «Мой аккаунт» (пакеты): значок 44 px; подпись — на широком экране от 100rem, где хватает места */
+.header-account {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--tap);
+    min-width: var(--tap);
+    padding-inline: var(--space-2);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.header-account svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
+.header-account:hover, .header-account[aria-current] { border-color: var(--accent); color: var(--accent); }
+.header-account__label { display: none; }
+@media (min-width: 64rem) and (max-width: 99.99rem) {
+    /* рядом с аккаунтом язык — только кодом («RU»), чтобы разделы и поиск остались точно по центру */
+    .lang-switch__name { display: none; }
+}
+@media (min-width: 100rem) {
+    .header-account { padding-inline: var(--space-3); }
+    .header-account__label { display: inline; }
+}
+
 /* Переключатель языка (компьютер) */
 .lang-switch { position: relative; }
 .lang-switch summary {
