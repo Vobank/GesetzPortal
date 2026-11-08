@@ -48,6 +48,9 @@ public sealed record ConsultationResult(
     /// </summary>
     public IReadOnlyList<SearchHit> Hints => OutsideCoreHints ?? [];
 
+    /// <summary>Слова от первого лица в ответе (стиль — безлично, как справка; 09.11.2026): для журнала и пробы.</summary>
+    public IReadOnlyList<string> FirstPerson => AnswerStyle.FirstPerson(Text);
+
     /// <summary>Ответ определённо не на языке вопроса (и после повторного запроса).</summary>
     public bool WrongLanguage => ExpectedLanguage is not null && AnswerLanguage is not null && AnswerLanguage != ExpectedLanguage;
 }

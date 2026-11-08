@@ -6,7 +6,7 @@ namespace GesetzPortal.Ai.Consultation;
 /// Ответ консультации, разобранный для страницы-справки (решение D4): как понят вопрос, вывод, срок, обоснование.
 /// Строка модели «Normen:» отбрасывается — нормы показываются сбоку.
 /// </summary>
-/// <param name="Understood">«Я понял ваш вопрос так: …» (правило 7 инструкций, C8); null — вопрос ясен.</param>
+/// <param name="Understood">«Вопрос понят так: …» (правило 7 инструкций, C8; безлично — замечание 09.11.2026); null — вопрос ясен.</param>
 /// <param name="Result">Вывод — первый абзац после служебных строк.</param>
 /// <param name="Frist">Срок («FRIST:», правило 8): обжалование, расторжение, заявление …; null — срока нет.</param>
 /// <param name="Reasoning">Обоснование — остальные абзацы.</param>
@@ -62,6 +62,8 @@ public static partial class AnswerParser
         }
 
         var result = paragraphs.Count > 0 ? paragraphs[0] : "";
+        // Безлично, как справка (09.11.2026): старая формула «Я понял ваш вопрос так:» → «Вопрос понят так:»
+        if (understood is not null) understood = AnswerStyle.ImpersonalUnderstood(understood);
         return new AnswerSections(understood, result, frist, paragraphs.Skip(1).ToList());
     }
 

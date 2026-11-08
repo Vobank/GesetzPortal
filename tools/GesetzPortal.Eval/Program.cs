@@ -451,7 +451,7 @@ async Task ScoreAsync()
     report.AppendLine($"Вопросов: {prompts.Count} (с основанием в ядре — {prompts.Count(p => !p.ExpectNoBasis)}, без основания — {prompts.Count(p => p.ExpectNoBasis)}). " +
         "Все модели получили одинаковые инструкции и одинаковые найденные нормы (до 6).");
     report.AppendLine();
-    report.AppendLine("| Модель | Статус верный | Нужная норма в найденных | Нужная норма в ответе | Отказ без основания | Отказ, но со ссылками | Переспрошено (язык) | Ответ не на языке вопроса | Время, с (сред.) |");
+    report.AppendLine("| Модель | Статус верный | Нужная норма в найденных | Нужная норма в ответе | Отказ без основания | Отказ, но со ссылками | Переспрошено (язык) | Ответ не на языке вопроса | «Я» в ответе (стиль) | Время, с (сред.) |");
     report.AppendLine("|---|---|---|---|---|---|---|---|---|");
 
     var citationsTable = new StringBuilder();
@@ -508,7 +508,9 @@ async Task ScoreAsync()
                 WrongLanguage: AnswerLanguage.IsWrong(text, p.Lang),
                 FirstLang: File.Exists(Path.Combine(answersRoot, modelDir, $"{p.Id}.first.txt"))
                     ? AnswerLanguage.DetectAnswer(await File.ReadAllTextAsync(Path.Combine(answersRoot, modelDir, $"{p.Id}.first.txt"))) ?? "?"
-                    : null);
+                    : null,
+                // Стиль — безлично, как справка (09.11.2026): слова от первого лица
+                FirstPerson: AnswerStyle.FirstPerson(text));
             rows.Add(row);
 
             answers.AppendLine($"## {p.Id} ({p.Lang}) — {p.Question}");
@@ -516,7 +518,8 @@ async Task ScoreAsync()
             answers.AppendLine($"Найдено: {string.Join(", ", p.Norms.Select(n => n.Citation))}. Ожидается: {(p.ExpectNoBasis ? "отказ" : string.Join(", ", p.Expected))}.");
             answers.AppendLine($"Программа: статус {result.Status}{(statusOk ? "" : " ✗")}" +
                 (row.FirstLang is not null ? $", переспрошено: первый ответ был на {row.FirstLang}" : "") +
-                (row.WrongLanguage ? $", ответ (целиком или абзацами) не на {p.Lang} ✗" : "") + ". Ссылки: " +
+                (row.WrongLanguage ? $", ответ (целиком или абзацами) не на {p.Lang} ✗" : "") +
+                (row.FirstPerson.Count > 0 ? $", от первого лица ({string.Join(", ", row.FirstPerson)}) ✗" : "") + ". Ссылки: " +
                 (result.Citations.Count == 0 ? "нет" : string.Join(", ", result.Citations.Select(c => c.Text + Mark(c.Kind)))) + ".");
             if (reviews.TryGetValue((p.Id, modelDir), out var review))
                 answers.AppendLine($"Оценка Claude Code (не проверена юристом): **{VerdictText(review.Verdict)}** — {review.Comment}");
@@ -537,6 +540,7 @@ async Task ScoreAsync()
             $"{noBasis.Count(r => r.StatusOk)} из {noBasis.Count} | {rows.Count(r => r.RefusedWithCitations)} | " +
             $"{rows.Count(r => r.FirstLang is not null)}{(rows.Any(r => r.FirstLang is not null) ? $" ({string.Join(", ", rows.Where(r => r.FirstLang is not null).Select(r => $"{r.Prompt.Id}: {r.FirstLang}"))})" : "")} | " +
             $"{rows.Count(r => r.WrongLanguage)}{(rows.Any(r => r.WrongLanguage) ? $" ({string.Join(", ", rows.Where(r => r.WrongLanguage).Select(r => r.Prompt.Id))})" : "")} | " +
+            $"{rows.Count(r => r.FirstPerson.Count > 0)}{(rows.Any(r => r.FirstPerson.Count > 0) ? $" ({string.Join(", ", rows.Where(r => r.FirstPerson.Count > 0).Select(r => r.Prompt.Id))})" : "")} | " +
             $"{(rows.Count == 0 ? 0 : rows.Average(r => r.Seconds)):F0} |");
         citationsTable.AppendLine($"| {modelDir} | {all.Count} | {Count(CitationKind.Shown)} | {Count(CitationKind.MentionedInShown)} | " +
             $"{Count(CitationKind.Outside)} | {Count(CitationKind.Invented)} | {Count(CitationKind.LawNotLoaded)} | {Count(CitationKind.NoLaw)} |");
@@ -893,4 +897,5 @@ record Review(string Id, string Model, string Verdict, string Comment);
 record Meta(int? InputTokens, int? OutputTokens, double Seconds, string? StopReason);
 
 record Row(Prompt Prompt, ConsultationStatus Status, bool StatusOk, bool ExpectedInContext, bool ExpectedCited, bool RefusedWithCitations,
-    double Seconds, IReadOnlyList<CheckedCitation> All, string? AnswerLang, bool WrongLanguage, string? FirstLang);
+    double Seconds, IReadOnlyList<CheckedCitation> All, string? AnswerLang, bool WrongLanguage, string? FirstLang,
+    IReadOnlyList<string> FirstPerson);

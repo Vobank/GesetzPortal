@@ -260,9 +260,9 @@
             var result = await Consultation.AnswerAsync(question, Lang, HttpContext?.RequestAborted ?? default);
             _result = result;
             // В журнал — без текста вопроса и ответа (C11)
-            Logger.LogInformation("Консультация: статус {Status}, язык {Language}, ссылок {Citations}, {Seconds:F1} с, модель {Model}",
+            Logger.LogInformation("Консультация: статус {Status}, язык {Language}, ссылок {Citations}, {Seconds:F1} с, модель {Model}, «я» в ответе: {FirstPerson}",
                 result.Status, result.AnswerLanguage ?? result.ExpectedLanguage, result.Citations.Count,
-                result.Duration.TotalSeconds, result.Model);
+                result.Duration.TotalSeconds, result.Model, result.FirstPerson.Count);
 
             if (result.Citations.FirstOrDefault(c => c.Kind == CitationKind.Invented) is { } invented)
             {

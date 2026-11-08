@@ -20,7 +20,7 @@ public class AnswerParserTests
 
             Normen: § 68 VwGO, § 70 VwGO, § 74 VwGO
             """);
-        Assert.Equal("Я понял ваш вопрос так: орган отказал вам, и вы хотите это обжаловать.", s.Understood);
+        Assert.Equal("Вопрос понят так: орган отказал вам, и вы хотите это обжаловать.", s.Understood);   // безлично (09.11.2026)
         Assert.Equal("Против отказа можно подать возражение (Widerspruch).", s.Result);
         Assert.Equal("Возражение — в течение одного месяца (§ 70 Abs. 1 VwGO).", s.Frist);
         Assert.Equal(2, s.Reasoning.Count);
@@ -31,7 +31,7 @@ public class AnswerParserTests
     public void Understood_phrase_without_marker_is_recognised()
     {
         var s = AnswerParser.Split("Я понял ваш вопрос так: кран сломался не по вашей вине. Да, арендную плату можно снизить (§ 536 Abs. 1 BGB).\n\nОбоснование …");
-        Assert.Equal("Я понял ваш вопрос так: кран сломался не по вашей вине.", s.Understood);
+        Assert.Equal("Вопрос понят так: кран сломался не по вашей вине.", s.Understood);
         Assert.Equal("Да, арендную плату можно снизить (§ 536 Abs. 1 BGB).", s.Result);
         Assert.Null(s.Frist);
     }
