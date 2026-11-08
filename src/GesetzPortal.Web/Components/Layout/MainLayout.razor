@@ -118,33 +118,37 @@
 @* «Наверх» на длинных страницах (D12, раздел 3): появляется, когда заголовок страницы ушёл под шапку (reading.js) *@
 <a class="to-top" href="#main">↑ @T["ToTop"]</a>
 
+@* Подвал (задание 08.11.2026, п. 3): компактный, две строки. 1 — «Правовая информация…» и источник с датой;
+   2 — Impressum, Datenschutz и языки в один ряд (на телефоне переносится; ссылки — по 44 px для пальца). *@
 <footer class="site-footer">
     <div class="site-footer__inner">
-        <p>@T["Disclaimer"]</p>
-        <p>
-            @T["SourceNote"]
-            @if (_updated is { } updated)
-            {
-                @(" · ")@T["FooterUpdated", SiteLanguage.BerlinDate(updated)]
-            }
+        <p class="site-footer__about">
+            <span>@T["Disclaimer"]</span>
+            <span>
+                @T["SourceNote"]
+                @if (_updated is { } updated)
+                {
+                    @(" · ")@T["FooterUpdated", SiteLanguage.BerlinDate(updated)]
+                }
+            </span>
         </p>
-        @if (LegalPages.Enabled)
-        {
-            <p class="site-footer__legal">
+        <div class="site-footer__links">
+            @if (LegalPages.Enabled)
+            {
                 <a href="@GesetzPortal.Web.Legal.LegalLinks.Impressum(Lang.Code)">@T["FooterImpressum"]</a>
                 <a href="@GesetzPortal.Web.Legal.LegalLinks.Privacy(Lang.Code)">@T["FooterPrivacy"]</a>
-            </p>
-        }
-        <ul class="site-footer__languages" aria-label="@T["Language"]">
-            @foreach (var language in Visible.All)
-            {
-                <li>
-                    <a href="@($"/sprache/{language.Code}?zurueck={Uri.EscapeDataString(CurrentPath)}")"
-                       hreflang="@language.Code" lang="@language.Code" rel="nofollow"
-                       aria-current="@(language == Lang ? "true" : null)">@language.NativeName</a>
-                </li>
             }
-        </ul>
+            <ul class="site-footer__languages" aria-label="@T["Language"]">
+                @foreach (var language in Visible.All)
+                {
+                    <li>
+                        <a href="@($"/sprache/{language.Code}?zurueck={Uri.EscapeDataString(CurrentPath)}")"
+                           hreflang="@language.Code" lang="@language.Code" rel="nofollow"
+                           aria-current="@(language == Lang ? "true" : null)">@language.NativeName</a>
+                    </li>
+                }
+            </ul>
+        </div>
     </div>
 </footer>
 

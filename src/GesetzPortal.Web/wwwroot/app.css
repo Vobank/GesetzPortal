@@ -1046,14 +1046,34 @@ a.gp-ref:hover { text-decoration-color: currentColor; }
     color: var(--ink-soft);
     font-size: 0.9375rem;
 }
-.site-footer__inner { max-width: calc(var(--frame) + 2 * var(--gutter)); margin-inline: auto; padding: var(--space-6) var(--gutter); display: grid; gap: var(--space-3); }
+/* Компактный подвал (задание 08.11.2026): две строки, малые отступы; на компьютере — во всю ширину, как шапка */
+.site-footer__inner {
+    max-width: calc(var(--frame) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding: var(--space-3) var(--gutter) var(--space-2);
+    display: grid;
+    gap: var(--space-1);
+    font-size: 0.875rem;
+}
 .site-footer p { margin: 0; }
-.site-footer__languages { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); list-style: none; margin: 0; padding: 0; }
-.site-footer__languages a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); min-width: var(--tap); }
+.site-footer__about { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); line-height: 1.45; }
+.site-footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); }
+.site-footer__links > a, .site-footer__languages a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap);   /* телефон: 44 px для пальца (проверка PhoneAudit) */
+    min-width: var(--tap);
+}
+/* Список языков — «прозрачный»: языки идут в одном ряду с Impressum и Datenschutz и переносятся вместе с ними */
+.site-footer__languages { display: contents; list-style: none; }
 .site-footer__languages a[aria-current="true"] { color: var(--ink); font-weight: 600; text-decoration: none; }
-/* Impressum и Datenschutz (шаг b выходных 07.11.2026): цель нажатия не меньше 44 px (D47) */
-.site-footer__legal { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
-.site-footer__legal a { display: inline-flex; align-items: center; min-height: var(--tap); }
+@media (min-width: 64rem) {
+    .site-footer__inner { max-width: none; padding-block: var(--space-3); }
+    .site-footer__links > a, .site-footer__languages a { min-height: 2rem; min-width: 0; }
+    /* черта между Impressum/Datenschutz и языками */
+    .site-footer__links > a:last-of-type { padding-inline-end: var(--space-4); border-inline-end: 1px solid var(--rule-strong); min-height: 1.25rem; }
+}
 .legal-page article h2 { font-family: var(--font-ui); font-size: 1.125rem; margin: var(--space-5) 0 var(--space-2); }
 
 /* ---------- Узкие экраны ---------- */

@@ -8,6 +8,7 @@ namespace GesetzPortal.Tests.E2E;
 /// $env:GESETZPORTAL_E2E="1"; $env:GESETZPORTAL_DESIGN_SHOTS="docs\design\2026-11-08\before"
 /// $env:GESETZPORTAL_DESIGN_PAGES="/ru,/ru/gesetze"; $env:GESETZPORTAL_DESIGN_WIDTHS="360,1920"   # по умолчанию 360, 768, 1280, 1920
 /// $env:GESETZPORTAL_DESIGN_FULL="1"   # вся страница, а не первый экран
+/// $env:GESETZPORTAL_DESIGN_ELEMENT=".site-footer"   # только этот элемент
 /// dotnet test GesetzPortal.slnx --filter FullyQualifiedName~DesignShots
 /// </code>
 /// Имя файла: «ширина-адрес.png». Без GESETZPORTAL_DESIGN_SHOTS ничего не делает.
@@ -26,6 +27,8 @@ public class DesignShotsE2ETests(SiteFixture site)
         var widths = (Environment.GetEnvironmentVariable("GESETZPORTAL_DESIGN_WIDTHS") ?? "360,768,1280,1920")
             .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(int.Parse);
         var full = Environment.GetEnvironmentVariable("GESETZPORTAL_DESIGN_FULL") == "1";
+        // GESETZPORTAL_DESIGN_ELEMENT=".site-footer" — снимок только этого элемента
+        var element = Environment.GetEnvironmentVariable("GESETZPORTAL_DESIGN_ELEMENT");
 
         foreach (var width in widths)
         {
@@ -43,7 +46,10 @@ public class DesignShotsE2ETests(SiteFixture site)
                 await page.GotoAsync(site.BaseUrl + parts[0]);
                 if (parts.Length == 2) await page.Locator(parts[1]).First.ClickAsync();
                 var name = $"{width}-{Slug(path)}.png";
-                await page.ScreenshotAsync(new() { Path = Path.Combine(dir, name), FullPage = full });
+                if (element is { Length: > 0 })
+                    await page.Locator(element).First.ScreenshotAsync(new() { Path = Path.Combine(dir, name) });
+                else
+                    await page.ScreenshotAsync(new() { Path = Path.Combine(dir, name), FullPage = full });
             }
         }
     }
