@@ -105,6 +105,16 @@ public static class PackageEndpoints
                 AccountSession.SignOut(context);
                 return SeeOther(context, $"/{lang}/konto/anmelden?geloescht=1");
             }));
+
+        // Удалить «дело» (Q28): после подтверждения на странице «Удалить? Это нельзя отменить.» — сразу и целиком
+        app.MapPost("/{lang}/konto-aktion/fall-loeschen/{id:guid}", (string lang, Guid id, HttpContext context,
+                GesetzPortal.Infrastructure.Cases.CaseStore cases) =>
+            Guarded(context, lang, options, async _ =>
+            {
+                if (AccountSession.AccountId(context) is not { } account) return SeeOther(context, $"/{lang}/konto/anmelden");
+                await cases.DeleteAsync(account, id, context.RequestAborted);
+                return SeeOther(context, $"/{lang}/konto/fragen?geloescht=1");
+            }));
     }
 
     /// <summary>Текст подтверждения отзыва: содержание заявления, дата и время получения (§ 356a Abs. 4 BGB).</summary>

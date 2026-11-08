@@ -1,0 +1,83 @@
+@page "/{Lang}/konto/fragen"
+@using GesetzPortal.Infrastructure.Cases
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Packages
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject CreditLedger Ledger
+@inject CaseStore Cases
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* «Мои вопросы» (Q28, вариант А): список дел в аккаунте; новые — сверху. Тексты — packages.json. *@
+
+<PageTitle>@X("casesTitle") – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-reading packages-page cases-page">
+    <Trail UpHref="@($"/{Lang}/konto")" UpLabel="@X("accountTitle")"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(X("accountTitle"), $"/{Lang}/konto"), new TrailItem(X("casesTitle"))])" />
+
+    <div lang="@Offer.TextLanguage(Lang)">
+        <StatusNote Items="@([X("draft")])" />
+        <header class="page-head">
+            <h1>@X("casesTitle")</h1>
+            <p class="lede">@X("casesLead", Offer.CaseRetentionMonths)</p>
+        </header>
+
+        @if (Geloescht == "1")
+        {
+            <p class="answer-message" role="status">@X("caseDeleted")</p>
+        }
+
+        <p><a class="button" href="@($"/{Lang}/frage")">@X("casesNew")</a></p>
+
+        @if (_cases.Count == 0)
+        {
+            <p>@X("casesEmpty")</p>
+        }
+        else
+        {
+            <ul class="cases">
+                @foreach (var c in _cases)
+                {
+                    <li>
+                        <a href="@($"/{Lang}/konto/fragen/{c.Id:N}")">
+                            <span class="cases__number">@X("caseTitle", c.Number)</span>
+                            <span class="cases__title">@c.Title</span>
+                            <span class="cases__meta">@X("casesEntries", c.Entries) · @SiteLanguage.BerlinDate(c.LastActivityAt)</span>
+                        </a>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+    [SupplyParameterFromQuery(Name = "geloescht")] public string? Geloescht { get; set; }
+
+    private IReadOnlyList<CaseSummary> _cases = [];
+
+    private string X(string key, params object[] args) => Offer.Text(Lang, key, args);
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang))
+        {
+            Nav.NotFound();
+            return;
+        }
+        var account = await AccountSession.CurrentAsync(HttpContext, Ledger, HttpContext?.RequestAborted ?? default);
+        if (account is null)
+        {
+            Nav.NavigateTo($"/{Lang}/konto/anmelden?zurueck={Uri.EscapeDataString($"/{Lang}/konto/fragen")}");
+            return;
+        }
+        _cases = await Cases.ListAsync(account.Id, HttpContext?.RequestAborted ?? default);
+    }
+}

@@ -72,8 +72,13 @@ automatisch übersetzt. Dabei werden **keine Daten der Besucher** übermittelt.
 - Die Frage wird per Formular gesendet und zusammen mit den Texten der gefundenen Vorschriften an die Schnittstelle von
   [Anthropic Ireland, Limited / Anthropic, PBC – Vertragspartner und Ort der Verarbeitung: Anwalt] übermittelt.
   Angaben des Anbieters zu Aufbewahrung und Training: [aus `Rechtsfragen-GesetzPortal.md`, Abschnitt 5.4 – Anwalt].
-- Frage und Antwort werden bei uns **nicht gespeichert**; das Protokoll enthält nur Status, Sprache, Zahl der Verweise,
-  Dauer und Modell, nicht den Text.
+- **Ohne Anmeldung** werden Frage und Antwort bei uns **nicht gespeichert**; das Protokoll enthält nur Status, Sprache,
+  Zahl der Verweise, Dauer und Modell, nicht den Text.
+- **Mit Anmeldung (Konto, Pakete):** Frage, Auskunft und die gezeigten Vorschriften werden als „Fall“ unter „Meine Fragen“
+  gespeichert, damit Sie darauf zurückkommen und nachfragen können. Ein Fall wird **3 Monate nach der letzten Frage**
+  automatisch gelöscht; Sie können ihn jederzeit selbst löschen – sofort und endgültig; mit dem Konto werden alle Fälle
+  gelöscht. In verschlüsselten Datensicherungen bleibt Gelöschtes höchstens 35 Tage (Abschnitt 9). [Besondere Kategorien,
+  Art. 9 DSGVO – Anwalt, E16.]
 - Zur Begrenzung (höchstens [5] Fragen in [10] Minuten) wird die IP-Adresse **nur im Arbeitsspeicher**, höchstens
   10 Minuten, verarbeitet.
 - [Rechtsgrundlage, Drittlandübermittlung, ggf. Einwilligung, Datenschutz-Folgenabschätzung – Anwalt]

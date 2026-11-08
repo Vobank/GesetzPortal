@@ -1,0 +1,207 @@
+@page "/{Lang}/konto/fragen/{Id:guid}"
+@attribute [StreamRendering]
+@using GesetzPortal.Ai.Consultation
+@using GesetzPortal.Core.Cases
+@using GesetzPortal.Infrastructure.Cases
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Cases
+@using GesetzPortal.Web.Consultation
+@using GesetzPortal.Web.Packages
+@inject PackageOptions Packages
+@inject PackageOffer Offer
+@inject CreditLedger Ledger
+@inject CaseStore Cases
+@inject ConsultationService Consultation
+@inject QuestionPageOptions PageOptions
+@inject QuestionRateLimiter Limiter
+@inject NavigationManager Nav
+@inject ILogger<CasePage> Logger
+@inject IWebHostEnvironment Env
+@inject IStringLocalizer<SharedResource> T
+
+@* «Дело» (решение владельца 08.11.2026, Q28, вариант А): вопрос и уточнения — пронумерованными разделами, каждый ответ
+   оформлен как документ (тот же вид, что на странице вопроса). Внизу — уточняющий вопрос; перед отправкой всегда видно,
+   спишется ли ответ (первое уточнение бесплатно, дальше — 1 ответ из пакета). «Удалить дело» — через подтверждение. *@
+
+<PageTitle>@(_case is { } c0 ? X("caseTitle", c0.Number) : X("casesTitle")) – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-wide question-page case-page">
+    <Trail UpHref="@($"/{Lang}/konto/fragen")" UpLabel="@X("casesTitle")"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(X("accountTitle"), $"/{Lang}/konto"), new TrailItem(X("casesTitle"), $"/{Lang}/konto/fragen"), new TrailItem(_case is { } c1 ? X("caseTitle", c1.Number) : X("casesTitle"))])" />
+
+    @if (_case is not { } item)
+    {
+        <p class="answer-message" lang="@TextLang">@X("caseNotFound")</p>
+    }
+    else
+    {
+        <header class="page-head case-head" lang="@TextLang">
+            <p class="kicker">@X("caseTitle", item.Number)</p>
+            <h1>@item.Title</h1>
+            <p class="case-meta">@X("caseMeta", SiteLanguage.BerlinDate(item.CreatedAt), item.Entries.Count, SiteLanguage.BerlinDate(Cases.KeptUntil(item.LastActivityAt)))
+                · <a href="@($"/{Lang}/konto/fragen/{item.Id:N}/loeschen")">@X("caseDelete")</a></p>
+        </header>
+
+        @foreach (var e in item.Entries)
+        {
+            var view = CaseAnswer.Render(e, Lang, T["AnswerUnchecked"], T["NewTabHint"]);
+            <section class="case-section" id="@($"teil-{e.Position}")">
+                <div class="case-section__head" lang="@TextLang">
+                    <span class="case-section__no">@e.Position</span>
+                    <h2>@(e.Position == 1 ? X("caseQuestion") : X("caseFollowUp", e.Position - 1))</h2>
+                    <span class="case-section__date">@SiteLanguage.BerlinDate(e.CreatedAt)</span>
+                </div>
+                <AnswerView Lang="@Lang" Question="@e.Question" Sections="view.Sections" Html="view.Html" Cited="view.Cited" Other="view.Other"
+                            QuestionLabel="@(e.Position == 1 ? T["QuestionLabel"] : X("caseFollowUp", e.Position - 1))" />
+            </section>
+        }
+
+        @switch (_state)
+        {
+            case State.Working:
+                <section class="answer-working" role="status" lang="@TextLang">
+                    <blockquote>@FollowUp</blockquote>
+                    <p>@X("followUpWorking")</p>
+                </section>
+                break;
+            case State.Failed:
+                <p class="answer-message" lang="@TextLang">@X("followUpFailed")</p>
+                break;
+            case State.Unavailable:
+                <p class="answer-message">@T["AnswerUnavailable"]</p>
+                @if (_error is not null && Env.IsDevelopment())
+                {
+                    @* Только в режиме разработки: что сломалось (на сервере — никогда) *@
+                    <pre class="dev-error">@_error</pre>
+                }
+                break;
+            case State.RateLimited:
+                <p class="answer-message">@T["AnswerRateLimited"]</p>
+                break;
+            case State.NeedCredits:
+                <p class="answer-message" lang="@TextLang">@X("followUpNoCredits") <a href="@($"/{Lang}/pakete")">@X("buyMore")</a></p>
+                break;
+        }
+
+        @if (_state != State.Working)
+        {
+            <section class="case-ask" lang="@TextLang">
+                <h2>@X("followUpTitle")</h2>
+                <form method="post" @formname="nachfrage" @onsubmit="SubmitAsync">
+                    <AntiforgeryToken />
+                    <label class="visually-hidden" for="follow-up">@X("followUpTitle")</label>
+                    <textarea id="follow-up" name="FollowUp" rows="3" maxlength="@PageOptions.MaxQuestionLength" required></textarea>
+                    <p class="consult-notice" role="note">@T["ConsultationNotice"]</p>
+                    @* Перед отправкой всегда видно, спишется ли ответ (решение владельца 08.11.2026) *@
+                    <p class="case-ask__price">@PriceLine</p>
+                    <button class="button" type="submit">@X("followUpButton")</button>
+                </form>
+            </section>
+        }
+        <Disclaimer />
+        <p class="report-link"><a href="@ErrorReports.LinkFor(Lang, $"/{Lang}/konto/fragen")">@T["ReportError"]</a></p>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [Parameter] public Guid Id { get; set; }
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+    [SupplyParameterFromForm(FormName = "nachfrage")] public string? FollowUp { get; set; }
+
+    private enum State { None, Working, Failed, Unavailable, RateLimited, NeedCredits }
+
+    private State _state;
+    private string? _error;
+    private ConsultationCase? _case;
+    private Guid? _accountId;
+    private int _balance;
+
+    private string TextLang => Offer.TextLanguage(Lang);
+    private string X(string key, params object[] args) => Offer.Text(Lang, key, args);
+
+    private bool NextIsFree => _case is { } c && Cases.NextFollowUpIsFree(c);
+
+    private string PriceLine => NextIsFree ? X("followUpFree")
+        : !Packages.ChargeQuestions ? X("followUpTestMode")
+        : _balance > 0 ? X("followUpCharged", _balance)
+        : X("followUpNoCredits");
+
+    private CancellationToken Ct => HttpContext?.RequestAborted ?? default;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Packages.Enabled || !SupportedLanguages.IsSupported(Lang))
+        {
+            Nav.NotFound();
+            return;
+        }
+        var account = await AccountSession.CurrentAsync(HttpContext, Ledger, Ct);
+        if (account is null)
+        {
+            Nav.NavigateTo($"/{Lang}/konto/anmelden?zurueck={Uri.EscapeDataString($"/{Lang}/konto/fragen/{Id:N}")}");
+            return;
+        }
+        _accountId = account.Id;
+        _case = await Cases.GetAsync(account.Id, Id, Ct);
+        _balance = await Ledger.BalanceAsync(account.Id, Ct);
+    }
+
+    private async Task SubmitAsync()
+    {
+        if (_case is not { } item || _accountId is not { } account) return;
+        var question = FollowUp?.Trim() ?? "";
+        if (question.Length == 0) return;
+        if (question.Length > PageOptions.MaxQuestionLength) question = question[..PageOptions.MaxQuestionLength];
+
+        if (!Limiter.TryAcquire(HttpContext?.Connection.RemoteIpAddress?.ToString() ?? "unknown"))
+        {
+            _state = State.RateLimited;
+            return;
+        }
+
+        // Первое уточнение — бесплатно; дальше — 1 ответ из пакета (до вызова модели; без ответа — возврат)
+        long? consumption = null;
+        if (!NextIsFree && Packages.ChargeQuestions)
+        {
+            consumption = await Ledger.TryConsumeAsync(account, Ct);
+            if (consumption is null)
+            {
+                _state = State.NeedCredits;
+                return;
+            }
+        }
+
+        _state = State.Working;
+        await Task.Yield();
+
+        try
+        {
+            var result = await Consultation.AnswerAsync(question, Lang, Ct, CaseAnswer.History(item));
+            Logger.LogInformation("Уточнение в деле: статус {Status}, ссылок {Citations}, {Seconds:F1} с, модель {Model}",
+                result.Status, result.Citations.Count, result.Duration.TotalSeconds, result.Model);
+            if (result.Status == ConsultationStatus.Answer && result.Citations.All(c => c.Kind != CitationKind.Invented))
+            {
+                await Cases.AddAsync(account, item.Id, CaseAnswer.ToEntry(question, result, consumption is not null), CancellationToken.None);
+                _case = await Cases.GetAsync(account, item.Id, CancellationToken.None);
+                _balance = await Ledger.BalanceAsync(account, CancellationToken.None);
+                _state = State.None;
+                return;
+            }
+            _state = State.Failed;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException || !Ct.IsCancellationRequested)
+        {
+            // Любой сбой — честное «Сервис сейчас недоступен» и возврат ответа, а не зависшая страница
+            Logger.LogWarning(ex, "Уточнение недоступно: {Error}", ex.GetType().Name);
+            _error = ex.ToString();
+            _state = State.Unavailable;
+        }
+        // Ответа по существу не было — ответ из пакета возвращается
+        if (consumption is { } id && !Offer.ChargeRefusals)
+            await Ledger.RefundAsync(account, id, "FollowUp" + _state, CancellationToken.None);
+    }
+}

@@ -1,0 +1,95 @@
+@using GesetzPortal.Ai.Consultation
+@using GesetzPortal.Web.Consultation
+@inject IStringLocalizer<SharedResource> T
+
+@* Ответ консультации как документ (C11, D4): вопрос, «Как понят вопрос», «Вывод», «Срок», «Обоснование»; нормы сбоку
+   (на телефоне — под ответом). Общий для страницы вопроса и «дела» (Q28): в деле раздел подписан номером. *@
+<article class="answer" aria-label="@(Heading ?? T["QuestionHeading"])">
+    <div class="answer__main">
+        <section class="answer__question">
+            <h2>@(QuestionLabel ?? T["QuestionLabel"])</h2>
+            <blockquote>@Question</blockquote>
+        </section>
+
+        @if (Sections.Understood is { } understood)
+        {
+            <section class="answer__understood">
+                <h2>@T["AnswerUnderstood"]</h2>
+                @((MarkupString)Html.Paragraph(understood))
+            </section>
+        }
+
+        <section class="answer__result">
+            <h2>@T["AnswerResult"]</h2>
+            @((MarkupString)Html.Paragraph(Sections.Result))
+        </section>
+
+        @if (Sections.Frist is { } frist)
+        {
+            @* Срок — отдельной заметной строкой (решение владельца) *@
+            <p class="answer__frist"><strong>@T["AnswerFrist"]</strong> @((MarkupString)Html.Line(frist))</p>
+        }
+
+        @if (Sections.Reasoning.Count > 0)
+        {
+            <section class="answer__reasoning">
+                <h2>@T["AnswerReasoning"]</h2>
+                @foreach (var p in Sections.Reasoning)
+                {
+                    @((MarkupString)Html.Paragraph(p))
+                }
+            </section>
+        }
+    </div>
+
+    <aside class="answer__norms" aria-label="@T["AnswerNorms"]">
+        <h2>@T["AnswerNorms"]</h2>
+        @foreach (var n in Cited)
+        {
+            @NormItem(n)
+        }
+        @if (Other.Count > 0)
+        {
+            <details class="answer__more">
+                <summary>@T["AnswerMoreNorms"] <span class="count">@Other.Count</span></summary>
+                @foreach (var n in Other)
+                {
+                    @NormItem(n)
+                }
+            </details>
+        }
+    </aside>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public string Lang { get; set; } = "";
+    [Parameter, EditorRequired] public string Question { get; set; } = "";
+    [Parameter, EditorRequired] public AnswerSections Sections { get; set; } = null!;
+    [Parameter, EditorRequired] public AnswerHtml Html { get; set; } = null!;
+    [Parameter] public IReadOnlyList<ContextNorm> Cited { get; set; } = [];
+    [Parameter] public IReadOnlyList<ContextNorm> Other { get; set; } = [];
+
+    /// <summary>Подпись над вопросом: «Ваш вопрос» или, в деле, «Уточнение».</summary>
+    [Parameter] public string? QuestionLabel { get; set; }
+
+    [Parameter] public string? Heading { get; set; }
+
+    /// <summary>
+    /// Норма в колонке: заголовок — ссылка на страницу нормы в новой вкладке (раздел 8 задания); текст нормы раскрывается
+    /// на месте (&lt;details&gt;, без JavaScript).
+    /// </summary>
+    private RenderFragment NormItem(ContextNorm n) =>
+        @<div class="answer-norm" id="@AnswerHtml.NormAnchor(n.LawSlug, n.Segment)">
+            <a class="answer-norm__head" href="@Citation.UrlFor(Lang, n.LawSlug, n.Segment)" target="_blank" rel="noopener">
+                <span class="answer-norm__citation" lang="de">@n.Citation@((MarkupString)AnswerHtml.NewTabMarkup(T["NewTabHint"]))</span>
+                @if (n.Title is { } title)
+                {
+                    <span class="answer-norm__title" lang="de">@title</span>
+                }
+            </a>
+            <details class="answer-norm__text">
+                <summary>@T["AnswerNormText"]</summary>
+                <div lang="de">@((MarkupString)AnswerHtml.NormText(n.Text))</div>
+            </details>
+        </div>;
+}

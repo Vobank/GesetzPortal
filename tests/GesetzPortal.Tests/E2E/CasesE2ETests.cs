@@ -1,0 +1,115 @@
+using System.Text.RegularExpressions;
+using Microsoft.Playwright;
+
+namespace GesetzPortal.Tests.E2E;
+
+/// <summary>
+/// «Дело» (решения владельца 08.11.2026, Q28, вариант А) на телефоне, с локальной моделью: вопрос → ответ сохранён в деле →
+/// первое уточнение бесплатно (видно до отправки) → второе — 1 ответ из пакета (видно до отправки) → «Удалить дело» с
+/// подтверждением «Удалить? Это нельзя отменить.» → дела нет.
+/// </summary>
+[Collection("E2E")]
+[Trait("Category", "E2E")]
+public class CasesE2ETests(SiteFixture site)
+{
+    private string Url(string path) => site.BaseUrl + path;
+
+    private static async Task ShotAsync(IPage page, string name)
+    {
+        // GESETZPORTAL_SHOTS=<папка> — снимки для владельца
+        if (Environment.GetEnvironmentVariable("GESETZPORTAL_SHOTS") is { Length: > 0 } dir)
+        {
+            Directory.CreateDirectory(dir);
+            await page.ScreenshotAsync(new() { Path = Path.Combine(dir, name + ".png"), FullPage = true });
+        }
+    }
+
+    [E2EFact]
+    public async Task Question_becomes_a_case_follow_up_price_is_shown_and_the_case_can_be_deleted()
+    {
+        var email = $"e2e-case-{Guid.NewGuid():N}@example.de";
+        Guid? accountId = null;
+        try
+        {
+            var page = await site.PhoneAsync();
+            page.SetDefaultTimeout(180_000);   // ответ локальной модели — до пары минут
+            var console = new List<string>();
+            page.Console += (_, m) => { if (m.Type is "error" or "warning") console.Add(m.Text); };
+            page.PageError += (_, e) => console.Add("pageerror: " + e);
+
+            // Вход по ссылке (письмо — в память проверки)
+            await page.GotoAsync(Url("/ru/konto/anmelden"));
+            await page.FillAsync("#email", email);
+            await page.ClickAsync(".package-form button[type=submit]");
+            await page.WaitForURLAsync(new Regex("gesendet=1"));
+            Assert.True(site.Mail.LoginLinks.TryGetValue(email, out var link));
+            await page.GotoAsync(link!);
+            await page.ClickAsync("form[action*='/konto-aktion/anmelden/'] button");
+            await page.WaitForURLAsync(new Regex("/ru/konto"));
+            accountId = await site.AccountIdAsync(email);
+
+            // Вопрос → ответ → «Сохранено как дело № 1»
+            await page.GotoAsync(Url("/ru/frage"));
+            await page.FillAsync("#question", "Может ли арендодатель расторгнуть договор аренды квартиры, если она нужна ему самому?");
+            await page.ClickAsync(".question-form button[type=submit]");
+            var saved = page.Locator(".case-saved a");
+            await Assertions.Expect(saved).ToBeVisibleAsync(new() { Timeout = 180_000 });
+            await Assertions.Expect(page.Locator(".case-saved")).ToContainTextAsync("дело № 1");
+            await saved.ClickAsync();
+            await page.WaitForURLAsync(new Regex("/ru/konto/fragen/[0-9a-f]{32}$"));
+
+            await Assertions.Expect(page.Locator(".case-section")).ToHaveCountAsync(1);
+            await Assertions.Expect(page.Locator(".case-ask__price")).ToContainTextAsync("бесплатно");
+            await ShotAsync(page, "ru-360-delo-1");
+
+            // Первое уточнение — бесплатно
+            await page.FillAsync("#follow-up", "А если я живу в этой квартире больше десяти лет?");
+            await page.ClickAsync(".case-ask button[type=submit]");
+            try
+            {
+                await Assertions.Expect(page.Locator(".case-section")).ToHaveCountAsync(2, new() { Timeout = 180_000 });
+            }
+            catch (PlaywrightException)
+            {
+                // Что показала страница вместо второго раздела — в сообщение об ошибке
+                if (Environment.GetEnvironmentVariable("GESETZPORTAL_E2E_LOG") is { Length: > 0 } log)
+                    await File.WriteAllTextAsync(log + ".html", await page.ContentAsync());
+                throw new Xunit.Sdk.XunitException("Уточнение не добавилось. Страница: " +
+                    string.Join(" | ", await page.Locator(".answer-message, .answer-working, .case-ask__price, .dev-error").AllInnerTextsAsync())
+                    + " || Консоль: " + string.Join(" | ", console));
+            }
+            await Assertions.Expect(page.Locator(".case-section").Nth(1)).ToContainTextAsync("Уточнение 1");
+            // Следующее — из пакета, и это видно до отправки
+            await Assertions.Expect(page.Locator(".case-ask__price")).ToContainTextAsync("спишется 1 ответ из пакета");
+            await ShotAsync(page, "ru-360-delo-2-utochnenie");
+
+            // «Мои вопросы» — дело в списке
+            await page.GotoAsync(Url("/ru/konto/fragen"));
+            await Assertions.Expect(page.Locator(".cases li")).ToHaveCountAsync(1);
+            await ShotAsync(page, "ru-360-moi-voprosy");
+            await page.Locator(".cases a").ClickAsync();
+
+            // Удалить — с подтверждением, сразу и без восстановления
+            await page.Locator(".case-meta a[href$='/loeschen']").ClickAsync();
+            await Assertions.Expect(page.Locator(".answer-message")).ToContainTextAsync("Удалить? Это нельзя отменить.");
+            await ShotAsync(page, "ru-360-udalit");
+            await page.ClickAsync("form[action*='/konto-aktion/fall-loeschen/'] button[type=submit]");
+            await page.WaitForURLAsync(new Regex("/ru/konto/fragen\\?geloescht=1$"));
+            await Assertions.Expect(page.Locator(".cases li")).ToHaveCountAsync(0);
+        }
+        finally
+        {
+            if (accountId is { } id) await site.DeleteTestAccountAsync(id);
+            await site.DeleteTestLoginLinksAsync(email);
+        }
+    }
+
+    [E2EFact]
+    public async Task Someone_elses_case_is_not_shown()
+    {
+        var page = await site.PhoneAsync();
+        // Без входа — ко входу; чужой номер дела после входа — «такого дела нет» (проверено в CaseStoreTests)
+        await page.GotoAsync(Url($"/ru/konto/fragen/{Guid.NewGuid():N}"));
+        await page.WaitForURLAsync(new Regex("/ru/konto/anmelden"));
+    }
+}

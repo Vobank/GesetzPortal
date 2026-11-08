@@ -55,6 +55,9 @@ builder.Services.AddSingleton(GesetzPortal.Infrastructure.Packages.PackageOffer.
 builder.Services.AddSingleton(GesetzPortal.Infrastructure.Packages.AnswerExamples.Load());
 builder.Services.AddTransient<GesetzPortal.Infrastructure.Packages.CreditLedger>();
 builder.Services.AddTransient<GesetzPortal.Infrastructure.Packages.LoginLinks>();
+// «Дела» (Q28): вопрос и уточнения; удаление по сроку — фоновая очистка (только при включённых пакетах)
+builder.Services.AddTransient<GesetzPortal.Infrastructure.Cases.CaseStore>();
+if (packageOptions.Enabled) builder.Services.AddHostedService<GesetzPortal.Web.Cases.CaseCleanupService>();
 builder.Services.AddSingleton<GesetzPortal.Infrastructure.Packages.IPackageMailer, GesetzPortal.Infrastructure.Packages.DevelopmentLogMailer>();
 builder.Services.AddSingleton<GesetzPortal.Infrastructure.Packages.IPaymentProvider, GesetzPortal.Infrastructure.Packages.TestPaymentProvider>();
 // Редакционная проверка и сообщения об ошибках для владельца (D46) — только локально, файлы репозитория

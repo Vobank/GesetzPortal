@@ -14,6 +14,7 @@
 @inject GesetzPortal.Web.Packages.PackageOptions Packages
 @inject GesetzPortal.Infrastructure.Packages.PackageOffer Offer
 @inject GesetzPortal.Infrastructure.Packages.CreditLedger Ledger
+@inject GesetzPortal.Infrastructure.Cases.CaseStore Cases
 @inject IStringLocalizer<SharedResource> T
 
 <PageTitle>@T["QuestionHeading"] – GesetzPortal</PageTitle>
@@ -151,63 +152,16 @@
             <Disclaimer />
             break;
 
-        case State.Answer when _result is { } r && _sections is { } s && _html is { } html:
-            <article class="answer" aria-label="@T["QuestionHeading"]">
-                <div class="answer__main">
-                    <section class="answer__question">
-                        <h2>@T["QuestionLabel"]</h2>
-                        <blockquote>@r.Context.Question</blockquote>
-                    </section>
-
-                    @if (s.Understood is { } understood)
-                    {
-                        <section class="answer__understood">
-                            <h2>@T["AnswerUnderstood"]</h2>
-                            @((MarkupString)html.Paragraph(understood))
-                        </section>
-                    }
-
-                    <section class="answer__result">
-                        <h2>@T["AnswerResult"]</h2>
-                        @((MarkupString)html.Paragraph(s.Result))
-                    </section>
-
-                    @if (s.Frist is { } frist)
-                    {
-                        @* Срок — отдельной заметной строкой (решение владельца) *@
-                        <p class="answer__frist"><strong>@T["AnswerFrist"]</strong> @((MarkupString)html.Line(frist))</p>
-                    }
-
-                    @if (s.Reasoning.Count > 0)
-                    {
-                        <section class="answer__reasoning">
-                            <h2>@T["AnswerReasoning"]</h2>
-                            @foreach (var p in s.Reasoning)
-                            {
-                                @((MarkupString)html.Paragraph(p))
-                            }
-                        </section>
-                    }
-                </div>
-
-                <aside class="answer__norms" aria-labelledby="answer-norms">
-                    <h2 id="answer-norms">@T["AnswerNorms"]</h2>
-                    @foreach (var n in _cited)
-                    {
-                        @NormItem(n, html)
-                    }
-                    @if (_other.Count > 0)
-                    {
-                        <details class="answer__more">
-                            <summary>@T["AnswerMoreNorms"] <span class="count">@_other.Count</span></summary>
-                            @foreach (var n in _other)
-                            {
-                                @NormItem(n, html)
-                            }
-                        </details>
-                    }
-                </aside>
-            </article>
+        case State.Answer when _result is { } r && _rendered is { } view:
+            <AnswerView Lang="@Lang" Question="@r.Context.Question" Sections="view.Sections" Html="view.Html" Cited="view.Cited" Other="view.Other" />
+            @if (_savedCase is { } saved)
+            {
+                @* «Дело» (Q28): ответ сохранён в аккаунте — уточнение и возврат к ответу там *@
+                <p class="case-saved" lang="@Offer.TextLanguage(Lang)">
+                    @Offer.Text(Lang, "caseSaved", saved.Number)
+                    <a href="@($"/{Lang}/konto/fragen/{saved.Id:N}")">@Offer.Text(Lang, "caseAskMore") →</a>
+                </p>
+            }
             <HelpBlock Area="_area" />
             <Disclaimer />
             <p class="report-link"><a href="@ErrorReports.LinkFor(Lang, $"/{Lang}/frage")">@T["ReportError"]</a></p>
@@ -233,7 +187,8 @@
 
     protected override async Task OnInitializedAsync()
     {
-        if (!Packages.ChargeQuestions) return;
+        // Кто вошёл: списание из пакета (ChargeQuestions) и «дело» с ответом (Q28) — при включённых пакетах
+        if (!Packages.Enabled) return;
         var account = await GesetzPortal.Web.Packages.AccountSession.CurrentAsync(HttpContext, Ledger, HttpContext?.RequestAborted ?? default);
         _accountId = account?.Id;
         if (account is not null) _balance = await Ledger.BalanceAsync(account.Id, HttpContext?.RequestAborted ?? default);
@@ -251,11 +206,9 @@
 
     private State _state;
     private ConsultationResult? _result;
-    private AnswerSections? _sections;
-    private AnswerHtml? _html;
+    private GesetzPortal.Web.Cases.RenderedAnswer? _rendered;
     private LegalArea? _area;
-    private List<ContextNorm> _cited = [];
-    private List<ContextNorm> _other = [];
+    private GesetzPortal.Core.Cases.ConsultationCase? _savedCase;
 
     /// <summary>Те же нормы на странице поиска — по короткой ссылке, вопрос не в адресе (D24).</summary>
     private string SearchUrl => string.IsNullOrWhiteSpace(Question) ? $"/{Lang}/suche" : $"/{Lang}/suche/{Store.Add(Question)}";
@@ -317,15 +270,14 @@
             switch (result.Status)
             {
                 case ConsultationStatus.Answer:
-                    _sections = AnswerParser.Split(result.Text);
-                    _html = new AnswerHtml(result.Citations, Lang, T["AnswerUnchecked"], T["NewTabHint"]);
-                    var cited = result.Citations.Where(c => c.Kind == CitationKind.Shown)
-                        .Select(c => (c.LawSlug, c.Segment)).Distinct().ToList();
-                    _cited = cited.Select(c => result.Context.Norms.FirstOrDefault(n => n.LawSlug == c.LawSlug && n.Segment == c.Segment))
-                        .OfType<ContextNorm>().ToList();
-                    _other = result.Context.Norms.Except(_cited).ToList();
-                    _area = await AreaOfAsync(_cited.Select(n => n.LawSlug).FirstOrDefault());
+                    _rendered = GesetzPortal.Web.Cases.CaseAnswer.Render(result.Text, result.Context.Norms, result.Citations, Lang,
+                        T["AnswerUnchecked"], T["NewTabHint"]);
+                    _area = await AreaOfAsync(_rendered.Cited.Select(n => n.LawSlug).FirstOrDefault());
                     _state = State.Answer;
+                    // «Дело» (Q28): ответ того, кто вошёл, сохраняется — к нему можно вернуться и задать уточнение
+                    if (_accountId is { } owner)
+                        _savedCase = await Cases.CreateAsync(owner, Lang,
+                            GesetzPortal.Web.Cases.CaseAnswer.ToEntry(question, result, charged: _consumption is not null), CancellationToken.None);
                     break;
                 case ConsultationStatus.OffTopic:
                     _state = State.OffTopic;
@@ -348,23 +300,4 @@
 
     private async Task<LegalArea?> AreaOfAsync(string? lawSlug) =>
         lawSlug is null ? null : (await Reader.GetLawAsync(lawSlug, CancellationToken.None))?.Area;
-
-    /// <summary>
-    /// Норма в колонке: заголовок — ссылка на страницу нормы в новой вкладке (раздел 8 задания); текст нормы раскрывается
-    /// на месте (&lt;details&gt;, без JavaScript).
-    /// </summary>
-    private RenderFragment NormItem(ContextNorm n, AnswerHtml html) =>
-        @<div class="answer-norm" id="@AnswerHtml.NormAnchor(n.LawSlug, n.Segment)">
-            <a class="answer-norm__head" href="@Citation.UrlFor(Lang, n.LawSlug, n.Segment)" target="_blank" rel="noopener">
-                <span class="answer-norm__citation" lang="de">@n.Citation@((MarkupString)AnswerHtml.NewTabMarkup(T["NewTabHint"]))</span>
-                @if (n.Title is { } title)
-                {
-                    <span class="answer-norm__title" lang="de">@title</span>
-                }
-            </a>
-            <details class="answer-norm__text">
-                <summary>@T["AnswerNormText"]</summary>
-                <div lang="de">@((MarkupString)AnswerHtml.NormText(n.Text))</div>
-            </details>
-        </div>;
 }

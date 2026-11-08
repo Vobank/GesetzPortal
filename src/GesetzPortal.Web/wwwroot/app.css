@@ -2187,6 +2187,40 @@ a.learn-option:hover { border-color: var(--accent); color: var(--accent); text-d
 .package-example figcaption { margin-block-start: var(--space-3); font-size: 0.875rem; color: var(--ink-faint); }
 .package-example figcaption a { font-weight: 600; margin-inline-start: var(--space-2); white-space: nowrap; }
 
+/* «Дело» (Q28, вариант А): разделы с номером, ответ — как документ; уточнение внизу; «Мои вопросы» — список */
+.account-actions { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+.case-saved { margin-block: var(--space-4); padding: var(--space-3) var(--space-4); border-inline-start: 3px solid var(--accent); background: var(--accent-soft); border-radius: var(--radius); }
+.case-saved a { font-weight: 600; margin-inline-start: var(--space-2); white-space: nowrap; }
+.case-head .kicker { margin: 0 0 var(--space-1); }
+.case-head h1 { font-family: var(--font-ui); font-size: 1.5rem; }
+.case-meta { margin: var(--space-2) 0 0; font-size: 0.875rem; color: var(--ink-faint); }
+.case-section { border-block-start: 1px solid var(--rule-strong); padding-block-start: var(--space-4); margin-block-start: var(--space-6); }
+.case-section .answer { border-block-start: 0; padding-block-start: 0; }
+.case-section__head { display: flex; align-items: baseline; gap: var(--space-3); margin-block-end: var(--space-3); }
+.case-section__no {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 2rem; height: 2rem; padding: 0 var(--space-2);
+    border: 1px solid var(--accent); border-radius: var(--radius);
+    color: var(--accent); font-weight: 600; font-size: 0.9375rem;
+}
+.case-section__head h2 { font-family: var(--font-ui); font-size: 1.125rem; margin: 0; }
+.case-section__date { margin-inline-start: auto; font-size: 0.8125rem; color: var(--ink-faint); white-space: nowrap; }
+.case-ask { margin-block: var(--space-6) var(--space-4); padding: var(--space-4) var(--space-5); border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--surface); max-width: var(--measure); }
+.case-ask h2 { font-family: var(--font-ui); font-size: 1.0625rem; margin: 0 0 var(--space-2); }
+.case-ask textarea { width: 100%; min-height: 5rem; font: inherit; padding: var(--space-3); border: 1px solid var(--field-border); border-radius: var(--radius); background: var(--field-bg); }
+.case-ask__price { font-size: 0.9375rem; font-weight: 600; color: var(--ink); }
+.cases { list-style: none; margin: var(--space-4) 0 0; padding: 0; border-block-start: 1px solid var(--rule); }
+.cases li { border-block-end: 1px solid var(--rule); }
+.cases a { display: grid; gap: var(--space-1); padding: var(--space-3) 0; min-height: var(--tap); text-decoration: none; color: var(--ink); }
+.cases__number { font-size: 0.8125rem; font-weight: 600; color: var(--accent); }
+.cases__title { font-family: var(--font-text); font-size: 1.125rem; }
+.cases__meta { font-size: 0.875rem; color: var(--ink-faint); }
+.cases a:hover .cases__title { color: var(--accent); text-decoration: underline; }
+.case-delete__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.button--danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.button--danger:hover { background: color-mix(in srgb, var(--danger) 85%, #000); border-color: var(--danger); color: #fff; }
+@media (prefers-color-scheme: dark) { .button--danger, .button--danger:hover { color: #16191e; } }
+
 /* Пример ответа целиком — без колонки норм (ссылки ведут на страницы норм) */
 .answer.answer--example { grid-template-columns: minmax(0, 1fr); margin-block-end: var(--space-5); }
 

@@ -29,6 +29,98 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
 
             modelBuilder.HasSequence<int>("ReceiptNumbers");
 
+            modelBuilder.Entity("GesetzPortal.Core.Cases.CaseEntry", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("AnswerText")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("CaseId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("Charged")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("CitationsJson")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Model")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("NormsJson")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Question")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CaseId", "Position")
+                        .IsUnique();
+
+                    b.ToTable("CaseEntries");
+                });
+
+            modelBuilder.Entity("GesetzPortal.Core.Cases.ConsultationCase", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AccountId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Language")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<DateTimeOffset>("LastActivityAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Number")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LastActivityAt");
+
+                    b.HasIndex("AccountId", "Number")
+                        .IsUnique();
+
+                    b.ToTable("ConsultationCases");
+                });
+
             modelBuilder.Entity("GesetzPortal.Core.Consultation.RefusalLawCount", b =>
                 {
                     b.Property<long>("Id")
@@ -886,6 +978,24 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                     b.ToTable("TranslatedNormTitles");
                 });
 
+            modelBuilder.Entity("GesetzPortal.Core.Cases.CaseEntry", b =>
+                {
+                    b.HasOne("GesetzPortal.Core.Cases.ConsultationCase", null)
+                        .WithMany("Entries")
+                        .HasForeignKey("CaseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("GesetzPortal.Core.Cases.ConsultationCase", b =>
+                {
+                    b.HasOne("GesetzPortal.Core.Packages.CustomerAccount", null)
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("GesetzPortal.Core.Glossary.LegalTerm", b =>
                 {
                     b.HasOne("GesetzPortal.Core.Laws.Norm", "PrimaryNorm")
@@ -1049,6 +1159,11 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                         .HasForeignKey("NormId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("GesetzPortal.Core.Cases.ConsultationCase", b =>
+                {
+                    b.Navigation("Entries");
                 });
 
             modelBuilder.Entity("GesetzPortal.Core.Glossary.LegalTerm", b =>

@@ -246,6 +246,8 @@ public sealed class CreditLedger(GesetzPortalDbContext db, PackageOffer offer, T
         account.DeletedAt = time.GetUtcNow();
         await db.SaveChangesAsync(ct);
         if (email is not null) await db.LoginTokens.Where(t => t.Email == email).ExecuteDeleteAsync(ct);
+        // «Дела» с вопросами и ответами — тоже сразу (Q28)
+        await db.ConsultationCases.Where(c => c.AccountId == accountId).ExecuteDeleteAsync(ct);
     }
 
     private async Task<bool> LockAccountAsync(Guid accountId, CancellationToken ct) =>

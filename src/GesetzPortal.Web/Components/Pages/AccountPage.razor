@@ -40,7 +40,10 @@
             }
 
             <p class="account-balance"><span>@X("balance")</span> <strong>@_balance</strong></p>
-            <p><a class="button" href="@($"/{Lang}/pakete")">@X("buyMore")</a></p>
+            <p class="account-actions">
+                <a class="button" href="@($"/{Lang}/konto/fragen")">@X("casesTitle")</a>
+                <a class="button-secondary" href="@($"/{Lang}/pakete")">@X("buyMore")</a>
+            </p>
 
             @if (_withdrawable.Count > 0)
             {

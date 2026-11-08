@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.Playwright;
 
 namespace GesetzPortal.Tests.E2E;
@@ -53,7 +54,13 @@ public sealed class SiteFixture : IAsyncLifetime
             // Страница вопроса — только из остатка пакета (шаг h): так проверяется связь с пакетами
             .UseSetting("Packages:QuestionsNeedCredits", "true")
             // Письма пакетов (ссылка для входа, подтверждение отзыва) — в память проверки, а не в журнал
-            .ConfigureTestServices(s => s.AddSingleton<GesetzPortal.Infrastructure.Packages.IPackageMailer>(Mail)));
+            .ConfigureTestServices(s => s.AddSingleton<GesetzPortal.Infrastructure.Packages.IPackageMailer>(Mail))
+            // GESETZPORTAL_E2E_LOG=<файл> — журнал сайта во время проверок (поиск причины сбоя)
+            .ConfigureLogging(l =>
+            {
+                if (Environment.GetEnvironmentVariable("GESETZPORTAL_E2E_LOG") is { Length: > 0 } file)
+                    l.AddProvider(new FileLoggerProvider(file));
+            }));
         _factory.UseKestrel(0);
         _factory.StartServer();
         var addresses = _factory.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses;
@@ -369,5 +376,32 @@ public class PhoneE2ETests(SiteFixture site)
         await page.Locator(".letter-short .topic-refs a").First.ClickAsync();
         await page.WaitForURLAsync(new Regex("/ru/gesetze/"));
         await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("§");
+    }
+}
+
+/// <summary>Журнал сайта в файл — только для разбора сбоев проверок в браузере (GESETZPORTAL_E2E_LOG).</summary>
+public sealed class FileLoggerProvider(string path) : Microsoft.Extensions.Logging.ILoggerProvider
+{
+    private readonly object _lock = new();
+
+    public Microsoft.Extensions.Logging.ILogger CreateLogger(string categoryName) => new FileLogger(this, categoryName);
+
+    public void Dispose() { }
+
+    private void Write(string line)
+    {
+        lock (_lock) File.AppendAllText(path, line + Environment.NewLine);
+    }
+
+    private sealed class FileLogger(FileLoggerProvider owner, string category) : Microsoft.Extensions.Logging.ILogger
+    {
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public bool IsEnabled(Microsoft.Extensions.Logging.LogLevel logLevel) => logLevel >= Microsoft.Extensions.Logging.LogLevel.Information;
+        public void Log<TState>(Microsoft.Extensions.Logging.LogLevel logLevel, Microsoft.Extensions.Logging.EventId eventId, TState state,
+            Exception? exception, Func<TState, Exception?, string> formatter)
+        {
+            if (!IsEnabled(logLevel)) return;
+            owner.Write($"{DateTime.Now:HH:mm:ss.fff} {logLevel} {category}: {formatter(state, exception)}{(exception is null ? "" : Environment.NewLine + exception)}");
+        }
     }
 }

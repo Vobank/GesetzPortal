@@ -36,6 +36,11 @@ public sealed class GesetzPortalDbContext(DbContextOptions<GesetzPortalDbContext
 
     public DbSet<GesetzPortal.Core.Packages.LoginToken> LoginTokens => Set<GesetzPortal.Core.Packages.LoginToken>();
 
+    /// <summary>«Дела»: вопрос и уточнения (Q28).</summary>
+    public DbSet<GesetzPortal.Core.Cases.ConsultationCase> ConsultationCases => Set<GesetzPortal.Core.Cases.ConsultationCase>();
+
+    public DbSet<GesetzPortal.Core.Cases.CaseEntry> CaseEntries => Set<GesetzPortal.Core.Cases.CaseEntry>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // Расширение pgvector для смыслового поиска

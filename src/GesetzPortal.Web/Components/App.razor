@@ -21,7 +21,7 @@
 
 <body>
     <Routes />
-    @* blazor.web.js (~47 КБ) — только на странице ответа: там потоковый вывод (StreamRendering). Остальные страницы —
+    @* blazor.web.js (~47 КБ) — только на странице ответа и в «деле»: там потоковый вывод (StreamRendering). Остальные страницы —
        обычный HTML без интерактивных частей (D32); окно переподключения не нужно *@
     @if (NeedsBlazorScript)
     {
@@ -42,7 +42,9 @@
     [Inject] public GesetzPortal.Web.Consultation.SeoOptions Seo { get; set; } = null!;
 
     /// <summary>Страница ответа /{язык}/frage — единственная с потоковым выводом.</summary>
-    private bool NeedsBlazorScript => HttpContext?.Request.Path.Value?.Split('/', StringSplitOptions.RemoveEmptyEntries) is [_, "frage", ..];
+    // Потоковый вывод: страница ответа и «дело» с уточнением (Q28)
+    private bool NeedsBlazorScript => HttpContext?.Request.Path.Value?.Split('/', StringSplitOptions.RemoveEmptyEntries) is [_, "frage", ..]
+        or [_, "konto", "fragen", _];
 
     private bool IsLearning => HttpContext?.Request.Path.Value?.Split('/', StringSplitOptions.RemoveEmptyEntries) is [_, "lernen", ..];
 

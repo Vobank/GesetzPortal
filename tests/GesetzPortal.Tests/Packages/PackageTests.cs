@@ -314,7 +314,7 @@ public class CreditLedgerDbTests
         });
     }
 
-    private static async Task WithTempDatabaseAsync(Func<DbContextOptions<GesetzPortalDbContext>, Task> test)
+    internal static async Task WithTempDatabaseAsync(Func<DbContextOptions<GesetzPortalDbContext>, Task> test)
     {
         var server = Environment.GetEnvironmentVariable("GESETZPORTAL_DB")
             ?? "Host=localhost;Port=5432;Database=gesetzportal;Username=gesetzportal;Password=dev_password_change_me";

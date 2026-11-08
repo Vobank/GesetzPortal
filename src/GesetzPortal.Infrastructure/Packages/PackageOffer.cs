@@ -20,6 +20,12 @@ public sealed class PackageOffer
 
     /// <summary>Общий потолок бесплатных ответов за календарный месяц по Берлину (Q4, вариант 3); 0 — без потолка.</summary>
     public int FreeCreditsMonthlyCap { get; init; }
+
+    /// <summary>«Дело» хранится столько месяцев после последнего вопроса (Q28; решение владельца 08.11.2026 — 3).</summary>
+    public int CaseRetentionMonths { get; init; } = 3;
+
+    /// <summary>Бесплатных уточнений в деле (решение владельца 08.11.2026 — первое бесплатно).</summary>
+    public int FreeFollowUps { get; init; } = 1;
     public bool ChargeRefusals { get; init; }
     public int WithdrawalDays { get; init; } = 14;
     public int LoginLinkMinutes { get; init; } = 30;
@@ -87,6 +93,8 @@ public sealed class PackageOffer
             VatPercent = file.VatPercent,
             FreeCreditsOnSignup = file.FreeCreditsOnSignup,
             FreeCreditsMonthlyCap = file.FreeCreditsMonthlyCap,
+            CaseRetentionMonths = file.CaseRetentionMonths,
+            FreeFollowUps = file.FreeFollowUps,
             ChargeRefusals = file.ChargeRefusals,
             WithdrawalDays = file.WithdrawalDays,
             LoginLinkMinutes = file.LoginLinkMinutes,
@@ -97,5 +105,5 @@ public sealed class PackageOffer
 
     private sealed record OfferFile(string TermsVersion, string Currency, int VatPercent, int FreeCreditsOnSignup, bool ChargeRefusals,
         int WithdrawalDays, int LoginLinkMinutes, List<PackageDefinition> Packages, Dictionary<string, Dictionary<string, string>> Texts,
-        int FreeCreditsMonthlyCap = 0);
+        int FreeCreditsMonthlyCap = 0, int CaseRetentionMonths = 3, int FreeFollowUps = 1);
 }

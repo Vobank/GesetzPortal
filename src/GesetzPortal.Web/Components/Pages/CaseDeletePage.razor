@@ -1,0 +1,74 @@
+@page "/{Lang}/konto/fragen/{Id:guid}/loeschen"
+@using GesetzPortal.Infrastructure.Cases
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Packages
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject CreditLedger Ledger
+@inject CaseStore Cases
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Удаление дела — с подтверждением «Удалить? Это нельзя отменить.» (решение владельца 08.11.2026). Работает без
+   JavaScript: отдельная страница с кнопкой; удаление — сразу и целиком, без восстановления. *@
+
+<PageTitle>@X("caseDelete") – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-narrow packages-page" lang="@Offer.TextLanguage(Lang)">
+    <Trail UpHref="@($"/{Lang}/konto/fragen/{Id:N}")" UpLabel="@(_number is { } n ? X("caseTitle", n) : X("casesTitle"))"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(X("casesTitle"), $"/{Lang}/konto/fragen"), new TrailItem(X("caseDelete"))])" />
+
+    @if (_number is null)
+    {
+        <p class="answer-message">@X("caseNotFound")</p>
+    }
+    else
+    {
+        <header class="page-head">
+            <h1>@X("caseDelete")</h1>
+            <p class="lede">@X("caseTitle", _number) — @_title</p>
+        </header>
+        <p class="answer-message" role="alert"><strong>@X("caseDeleteQuestion")</strong></p>
+        <form class="package-form" method="post" action="@($"/{Lang}/konto-aktion/fall-loeschen/{Id:N}")">
+            <AntiforgeryToken />
+            <div class="case-delete__actions">
+                <button class="button button--danger" type="submit">@X("caseDeleteConfirm")</button>
+                <a class="button-secondary" href="@($"/{Lang}/konto/fragen/{Id:N}")">@X("caseDeleteCancel")</a>
+            </div>
+        </form>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [Parameter] public Guid Id { get; set; }
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
+    private int? _number;
+    private string _title = "";
+
+    private string X(string key, params object[] args) => Offer.Text(Lang, key, args);
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang))
+        {
+            Nav.NotFound();
+            return;
+        }
+        var account = await AccountSession.CurrentAsync(HttpContext, Ledger, HttpContext?.RequestAborted ?? default);
+        if (account is null)
+        {
+            Nav.NavigateTo($"/{Lang}/konto/anmelden");
+            return;
+        }
+        if (await Cases.GetAsync(account.Id, Id, HttpContext?.RequestAborted ?? default) is { } item)
+        {
+            _number = item.Number;
+            _title = item.Title;
+        }
+    }
+}
