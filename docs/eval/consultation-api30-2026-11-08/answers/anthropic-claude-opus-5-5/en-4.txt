@@ -1,0 +1,23 @@
+STATUS: ANSWER
+The provided German provisions do not themselves list the criteria for refugee status. § 3 AsylG says that granting international protection (Zuerkennung des internationalen Schutzes) is governed by Chapters III to VI of Regulation (EU) 2024/1347. That Regulation is not among the provisions available here, so I cannot set out its substantive requirements.
+
+**Reasoning**
+
+- **Where the criteria are found:** § 3 Satz 1 AsylG states: „Die Zuerkennung des internationalen Schutzes richtet sich nach den Kapiteln III bis VI der Verordnung (EU) 2024/1347.“ The German Asylum Act (Asylgesetz) therefore refers to EU law for the conditions.
+
+- **Who decides:** In decisions on admissible applications for asylum, the Federal Office (Bundesamt) must expressly state whether the person is granted refugee status (Flüchtlingseigenschaft) or subsidiary protection status (Status subsidiären Schutzes). It must also state whether the person is recognised as entitled to asylum (Asylberechtigter) (§ 31 Abs. 2 Satz 1 AsylG).
+
+- **Exclusion for serious crimes:** For Article 14 Abs. 2 of Regulation (EU) 2024/1347, a particularly serious crime (besonders schwere Straftat) is assumed in two cases. The first is when certain conditions of the Residence Act (Aufenthaltsgesetz) referred to in that sentence are met. The second is when the Bundesamt has refrained from applying the corresponding protection rule of that Act (§ 3 Satz 2 AsylG).
+
+- **Related status:** Persons entitled to asylum (Asylberechtigte) enjoy in Germany the legal status under the Convention relating to the Status of Refugees (§ 2 Abs. 1 AsylG). Persons who were granted asylum in the former GDR territory before accession are treated as Asylberechtigte (§ 2 Abs. 3 AsylG).
+
+- **Definition in the Residence Act:** A person entitled to international protection (International Schutzberechtigter) is a foreigner who enjoys international protection within the meaning of Directive 2004/83/EC or Directive 2011/95/EU (§ 2 Abs. 13 AufenthG).
+
+- **End of the status:** Recognition and international protection lapse (erlöschen) in three cases (§ 72 Abs. 1 Satz 1 AsylG):
+  - the person clearly, voluntarily and in writing renounces them;
+  - the person acquires German citizenship or that of another Member State on their own application;
+  - the person later receives international protection in another Member State.
+
+The specific grounds, such as persecution or protected characteristics, are in Regulation (EU) 2024/1347 and cannot be answered from the provisions available here.
+
+Normen: § 3 AsylG, § 31 Abs. 2 AsylG, § 2 Abs. 1 und 3 AsylG, § 2 Abs. 13 AufenthG, § 72 Abs. 1 AsylG

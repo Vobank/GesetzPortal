@@ -1,0 +1,123 @@
+<norms>
+[1] § 24b EStG – Entlastungsbetrag für Alleinerziehende (Einkommensteuergesetz)
+(1) 1Allein stehende Steuerpflichtige können einen Entlastungsbetrag von der Summe der Einkünfte abziehen, wenn zu ihrem Haushalt mindestens ein Kind gehört, für das ihnen ein Freibetrag nach § 32 Absatz 6 oder Kindergeld zusteht. 2Die Zugehörigkeit zum Haushalt ist anzunehmen, wenn das Kind in der Wohnung des allein stehenden Steuerpflichtigen gemeldet ist. 3Ist das Kind bei mehreren Steuerpflichtigen gemeldet, steht der Entlastungsbetrag nach Satz 1 demjenigen Alleinstehenden zu, der die Voraussetzungen auf Auszahlung des Kindergeldes nach § 64 Absatz 2 Satz 1 erfüllt oder erfüllen würde in Fällen, in denen nur ein Anspruch auf einen Freibetrag nach § 32 Absatz 6 besteht. 4Voraussetzung für die Berücksichtigung ist die Identifizierung des Kindes durch die an dieses Kind vergebene Identifikationsnummer (§ 139b der Abgabenordnung). 5Ist das Kind nicht nach einem Steuergesetz steuerpflichtig (§ 139a Absatz 2 der Abgabenordnung), ist es in anderer geeigneter Weise zu identifizieren. 6Die nachträgliche Vergabe der Identifikationsnummer wirkt auf Monate zurück, in denen die Voraussetzungen der Sätze 1 bis 3 vorliegen.
+(2) 1Gehört zum Haushalt des allein stehenden Steuerpflichtigen ein Kind im Sinne des Absatzes 1, beträgt der Entlastungsbetrag im Kalenderjahr 4 260 Euro. 2Für jedes weitere Kind im Sinne des Absatzes 1 erhöht sich der Betrag nach Satz 1 um 240 Euro je weiterem Kind.
+(3) 1Allein stehend im Sinne des Absatzes 1 sind Steuerpflichtige, die nicht die Voraussetzungen für die Anwendung des Splitting-Verfahrens (§ 26 Absatz 1) erfüllen oder verwitwet sind und keine Haushaltsgemeinschaft mit einer anderen volljährigen Person bilden, es sei denn, für diese steht ihnen ein Freibetrag nach § 32 Absatz 6 oder Kindergeld zu oder es handelt sich um ein Kind im Sinne des § 63 Absatz 1 Satz 1, das einen Dienst nach § 32 Absatz 5 Satz 1 Nummer 1 und 2 leistet oder eine Tätigkeit nach § 32 Absatz 5 Satz 1 Nummer 3 ausübt. 2Ist die andere Person mit Haupt- oder Nebenwohnsitz in der Wohnung des Steuerpflichtigen gemeldet, wird vermutet, dass sie mit dem Steuerpflichtigen gemeinsam wirtschaftet (Haushaltsgemeinschaft). 3Diese Vermutung ist widerlegbar, es sei denn, der Steuerpflichtige und die andere Person leben in einer eheähnlichen oder lebenspartnerschaftsähnlichen Gemeinschaft.
+(4) Für jeden vollen Kalendermonat, in dem die Voraussetzungen des Absatzes 1 nicht vorgelegen haben, ermäßigt sich der Entlastungsbetrag nach Absatz 2 um ein Zwölftel.
+
+[2] § 31 EStG – Familienleistungsausgleich (Einkommensteuergesetz)
+1Die steuerliche Freistellung eines Einkommensbetrags in Höhe des Existenzminimums eines Kindes einschließlich der Bedarfe für Betreuung und Erziehung oder Ausbildung wird im gesamten Veranlagungszeitraum entweder durch die Freibeträge nach § 32 Absatz 6 oder durch Kindergeld nach Abschnitt X bewirkt. 2Soweit das Kindergeld dafür nicht erforderlich ist, dient es der Förderung der Familie. 3Im laufenden Kalenderjahr wird Kindergeld als Steuervergütung monatlich gezahlt. 4Bewirkt der Anspruch auf Kindergeld für den gesamten Veranlagungszeitraum die nach Satz 1 gebotene steuerliche Freistellung nicht vollständig und werden deshalb bei der Veranlagung zur Einkommensteuer die Freibeträge nach § 32 Absatz 6 vom Einkommen abgezogen, erhöht sich die unter Abzug dieser Freibeträge ermittelte tarifliche Einkommensteuer um den Anspruch auf Kindergeld für den gesamten Veranlagungszeitraum; bei nicht zusammenveranlagten Eltern wird der Kindergeldanspruch im Umfang des Kinderfreibetrags angesetzt. 5Bei der Prüfung der Steuerfreistellung und der Hinzurechnung nach Satz 4 bleibt der Anspruch auf Kindergeld für Kalendermonate unberücksichtigt, in denen durch Bescheid der Familienkasse ein Anspruch auf Kindergeld festgesetzt, aber wegen § 70 Absatz 1 Satz 2 nicht ausgezahlt wurde. 6Satz 4 gilt entsprechend für mit dem Kindergeld vergleichbare Leistungen nach § 65. 7Besteht nach ausländischem Recht Anspruch auf Leistungen für Kinder, wird dieser insoweit nicht berücksichtigt, als er das inländische Kindergeld übersteigt.
+
+[3] § 66 EStG – Höhe des Kindergeldes, Zahlungszeitraum (Einkommensteuergesetz)
+(1) Das Kindergeld beträgt monatlich für jedes Kind 259 Euro.
+(2) Das Kindergeld wird monatlich vom Beginn des Monats an gezahlt, in dem die Anspruchsvoraussetzungen erfüllt sind, bis zum Ende des Monats, in dem die Anspruchsvoraussetzungen wegfallen.
+(3) Werden die Freibeträge für Kinder nach § 31 Satz 1 in Verbindung mit § 32 Absatz 6 Satz 1 angehoben, wird das Kindergeld entsprechend erhöht. Das Kindergeld ist dabei auf volle Euro kaufmännisch zu runden.
+
+[4] § 32 EStG – Kinder, Freibeträge für Kinder (Einkommensteuergesetz)
+(1) Kinder sind
+1. im ersten Grad mit dem Steuerpflichtigen verwandte Kinder,
+2. Pflegekinder (Personen, mit denen der Steuerpflichtige durch ein familienähnliches, auf längere Dauer berechnetes Band verbunden ist, sofern er sie nicht zu Erwerbszwecken in seinen Haushalt aufgenommen hat und das Obhuts- und Pflegeverhältnis zu den Eltern nicht mehr besteht).
+(2) 1Besteht bei einem angenommenen Kind das Kindschaftsverhältnis zu den leiblichen Eltern weiter, ist es vorrangig als angenommenes Kind zu berücksichtigen. 2Ist ein im ersten Grad mit dem Steuerpflichtigen verwandtes Kind zugleich ein Pflegekind, ist es vorrangig als Pflegekind zu berücksichtigen.
+(3) Ein Kind wird in dem Kalendermonat, in dem es lebend geboren wurde, und in jedem folgenden Kalendermonat, zu dessen Beginn es das 18. Lebensjahr noch nicht vollendet hat, berücksichtigt.
+(4) 1Ein Kind, das das 18. Lebensjahr vollendet hat, wird berücksichtigt, wenn es
+1. noch nicht das 21. Lebensjahr vollendet hat, nicht in einem Beschäftigungsverhältnis steht und bei einer Agentur für Arbeit im Inland als Arbeitsuchender gemeldet ist oder
+2. noch nicht das 25. Lebensjahr vollendet hat und
+a) für einen Beruf ausgebildet wird oder
+b) sich in einer Übergangszeit von höchstens vier Monaten befindet, die zwischen zwei Ausbildungsabschnitten oder zwischen einem Ausbildungsabschnitt und der Ableistung des gesetzlichen Wehr- oder Zivildienstes, einer vom Wehr- oder Zivildienst befreienden Tätigkeit als Entwicklungshelfer oder als Dienstleistender im Ausland nach § 14b des Zivildienstgesetzes oder der Ableistung des freiwilligen Wehrdienstes nach § 58b des Soldatengesetzes oder der Ableistung eines freiwilligen Dienstes im Sinne des Buchstaben d liegt, oder
+c) eine Berufsausbildung mangels Ausbildungsplatzes nicht beginnen oder fortsetzen kann oder
+d) einen der folgenden freiwilligen Dienste leistet:
+aa) ein freiwilliges soziales Jahr im Sinne des Jugendfreiwilligendienstegesetzes,
+bb) ein freiwilliges ökologisches Jahr im Sinne des Jugendfreiwilligendienstegesetzes,
+cc) einen Bundesfreiwilligendienst im Sinne des Bundesfreiwilligendienstgesetzes,
+dd) eine Freiwilligentätigkeit im Rahmen des Europäischen Solidaritätskorps im Sinne der Verordnung (EU) 2021/888 des Europäischen Parlaments und des Rates vom 20. Mai 2021 zur Aufstellung des Programms für das Europäische Solidaritätskorps und zur Aufhebung der Verordnungen (EU) 2018/1475 und (EU) Nr. 375/2014 (ABl. L 202 vom 8.6.2021, S. 32),
+ee) einen anderen Dienst im Ausland im Sinne von § 5 des Bundesfreiwilligendienstgesetzes,
+ff) einen entwicklungspolitischen Freiwilligendienst „weltwärts“ im Sinne der Förderleitlinie des Bundesministeriums für wirtschaftliche Zusammenarbeit und Entwicklung vom 1. Januar 2016,
+gg) einen Freiwilligendienst aller Generationen im Sinne von § 2 Absatz 1a des Siebten Buches Sozialgesetzbuch oder
+hh) einen Internationalen Jugendfreiwilligendienst im Sinne der Richtlinie des Bundesministeriums für Familie, Senioren, Frauen und Jugend vom 4. Januar 2021 (GMBl S. 77) oder
+3. wegen körperlicher, geistiger oder seelischer Behinderung außerstande ist, sich selbst zu unterhalten; Voraussetzung ist, dass die Behinderung vor Vollendung des 25. Lebensjahres eingetreten ist.
+2Nach Abschluss einer erstmaligen Berufsausbildung oder eines Erststudiums wird ein Kind in den Fällen des Satzes 1 Nummer 2 nur berücksichtigt, wenn das Kind keiner Erwerbstätigkeit nachgeht. 3Eine Erwerbstätigkeit mit bis zu 20 Stunden regelmäßiger wöchentlicher Arbeitszeit, ein Ausbildungsdienstverhältnis oder ein geringfügiges Beschäftigungsverhältnis im Sinne der §§ 8 und 8a des Vierten Buches Sozialgesetzbuch sind unschädlich.
+(5) 1In den Fällen des Absatzes 4 Satz 1 Nummer 1 oder Nummer 2 Buchstabe a und b wird ein Kind, das
+1. den gesetzlichen Grundwehrdienst oder Zivildienst geleistet hat, oder
+2. sich anstelle des gesetzlichen Grundwehrdienstes freiwillig für die Dauer von nicht mehr als drei Jahren zum Wehrdienst verpflichtet hat, oder
+3. eine vom gesetzlichen Grundwehrdienst oder Zivildienst befreiende Tätigkeit als Entwicklungshelfer im Sinne des § 1 Absatz 1 des Entwicklungshelfer-Gesetzes ausgeübt hat,
+für einen der Dauer dieser Dienste oder der Tätigkeit entsprechenden Zeitraum, höchstens für die Dauer des inländischen gesetzlichen Grundwehrdienstes oder bei anerkannten Kriegsdienstverweigerern für die Dauer des inländischen gesetzlichen Zivildienstes über das 21. oder 25. Lebensjahr hinaus berücksichtigt. 2Wird der gesetzliche Grundwehrdienst oder Zivildienst in einem Mitgliedstaat der Europäischen Union oder einem Staat, auf den das Abkommen über den Europäischen Wirtschaftsraum Anwendung findet, geleistet, so ist die Dauer dieses Dienstes maßgebend. 3Absatz 4 Satz 2 und 3 gilt entsprechend.
+(6) 1Bei der Veranlagung zur Einkommensteuer wird für jedes zu berücksichtigende Kind des Steuerpflichtigen ein Freibetrag von 3 414 Euro für das sächliche Existenzminimum des Kindes (Kinderfreibetrag) sowie ein Freibetrag von 1 464 Euro für den Betreuungs- und Erziehungs- oder Ausbildungsbedarf des Kindes vom Einkommen abgezogen. 2Bei Ehegatten, die nach den §§ 26, 26b zusammen zur Einkommensteuer veranlagt werden, verdoppeln sich die Beträge nach Satz 1, wenn das Kind zu beiden Ehegatten in einem Kindschaftsverhältnis steht. 3Die Beträge nach Satz 2 stehen dem Steuerpflichtigen auch dann zu, wenn
+1. der andere Elternteil verstorben oder nicht unbeschränkt einkommensteuerpflichtig ist oder
+2. der Steuerpflichtige allein das Kind angenommen hat oder das Kind nur zu ihm in einem Pflegekindschaftsverhältnis steht.
+4Für ein nicht nach § 1 Absatz 1 oder 2 unbeschränkt einkommensteuerpflichtiges Kind können die Beträge nach den Sätzen 1 bis 3 nur abgezogen werden, soweit sie nach den Verhältnissen seines Wohnsitzstaates notwendig und angemessen sind. 5Für jeden Kalendermonat, in dem die Voraussetzungen für einen Freibetrag nach den Sätzen 1 bis 4 nicht vorliegen, ermäßigen sich die dort genannten Beträge um ein Zwölftel. 6Abweichend von Satz 1 wird bei einem unbeschränkt einkommensteuerpflichtigen Elternpaar, bei dem die Voraussetzungen des § 26 Absatz 1 Satz 1 nicht vorliegen, auf Antrag eines Elternteils der dem anderen Elternteil zustehende Kinderfreibetrag auf ihn übertragen, wenn er, nicht jedoch der andere Elternteil, seiner Unterhaltspflicht gegenüber dem Kind für das Kalenderjahr im Wesentlichen nachkommt oder der andere Elternteil mangels Leistungsfähigkeit nicht unterhaltspflichtig ist; die Übertragung des Kinderfreibetrags führt stets auch zur Übertragung des Freibetrags für den Betreuungs- und Erziehungs- oder Ausbildungsbedarf. 7Eine Übertragung nach Satz 6 scheidet für Zeiträume aus, für die Unterhaltsleistungen nach dem Unterhaltsvorschussgesetz gezahlt werden. 8Bei minderjährigen Kindern wird der dem Elternteil, in dessen Wohnung das Kind nicht gemeldet ist, zustehende Freibetrag für den Betreuungs- und Erziehungs- oder Ausbildungsbedarf auf Antrag des anderen Elternteils auf diesen übertragen, wenn bei dem Elternpaar die Voraussetzungen des § 26 Absatz 1 Satz 1 nicht vorliegen. 9Eine Übertragung nach Satz 8 scheidet aus, wenn der Übertragung widersprochen wird, weil der Elternteil, bei dem das Kind nicht gemeldet ist, Kinderbetreuungskosten trägt oder das Kind regelmäßig in einem nicht unwesentlichen Umfang betreut. 10Die den Eltern nach den Sätzen 1 bis 9 zustehenden Freibeträge können auf Antrag auch auf einen Stiefelternteil oder Großelternteil übertragen werden, wenn dieser das Kind in seinen Haushalt aufgenommen hat oder dieser einer Unterhaltspflicht gegenüber dem Kind unterliegt. 11Die Übertragung nach Satz 10 kann auch mit Zustimmung des berechtigten Elternteils erfolgen, die nur für künftige Kalenderjahre widerrufen werden kann. 12Voraussetzung für die Berücksichtigung des Kinderfreibetrags sowie des Freibetrags für den Betreuungs- und Erziehungs- oder Ausbildungsbedarf des Kindes ist die Identifizierung des Kindes durch die an dieses Kind vergebene Identifikationsnummer (§ 139b der Abgabenordnung). 13Ist das Kind nicht nach einem Steuergesetz steuerpflichtig (§ 139a Absatz 2 der Abgabenordnung), ist es in anderer geeigneter Weise zu identifizieren. 14Die nachträgliche Identifizierung oder nachträgliche Vergabe der Identifikationsnummer wirkt auf Monate zurück, in denen die übrigen Voraussetzungen für die Gewährung des Kinderfreibetrags sowie des Freibetrags für den Betreuungs- und Erziehungs- oder Ausbildungsbedarf des Kindes vorliegen.
+
+[5] § 38b EStG – Lohnsteuerklassen, Zahl der Kinderfreibeträge (Einkommensteuergesetz)
+(1) 1Für die Durchführung des Lohnsteuerabzugs werden Arbeitnehmer in Steuerklassen eingereiht. 2Dabei gilt Folgendes:
+1. In die Steuerklasse I gehören Arbeitnehmer, die
+a) unbeschränkt einkommensteuerpflichtig und
+aa) ledig sind,
+bb) verheiratet, verwitwet oder geschieden sind und bei denen die Voraussetzungen für die Steuerklasse III oder IV nicht erfüllt sind; oder
+b) beschränkt einkommensteuerpflichtig sind;
+2. in die Steuerklasse II gehören die unter Nummer 1 Buchstabe a bezeichneten Arbeitnehmer, wenn bei ihnen der Entlastungsbetrag für Alleinerziehende (§ 24b) zu berücksichtigen ist;
+3. in die Steuerklasse III gehören Arbeitnehmer,
+a) die verheiratet sind, wenn beide Ehegatten unbeschränkt einkommensteuerpflichtig sind und nicht dauernd getrennt leben und der Ehegatte des Arbeitnehmers auf Antrag beider Ehegatten in die Steuerklasse V eingereiht wird,
+b) die verwitwet sind, wenn sie und ihr verstorbener Ehegatte im Zeitpunkt seines Todes unbeschränkt einkommensteuerpflichtig waren und in diesem Zeitpunkt nicht dauernd getrennt gelebt haben, für das Kalenderjahr, das dem Kalenderjahr folgt, in dem der Ehegatte verstorben ist,
+c) deren Ehe aufgelöst worden ist, wenn
+aa) im Kalenderjahr der Auflösung der Ehe beide Ehegatten unbeschränkt einkommensteuerpflichtig waren und nicht dauernd getrennt gelebt haben und
+bb) der andere Ehegatte wieder geheiratet hat, von seinem neuen Ehegatten nicht dauernd getrennt lebt und er und sein neuer Ehegatte unbeschränkt einkommensteuerpflichtig sind,
+für das Kalenderjahr, in dem die Ehe aufgelöst worden ist;
+4. in die Steuerklasse IV gehören Arbeitnehmer, die verheiratet sind, wenn beide Ehegatten unbeschränkt einkommensteuerpflichtig sind und nicht dauernd getrennt leben; dies gilt auch, wenn einer der Ehegatten keinen Arbeitslohn bezieht und kein Antrag nach Nummer 3 Buchstabe a gestellt worden ist;
+5. in die Steuerklasse V gehören die unter Nummer 4 bezeichneten Arbeitnehmer, wenn der Ehegatte des Arbeitnehmers auf Antrag beider Ehegatten in die Steuerklasse III eingereiht wird;
+6. die Steuerklasse VI gilt bei Arbeitnehmern, die nebeneinander von mehreren Arbeitgebern Arbeitslohn beziehen, für die Einbehaltung der Lohnsteuer vom Arbeitslohn aus dem zweiten und einem weiteren Dienstverhältnis sowie in den Fällen des § 39c.
+3Als unbeschränkt einkommensteuerpflichtig im Sinne der Nummern 3 und 4 gelten nur Personen, die die Voraussetzungen des § 1 Absatz 1 oder 2 oder des § 1a erfüllen.
+(2) 1Für ein minderjähriges und nach § 1 Absatz 1 unbeschränkt einkommensteuerpflichtiges Kind im Sinne des § 32 Absatz 1 Nummer 1 und Absatz 3 werden bei der Anwendung der Steuerklassen I bis IV die Kinderfreibeträge als Lohnsteuerabzugsmerkmal nach § 39 Absatz 1 wie folgt berücksichtigt:
+1. mit Zähler 0,5, wenn dem Arbeitnehmer der Kinderfreibetrag nach § 32 Absatz 6 Satz 1 zusteht, oder
+2. mit Zähler 1, wenn dem Arbeitnehmer der Kinderfreibetrag zusteht, weil
+a) die Voraussetzungen des § 32 Absatz 6 Satz 2 vorliegen oder
+b) der andere Elternteil vor dem Beginn des Kalenderjahres verstorben ist oder
+c) der Arbeitnehmer allein das Kind angenommen hat.
+2Soweit dem Arbeitnehmer Kinderfreibeträge nach § 32 Absatz 1 bis 6 zustehen, die nicht nach Satz 1 berücksichtigt werden, ist die Zahl der Kinderfreibeträge auf Antrag vorbehaltlich des § 39a Absatz 1 Nummer 6 zu Grunde zu legen. 3In den Fällen des Satzes 2 können die Kinderfreibeträge für mehrere Jahre gelten, wenn nach den tatsächlichen Verhältnissen zu erwarten ist, dass die Voraussetzungen bestehen bleiben. 4Bei Anwendung der Steuerklassen III und IV sind auch Kinder des Ehegatten bei der Zahl der Kinderfreibeträge zu berücksichtigen. 5Der Antrag kann nur nach amtlich vorgeschriebenem Vordruck gestellt werden.
+(3) 1Auf Antrag des Arbeitnehmers kann abweichend von Absatz 1 oder 2 eine für ihn ungünstigere Steuerklasse oder geringere Zahl der Kinderfreibeträge als Lohnsteuerabzugsmerkmal gebildet werden. 2Der Wechsel von der Steuerklasse III oder V in die Steuerklasse IV ist auch auf Antrag nur eines Ehegatten möglich mit der Folge, dass beide Ehegatten in die Steuerklasse IV eingereiht werden. 3Diese Anträge sind nach amtlich vorgeschriebenem Vordruck zu stellen und vom Antragsteller eigenhändig zu unterschreiben.
+
+[6] § 69 EStG – Datenübermittlung an die Familienkassen (Einkommensteuergesetz)
+1Erfährt das Bundeszentralamt für Steuern, dass ein Kind, für das Kindergeld gezahlt wird, verzogen ist oder von Amts wegen von der Meldebehörde abgemeldet wurde, hat es der zuständigen Familienkasse unverzüglich die in § 139b Absatz 3 Nummer 1, 3, 5, 8 und 14 der Abgabenordnung genannten Daten zum Zweck der Prüfung der Rechtmäßigkeit des Bezugs von Kindergeld zu übermitteln. 2Die beim Bundeszentralamt für Steuern gespeicherten Daten für ein Kind, für das Kindergeld gezahlt wird, werden auf Anfrage auch den Finanzämtern zur Prüfung der Rechtmäßigkeit der Berücksichtigung der Freibeträge nach § 32 Absatz 6 zur Verfügung gestellt. 3Erteilt das Bundeszentralamt für Steuern auf Grund der Geburt eines Kindes eine neue Identifikationsnummer nach § 139b der Abgabenordnung, übermittelt es der zuständigen Familienkasse zum Zweck der Prüfung des Bezugs von Kindergeld unverzüglich
+1. die in § 139b Absatz 3 Nummer 1, 3, 5, 8 und 10 der Abgabenordnung genannten Daten des Kindes sowie
+2. soweit vorhanden, die in § 139b Absatz 3 Nummer 1, 3, 5, 8 und 10 und Absatz 3a der Abgabenordnung genannten Daten der Personen, bei denen für dieses Kind nach § 39e Absatz 1 ein Kinderfreibetrag berücksichtigt wird.
+
+[7] § 62 EStG – Anspruchsberechtigte (Einkommensteuergesetz)
+(1) 1Für Kinder im Sinne des § 63 hat Anspruch auf Kindergeld nach diesem Gesetz, wer
+1. im Inland einen Wohnsitz oder seinen gewöhnlichen Aufenthalt hat oder
+2. ohne Wohnsitz oder gewöhnlichen Aufenthalt im Inland
+a) nach § 1 Absatz 2 unbeschränkt einkommensteuerpflichtig ist oder
+b) nach § 1 Absatz 3 als unbeschränkt einkommensteuerpflichtig behandelt wird.
+2Voraussetzung für den Anspruch nach Satz 1 ist, dass der Berechtigte durch die an ihn vergebene Identifikationsnummer (§ 139b der Abgabenordnung) identifiziert wird. 3Die nachträgliche Vergabe der Identifikationsnummer wirkt auf Monate zurück, in denen die Voraussetzungen des Satzes 1 vorliegen.
+(1a) 1Begründet ein Staatsangehöriger eines anderen Mitgliedstaates der Europäischen Union oder eines Staates, auf den das Abkommen über den Europäischen Wirtschaftsraum Anwendung findet, im Inland einen Wohnsitz oder gewöhnlichen Aufenthalt, so hat er für die ersten drei Monate ab Begründung des Wohnsitzes oder des gewöhnlichen Aufenthalts keinen Anspruch auf Kindergeld. 2Dies gilt nicht, wenn er nachweist, dass er inländische Einkünfte im Sinne des § 2 Absatz 1 Satz 1 Nummer 1 bis 4 mit Ausnahme von Einkünften nach § 19 Absatz 1 Satz 1 Nummer 2 erzielt. 3Nach Ablauf des in Satz 1 genannten Zeitraums hat er Anspruch auf Kindergeld, es sei denn, die Voraussetzungen des § 2 Absatz 2 oder Absatz 3 des Freizügigkeitsgesetzes/EU liegen nicht vor oder es sind nur die Voraussetzungen des § 2 Absatz 2 Nummer 1a des Freizügigkeitsgesetzes/EU erfüllt, ohne dass vorher eine andere der in § 2 Absatz 2 des Freizügigkeitsgesetzes/EU genannten Voraussetzungen erfüllt war. 4Die Prüfung, ob die Voraussetzungen für einen Anspruch auf Kindergeld gemäß Satz 2 vorliegen oder gemäß Satz 3 nicht gegeben sind, führt die Familienkasse in eigener Zuständigkeit durch. 5Lehnt die Familienkasse eine Kindergeldfestsetzung in diesem Fall ab, hat sie ihre Entscheidung der zuständigen Ausländerbehörde mitzuteilen. 6Wurde das Vorliegen der Anspruchsvoraussetzungen durch die Verwendung gefälschter oder verfälschter Dokumente oder durch Vorspiegelung falscher Tatsachen vorgetäuscht, hat die Familienkasse die zuständige Ausländerbehörde unverzüglich zu unterrichten.
+(2) Ein nicht freizügigkeitsberechtigter Ausländer erhält Kindergeld nur, wenn er
+1. eine Niederlassungserlaubnis oder eine Erlaubnis zum Daueraufenthalt-EU besitzt,
+2. eine Blaue Karte EU, eine ICT-Karte, eine Mobiler-ICT-Karte oder eine Aufenthaltserlaubnis besitzt, die für einen Zeitraum von mindestens sechs Monaten zur Ausübung einer Erwerbstätigkeit berechtigen oder berechtigt haben oder diese erlauben, es sei denn, die Aufenthaltserlaubnis wurde
+a) nach § 16e des Aufenthaltsgesetzes zu Ausbildungszwecken, nach § 19c Absatz 1 des Aufenthaltsgesetzes zum Zweck der Beschäftigung als Au-Pair oder zum Zweck der Saisonbeschäftigung, nach § 19e des Aufenthaltsgesetzes zum Zweck der Teilnahme an einem Europäischen Freiwilligendienst oder nach § 20a Absatz 5 Satz 1 des Aufenthaltsgesetzes zur Suche nach einer Erwerbstätigkeit oder nach Maßnahmen zur Anerkennung ausländischer Berufsqualifikationen erteilt,
+b) nach § 16b des Aufenthaltsgesetzes zum Zweck eines Studiums, nach § 16d des Aufenthaltsgesetzes für Maßnahmen zur Anerkennung ausländischer Berufsqualifikationen, nach § 20 des Aufenthaltsgesetzes zur Suche nach einer Erwerbstätigkeit oder nach § 20a Absatz 5 Satz 2 des Aufenthaltsgesetzes zur Suche nach einer Erwerbstätigkeit oder nach Maßnahmen zur Anerkennung ausländischer Berufsqualifikationen erteilt und er ist weder erwerbstätig noch nimmt er Elternzeit nach § 15 des Bundeselterngeld- und Elternzeitgesetzes oder laufende Geldleistungen nach dem Dritten Buch Sozialgesetzbuch in Anspruch,
+c) nach § 23 Absatz 1 des Aufenthaltsgesetzes wegen eines Krieges in seinem Heimatland oder nach den § 23a oder § 25 Absatz 3 bis 5 des Aufenthaltsgesetzes erteilt,
+3. eine in Nummer 2 Buchstabe c genannte Aufenthaltserlaubnis besitzt und im Bundesgebiet berechtigt erwerbstätig ist oder Elternzeit nach § 15 des Bundeselterngeld- und Elternzeitgesetzes oder laufende Geldleistungen nach dem Dritten Buch Sozialgesetzbuch in Anspruch nimmt,
+4. eine in Nummer 2 Buchstabe c genannte Aufenthaltserlaubnis besitzt und sich seit mindestens 15 Monaten erlaubt, gestattet oder geduldet im Bundesgebiet aufhält oder
+5. eine Beschäftigungsduldung gemäß § 60d in Verbindung mit § 60a Absatz 2 Satz 3 des Aufenthaltsgesetzes besitzt.
+
+</norms>
+
+<terms>
+Words in the question that the law names differently (website glossary, not a legal provision; do not cite it):
+- "Киндергельд" → Kindergeld
+</terms>
+
+<glossary>
+Translations of German legal terms into the language of the question (website glossary, not a legal provision; do not cite it):
+- Kindergeld → детское пособие (Kindergeld)
+- Freibeträge für Kinder → налоговые вычеты на детей
+- Steuerklasse → налоговый класс
+- Entlastungsbetrag für Alleinerziehende → налоговая льгота для одиноких родителей
+- Einkommen → доход
+- Einkommensteuer → подоходный налог
+- Bescheid → решение ведомства (бешайд) (официальное письменное решение по вашему делу; с него обычно начинается срок обжалования)
+- Familienkasse → семейная касса (выплата Kindergeld)
+- Unterhalt → алименты (содержание)
+- Arbeitszeit → рабочее время
+</glossary>
+
+<question>
+У меня есть дети, за которых я получаю каждый месяц Киндергельд на сколько у меня от них меньше налогов я плачу?
+</question>

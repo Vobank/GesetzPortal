@@ -40,32 +40,19 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Модель консультации для сайта (шаг f выходных 07.11.2026): основная и (если задана) запасная, у обеих — общий
-    /// дневной предел расходов <see cref="ConsultationOptions.DailyBudgetUsd"/>.
+    /// Модель консультации для сайта: только основная модель с дневным пределом расходов
+    /// <see cref="ConsultationOptions.DailyBudgetUsd"/>. Запасной модели нет (решение владельца 08.11.2026, C14): у Sonnet
+    /// устойчивые ошибки в сроках, а неверный срок — реальный вред человеку. Основная недоступна — «Сервис сейчас
+    /// недоступен», ответ из пакета возвращается; отказ по фильтрам безопасности — честный отказ (NoBasis).
     /// </summary>
     public static IChatModel CreateConsultationModel(ConsultationOptions options, ILoggerFactory? loggers = null,
         ConsultationBudget? budget = null, Func<ConsultationOptions, IChatModel>? create = null)
     {
         create ??= CreateModel;
         budget ??= new ConsultationBudget(options.DailyBudgetUsd);
-        IChatModel Budgeted(IChatModel m) => new BudgetedChatModel(m, budget,
-            options.InputPricePerMTok is { } i && options.OutputPricePerMTok is { } o ? (i, o) : ModelPrices.For(m.Name));
-
-        var primary = Budgeted(create(options));
-        if (string.IsNullOrWhiteSpace(options.FallbackModel)) return primary;
-        var fallbackOptions = new ConsultationOptions
-        {
-            Provider = string.IsNullOrWhiteSpace(options.FallbackProvider) ? options.Provider : options.FallbackProvider,
-            Model = options.FallbackModel.Trim(),
-            Endpoint = options.Endpoint,
-            ContextTokens = options.ContextTokens,
-            MaxAnswerTokens = options.MaxAnswerTokens,
-            Think = options.Think,
-            Temperature = options.Temperature,
-            KeepAlive = options.KeepAlive,
-            Effort = options.Effort,
-        };
-        return new FallbackChatModel(primary, Budgeted(create(fallbackOptions)), loggers?.CreateLogger<FallbackChatModel>());
+        var model = create(options);
+        return new BudgetedChatModel(model, budget,
+            options.InputPricePerMTok is { } i && options.OutputPricePerMTok is { } o ? (i, o) : ModelPrices.For(model.Name));
     }
 
     public static IChatModel CreateModel(ConsultationOptions options) =>

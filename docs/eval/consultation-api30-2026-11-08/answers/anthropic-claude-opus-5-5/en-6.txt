@@ -1,0 +1,14 @@
+STATUS: ANSWER
+
+Yes. Income from renting out an apartment is income from letting and leasing (Einkünfte aus Vermietung und Verpachtung), one of the seven types of income subject to income tax (Einkommensteuer). What is taxed is the surplus of rental receipts over expenses (Werbungskosten), not the gross rent.
+
+**Reasoning**
+
+- **Taxable type of income:** Income tax applies to "Einkünfte aus Vermietung und Verpachtung" (§ 2 Abs. 1 Satz 1 Nr. 6 EStG). This includes renting out immovable property, "insbesondere von Grundstücken, Gebäuden, Gebäudeteilen" (§ 21 Abs. 1 Satz 1 Nr. 1 EStG), so an apartment is covered.
+- **What counts as income:** For this type of income, the taxable amount is "der Überschuss der Einnahmen über die Werbungskosten" (§ 2 Abs. 2 Satz 1 Nr. 2 EStG).
+- **Rent well below market level:** If the rent for a residential apartment is less than 50 percent of the local market rent (ortsübliche Marktmiete), the letting is split into a paid part and an unpaid part. For long-term letting, it counts as fully paid if the rent is at least 66 percent of the local rent (§ 21 Abs. 2 EStG).
+- **Assignment to other income types:** Rental income is assigned to another type of income if it belongs there, for example to a farming or forestry business (§ 21 Abs. 3 EStG).
+- **Owners living abroad:** People with limited tax liability (beschränkte Steuerpflicht) are also taxed on rental income if the property is located in Germany (§ 49 Abs. 1 Nr. 6 EStG in conjunction with § 2 Abs. 1 Satz 1 EStG).
+- **Employees with wage tax deducted:** If you also earn wages from which tax has been withheld, an income tax assessment (Veranlagung) is required when your other income, such as rental income, exceeds 410 euros in total (§ 46 Abs. 2 Nr. 1 EStG). If this other income is 410 euros or less in total, that amount is deducted from your income (§ 46 Abs. 3 Satz 1 EStG). Section 46 Abs. 5 EStG also allows a regulation (Rechtsverordnung) to phase in full taxation gradually for amounts above 410 euros.
+
+Normen: § 2 Abs. 1 Satz 1 Nr. 6 EStG, § 2 Abs. 2 Satz 1 Nr. 2 EStG, § 21 Abs. 1 Satz 1 Nr. 1 EStG, § 21 Abs. 2 EStG, § 21 Abs. 3 EStG, § 49 Abs. 1 Nr. 6 EStG, § 46 Abs. 2 Nr. 1 EStG, § 46 Abs. 3 Satz 1 EStG, § 46 Abs. 5 EStG

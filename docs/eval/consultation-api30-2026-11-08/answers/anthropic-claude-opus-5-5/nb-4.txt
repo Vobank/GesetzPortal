@@ -1,0 +1,34 @@
+STATUS: ANSWER
+Verilen hükümler, otoyolda (Autobahn) yalnızca belirli araç türleri için azami hız (zulässige Höchstgeschwindigkeit) öngörüyor: ağır taşıtlar, römorklu araçlar ve otobüsler için 60, 80 veya 100 km/s. Bunun dışında yetkili makamlar trafik işaretleriyle hız sınırı koyabilir. Normal binek otomobiller için genel bir hız sınırı bu hükümlerde yer almıyor.
+
+**Belirli araç türleri için sınırlar**
+
+§ 18 Abs. 5 StVO'ya göre otoyolda azami hız, „auch unter günstigsten Umständen", yani en elverişli koşullarda bile şöyledir:
+- **80 km/s:** Şu araçlar için geçerlidir (§ 18 Abs. 5 Nr. 1 StVO):
+  - izin verilen toplam ağırlığı 3,5 tonu aşan motorlu araçlar (binek otomobiller hariç),
+  - römorklu binek otomobiller, kamyonlar, karavanlar ve çekiciler,
+  - römorksuz veya bagaj römorklu otobüsler.
+- **60 km/s:** Şu araçlar için geçerlidir (§ 18 Abs. 5 Nr. 2 StVO):
+  - römorklu motosikletler,
+  - iki römorklu çekiciler,
+  - römorklu otobüsler veya oturacak yeri kalmamış yolcu taşıyan otobüsler.
+- **100 km/s:** Emniyet kemeri, hız sınırlayıcı gibi belirli teknik şartları taşıyan römorksuz otobüsler için geçerlidir (§ 18 Abs. 5 Nr. 3 StVO).
+
+**Diğer kurallar**
+
+- Yerleşim yeri içinden geçen otoyollarda 50 km/s'den hızlı gidilebilir (§ 18 Abs. 5 Satz 1 StVO).
+- Otoyolu yalnızca yapısal azami hızı 60 km/s'yi aşan motorlu araçlar kullanabilir (§ 18 Abs. 1 StVO). Bu, bir tür asgari hız şartıdır.
+
+**Trafik işaretleriyle konan sınırlar**
+
+Karayolu trafik makamları (Straßenverkehrsbehörden), trafik güvenliği veya düzeni nedeniyle belirli yolların kullanımını kısıtlayabilir (§ 45 Abs. 1 StVO). Ayrıca gürültü ve egzoz gazından korunma gibi başka nedenlerle de kısıtlama yapabilir (§ 45 Abs. 1 Satz 2 Nr. 3 StVO). Trafiği ise yalnızca trafik işaretleri ve trafik düzenekleriyle düzenleyebilir (§ 45 Abs. 4 StVO). Bu nedenle otoyolun bazı kesimlerinde işaretle belirlenmiş hız sınırları bulunabilir.
+
+**Hız aşımının yaptırımları**
+
+Hız sınırının aşılması para cezası (Geldbuße) ve gerektiğinde araç kullanma yasağı (Fahrverbot) ile yaptırıma bağlanmıştır (Anhang BKatV Tabelle 1).
+
+**Binek otomobiller**
+
+Römorksuz normal binek otomobiller için otoyolda genel bir azami hız, verilen hükümlerde düzenlenmemiştir.
+
+Normen: § 18 Abs. 1 StVO, § 18 Abs. 5 StVO, § 45 Abs. 1 StVO, § 45 Abs. 4 StVO, Anhang BKatV Tabelle 1

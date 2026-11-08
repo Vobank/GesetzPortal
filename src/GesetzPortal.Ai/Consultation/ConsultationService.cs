@@ -105,8 +105,7 @@ public sealed class ConsultationService(GesetzPortalDbContext db, LawSearch sear
         var expected = AnswerLanguage.DetectQuestion(question) ?? pageLanguage;
         var reply = await CompleteAsync(model, context, expected, options.RetryWrongLanguage, ct);
 
-        // Отвечала запасная модель (отказ или сбой основной) — в результате её имя
-        var result = await EvaluateAsync(context, reply.Reply.AnsweredBy ?? model.Name, reply.Reply, ct);
+        var result = await EvaluateAsync(context, model.Name, reply.Reply, ct);
         var answerLanguage = AnswerLanguage.DetectAnswer(reply.Reply.Text);
 
         IReadOnlyList<SearchHit> hints = [];

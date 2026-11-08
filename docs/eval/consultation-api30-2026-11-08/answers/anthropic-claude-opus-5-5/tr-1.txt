@@ -1,0 +1,16 @@
+STATUS: ANSWER
+UNDERSTOOD: Sorunuzu, kiracının bir konut (Wohnraum) kira sözleşmesini olağan yoldan feshetmek için uyması gereken fesih bildirim süresini (Kündigungsfrist) sorduğunuz şeklinde anladım.
+
+Kiracı fesih bildirimini (Kündigung) en geç bir takvim ayının üçüncü iş gününde (Werktag) yapmalıdır. Bu durumda kira ilişkisi (Mietverhältnis) ondan sonraki ikinci ayın sonunda sona erer. Bu süre, kiralananın ne kadar süredir kullanıldığına bakılmaksızın kiracı için aynıdır.
+
+FRIST: Fesih bildirimi en geç bir takvim ayının üçüncü iş gününde yapılmalıdır; kira ilişkisi bir sonraki ayı izleyen ayın sonunda sona erer (§ 573c Abs. 1 Satz 1 BGB).
+
+**Gerekçe:**
+- Kanuna göre: „Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig.“ (§ 573c Abs. 1 Satz 1 BGB). Bu nedenle fesih ayın üçüncü iş gününden sonra bildirilirse, sözleşme bir ay daha geç sona erer.
+- Kira süresi beş ve sekiz yılı aştığında fesih bildirim süresi üçer ay uzar. Ancak bu uzama yalnızca kiraya veren (Vermieter) için geçerlidir: „Die Kündigungsfrist für den Vermieter verlängert sich …“ (§ 573c Abs. 1 Satz 2 BGB). Kiracının süresi ise aynı kalır.
+- Yalnızca geçici kullanım için kiralanan konutlarda daha kısa bir fesih bildirim süresi kararlaştırılabilir (§ 573c Abs. 2 BGB).
+- § 549 Abs. 2 Nr. 2 BGB'de belirtilen özel konutlar için fesih en geç ayın 15'inde bildirilebilir ve sözleşme aynı ayın sonunda sona erer (§ 573c Abs. 3 BGB). Bu konutların hangileri olduğu, elimdeki hükümlerde yer almıyor.
+- Kiracının aleyhine olarak Abs. 1 veya Abs. 3'ten sapan sözleşme hükümleri geçersizdir (§ 573c Abs. 4 BGB).
+- Kiralanan yer bir işyeri (Geschäftsräume) ise farklı bir süre geçerlidir. Bu durumda fesih en geç bir takvim çeyreğinin üçüncü iş gününde bildirilmelidir ve kira ilişkisi bir sonraki takvim çeyreğinin sonunda sona erer (§ 580a Abs. 2 BGB). Kiralanan yer konut değil de işyeriyse lütfen bunu belirtin.
+
+Normen: § 573c Abs. 1, 2, 3, 4 BGB; § 580a Abs. 2 BGB

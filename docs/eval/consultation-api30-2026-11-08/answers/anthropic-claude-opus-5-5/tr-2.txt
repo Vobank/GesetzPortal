@@ -1,0 +1,11 @@
+STATUS: ANSWER
+Kanuna göre her işçinin (Arbeitnehmer) yıllık izni en az 24 iş günüdür (Werktage). Cumartesiler de iş günü sayılır; yalnızca pazar günleri ve resmî tatiller bu sayıya dahil edilmez.
+
+**Gerekçe:**
+
+- Her işçinin her takvim yılında ücretli yıllık izin (Erholungsurlaub) hakkı vardır (§ 1 BUrlG).
+- İznin süresini § 3 Abs. 1 BUrlG belirler: „Der Urlaub beträgt jährlich mindestens 24 Werktage." Bu hüküm, kanunun öngördüğü asgari süredir.
+- Hangi günlerin iş günü sayılacağını § 3 Abs. 2 BUrlG tanımlar: „Als Werktage gelten alle Kalendertage, die nicht Sonn- oder gesetzliche Feiertage sind." Bu tanıma göre cumartesi de iş günüdür. Sayılmayan günler yalnızca pazar günleri ve resmî tatillerdir.
+- İşçi yılın tamamında çalışmamışsa, örneğin bekleme süresini (Wartezeit) doldurmadan ayrılmışsa, kısmi izin (Teilurlaub) hakkı doğabilir. Bu durumda işçi, iş ilişkisinin sürdüğü her tam ay için yıllık iznin on ikide birini alır (§ 5 Abs. 1 BUrlG). Yarım gün ve üzerindeki kesirler tam güne yuvarlanır (§ 5 Abs. 2 BUrlG).
+
+Normen: § 1 BUrlG, § 3 Abs. 1 BUrlG, § 3 Abs. 2 BUrlG, § 5 Abs. 1 BUrlG, § 5 Abs. 2 BUrlG

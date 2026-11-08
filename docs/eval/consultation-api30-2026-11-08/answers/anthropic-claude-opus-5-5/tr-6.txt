@@ -1,0 +1,15 @@
+STATUS: ANSWER
+Verilen hükümlere göre iş ilişkiniz aynı işletmede veya işletmeler grubunda kesintisiz altı aydan uzun sürdüyse, haklı bir sebebe dayanmayan, yani sosyal açıdan haklı olmayan (sozial ungerechtfertigt) işten çıkarma (Kündigung) hukuken geçersizdir (rechtsunwirksam). Ancak bu geçersizliği belirli bir süre içinde dava açarak ileri sürmeniz gerekir.
+
+FRIST: İş mahkemesine (Arbeitsgericht) tespit davası, yazılı işten çıkarma bildiriminin size ulaşmasından itibaren üç hafta içinde açılmalıdır (§ 4 Satz 1 KSchG).
+
+**Gerekçe:**
+
+- **Koruma ve şartı:** İş ilişkisi kesintisiz altı aydan uzun sürmüşse sosyal açıdan haklı olmayan işten çıkarma geçersizdir (§ 1 Abs. 1 KSchG). Altı aydan kısa süren iş ilişkileri için verilen hükümler bir sebep zorunluluğu öngörmez.
+- **Kabul edilen sebepler:** İşten çıkarma ancak şu sebeplerden birine dayanıyorsa haklıdır: çalışanın kişisinden kaynaklanan sebepler, çalışanın davranışından kaynaklanan sebepler veya çalışmaya devamı engelleyen acil işletme gereklilikleri (§ 1 Abs. 2 Satz 1 KSchG). İşten çıkarmayı gerektiren olguları işveren ispatlamak zorundadır (§ 1 Abs. 2 Satz 4 KSchG).
+- **İşletme sebebiyle işten çıkarma:** İşveren çalışanı seçerken kıdemi, yaşı, bakım yükümlülüklerini ve ağır engelliliği hiç ya da yeterince dikkate almadıysa işten çıkarma yine haklı değildir (§ 1 Abs. 3 Satz 1 KSchG). İşveren bu durumda belirli şartlarla kıdem tazminatı (Abfindung) da teklif edebilir (§ 1a KSchG).
+- **Haklı nedenle bildirimsiz fesih (Außerordentliche Kündigung):** Bunun için önemli bir sebep (wichtiger Grund) gerekir. Fesih bildirim süresinin (Kündigungsfrist) sonuna kadar çalışmaya devam etmek işverenden beklenemiyor olmalıdır (§ 626 Abs. 1 BGB). İşveren feshi, sebebi öğrendikten sonra iki hafta içinde yapmak zorundadır (§ 626 Abs. 2 BGB). Bu tür feshin geçersizliği de üç haftalık dava süresi içinde ileri sürülmelidir (§ 13 Abs. 1 Satz 2 KSchG).
+- **İşçi temsilcileri:** Örneğin işyeri konseyi (Betriebsrat) üyelerinin işten çıkarılması, haklı nedenle bildirimsiz fesih şartları bulunmadıkça kural olarak yasaktır (§ 15 Abs. 1 KSchG).
+- **Dava süresinin önemi:** Geçersizliği ileri sürmek isteyen çalışan üç hafta içinde dava açmalıdır (§ 4 Satz 1 KSchG).
+
+Normen: § 1 Abs. 1, 2, 3 KSchG, § 1a KSchG, § 4 KSchG, § 13 Abs. 1 KSchG, § 15 Abs. 1 KSchG, § 626 BGB

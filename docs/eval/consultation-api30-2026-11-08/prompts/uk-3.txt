@@ -1,0 +1,47 @@
+<norms>
+[1] § 244 StGB – Diebstahl mit Waffen; Bandendiebstahl; Wohnungseinbruchdiebstahl (Strafgesetzbuch)
+(1) Mit Freiheitsstrafe von sechs Monaten bis zu zehn Jahren wird bestraft, wer
+1. einen Diebstahl begeht, bei dem er oder ein anderer Beteiligter
+a) eine Waffe oder ein anderes gefährliches Werkzeug bei sich führt,
+b) sonst ein Werkzeug oder Mittel bei sich führt, um den Widerstand einer anderen Person durch Gewalt oder Drohung mit Gewalt zu verhindern oder zu überwinden,
+2. als Mitglied einer Bande, die sich zur fortgesetzten Begehung von Raub oder Diebstahl verbunden hat, unter Mitwirkung eines anderen Bandenmitglieds stiehlt oder
+3. einen Diebstahl begeht, bei dem er zur Ausführung der Tat in eine Wohnung einbricht, einsteigt, mit einem falschen Schlüssel oder einem anderen nicht zur ordnungsmäßigen Öffnung bestimmten Werkzeug eindringt oder sich in der Wohnung verborgen hält.
+(2) Der Versuch ist strafbar.
+(3) In minder schweren Fällen des Absatzes 1 Nummer 1 bis 3 ist die Strafe Freiheitsstrafe von drei Monaten bis zu fünf Jahren.
+(4) Betrifft der Wohnungseinbruchdiebstahl nach Absatz 1 Nummer 3 eine dauerhaft genutzte Privatwohnung, so ist die Strafe Freiheitsstrafe von einem Jahr bis zu zehn Jahren.
+
+[2] § 242 StGB – Diebstahl (Strafgesetzbuch)
+(1) Wer eine fremde bewegliche Sache einem anderen in der Absicht wegnimmt, die Sache sich oder einem Dritten rechtswidrig zuzueignen, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.
+(2) Der Versuch ist strafbar.
+
+[3] § 243 StGB – Besonders schwerer Fall des Diebstahls (Strafgesetzbuch)
+(1) In besonders schweren Fällen wird der Diebstahl mit Freiheitsstrafe von drei Monaten bis zu zehn Jahren bestraft. Ein besonders schwerer Fall liegt in der Regel vor, wenn der Täter
+1. zur Ausführung der Tat in ein Gebäude, einen Dienst- oder Geschäftsraum oder in einen anderen umschlossenen Raum einbricht, einsteigt, mit einem falschen Schlüssel oder einem anderen nicht zur ordnungsmäßigen Öffnung bestimmten Werkzeug eindringt oder sich in dem Raum verborgen hält,
+2. eine Sache stiehlt, die durch ein verschlossenes Behältnis oder eine andere Schutzvorrichtung gegen Wegnahme besonders gesichert ist,
+3. gewerbsmäßig stiehlt,
+4. aus einer Kirche oder einem anderen der Religionsausübung dienenden Gebäude oder Raum eine Sache stiehlt, die dem Gottesdienst gewidmet ist oder der religiösen Verehrung dient,
+5. eine Sache von Bedeutung für Wissenschaft, Kunst oder Geschichte oder für die technische Entwicklung stiehlt, die sich in einer allgemein zugänglichen Sammlung befindet oder öffentlich ausgestellt ist,
+6. stiehlt, indem er die Hilflosigkeit einer anderen Person, einen Unglücksfall oder eine gemeine Gefahr ausnutzt oder
+7. eine Handfeuerwaffe, zu deren Erwerb es nach dem Waffengesetz der Erlaubnis bedarf, ein Maschinengewehr, eine Maschinenpistole, ein voll- oder halbautomatisches Gewehr oder eine Sprengstoff enthaltende Kriegswaffe im Sinne des Kriegswaffenkontrollgesetzes oder Sprengstoff stiehlt.
+(2) In den Fällen des Absatzes 1 Satz 2 Nr. 1 bis 6 ist ein besonders schwerer Fall ausgeschlossen, wenn sich die Tat auf eine geringwertige Sache bezieht.
+
+[4] § 252 StGB – Räuberischer Diebstahl (Strafgesetzbuch)
+Wer, bei einem Diebstahl auf frischer Tat betroffen, gegen eine Person Gewalt verübt oder Drohungen mit gegenwärtiger Gefahr für Leib oder Leben anwendet, um sich im Besitz des gestohlenen Gutes zu erhalten, ist gleich einem Räuber zu bestrafen.
+
+[5] § 152c StGB – Vorbereitung des Diebstahls und der Unterschlagung von Zahlungskarten, Schecks, Wechseln und anderen körperlichen unbaren Zahlungsinstrumenten (Strafgesetzbuch)
+(1) Wer eine Straftat nach § 242 oder § 246, die auf die Erlangung inländischer oder ausländischer Zahlungskarten, Schecks, Wechsel oder anderer körperlicher unbarer Zahlungsinstrumente gerichtet ist, vorbereitet, indem er
+1. Computerprogramme oder Vorrichtungen, deren Zweck die Begehung einer solchen Tat ist, herstellt, sich oder einem anderen verschafft oder einem anderen überlässt oder
+2. Passwörter oder sonstige Sicherungscodes, die zur Begehung einer solchen Tat geeignet sind, herstellt, sich oder einem anderen verschafft oder einem anderen überlässt,
+wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft.
+(2) § 149 Absatz 2 und 3 gilt entsprechend. § 152a Absatz 4 ist anwendbar.
+
+[6] § 244a StGB – Schwerer Bandendiebstahl (Strafgesetzbuch)
+(1) Mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren wird bestraft, wer den Diebstahl unter den in § 243 Abs. 1 Satz 2 genannten Voraussetzungen oder in den Fällen des § 244 Abs. 1 Nr. 1 oder 3 als Mitglied einer Bande, die sich zur fortgesetzten Begehung von Raub oder Diebstahl verbunden hat, unter Mitwirkung eines anderen Bandenmitglieds begeht.
+(2) In minder schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu fünf Jahren.
+(3) (weggefallen)
+
+</norms>
+
+<question>
+Яке покарання за крадіжку?
+</question>

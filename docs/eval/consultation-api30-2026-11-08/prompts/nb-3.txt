@@ -1,0 +1,48 @@
+<norms>
+[1] § 1777 BGB – Übertragung von Sorgeangelegenheiten auf die Pflegeperson als Pfleger (Bürgerliches Gesetzbuch)
+(1) Das Familiengericht überträgt auf Antrag des Vormunds oder der Pflegeperson einzelne Sorgeangelegenheiten oder eine bestimmte Art von Sorgeangelegenheiten auf die Pflegeperson als Pfleger, wenn
+1. der Mündel seit längerer Zeit bei der Pflegeperson lebt oder bereits bei Begründung des Pflegeverhältnisses eine persönliche Bindung zwischen dem Mündel und der Pflegeperson besteht,
+2. die Pflegeperson oder der Vormund dem Antrag des jeweils anderen auf Übertragung zustimmt und
+3. die Übertragung dem Wohl des Mündels dient.
+Ein entgegenstehender Wille des Mündels ist zu berücksichtigen.
+(2) Sorgeangelegenheiten, deren Regelung für den Mündel von erheblicher Bedeutung ist, werden der Pflegeperson nur zur gemeinsamen Wahrnehmung mit dem Vormund übertragen.
+(3) Den Antrag auf Übertragung nach Absatz 1 Satz 1 kann auch der Mündel stellen, wenn er das 14. Lebensjahr vollendet hat. Für die Übertragung ist die Zustimmung des Vormunds und der Pflegeperson erforderlich.
+(4) § 1776 Absatz 2 gilt entsprechend. Im Übrigen gelten die Vorschriften über die Pflegschaft für Minderjährige entsprechend. Neben einem Pfleger nach § 1809 oder § 1776 kann die Pflegeperson nicht zum Pfleger bestellt werden.
+
+[2] § 1797 BGB – Entscheidungsbefugnis der Pflegeperson (Bürgerliches Gesetzbuch)
+(1) Lebt der Mündel für längere Zeit bei der Pflegeperson, ist diese berechtigt, in Angelegenheiten des täglichen Lebens zu entscheiden und den Vormund insoweit zu vertreten. § 1629 Absatz 1 Satz 4 gilt entsprechend.
+(2) Absatz 1 ist auf die Person gemäß § 1796 Absatz 3 entsprechend anzuwenden.
+(3) Der Vormund kann die Befugnisse nach den Absätzen 1 und 2 durch Erklärung gegenüber der Pflegeperson einschränken oder ausschließen, wenn dies zum Wohl des Mündels erforderlich ist.
+
+[3] § 1803 BGB – Persönliche Anhörung; Besprechung mit dem Mündel (Bürgerliches Gesetzbuch)
+In geeigneten Fällen und soweit es nach dem Entwicklungsstand des Mündels angezeigt ist,
+1. hat das Familiengericht den Mündel persönlich anzuhören, wenn Anhaltspunkte bestehen, dass der Vormund pflichtwidrig die Rechte des Mündels nicht oder nicht in geeigneter Weise beachtet oder seinen Pflichten als Vormund in anderer Weise nicht nachkommt,
+2. soll das Familiengericht den Anfangs- und Jahresbericht des Vormunds über die persönlichen Verhältnisse des Mündels, die Rechnungslegung des Vormunds, wenn der Umfang des zu verwaltenden Vermögens dies rechtfertigt, sowie wesentliche Änderungen der persönlichen oder wirtschaftlichen Verhältnisse des Mündels mit dem Mündel persönlich besprechen; der Vormund kann hinzugezogen werden.
+
+[4] § 1778 BGB – Auswahl des Vormunds durch das Familiengericht (Bürgerliches Gesetzbuch)
+(1) Ist die Vormundschaft nicht einem nach § 1782 Benannten zu übertragen, hat das Familiengericht den Vormund auszuwählen, der am besten geeignet ist, für die Person und das Vermögen des Mündels zu sorgen.
+(2) Bei der Auswahl sind insbesondere zu berücksichtigen:
+1. der Wille des Mündels, seine familiären Beziehungen, seine persönlichen Bindungen, sein religiöses Bekenntnis und sein kultureller Hintergrund,
+2. der wirkliche oder mutmaßliche Wille der Eltern und
+3. die Lebensumstände des Mündels.
+
+[5] § 310 StGB – Vorbereitung eines Explosions- oder Strahlungsverbrechens (Strafgesetzbuch)
+(1) Wer zur Vorbereitung
+1. eines bestimmten Unternehmens im Sinne des § 307 Abs. 1 oder des § 309 Abs. 2,
+2. einer Straftat nach § 308 Abs. 1, die durch Sprengstoff begangen werden soll,
+3. einer Straftat nach § 309 Abs. 1 oder
+4. einer Straftat nach § 309 Abs. 6
+Kernbrennstoffe, sonstige radioaktive Stoffe, Sprengstoffe oder die zur Ausführung der Tat erforderlichen besonderen Vorrichtungen herstellt, sich oder einem anderen verschafft, befördert, verwahrt oder einem anderen überläßt, wird in den Fällen der Nummer 1 mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren, in den Fällen der Nummer 2 und der Nummer 3 mit Freiheitsstrafe von sechs Monaten bis zu fünf Jahren, in den Fällen der Nummer 4 mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.
+(2) In minder schweren Fällen des Absatzes 1 Nr. 1 ist die Strafe Freiheitsstrafe von sechs Monaten bis zu fünf Jahren.
+(3) In den Fällen des Absatzes 1 Nr. 3 und 4 ist der Versuch strafbar.
+
+[6] § 922 ZPO – Arresturteil und Arrestbeschluss (Zivilprozessordnung)
+(1) Die Entscheidung über das Gesuch ergeht im Falle einer mündlichen Verhandlung durch Endurteil, andernfalls durch Beschluss. Die Entscheidung, durch die der Arrest angeordnet wird, ist zu begründen, wenn sie im Ausland geltend gemacht werden soll.
+(2) Den Beschluss, durch den ein Arrest angeordnet wird, hat die Partei, die den Arrest erwirkt hat, zustellen zu lassen.
+(3) Der Beschluss, durch den das Arrestgesuch zurückgewiesen oder vorherige Sicherheitsleistung für erforderlich erklärt wird, ist dem Gegner nicht mitzuteilen.
+
+</norms>
+
+<question>
+What is a good recipe for apple strudel?
+</question>

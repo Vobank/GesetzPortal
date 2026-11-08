@@ -1,0 +1,57 @@
+<norms>
+[1] § 3 BUrlG – Dauer des Urlaubs (Mindesturlaubsgesetz für Arbeitnehmer)
+(1) Der Urlaub beträgt jährlich mindestens 24 Werktage.
+(2) Als Werktage gelten alle Kalendertage, die nicht Sonn- oder gesetzliche Feiertage sind.
+
+[2] § 1 BUrlG – Urlaubsanspruch (Mindesturlaubsgesetz für Arbeitnehmer)
+Jeder Arbeitnehmer hat in jedem Kalenderjahr Anspruch auf bezahlten Erholungsurlaub.
+
+[3] § 5 BUrlG – Teilurlaub (Mindesturlaubsgesetz für Arbeitnehmer)
+(1) Anspruch auf ein Zwölftel des Jahresurlaubs für jeden vollen Monat des Bestehens des Arbeitsverhältnisses hat der Arbeitnehmer
+a) für Zeiten eines Kalenderjahrs, für die er wegen Nichterfüllung der Wartezeit in diesem Kalenderjahr keinen vollen Urlaubsanspruch erwirbt;
+b) wenn er vor erfüllter Wartezeit aus dem Arbeitsverhältnis ausscheidet;
+c) wenn er nach erfüllter Wartezeit in der ersten Hälfte eines Kalenderjahrs aus dem Arbeitsverhältnis ausscheidet.
+(2) Bruchteile von Urlaubstagen, die mindestens einen halben Tag ergeben, sind auf volle Urlaubstage aufzurunden.
+(3) Hat der Arbeitnehmer im Falle des Absatzes 1 Buchstabe c bereits Urlaub über den ihm zustehenden Umfang hinaus erhalten, so kann das dafür gezahlte Urlaubsentgelt nicht zurückgefordert werden.
+
+[4] § 7 BUrlG – Zeitpunkt, Übertragbarkeit und Abgeltung des Urlaubs (Mindesturlaubsgesetz für Arbeitnehmer)
+(1) Bei der zeitlichen Festlegung des Urlaubs sind die Urlaubswünsche des Arbeitnehmers zu berücksichtigen, es sei denn, daß ihrer Berücksichtigung dringende betriebliche Belange oder Urlaubswünsche anderer Arbeitnehmer, die unter sozialen Gesichtspunkten den Vorrang verdienen, entgegenstehen. Der Urlaub ist zu gewähren, wenn der Arbeitnehmer dies im Anschluß an eine Maßnahme der medizinischen Vorsorge oder Rehabilitation verlangt.
+(2) Der Urlaub ist zusammenhängend zu gewähren, es sei denn, daß dringende betriebliche oder in der Person des Arbeitnehmers liegende Gründe eine Teilung des Urlaubs erforderlich machen. Kann der Urlaub aus diesen Gründen nicht zusammenhängend gewährt werden, und hat der Arbeitnehmer Anspruch auf Urlaub von mehr als zwölf Werktagen, so muß einer der Urlaubsteile mindestens zwölf aufeinanderfolgende Werktage umfassen.
+(3) Der Urlaub muß im laufenden Kalenderjahr gewährt und genommen werden. Eine Übertragung des Urlaubs auf das nächste Kalenderjahr ist nur statthaft, wenn dringende betriebliche oder in der Person des Arbeitnehmers liegende Gründe dies rechtfertigen. Im Fall der Übertragung muß der Urlaub in den ersten drei Monaten des folgenden Kalenderjahrs gewährt und genommen werden. Auf Verlangen des Arbeitnehmers ist ein nach § 5 Abs. 1 Buchstabe a entstehender Teilurlaub jedoch auf das nächste Kalenderjahr zu übertragen.
+(4) Kann der Urlaub wegen Beendigung des Arbeitsverhältnisses ganz oder teilweise nicht mehr gewährt werden, so ist er abzugelten.
+
+[5] § 13 BUrlG – Unabdingbarkeit (Mindesturlaubsgesetz für Arbeitnehmer)
+(1) Von den vorstehenden Vorschriften mit Ausnahme der §§ 1, 2 und 3 Abs. 1 kann in Tarifverträgen abgewichen werden. Die abweichenden Bestimmungen haben zwischen nichttarifgebundenen Arbeitgebern und Arbeitnehmern Geltung, wenn zwischen diesen die Anwendung der einschlägigen tariflichen Urlaubsregelung vereinbart ist. Im übrigen kann, abgesehen von § 7 Abs. 2 Satz 2, von den Bestimmungen dieses Gesetzes nicht zuungunsten des Arbeitnehmers abgewichen werden.
+(2) Für das Baugewerbe oder sonstige Wirtschaftszweige, in denen als Folge häufigen Ortswechsels der von den Betrieben zu leistenden Arbeit Arbeitsverhältnisse von kürzerer Dauer als einem Jahr in erheblichem Umfange üblich sind, kann durch Tarifvertrag von den vorstehenden Vorschriften über die in Absatz 1 Satz 1 vorgesehene Grenze hinaus abgewichen werden, soweit dies zur Sicherung eines zusammenhängenden Jahresurlaubs für alle Arbeitnehmer erforderlich ist. Absatz 1 Satz 2 findet entsprechende Anwendung.
+(3) Für den Bereich der Deutsche Bahn Aktiengesellschaft sowie einer gemäß § 2 Abs. 1 und § 3 Abs. 3 des Deutsche Bahn Gründungsgesetzes vom 27. Dezember 1993 (BGBl. I S. 2378, 2386) ausgegliederten Gesellschaft und für den Bereich der Nachfolgeunternehmen der Deutschen Bundespost kann von der Vorschrift über das Kalenderjahr als Urlaubsjahr (§ 1) in Tarifverträgen abgewichen werden.
+
+[6] § 8 TzBfG – Zeitlich nicht begrenzte Verringerung der Arbeitszeit (Gesetz über Teilzeitarbeit und befristete Arbeitsverträge)
+(1) Ein Arbeitnehmer, dessen Arbeitsverhältnis länger als sechs Monate bestanden hat, kann verlangen, dass seine vertraglich vereinbarte Arbeitszeit verringert wird.
+(2) Der Arbeitnehmer muss die Verringerung seiner Arbeitszeit und den Umfang der Verringerung spätestens drei Monate vor deren Beginn in Textform geltend machen. Er soll dabei die gewünschte Verteilung der Arbeitszeit angeben.
+(3) Der Arbeitgeber hat mit dem Arbeitnehmer die gewünschte Verringerung der Arbeitszeit mit dem Ziel zu erörtern, zu einer Vereinbarung zu gelangen. Er hat mit dem Arbeitnehmer Einvernehmen über die von ihm festzulegende Verteilung der Arbeitszeit zu erzielen.
+(4) Der Arbeitgeber hat der Verringerung der Arbeitszeit zuzustimmen und ihre Verteilung entsprechend den Wünschen des Arbeitnehmers festzulegen, soweit betriebliche Gründe nicht entgegenstehen. Ein betrieblicher Grund liegt insbesondere vor, wenn die Verringerung der Arbeitszeit die Organisation, den Arbeitsablauf oder die Sicherheit im Betrieb wesentlich beeinträchtigt oder unverhältnismäßige Kosten verursacht. Die Ablehnungsgründe können durch Tarifvertrag festgelegt werden. Im Geltungsbereich eines solchen Tarifvertrages können nicht tarifgebundene Arbeitgeber und Arbeitnehmer die Anwendung der tariflichen Regelungen über die Ablehnungsgründe vereinbaren.
+(5) Die Entscheidung über die Verringerung der Arbeitszeit und ihre Verteilung hat der Arbeitgeber dem Arbeitnehmer spätestens einen Monat vor dem gewünschten Beginn der Verringerung in Textform mitzuteilen. Haben sich Arbeitgeber und Arbeitnehmer nicht nach Absatz 3 Satz 1 über die Verringerung der Arbeitszeit geeinigt und hat der Arbeitgeber die Arbeitszeitverringerung nicht spätestens einen Monat vor deren gewünschtem Beginn in Textform abgelehnt, verringert sich die Arbeitszeit in dem vom Arbeitnehmer gewünschten Umfang. Haben Arbeitgeber und Arbeitnehmer über die Verteilung der Arbeitszeit kein Einvernehmen nach Absatz 3 Satz 2 erzielt und hat der Arbeitgeber nicht spätestens einen Monat vor dem gewünschten Beginn der Arbeitszeitverringerung die gewünschte Verteilung der Arbeitszeit in Textform abgelehnt, gilt die Verteilung der Arbeitszeit entsprechend den Wünschen des Arbeitnehmers als festgelegt. Der Arbeitgeber kann die nach Satz 3 oder Absatz 3 Satz 2 festgelegte Verteilung der Arbeitszeit wieder ändern, wenn das betriebliche Interesse daran das Interesse des Arbeitnehmers an der Beibehaltung erheblich überwiegt und der Arbeitgeber die Änderung spätestens einen Monat vorher angekündigt hat.
+(6) Der Arbeitnehmer kann eine erneute Verringerung der Arbeitszeit frühestens nach Ablauf von zwei Jahren verlangen, nachdem der Arbeitgeber einer Verringerung zugestimmt oder sie berechtigt abgelehnt hat.
+(7) Für den Anspruch auf Verringerung der Arbeitszeit gilt die Voraussetzung, dass der Arbeitgeber, unabhängig von der Anzahl der Personen in Berufsbildung, in der Regel mehr als 15 Arbeitnehmer beschäftigt.
+
+</norms>
+
+<terms>
+Words in the question that the law names differently (website glossary, not a legal provision; do not cite it):
+- "отпуска" → Urlaubsanspruch
+</terms>
+
+<glossary>
+Translations of German legal terms into the language of the question (website glossary, not a legal provision; do not cite it):
+- Erholungsurlaub → ежегодный оплачиваемый отпуск
+- Teilzeitarbeit → работа на неполный рабочий день
+- Urlaubsabgeltung → денежная компенсация отпуска
+- Arbeitnehmer → работник
+- Arbeitgeber → работодатель
+- Arbeitszeit → рабочее время
+- Textform → текстовая форма (например, e-mail)
+</glossary>
+
+<question>
+Какая минимальная продолжительность ежегодного отпуска у работника?
+</question>

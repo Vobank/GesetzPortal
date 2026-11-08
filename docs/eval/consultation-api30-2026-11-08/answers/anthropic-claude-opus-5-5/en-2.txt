@@ -1,0 +1,34 @@
+STATUS: ANSWER
+If your employment has lasted **more than six months without interruption** in the same business or company, a notice of termination (Kündigung) that is socially unjustified (sozial ungerechtfertigt) is legally ineffective. The provisions here protect only employees who meet this six-month requirement.
+
+**When the protection applies**
+Under § 1 Abs. 1 KSchG, a notice of termination is "rechtsunwirksam, wenn sie sozial ungerechtfertigt ist", provided the employment relationship "ohne Unterbrechung länger als sechs Monate bestanden hat".
+
+**What counts as socially justified**
+Under § 1 Abs. 2 Satz 1 KSchG, a notice of termination is socially justified only if it is based on one of these grounds:
+- reasons relating to the employee as a person (Person),
+- the employee's conduct (Verhalten), or
+- urgent operational requirements (dringende betriebliche Erfordernisse) that prevent continued employment in that business.
+
+A notice of termination is also socially unjustified in these cases:
+- The employee could continue working in another position in the same business or company, and the works council (Betriebsrat) objected in writing in time (§ 1 Abs. 2 Satz 2 Nr. 1 KSchG).
+- Continued employment would be possible after reasonable retraining or under changed working conditions, and the employee agreed to this (§ 1 Abs. 2 Satz 3 KSchG).
+
+**Burden of proof**
+The employer must prove the facts that justify the notice of termination (§ 1 Abs. 2 Satz 4 KSchG).
+
+**Dismissals for operational reasons**
+Even with an operational reason, the notice of termination is socially unjustified if the employer did not adequately consider the following when choosing whom to dismiss (§ 1 Abs. 3 Satz 1 KSchG):
+- length of service,
+- age,
+- maintenance obligations, and
+- severe disability.
+
+If you ask, the employer must tell you the reasons for this social selection (soziale Auswahl). For a selection error, however, you must prove the facts yourself (§ 1 Abs. 3 Satz 3 KSchG).
+
+**Special protection**
+Some employees can generally only be dismissed for good cause without a notice period (aus wichtigem Grund ohne Einhaltung einer Kündigungsfrist). This applies, for example, to:
+- members of a works council (§ 15 Abs. 1 KSchG),
+- members of an electoral board (Wahlvorstand) and election candidates (§ 15 Abs. 3 KSchG).
+
+Normen: § 1 Abs. 1, Abs. 2, Abs. 3 KSchG; § 15 Abs. 1, Abs. 3 KSchG

@@ -78,16 +78,7 @@ public sealed class ConsultationOptions
     public string Effort { get; set; } = "medium";
 
     /// <summary>
-    /// Запасная модель (шаг f выходных 07.11.2026): при отказе основной по фильтрам безопасности или временном сбое тот же
-    /// запрос один раз уходит ей. Пусто — без запасной. Например, "claude-sonnet-5-5" при основной "claude-opus-5-5".
-    /// </summary>
-    public string? FallbackModel { get; set; }
-
-    /// <summary>Поставщик запасной модели; пусто — тот же, что у основной.</summary>
-    public string? FallbackProvider { get; set; }
-
-    /// <summary>
-    /// Дневной предел расходов на консультацию, долл. США (по Берлину; основная и запасная модель вместе). Исчерпан —
+    /// Дневной предел расходов на консультацию, долл. США (по Берлину). Исчерпан —
     /// «Сервис сейчас недоступен» до полуночи. 0 — без предела. Жёсткий месячный предел — в Console (workspace сервера).
     /// </summary>
     public decimal DailyBudgetUsd { get; set; } = 2m;

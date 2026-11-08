@@ -10,8 +10,7 @@ namespace GesetzPortal.Ai.Consultation;
 /// </summary>
 /// <remarks>
 /// Отказ по фильтрам безопасности приходит как <c>stop_reason = "refusal"</c> (у Opus 5.5 — классификаторы bio, cyber,
-/// reasoning_extraction); запасная модель — своя, <see cref="FallbackChatModel"/>: серверный маршрут API (fallbacks)
-/// описан для Claude Fable 5.1, не для Opus 5.5 (документация на 07.11.2026). Ошибки SDK превращаются в
+/// reasoning_extraction) — страница показывает честный отказ; запасной модели нет (решение владельца 08.11.2026, C14). Ошибки SDK превращаются в
 /// <see cref="ChatModelUnavailableException"/> — страница показывает «Сервис недоступен»; 429 и 5xx SDK уже повторил сам.
 /// </remarks>
 public sealed class AnthropicChatModel(ConsultationOptions options) : IChatModel

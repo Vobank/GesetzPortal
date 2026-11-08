@@ -1,0 +1,123 @@
+<norms>
+[1] § 19 SGB II – Grundsicherungsgeld und Leistungen für Bildung und Teilhabe (Sozialgesetzbuch Zweites Buch – Grundsicherung für Arbeitsuchende)
+(1) Erwerbsfähige Leistungsberechtigte erhalten Grundsicherungsgeld. Nichterwerbsfähige Leistungsberechtigte, die mit erwerbsfähigen Leistungsberechtigten in einer Bedarfsgemeinschaft leben, erhalten Grundsicherungsgeld, soweit sie keinen Anspruch auf Leistungen nach dem Vierten Kapitel des Zwölften Buches haben. Die Leistungen umfassen den Regelbedarf, Mehrbedarfe und den Bedarf für Unterkunft und Heizung.
+(2) Leistungsberechtigte haben unter den Voraussetzungen des § 28 Anspruch auf Leistungen für Bildung und Teilhabe, soweit sie keinen Anspruch auf Leistungen nach dem Vierten Kapitel des Zwölften Buches haben. Soweit für Kinder Leistungen zur Deckung von Bedarfen für Bildung und Teilhabe nach § 6b des Bundeskindergeldgesetzes gewährt werden, haben sie keinen Anspruch auf entsprechende Leistungen zur Deckung von Bedarfen nach § 28.
+(3) Die Leistungen zur Sicherung des Lebensunterhalts werden in Höhe der Bedarfe nach den Absätzen 1 und 2 erbracht, soweit diese nicht durch das zu berücksichtigende Einkommen und Vermögen gedeckt sind. Zu berücksichtigendes Einkommen und Vermögen deckt zunächst die Bedarfe nach den §§ 20, 21 und 23, darüber hinaus die Bedarfe nach § 22. Sind nur noch Leistungen für Bildung und Teilhabe zu leisten, deckt weiteres zu berücksichtigendes Einkommen und Vermögen die Bedarfe in der Reihenfolge der Absätze 2 bis 7 nach § 28.
+
+[2] § 6 SGB II – Träger der Grundsicherung für Arbeitsuchende (Sozialgesetzbuch Zweites Buch – Grundsicherung für Arbeitsuchende)
+(1) Träger der Leistungen nach diesem Buch sind:
+1. die Bundesagentur für Arbeit (Bundesagentur), soweit Nummer 2 nichts Anderes bestimmt,
+2. die kreisfreien Städte und Kreise für die Leistungen nach § 16a, für das Grundsicherungsgeld nach § 19 Absatz 1 Satz 1 und 2 und die Leistungen nach § 27 Absatz 3, soweit diese Leistungen für den Bedarf für Unterkunft und Heizung geleistet werden, für die Leistungen nach § 24 Absatz 3 Satz 1 Nummer 1 und 2 sowie für die Leistungen nach § 28, soweit durch Landesrecht nicht andere Träger bestimmt sind (kommunale Träger).
+Zu ihrer Unterstützung können sie Dritte mit der Wahrnehmung von Aufgaben beauftragen; sie sollen einen Außendienst zur Bekämpfung von Leistungsmissbrauch einrichten.
+(2) Die Länder können bestimmen, dass und inwieweit die Kreise ihnen zugehörige Gemeinden oder Gemeindeverbände zur Durchführung der in Absatz 1 Satz 1 Nummer 2 genannten Aufgaben nach diesem Gesetz heranziehen und ihnen dabei Weisungen erteilen können; in diesen Fällen erlassen die Kreise den Widerspruchsbescheid nach dem Sozialgerichtsgesetz. § 44b Absatz 1 Satz 3 bleibt unberührt. Die Sätze 1 und 2 gelten auch in den Fällen des § 6a mit der Maßgabe, dass eine Heranziehung auch für die Aufgaben nach § 6b Absatz 1 Satz 1 erfolgen kann.
+(3) Die Länder Berlin, Bremen und Hamburg werden ermächtigt, die Vorschriften dieses Gesetzes über die Zuständigkeit von Behörden für die Grundsicherung für Arbeitsuchende dem besonderen Verwaltungsaufbau ihrer Länder anzupassen.
+
+[3] § 1 SGB II – Aufgabe und Ziel der Grundsicherung für Arbeitsuchende (Sozialgesetzbuch Zweites Buch – Grundsicherung für Arbeitsuchende)
+(1) Die Grundsicherung für Arbeitsuchende soll es Leistungsberechtigten ermöglichen, ein Leben zu führen, das der Würde des Menschen entspricht.
+(2) Die Grundsicherung für Arbeitsuchende soll die Eigenverantwortung von erwerbsfähigen Leistungsberechtigten und Personen, die mit ihnen in einer Bedarfsgemeinschaft leben, stärken und dazu beitragen, dass sie ihren Lebensunterhalt unabhängig von der Grundsicherung aus eigenen Mitteln und Kräften bestreiten können. Sie soll erwerbsfähige Leistungsberechtigte bei der Aufnahme oder Beibehaltung einer Erwerbstätigkeit unterstützen und den Lebensunterhalt sichern, soweit sie ihn nicht auf andere Weise bestreiten können. Die Gleichstellung von Männern und Frauen ist als durchgängiges Prinzip zu verfolgen. Die Leistungen der Grundsicherung sind insbesondere darauf auszurichten, dass
+1. durch eine Erwerbstätigkeit Hilfebedürftigkeit vermieden oder beseitigt, die Dauer der Hilfebedürftigkeit verkürzt oder der Umfang der Hilfebedürftigkeit verringert wird,
+2. die Erwerbsfähigkeit einer leistungsberechtigten Person erhalten, verbessert oder wieder hergestellt wird,
+3. Nachteile, die erwerbsfähigen Leistungsberechtigten aus einem der in § 1 des Allgemeinen Gleichbehandlungsgesetzes genannten Gründe entstehen können, überwunden werden,
+4. die familienspezifischen Lebensverhältnisse von erwerbsfähigen Leistungsberechtigten, die Kinder erziehen oder pflegebedürftige Angehörige betreuen, berücksichtigt werden,
+5. Anreize zur Aufnahme und Ausübung einer Erwerbstätigkeit geschaffen und aufrechterhalten werden.
+(3) Die Grundsicherung für Arbeitsuchende umfasst Leistungen zur
+1. Beratung,
+2. Beendigung oder Verringerung der Hilfebedürftigkeit insbesondere durch Eingliederung in Ausbildung oder Arbeit und
+3. Sicherung des Lebensunterhalts.
+
+[4] § 41a SGB II – Vorläufige Entscheidung (Sozialgesetzbuch Zweites Buch – Grundsicherung für Arbeitsuchende)
+(1) Über die Erbringung von Geld- und Sachleistungen ist vorläufig zu entscheiden, wenn
+1. zur Feststellung der Voraussetzungen des Anspruchs auf Geld- und Sachleistungen voraussichtlich längere Zeit erforderlich ist und die Voraussetzungen für den Anspruch mit hinreichender Wahrscheinlichkeit vorliegen oder
+2. ein Anspruch auf Geld- und Sachleistungen dem Grunde nach besteht und zur Feststellung seiner Höhe voraussichtlich längere Zeit erforderlich ist.
+Besteht eine Bedarfsgemeinschaft aus mehreren Personen, ist unter den Voraussetzungen des Satzes 1 über den Leistungsanspruch aller Mitglieder der Bedarfsgemeinschaft vorläufig zu entscheiden. Eine vorläufige Entscheidung ergeht nicht, wenn Leistungsberechtigte die Umstände, die einer sofortigen abschließenden Entscheidung entgegenstehen, zu vertreten haben.
+(2) Der Grund der Vorläufigkeit ist anzugeben. Die vorläufige Leistung ist so zu bemessen, dass der monatliche Bedarf der Leistungsberechtigten zur Sicherung des Lebensunterhalts gedeckt ist; davon ist auszugehen, wenn das vorläufig berücksichtigte Einkommen voraussichtlich höchstens in Höhe des Absetzbetrages nach § 11b Absatz 1 Satz 1 Nummer 6 von dem nach Satz 3 zugrunde zu legenden Einkommen abweicht. Hierbei sind die im Zeitpunkt der Entscheidung bekannten und prognostizierten Verhältnisse zugrunde zu legen. Soweit die vorläufige Entscheidung nach Absatz 1 rechtswidrig ist, ist sie für die Zukunft zurückzunehmen. § 45 Absatz 2 des Zehnten Buches findet keine Anwendung.
+(3) Die Träger der Grundsicherung für Arbeitsuchende entscheiden abschließend über den monatlichen Leistungsanspruch, sofern die vorläufig bewilligte Leistung nicht der abschließend festzustellenden entspricht oder die leistungsberechtigte Person eine abschließende Entscheidung beantragt. Die leistungsberechtigte Person und die mit ihr in Bedarfsgemeinschaft lebenden Personen sind nach Ablauf des Bewilligungszeitraums verpflichtet, die von den Trägern der Grundsicherung für Arbeitsuchende zum Erlass einer abschließenden Entscheidung geforderten leistungserheblichen Tatsachen nachzuweisen; die §§ 60, 61, 65 und 65a des Ersten Buches gelten entsprechend. Kommen die leistungsberechtigte Person oder die mit ihr in Bedarfsgemeinschaft lebenden Personen ihrer Nachweis- oder Auskunftspflicht bis zur abschließenden Entscheidung nicht, nicht vollständig oder trotz angemessener Fristsetzung und schriftlicher Belehrung über die Rechtsfolgen nicht fristgemäß nach, setzen die Träger der Grundsicherung für Arbeitsuchende den Leistungsanspruch für diejenigen Kalendermonate nur in der Höhe abschließend fest, in welcher seine Voraussetzungen ganz oder teilweise nachgewiesen wurden. Für die übrigen Kalendermonate wird festgestellt, dass ein Leistungsanspruch nicht bestand. Die Berücksichtigung von Nachweisen und Auskünften, die zur abschließenden Entscheidung über den Leistungsanspruch nach Abschluss des Verwaltungsverfahrens, spätestens am Tag nach Bekanntgabe des Widerspruchsbescheides, zugegangen sind, ist ausgeschlossen.
+(4) Die abschließende Entscheidung nach Absatz 3 soll nach Ablauf des Bewilligungszeitraums erfolgen.
+(5) Ergeht innerhalb eines Jahres nach Ablauf des Bewilligungszeitraums keine abschließende Entscheidung nach Absatz 3, gelten die vorläufig bewilligten Leistungen als abschließend festgesetzt. Dies gilt nicht, wenn
+1. die leistungsberechtigte Person innerhalb der Frist nach Satz 1 eine abschließende Entscheidung beantragt oder
+2. der Leistungsanspruch aus einem anderen als dem nach Absatz 2 Satz 1 anzugebenden Grund nicht oder nur in geringerer Höhe als die vorläufigen Leistungen besteht und der Träger der Grundsicherung für Arbeitsuchende über den Leistungsanspruch innerhalb eines Jahres seit Kenntnis von diesen Tatsachen, spätestens aber nach Ablauf von zehn Jahren nach der Bekanntgabe der vorläufigen Entscheidung, abschließend entscheidet.
+(6) Die aufgrund der vorläufigen Entscheidung erbrachten Leistungen sind auf die abschließend festgestellten Leistungen anzurechnen. Soweit im Bewilligungszeitraum in einzelnen Kalendermonaten vorläufig zu hohe Leistungen erbracht wurden, sind die sich daraus ergebenden Überzahlungen auf die abschließend bewilligten Leistungen anzurechnen, die für andere Kalendermonate dieses Bewilligungszeitraums nachzuzahlen wären. Überzahlungen, die nach der Anrechnung fortbestehen, sind zu erstatten, sofern sie insgesamt mindestens 50 Euro für die Gesamtheit der Mitglieder der Bedarfsgemeinschaft betragen. Das gilt auch im Fall des Absatzes 3 Satz 3 und 4.
+(7) Über die Erbringung von Geld- und Sachleistungen kann vorläufig entschieden werden, wenn
+1. die Vereinbarkeit einer Vorschrift dieses Buches, von der die Entscheidung über den Antrag abhängt, mit höherrangigem Recht Gegenstand eines Verfahrens bei dem Bundesverfassungsgericht oder dem Gerichtshof der Europäischen Union ist oder
+2. eine entscheidungserhebliche Rechtsfrage von grundsätzlicher Bedeutung Gegenstand eines Verfahrens beim Bundessozialgericht ist.
+Absatz 2 Satz 1, Absatz 3 Satz 2 bis 4 sowie Absatz 6 gelten entsprechend.
+
+[5] § 65d SGB II – Übermittlung von Daten (Sozialgesetzbuch Zweites Buch – Grundsicherung für Arbeitsuchende)
+(1) Der Träger der Sozialhilfe und die Agentur für Arbeit machen dem zuständigen Leistungsträger auf Verlangen die bei ihnen vorhandenen Unterlagen über die Gewährung von Leistungen für Personen, die Leistungen der Grundsicherung für Arbeitsuchende beantragt haben oder beziehen, zugänglich, soweit deren Kenntnis im Einzelfall für die Erfüllung der Aufgaben nach diesem Buch erforderlich ist.
+(2) Die Bundesagentur erstattet den Trägern der Sozialhilfe die Sachkosten, die ihnen durch das Zugänglichmachen von Unterlagen entstehen; eine Pauschalierung ist zulässig.
+
+[6] § 3 SGB II – Leistungsgrundsätze (Sozialgesetzbuch Zweites Buch – Grundsicherung für Arbeitsuchende)
+(1) Leistungen zur Eingliederung in Arbeit können erbracht werden, soweit sie zur Vermeidung oder Beseitigung, Verkürzung oder Verminderung der Hilfebedürftigkeit für die Eingliederung erforderlich sind. Bei den Leistungen zur Eingliederung in Arbeit sind zu berücksichtigen
+1. die Eignung der erwerbsfähigen Leistungsberechtigten,
+2. die individuelle Lebenssituation der erwerbsfähigen Leistungsberechtigten, insbesondere ihre familiäre Situation,
+3. die voraussichtliche Dauer der Hilfebedürftigkeit der erwerbsfähigen Leistungsberechtigten und
+4. die Dauerhaftigkeit der Eingliederung der erwerbsfähigen Leistungsberechtigten.
+(2) Ab der Beantragung von Leistungen nach diesem Buch sollen unverzüglich Leistungen zur Eingliederung in Arbeit nach dem Ersten Abschnitt des Dritten Kapitels erbracht werden.
+(3) Bei der Erbringung von Leistungen nach dem Ersten Abschnitt des Dritten Kapitels sind die Grundsätze von Wirtschaftlichkeit und Sparsamkeit zu beachten.
+(4) Die Agentur für Arbeit hat darauf hinzuwirken, dass erwerbsfähige teilnahmeberechtigte Leistungsberechtigte, die
+1. nicht über ausreichende deutsche Sprachkenntnisse verfügen, vorrangig an einem Integrationskurs nach § 43 des Aufenthaltsgesetzes teilnehmen, oder
+2. darüber hinaus notwendige berufsbezogene Sprachkenntnisse benötigen, vorrangig an der berufsbezogenen Deutschsprachförderung nach § 45a Absatz 1 des Aufenthaltsgesetzes teilnehmen.
+§ 3a Absatz 2 gilt entsprechend. In den Fällen des Satzes 1 ist die Teilnahme am Integrationskurs nach § 43 des Aufenthaltsgesetzes oder an der berufsbezogenen Deutschsprachförderung nach § 45a des Aufenthaltsgesetzes in der Regel erfolgversprechender als die unmittelbare Vermittlung in Ausbildung oder Arbeit. Für die Teilnahmeberechtigung, die Verpflichtung zur Teilnahme und die Zugangsvoraussetzungen gelten die §§ 44, 44a und 45a des Aufenthaltsgesetzes sowie des § 9 Absatz 1 Satz 1 des Bundesvertriebenengesetzes in Verbindung mit der Verordnung über die Durchführung von Integrationskursen für Ausländer und Spätaussiedler und der Verordnung über die berufsbezogene Deutschsprachförderung.
+(5) Leistungen zur Sicherung des Lebensunterhalts dürfen nur erbracht werden, soweit die Hilfebedürftigkeit nicht anderweitig beseitigt werden kann. Die nach diesem Buch vorgesehenen Leistungen decken den Bedarf der erwerbsfähigen Leistungsberechtigten und der mit ihnen in einer Bedarfsgemeinschaft lebenden Personen.
+
+[7] § 7 SGB II – Leistungsberechtigte (Sozialgesetzbuch Zweites Buch – Grundsicherung für Arbeitsuchende)
+(1) Leistungen nach diesem Buch erhalten Personen, die
+1. das 15. Lebensjahr vollendet und die Altersgrenze nach § 7a noch nicht erreicht haben,
+2. erwerbsfähig sind,
+3. hilfebedürftig sind und
+4. ihren gewöhnlichen Aufenthalt in der Bundesrepublik Deutschland haben (erwerbsfähige Leistungsberechtigte).
+Ausgenommen sind
+1. Ausländerinnen und Ausländer, die weder in der Bundesrepublik Deutschland Arbeitnehmerinnen, Arbeitnehmer oder Selbständige noch aufgrund des § 2 Absatz 3 des Freizügigkeitsgesetzes/EU freizügigkeitsberechtigt sind, und ihre Familienangehörigen für die ersten drei Monate ihres Aufenthalts,
+2. Ausländerinnen und Ausländer,
+a) die kein Aufenthaltsrecht haben oder
+b) deren Aufenthaltsrecht sich allein aus dem Zweck der Arbeitsuche, der Ausbildungs- oder Studienplatzsuche oder aus einer Aufenthaltserlaubnis nach § 20a des Aufenthaltsgesetzes ergibt,
+und ihre Familienangehörigen,
+3. Leistungsberechtigte nach § 1 des Asylbewerberleistungsgesetzes.
+Satz 2 Nummer 1 gilt nicht für Ausländerinnen und Ausländer, die sich mit einem Aufenthaltstitel nach Kapitel 2 Abschnitt 5 des Aufenthaltsgesetzes in der Bundesrepublik Deutschland aufhalten. Abweichend von Satz 2 Nummer 2 erhalten Ausländerinnen und Ausländer und ihre Familienangehörigen Leistungen nach diesem Buch, wenn sie seit mindestens fünf Jahren ihren gewöhnlichen Aufenthalt im Bundesgebiet haben; dies gilt nicht, wenn der Verlust des Rechts nach § 2 Absatz 1 des Freizügigkeitsgesetzes/EU festgestellt wurde. Die Frist nach Satz 4 beginnt mit der Anmeldung bei der zuständigen Meldebehörde. Zeiten des nicht rechtmäßigen Aufenthalts, in denen eine Ausreisepflicht besteht, werden auf Zeiten des gewöhnlichen Aufenthalts nicht angerechnet. Aufenthaltsrechtliche Bestimmungen bleiben unberührt.
+(2) Leistungen erhalten auch Personen, die mit erwerbsfähigen Leistungsberechtigten in einer Bedarfsgemeinschaft leben. Dienstleistungen und Sachleistungen werden ihnen nur erbracht, wenn dadurch Hemmnisse bei der Eingliederung der erwerbsfähigen Leistungsberechtigten beseitigt oder vermindert werden. Zur Deckung der Bedarfe nach § 28 erhalten die dort genannten Personen auch dann Leistungen für Bildung und Teilhabe, wenn sie mit Personen in einem Haushalt zusammenleben, mit denen sie nur deshalb keine Bedarfsgemeinschaft bilden, weil diese aufgrund des zu berücksichtigenden Einkommens oder Vermögens selbst nicht leistungsberechtigt sind.
+(3) Zur Bedarfsgemeinschaft gehören
+1. die erwerbsfähigen Leistungsberechtigten,
+2. die im Haushalt lebenden Eltern oder der im Haushalt lebende Elternteil eines unverheirateten erwerbsfähigen Kindes, welches das 25. Lebensjahr noch nicht vollendet hat, und die im Haushalt lebende Partnerin oder der im Haushalt lebende Partner dieses Elternteils,
+3. als Partnerin oder Partner der erwerbsfähigen Leistungsberechtigten
+a) die nicht dauernd getrennt lebende Ehegattin oder der nicht dauernd getrennt lebende Ehegatte,
+b) die nicht dauernd getrennt lebende Lebenspartnerin oder der nicht dauernd getrennt lebende Lebenspartner,
+c) eine Person, die mit der erwerbsfähigen leistungsberechtigten Person in einem gemeinsamen Haushalt so zusammenlebt, dass nach verständiger Würdigung der wechselseitige Wille anzunehmen ist, Verantwortung füreinander zu tragen und füreinander einzustehen.
+4. die dem Haushalt angehörenden unverheirateten Kinder der in den Nummern 1 bis 3 genannten Personen, wenn sie das 25. Lebensjahr noch nicht vollendet haben, soweit sie die Leistungen zur Sicherung ihres Lebensunterhalts nicht aus eigenem Einkommen oder Vermögen beschaffen können.
+(3a) Ein wechselseitiger Wille, Verantwortung füreinander zu tragen und füreinander einzustehen, wird vermutet, wenn Partner
+1. länger als ein Jahr zusammenleben,
+2. mit einem gemeinsamen Kind zusammenleben,
+3. Kinder oder Angehörige im Haushalt versorgen oder
+4. befugt sind, über Einkommen oder Vermögen des anderen zu verfügen.
+(4) Leistungen nach diesem Buch erhält nicht, wer in einer stationären Einrichtung untergebracht ist, Rente wegen Alters oder Knappschaftsausgleichsleistung oder ähnliche Leistungen öffentlich-rechtlicher Art bezieht. Dem Aufenthalt in einer stationären Einrichtung ist der Aufenthalt in einer Einrichtung zum Vollzug richterlich angeordneter Freiheitsentziehung gleichgestellt. Abweichend von Satz 1 erhält Leistungen nach diesem Buch,
+1. wer voraussichtlich für weniger als sechs Monate in einem Krankenhaus (§ 107 des Fünften Buches) untergebracht ist oder
+2. wer in einer stationären Einrichtung nach Satz 1 untergebracht und unter den üblichen Bedingungen des allgemeinen Arbeitsmarktes mindestens 15 Stunden wöchentlich erwerbstätig ist.
+Die Sätze 1 und 3 Nummer 2 gelten für Bewohner von Räumlichkeiten im Sinne des § 42a Absatz 2 Satz 1 Nummer 2 und Satz 3 des Zwölften Buches entsprechend.
+(4a) Personen, denen Leistungen zum Lebensunterhalt nach § 93 des Vierzehnten Buches zuerkannt worden sind, haben keinen Anspruch auf Leistungen zur Sicherung des Lebensunterhalts.
+(5) Auszubildende, deren Ausbildung im Rahmen des Bundesausbildungsförderungsgesetzes dem Grunde nach förderungsfähig ist, haben über die Leistungen nach § 27 hinaus keinen Anspruch auf Leistungen zur Sicherung des Lebensunterhalts. Satz 1 gilt auch für Auszubildende, deren Bedarf sich nach § 61 Absatz 2, § 62 Absatz 3, § 123 Satz 1 Nummer 2 sowie § 124 Nummer 2 des Dritten Buches bemisst.
+(6) Absatz 5 Satz 1 ist nicht anzuwenden auf Auszubildende,
+1. die aufgrund von § 2 Absatz 1a des Bundesausbildungsförderungsgesetzes keinen Anspruch auf Ausbildungsförderung haben,
+2. deren Bedarf sich nach den §§ 12, 13 Absatz 1 in Verbindung mit Absatz 2 Nummer 1 oder nach § 13 Absatz 1 Nummer 1 in Verbindung mit Absatz 2 Nummer 2 des Bundesausbildungsförderungsgesetzes bemisst und die Leistungen nach dem Bundesausbildungsförderungsgesetz
+a) erhalten oder nur wegen der Vorschriften zur Berücksichtigung von Einkommen und Vermögen nicht erhalten oder
+b) beantragt haben und über deren Antrag das zuständige Amt für Ausbildungsförderung noch nicht entschieden hat; lehnt das zuständige Amt für Ausbildungsförderung die Leistungen ab, findet Absatz 5 mit Beginn des folgenden Monats Anwendung, oder
+3. die eine Abendhauptschule, eine Abendrealschule oder ein Abendgymnasium besuchen, sofern sie aufgrund des § 10 Absatz 3 des Bundesausbildungsförderungsgesetzes keinen Anspruch auf Ausbildungsförderung haben.
+
+[8] § 9 SGB II – Hilfebedürftigkeit (Sozialgesetzbuch Zweites Buch – Grundsicherung für Arbeitsuchende)
+(1) Hilfebedürftig ist, wer seinen Lebensunterhalt nicht oder nicht ausreichend aus dem zu berücksichtigenden Einkommen oder Vermögen sichern kann und die erforderliche Hilfe nicht von anderen, insbesondere von Angehörigen oder von Trägern anderer Sozialleistungen, erhält.
+(2) Bei Personen, die in einer Bedarfsgemeinschaft leben, sind auch das Einkommen und Vermögen des Partners zu berücksichtigen. Bei unverheirateten Kindern, die mit ihren Eltern oder einem Elternteil in einer Bedarfsgemeinschaft leben und die ihren Lebensunterhalt nicht aus eigenem Einkommen oder Vermögen sichern können, sind auch das Einkommen und Vermögen der Eltern oder des Elternteils und dessen in Bedarfsgemeinschaft lebender Partnerin oder lebenden Partners zu berücksichtigen. Ist in einer Bedarfsgemeinschaft nicht der gesamte Bedarf aus eigenen Kräften und Mitteln gedeckt, gilt jede Person der Bedarfsgemeinschaft im Verhältnis des eigenen Bedarfs zum Gesamtbedarf als hilfebedürftig, dabei bleiben die Bedarfe nach § 28 außer Betracht. In den Fällen des § 7 Absatz 2 Satz 3 ist Einkommen und Vermögen, soweit es die nach Satz 3 zu berücksichtigenden Bedarfe übersteigt, im Verhältnis mehrerer Leistungsberechtigter zueinander zu gleichen Teilen zu berücksichtigen.
+(3) Absatz 2 Satz 2 findet keine Anwendung auf ein Kind, das schwanger ist oder sein Kind bis zur Vollendung des sechsten Lebensjahres betreut.
+(4) Hilfebedürftig ist auch derjenige, dem der sofortige Verbrauch oder die sofortige Verwertung von zu berücksichtigendem Vermögen nicht möglich ist oder für den dies eine besondere Härte bedeuten würde.
+(5) Leben Hilfebedürftige in Haushaltsgemeinschaft mit Verwandten oder Verschwägerten, so wird vermutet, dass sie von ihnen Leistungen erhalten, soweit dies nach deren Einkommen und Vermögen erwartet werden kann.
+
+</norms>
+
+<glossary>
+Translations of German legal terms into the language of the question (website glossary, not a legal provision; do not cite it):
+- Grundsicherungsgeld → базова допомога для шукачів роботи (Grundsicherungsgeld) (раніше називалася Bürgergeld, ще раніше — Arbeitslosengeld II («Hartz IV»))
+- Widerspruch → заперечення (оскарження рішення органу)
+- Aufenthaltserlaubnis → посвідка на тимчасове проживання
+- Aufenthaltstitel → дозвіл на перебування (Aufenthaltstitel) (загальне поняття: віза, посвідка на проживання, посвідка на постійне проживання тощо)
+</glossary>
+
+<question>
+Хто має право на базове забезпечення для шукачів роботи?
+</question>

@@ -1,0 +1,18 @@
+STATUS: ANSWER
+A tenant who gives ordinary notice of termination (Kündigung) of a residential lease must do so no later than the third working day of a calendar month, and the lease then ends at the end of the month after next. The longer notice periods (Kündigungsfrist) that come with longer tenancies apply only to the landlord.
+FRIST: Notice of termination (Kündigung) no later than the third working day of a calendar month, effective at the end of the month after next (§ 573c Abs. 1 Satz 1 BGB).
+
+**Reasoning**
+
+- **General rule:** § 573c Abs. 1 Satz 1 BGB states: „Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig.“ For example, notice received by the landlord by the third working day of March ends the lease at the end of May.
+
+- **Extensions apply only to the landlord:** Under § 573c Abs. 1 Satz 2 BGB, the notice period „für den Vermieter“ (for the landlord) increases by three months each after five and after eight years from when the dwelling was handed over. The tenant's notice period stays the same regardless of how long the tenancy has lasted.
+
+- **No worse terms by contract:** An agreement that departs from § 573c Abs. 1 BGB to the tenant's disadvantage is invalid (§ 573c Abs. 4 BGB). A lease clause giving the tenant a longer notice period than the statutory one therefore has no effect.
+
+- **Special cases:**
+  - For housing let only for temporary use (vorübergehender Gebrauch), the parties may agree on a shorter notice period (§ 573c Abs. 2 BGB).
+  - For housing under § 549 Abs. 2 Nr. 2 BGB, notice is allowed no later than the 15th of a month, effective at the end of that same month (§ 573c Abs. 3 BGB). The available provisions do not say which housing this covers.
+  - After the tenant receives an announcement of modernisation work (Modernisierungsankündigung), the tenant has an extraordinary right to give notice, effective at the end of the month after next. This notice must be given by the end of the month following receipt of the announcement (§ 555e Abs. 1 BGB).
+
+Normen: § 573c Abs. 1, 2, 3, 4 BGB; § 555e Abs. 1 BGB

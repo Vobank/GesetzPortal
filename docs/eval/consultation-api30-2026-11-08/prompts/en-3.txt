@@ -1,0 +1,47 @@
+<norms>
+[1] § 211 StGB – Mord (Strafgesetzbuch)
+(1) Der Mörder wird mit lebenslanger Freiheitsstrafe bestraft.
+(2) Mörder ist, wer
+aus Mordlust, zur Befriedigung des Geschlechtstriebs, aus Habgier oder sonst aus niedrigen Beweggründen,
+heimtückisch oder grausam oder mit gemeingefährlichen Mitteln oder
+um eine andere Straftat zu ermöglichen oder zu verdecken,
+einen Menschen tötet.
+
+[2] § 212 StGB – Totschlag (Strafgesetzbuch)
+(1) Wer einen Menschen tötet, ohne Mörder zu sein, wird als Totschläger mit Freiheitsstrafe nicht unter fünf Jahren bestraft.
+(2) In besonders schweren Fällen ist auf lebenslange Freiheitsstrafe zu erkennen.
+
+[3] § 213 StGB – Minder schwerer Fall des Totschlags (Strafgesetzbuch)
+War der Totschläger ohne eigene Schuld durch eine ihm oder einem Angehörigen zugefügte Mißhandlung oder schwere Beleidigung von dem getöteten Menschen zum Zorn gereizt und hierdurch auf der Stelle zur Tat hingerissen worden oder liegt sonst ein minder schwerer Fall vor, so ist die Strafe Freiheitsstrafe von einem Jahr bis zu zehn Jahren.
+
+[4] § 307 StGB – Herbeiführen einer Explosion durch Kernenergie (Strafgesetzbuch)
+(1) Wer es unternimmt, durch Freisetzen von Kernenergie eine Explosion herbeizuführen und dadurch Leib oder Leben eines anderen Menschen oder fremde Sachen von bedeutendem Wert zu gefährden, wird mit Freiheitsstrafe nicht unter fünf Jahren bestraft.
+(2) Wer durch Freisetzen von Kernenergie eine Explosion herbeiführt und dadurch Leib oder Leben eines anderen Menschen oder fremde Sachen von bedeutendem Wert fahrlässig gefährdet, wird mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren bestraft.
+(3) Verursacht der Täter durch die Tat wenigstens leichtfertig den Tod eines anderen Menschen, so ist die Strafe
+1. in den Fällen des Absatzes 1 lebenslange Freiheitsstrafe oder Freiheitsstrafe nicht unter zehn Jahren,
+2. in den Fällen des Absatzes 2 Freiheitsstrafe nicht unter fünf Jahren.
+(4) Wer in den Fällen des Absatzes 2 fahrlässig handelt und die Gefahr fahrlässig verursacht, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.
+
+[5] § 316c StGB – Angriffe auf den Luft- und Seeverkehr (Strafgesetzbuch)
+(1) Mit Freiheitsstrafe nicht unter fünf Jahren wird bestraft, wer
+1. Gewalt anwendet oder die Entschlußfreiheit einer Person angreift oder sonstige Machenschaften vornimmt, um dadurch die Herrschaft über
+a) ein im zivilen Luftverkehr eingesetztes und im Flug befindliches Luftfahrzeug oder
+b) ein im zivilen Seeverkehr eingesetztes Schiff
+zu erlangen oder auf dessen Führung einzuwirken, oder
+2. um ein solches Luftfahrzeug oder Schiff oder dessen an Bord befindliche Ladung zu zerstören oder zu beschädigen, Schußwaffen gebraucht oder es unternimmt, eine Explosion oder einen Brand herbeizuführen.
+Einem im Flug befindlichen Luftfahrzeug steht ein Luftfahrzeug gleich, das von Mitgliedern der Besatzung oder von Fluggästen bereits betreten ist oder dessen Beladung bereits begonnen hat oder das von Mitgliedern der Besatzung oder von Fluggästen noch nicht planmäßig verlassen ist oder dessen planmäßige Entladung noch nicht abgeschlossen ist.
+(2) In minder schweren Fällen ist die Strafe Freiheitsstrafe von einem Jahr bis zu zehn Jahren.
+(3) Verursacht der Täter durch die Tat wenigstens leichtfertig den Tod eines anderen Menschen, so ist die Strafe lebenslange Freiheitsstrafe oder Freiheitsstrafe nicht unter zehn Jahren.
+(4) Wer zur Vorbereitung einer Straftat nach Absatz 1 Schußwaffen, Sprengstoffe oder sonst zur Herbeiführung einer Explosion oder eines Brandes bestimmte Stoffe oder Vorrichtungen herstellt, sich oder einem anderen verschafft, verwahrt oder einem anderen überläßt, wird mit Freiheitsstrafe von sechs Monaten bis zu fünf Jahren bestraft.
+
+[6] § 97 AufenthG – Einschleusen mit Todesfolge; gewerbs- und bandenmäßiges Einschleusen (Gesetz über den Aufenthalt, die Erwerbstätigkeit und die Integration von Ausländern im Bundesgebiet)
+(1) Mit Freiheitsstrafe nicht unter fünf Jahren wird bestraft, wer in den Fällen des § 96 Abs. 1, auch in Verbindung mit § 96 Abs. 4, den Tod eines anderen Menschen verursacht. Wird in den Fällen des § 96 Absatz 1, auch in Verbindung mit § 96 Absatz 4, der Tod eines anderen Menschen wenigstens leichtfertig verursacht, ist die Strafe lebenslange Freiheitsstrafe oder Freiheitsstrafe nicht unter zehn Jahren.
+(2) Mit Freiheitsstrafe nicht unter drei Jahren wird bestraft, wer in den Fällen des § 96 Abs. 1, auch in Verbindung mit § 96 Abs. 4, als Mitglied einer Bande, die sich zur fortgesetzten Begehung solcher Taten verbunden hat, gewerbsmäßig handelt.
+(3) In minder schweren Fällen des Absatzes 1 Satz 1 oder des Absatzes 2 ist die Strafe Freiheitsstrafe nicht unter einem Jahr.
+(4) § 74a des Strafgesetzbuches ist anzuwenden.
+
+</norms>
+
+<question>
+What is the punishment for murder?
+</question>

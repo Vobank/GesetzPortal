@@ -1,0 +1,118 @@
+<norms>
+[1] § 650b BGB – Änderung des Vertrags; Anordnungsrecht des Bestellers (Bürgerliches Gesetzbuch)
+(1) Begehrt der Besteller
+1. eine Änderung des vereinbarten Werkerfolgs (§ 631 Absatz 2) oder
+2. eine Änderung, die zur Erreichung des vereinbarten Werkerfolgs notwendig ist,
+streben die Vertragsparteien Einvernehmen über die Änderung und die infolge der Änderung zu leistende Mehr- oder Mindervergütung an. Der Unternehmer ist verpflichtet, ein Angebot über die Mehr- oder Mindervergütung zu erstellen, im Falle einer Änderung nach Satz 1 Nummer 1 jedoch nur, wenn ihm die Ausführung der Änderung zumutbar ist. Macht der Unternehmer betriebsinterne Vorgänge für die Unzumutbarkeit einer Anordnung nach Absatz 1 Satz 1 Nummer 1 geltend, trifft ihn die Beweislast hierfür. Trägt der Besteller die Verantwortung für die Planung des Bauwerks oder der Außenanlage, ist der Unternehmer nur dann zur Erstellung eines Angebots über die Mehr- oder Mindervergütung verpflichtet, wenn der Besteller die für die Änderung erforderliche Planung vorgenommen und dem Unternehmer zur Verfügung gestellt hat. Begehrt der Besteller eine Änderung, für die dem Unternehmer nach § 650c Absatz 1 Satz 2 kein Anspruch auf Vergütung für vermehrten Aufwand zusteht, streben die Parteien nur Einvernehmen über die Änderung an; Satz 2 findet in diesem Fall keine Anwendung.
+(2) Erzielen die Parteien binnen 30 Tagen nach Zugang des Änderungsbegehrens beim Unternehmer keine Einigung nach Absatz 1, kann der Besteller die Änderung in Textform anordnen. Der Unternehmer ist verpflichtet, der Anordnung des Bestellers nachzukommen, einer Anordnung nach Absatz 1 Satz 1 Nummer 1 jedoch nur, wenn ihm die Ausführung zumutbar ist. Absatz 1 Satz 3 gilt entsprechend.
+
+[2] § 9 TzBfG – Verlängerung der Arbeitszeit (Gesetz über Teilzeitarbeit und befristete Arbeitsverträge)
+Der Arbeitgeber hat einen teilzeitbeschäftigten Arbeitnehmer, der ihm in Textform den Wunsch nach einer Verlängerung seiner vertraglich vereinbarten Arbeitszeit angezeigt hat, bei der Besetzung eines Arbeitsplatzes bevorzugt zu berücksichtigen, es sei denn, dass
+1. es sich dabei nicht um einen entsprechenden freien Arbeitsplatz handelt oder
+2. der teilzeitbeschäftigte Arbeitnehmer nicht mindestens gleich geeignet ist wie ein anderer vom Arbeitgeber bevorzugter Bewerber oder
+3. Arbeitszeitwünsche anderer teilzeitbeschäftigter Arbeitnehmer oder
+4. dringende betriebliche Gründe entgegenstehen.
+Ein freier zu besetzender Arbeitsplatz liegt vor, wenn der Arbeitgeber die Organisationsentscheidung getroffen hat, diesen zu schaffen oder einen unbesetzten Arbeitsplatz neu zu besetzen.
+
+[3] § 14 TzBfG – Zulässigkeit der Befristung (Gesetz über Teilzeitarbeit und befristete Arbeitsverträge)
+(1) Die Befristung eines Arbeitsvertrages ist zulässig, wenn sie durch einen sachlichen Grund gerechtfertigt ist. Ein sachlicher Grund liegt insbesondere vor, wenn
+1. der betriebliche Bedarf an der Arbeitsleistung nur vorübergehend besteht,
+2. die Befristung im Anschluss an eine Ausbildung oder ein Studium erfolgt, um den Übergang des Arbeitnehmers in eine Anschlussbeschäftigung zu erleichtern,
+3. der Arbeitnehmer zur Vertretung eines anderen Arbeitnehmers beschäftigt wird,
+4. die Eigenart der Arbeitsleistung die Befristung rechtfertigt,
+5. die Befristung zur Erprobung erfolgt,
+6. in der Person des Arbeitnehmers liegende Gründe die Befristung rechtfertigen,
+7. der Arbeitnehmer aus Haushaltsmitteln vergütet wird, die haushaltsrechtlich für eine befristete Beschäftigung bestimmt sind, und er entsprechend beschäftigt wird oder
+8. die Befristung auf einem gerichtlichen Vergleich beruht.
+(2) Die kalendermäßige Befristung eines Arbeitsvertrages ohne Vorliegen eines sachlichen Grundes ist bis zur Dauer von zwei Jahren zulässig; bis zu dieser Gesamtdauer von zwei Jahren ist auch die höchstens dreimalige Verlängerung eines kalendermäßig befristeten Arbeitsvertrages zulässig. Eine Befristung nach Satz 1 ist nicht zulässig, wenn mit demselben Arbeitgeber bereits zuvor ein befristetes oder unbefristetes Arbeitsverhältnis bestanden hat. Durch Tarifvertrag kann die Anzahl der Verlängerungen oder die Höchstdauer der Befristung abweichend von Satz 1 festgelegt werden. Im Geltungsbereich eines solchen Tarifvertrages können nicht tarifgebundene Arbeitgeber und Arbeitnehmer die Anwendung der tariflichen Regelungen vereinbaren.
+(2a) In den ersten vier Jahren nach der Gründung eines Unternehmens ist die kalendermäßige Befristung eines Arbeitsvertrages ohne Vorliegen eines sachlichen Grundes bis zur Dauer von vier Jahren zulässig; bis zu dieser Gesamtdauer von vier Jahren ist auch die mehrfache Verlängerung eines kalendermäßig befristeten Arbeitsvertrages zulässig. Dies gilt nicht für Neugründungen im Zusammenhang mit der rechtlichen Umstrukturierung von Unternehmen und Konzernen. Maßgebend für den Zeitpunkt der Gründung des Unternehmens ist die Aufnahme einer Erwerbstätigkeit, die nach § 138 der Abgabenordnung der Gemeinde oder dem Finanzamt mitzuteilen ist. Auf die Befristung eines Arbeitsvertrages nach Satz 1 findet Absatz 2 Satz 2 bis 4 entsprechende Anwendung.
+(3) Die kalendermäßige Befristung eines Arbeitsvertrages ohne Vorliegen eines sachlichen Grundes ist bis zu einer Dauer von fünf Jahren zulässig, wenn der Arbeitnehmer bei Beginn des befristeten Arbeitsverhältnisses das 52. Lebensjahr vollendet hat und unmittelbar vor Beginn des befristeten Arbeitsverhältnisses mindestens vier Monate beschäftigungslos im Sinne des § 138 Absatz 1 Nummer 1 des Dritten Buches Sozialgesetzbuch gewesen ist, Transferkurzarbeitergeld bezogen oder an einer öffentlich geförderten Beschäftigungsmaßnahme nach dem Zweiten oder Dritten Buch Sozialgesetzbuch teilgenommen hat. Bis zu der Gesamtdauer von fünf Jahren ist auch die mehrfache Verlängerung des Arbeitsvertrages zulässig.
+(4) Die Befristung eines Arbeitsvertrages bedarf zu ihrer Wirksamkeit der Schriftform.
+
+[4] § 11 TzBfG – Kündigungsverbot (Gesetz über Teilzeitarbeit und befristete Arbeitsverträge)
+Die Kündigung eines Arbeitsverhältnisses wegen der Weigerung eines Arbeitnehmers, von einem Vollzeit- in ein Teilzeitarbeitsverhältnis oder umgekehrt zu wechseln, ist unwirksam. Das Recht zur Kündigung des Arbeitsverhältnisses aus anderen Gründen bleibt unberührt.
+
+[5] § 7 TzBfG – Ausschreibung; Erörterung; Information über freie Arbeitsplätze (Gesetz über Teilzeitarbeit und befristete Arbeitsverträge)
+(1) Der Arbeitgeber hat einen Arbeitsplatz, den er öffentlich oder innerhalb des Betriebes ausschreibt, auch als Teilzeitarbeitsplatz auszuschreiben, wenn sich der Arbeitsplatz hierfür eignet.
+(2) Der Arbeitgeber hat mit dem Arbeitnehmer dessen Wunsch nach Veränderung von Dauer oder Lage oder von Dauer und Lage seiner vertraglich vereinbarten Arbeitszeit zu erörtern und den Arbeitnehmer über entsprechende Arbeitsplätze zu informieren, die im Betrieb oder Unternehmen besetzt werden sollen. Dies gilt unabhängig vom Umfang der Arbeitszeit. Der Arbeitnehmer kann ein Mitglied der Arbeitnehmervertretung zur Unterstützung oder Vermittlung hinzuziehen.
+(3) Der Arbeitgeber hat einem Arbeitnehmer, dessen Arbeitsverhältnis länger als sechs Monate bestanden und der ihm in Textform den Wunsch nach Absatz 2 Satz 1 angezeigt hat, innerhalb eines Monats nach Zugang der Anzeige eine begründete Antwort in Textform mitzuteilen. Hat der Arbeitgeber in den letzten zwölf Monaten vor Zugang der Anzeige bereits einmal einen in Textform geäußerten Wunsch nach Absatz 2 Satz 1 in Textform begründet beantwortet, ist eine mündliche Erörterung nach Absatz 2 ausreichend.
+(4) Der Arbeitgeber hat die Arbeitnehmervertretung über angezeigte Arbeitszeitwünsche nach Absatz 2 sowie über Teilzeitarbeit im Betrieb und Unternehmen zu informieren, insbesondere über vorhandene oder geplante Teilzeitarbeitsplätze und über die Umwandlung von Teilzeitarbeitsplätzen in Vollzeitarbeitsplätze oder umgekehrt. Der Arbeitnehmervertretung sind auf Verlangen die erforderlichen Unterlagen zur Verfügung zu stellen; § 92 des Betriebsverfassungsgesetzes bleibt unberührt.
+
+[6] § 16i SGB II – Teilhabe am Arbeitsmarkt (Sozialgesetzbuch Zweites Buch – Grundsicherung für Arbeitsuchende)
+(1) Zur Förderung von Teilhabe am Arbeitsmarkt können Arbeitgeber für die Beschäftigung von zugewiesenen erwerbsfähigen Leistungsberechtigten Zuschüsse zum Arbeitsentgelt erhalten, wenn sie mit einer erwerbsfähigen leistungsberechtigten Person ein sozialversicherungspflichtiges Arbeitsverhältnis begründen.
+(2) Der Zuschuss nach Absatz 1 beträgt
+1. in den ersten beiden Jahren des Arbeitsverhältnisses 100 Prozent,
+2. im dritten Jahr des Arbeitsverhältnisses 90 Prozent,
+3. im vierten Jahr des Arbeitsverhältnisses 80 Prozent,
+4. im fünften Jahr des Arbeitsverhältnisses 70 Prozent
+der Höhe des Mindestlohns nach § 1 Absatz 2 Satz 1 des Mindestlohngesetzes in Verbindung mit der auf der Grundlage des § 11 Absatz 1 Satz 1 des Mindestlohngesetzes jeweils erlassenen Verordnung zuzüglich des auf dieser Basis berechneten pauschalierten Anteils des Arbeitgebers am Gesamtsozialversicherungsbeitrag abzüglich des Beitrags zur Arbeitsförderung. Ist der Arbeitgeber durch oder aufgrund eines Tarifvertrages oder nach kirchlichen Arbeitsrechtsregelungen zur Zahlung eines höheren Arbeitsentgelts verpflichtet, bemisst sich der Zuschuss nach Satz 1 auf Grundlage des zu zahlenden Arbeitsentgelts. § 91 Absatz 1 des Dritten Buches findet mit der Maßgabe entsprechende Anwendung, dass nur der pauschalierte Anteil des Arbeitgebers am Gesamtsozialversicherungsbeitrag abzüglich des Beitrags zur Arbeitsförderung zu berücksichtigen ist. Der Zuschuss bemisst sich nach der im Arbeitsvertrag vereinbarten Arbeitszeit. § 22 Absatz 4 Satz 1 des Mindestlohngesetzes gilt nicht für Arbeitsverhältnisse, für die der Arbeitgeber einen Zuschuss nach Absatz 1 erhält.
+(3) Eine erwerbsfähige leistungsberechtigte Person kann einem Arbeitgeber zugewiesen werden, wenn
+1. sie das 25. Lebensjahr vollendet hat,
+2. sie für insgesamt mindestens sechs Jahre innerhalb der letzten sieben Jahre Leistungen zur Sicherung des Lebensunterhalts nach diesem Buch erhalten hat,
+3. sie in dieser Zeit nicht oder nur kurzzeitig sozialversicherungspflichtig oder geringfügig beschäftigt oder selbständig tätig war und
+4. für sie Zuschüsse an Arbeitgeber nach Absatz 1 noch nicht für eine Dauer von fünf Jahren erbracht worden sind.
+In der Regel soll die erwerbsfähige leistungsberechtigte Person bereits für einen Zeitraum von mindestens zwei Monaten eine ganzheitliche Unterstützung erhalten haben. Abweichend von Satz 1 Nummer 2 kann eine erwerbsfähige leistungsberechtigte Person, die in den letzten fünf Jahren Leistungen zur Sicherung des Lebensunterhalts nach diesem Buch erhalten hat, einem Arbeitgeber zugewiesen werden, wenn sie in einer Bedarfsgemeinschaft mit mindestens einem minderjährigen Kind lebt oder schwerbehindert im Sinne des § 2 Absatz 2 und 3 des Neunten Buches ist.
+(4) Während einer Förderung nach Absatz 1 soll eine erforderliche ganzheitliche beschäftigungsbegleitende Betreuung durch die Agentur für Arbeit oder einen durch diese beauftragten Dritten erbracht werden. Im ersten Jahr der Beschäftigung in einem Arbeitsverhältnis nach Absatz 1 hat der Arbeitgeber die Arbeitnehmerin oder den Arbeitnehmer in angemessenem Umfang für eine ganzheitliche beschäftigungsbegleitende Betreuung nach Satz 1 unter Fortzahlung des Arbeitsentgelts freizustellen. Begründet die Arbeitnehmerin oder der Arbeitnehmer im Anschluss an eine nach Absatz 1 geförderte Beschäftigung ein sozialversicherungspflichtiges Arbeitsverhältnis bei einem anderen Arbeitgeber, so können Leistungen nach Satz 1 bis zu sechs Monate nach Aufnahme der Anschlussbeschäftigung erbracht werden, auch wenn die Hilfebedürftigkeit während der Förderung nach Absatz 1 entfallen ist, sofern sie ohne die Aufnahme der Anschlussbeschäftigung erneut eintreten würde; § 16g Absatz 2 bleibt im Übrigen unberührt.
+(5) Angemessene Zeiten einer erforderlichen Weiterbildung oder eines betrieblichen Praktikums bei einem anderen Arbeitgeber, für die der Arbeitgeber die Arbeitnehmerin oder den Arbeitnehmer unter Fortzahlung des Arbeitsentgelts freistellt, sind förderfähig. Für Weiterbildung nach Satz 1 kann der Arbeitgeber je Förderfall Zuschüsse zu den Weiterbildungskosten von insgesamt bis zu 3 000 Euro erhalten.
+(6) Die Agentur für Arbeit soll die Arbeitnehmerin oder den Arbeitnehmer umgehend abberufen, wenn sie diese Person in eine zumutbare Arbeit oder Ausbildung vermitteln kann oder die Förderung aus anderen Gründen beendet wird. Die Arbeitnehmerin oder der Arbeitnehmer kann das Arbeitsverhältnis ohne Einhaltung einer Frist kündigen, wenn sie oder er eine Arbeit oder Ausbildung aufnehmen kann, an einer Maßnahme der Berufsausbildung oder beruflichen Weiterbildung zum Erwerb eines Berufsabschlusses teilnehmen kann oder nach Satz 1 abberufen wird. Der Arbeitgeber kann das Arbeitsverhältnis ohne Einhaltung einer Frist kündigen, wenn die Arbeitnehmerin oder der Arbeitnehmer nach Satz 1 abberufen wird.
+(7) Die Zahlung eines Zuschusses nach Absatz 1 ist ausgeschlossen, wenn zu vermuten ist, dass der Arbeitgeber
+1. die Beendigung eines anderen Arbeitsverhältnisses veranlasst hat, um einen Zuschuss nach Absatz 1 zu erhalten, oder
+2. eine bisher für das Arbeitsverhältnis erbrachte Förderung ohne besonderen Grund nicht mehr in Anspruch nimmt.
+(8) Die Befristung eines Arbeitsvertrages mit einer zugewiesenen erwerbsfähigen leistungsberechtigten Person im Sinne von Absatz 3 ist bis zu einer Dauer von fünf Jahren zulässig, wenn dem Arbeitgeber zur Förderung der Teilhabe am Arbeitsmarkt ein Zuschuss zum Arbeitsentgelt nach Absatz 1 gewährt wird. Bis zu der Gesamtdauer von fünf Jahren ist auch die höchstens einmalige Verlängerung des Arbeitsvertrages zulässig.
+(9) Zu den Einsatzfeldern der nach Absatz 1 geförderten Arbeitsverhältnisse hat die Agentur für Arbeit jährlich eine Stellungnahme der Vertreterinnen und Vertreter der Sozialpartner im Örtlichen Beirat, insbesondere zu möglichen Wettbewerbsverzerrungen sowie Verdrängungseffekten, einzuholen. Die Stellungnahme muss einvernehmlich erfolgen. Eine von der Stellungnahme abweichende Festlegung der Einsatzfelder hat die Agentur für Arbeit schriftlich zu begründen. § 18d Satz 2 gilt entsprechend.
+(10) Abweichend von Absatz 3 Nummer 2 und 3 kann eine erwerbsfähige leistungsberechtigte Person auch dann einem Arbeitgeber zugewiesen werden, wenn sie seit dem 1. Januar 2015 für mehr als sechs Monate in einem Arbeitsverhältnis beschäftigt war, das durch einen Zuschuss nach § 16e in der bis zum 31. Dezember 2018 geltenden Fassung oder im Rahmen des Bundesprogramms „Soziale Teilhabe am Arbeitsmarkt“ gefördert wurde, und sie dieses Arbeitsverhältnis nicht selbst gekündigt hat. Zeiten eines nach § 16e in der bis zum 31. Dezember 2018 geltenden Fassung oder nach dem Bundesprogramm „Soziale Teilhabe am Arbeitsmarkt“ geförderten Arbeitsverhältnisses werden bei der Ermittlung der Förderdauer und Förderhöhe nach Absatz 2 Satz 1 berücksichtigt und auf die Förderdauer nach Absatz 3 Nummer 4 angerechnet.
+
+[7] § 8 TzBfG – Zeitlich nicht begrenzte Verringerung der Arbeitszeit (Gesetz über Teilzeitarbeit und befristete Arbeitsverträge)
+(1) Ein Arbeitnehmer, dessen Arbeitsverhältnis länger als sechs Monate bestanden hat, kann verlangen, dass seine vertraglich vereinbarte Arbeitszeit verringert wird.
+(2) Der Arbeitnehmer muss die Verringerung seiner Arbeitszeit und den Umfang der Verringerung spätestens drei Monate vor deren Beginn in Textform geltend machen. Er soll dabei die gewünschte Verteilung der Arbeitszeit angeben.
+(3) Der Arbeitgeber hat mit dem Arbeitnehmer die gewünschte Verringerung der Arbeitszeit mit dem Ziel zu erörtern, zu einer Vereinbarung zu gelangen. Er hat mit dem Arbeitnehmer Einvernehmen über die von ihm festzulegende Verteilung der Arbeitszeit zu erzielen.
+(4) Der Arbeitgeber hat der Verringerung der Arbeitszeit zuzustimmen und ihre Verteilung entsprechend den Wünschen des Arbeitnehmers festzulegen, soweit betriebliche Gründe nicht entgegenstehen. Ein betrieblicher Grund liegt insbesondere vor, wenn die Verringerung der Arbeitszeit die Organisation, den Arbeitsablauf oder die Sicherheit im Betrieb wesentlich beeinträchtigt oder unverhältnismäßige Kosten verursacht. Die Ablehnungsgründe können durch Tarifvertrag festgelegt werden. Im Geltungsbereich eines solchen Tarifvertrages können nicht tarifgebundene Arbeitgeber und Arbeitnehmer die Anwendung der tariflichen Regelungen über die Ablehnungsgründe vereinbaren.
+(5) Die Entscheidung über die Verringerung der Arbeitszeit und ihre Verteilung hat der Arbeitgeber dem Arbeitnehmer spätestens einen Monat vor dem gewünschten Beginn der Verringerung in Textform mitzuteilen. Haben sich Arbeitgeber und Arbeitnehmer nicht nach Absatz 3 Satz 1 über die Verringerung der Arbeitszeit geeinigt und hat der Arbeitgeber die Arbeitszeitverringerung nicht spätestens einen Monat vor deren gewünschtem Beginn in Textform abgelehnt, verringert sich die Arbeitszeit in dem vom Arbeitnehmer gewünschten Umfang. Haben Arbeitgeber und Arbeitnehmer über die Verteilung der Arbeitszeit kein Einvernehmen nach Absatz 3 Satz 2 erzielt und hat der Arbeitgeber nicht spätestens einen Monat vor dem gewünschten Beginn der Arbeitszeitverringerung die gewünschte Verteilung der Arbeitszeit in Textform abgelehnt, gilt die Verteilung der Arbeitszeit entsprechend den Wünschen des Arbeitnehmers als festgelegt. Der Arbeitgeber kann die nach Satz 3 oder Absatz 3 Satz 2 festgelegte Verteilung der Arbeitszeit wieder ändern, wenn das betriebliche Interesse daran das Interesse des Arbeitnehmers an der Beibehaltung erheblich überwiegt und der Arbeitgeber die Änderung spätestens einen Monat vorher angekündigt hat.
+(6) Der Arbeitnehmer kann eine erneute Verringerung der Arbeitszeit frühestens nach Ablauf von zwei Jahren verlangen, nachdem der Arbeitgeber einer Verringerung zugestimmt oder sie berechtigt abgelehnt hat.
+(7) Für den Anspruch auf Verringerung der Arbeitszeit gilt die Voraussetzung, dass der Arbeitgeber, unabhängig von der Anzahl der Personen in Berufsbildung, in der Regel mehr als 15 Arbeitnehmer beschäftigt.
+
+[8] § 9a TzBfG – Zeitlich begrenzte Verringerung der Arbeitszeit (Gesetz über Teilzeitarbeit und befristete Arbeitsverträge)
+(1) Ein Arbeitnehmer, dessen Arbeitsverhältnis länger als sechs Monate bestanden hat, kann verlangen, dass seine vertraglich vereinbarte Arbeitszeit für einen im Voraus zu bestimmenden Zeitraum verringert wird. Der begehrte Zeitraum muss mindestens ein Jahr und darf höchstens fünf Jahre betragen. Der Arbeitnehmer hat nur dann einen Anspruch auf zeitlich begrenzte Verringerung der Arbeitszeit, wenn der Arbeitgeber in der Regel mehr als 45 Arbeitnehmer beschäftigt.
+(2) Der Arbeitgeber kann das Verlangen des Arbeitnehmers nach Verringerung der Arbeitszeit ablehnen, soweit betriebliche Gründe entgegenstehen; § 8 Absatz 4 gilt entsprechend. Ein Arbeitgeber, der in der Regel mehr als 45, aber nicht mehr als 200 Arbeitnehmer beschäftigt, kann das Verlangen eines Arbeitnehmers auch ablehnen, wenn zum Zeitpunkt des begehrten Beginns der verringerten Arbeitszeit bei einer Arbeitnehmerzahl von in der Regel
+1. mehr als 45 bis 60 bereits mindestens vier,
+2. mehr als 60 bis 75 bereits mindestens fünf,
+3. mehr als 75 bis 90 bereits mindestens sechs,
+4. mehr als 90 bis 105 bereits mindestens sieben,
+5. mehr als 105 bis 120 bereits mindestens acht,
+6. mehr als 120 bis 135 bereits mindestens neun,
+7. mehr als 135 bis 150 bereits mindestens zehn,
+8. mehr als 150 bis 165 bereits mindestens elf,
+9. mehr als 165 bis 180 bereits mindestens zwölf,
+10. mehr als 180 bis 195 bereits mindestens 13,
+11. mehr als 195 bis 200 bereits mindestens 14
+andere Arbeitnehmer ihre Arbeitszeit nach Absatz 1 verringert haben.
+(3) Im Übrigen gilt für den Umfang der Verringerung der Arbeitszeit und für die gewünschte Verteilung der Arbeitszeit § 8 Absatz 2 bis 5. Für den begehrten Zeitraum der Verringerung der Arbeitszeit sind § 8 Absatz 2 Satz 1, Absatz 3 Satz 1, Absatz 4 sowie Absatz 5 Satz 1 und 2 entsprechend anzuwenden.
+(4) Während der Dauer der zeitlich begrenzten Verringerung der Arbeitszeit kann der Arbeitnehmer keine weitere Verringerung und keine Verlängerung seiner Arbeitszeit nach diesem Gesetz verlangen; § 9 findet keine Anwendung.
+(5) Ein Arbeitnehmer, der nach einer zeitlich begrenzten Verringerung der Arbeitszeit nach Absatz 1 zu seiner ursprünglichen vertraglich vereinbarten Arbeitszeit zurückgekehrt ist, kann eine erneute Verringerung der Arbeitszeit nach diesem Gesetz frühestens ein Jahr nach der Rückkehr zur ursprünglichen Arbeitszeit verlangen. Für einen erneuten Antrag auf Verringerung der Arbeitszeit nach berechtigter Ablehnung auf Grund entgegenstehender betrieblicher Gründe nach Absatz 2 Satz 1 gilt § 8 Absatz 6 entsprechend. Nach berechtigter Ablehnung auf Grund der Zumutbarkeitsregelung nach Absatz 2 Satz 2 kann der Arbeitnehmer frühestens nach Ablauf von einem Jahr nach der Ablehnung erneut eine Verringerung der Arbeitszeit verlangen.
+(6) Durch Tarifvertrag kann der Rahmen für den Zeitraum der Arbeitszeitverringerung abweichend von Absatz 1 Satz 2 auch zuungunsten des Arbeitnehmers festgelegt werden.
+(7) Bei der Anzahl der Arbeitnehmer nach Absatz 1 Satz 3 und Absatz 2 sind Personen in Berufsbildung nicht zu berücksichtigen.
+
+</norms>
+
+<terms>
+Words in the question that the law names differently (website glossary, not a legal provision; do not cite it):
+- "полный рабочий день" → Verringerung und Verlängerung der Arbeitszeit
+</terms>
+
+<glossary>
+Translations of German legal terms into the language of the question (website glossary, not a legal provision; do not cite it):
+- Befristeter Arbeitsvertrag → срочный трудовой договор
+- Teilzeitarbeit → работа на неполный рабочий день
+- Zugang → получение (доставка) заявления
+- Textform → текстовая форма (например, e-mail)
+- Arbeitgeber → работодатель
+- Arbeitnehmer → работник
+- Arbeitszeit → рабочее время
+- Arbeitsvertrag → трудовой договор
+- Finanzamt → налоговая инспекция
+- Schriftform → письменная форма (с собственноручной подписью)
+</glossary>
+
+<question>
+Смотри, я сейчас работаю по контракту и у меня не полный рабочий день, а хотел бы перейти на полный рабочий день?
+</question>

@@ -4,7 +4,7 @@ using GesetzPortal.Ai.Consultation;
 namespace GesetzPortal.Tests.Consultation;
 
 /// <summary>
-/// Запасная модель и дневной предел расходов консультации (шаг f выходных 07.11.2026) — на поддельных моделях, без
+/// Только основная модель (без запасной, C14) и дневной предел расходов консультации (шаг f выходных 07.11.2026) — на поддельных моделях, без
 /// платного API.
 /// </summary>
 public class ModelSafeguardsTests
@@ -23,52 +23,6 @@ public class ModelSafeguardsTests
 
     private static ChatReply Reply(string text, string? stop = "end_turn", int input = 1000, int output = 500) =>
         new(text, input, output, TimeSpan.FromSeconds(1), stop);
-
-    [Fact]
-    public async Task Refusal_goes_to_the_fallback_model_once()
-    {
-        var primary = new FakeModel("anthropic:claude-opus-5-5", () => Reply("", "refusal"));
-        var fallback = new FakeModel("anthropic:claude-sonnet-5-5", () => Reply("Antwort"));
-        var reply = await new FallbackChatModel(primary, fallback).CompleteAsync("s", "u", default);
-        Assert.Equal("Antwort", reply.Text);
-        Assert.Equal("anthropic:claude-sonnet-5-5", reply.AnsweredBy);
-        Assert.Equal(2000, reply.InputTokens);   // токены отказа тоже оплачены
-        Assert.Equal((1, 1), (primary.Calls, fallback.Calls));
-    }
-
-    [Fact]
-    public async Task Normal_answer_does_not_touch_the_fallback()
-    {
-        var fallback = new FakeModel("b", () => Reply("nein"));
-        var reply = await new FallbackChatModel(new FakeModel("a", () => Reply("ja")), fallback).CompleteAsync("s", "u", default);
-        Assert.Equal("ja", reply.Text);
-        Assert.Null(reply.AnsweredBy);
-        Assert.Equal(0, fallback.Calls);
-    }
-
-    [Fact]
-    public async Task Transient_failure_goes_to_the_fallback_permanent_does_not()
-    {
-        var overloaded = new FakeModel("a", () => throw new ChatModelUnavailableException("529", transient: true));
-        var reply = await new FallbackChatModel(overloaded, new FakeModel("b", () => Reply("ok"))).CompleteAsync("s", "u", default);
-        Assert.Equal("b", reply.AnsweredBy);
-
-        var badKey = new FakeModel("a", () => throw new ChatModelUnavailableException("401", transient: false));
-        var fallback = new FakeModel("b", () => Reply("ok"));
-        await Assert.ThrowsAsync<ChatModelUnavailableException>(() => new FallbackChatModel(badKey, fallback).CompleteAsync("s", "u", default));
-        Assert.Equal(0, fallback.Calls);
-    }
-
-    [Fact]
-    public void User_cancellation_is_not_a_reason_for_the_fallback()
-    {
-        using var cancelled = new CancellationTokenSource();
-        cancelled.Cancel();
-        Assert.False(FallbackChatModel.IsTransient(new OperationCanceledException(), cancelled.Token));
-        Assert.True(FallbackChatModel.IsTransient(new TaskCanceledException(), CancellationToken.None)); // таймаут HttpClient
-        Assert.True(FallbackChatModel.IsTransient(new HttpRequestException(), CancellationToken.None));
-        Assert.False(FallbackChatModel.IsTransient(new ConsultationBudgetExceededException(2, 2), CancellationToken.None));
-    }
 
     [Fact]
     public void Prices_follow_the_documentation_and_unknown_models_are_charged_high()
@@ -100,26 +54,36 @@ public class ModelSafeguardsTests
     }
 
     [Fact]
-    public async Task Site_model_shares_one_budget_between_primary_and_fallback()
+    public async Task Refusal_of_Opus_is_not_sent_to_another_model()
     {
-        var options = new ConsultationOptions
-        {
-            Provider = "Anthropic", Model = "claude-opus-5-5", FallbackModel = "claude-sonnet-5-5", DailyBudgetUsd = 1m,
-        };
+        // Решение владельца 08.11.2026 (C14): запасной модели нет — отказ остаётся отказом (страница: честный отказ, ответ
+        // из пакета возвращается), Sonnet не вызывается
+        var calls = new List<string>();
+        var options = new ConsultationOptions { Provider = "Anthropic", Model = "claude-opus-5-5", DailyBudgetUsd = 1m };
         var budget = new ConsultationBudget(options.DailyBudgetUsd);
-        var model = DependencyInjection.CreateConsultationModel(options, budget: budget,
-            create: o => o.Model == "claude-opus-5-5"
-                ? new FakeModel("anthropic:claude-opus-5-5", () => Reply("", "refusal", input: 10_000, output: 0))
-                : new FakeModel("anthropic:claude-sonnet-5-5", () => Reply("Antwort", input: 10_000, output: 2_000)));
+        var model = DependencyInjection.CreateConsultationModel(options, budget: budget, create: o =>
+        {
+            calls.Add(o.Model);
+            return new FakeModel($"anthropic:{o.Model}", () => Reply("", "refusal", input: 10_000, output: 0));
+        });
 
         var reply = await model.CompleteAsync("s", "u", default);
-        Assert.Equal("anthropic:claude-sonnet-5-5", reply.AnsweredBy);
-        // Отказ Opus: 10 000 × $4 = $0,04; ответ Sonnet: 10 000 × $2 + 2 000 × $10 = $0,04
-        Assert.Equal(0.08m, budget.SpentToday);
+        Assert.Equal("refusal", reply.StopReason);
+        Assert.Equal(["claude-opus-5-5"], calls);
+        Assert.Equal(0.04m, budget.SpentToday); // отказ тоже оплачен: 10 000 × $4 за 1 млн
     }
 
     [Fact]
-    public void Without_fallback_model_the_site_uses_only_the_primary()
+    public async Task Unavailable_Opus_is_reported_not_replaced()
+    {
+        var model = DependencyInjection.CreateConsultationModel(
+            new ConsultationOptions { Provider = "Anthropic", Model = "claude-opus-5-5", DailyBudgetUsd = 1m },
+            create: o => new FakeModel($"anthropic:{o.Model}", () => throw new ChatModelUnavailableException("529", transient: true)));
+        await Assert.ThrowsAsync<ChatModelUnavailableException>(() => model.CompleteAsync("s", "u", default));
+    }
+
+    [Fact]
+    public void Site_uses_only_the_primary_model()
     {
         var model = DependencyInjection.CreateConsultationModel(new ConsultationOptions { Provider = "Ollama", Model = "gemma4:12b" },
             create: o => new FakeModel($"ollama:{o.Model}", () => Reply("x")));

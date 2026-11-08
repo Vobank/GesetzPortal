@@ -1,0 +1,18 @@
+STATUS: ANSWER
+Ja. Hat die Wohnung einen Mangel, der ihre Tauglichkeit zum vertragsgemäßen Gebrauch mindert oder aufhebt, mindert sich die Miete kraft Gesetzes oder entfällt ganz. Sie müssen den Mangel aber dem Vermieter melden.
+FRIST: Ein Mangel, der sich während der Mietzeit zeigt, ist dem Vermieter „unverzüglich anzuzeigen“ (§ 536c Abs. 1 BGB).
+
+**Begründung**
+
+- **Grundsatz:** Hebt ein Mangel die Tauglichkeit der Wohnung zum vertragsgemäßen Gebrauch auf, ist der Mieter für diese Zeit „von der Entrichtung der Miete befreit“. Ist die Tauglichkeit nur gemindert, schuldet er „nur eine angemessen herabgesetzte Miete“ (§ 536 Abs. 1 Satz 1 und 2 BGB). Das gilt, wenn der Mangel schon bei der Überlassung bestand oder erst während der Mietzeit entsteht.
+- **Gleichgestellte Fälle:** Dasselbe gilt, wenn eine zugesicherte Eigenschaft fehlt oder später wegfällt (§ 536 Abs. 2 BGB). Es gilt auch, wenn ein Recht eines Dritten den Gebrauch ganz oder teilweise entzieht (§ 536 Abs. 3 BGB).
+- **Ausnahmen:**
+  - Eine „unerhebliche Minderung der Tauglichkeit bleibt außer Betracht“ (§ 536 Abs. 1 Satz 3 BGB).
+  - Beruht die Beeinträchtigung auf einer energetischen Modernisierung, bleibt sie für drei Monate außer Betracht (§ 536 Abs. 1a BGB).
+- **Mängelanzeige:** Unterlassen Sie die Anzeige und konnte der Vermieter deshalb keine Abhilfe schaffen, dürfen Sie die Rechte aus § 536 BGB insoweit nicht geltend machen. Zudem müssen Sie den daraus entstehenden Schaden ersetzen (§ 536c Abs. 2 BGB).
+- **Kein Ausschluss im Mietvertrag:** Bei Wohnraum ist eine vom Gesetz abweichende Vereinbarung zum Nachteil des Mieters unwirksam (§ 536 Abs. 4 BGB). Hat der Vermieter den Mangel arglistig verschwiegen, kann er sich ohnehin nicht auf einen vertraglichen Ausschluss oder eine Beschränkung berufen (§ 536d BGB).
+- **Weitere Rechte:** Neben der Minderung kommt unter den Voraussetzungen des § 536a Abs. 1 BGB Schadensersatz in Betracht. Gerät der Vermieter mit der Beseitigung in Verzug, können Sie den Mangel selbst beseitigen und Ersatz der erforderlichen Aufwendungen verlangen (§ 536a Abs. 2 BGB).
+
+Wie hoch die Minderung im Einzelfall ist, legen die genannten Vorschriften nicht in Zahlen fest. Sie sprechen nur von einer „angemessen herabgesetzten Miete“.
+
+Normen: § 536 Abs. 1, 1a, 2, 3, 4 BGB; § 536a Abs. 1, 2 BGB; § 536c Abs. 1, 2 BGB; § 536d BGB

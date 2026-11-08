@@ -1,0 +1,50 @@
+<norms>
+[1] § 580a BGB – Kündigungsfristen (Bürgerliches Gesetzbuch)
+(1) Bei einem Mietverhältnis über Grundstücke, über Räume, die keine Geschäftsräume sind, ist die ordentliche Kündigung zulässig,
+1. wenn die Miete nach Tagen bemessen ist, an jedem Tag zum Ablauf des folgenden Tages;
+2. wenn die Miete nach Wochen bemessen ist, spätestens am ersten Werktag einer Woche zum Ablauf des folgenden Sonnabends;
+3. wenn die Miete nach Monaten oder längeren Zeitabschnitten bemessen ist, spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats, bei einem Mietverhältnis über gewerblich genutzte unbebaute Grundstücke jedoch nur zum Ablauf eines Kalendervierteljahrs.
+(2) Bei einem Mietverhältnis über Geschäftsräume ist die ordentliche Kündigung spätestens am dritten Werktag eines Kalendervierteljahres zum Ablauf des nächsten Kalendervierteljahrs zulässig.
+(3) Bei einem Mietverhältnis über bewegliche Sachen oder digitale Produkte ist die ordentliche Kündigung zulässig,
+1. wenn die Miete nach Tagen bemessen ist, an jedem Tag zum Ablauf des folgenden Tages;
+2. wenn die Miete nach längeren Zeitabschnitten bemessen ist, spätestens am dritten Tag vor dem Tag, mit dessen Ablauf das Mietverhältnis enden soll.
+Die Vorschriften über die Beendigung von Verbraucherverträgen über digitale Produkte bleiben unberührt.
+(4) Absatz 1 Nr. 3, Absatz 2 und 3 Nr. 2 sind auch anzuwenden, wenn ein Mietverhältnis außerordentlich mit der gesetzlichen Frist gekündigt werden kann.
+
+[2] § 573c BGB – Fristen der ordentlichen Kündigung (Bürgerliches Gesetzbuch)
+(1) Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig. Die Kündigungsfrist für den Vermieter verlängert sich nach fünf und acht Jahren seit der Überlassung des Wohnraums um jeweils drei Monate.
+(2) Bei Wohnraum, der nur zum vorübergehenden Gebrauch vermietet worden ist, kann eine kürzere Kündigungsfrist vereinbart werden.
+(3) Bei Wohnraum nach § 549 Abs. 2 Nr. 2 ist die Kündigung spätestens am 15. eines Monats zum Ablauf dieses Monats zulässig.
+(4) Eine zum Nachteil des Mieters von Absatz 1 oder 3 abweichende Vereinbarung ist unwirksam.
+
+[3] § 573d BGB – Außerordentliche Kündigung mit gesetzlicher Frist (Bürgerliches Gesetzbuch)
+(1) Kann ein Mietverhältnis außerordentlich mit der gesetzlichen Frist gekündigt werden, so gelten mit Ausnahme der Kündigung gegenüber Erben des Mieters nach § 564 die §§ 573 und 573a entsprechend.
+(2) Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig, bei Wohnraum nach § 549 Abs. 2 Nr. 2 spätestens am 15. eines Monats zum Ablauf dieses Monats (gesetzliche Frist). § 573a Abs. 1 Satz 2 findet keine Anwendung.
+(3) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.
+
+[4] § 556 HGB – Kündigung (Handelsgesetzbuch)
+Ein auf unbestimmte Zeit eingegangenes Mietverhältnis kann spätestens am ersten Werktag einer Woche zum Ablauf des folgenden Sonnabends gekündigt werden. Ist die Miete nach Monaten oder längeren Zeitabschnitten bemessen, ist die ordentliche Kündigung zum Ablauf eines Kalendervierteljahrs zulässig.
+
+[5] § 576 BGB – Fristen der ordentlichen Kündigung bei Werkmietwohnungen (Bürgerliches Gesetzbuch)
+(1) Ist Wohnraum mit Rücksicht auf das Bestehen eines Dienstverhältnisses vermietet, so kann der Vermieter nach Beendigung des Dienstverhältnisses abweichend von § 573c Abs. 1 Satz 2 mit folgenden Fristen kündigen:
+1. bei Wohnraum, der dem Mieter weniger als zehn Jahre überlassen war, spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats, wenn der Wohnraum für einen anderen zur Dienstleistung Verpflichteten benötigt wird;
+2. spätestens am dritten Werktag eines Kalendermonats zum Ablauf dieses Monats, wenn das Dienstverhältnis seiner Art nach die Überlassung von Wohnraum erfordert hat, der in unmittelbarer Beziehung oder Nähe zur Arbeitsstätte steht, und der Wohnraum aus dem gleichen Grund für einen anderen zur Dienstleistung Verpflichteten benötigt wird.
+(2) Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.
+
+[6] § 675h BGB – Ordentliche Kündigung eines Zahlungsdiensterahmenvertrags (Bürgerliches Gesetzbuch)
+(1) Der Zahlungsdienstnutzer kann den Zahlungsdiensterahmenvertrag, auch wenn dieser für einen bestimmten Zeitraum geschlossen ist, jederzeit ohne Einhaltung einer Kündigungsfrist kündigen, sofern nicht eine Kündigungsfrist vereinbart wurde. Die Vereinbarung einer Kündigungsfrist von mehr als einem Monat ist unwirksam.
+(2) Der Zahlungsdienstleister kann den Zahlungsdiensterahmenvertrag nur kündigen, wenn der Vertrag auf unbestimmte Zeit geschlossen wurde und das Kündigungsrecht vereinbart wurde. Die Kündigungsfrist darf zwei Monate nicht unterschreiten. Die Kündigung ist in der in Artikel 248 §§ 2 und 3 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche vorgesehenen Form zu erklären.
+(3) Im Fall der Kündigung sind regelmäßig erhobene Entgelte nur anteilig bis zum Zeitpunkt der Beendigung des Vertrags zu entrichten. Im Voraus gezahlte Entgelte, die auf die Zeit nach Beendigung des Vertrags fallen, sind anteilig zu erstatten.
+(4) Der Zahlungsdienstleister darf mit dem Zahlungsdienstnutzer für die Kündigung des Zahlungsdiensterahmenvertrags kein Entgelt vereinbaren.
+
+</norms>
+
+<glossary>
+Translations of German legal terms into the language of the question (website glossary, not a legal provision; do not cite it):
+- Kündigung → fesih (fesih bildirimi) (iş ilişkisinde işveren tarafından: işten çıkarma)
+- Kündigungsfrist → fesih bildirim süresi
+</glossary>
+
+<question>
+Kiracı kira sözleşmesini en geç ne zaman feshetmeli, fesih süresi nedir?
+</question>

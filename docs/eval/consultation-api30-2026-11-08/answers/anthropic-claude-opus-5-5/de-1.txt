@@ -1,0 +1,30 @@
+STATUS: ANSWER
+
+Der Vermieter darf nur ordentlich kündigen, wenn er ein berechtigtes Interesse an der Beendigung des Mietverhältnisses hat und die Gründe dafür im Kündigungsschreiben angibt (§ 573 Abs. 1 und 3 BGB). Eine Kündigung, um die Miete zu erhöhen, ist ausgeschlossen.
+
+**Begründung**
+
+**1. Berechtigtes Interesse als Grundvoraussetzung**
+Nach § 573 Abs. 1 Satz 1 BGB gilt: „Der Vermieter kann nur kündigen, wenn er ein berechtigtes Interesse an der Beendigung des Mietverhältnisses hat.“ Ausdrücklich unzulässig ist nach § 573 Abs. 1 Satz 2 BGB die Kündigung zum Zwecke der Mieterhöhung.
+
+**2. Typische Fälle eines berechtigten Interesses**
+§ 573 Abs. 2 BGB nennt „insbesondere“, also nicht abschließend, drei Fälle:
+- **Pflichtverletzung**: Der Mieter hat seine vertraglichen Pflichten schuldhaft und nicht unerheblich verletzt (Nr. 1).
+- **Eigenbedarf**: Der Vermieter benötigt die Räume als Wohnung für sich, seine Familienangehörigen oder Angehörige seines Haushalts (Nr. 2).
+- **Wirtschaftliche Verwertung**: Die Fortsetzung des Mietverhältnisses hindert den Vermieter an einer angemessenen wirtschaftlichen Verwertung des Grundstücks, und er würde dadurch erhebliche Nachteile erleiden (Nr. 3). Ausgenommen sind die Möglichkeit, durch eine andere Vermietung als Wohnraum eine höhere Miete zu erzielen, und der beabsichtigte Verkauf nach Begründung von Wohnungseigentum.
+
+**3. Angabe der Gründe im Kündigungsschreiben**
+Die Gründe sind im Kündigungsschreiben anzugeben. Andere Gründe werden nur berücksichtigt, wenn sie nachträglich entstanden sind (§ 573 Abs. 3 BGB).
+
+**4. Keine abweichenden Vereinbarungen zulasten des Mieters**
+Vereinbarungen, die zum Nachteil des Mieters von diesen Regeln abweichen, sind unwirksam (§ 573 Abs. 4 BGB).
+
+**5. Sonderfall Teilkündigung**
+Nicht zum Wohnen bestimmte Nebenräume oder Grundstücksteile kann der Vermieter auch ohne berechtigtes Interesse kündigen. Voraussetzung ist, dass er sie zur Schaffung von Mietwohnraum oder zu dessen Ausstattung verwenden will (§ 573b Abs. 1 BGB). Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig (§ 573b Abs. 2 BGB).
+
+**6. Widerspruch des Mieters**
+Auch bei einer wirksamen Kündigung kann der Mieter widersprechen und die Fortsetzung des Mietverhältnisses verlangen. Das setzt voraus, dass die Beendigung für ihn, seine Familie oder einen Haushaltsangehörigen eine nicht zu rechtfertigende Härte bedeuten würde (§ 574 Abs. 1 BGB). Eine solche Härte liegt auch vor, wenn kein angemessener Ersatzwohnraum zu zumutbaren Bedingungen zu finden ist (§ 574 Abs. 2 BGB). Dabei zählen nur die im Kündigungsschreiben angegebenen Gründe des Vermieters (§ 574 Abs. 3 BGB).
+
+Die allgemeinen Kündigungsfristen für Wohnraum ergeben sich aus den vorliegenden Vorschriften nicht.
+
+Normen: § 573 Abs. 1–4 BGB, § 573b Abs. 1, 2 BGB, § 574 Abs. 1–3 BGB
