@@ -92,10 +92,8 @@
             }
         </ul>
 
-        @if (!Offer.ChargeRefusals)
-        {
-            <p class="note">@X("noChargeRefusals")</p>
-        }
+        @* Решение владельца 08.11.2026: ответы не сгорают; при закрытии сервиса — остаток деньгами (AGB § 6) *@
+        <p class="note">@X("noExpiry")@if (!Offer.ChargeRefusals) { <text> </text>@X("noChargeRefusals") }</p>
 
         @* Право отзыва — одной строкой; полный текст — по «Подробнее» и обязательно на шаге заказа (OrderPage) *@
         <details class="package-withdrawal">

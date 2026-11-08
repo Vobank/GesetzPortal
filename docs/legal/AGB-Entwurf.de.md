@@ -62,7 +62,11 @@ Mehrwertsteuer und die Widerrufsbelehrung und können Ihre Angaben korrigieren.
 (1) Jede Frage, auf die eine Auskunft erstellt wird, verbraucht eine Auskunft aus dem Paket. Kostenlose Auskünfte werden
 zuerst verbraucht, danach Pakete in der Reihenfolge der Bestellung.
 
-(2) Nicht verbrauchte Auskünfte [verfallen nicht / verfallen [24] Monate nach der Bestellung]. [Offener Punkt 2.]
+(2) Nicht verbrauchte Auskünfte **verfallen nicht** (Entscheidung des Betreibers, 08.11.2026).
+
+(4) Stellen wir den Dienst ein, erstatten wir den Preis der nicht verbrauchten Auskünfte aus bezahlten Paketen
+(anteilig wie beim Widerruf: Paketpreis × nicht verbrauchte Auskünfte ÷ Auskünfte im Paket). Wir kündigen die Einstellung
+mindestens [vier Wochen] vorher per E-Mail an. Kostenlose Auskünfte werden nicht erstattet.
 
 (3) Rückfragen zu einer Auskunft [sind nicht vorgesehen / verbrauchen je eine Auskunft]. [Q28, E15.]
 
@@ -109,8 +113,8 @@ teilzunehmen (§ 36 VSBG). [Bestätigen.]
 ## Offene Punkte (für Betreiber und Anwältin / Anwalt)
 
 1. Ist die Auskunft überhaupt zulässig und in welcher Form (B1, B13)? Davon hängen § 2 und § 3 Abs. 2 ab.
-2. Verfallen nicht verbrauchte Auskünfte? Vorschlag des Entwurfs: verfallen nicht (einfach und fair); Alternative: 24
-   Monate (Verjährung, Buchhaltung).
+2. ~~Verfallen nicht verbrauchte Auskünfte?~~ Entschieden (08.11.2026): verfallen nicht; bei Einstellung des Dienstes
+   Erstattung in Geld (§ 6 Abs. 2, 4). Frage: Ankündigungsfrist und Rückstellung — handels- und steuerrechtlich?
 3. Rückfragen zu einer Auskunft — verbrauchen sie eine Auskunft? (Q28, Entscheidung des Betreibers; E15.)
 4. Bestätigung des Vertrags und der Widerrufsbelehrung per E-Mail (dauerhafter Datenträger) — nötig (E13)?
 5. Haftungsbegrenzung in § 8 Abs. 2 — gegenüber Verbrauchern wirksam? Höchstbetrag?

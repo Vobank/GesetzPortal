@@ -477,6 +477,14 @@ Häkchen) stehen in einer Datei und lassen sich nach Ihrer Prüfung ohne Program
   jederzeit mit einem Klick): Was verlangt die DSGVO — Art. 9 (besondere Kategorien, ausdrückliche Einwilligung?), Art. 10
   (Strafverfahren), Speicherdauer, Datenschutz-Folgenabschätzung (Art. 35), Auftragsverarbeitung mit dem KI-Anbieter
   (die Fragen gehen an die API)? Ist „nicht speichern, nur auf dem Gerät“ die sicherere Variante?
+- E17. **Gelöschte Daten in Datensicherungen** (08.11.2026): Gelöschtes (Konto, Fälle) ist sofort von der Website
+  entfernt, bleibt aber bis zu 35 Tage in verschlüsselten Sicherungen (Server 8 Tage; extern restic 7 täglich, 4
+  wöchentlich). Wiederhergestellt wird nur die ganze Website nach einem Ausfall. Reicht das für Art. 17 DSGVO, und reicht der
+  Hinweis in der Datenschutzerklärung (Abschnitt 9)?
+- E18. **Stichprobe der Prüffragen** (08.11.2026): Die erwarteten Vorschriften zu Testfragen (z. B. Fragen von Bekannten
+  des Betreibers) legt nicht ein Jurist fest, sondern Claude Code (KI) — vor dem Lauf des Modells, in einem eigenen Commit.
+  Bitte prüfen Sie eine **Stichprobe** (z. B. 10 Fragen): Sind die erwarteten Vorschriften richtig und vollständig? Die
+  Liste: `tools/GesetzPortal.Eval/data/` und `tests/GesetzPortal.Tests/Search/`.
 - E14. **Beispiel einer Auskunft auf der Paketseite** (08.11.2026): Wir zeigen eine echte, unveränderte Auskunft der
   KI (Frage zur Mietminderung) als Beispiel, gekennzeichnet als „echte Auskunft, redaktionell nicht geprüft“. Ist das als
   Werbung zulässig (UWG, Irreführung; RDG — wirkt es wie Rechtsberatung)? Muss die Kennzeichnung anders lauten?

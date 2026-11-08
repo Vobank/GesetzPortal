@@ -81,6 +81,8 @@ automatisch übersetzt. Dabei werden **keine Daten der Besucher** übermittelt.
 
 ## 9. Ihre Rechte
 
+**Löschung und Datensicherungen.** Was Sie gelöscht haben (Konto, Fall mit Fragen) oder was nach Fristablauf gelöscht wurde, ist sofort von der Website entfernt. In den verschlüsselten Sicherungen der Datenbank bleibt es noch **höchstens 35 Tage**: Die Sicherung auf dem Server wird 8 Tage aufbewahrt, die Sicherung außerhalb des Servers als 7 tägliche und 4 wöchentliche Stände (der älteste bis zu 35 Tage); danach werden sie automatisch gelöscht. Aus Sicherungen stellen wir nur die ganze Website nach einem Ausfall wieder her, keine einzelnen Daten.
+
 Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der
 Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21) sowie das Recht auf Beschwerde bei
 einer Aufsichtsbehörde (Art. 77), z. B. [zuständige Landesbeauftragte für Datenschutz – nach Wohnsitz des Betreibers].
