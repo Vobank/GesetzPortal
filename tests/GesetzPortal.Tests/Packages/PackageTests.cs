@@ -103,6 +103,35 @@ public class PackageOfferTests
     }
 }
 
+/// <summary>
+/// Пример ответа на странице пакетов — «витрина» (решение владельца 08.11.2026): полный и одинаковый на ru и de —
+/// те же разделы, тот же срок, те же ссылки на нормы, есть обязанность сообщить о недостатке (§ 536c BGB).
+/// </summary>
+public class AnswerExamplesTests
+{
+    private static readonly System.Text.RegularExpressions.Regex Cite = new(@"§ \d+[a-z]?(?: Abs\. \d+[a-z]?)?(?: Satz \d+)?(?: und \d+)? BGB");
+
+    [Fact]
+    public void Russian_and_German_examples_are_the_same_answer()
+    {
+        var examples = AnswerExamples.Load();
+        var ru = examples.For("ru");
+        var de = examples.For("de");
+        Assert.Equal(ru.Id, de.Id);
+        Assert.Equal(ru.Norms, de.Norms);
+        var sru = GesetzPortal.Ai.Consultation.AnswerParser.Split(ru.Answer);
+        var sde = GesetzPortal.Ai.Consultation.AnswerParser.Split(de.Answer);
+        Assert.NotNull(sru.Understood); Assert.NotNull(sde.Understood);
+        Assert.Equal(sru.Reasoning.Count, sde.Reasoning.Count);
+        Assert.Equal(Cite.Matches(sru.Frist!).Select(m => m.Value), Cite.Matches(sde.Frist!).Select(m => m.Value));
+        Assert.Equal(Cite.Matches(ru.Answer).Select(m => m.Value).ToList(), Cite.Matches(de.Answer).Select(m => m.Value).ToList());
+        Assert.Contains("§ 536c Abs. 1", ru.Answer);
+        Assert.Contains("§ 536c Abs. 2 BGB", de.Answer);
+        // Остальные языки показывают немецкий пример
+        Assert.Same(de, examples.For("uk"));
+    }
+}
+
 /// <summary>Учёт консультаций на настоящем PostgreSQL (временная база, удаляется после теста).</summary>
 public class CreditLedgerDbTests
 {
