@@ -65,6 +65,8 @@ public class DesignShotsE2ETests(SiteFixture site)
         if (path.Contains("://", StringComparison.Ordinal)) path = Path.GetFileNameWithoutExtension(path);
         var s = new string(path.Trim('/').Select(c => char.IsLetterOrDigit(c) ? c : '-').ToArray()).Trim('-');
         while (s.Contains("--", StringComparison.Ordinal)) s = s.Replace("--", "-", StringComparison.Ordinal);
+        // Имя не длиннее 50 знаков: адрес поиска с вопросом в %-кодах давал имя длиннее 260 знаков пути Windows
+        if (s.Length > 50) s = s[..50].TrimEnd('-');
         return s.Length == 0 ? "start" : s;
     }
 }
