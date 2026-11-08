@@ -358,4 +358,16 @@
   <data name="FilterRemove" xml:space="preserve"><value>Usuń filtr „{0}”</value><comment>не проверено</comment></data>
   <data name="FiltersReset" xml:space="preserve"><value>Wyczyść wszystko</value><comment>не проверено</comment></data>
   <data name="MainLawsMore" xml:space="preserve"><value>jeszcze {0}</value><comment>не проверено</comment></data>
+  <data name="LearnMyPath" xml:space="preserve"><value>Moja ścieżka nauki</value><comment>не проверено</comment></data>
+  <data name="LearnMyPathLead" xml:space="preserve"><value>Co już przećwiczono i gdzie były błędy — zapisane tylko w tej przeglądarce.</value><comment>не проверено</comment></data>
+  <data name="LearnHistory" xml:space="preserve"><value>Historia</value><comment>не проверено</comment></data>
+  <data name="LearnHistoryEmpty" xml:space="preserve"><value>Jeszcze nic nie przećwiczono.</value><comment>не проверено</comment></data>
+  <data name="LearnHistoryExam" xml:space="preserve"><value>Egzamin próbny</value><comment>не проверено</comment></data>
+  <data name="LearnHistoryPractice" xml:space="preserve"><value>Przećwiczone pytania</value><comment>не проверено</comment></data>
+  <data name="LearnMistakes" xml:space="preserve"><value>Moje błędy</value><comment>не проверено</comment></data>
+  <data name="LearnMistakesEmpty" xml:space="preserve"><value>Brak otwartych błędów — ostatnie odpowiedzi były poprawne.</value><comment>не проверено</comment></data>
+  <data name="LearnRepeatExplain" xml:space="preserve"><value>Powtórz z wyjaśnieniem</value><comment>не проверено</comment></data>
+  <data name="LearnAskAbout" xml:space="preserve"><value>Zapytaj o to pytanie</value><comment>не проверено</comment></data>
+  <data name="LearnAskTemplate" xml:space="preserve"><value>Pytanie {0} z testu „Leben in Deutschland”: „{1}” Dlaczego poprawna odpowiedź to „{2}”?</value><comment>не проверено</comment></data>
+  <data name="LearnPathNoScript" xml:space="preserve"><value>Historię pokazuje przeglądarka; bez JavaScriptu jej nie widać.</value><comment>не проверено</comment></data>
 </root>

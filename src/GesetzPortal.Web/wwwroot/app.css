@@ -2221,6 +2221,21 @@ a.learn-option:hover { border-color: var(--accent); color: var(--accent); text-d
 .button--danger:hover { background: color-mix(in srgb, var(--danger) 85%, #000); border-color: var(--danger); color: #fff; }
 @media (prefers-color-scheme: dark) { .button--danger, .button--danger:hover { color: #16191e; } }
 
+/* «Мой путь подготовки» (Q28, вариант А для обучения): история и ошибки — только в браузере */
+.learn-history { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--rule); }
+.learn-history li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-3); padding: var(--space-2) 0; border-block-end: 1px solid var(--rule); font-size: 0.9375rem; }
+.learn-history__date { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.learn-history li.is-correct span + span { color: var(--accent); font-weight: 600; }
+.learn-history li.is-wrong span + span { color: var(--danger); font-weight: 600; }
+.learn-mistakes { list-style: none; margin: 0; padding: 0; }
+.learn-mistake { padding: var(--space-4) 0; border-block-end: 1px solid var(--rule); }
+.learn-mistake p { margin: 0 0 var(--space-2); }
+.learn-mistake__question { font-family: var(--font-text); font-size: 1.0625rem; }
+.learn-mistake__right { font-size: 0.9375rem; color: var(--ink-soft); }
+.learn-mistake__right strong { color: var(--accent); }
+.learn-mistake__actions { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+.learn-mistake__actions a { display: inline-flex; align-items: center; min-height: var(--tap); }
+
 /* Пример ответа целиком — без колонки норм (ссылки ведут на страницы норм) */
 .answer.answer--example { grid-template-columns: minmax(0, 1fr); margin-block-end: var(--space-5); }
 

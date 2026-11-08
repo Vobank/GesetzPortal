@@ -44,4 +44,7 @@ public static class LearnLinks
 
     /// <summary>Карточки терминов из глоссария (пункт 7, 05.11.2026).</summary>
     public static string Cards(string lang) => $"/{lang}/lernen/karten";
+
+    /// <summary>«Мой путь подготовки»: история и ошибки — только в браузере (Q28, вариант А для обучения).</summary>
+    public static string MyPath(string lang) => $"{Home(lang)}/mein-weg";
 }

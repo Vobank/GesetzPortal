@@ -356,4 +356,16 @@
   <data name="FilterRemove" xml:space="preserve"><value>Filter „{0}“ entfernen</value></data>
   <data name="FiltersReset" xml:space="preserve"><value>Alle zurücksetzen</value></data>
   <data name="MainLawsMore" xml:space="preserve"><value>{0} weitere</value></data>
+  <data name="LearnMyPath" xml:space="preserve"><value>Mein Lernweg</value></data>
+  <data name="LearnMyPathLead" xml:space="preserve"><value>Was Sie geübt haben und wo Fehler waren – nur in diesem Browser gespeichert.</value></data>
+  <data name="LearnHistory" xml:space="preserve"><value>Verlauf</value></data>
+  <data name="LearnHistoryEmpty" xml:space="preserve"><value>Noch nichts geübt.</value></data>
+  <data name="LearnHistoryExam" xml:space="preserve"><value>Probeprüfung</value></data>
+  <data name="LearnHistoryPractice" xml:space="preserve"><value>Fragen geübt</value></data>
+  <data name="LearnMistakes" xml:space="preserve"><value>Meine Fehler</value></data>
+  <data name="LearnMistakesEmpty" xml:space="preserve"><value>Keine offenen Fehler – zuletzt war alles richtig.</value></data>
+  <data name="LearnRepeatExplain" xml:space="preserve"><value>Wiederholen mit Erklärung</value></data>
+  <data name="LearnAskAbout" xml:space="preserve"><value>Zu dieser Frage fragen</value></data>
+  <data name="LearnAskTemplate" xml:space="preserve"><value>Frage {0} aus dem Test „Leben in Deutschland“: „{1}“ Warum ist „{2}“ richtig?</value></data>
+  <data name="LearnPathNoScript" xml:space="preserve"><value>Der Verlauf wird im Browser angezeigt; ohne JavaScript ist er nicht sichtbar.</value></data>
 </root>

@@ -28,12 +28,16 @@
     }
     else
     {
-        <p class="learn-verdict learn-verdict--exam @(result.Passed ? "is-correct" : "is-wrong")" role="status">
+        <p class="learn-verdict learn-verdict--exam @(result.Passed ? "is-correct" : "is-wrong")" role="status"
+           data-learn-exam="@result.Correct" data-learn-total="@result.Answers.Count" data-learn-passed="@(result.Passed ? "1" : "0")">
             <strong>@(result.Passed
                 ? T["LearnPassed", result.Correct, result.Answers.Count]
                 : T["LearnFailed", result.Correct, result.Answers.Count, TestExamRules.PassMark])</strong>
         </p>
-        <p><a class="button" href="@LearnLinks.Exam(Lang, Land)">@T["LearnNewExam"]</a></p>
+        <p class="account-actions">
+            <a class="button" href="@LearnLinks.Exam(Lang, Land)">@T["LearnNewExam"]</a>
+            <a class="button-secondary" href="@LearnLinks.MyPath(Lang)">@T["LearnMyPath"]</a>
+        </p>
 
         <ol class="learn-review">
             @foreach (var a in result.Answers)

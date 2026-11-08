@@ -37,6 +37,7 @@ public class PhoneAuditE2ETests(SiteFixture site)
         ("тема теста", $"/{lang}/lernen/einbuergerungstest/thema/grundrechte"),
         ("вопрос теста", $"/{lang}/lernen/einbuergerungstest/frage/I-021?antwort=1"),
         ("пробный экзамен", $"/{lang}/lernen/einbuergerungstest/pruefung?land=BY"),
+        ("мой путь подготовки", $"/{lang}/lernen/einbuergerungstest/mein-weg"),
         ("карточки", $"/{lang}/lernen/karten"),
         ("Impressum", $"/{lang}/impressum"),
         ("Datenschutz", $"/{lang}/datenschutz"),

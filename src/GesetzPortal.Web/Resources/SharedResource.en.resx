@@ -356,4 +356,16 @@
   <data name="FilterRemove" xml:space="preserve"><value>Remove filter “{0}”</value></data>
   <data name="FiltersReset" xml:space="preserve"><value>Clear all</value></data>
   <data name="MainLawsMore" xml:space="preserve"><value>{0} more</value></data>
+  <data name="LearnMyPath" xml:space="preserve"><value>My learning path</value></data>
+  <data name="LearnMyPathLead" xml:space="preserve"><value>What you have practised and where you made mistakes — stored only in this browser.</value></data>
+  <data name="LearnHistory" xml:space="preserve"><value>History</value></data>
+  <data name="LearnHistoryEmpty" xml:space="preserve"><value>Nothing practised yet.</value></data>
+  <data name="LearnHistoryExam" xml:space="preserve"><value>Practice exam</value></data>
+  <data name="LearnHistoryPractice" xml:space="preserve"><value>Questions practised</value></data>
+  <data name="LearnMistakes" xml:space="preserve"><value>My mistakes</value></data>
+  <data name="LearnMistakesEmpty" xml:space="preserve"><value>No open mistakes — your last answers were correct.</value></data>
+  <data name="LearnRepeatExplain" xml:space="preserve"><value>Repeat with explanation</value></data>
+  <data name="LearnAskAbout" xml:space="preserve"><value>Ask about this question</value></data>
+  <data name="LearnAskTemplate" xml:space="preserve"><value>Question {0} of the “Leben in Deutschland” test: “{1}” Why is “{2}” correct?</value></data>
+  <data name="LearnPathNoScript" xml:space="preserve"><value>Your history is shown by the browser; it is not visible without JavaScript.</value></data>
 </root>

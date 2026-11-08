@@ -358,4 +358,16 @@
   <data name="FilterRemove" xml:space="preserve"><value>Зняти фільтр «{0}»</value><comment>не проверено</comment></data>
   <data name="FiltersReset" xml:space="preserve"><value>Скинути все</value><comment>не проверено</comment></data>
   <data name="MainLawsMore" xml:space="preserve"><value>ще {0}</value><comment>не проверено</comment></data>
+  <data name="LearnMyPath" xml:space="preserve"><value>Мій шлях підготовки</value><comment>не проверено</comment></data>
+  <data name="LearnMyPathLead" xml:space="preserve"><value>Що ви вже пройшли і де були помилки — зберігається лише в цьому браузері.</value><comment>не проверено</comment></data>
+  <data name="LearnHistory" xml:space="preserve"><value>Історія</value><comment>не проверено</comment></data>
+  <data name="LearnHistoryEmpty" xml:space="preserve"><value>Поки нічого не пройдено.</value><comment>не проверено</comment></data>
+  <data name="LearnHistoryExam" xml:space="preserve"><value>Пробний іспит</value><comment>не проверено</comment></data>
+  <data name="LearnHistoryPractice" xml:space="preserve"><value>Питань пройдено</value><comment>не проверено</comment></data>
+  <data name="LearnMistakes" xml:space="preserve"><value>Мої помилки</value><comment>не проверено</comment></data>
+  <data name="LearnMistakesEmpty" xml:space="preserve"><value>Відкритих помилок немає — востаннє все було правильно.</value><comment>не проверено</comment></data>
+  <data name="LearnRepeatExplain" xml:space="preserve"><value>Повторити з поясненням</value><comment>не проверено</comment></data>
+  <data name="LearnAskAbout" xml:space="preserve"><value>Запитати про це питання</value><comment>не проверено</comment></data>
+  <data name="LearnAskTemplate" xml:space="preserve"><value>Питання {0} тесту «Leben in Deutschland»: «{1}» Чому правильна відповідь — «{2}»?</value><comment>не проверено</comment></data>
+  <data name="LearnPathNoScript" xml:space="preserve"><value>Історію показує браузер; без JavaScript її не видно.</value><comment>не проверено</comment></data>
 </root>

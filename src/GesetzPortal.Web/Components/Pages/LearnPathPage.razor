@@ -1,0 +1,68 @@
+@page "/{Lang}/lernen/einbuergerungstest/mein-weg"
+@using GesetzPortal.Core.Learning
+@using GesetzPortal.Infrastructure.Learning
+@using GesetzPortal.Web.Learning
+@inject LearningOptions Options
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* «Мой путь подготовки» (решение владельца 08.11.2026, Q28 — вариант А и для обучения): история пройденного (пробные
+   экзамены и вопросы по дням) и ошибки — вопросы, на которые последний ответ был неверным; у каждой ошибки —
+   «Повторить с пояснением» и «Спросить про этот вопрос» (страница вопроса с готовым текстом; после входа — «дело»).
+   Всё хранится только в этом браузере (learning.js, localStorage), на сервер не уходит: страница отдаёт список вопросов
+   скрытым, браузер показывает свои ошибки и историю. *@
+
+<PageTitle>@T["LearnMyPath"] – GesetzPortal</PageTitle>
+<HeadContent><meta name="robots" content="noindex, nofollow" /></HeadContent>
+
+<div class="page-reading learn learn-path" data-learn-path>
+    <Trail UpHref="@LearnLinks.Home(Lang)" UpLabel="@T["LearnTitle"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["LearnTitle"], LearnLinks.Home(Lang)), new TrailItem(T["LearnMyPath"], null)])" />
+    <StatusNote Items="@([T["LearnDraft"].Value])" />
+    <header class="page-head">
+        <h1>@T["LearnMyPath"]</h1>
+        <p class="lede">@T["LearnMyPathLead"]</p>
+    </header>
+    <noscript><p class="note">@T["LearnPathNoScript"]</p></noscript>
+
+    <section class="learn-section" aria-labelledby="history">
+        <h2 id="history">@T["LearnHistory"]</h2>
+        <p data-learn-history-empty>@T["LearnHistoryEmpty"]</p>
+        <ul class="learn-history" data-learn-history hidden
+            data-exam-label="@T["LearnHistoryExam"]" data-practice-label="@T["LearnHistoryPractice"]"></ul>
+    </section>
+
+    <section class="learn-section" aria-labelledby="mistakes">
+        <h2 id="mistakes">@T["LearnMistakes"] <span class="count" data-learn-mistakes-count></span></h2>
+        <p data-learn-mistakes-empty>@T["LearnMistakesEmpty"]</p>
+        <ul class="learn-mistakes">
+            @foreach (var q in Catalog.Questions.Where(q => q.Answer is not null))
+            {
+                <li class="learn-mistake" data-mistake-id="@q.Id" hidden>
+                    <p class="learn-mistake__question" lang="de">@q.Question <span class="count">Nr. @q.Number</span></p>
+                    <p class="learn-mistake__right">@T["LearnRightAnswer"]: <strong lang="de">@q.Options[q.Answer!.Value]</strong></p>
+                    <p class="learn-mistake__actions">
+                        <a href="@LearnLinks.Question(Lang, q.Id, q.Topic)">@T["LearnRepeatExplain"]</a>
+                        <a href="@($"/{Lang}/frage?test={Uri.EscapeDataString(q.Id)}")">@T["LearnAskAbout"] →</a>
+                    </p>
+                </li>
+            }
+        </ul>
+    </section>
+
+    <p class="learn-progress-note" hidden data-learn-reset-box>
+        @T["LearnProgressNote"]
+        <button type="button" class="button-secondary" data-learn-reset>@T["LearnProgressReset"]</button>
+    </p>
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+
+    private EinbuergerungstestCatalogData Catalog => Options.Catalog;
+
+    protected override void OnInitialized()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) Nav.NotFound();
+    }
+}

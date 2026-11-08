@@ -358,4 +358,16 @@
   <data name="FilterRemove" xml:space="preserve"><value>Quitar el filtro «{0}»</value><comment>не проверено</comment></data>
   <data name="FiltersReset" xml:space="preserve"><value>Quitar todos</value><comment>не проверено</comment></data>
   <data name="MainLawsMore" xml:space="preserve"><value>{0} más</value><comment>не проверено</comment></data>
+  <data name="LearnMyPath" xml:space="preserve"><value>Mi camino de preparación</value><comment>не проверено</comment></data>
+  <data name="LearnMyPathLead" xml:space="preserve"><value>Lo que ya ha practicado y dónde se equivocó — guardado solo en este navegador.</value><comment>не проверено</comment></data>
+  <data name="LearnHistory" xml:space="preserve"><value>Historial</value><comment>не проверено</comment></data>
+  <data name="LearnHistoryEmpty" xml:space="preserve"><value>Aún no ha practicado nada.</value><comment>не проверено</comment></data>
+  <data name="LearnHistoryExam" xml:space="preserve"><value>Examen de prueba</value><comment>не проверено</comment></data>
+  <data name="LearnHistoryPractice" xml:space="preserve"><value>Preguntas practicadas</value><comment>не проверено</comment></data>
+  <data name="LearnMistakes" xml:space="preserve"><value>Mis errores</value><comment>не проверено</comment></data>
+  <data name="LearnMistakesEmpty" xml:space="preserve"><value>No hay errores pendientes — sus últimas respuestas fueron correctas.</value><comment>не проверено</comment></data>
+  <data name="LearnRepeatExplain" xml:space="preserve"><value>Repetir con explicación</value><comment>не проверено</comment></data>
+  <data name="LearnAskAbout" xml:space="preserve"><value>Preguntar sobre esta pregunta</value><comment>не проверено</comment></data>
+  <data name="LearnAskTemplate" xml:space="preserve"><value>Pregunta {0} del test «Leben in Deutschland»: «{1}» ¿Por qué es correcto «{2}»?</value><comment>не проверено</comment></data>
+  <data name="LearnPathNoScript" xml:space="preserve"><value>El historial lo muestra el navegador; sin JavaScript no se ve.</value><comment>не проверено</comment></data>
 </root>

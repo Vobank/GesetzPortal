@@ -15,6 +15,7 @@
 @inject GesetzPortal.Infrastructure.Packages.PackageOffer Offer
 @inject GesetzPortal.Infrastructure.Packages.CreditLedger Ledger
 @inject GesetzPortal.Infrastructure.Cases.CaseStore Cases
+@inject GesetzPortal.Web.Learning.LearningOptions Learning
 @inject IStringLocalizer<SharedResource> T
 
 <PageTitle>@T["QuestionHeading"] – GesetzPortal</PageTitle>
@@ -174,6 +175,9 @@
 
     [SupplyParameterFromForm(FormName = "frage")] public string? Question { get; set; }
 
+    /// <summary>«Спросить про этот вопрос» из «Моего пути подготовки» (Q28): ?test=I-004 — текст вопроса готов в поле.</summary>
+    [SupplyParameterFromQuery(Name = "test")] public string? TestId { get; set; }
+
     [CascadingParameter] public HttpContext? HttpContext { get; set; }
 
     private enum State { None, Working, RateLimited, NeedLogin, NeedCredits, Unavailable, OffTopic, Unreliable, NoBasis, Answer }
@@ -187,6 +191,9 @@
 
     protected override async Task OnInitializedAsync()
     {
+        if (string.IsNullOrWhiteSpace(Question) && TestId is { } testId && Learning.Enabled
+            && Learning.Catalog.ById.TryGetValue(testId, out var tq) && tq.Answer is { } right)
+            Question = T["LearnAskTemplate", tq.Number, tq.Question, tq.Options[right]];
         // Кто вошёл: списание из пакета (ChargeQuestions) и «дело» с ответом (Q28) — при включённых пакетах
         if (!Packages.Enabled) return;
         var account = await GesetzPortal.Web.Packages.AccountSession.CurrentAsync(HttpContext, Ledger, HttpContext?.RequestAborted ?? default);

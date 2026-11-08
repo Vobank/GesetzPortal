@@ -358,4 +358,16 @@
   <data name="FilterRemove" xml:space="preserve"><value>Ukloni filtar „{0}”</value><comment>не проверено</comment></data>
   <data name="FiltersReset" xml:space="preserve"><value>Poništi sve</value><comment>не проверено</comment></data>
   <data name="MainLawsMore" xml:space="preserve"><value>još {0}</value><comment>не проверено</comment></data>
+  <data name="LearnMyPath" xml:space="preserve"><value>Moj put pripreme</value><comment>не проверено</comment></data>
+  <data name="LearnMyPathLead" xml:space="preserve"><value>Što ste već vježbali i gdje su bile pogreške — spremljeno samo u ovom pregledniku.</value><comment>не проверено</comment></data>
+  <data name="LearnHistory" xml:space="preserve"><value>Povijest</value><comment>не проверено</comment></data>
+  <data name="LearnHistoryEmpty" xml:space="preserve"><value>Još ništa niste vježbali.</value><comment>не проверено</comment></data>
+  <data name="LearnHistoryExam" xml:space="preserve"><value>Probni ispit</value><comment>не проверено</comment></data>
+  <data name="LearnHistoryPractice" xml:space="preserve"><value>Vježbana pitanja</value><comment>не проверено</comment></data>
+  <data name="LearnMistakes" xml:space="preserve"><value>Moje pogreške</value><comment>не проверено</comment></data>
+  <data name="LearnMistakesEmpty" xml:space="preserve"><value>Nema otvorenih pogrešaka — zadnji odgovori bili su točni.</value><comment>не проверено</comment></data>
+  <data name="LearnRepeatExplain" xml:space="preserve"><value>Ponovi s objašnjenjem</value><comment>не проверено</comment></data>
+  <data name="LearnAskAbout" xml:space="preserve"><value>Pitaj o ovom pitanju</value><comment>не проверено</comment></data>
+  <data name="LearnAskTemplate" xml:space="preserve"><value>Pitanje {0} iz testa „Leben in Deutschland”: „{1}” Zašto je točno „{2}”?</value><comment>не проверено</comment></data>
+  <data name="LearnPathNoScript" xml:space="preserve"><value>Povijest prikazuje preglednik; bez JavaScripta nije vidljiva.</value><comment>не проверено</comment></data>
 </root>
