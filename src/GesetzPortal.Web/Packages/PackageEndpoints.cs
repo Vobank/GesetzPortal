@@ -25,6 +25,7 @@ public static class PackageEndpoints
                 {
                     var url = $"{context.Request.Scheme}://{context.Request.Host}/{lang}/konto/anmelden/{token}{(back is null ? "" : "?zurueck=" + Uri.EscapeDataString(back))}";
                     await mailer.SendLoginLinkAsync(email, url, context.RequestAborted);
+                    DevelopmentLoginLink.Remember(context, url); // только в Development: ссылка — прямо на странице
                 }
                 return SeeOther(context, $"/{lang}/konto/anmelden?gesendet=1");
             }));

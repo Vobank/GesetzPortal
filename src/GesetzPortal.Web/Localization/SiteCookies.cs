@@ -3,8 +3,8 @@ using GesetzPortal.Core.Localization;
 namespace GesetzPortal.Web.Localization;
 
 /// <summary>
-/// Cookie сайта (решение W2). Ставятся только по действию посетителя: выбор языка в переключателе
-/// и закрытие подсказки о языке. Нужны для работы этих функций, без согласия (TDDDG § 25 Abs. 2 Nr. 2,
+/// Cookie сайта (решение W2). Ставятся только по действию посетителя: выбор языка в переключателе или продолжение
+/// чтения на языке страницы (задание 08.11.2026) и закрытие подсказки о языке. Нужны для работы этих функций, без согласия (TDDDG § 25 Abs. 2 Nr. 2,
 /// [не проверено юристом — Q8]); в Datenschutzerklärung (шаг 9) их надо перечислить.
 /// </summary>
 public static class SiteCookies
@@ -25,6 +25,20 @@ public static class SiteCookies
             Path = "/",
             MaxAge = TimeSpan.FromDays(365),
         });
+
+    /// <summary>
+    /// Посетитель продолжил читать сайт на языке страницы — перешёл по ссылке внутри сайта (Referer — наш адрес), а язык
+    /// ещё не выбран и подсказка не закрыта. Это тоже выбор языка (задание владельца 08.11.2026, п. 4): подсказку «This page is
+    /// also available in …» больше не показывать и при новом заходе по прямой ссылке. Иначе — null.
+    /// </summary>
+    public static Language? LanguageKeptWhileReading(HttpContext context)
+    {
+        if (!HttpMethods.IsGet(context.Request.Method) || HintSuppressed(context)) return null;
+        var first = (context.Request.Path.Value ?? "").Split('/', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
+        if (!SupportedLanguages.TryGet(first, out var language)) return null;
+        return Uri.TryCreate(context.Request.Headers.Referer.ToString(), UriKind.Absolute, out var from)
+            && string.Equals(from.Host, context.Request.Host.Host, StringComparison.OrdinalIgnoreCase) ? language : null;
+    }
 
     /// <summary>Язык из cookie выбора, если он поддерживается.</summary>
     public static Language? ChosenLanguage(HttpContext context) =>

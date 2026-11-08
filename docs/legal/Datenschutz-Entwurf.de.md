@@ -44,7 +44,7 @@ unserem Server). [Rechtsgrundlagen – Anwalt]
 
 | Name | Zweck | Wann gesetzt | Dauer |
 |---|---|---|---|
-| `gp_lang` | die von Ihnen gewählte Sprache | nur wenn Sie im Sprachwähler eine Sprache wählen | 1 Jahr |
+| `gp_lang` | die von Ihnen gewählte Sprache | nur wenn Sie im Sprachwähler eine Sprache wählen oder die Website in der Sprache der Seite weiterlesen (einem Link innerhalb der Website folgen) | 1 Jahr |
 | `gp_lang_hint` | Hinweis „Diese Seite gibt es auch auf …“ ausgeblendet | nur wenn Sie den Hinweis schließen | 1 Jahr |
 | `.AspNetCore.Antiforgery.*` | Schutz von Formularen vor Missbrauch (technisch, vom Framework ASP.NET Core) | beim Aufruf einer Seite | bis zum Schließen des Browsers |
 

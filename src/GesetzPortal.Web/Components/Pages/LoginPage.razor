@@ -56,9 +56,10 @@
             @if (Gesendet == "1")
             {
                 <p class="answer-message" role="status">@X("loginSent", Offer.LoginLinkMinutes)</p>
-                @if (Env.IsDevelopment())
+                @if (Env.IsDevelopment() && _devLink is not null)
                 {
-                    <p class="note">@X("loginSentDev")</p>
+                    @* Только Development (DevelopmentLoginLink): писем нет — ссылка прямо здесь *@
+                    <p class="note dev-login-link">@X("loginSentDev") <a href="@_devLink">@X("loginConfirm") →</a></p>
                 }
             }
             else
@@ -88,7 +89,10 @@
     [SupplyParameterFromQuery(Name = "geloescht")] public string? Geloescht { get; set; }
     [SupplyParameterFromQuery(Name = "zurueck")] public string? ZurueckQuery { get; set; }
 
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
     private bool _tokenValid;
+    private string? _devLink;
 
     private string? Zurueck => AccountSession.LocalReturn(ZurueckQuery);
 
@@ -102,5 +106,6 @@
             return;
         }
         if (Token is not null) _tokenValid = await Links.IsValidAsync(Token, CancellationToken.None);
+        if (Gesendet == "1") _devLink = DevelopmentLoginLink.Take(HttpContext);
     }
 }

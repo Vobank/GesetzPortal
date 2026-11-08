@@ -53,6 +53,21 @@ public class HeaderE2ETests(SiteFixture site)
     }
 
     [E2EFact]
+    public async Task Language_hint_disappears_once_the_visitor_reads_on_in_the_page_language()
+    {
+        // Браузер по-немецки, человек открыл русскую страницу по прямой ссылке — подсказка «есть и на немецком» уместна;
+        // прочитал дальше по-русски (ссылка внутри сайта) — язык выбран, подсказки больше нет и при новом прямом заходе
+        await using var context = await site.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 1280, Height = 900 }, Locale = "de-DE" });
+        var page = await context.NewPageAsync();
+        await page.GotoAsync($"{site.BaseUrl}/ru/gesetze");
+        await Assertions.Expect(page.Locator(".lang-hint")).ToBeVisibleAsync();
+        await page.Locator(".site-nav a[href='/ru/glossar']").ClickAsync();
+        await page.WaitForURLAsync(new System.Text.RegularExpressions.Regex("/ru/glossar$"));
+        await page.GotoAsync($"{site.BaseUrl}/ru/gesetze/bgb");
+        Assert.Equal(0, await page.Locator(".lang-hint").CountAsync());
+    }
+
+    [E2EFact]
     public async Task Search_field_focus_is_one_visible_frame_around_field_and_button()
     {
         await using var context = await site.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 1280, Height = 900 } });

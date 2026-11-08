@@ -43,6 +43,8 @@ public class PackagesE2ETests(SiteFixture site)
             await page.ClickAsync(".package-form button[type=submit]");
             await page.WaitForURLAsync(new Regex("gesendet=1"));
             Assert.True(site.Mail.LoginLinks.TryGetValue(email, out var link), "Ссылка для входа не «отправлена»");
+            // Development: та же ссылка прямо на странице (задание 08.11.2026, п. 4; в рабочем режиме — никогда, DevelopmentLoginLinkTests)
+            Assert.Equal(link, await page.Locator(".dev-login-link a").GetAttributeAsync("href"));
 
             await page.GotoAsync(link!);
             await page.ClickAsync("form[action*='/konto-aktion/anmelden/'] button");

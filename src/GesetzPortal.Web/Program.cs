@@ -150,6 +150,15 @@ app.Use(async (context, next) =>
     await next();
 });
 
+// Посетитель продолжил читать на языке страницы (переход внутри сайта) — язык выбран, подсказку о языке больше не
+// показывать (задание 08.11.2026, п. 4; SiteCookies.LanguageKeptWhileReading)
+app.Use(async (context, next) =>
+{
+    if (SiteCookies.LanguageKeptWhileReading(context) is { } kept && visible.IsVisible(kept))
+        SiteCookies.Remember(context, SiteCookies.Language, kept.Code);
+    await next();
+});
+
 // Язык страницы — из первого сегмента адреса ("/ru/…"); без него — немецкий
 var cultures = SupportedLanguages.All.Select(l => CultureInfo.GetCultureInfo(l.Code)).ToList();
 app.UseRequestLocalization(new RequestLocalizationOptions
