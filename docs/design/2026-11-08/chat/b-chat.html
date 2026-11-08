@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Макет Б — обычный чат</title>
+<link rel="stylesheet" href="../../../../src/GesetzPortal.Web/wwwroot/app.css">
+<link rel="stylesheet" href="mock.css">
+</head>
+<body>
+<p class="mock-banner"><strong>Макет Б «Обычный чат с историей»</strong> — для сравнения; не работающая страница (08.11.2026). Так выглядят чат-боты — сайт по требованию владельца не должен быть похож на них.</p>
+<header class="site-header"><div class="site-header__inner">
+  <div class="header-start"><a class="brand" href="#">GesetzPortal</a></div>
+  <div class="header-center"><nav class="site-nav"><a href="#">Темы</a><a href="#">Законы</a><a href="#">Глоссарий</a><a href="#">Обучение</a></nav></div>
+  <div class="header-end"><details class="header-toggle header-toggle--menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><span>Меню</span></summary></details></div>
+</div></header>
+
+<main class="site-main"><div class="page-wide chat">
+  <aside>
+    <p class="chat-list__new"><a class="button-secondary" href="#">+ Новый чат</a></p>
+    <ul class="chat-list">
+      <li aria-current="true">Сломанный кран и аренда</li>
+      <li>Отпуск</li>
+      <li>Bescheid от Jobcenter</li>
+    </ul>
+  </aside>
+  <section>
+    <div class="chat-log">
+      <div class="bubble bubble--me"><p>Сламалса кран от канализации в доме, он был старим. Могу ли я меньше платить?</p></div>
+      <div class="bubble bubble--bot"><p>Да, закон это допускает. Если из-за поломки пользоваться жильём труднее, наниматель платит уменьшенную арендную плату, пока недостаток не устранён (<a href="#">§ 536 BGB</a>).</p><p>Незначительное ухудшение не учитывается.</p></div>
+      <div class="bubble bubble--me"><p>Нужно ли сначала сообщить хозяину?</p></div>
+      <div class="bubble bubble--bot"><p>Да, без промедления (<a href="#">§ 536c BGB</a>). Иначе за это время снижать плату нельзя.</p></div>
+    </div>
+    <form class="chat-input" onsubmit="return false"><input placeholder="Напишите сообщение…"><button type="button">Отправить</button></form>
+    <p class="status-note" style="margin-block-start: var(--space-3);"><svg class="status-note__icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" /><path d="M8 7.2v4M8 4.9v.1" /></svg><span>Ответы ИИ, правовая информация, не консультация. Второй ответ — пример для макета, не проверен.</span></p>
+  </section>
+</div></main>
+</body>
+</html>

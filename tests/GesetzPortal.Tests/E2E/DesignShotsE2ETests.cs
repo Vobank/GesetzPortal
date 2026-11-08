@@ -43,7 +43,8 @@ public class DesignShotsE2ETests(SiteFixture site)
             {
                 // «путь#селектор» — снимок после нажатия на элемент (например, фокус в поле поиска)
                 var parts = path.Split('#', 2);
-                await page.GotoAsync(site.BaseUrl + parts[0]);
+                // Полный адрес (file:///…/макет.html) — макеты вне сайта; иначе — путь на сайте
+                await page.GotoAsync(parts[0].Contains("://", StringComparison.Ordinal) ? parts[0] : site.BaseUrl + parts[0]);
                 if (parts.Length == 2) { await page.Locator(parts[1]).First.ClickAsync(); await page.WaitForTimeoutAsync(400); } // анимация
                 var name = $"{width}-{Slug(path)}.png";
                 if (element is { Length: > 0 })
@@ -56,6 +57,7 @@ public class DesignShotsE2ETests(SiteFixture site)
 
     private static string Slug(string path)
     {
+        if (path.Contains("://", StringComparison.Ordinal)) path = Path.GetFileNameWithoutExtension(path);
         var s = new string(path.Trim('/').Select(c => char.IsLetterOrDigit(c) ? c : '-').ToArray()).Trim('-');
         while (s.Contains("--", StringComparison.Ordinal)) s = s.Replace("--", "-", StringComparison.Ordinal);
         return s.Length == 0 ? "start" : s;

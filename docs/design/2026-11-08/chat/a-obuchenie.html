@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Макет А — обучение: история и ошибки</title>
+<link rel="stylesheet" href="../../../../src/GesetzPortal.Web/wwwroot/app.css">
+<link rel="stylesheet" href="mock.css">
+</head>
+<body>
+<p class="mock-banner"><strong>Макет А для обучения</strong> — история пройденного, ошибки, «спросить про этот вопрос»; не работающая страница (08.11.2026). Вопросы — из каталога BAMF.</p>
+<header class="site-header"><div class="site-header__inner">
+  <div class="header-start"><a class="brand" href="#">GesetzPortal</a></div>
+  <div class="header-center"><nav class="site-nav"><a href="#">Темы</a><a href="#">Законы</a><a href="#">Глоссарий</a><a href="#" aria-current="page">Обучение</a></nav></div>
+  <div class="header-end"><details class="header-toggle header-toggle--menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><span>Меню</span></summary></details></div>
+</div></header>
+
+<main class="site-main"><div class="page-reading">
+  <nav class="trail"><div class="trail__narrow"><a class="trail__up" href="#">‹ Тест на гражданство</a></div></nav>
+  <header class="page-head">
+    <h1 style="font-family: var(--font-ui);">Мой путь подготовки</h1>
+    <p class="lede">Пройдено 214 из 310 вопросов · пробных экзаменов: 3 · последний — 29 из 33.</p>
+  </header>
+
+  <h2 style="font-family: var(--font-ui); font-size: 1.125rem;">История</h2>
+  <ul class="learn-history">
+    <li><span class="learn-history__date">08.11.2026</span><span>Пробный экзамен</span><span class="learn-history__score">29 / 33</span></li>
+    <li><span class="learn-history__date">07.11.2026</span><span>Тема «Основные права»</span><span class="learn-history__score">41 / 48</span></li>
+    <li><span class="learn-history__date">05.11.2026</span><span>Пробный экзамен</span><span class="learn-history__score">24 / 33</span></li>
+  </ul>
+
+  <h2 style="font-family: var(--font-ui); font-size: 1.125rem; margin-block-start: var(--space-6);">Мои ошибки <span class="count">7</span></h2>
+  <div class="mistake">
+    <h3 lang="de">Welches Recht gehört zu den Grundrechten in Deutschland? <span class="count">Nr. 4</span></h3>
+    <p class="mistake__answers">Ваш ответ: <span class="wrong" lang="de">Selbstjustiz</span> · Верно: <span class="right" lang="de">Meinungsfreiheit</span></p>
+    <div class="mistake__actions"><a href="#">Повторить вопрос</a><a href="#">Пояснение</a><a href="#">Спросить про этот вопрос →</a></div>
+  </div>
+  <div class="mistake">
+    <h3 lang="de">Wie viele Bundesländer hat die Bundesrepublik Deutschland? <span class="count">Nr. 24</span></h3>
+    <p class="mistake__answers">Ваш ответ: <span class="wrong">14</span> · Верно: <span class="right">16</span></p>
+    <div class="mistake__actions"><a href="#">Повторить вопрос</a><a href="#">Пояснение</a><a href="#">Спросить про этот вопрос →</a></div>
+  </div>
+  <p class="status-note" style="margin-block-start: var(--space-4);"><svg class="status-note__icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" /><path d="M8 7.2v4M8 4.9v.1" /></svg><span>«Спросить про этот вопрос» открывает дело с этим вопросом теста (как в макете «Дело»). История — на этом устройстве или в аккаунте (открытый вопрос).</span></p>
+</div></main>
+</body>
+</html>

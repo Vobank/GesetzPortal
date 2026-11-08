@@ -1,0 +1,82 @@
+/* Макеты «вопросы и обучение с историей» (задание 08.11.2026, п. 8) — НЕ код сайта. Подключают стили сайта
+   (src/GesetzPortal.Web/wwwroot/app.css) и добавляют только то, чего на сайте ещё нет. */
+.mock-banner {
+    margin: 0;
+    padding: var(--space-2) var(--gutter);
+    background: var(--deadline-soft);
+    border-block-end: 1px solid var(--rule-strong);
+    font-size: 0.875rem;
+    color: var(--ink);
+    text-align: center;
+}
+.mock-banner strong { color: var(--deadline); }
+
+/* А. «Дело» */
+.case-head { display: grid; gap: var(--space-2); margin-block-end: var(--space-5); }
+.case-head .kicker { margin: 0; }
+.case-meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: 0; font-size: 0.875rem; color: var(--ink-faint); }
+.case-section { border-block-start: 1px solid var(--rule-strong); padding-block-start: var(--space-4); margin-block-start: var(--space-6); }
+.case-section__head { display: flex; align-items: baseline; gap: var(--space-3); margin-block-end: var(--space-3); }
+.case-section__no {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 2rem; height: 2rem; padding: 0 var(--space-2);
+    border: 1px solid var(--accent); border-radius: var(--radius);
+    color: var(--accent); font-weight: 600; font-size: 0.9375rem;
+}
+.case-section__head h2 { font-family: var(--font-ui); font-size: 1.125rem; margin: 0; }
+.case-section__date { margin-inline-start: auto; font-size: 0.8125rem; color: var(--ink-faint); white-space: nowrap; }
+.case-ask { margin-block-start: var(--space-6); padding: var(--space-4) var(--space-5); border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--surface); }
+.case-ask h2 { font-family: var(--font-ui); font-size: 1.0625rem; margin: 0 0 var(--space-2); }
+.case-ask textarea { width: 100%; min-height: 5rem; font: inherit; padding: var(--space-3); border: 1px solid var(--field-border); border-radius: var(--radius); background: var(--field-bg); }
+.case-ask__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-block-start: var(--space-3); }
+.case-ask__price { font-size: 0.875rem; color: var(--ink-soft); }
+.case-actions { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-block-start: var(--space-5); font-size: 0.9375rem; }
+
+.cases { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--rule); }
+.cases li { border-block-end: 1px solid var(--rule); }
+.cases a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-4); padding: var(--space-3) 0; text-decoration: none; color: var(--ink); }
+.cases__title { font-family: var(--font-text); font-size: 1.125rem; }
+.cases__meta { grid-column: 1; font-size: 0.875rem; color: var(--ink-faint); }
+.cases__date { grid-row: 1; grid-column: 2; font-size: 0.875rem; color: var(--ink-faint); }
+.cases a:hover .cases__title { text-decoration: underline; color: var(--accent); }
+
+/* Б. Обычный чат */
+.chat { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+@media (min-width: 60rem) { .chat { grid-template-columns: 16rem minmax(0, 1fr); } }
+.chat-list { list-style: none; margin: 0; padding: 0; font-size: 0.9375rem; }
+.chat-list li { padding: var(--space-2) var(--space-3); border-radius: var(--radius); color: var(--ink-soft); }
+.chat-list li[aria-current] { background: var(--surface); color: var(--ink); font-weight: 600; }
+.chat-list__new { margin-block-end: var(--space-3); }
+.chat-log { display: grid; gap: var(--space-3); }
+.bubble { max-width: 85%; padding: var(--space-3) var(--space-4); border-radius: 1.1rem; line-height: 1.5; }
+.bubble--me { justify-self: end; background: var(--accent); color: var(--on-accent); border-end-end-radius: 0.3rem; }
+.bubble--bot { justify-self: start; background: var(--surface); border: 1px solid var(--rule); border-end-start-radius: 0.3rem; }
+.bubble p { margin: 0 0 var(--space-2); }
+.bubble p:last-child { margin: 0; }
+.bubble a { color: inherit; }
+.chat-input { display: flex; gap: var(--space-2); margin-block-start: var(--space-3); }
+.chat-input input { flex: 1; min-height: var(--tap); padding: 0 var(--space-4); border: 1px solid var(--field-border); border-radius: 999px; font: inherit; background: var(--field-bg); }
+.chat-input button { min-height: var(--tap); padding: 0 var(--space-4); border: 0; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 600; }
+
+/* Обучение */
+.learn-history { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.learn-history li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: var(--space-3); align-items: baseline; padding: var(--space-2) 0; border-block-end: 1px solid var(--rule); font-size: 0.9375rem; }
+.learn-history__date { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.learn-history__score { font-weight: 600; font-variant-numeric: tabular-nums; }
+.mistake { padding: var(--space-4) 0; border-block-end: 1px solid var(--rule); }
+.mistake h3 { font-family: var(--font-text); font-size: 1.0625rem; font-weight: 400; margin: 0 0 var(--space-2); }
+.mistake__answers { margin: 0 0 var(--space-2); font-size: 0.9375rem; }
+.mistake__answers .wrong { color: var(--danger); }
+.mistake__answers .right { color: var(--accent); font-weight: 600; }
+.mistake__actions { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: 0.9375rem; }
+.mock-cols { display: grid; gap: var(--space-6); }
+@media (min-width: 60rem) { .mock-cols { grid-template-columns: minmax(0, 1fr) 18rem; } }
+.mock-aside { font-size: 0.9375rem; }
+.mock-aside h2 { font-family: var(--font-ui); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); margin: 0 0 var(--space-2); }
+.mock-aside ul { list-style: none; margin: 0 0 var(--space-5); padding: 0; }
+.mock-aside li { padding: var(--space-2) 0; border-block-end: 1px solid var(--rule); }
+
+/* Заголовки внутри ответа — как на странице ответа сайта (.answer h2) */
+.answer__main h2 { font-family: var(--font-ui); font-size: 0.8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); margin: 0 0 var(--space-2); }
+.answer__main .answer__result h2 { color: var(--accent); }
+.mock-account { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-3); font-size: 0.9375rem; font-weight: 600; text-decoration: none; }

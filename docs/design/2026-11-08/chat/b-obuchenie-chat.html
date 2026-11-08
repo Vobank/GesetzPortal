@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Макет Б — обучение в чате</title>
+<link rel="stylesheet" href="../../../../src/GesetzPortal.Web/wwwroot/app.css">
+<link rel="stylesheet" href="mock.css">
+</head>
+<body>
+<p class="mock-banner"><strong>Макет Б для обучения — репетитор в чате</strong>; не работающая страница, для сравнения (08.11.2026).</p>
+<header class="site-header"><div class="site-header__inner">
+  <div class="header-start"><a class="brand" href="#">GesetzPortal</a></div>
+  <div class="header-center"><nav class="site-nav"><a href="#">Темы</a><a href="#">Законы</a><a href="#">Глоссарий</a><a href="#" aria-current="page">Обучение</a></nav></div>
+  <div class="header-end"><details class="header-toggle header-toggle--menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><span>Меню</span></summary></details></div>
+</div></header>
+
+<main class="site-main"><div class="page-wide chat">
+  <aside>
+    <ul class="chat-list"><li aria-current="true">Подготовка к тесту</li><li>Ошибки 05.11</li></ul>
+  </aside>
+  <section>
+    <div class="chat-log">
+      <div class="bubble bubble--bot"><p>Вопрос 12 из 33 (Nr. 4): <span lang="de">Welches Recht gehört zu den Grundrechten in Deutschland?</span></p><p lang="de">1) Waffenbesitz · 2) Faustrecht · 3) Meinungsfreiheit · 4) Selbstjustiz</p></div>
+      <div class="bubble bubble--me"><p>4</p></div>
+      <div class="bubble bubble--bot"><p>Неверно. Правильно — 3, Meinungsfreiheit (свобода мнений, Art. 5 GG).</p></div>
+      <div class="bubble bubble--me"><p>А почему Selbstjustiz — нет?</p></div>
+      <div class="bubble bubble--bot"><p>…ответ ИИ…</p></div>
+    </div>
+    <form class="chat-input" onsubmit="return false"><input placeholder="Ответ или вопрос…"><button type="button">Отправить</button></form>
+  </section>
+</div></main>
+</body>
+</html>

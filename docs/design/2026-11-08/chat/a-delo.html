@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Макет А — «Дело»</title>
+<link rel="stylesheet" href="../../../../src/GesetzPortal.Web/wwwroot/app.css">
+<link rel="stylesheet" href="mock.css">
+</head>
+<body>
+<p class="mock-banner"><strong>Макет А «Дело»</strong> — не работающая страница, только для выбора владельцем (08.11.2026). Первый ответ — настоящий, из пробы 07.11; уточнение — пример для макета, не проверено.</p>
+<header class="site-header"><div class="site-header__inner">
+  <div class="header-start"><a class="brand" href="#">GesetzPortal</a></div>
+  <div class="header-center"><nav class="site-nav"><a href="#">Темы</a><a href="#">Законы</a><a href="#">Глоссарий</a><a href="#">Обучение</a></nav></div>
+  <div class="header-end"><a class="mock-account" href="#" aria-current="page">Мои вопросы</a><div class="header-lang"><details class="lang-switch"><summary><span class="lang-switch__code">RU</span> <span class="lang-switch__name">Русский</span></summary></details></div>
+  <details class="header-toggle header-toggle--menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><span>Меню</span></summary></details></div>
+</div></header>
+
+<main class="site-main"><div class="page-wide">
+  <nav class="trail"><div class="trail__wide"><ol class="trail__chain"><li><a href="#">Мой аккаунт</a></li><li><a href="#">Мои вопросы</a></li><li>Дело № 3</li></ol></div>
+    <div class="trail__narrow"><a class="trail__up" href="#">‹ Мои вопросы</a></div></nav>
+
+  <header class="case-head">
+    <p class="kicker">Дело № 3 · Аренда жилья</p>
+    <h1 style="font-family: var(--font-ui); font-size: 1.75rem; margin: 0;">Сломанный кран и арендная плата</h1>
+    <p class="case-meta"><span>Открыто 07.11.2026</span><span>2 вопроса</span><span>Списано из пакета: 2 ответа</span><span>Хранится до 07.02.2027 · <a href="#">удалить дело</a></span></p>
+  </header>
+
+  <div class="mock-cols">
+    <div>
+      <p class="status-note"><svg class="status-note__icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" /><path d="M8 7.2v4M8 4.9v.1" /></svg><span>Ответы подготовлены автоматически языковой моделью ИИ — только по показанным нормам. Правовая информация, не юридическая консультация.</span></p>
+
+      <section class="case-section">
+        <div class="case-section__head"><span class="case-section__no">1</span><h2>Вопрос</h2><span class="case-section__date">07.11.2026, 14:02</span></div>
+        <div class="answer__main">
+          <blockquote style="margin:0 0 var(--space-4); font-family: var(--font-text); color: var(--ink-soft); border-inline-start: 2px solid var(--rule-strong); padding-inline-start: var(--space-3);">Сламалса кран от канализации в доме, он был старим. То есть я его Никак не мог сломать. Могу ли я меньше платить?</blockquote>
+          <section class="answer__result"><h2>Вывод</h2><p>Да, закон это допускает. Если из-за поломки пользоваться жильём по договору невозможно или труднее, наниматель (Mieter) платит уменьшенную арендную плату или вообще не платит, пока недостаток не устранён. Незначительное ухудшение не учитывается.</p></section>
+          <section class="answer__reasoning"><h2>Обоснование</h2>
+            <ul><li><strong>Частичное ухудшение.</strong> Наниматель платит «nur eine angemessen herabgesetzte Miete» (<a href="#">§ 536 Abs. 1 Satz 2 BGB</a>).</li>
+            <li><strong>Договор не может это исключить.</strong> Соглашение во вред нанимателю недействительно (<a href="#">§ 536 Abs. 4 BGB</a>).</li></ul>
+            <p><a href="#">Показать обоснование целиком</a></p></section>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <div class="case-section__head"><span class="case-section__no">2</span><h2>Уточнение</h2><span class="case-section__date">07.11.2026, 14:09</span></div>
+        <div class="answer__main">
+          <blockquote style="margin:0 0 var(--space-4); font-family: var(--font-text); color: var(--ink-soft); border-inline-start: 2px solid var(--rule-strong); padding-inline-start: var(--space-3);">Нужно ли сначала сообщить хозяину о поломке?</blockquote>
+          <section class="answer__result"><h2>Вывод</h2><p>Да. Недостаток, появившийся во время найма, нужно без промедления сообщить наймодателю (Vermieter). Если не сообщить и из-за этого он не смог устранить недостаток, снижать плату за это время нельзя.</p></section>
+          <p class="answer__frist"><strong>Срок</strong> сообщить «unverzüglich» — без неоправданного промедления (<a href="#">§ 536c Abs. 1 BGB</a>).</p>
+          <section class="answer__reasoning"><h2>Обоснование</h2><ul><li>Последствия, если не сообщить: <a href="#">§ 536c Abs. 2 BGB</a>.</li></ul></section>
+        </div>
+      </section>
+
+      <section class="case-ask">
+        <h2>Уточняющий вопрос в этом деле</h2>
+        <textarea placeholder="Например: сколько процентов можно снизить?"></textarea>
+        <div class="case-ask__row">
+          <button class="button" type="button">Задать уточнение</button>
+          <span class="case-ask__price">Уточнение — 1 ответ из пакета (открытый вопрос владельцу). Осталось: 18.</span>
+        </div>
+      </section>
+
+      <div class="case-actions"><a href="#">Сохранить дело в PDF</a><a href="#">Сообщить об ошибке</a><a href="#">Новое дело</a></div>
+    </div>
+
+    <aside class="mock-aside">
+      <h2>Нормы дела</h2>
+      <ul><li><a href="#">§ 536 BGB</a> — Mietminderung</li><li><a href="#">§ 536c BGB</a> — Mängelanzeige</li><li><a href="#">§ 556b BGB</a> — Fälligkeit, Aufrechnung</li></ul>
+      <h2>Где получить помощь</h2>
+      <p style="margin:0; color: var(--ink-soft);">Mieterverein, Rechtsanwalt, Beratungshilfe — как на странице ответа.</p>
+    </aside>
+  </div>
+</div></main>
+</body>
+</html>

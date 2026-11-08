@@ -466,6 +466,17 @@ Häkchen) stehen in einer Datei und lassen sich nach Ihrer Prüfung ohne Program
   der Schaltfläche „Zahlungspflichtig bestellen“, zusammen mit dem Kästchen zum vorzeitigen Beginn (§ 356 Abs. 5 Nr. 2 BGB).
   Reicht das für Art. 246a § 1 Abs. 2, § 4 EGBGB und § 312j Abs. 2 BGB? Muss die Belehrung zusätzlich als Textform nach
   Vertragsschluss (Bestätigung per E-Mail) kommen?
+- E15. **Dialog zu einem Fall statt einzelner Auskunft** (08.11.2026, Entwurf ohne Code): Wir überlegen, Rückfragen
+  zu einer Auskunft zuzulassen („Fall“: Frage, Auskunft, Nachfrage 2, Nachfrage 3 … auf einer Seite, gespeichert im
+  Konto). Wirkt ein solcher Dialog über den **konkreten Fall** eines Menschen stärker wie eine Rechtsdienstleistung im
+  Sinne des § 2 Abs. 1 RDG („Prüfung des Einzelfalls“) als eine einzelne Auskunft? Ändert sich die Antwort auf B1, wenn
+  jede Nachfrage wieder nur Vorschriften aus der Datenbank nennt und der Hinweis „Rechtsinformation, keine
+  Rechtsberatung“ bleibt?
+- E16. **Gespeicherte Verläufe mit besonderen Daten** (08.11.2026): In Fragen stehen oft Gesundheit, Aufenthaltsstatus,
+  Strafverfahren, Schulden. Wenn wir die Verläufe im Konto speichern (Vorschlag: 3 Monate nach der letzten Frage, Löschen
+  jederzeit mit einem Klick): Was verlangt die DSGVO — Art. 9 (besondere Kategorien, ausdrückliche Einwilligung?), Art. 10
+  (Strafverfahren), Speicherdauer, Datenschutz-Folgenabschätzung (Art. 35), Auftragsverarbeitung mit dem KI-Anbieter
+  (die Fragen gehen an die API)? Ist „nicht speichern, nur auf dem Gerät“ die sicherere Variante?
 - E14. **Beispiel einer Auskunft auf der Paketseite** (08.11.2026): Wir zeigen eine echte, unveränderte Auskunft der
   KI (Frage zur Mietminderung) als Beispiel, gekennzeichnet als „echte Auskunft, redaktionell nicht geprüft“. Ist das als
   Werbung zulässig (UWG, Irreführung; RDG — wirkt es wie Rechtsberatung)? Muss die Kennzeichnung anders lauten?
