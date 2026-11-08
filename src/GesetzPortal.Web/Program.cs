@@ -52,6 +52,7 @@ if (packageOptions.Enabled && builder.Environment.IsProduction())
     throw new InvalidOperationException("Packages:Enabled в рабочем режиме: нет почтового и платёжного сервиса (только заглушки) и нет заключения юриста — выключите.");
 builder.Services.AddSingleton(packageOptions);
 builder.Services.AddSingleton(GesetzPortal.Infrastructure.Packages.PackageOffer.Load());
+builder.Services.AddSingleton(GesetzPortal.Infrastructure.Packages.AnswerExamples.Load());
 builder.Services.AddTransient<GesetzPortal.Infrastructure.Packages.CreditLedger>();
 builder.Services.AddTransient<GesetzPortal.Infrastructure.Packages.LoginLinks>();
 builder.Services.AddSingleton<GesetzPortal.Infrastructure.Packages.IPackageMailer, GesetzPortal.Infrastructure.Packages.DevelopmentLogMailer>();

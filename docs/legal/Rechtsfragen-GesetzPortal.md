@@ -460,6 +460,15 @@ Häkchen) stehen in einer Datei und lassen sich nach Ihrer Prüfung ohne Program
 - E12. **Nach dem Löschen des Kontos** bleiben Bestellungen und Quittungen (mit dem Namen aus einem Widerruf, ohne E-Mail)
   gespeichert. Wie lange dürfen bzw. müssen wir sie aufbewahren? Drei kostenlose Auskünfte nach der ersten Anmeldung — siehe
   B13 (§ 6 RDG).
+- E13. **Widerrufsbelehrung auf der Paketseite verkürzt** (08.11.2026): Auf der Übersichtsseite der Pakete steht das
+  Widerrufsrecht nur in einer Zeile („Widerrufsrecht: 14 Tage ab Vertragsschluss, Widerruf mit einem Klick in „Mein
+  Konto““) mit „Mehr erfahren“ (aufklappbar, voller Text). Der **vollständige Text** steht auf der Bestellseite **vor**
+  der Schaltfläche „Zahlungspflichtig bestellen“, zusammen mit dem Kästchen zum vorzeitigen Beginn (§ 356 Abs. 5 Nr. 2 BGB).
+  Reicht das für Art. 246a § 1 Abs. 2, § 4 EGBGB und § 312j Abs. 2 BGB? Muss die Belehrung zusätzlich als Textform nach
+  Vertragsschluss (Bestätigung per E-Mail) kommen?
+- E14. **Beispiel einer Auskunft auf der Paketseite** (08.11.2026): Wir zeigen eine echte, unveränderte Auskunft der
+  KI (Frage zur Mietminderung) als Beispiel, gekennzeichnet als „echte Auskunft, redaktionell nicht geprüft“. Ist das als
+  Werbung zulässig (UWG, Irreführung; RDG — wirkt es wie Rechtsberatung)? Muss die Kennzeichnung anders lauten?
 
 Steuerliche Fragen (Gewerbe, Umsatzsteuer/OSS, Kleinunternehmer) gehen an eine Steuerberaterin / einen Steuerberater:
 `Fragen-Steuerberater.md`.

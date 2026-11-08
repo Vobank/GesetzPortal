@@ -119,4 +119,59 @@ public class PackagesE2ETests(SiteFixture site)
             new() { Form = context.APIRequest.CreateFormData().Set("email", "x@example.de") });
         Assert.Equal(400, response.Status);
     }
+
+    // Раскладка страницы пакетов (задание владельца 08.11.2026, п. 5)
+    [E2EFact]
+    public async Task Packages_page_shows_free_offer_steps_example_and_even_cards()
+    {
+        foreach (var (width, phone) in new[] { (390, true), (1280, false) })
+        {
+            await using var context = await site.Browser.NewContextAsync(new() { ViewportSize = new() { Width = width, Height = 900 }, IsMobile = phone });
+            var page = await context.NewPageAsync();
+            foreach (var lang in new[] { "ru", "de" })
+            {
+                await page.GotoAsync(Url($"/{lang}/pakete"));
+                var where = $"{lang} @ {width}px";
+                // Бесплатные ответы — наверху, с кнопкой; без входа кнопка ведёт ко входу и потом к вопросу
+                var free = page.Locator(".package-free");
+                await Assertions.Expect(free.Locator("a.button")).ToHaveAttributeAsync("href", $"/{lang}/konto/anmelden?zurueck=%2F{lang}%2Ffrage");
+                var freeTop = (await free.BoundingBoxAsync())!.Y;
+                var cardsTop = (await page.Locator(".package-list").BoundingBoxAsync())!.Y;
+                Assert.True(freeTop < cardsTop, $"{where}: бесплатные ответы не над карточками");
+                Assert.Equal(3, await page.Locator(".steps li").CountAsync());
+                // Отрывок настоящего ответа со ссылкой «посмотреть целиком»
+                await Assertions.Expect(page.Locator(".package-example a[href$='/pakete/beispiel']")).ToBeVisibleAsync();
+                // Карточки: цена крупно, кнопка во всю ширину, одной высоты; на телефоне — друг под другом
+                var m = await page.EvaluateAsync<double[]>("""
+                    () => {
+                      const cards = [...document.querySelectorAll('.package')].map(c => c.getBoundingClientRect());
+                      const price = parseFloat(getComputedStyle(document.querySelector('.package__price')).fontSize);
+                      const vat = parseFloat(getComputedStyle(document.querySelector('.package__vat')).fontSize);
+                      const each = parseFloat(getComputedStyle(document.querySelector('.package__each')).fontSize);
+                      const card = document.querySelector('.package'), btn = card.querySelector('.package__choose');
+                      const cs = getComputedStyle(card);
+                      const inner = card.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+                      return [Math.max(...cards.map(c => c.height)) - Math.min(...cards.map(c => c.height)),
+                              new Set(cards.map(c => Math.round(c.left))).size, price, vat, each,
+                              Math.abs(btn.getBoundingClientRect().width - inner)];
+                    }
+                    """);
+                Assert.True(m[0] < 1, $"{where}: карточки разной высоты");
+                Assert.Equal(phone ? 1 : 3, (int)m[1]);
+                Assert.True(m[2] > m[3] && m[3] > m[4], $"{where}: цена {m[2]}, НДС {m[3]}, за ответ {m[4]} — не по убыванию");
+                Assert.True(m[5] < 1, $"{where}: кнопка не во всю ширину карточки");
+                // Право отзыва — одной строкой с «подробнее»; без «популярный» / «лучший выбор»
+                await Assertions.Expect(page.Locator("details.package-withdrawal summary")).ToBeVisibleAsync();
+                var text = (await page.Locator("main").InnerTextAsync()).ToLowerInvariant();
+                Assert.DoesNotContain("популяр", text);
+                Assert.DoesNotContain("лучший", text);
+                Assert.DoesNotContain("beliebt", text);
+                Assert.DoesNotContain("empfohlen", text);
+            }
+        }
+        // Пример целиком открывается; ссылки на нормы — на страницы норм
+        var p2 = await site.PhoneAsync();
+        await p2.GotoAsync(Url("/ru/pakete/beispiel"));
+        await Assertions.Expect(p2.Locator(".answer__reasoning a[href^='/ru/gesetze/bgb/536']").First).ToBeVisibleAsync();
+    }
 }

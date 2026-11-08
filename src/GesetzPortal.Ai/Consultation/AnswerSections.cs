@@ -34,6 +34,10 @@ public static partial class AnswerParser
             if (MarkerRegex("UNDERSTOOD").Match(bare) is { Success: true } u) { understood ??= u.Groups["text"].Value.Trim(); continue; }
             if (MarkerRegex("FRIST").Match(bare) is { Success: true } f) { frist ??= f.Groups["text"].Value.Trim(); continue; }
 
+            // Отдельная строка-заголовок «**Begründung**» / «**Обоснование:**» — у страницы свой заголовок «Обоснование»
+            // (было два подряд; задание 08.11.2026)
+            if (ReasoningHeadingRegex().IsMatch(bare.TrimEnd(':', ' '))) continue;
+
             // «Normen:» и перечень за ней — до конца ответа или до пустой строки
             if (NormenRegex().IsMatch(bare)) { inNormList = true; continue; }
             if (inNormList)
@@ -93,6 +97,9 @@ public static partial class AnswerParser
 
     [GeneratedRegex(@"^\**\s*FRIST\s*\**\s*:\s*\**(?<text>.*)$", RegexOptions.IgnoreCase)]
     private static partial Regex FristRegex();
+
+    [GeneratedRegex(@"^(Begründung|Обоснование|Обґрунтування|Gerekçe|Reasoning|Justification|Uzasadnienie|Motivare|Obrazloženje|Motivazione|Fundamentación|Justificación|Fundamentação|Justificação)$", RegexOptions.IgnoreCase)]
+    private static partial Regex ReasoningHeadingRegex();
 
     [GeneratedRegex(@"^\**\s*Normen\s*\**\s*:", RegexOptions.IgnoreCase)]
     private static partial Regex NormenRegex();

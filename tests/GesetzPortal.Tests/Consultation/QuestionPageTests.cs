@@ -45,6 +45,19 @@ public class AnswerParserTests
         Assert.Empty(s.Reasoning);
     }
 
+    [Theory]
+    [InlineData("**Обоснование:**")]
+    [InlineData("**Begründung**")]
+    [InlineData("**Gerekçe:**")]
+    [InlineData("Reasoning")]
+    public void Model_reasoning_heading_is_dropped_the_page_has_its_own(string heading)
+    {
+        // Задание 08.11.2026: «Обоснование» дважды подряд — заголовок страницы и строка модели
+        var s = AnswerParser.Split($"Ja.\n\n{heading}\n\n- **Grundsatz:** § 536 BGB.\n\n**Umfang**\n\nText.");
+        Assert.Equal("Ja.", s.Result);
+        Assert.Equal(["- **Grundsatz:** § 536 BGB.", "**Umfang**", "Text."], s.Reasoning);
+    }
+
     [Fact]
     public void Clear_question_has_no_understood_block() =>
         Assert.Null(AnswerParser.Split("Ja.\n\nBegründung.").Understood);

@@ -1,0 +1,62 @@
+// Примеры настоящих ответов консультации для страницы пакетов (задание владельца 08.11.2026, п. 5): «короткий отрывок
+// настоящего ответа (например, про сломанный кран) со ссылкой «посмотреть целиком»». Ответы — без правок, из платного
+// прогона эталонных вопросов (source), Claude Opus 5.5; оценка Claude Code — «верно», юристом и редакцией НЕ проверены.
+// ru — вопрос владельца ctl-1 (07.11.2026; в ответе нет § 536c BGB — обязанности сообщить о недостатке: поиск его не нашёл);
+// de и все остальные языки — de-6 (08.11.2026). Ссылки на нормы строит код страницы по списку norms.
+{
+  "ru": {
+    "id": "ctl-1",
+    "source": "docs/eval/consultation-api-2026-11-07/",
+    "model": "Claude Opus 5.5",
+    "date": "2026-11-07",
+    "question": "Сламалса кран от канализации в доме, он был старим. То есть я его Никак не мог сломать. Могу ли я меньше платить?",
+    "answer": "UNDERSTOOD: Я понял ваш вопрос так: вы снимаете жильё, в нём сломался старый кран (вентиль) на канализации, вы его не повреждали, и вы хотите знать, можно ли платить меньше.\n\nДа, закон это допускает. Если из-за поломки пользоваться жильём по договору невозможно или труднее, наниматель (Mieter) платит уменьшенную арендную плату или вообще не платит, пока недостаток не устранён. Незначительное ухудшение не учитывается.\n\n**Обоснование:**\n\n- **Недостаток жилья.** Сломанный кран может быть недостатком арендуемого жилья (Mangel der Mietsache). Закон охватывает и недостаток, возникший во время найма: «entsteht während der Mietzeit ein solcher Mangel» (§ 536 Abs. 1 Satz 1 BGB).\n\n- **Полная невозможность пользования.** Если жильё совсем непригодно для пользования по договору, наниматель за это время освобождается от оплаты: «von der Entrichtung der Miete befreit» (§ 536 Abs. 1 Satz 1 BGB).\n\n- **Частичное ухудшение.** Если пригодность только снижена, действует снижение арендной платы (Mietminderung). Наниматель платит «nur eine angemessen herabgesetzte Miete» (§ 536 Abs. 1 Satz 2 BGB). Размер снижения закон в процентах не называет, он должен быть соразмерным.\n\n- **Незначительный недостаток.** «Eine unerhebliche Minderung der Tauglichkeit bleibt außer Betracht» (§ 536 Abs. 1 Satz 3 BGB). Если поломка почти не мешает пользоваться жильём, снижения нет.\n\n- **Срок действия.** Снижение действует только «für die Zeit», то есть пока недостаток существует (§ 536 Abs. 1 Satz 1 und 2 BGB). После ремонта снова платится полная сумма.\n\n- **Договор не может это исключить.** При найме жилья соглашение во вред нанимателю недействительно (§ 536 Abs. 4 BGB). Даже если в договоре написано, что снижать плату нельзя, такое условие не действует.\n\n- **Ваша невиновность.** Вы подчёркиваете, что не могли сломать кран, потому что он был старым. Приведённые нормы связывают снижение с самим наличием недостатка. Что будет, если недостаток вызвал сам наниматель, в этих нормах не сказано.\n\n- **Зачёт других требований.** Если вы захотите удерживать плату в счёт других требований, например возмещения расходов по § 536a BGB, нужно минимум за месяц до срока оплаты уведомить наймодателя (Vermieter) в текстовой форме (Textform), например по e-mail (§ 556b Abs. 2 BGB). Это касается зачёта, а не самого снижения по § 536 BGB.\n\nЕсли вы не снимаете жильё, а, например, являетесь собственником квартиры, уточните это: тогда приведённые нормы к вам не относятся.\n\nNormen: § 536 Abs. 1, Abs. 4 BGB; § 556b Abs. 2 BGB",
+    "norms": [
+      {
+        "citation": "§ 536 BGB",
+        "law": "bgb",
+        "segment": "536"
+      },
+      {
+        "citation": "§ 536a BGB",
+        "law": "bgb",
+        "segment": "536a"
+      },
+      {
+        "citation": "§ 556b BGB",
+        "law": "bgb",
+        "segment": "556b"
+      }
+    ]
+  },
+  "de": {
+    "id": "de-6",
+    "source": "docs/eval/consultation-api30-2026-11-08/",
+    "model": "Claude Opus 5.5",
+    "date": "2026-11-08",
+    "question": "Darf ich die Miete mindern, wenn die Wohnung einen Mangel hat?",
+    "answer": "Ja. Hat die Wohnung einen Mangel, der ihre Tauglichkeit zum vertragsgemäßen Gebrauch mindert oder aufhebt, mindert sich die Miete kraft Gesetzes oder entfällt ganz. Sie müssen den Mangel aber dem Vermieter melden.\nFRIST: Ein Mangel, der sich während der Mietzeit zeigt, ist dem Vermieter „unverzüglich anzuzeigen“ (§ 536c Abs. 1 BGB).\n\n**Begründung**\n\n- **Grundsatz:** Hebt ein Mangel die Tauglichkeit der Wohnung zum vertragsgemäßen Gebrauch auf, ist der Mieter für diese Zeit „von der Entrichtung der Miete befreit“. Ist die Tauglichkeit nur gemindert, schuldet er „nur eine angemessen herabgesetzte Miete“ (§ 536 Abs. 1 Satz 1 und 2 BGB). Das gilt, wenn der Mangel schon bei der Überlassung bestand oder erst während der Mietzeit entsteht.\n- **Gleichgestellte Fälle:** Dasselbe gilt, wenn eine zugesicherte Eigenschaft fehlt oder später wegfällt (§ 536 Abs. 2 BGB). Es gilt auch, wenn ein Recht eines Dritten den Gebrauch ganz oder teilweise entzieht (§ 536 Abs. 3 BGB).\n- **Ausnahmen:**\n  - Eine „unerhebliche Minderung der Tauglichkeit bleibt außer Betracht“ (§ 536 Abs. 1 Satz 3 BGB).\n  - Beruht die Beeinträchtigung auf einer energetischen Modernisierung, bleibt sie für drei Monate außer Betracht (§ 536 Abs. 1a BGB).\n- **Mängelanzeige:** Unterlassen Sie die Anzeige und konnte der Vermieter deshalb keine Abhilfe schaffen, dürfen Sie die Rechte aus § 536 BGB insoweit nicht geltend machen. Zudem müssen Sie den daraus entstehenden Schaden ersetzen (§ 536c Abs. 2 BGB).\n- **Kein Ausschluss im Mietvertrag:** Bei Wohnraum ist eine vom Gesetz abweichende Vereinbarung zum Nachteil des Mieters unwirksam (§ 536 Abs. 4 BGB). Hat der Vermieter den Mangel arglistig verschwiegen, kann er sich ohnehin nicht auf einen vertraglichen Ausschluss oder eine Beschränkung berufen (§ 536d BGB).\n- **Weitere Rechte:** Neben der Minderung kommt unter den Voraussetzungen des § 536a Abs. 1 BGB Schadensersatz in Betracht. Gerät der Vermieter mit der Beseitigung in Verzug, können Sie den Mangel selbst beseitigen und Ersatz der erforderlichen Aufwendungen verlangen (§ 536a Abs. 2 BGB).\n\nWie hoch die Minderung im Einzelfall ist, legen die genannten Vorschriften nicht in Zahlen fest. Sie sprechen nur von einer „angemessen herabgesetzten Miete“.\n\nNormen: § 536 Abs. 1, 1a, 2, 3, 4 BGB; § 536a Abs. 1, 2 BGB; § 536c Abs. 1, 2 BGB; § 536d BGB",
+    "norms": [
+      {
+        "citation": "§ 536 BGB",
+        "law": "bgb",
+        "segment": "536"
+      },
+      {
+        "citation": "§ 536a BGB",
+        "law": "bgb",
+        "segment": "536a"
+      },
+      {
+        "citation": "§ 536c BGB",
+        "law": "bgb",
+        "segment": "536c"
+      },
+      {
+        "citation": "§ 536d BGB",
+        "law": "bgb",
+        "segment": "536d"
+      }
+    ]
+  }
+}

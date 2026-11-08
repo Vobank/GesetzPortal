@@ -1,0 +1,91 @@
+@page "/{Lang}/pakete/beispiel"
+@using GesetzPortal.Ai.Consultation
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Consultation
+@using GesetzPortal.Web.Packages
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject AnswerExamples Examples
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Пример настоящего ответа целиком (задание владельца 08.11.2026, п. 5): вопрос и ответ без правок — из платного прогона
+   эталонных вопросов (Infrastructure/Packages/answer-examples.json). Оформлен как ответ на странице вопроса: «Как понят
+   вопрос», «Вывод», «Срок», «Обоснование»; ссылки на нормы — на страницы норм. Пометка ИИ и «редакцией не проверен». *@
+
+<PageTitle>@X("exampleTitle") – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-reading packages-page">
+    <Trail UpHref="@($"/{Lang}/pakete")" UpLabel="@X("packagesTitle")"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(X("packagesTitle"), $"/{Lang}/pakete"), new TrailItem(X("exampleTitle"))])" />
+
+    <header class="page-head" lang="@Offer.TextLanguage(Lang)">
+        <h1>@X("exampleTitle")</h1>
+        <p class="lede">@X("exampleNote", _example.Model, _example.Date.ToString("dd.MM.yyyy"))</p>
+    </header>
+
+    <article class="answer answer--example" lang="@ExampleLang">
+        <div class="answer__main">
+            <section class="answer__question">
+                <h2 lang="@Offer.TextLanguage(Lang)">@X("exampleQuestion")</h2>
+                <blockquote>@_example.Question</blockquote>
+            </section>
+            @if (_sections.Understood is { } understood)
+            {
+                <section class="answer__understood">
+                    <h2>@T["AnswerUnderstood"]</h2>
+                    @((MarkupString)_html.Paragraph(understood))
+                </section>
+            }
+            <section class="answer__result">
+                <h2>@T["AnswerResult"]</h2>
+                @((MarkupString)_html.Paragraph(_sections.Result))
+            </section>
+            @if (_sections.Frist is { } frist)
+            {
+                <p class="answer__frist"><strong>@T["AnswerFrist"]</strong> @((MarkupString)_html.Line(frist))</p>
+            }
+            @if (_sections.Reasoning.Count > 0)
+            {
+                <section class="answer__reasoning">
+                    <h2>@T["AnswerReasoning"]</h2>
+                    @foreach (var p in _sections.Reasoning)
+                    {
+                        @((MarkupString)_html.Paragraph(p))
+                    }
+                </section>
+            }
+        </div>
+    </article>
+    <Disclaimer />
+
+    <p><a href="@($"/{Lang}/pakete")">‹ @X("exampleBack")</a></p>
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+
+    private AnswerExample _example = null!;
+    private AnswerSections _sections = null!;
+    private AnswerHtml _html = null!;
+
+    /// <summary>Язык самого примера: ru — русский, остальные — немецкий.</summary>
+    private string ExampleLang => Lang == "ru" ? "ru" : "de";
+
+    private string X(string key, params object[] args) => Offer.Text(Lang, key, args);
+
+    protected override void OnInitialized()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang))
+        {
+            Nav.NotFound();
+            return;
+        }
+        _example = Examples.For(ExampleLang);
+        _sections = AnswerParser.Split(_example.Answer);
+        _html = PackageExample.Html(_example, Lang, T["AnswerUnchecked"], T["NewTabHint"]);
+    }
+}
