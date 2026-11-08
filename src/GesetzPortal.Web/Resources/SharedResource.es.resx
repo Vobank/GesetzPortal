@@ -373,4 +373,20 @@
   <data name="LearnAskTemplate" xml:space="preserve"><value>Pregunta {0} del test «Leben in Deutschland»: «{1}» ¿Por qué es correcto «{2}»?</value><comment>не проверено</comment></data>
   <data name="LearnPathNoScript" xml:space="preserve"><value>El historial lo muestra el navegador; sin JavaScript no se ve.</value><comment>не проверено</comment></data>
   <data name="UiTranslationUnchecked" xml:space="preserve"><value>Traducción de la interfaz no revisada</value><comment>не проверено</comment></data>
+  <data name="MissedNoneText" xml:space="preserve"><value>¿No ha encontrado lo que buscaba? Envíenos la pregunta: con preguntas así mejoramos la búsqueda.</value><comment>не проверено</comment></data>
+  <data name="MissedNoneLink" xml:space="preserve"><value>Enviar pregunta</value><comment>не проверено</comment></data>
+  <data name="MissedNotFittingLink" xml:space="preserve"><value>¿No es lo que buscaba? Enviar pregunta</value><comment>не проверено</comment></data>
+  <data name="MissedTitle" xml:space="preserve"><value>Enviar una pregunta para mejorar la búsqueda</value><comment>не проверено</comment></data>
+  <data name="MissedIntro" xml:space="preserve"><value>La pregunta ya está escrita. Puede modificarla o acortarla.</value><comment>не проверено</comment></data>
+  <data name="MissedLabel" xml:space="preserve"><value>Su pregunta</value><comment>не проверено</comment></data>
+  <data name="MissedWarning" xml:space="preserve"><value>No escriba nombres, direcciones, números de expediente ni datos de salud.</value><comment>не проверено</comment></data>
+  <data name="MissedConsent" xml:space="preserve"><value>Ich bin einverstanden, dass GesetzPortal diese Frage speichert, um die Suche zu verbessern – nur auf dem eigenen Server, ohne IP-Adresse, Name und E-Mail, höchstens 6 Monate. Ich kann die Einwilligung jederzeit widerrufen; dafür brauche ich den Code, der nach dem Absenden angezeigt wird.</value><comment>не проверено</comment></data>
+  <data name="MissedSend" xml:space="preserve"><value>Enviar</value><comment>не проверено</comment></data>
+  <data name="MissedExpired" xml:space="preserve"><value>La búsqueda ya no está guardada. Escriba de nuevo la pregunta.</value><comment>не проверено</comment></data>
+  <data name="MissedThanks" xml:space="preserve"><value>¡Gracias! La pregunta se ha guardado.</value><comment>не проверено</comment></data>
+  <data name="MissedCode" xml:space="preserve"><value>Su código: {0}. Para que borremos la pregunta, indíquenos este código (datos de contacto en el Impressum). Sin el código no podemos encontrar la pregunta.</value><comment>не проверено</comment></data>
+  <data name="MissedErrorEmpty" xml:space="preserve"><value>Escriba una pregunta.</value><comment>не проверено</comment></data>
+  <data name="MissedErrorConsent" xml:space="preserve"><value>Sin su consentimiento no podemos guardar la pregunta.</value><comment>не проверено</comment></data>
+  <data name="MissedErrorTooMany" xml:space="preserve"><value>En este momento llegan muchísimas preguntas. Inténtelo más tarde.</value><comment>не проверено</comment></data>
+  <data name="MissedBack" xml:space="preserve"><value>Volver a la búsqueda</value><comment>не проверено</comment></data>
 </root>

@@ -1,0 +1,78 @@
+@page "/{Lang}/redaktion/fragen"
+@using GesetzPortal.Core.Feedback
+@using GesetzPortal.Web.Editorial
+@inject EditorialOptions Options
+@inject EditorialRepository Repository
+@inject MissedQueryStore Store
+@inject NavigationManager Nav
+
+@* Вопросы «Не нашли? Отправить вопрос» (Q26) для владельца: что искали и что показал поиск — чтобы улучшать поиск.
+   Удаление: по строке или по коду, который человек получил после отправки (Art. 17 DSGVO). Только локально. *@
+
+<PageTitle>Отправленные вопросы – GesetzPortal</PageTitle>
+<HeadContent><meta name="robots" content="noindex, nofollow" /></HeadContent>
+
+@if (_ok)
+{
+    <div class="page-reading editorial" lang="ru">
+        <p class="trail-simple"><a href="@($"/{Lang}/redaktion")">‹ Редакционная проверка</a></p>
+        <header class="page-head">
+            <h1>Отправленные вопросы (@_total)</h1>
+            <p class="lede">Вопросы, по которым поиск не помог; люди отправили их сами, с согласием. Хранятся полгода; без имени,
+                e-mail и IP. Показаны последние @Limit.</p>
+        </header>
+
+        @if (Ok == "geloescht") { <p class="report-page__thanks" role="status">Вопрос удалён.</p> }
+        @if (Ok == "unbekannt") { <p class="answer-message" role="alert">Вопроса с таким кодом нет (или он уже удалён).</p> }
+
+        <form class="editorial-filter" method="post" action="@($"/{Lang}/redaktion/frage-loeschen")">
+            <AntiforgeryToken />
+            <label>Удалить по коду (просьба человека)
+                <input type="text" name="code" maxlength="20" autocomplete="off" required />
+            </label>
+            <button class="button" type="submit">Удалить</button>
+        </form>
+
+        @if (_queries.Count == 0)
+        {
+            <p class="note">Вопросов нет.</p>
+        }
+        <ol class="editorial-reports">
+            @foreach (var q in _queries)
+            {
+                <li>
+                    <p class="editorial-meta">
+                        @SiteLanguage.BerlinDate(q.CreatedAt) · язык @q.LanguageCode ·
+                        @(q.Kind == MissedQueryKind.NothingFound ? "подходящих норм не нашли" : "нормы не подошли") · код @q.DeleteCode
+                    </p>
+                    <p class="editorial-report-text">@q.Text</p>
+                    @if (q.ShownNorms is { } norms) { <p class="note" lang="de">Показано: @norms</p> }
+                    <form method="post" action="@($"/{Lang}/redaktion/frage-loeschen")">
+                        <AntiforgeryToken />
+                        <input type="hidden" name="id" value="@q.Id" />
+                        <button class="button-secondary" type="submit">Удалить</button>
+                    </form>
+                </li>
+            }
+        </ol>
+    </div>
+}
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [CascadingParameter] public HttpContext? HttpContext { get; set; }
+    [SupplyParameterFromQuery(Name = "ok")] public string? Ok { get; set; }
+
+    private const int Limit = 200;
+    private bool _ok;
+    private int _total;
+    private IReadOnlyList<MissedQuery> _queries = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!SupportedLanguages.IsSupported(Lang) || !EditorialAccess.Allowed(HttpContext, Options, Repository)) { Nav.NotFound(); return; }
+        _ok = true;
+        _queries = await Store.ListAsync(Limit, CancellationToken.None);
+        _total = await Store.CountAsync(CancellationToken.None);
+    }
+}

@@ -373,4 +373,20 @@
   <data name="LearnAskTemplate" xml:space="preserve"><value>Pitanje {0} iz testa „Leben in Deutschland”: „{1}” Zašto je točno „{2}”?</value><comment>не проверено</comment></data>
   <data name="LearnPathNoScript" xml:space="preserve"><value>Povijest prikazuje preglednik; bez JavaScripta nije vidljiva.</value><comment>не проверено</comment></data>
   <data name="UiTranslationUnchecked" xml:space="preserve"><value>Prijevod sučelja nije provjeren</value><comment>не проверено</comment></data>
+  <data name="MissedNoneText" xml:space="preserve"><value>Niste pronašli ono što trebate? Pošaljite nam pitanje – takvim pitanjima poboljšavamo pretraživanje.</value><comment>не проверено</comment></data>
+  <data name="MissedNoneLink" xml:space="preserve"><value>Pošalji pitanje</value><comment>не проверено</comment></data>
+  <data name="MissedNotFittingLink" xml:space="preserve"><value>Nije to? Pošalji pitanje</value><comment>не проверено</comment></data>
+  <data name="MissedTitle" xml:space="preserve"><value>Pošaljite pitanje kako bismo poboljšali pretraživanje</value><comment>не проверено</comment></data>
+  <data name="MissedIntro" xml:space="preserve"><value>Pitanje je već upisano. Možete ga izmijeniti ili skratiti.</value><comment>не проверено</comment></data>
+  <data name="MissedLabel" xml:space="preserve"><value>Vaše pitanje</value><comment>не проверено</comment></data>
+  <data name="MissedWarning" xml:space="preserve"><value>Molimo ne pišite imena, adrese, brojeve predmeta ni podatke o zdravlju.</value><comment>не проверено</comment></data>
+  <data name="MissedConsent" xml:space="preserve"><value>Ich bin einverstanden, dass GesetzPortal diese Frage speichert, um die Suche zu verbessern – nur auf dem eigenen Server, ohne IP-Adresse, Name und E-Mail, höchstens 6 Monate. Ich kann die Einwilligung jederzeit widerrufen; dafür brauche ich den Code, der nach dem Absenden angezeigt wird.</value><comment>не проверено</comment></data>
+  <data name="MissedSend" xml:space="preserve"><value>Pošalji</value><comment>не проверено</comment></data>
+  <data name="MissedExpired" xml:space="preserve"><value>Pretraživanje više nije spremljeno. Molimo ponovno upišite pitanje.</value><comment>не проверено</comment></data>
+  <data name="MissedThanks" xml:space="preserve"><value>Hvala! Pitanje je spremljeno.</value><comment>не проверено</comment></data>
+  <data name="MissedCode" xml:space="preserve"><value>Vaš kod: {0}. Ako želite da se pitanje izbriše, javite nam ovaj kod (kontakt u Impressumu). Bez koda ne možemo pronaći pitanje.</value><comment>не проверено</comment></data>
+  <data name="MissedErrorEmpty" xml:space="preserve"><value>Molimo upišite pitanje.</value><comment>не проверено</comment></data>
+  <data name="MissedErrorConsent" xml:space="preserve"><value>Bez vašeg pristanka ne možemo spremiti pitanje.</value><comment>не проверено</comment></data>
+  <data name="MissedErrorTooMany" xml:space="preserve"><value>Trenutačno stiže vrlo mnogo pitanja. Molimo pokušajte kasnije.</value><comment>не проверено</comment></data>
+  <data name="MissedBack" xml:space="preserve"><value>Natrag na pretraživanje</value><comment>не проверено</comment></data>
 </root>

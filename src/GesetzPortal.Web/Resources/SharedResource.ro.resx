@@ -373,4 +373,20 @@
   <data name="LearnAskTemplate" xml:space="preserve"><value>Întrebarea {0} din testul „Leben in Deutschland”: „{1}” De ce este corect „{2}”?</value><comment>не проверено</comment></data>
   <data name="LearnPathNoScript" xml:space="preserve"><value>Istoricul este afișat de browser; fără JavaScript nu se vede.</value><comment>не проверено</comment></data>
   <data name="UiTranslationUnchecked" xml:space="preserve"><value>Traducerea interfeței nu a fost verificată</value><comment>не проверено</comment></data>
+  <data name="MissedNoneText" xml:space="preserve"><value>Nu ați găsit ce căutați? Trimiteți-ne întrebarea – cu astfel de întrebări îmbunătățim căutarea.</value><comment>не проверено</comment></data>
+  <data name="MissedNoneLink" xml:space="preserve"><value>Trimite întrebarea</value><comment>не проверено</comment></data>
+  <data name="MissedNotFittingLink" xml:space="preserve"><value>Nu e ce căutați? Trimite întrebarea</value><comment>не проверено</comment></data>
+  <data name="MissedTitle" xml:space="preserve"><value>Trimiteți o întrebare pentru a îmbunătăți căutarea</value><comment>не проверено</comment></data>
+  <data name="MissedIntro" xml:space="preserve"><value>Întrebarea este deja completată. O puteți modifica sau scurta.</value><comment>не проверено</comment></data>
+  <data name="MissedLabel" xml:space="preserve"><value>Întrebarea dvs.</value><comment>не проверено</comment></data>
+  <data name="MissedWarning" xml:space="preserve"><value>Vă rugăm să nu scrieți nume, adrese, numere de dosar sau detalii despre sănătate.</value><comment>не проверено</comment></data>
+  <data name="MissedConsent" xml:space="preserve"><value>Ich bin einverstanden, dass GesetzPortal diese Frage speichert, um die Suche zu verbessern – nur auf dem eigenen Server, ohne IP-Adresse, Name und E-Mail, höchstens 6 Monate. Ich kann die Einwilligung jederzeit widerrufen; dafür brauche ich den Code, der nach dem Absenden angezeigt wird.</value><comment>не проверено</comment></data>
+  <data name="MissedSend" xml:space="preserve"><value>Trimite</value><comment>не проверено</comment></data>
+  <data name="MissedExpired" xml:space="preserve"><value>Căutarea nu mai este salvată. Vă rugăm să introduceți din nou întrebarea.</value><comment>не проверено</comment></data>
+  <data name="MissedThanks" xml:space="preserve"><value>Mulțumim! Întrebarea a fost salvată.</value><comment>не проверено</comment></data>
+  <data name="MissedCode" xml:space="preserve"><value>Codul dvs.: {0}. Pentru a șterge întrebarea, comunicați-ne acest cod (date de contact în Impressum). Fără cod nu putem găsi întrebarea.</value><comment>не проверено</comment></data>
+  <data name="MissedErrorEmpty" xml:space="preserve"><value>Vă rugăm să introduceți o întrebare.</value><comment>не проверено</comment></data>
+  <data name="MissedErrorConsent" xml:space="preserve"><value>Fără acordul dvs. nu putem salva întrebarea.</value><comment>не проверено</comment></data>
+  <data name="MissedErrorTooMany" xml:space="preserve"><value>În acest moment primim foarte multe întrebări. Vă rugăm să încercați mai târziu.</value><comment>не проверено</comment></data>
+  <data name="MissedBack" xml:space="preserve"><value>Înapoi la căutare</value><comment>не проверено</comment></data>
 </root>

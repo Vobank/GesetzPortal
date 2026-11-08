@@ -17,6 +17,7 @@
 @inject LandLawCatalog LandLawCatalog
 @inject GesetzPortal.Infrastructure.Topics.TopicNorms TopicNorms
 @inject TopicPageOptions TopicPages
+@inject MissedQueryOptions MissedQueries
 @inject NavigationManager Nav
 @inject IStringLocalizer<SharedResource> T
 
@@ -157,6 +158,7 @@
                         <li><a href="@($"/{Lang}/suche?q={Uri.EscapeDataString(example)}")">@example</a></li>
                     }
                 </ul>
+                @SendQuestion(GesetzPortal.Core.Feedback.MissedQueryKind.NothingFound)
             </section>
             @Precise()
             <HelpBlock />
@@ -179,6 +181,7 @@
             @Terms(result)
             @Hits(first, PhoneCount)
             @HowWeSearched(result)
+            @SendQuestion(GesetzPortal.Core.Feedback.MissedQueryKind.NotFitting)
             @Precise()
 
             @if (QuestionPage.Enabled)
@@ -389,6 +392,24 @@
     };
     private IReadOnlyDictionary<string, GesetzPortal.Infrastructure.Topics.TopicNorm> _landNorms = new Dictionary<string, GesetzPortal.Infrastructure.Topics.TopicNorm>();
 
+    /// <summary>
+    /// «Не нашли? Отправить вопрос» (Q26): при «Подходящих норм не нашли» — блок с объяснением, под результатами — маленькая
+    /// ссылка. Только для поиска по короткой ссылке (вопрос — в памяти по номеру) и если включено (на сервере — нет).
+    /// </summary>
+    private RenderFragment SendQuestion(GesetzPortal.Core.Feedback.MissedQueryKind kind) => __builder =>
+    {
+        if (!MissedQueries.Enabled || Id is null || _expired) return;
+        var url = GesetzPortal.Web.Consultation.MissedQueries.FormUrl(Lang, Id, kind);
+        if (kind == GesetzPortal.Core.Feedback.MissedQueryKind.NothingFound)
+        {
+            <p class="search-send">@T["MissedNoneText"] <a href="@url">@T["MissedNoneLink"]</a></p>
+        }
+        else
+        {
+            <p class="search-send search-send--small"><a href="@url">@T["MissedNotFittingLink"]</a></p>
+        }
+    };
+
     /// <summary>Примеры вопросов при слабых результатах — первые вопросы четырёх плиток (D37).</summary>
     private static readonly string[] ExampleTopics = ["Housing", "Work", "Jobcenter", "Letter"];
 
@@ -452,6 +473,8 @@
             }
             _lawsByName = await Reader.FindLawsByNameAsync(Q, 3, CancellationToken.None);
             _titles = await Titles.GetForLawsAsync(Lang, _result.Hits.Select(h => (h.LawSlug, h.NormTitle)), CancellationToken.None);
+            // Какие нормы показал поиск — в памяти для «Не нашли? Отправить вопрос» (Q26), только номера норм
+            if (MissedQueries.Enabled && Id is not null) Store.SetShown(Id, _result.Hits.Take(10).Select(h => h.Citation.ToString()));
         }
     }
 }

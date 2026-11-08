@@ -373,4 +373,20 @@
   <data name="LearnAskTemplate" xml:space="preserve"><value>Питання {0} тесту «Leben in Deutschland»: «{1}» Чому правильна відповідь — «{2}»?</value><comment>не проверено</comment></data>
   <data name="LearnPathNoScript" xml:space="preserve"><value>Історію показує браузер; без JavaScript її не видно.</value><comment>не проверено</comment></data>
   <data name="UiTranslationUnchecked" xml:space="preserve"><value>Переклад інтерфейсу не перевірено</value><comment>не проверено</comment></data>
+  <data name="MissedNoneText" xml:space="preserve"><value>Не знайшли потрібного? Надішліть нам запитання — за такими запитаннями ми покращуємо пошук.</value><comment>не проверено</comment></data>
+  <data name="MissedNoneLink" xml:space="preserve"><value>Надіслати запитання</value><comment>не проверено</comment></data>
+  <data name="MissedNotFittingLink" xml:space="preserve"><value>Не те? Надіслати запитання</value><comment>не проверено</comment></data>
+  <data name="MissedTitle" xml:space="preserve"><value>Надіслати запитання, щоб покращити пошук</value><comment>не проверено</comment></data>
+  <data name="MissedIntro" xml:space="preserve"><value>Запитання вже вписане — його можна виправити або скоротити.</value><comment>не проверено</comment></data>
+  <data name="MissedLabel" xml:space="preserve"><value>Ваше запитання</value><comment>не проверено</comment></data>
+  <data name="MissedWarning" xml:space="preserve"><value>Не пишіть імен, адрес, номерів справ і подробиць про здоров'я.</value><comment>не проверено</comment></data>
+  <data name="MissedConsent" xml:space="preserve"><value>Ich bin einverstanden, dass GesetzPortal diese Frage speichert, um die Suche zu verbessern – nur auf dem eigenen Server, ohne IP-Adresse, Name und E-Mail, höchstens 6 Monate. Ich kann die Einwilligung jederzeit widerrufen; dafür brauche ich den Code, der nach dem Absenden angezeigt wird.</value><comment>не проверено</comment></data>
+  <data name="MissedSend" xml:space="preserve"><value>Надіслати</value><comment>не проверено</comment></data>
+  <data name="MissedExpired" xml:space="preserve"><value>Пошук уже не зберігається — впишіть запитання знову.</value><comment>не проверено</comment></data>
+  <data name="MissedThanks" xml:space="preserve"><value>Дякуємо! Запитання збережено.</value><comment>не проверено</comment></data>
+  <data name="MissedCode" xml:space="preserve"><value>Ваш код: {0}. Щоб видалити запитання, повідомте нам цей код (контакти — в Impressum). Без коду знайти запитання неможливо.</value><comment>не проверено</comment></data>
+  <data name="MissedErrorEmpty" xml:space="preserve"><value>Впишіть запитання.</value><comment>не проверено</comment></data>
+  <data name="MissedErrorConsent" xml:space="preserve"><value>Без вашої згоди зберегти запитання неможливо.</value><comment>не проверено</comment></data>
+  <data name="MissedErrorTooMany" xml:space="preserve"><value>Зараз надходить дуже багато запитань. Спробуйте пізніше.</value><comment>не проверено</comment></data>
+  <data name="MissedBack" xml:space="preserve"><value>Назад до пошуку</value><comment>не проверено</comment></data>
 </root>

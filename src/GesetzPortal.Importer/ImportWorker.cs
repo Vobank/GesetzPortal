@@ -284,6 +284,9 @@ public sealed class ImportWorker(
         var limit = DateTimeOffset.UtcNow.AddMonths(-6);
         var removed = await db.ErrorReports.Where(r => r.CreatedAt < limit).ExecuteDeleteAsync(ct);
         if (removed > 0) logger.LogInformation("Удалено старых сообщений об ошибках: {Count}", removed);
+        // «Не нашли? Отправить вопрос» (Q26) — тоже полгода
+        var missed = await scope.ServiceProvider.GetRequiredService<GesetzPortal.Infrastructure.Reading.MissedQueryStore>().DeleteOldAsync(ct);
+        if (missed > 0) logger.LogInformation("Удалено старых отправленных вопросов: {Count}", missed);
     }
 
     /// <summary>«Паспорта» норм на языках перевода для поиска (S14a). Без Ollama импорт не прерывается.</summary>

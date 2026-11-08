@@ -44,6 +44,7 @@ public static class DependencyInjection
         services.Add(new ServiceDescriptor(typeof(TitleTranslations), typeof(TitleTranslations), lifetime));
         services.TryAddSingleton(TimeProvider.System);
         services.Add(new ServiceDescriptor(typeof(ErrorReportStore), typeof(ErrorReportStore), lifetime));
+        services.Add(new ServiceDescriptor(typeof(MissedQueryStore), typeof(MissedQueryStore), lifetime));
         services.Add(new ServiceDescriptor(typeof(SiteHealth), typeof(SiteHealth), lifetime));
         services.Add(new ServiceDescriptor(typeof(SitemapReader), typeof(SitemapReader), lifetime));
         services.AddSingleton<Topics.TopicCatalog>();

@@ -89,6 +89,9 @@ builder.Services.AddSingleton<QuestionRateLimiter>();
 builder.Services.AddSingleton(new SearchQueryStore(new Microsoft.Extensions.Caching.Memory.MemoryCache(
     new Microsoft.Extensions.Caching.Memory.MemoryCacheOptions { SizeLimit = 20_000 })));
 builder.Services.AddSingleton<ErrorReportLimiter>();
+// «Не нашли? Отправить вопрос» (Q26): только у себя; на сервере — после юриста (E2)
+builder.Services.AddSingleton(builder.Configuration.GetSection(MissedQueryOptions.Section).Get<MissedQueryOptions>() ?? new MissedQueryOptions());
+builder.Services.AddSingleton<MissedQueryLimiter>();
 // Поисковики (D33): по умолчанию — запрет индексации (сайт не запущен)
 var seo = builder.Configuration.GetSection(SeoOptions.Section).Get<SeoOptions>() ?? new SeoOptions();
 builder.Services.AddSingleton(seo);
@@ -218,7 +221,7 @@ app.Use(async (context, next) =>
     }
     // Аккаунт, дела, вопрос и результаты поиска — не в кэш браузера: на общем компьютере после «Выйти» кнопка «Назад»
     // не покажет чужой вопрос (проверка безопасности 08.11.2026)
-    if (section is "konto" or "frage" or "suche" or "nachfrage") context.Response.Headers.CacheControl = "no-store";
+    if (section is "konto" or "frage" or "suche" or "nachfrage" or "frage-senden") context.Response.Headers.CacheControl = "no-store";
     await next();
 });
 
@@ -263,7 +266,9 @@ app.MapPost("/{lang}/suchen", async (string lang, HttpContext context, SearchQue
 
 // «Сообщить об ошибке»: адрес страницы и текст человека
 ErrorReports.Map(app);
+MissedQueries.Map(app);
 GesetzPortal.Web.Editorial.EditorialAccess.Map(app);
+GesetzPortal.Web.Editorial.EditorialAccess.MapMissedQueries(app);
 GesetzPortal.Web.Packages.PackageEndpoints.Map(app, packageOptions);
 
 // Проверка здоровья (D31): 200 — сайт и база работают, 503 — база недоступна. Для Docker и мониторинга; без подробностей.

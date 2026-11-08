@@ -58,6 +58,14 @@ Die Sprache wird beim ersten Besuch aus der Spracheinstellung Ihres Browsers gew
 - Bitte schreiben Sie keine persönlichen Daten in die Meldung. Meldungen werden bis zur Bearbeitung aufbewahrt,
   **höchstens 6 Monate**, und danach automatisch gelöscht.
 - [Rechtsgrundlage – Anwalt]
+- **„Nicht das Richtige gefunden? Frage senden“** (gebaut, lokal; auf der Website ausgeschaltet bis zur Prüfung, E2): Hat
+  die Suche nicht geholfen, kann man die Frage **freiwillig und nur mit Einwilligung** (Häkchen, nicht vorausgewählt)
+  senden. Gespeichert: Frage (bis 1 000 Zeichen), Sprache, Datum, „nichts gefunden“ / „passte nicht“, die angezeigten
+  Vorschriften – **keine IP-Adresse, kein Name, keine E-Mail, keine Cookies**. Zweck: nur Verbesserung der Suche; nur auf
+  unserem Server, keine Weitergabe, keine KI außerhalb des Servers. Speicherung **höchstens 6 Monate**, dann automatische
+  Löschung. Nach dem Absenden erscheint ein **Code** (8 Zeichen): damit Widerruf und Löschung (Art. 7 Abs. 3, Art. 17);
+  ohne Code ist die Frage nicht auffindbar. Hinweis im Formular: keine Namen, Adressen, Aktenzeichen, Gesundheitsdaten.
+  [Rechtsgrundlage Art. 6 Abs. 1 lit. a DSGVO; ggf. ausdrückliche Einwilligung nach Art. 9 Abs. 2 lit. a – Anwalt, E2]
 
 ## 7. Übersetzungen von Überschriften
 

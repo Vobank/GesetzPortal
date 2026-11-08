@@ -23,6 +23,9 @@ public sealed class GesetzPortalDbContext(DbContextOptions<GesetzPortalDbContext
     public DbSet<TranslatedNormTitle> TranslatedNormTitles => Set<TranslatedNormTitle>();
     public DbSet<GesetzPortal.Core.Feedback.ErrorReport> ErrorReports => Set<GesetzPortal.Core.Feedback.ErrorReport>();
 
+    /// <summary>«Не нашли? Отправить вопрос» (Q26) — только по согласию, без IP, имени и e-mail.</summary>
+    public DbSet<GesetzPortal.Core.Feedback.MissedQuery> MissedQueries => Set<GesetzPortal.Core.Feedback.MissedQuery>();
+
     public DbSet<GesetzPortal.Core.Consultation.RefusalLawCount> RefusalLawCounts => Set<GesetzPortal.Core.Consultation.RefusalLawCount>();
 
     /// <summary>Нормы вне ядра, принесённые вторым заходом (C15) — для юриста.</summary>

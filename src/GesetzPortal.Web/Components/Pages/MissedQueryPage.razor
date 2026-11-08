@@ -1,0 +1,76 @@
+@page "/{Lang}/frage-senden"
+@using GesetzPortal.Web.Consultation
+@inject MissedQueryOptions Options
+@inject SearchQueryStore Searches
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* «Не нашли? Отправить вопрос» (Q26, «да» владельца 08.11.2026): только по желанию и с галочкой согласия. Вопрос — из
+   памяти поиска по номеру (D24), не из адреса; форма — POST. Сохраняется без IP, имени и e-mail. На сервере выключено. *@
+
+<PageTitle>@T["MissedTitle"] – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-reading report-page missed-page">
+    <nav class="back-link" aria-label="@T["Breadcrumb"]">
+        <a href="@(Suche is { Length: > 0 } ? $"/{Lang}/suche/{Uri.EscapeDataString(Suche)}" : $"/{Lang}/suche")">‹ @T["MissedBack"]</a>
+    </nav>
+    <h1>@T["MissedTitle"]</h1>
+
+    @if (Gesendet is { Length: > 0 } code)
+    {
+        <p class="report-page__thanks" role="status">@T["MissedThanks"]</p>
+        <p>@T["MissedCode", code]</p>
+    }
+    else
+    {
+        @if (Fehler is "leer" or "zustimmung" or "zuviel")
+        {
+            <p class="answer-message" role="alert">@T[Fehler switch { "leer" => "MissedErrorEmpty", "zustimmung" => "MissedErrorConsent", _ => "MissedErrorTooMany" }]</p>
+        }
+        @if (_expired)
+        {
+            <p class="note">@T["MissedExpired"]</p>
+        }
+        else
+        {
+            <p>@T["MissedIntro"]</p>
+        }
+        <form class="report-form" method="post" action="@($"/{Lang}/frage-senden/absenden")">
+            <AntiforgeryToken />
+            <input type="hidden" name="art" value="@(Art == "nichts" ? "nichts" : "unpassend")" />
+            <input type="hidden" name="suche" value="@Suche" />
+            <label for="missed-text">@T["MissedLabel"]</label>
+            <textarea id="missed-text" name="text" rows="4" maxlength="1000" required>@_question</textarea>
+            <p class="note">@T["MissedWarning"]</p>
+            @* Текст согласия — юридический: на языках, кроме de и ru, — по-немецки, пока его не проверил юрист (E2) *@
+            <p class="missed-consent">
+                <input type="checkbox" id="missed-consent" name="zustimmung" value="1" required />
+                <label for="missed-consent" lang="@(Lang is "de" or "ru" ? Lang : "de")">@T["MissedConsent"]</label>
+            </p>
+            <button class="button" type="submit">@T["MissedSend"]</button>
+        </form>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "suche")] public string? Suche { get; set; }
+    [SupplyParameterFromQuery(Name = "art")] public string? Art { get; set; }
+    [SupplyParameterFromQuery(Name = "fehler")] public string? Fehler { get; set; }
+    [SupplyParameterFromQuery(Name = "gesendet")] public string? Gesendet { get; set; }
+
+    private string _question = "";
+    private bool _expired;
+
+    protected override void OnInitialized()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        if (Gesendet is { } code) Gesendet = GesetzPortal.Infrastructure.Reading.MissedQueryStore.NormalizeCode(code);
+        if (Suche is { Length: > 32 }) Suche = null;
+        if (Searches.TryGet(Suche, out var question)) _question = question;
+        else _expired = Suche is { Length: > 0 };
+    }
+}

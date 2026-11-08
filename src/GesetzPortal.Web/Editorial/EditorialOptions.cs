@@ -87,6 +87,19 @@ public static class EditorialAccess
         }).DisableAntiforgery();
     }
 
+    // «Не нашли? Отправить вопрос» (Q26): удаление по строке или по коду человека (Art. 17 DSGVO)
+    public static void MapMissedQueries(WebApplication app) =>
+        app.MapPost("/{lang}/redaktion/frage-loeschen", async (string lang, HttpContext context, EditorialOptions options,
+            EditorialRepository repository, IAntiforgery antiforgery, MissedQueryStore store) =>
+        {
+            if (await Rejected(context, options, repository, antiforgery) is { } rejected) return rejected;
+            var form = await context.Request.ReadFormAsync();
+            var deleted = long.TryParse(form["id"], out var id)
+                ? await store.DeleteAsync(id, context.RequestAborted) > 0
+                : await store.DeleteByCodeAsync(form["code"].ToString(), context.RequestAborted);
+            return Results.Redirect($"/{lang}/redaktion/fragen?ok={(deleted ? "geloescht" : "unbekannt")}");
+        }).DisableAntiforgery();
+
     private static async Task<IResult?> Rejected(HttpContext context, EditorialOptions options, EditorialRepository repository, IAntiforgery antiforgery)
     {
         if (!Allowed(context, options, repository)) return Results.NotFound();

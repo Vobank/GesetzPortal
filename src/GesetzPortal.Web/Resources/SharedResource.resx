@@ -371,4 +371,20 @@
   <data name="LearnAskTemplate" xml:space="preserve"><value>Frage {0} aus dem Test „Leben in Deutschland“: „{1}“ Warum ist „{2}“ richtig?</value></data>
   <data name="LearnPathNoScript" xml:space="preserve"><value>Der Verlauf wird im Browser angezeigt; ohne JavaScript ist er nicht sichtbar.</value></data>
   <data name="UiTranslationUnchecked" xml:space="preserve"><value>Übersetzung der Oberfläche nicht geprüft</value></data>
+  <data name="MissedNoneText" xml:space="preserve"><value>Nicht das Richtige gefunden? Senden Sie uns die Frage – damit verbessern wir die Suche.</value></data>
+  <data name="MissedNoneLink" xml:space="preserve"><value>Frage senden</value></data>
+  <data name="MissedNotFittingLink" xml:space="preserve"><value>Nicht das Richtige? Frage senden</value></data>
+  <data name="MissedTitle" xml:space="preserve"><value>Frage senden, um die Suche zu verbessern</value></data>
+  <data name="MissedIntro" xml:space="preserve"><value>Die Frage ist schon eingetragen. Sie können sie ändern oder kürzen.</value></data>
+  <data name="MissedLabel" xml:space="preserve"><value>Ihre Frage</value></data>
+  <data name="MissedWarning" xml:space="preserve"><value>Bitte keine Namen, Adressen, Aktenzeichen und keine Angaben zur Gesundheit.</value></data>
+  <data name="MissedConsent" xml:space="preserve"><value>Ich bin einverstanden, dass GesetzPortal diese Frage speichert, um die Suche zu verbessern – nur auf dem eigenen Server, ohne IP-Adresse, Name und E-Mail, höchstens 6 Monate. Ich kann die Einwilligung jederzeit widerrufen; dafür brauche ich den Code, der nach dem Absenden angezeigt wird.</value></data>
+  <data name="MissedSend" xml:space="preserve"><value>Senden</value></data>
+  <data name="MissedExpired" xml:space="preserve"><value>Die Suche ist nicht mehr gespeichert. Bitte tragen Sie die Frage neu ein.</value></data>
+  <data name="MissedThanks" xml:space="preserve"><value>Danke! Die Frage ist gespeichert.</value></data>
+  <data name="MissedCode" xml:space="preserve"><value>Ihr Code: {0}. Möchten Sie die Frage löschen lassen, nennen Sie uns diesen Code (Kontakt im Impressum). Ohne Code können wir die Frage nicht finden.</value></data>
+  <data name="MissedErrorEmpty" xml:space="preserve"><value>Bitte tragen Sie eine Frage ein.</value></data>
+  <data name="MissedErrorConsent" xml:space="preserve"><value>Ohne Ihr Einverständnis können wir die Frage nicht speichern.</value></data>
+  <data name="MissedErrorTooMany" xml:space="preserve"><value>Gerade gehen sehr viele Fragen ein. Bitte versuchen Sie es später noch einmal.</value></data>
+  <data name="MissedBack" xml:space="preserve"><value>Zurück zur Suche</value></data>
 </root>

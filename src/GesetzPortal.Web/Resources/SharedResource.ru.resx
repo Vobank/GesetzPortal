@@ -371,4 +371,20 @@
   <data name="LearnAskTemplate" xml:space="preserve"><value>Вопрос {0} теста «Leben in Deutschland»: «{1}» Почему верный ответ — «{2}»?</value></data>
   <data name="LearnPathNoScript" xml:space="preserve"><value>Историю показывает браузер; без JavaScript её не видно.</value></data>
   <data name="UiTranslationUnchecked" xml:space="preserve"><value>Перевод интерфейса не проверен</value></data>
+  <data name="MissedNoneText" xml:space="preserve"><value>Не нашли нужное? Отправьте нам вопрос — по таким вопросам мы улучшаем поиск.</value></data>
+  <data name="MissedNoneLink" xml:space="preserve"><value>Отправить вопрос</value></data>
+  <data name="MissedNotFittingLink" xml:space="preserve"><value>Не то? Отправить вопрос</value></data>
+  <data name="MissedTitle" xml:space="preserve"><value>Отправить вопрос, чтобы улучшить поиск</value></data>
+  <data name="MissedIntro" xml:space="preserve"><value>Вопрос уже вписан — его можно исправить или сократить.</value></data>
+  <data name="MissedLabel" xml:space="preserve"><value>Ваш вопрос</value></data>
+  <data name="MissedWarning" xml:space="preserve"><value>Не пишите имён, адресов, номеров дел и подробностей о здоровье.</value></data>
+  <data name="MissedConsent" xml:space="preserve"><value>Я согласен(-на), чтобы GesetzPortal сохранил этот вопрос для улучшения поиска — только на своём сервере, без IP-адреса, имени и e-mail, не дольше 6 месяцев. Согласие можно отозвать в любой момент; для этого нужен код, который появится после отправки.</value></data>
+  <data name="MissedSend" xml:space="preserve"><value>Отправить</value></data>
+  <data name="MissedExpired" xml:space="preserve"><value>Поиск уже не хранится — впишите вопрос заново.</value></data>
+  <data name="MissedThanks" xml:space="preserve"><value>Спасибо! Вопрос сохранён.</value></data>
+  <data name="MissedCode" xml:space="preserve"><value>Ваш код: {0}. Чтобы удалить вопрос, сообщите нам этот код (контакты — в Impressum). Без кода найти вопрос нельзя.</value></data>
+  <data name="MissedErrorEmpty" xml:space="preserve"><value>Впишите вопрос.</value></data>
+  <data name="MissedErrorConsent" xml:space="preserve"><value>Без вашего согласия сохранить вопрос нельзя.</value></data>
+  <data name="MissedErrorTooMany" xml:space="preserve"><value>Сейчас приходит очень много вопросов. Попробуйте позже.</value></data>
+  <data name="MissedBack" xml:space="preserve"><value>Назад к поиску</value></data>
 </root>

@@ -48,6 +48,21 @@ public sealed class SearchQueryStore(IMemoryCache cache)
         return false;
     }
 
+    /// <summary>
+    /// Нормы, которые показал поиск по этой ссылке (для «Не нашли? Отправить вопрос», Q26): только номера норм, в памяти,
+    /// столько же, сколько живёт ссылка.
+    /// </summary>
+    public void SetShown(string id, IEnumerable<string> citations) =>
+        cache.Set("gezeigt:" + id, citations.Take(10).ToArray(), new MemoryCacheEntryOptions
+        {
+            SlidingExpiration = Lifetime,
+            AbsoluteExpirationRelativeToNow = MaxLifetime,
+            Size = 1,
+        });
+
+    public IReadOnlyList<string> Shown(string? id) =>
+        id is { Length: > 0 and <= 32 } && cache.TryGetValue("gezeigt:" + id, out string[]? shown) && shown is not null ? shown : [];
+
     private sealed record Entry(string Text, bool Precise);
 
     private static string Key(string id) => "suche:" + id;

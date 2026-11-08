@@ -409,7 +409,8 @@ Website im Ganzen prüfen. Die folgenden Fragen betreffen Funktionen, die bisher
   dazu nicht“ und Links auf die amtlichen Portale der 16 Länder. Ist dieser Hinweis ausreichend und haftungsrechtlich
   unbedenklich (auch wenn die automatische Erkennung irrt)? Dürfen wir auf die Landesportale verlinken (teilweise von juris
   betrieben)?
-- E2. **„Nicht gefunden? Frage senden“** (geplant, noch nicht gebaut): Der Nutzer schickt freiwillig die Frage, zu der nichts
+- E2. **„Nicht gefunden? Frage senden“** (gebaut 08.11.2026, nur lokal; auf der Website ausgeschaltet bis zu Ihrer
+  Antwort; Text der Einwilligung im Formular und Datenschutz-Entwurf Abschnitt 6): Der Nutzer schickt freiwillig die Frage, zu der nichts
   gefunden wurde – nur Text, Sprache, Datum, angezeigte Vorschriften; ohne IP, Name, E-Mail; Speicherung 6 Monate; nur zur
   Verbesserung der Suche. Reicht eine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) per Häkchen mit kurzem Text am Knopf? Fragen
   können besondere Kategorien enthalten (Art. 9) – reicht der Hinweis „keine Namen, Adressen, Aktenzeichen, Gesundheitsdaten“,

@@ -130,7 +130,7 @@ public static class SecurityHeaders
         {
             "suchen" when HttpMethods.IsPost(method) => "suche",
             "suche" when HttpMethods.IsGet(method) && segments.Length <= 3 => "suche",
-            "fehler-senden" when HttpMethods.IsPost(method) => "fehler",
+            "fehler-senden" or "frage-senden" when HttpMethods.IsPost(method) => "fehler",
             _ => null,
         };
     }

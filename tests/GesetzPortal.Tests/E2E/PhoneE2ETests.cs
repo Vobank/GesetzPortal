@@ -136,9 +136,18 @@ public sealed class SiteFixture : IAsyncLifetime
         Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.CountAsync(
             db.ErrorReports.Where(r => r.Text.StartsWith(TestReportPrefix))));
 
+    /// <summary>Тестовые вопросы «Не нашли? Отправить вопрос» (Q26) «[E2E] …» — убрать из локальной базы.</summary>
+    public Task<int> DeleteTestMissedQueriesAsync() => WithDbAsync(db =>
+        Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ExecuteDeleteAsync(
+            db.MissedQueries.Where(q => q.Text.StartsWith(TestReportPrefix))));
+
+    public Task<int> CountTestMissedQueriesAsync() => WithDbAsync(db =>
+        Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.CountAsync(
+            db.MissedQueries.Where(q => q.Text.StartsWith(TestReportPrefix))));
+
     public async Task DisposeAsync()
     {
-        if (_factory is not null) await DeleteTestReportsAsync();
+        if (_factory is not null) { await DeleteTestReportsAsync(); await DeleteTestMissedQueriesAsync(); }
         if (Browser is not null) await Browser.CloseAsync();
         _playwright?.Dispose();
         if (_factory is not null) await _factory.DisposeAsync();
@@ -305,6 +314,43 @@ public class PhoneE2ETests(SiteFixture site)
         Assert.Contains("\"kind\": \"letter\"", File.ReadAllText(Path.Combine(site.EditorialRoot, "src", "GesetzPortal.Infrastructure", "Editorial", "editorial-reviews.json")));
         Assert.Contains("Проверка E2E", File.ReadAllText(Path.Combine(site.EditorialRoot, "docs", "editorial", "remarks.json")));
         await AssertNoHorizontalScrollAsync(page);
+    }
+
+    // Q26: поиск → «Отправить вопрос» → форма с вписанным вопросом и галочкой согласия → код → у владельца → удалить по коду
+    [E2EFact]
+    public async Task Missed_question_is_sent_with_consent_and_deleted_by_code()
+    {
+        var page = await site.PhoneAsync();
+        var marker = SiteFixture.TestReportPrefix + "кварцевый дракон плюшевой дипломатии " + Guid.NewGuid().ToString("N")[..6];
+        try
+        {
+            await page.GotoAsync(Url("/ru"));
+            await page.FillAsync("#home-q", marker);
+            await page.ClickAsync(".hero__form button[type=submit]");
+            await page.WaitForURLAsync(new Regex("/ru/suche/"));
+            await page.Locator(".search-send a").First.ClickAsync();
+            await page.WaitForURLAsync(new Regex("/ru/frage-senden"));
+            Assert.Equal(marker, await page.InputValueAsync("#missed-text"));
+            await Assertions.Expect(page.Locator("#missed-consent")).Not.ToBeCheckedAsync();   // согласие заранее не стоит
+            await AssertNoHorizontalScrollAsync(page);
+            await page.CheckAsync("#missed-consent");
+            await page.ClickAsync(".report-form button[type=submit]");
+            await Assertions.Expect(page.Locator(".report-page__thanks")).ToBeVisibleAsync();
+            var code = new Regex("[A-Z2-9]{8}").Match(await page.Locator(".missed-page").InnerTextAsync()).Value;
+            Assert.Equal(8, code.Length);
+            Assert.Equal(1, await site.CountTestMissedQueriesAsync());
+
+            await page.GotoAsync(Url("/ru/redaktion/fragen"));
+            await Assertions.Expect(page.Locator(".editorial-reports li", new() { HasText = marker })).ToContainTextAsync(code);
+            await page.FillAsync("input[name=code]", code.ToLowerInvariant()[..4] + "-" + code.ToLowerInvariant()[4..]);
+            await page.ClickAsync("form.editorial-filter button[type=submit]");
+            await Assertions.Expect(page.Locator(".report-page__thanks")).ToContainTextAsync("удалён");
+            Assert.Equal(0, await site.CountTestMissedQueriesAsync());
+        }
+        finally
+        {
+            await site.DeleteTestMissedQueriesAsync();
+        }
     }
 
     [E2EFact]
