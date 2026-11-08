@@ -5,6 +5,7 @@
 @inject EditorialRepository Repository
 @inject ErrorReportStore Reports
 @inject NavigationManager Nav
+@inject FigureFlags Figures
 
 @* Редакционная проверка (D46): список текстов ИИ с фильтром «не проверено». Только для владельца, только локально —
    поэтому без перевода на 12 языков (русский). Отметка «проверено» — реестр D42. *@
@@ -22,6 +23,32 @@
         </header>
         <p class="note">Только на этом компьютере; на рабочем сайте выключено. Сообщения «Сообщить об ошибке» —
             <a href="@($"/{Lang}/redaktion/fehler")">отдельная страница</a> (не разобрано: @_openReports).</p>
+
+        @* Суммы и ставки (D69): цифры, чья норма изменилась после сверки — тексты с ними надо проверить *@
+        <section class="editorial-figures" aria-labelledby="figures-head">
+            <h2 id="figures-head">Цифры: проверить (@_figureIssues.Count)</h2>
+            @if (_figureIssues.Count == 0)
+            {
+                <p class="note">Все суммы и ставки из реестра совпадают с текущими законами в базе (цифр в реестре: @FigureRegistry.Load().Figures.Count).</p>
+            }
+            else
+            {
+                <ul class="editorial-figures__list">
+                    @foreach (var issue in _figureIssues)
+                    {
+                        <li><strong>@issue.Value</strong> — @issue.What: @issue.Reason. Где:
+                            @foreach (var use in issue.Uses)
+                            {
+                                @if (FigureCheck.KindOf(use) is { } t)
+                                {
+                                    <a href="@EditorialAccess.TextUrl(Lang, t.Kind, t.Id, Sprache)">@use</a>@(" ")
+                                }
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
 
         <table class="editorial-summary">
             <thead><tr><th>Вид</th><th>Всего</th><th>Проверено</th><th>Изменено после проверки</th><th>Не проверено</th><th>Замечаний открыто</th></tr></thead>
@@ -106,6 +133,7 @@
     private List<Row> _rows = [];
     private List<Row> _filtered = [];
     private int _openReports;
+    private IReadOnlyList<FigureIssue> _figureIssues = [];
 
     private string Art => ArtQuery is "letter" or "test" or "glossary" or "topic" ? ArtQuery : "alle";
     private string Sprache => SpracheQuery == "de" ? "de" : "ru";
@@ -143,5 +171,6 @@
             _ => true,
         })];
         _openReports = (await Reports.PagesAsync(CancellationToken.None)).Sum(p => p.Open);
+        _figureIssues = await Figures.RefreshAsync(CancellationToken.None);
     }
 }

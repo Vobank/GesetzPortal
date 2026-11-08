@@ -29,6 +29,7 @@
     <EmbeddedResource Include="Search\land-law.json" />
     <!-- Проверки текстов ИИ редакцией (D42, Art. 50 Abs. 4 AI Act): вид, адрес, язык, отпечаток текста, дата -->
     <EmbeddedResource Include="Editorial\editorial-reviews.json" />
+    <EmbeddedResource Include="Editorial\figures.json" />
     <!-- Отрасли всех законов (Q18): правила и локальная модель, переносится в базу импортёром -->
     <EmbeddedResource Include="Areas\law-areas.json" Condition="Exists('Areas\law-areas.json')" />
   </ItemGroup>

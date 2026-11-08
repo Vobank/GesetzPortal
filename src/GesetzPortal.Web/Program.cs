@@ -74,10 +74,16 @@ builder.Services.AddSingleton<GesetzPortal.Infrastructure.Packages.IPaymentProvi
 var editorialOptions = builder.Configuration.GetSection(GesetzPortal.Web.Editorial.EditorialOptions.Section).Get<GesetzPortal.Web.Editorial.EditorialOptions>()
     ?? new GesetzPortal.Web.Editorial.EditorialOptions();
 builder.Services.AddSingleton(editorialOptions);
-builder.Services.AddSingleton(new GesetzPortal.Web.Editorial.EditorialRepository(
-    (editorialOptions.RepositoryPath is { Length: > 0 } configuredRoot ? configuredRoot
+var editorialStore = (editorialOptions.RepositoryPath is { Length: > 0 } configuredRoot ? configuredRoot
         : GesetzPortal.Infrastructure.Editorial.EditorialStore.FindRepositoryRoot(builder.Environment.ContentRootPath)) is { } repoRoot
-        ? new GesetzPortal.Infrastructure.Editorial.EditorialStore(repoRoot) : null));
+        ? new GesetzPortal.Infrastructure.Editorial.EditorialStore(repoRoot) : null;
+// Суммы и ставки (D69): раз в час сверка с законами; у текстов с цифрой «проверить» пометка «проверено редакцией» снимается
+builder.Services.AddSingleton<GesetzPortal.Web.Editorial.FigureFlags>();
+builder.Services.AddHostedService(sp => sp.GetRequiredService<GesetzPortal.Web.Editorial.FigureFlags>());
+builder.Services.AddSingleton(sp => new GesetzPortal.Web.Editorial.EditorialRepository(editorialStore)
+{
+    FlaggedTexts = sp.GetRequiredService<GesetzPortal.Web.Editorial.FigureFlags>().FlaggedTexts,
+});
 builder.Services.AddSingleton<QuestionRateLimiter>();
 // Поиск по короткой ссылке (D24): вопрос — только в памяти сервера, недолго; отдельный кэш с пределом размера
 builder.Services.AddSingleton(new SearchQueryStore(new Microsoft.Extensions.Caching.Memory.MemoryCache(

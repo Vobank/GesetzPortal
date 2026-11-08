@@ -61,6 +61,10 @@ public sealed class EditorialReviews
 
     public EditorialReview? Find(string kind, string id, string lang) => _byKey.GetValueOrDefault((kind, id, lang));
 
+    /// <summary>Без отметок у этих текстов (все языки): цифру в тексте надо проверить после изменения закона (D69).</summary>
+    public EditorialReviews Without(IReadOnlySet<(string Kind, string Id)> texts) =>
+        new(_byKey.Values.Where(r => !texts.Contains((r.Kind, r.Id))));
+
     /// <summary>Отпечаток текста: SHA-256 частей (пробелы по краям не важны), первые 16 знаков.</summary>
     public static string Hash(IEnumerable<string?> parts)
     {

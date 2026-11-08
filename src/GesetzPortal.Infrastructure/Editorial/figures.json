@@ -1,0 +1,674 @@
+// Реестр сумм и ставок в текстах сайта (D69, предложение docs/proposal-figures-2026-11.md, «да» владельца 08.11.2026).
+// figures — цифры, которые задаёт закон: value (как в тексте после приведения: «3,6 %», «25000 €»), source («закон номер
+// [абзац]»), quote — слова из текущей редакции нормы, watch — начало адреса ежегодного постановления; или external +
+// nextCheck — источник вне базы. uses — где цифра стоит: letters/<ключ>, topics/<тема>, test/<вопрос>, glossary/<термин>.
+// examples — цифры, которые закон не задаёт (условные суммы в образцах, примеры расчёта; dependsOn — от какой цифры зависят).
+// checkedOn — дата сверки всех цифр с базой. Проверка: после еженедельного импорта (журнал), на /ru/redaktion, тесты
+// FigureRegistryTests (цифра без записи — сборка не проходит). Черновик — помощник Claude Code со сверкой по базе,
+// проверено Claude Code 08.11.2026; цитаты сверены программой.
+{
+  "checkedOn": "2026-11-08",
+  "figures": [
+    {
+      "id": "kappungsgrenze",
+      "value": "20 %",
+      "what": "Kappungsgrenze: höchstens 20 % Mieterhöhung in drei Jahren",
+      "source": "bgb 558 3",
+      "quote": "nicht um mehr als 20 vom Hundert erhöhen (Kappungsgrenze)",
+      "uses": [
+        "letters/mieterhoehung",
+        "topics/wohnen"
+      ]
+    },
+    {
+      "id": "kappungsgrenze-angespannt",
+      "value": "15 %",
+      "what": "Kappungsgrenze in Gebieten mit gefährdeter Wohnungsversorgung",
+      "source": "bgb 558 3",
+      "quote": "Der Prozentsatz nach Satz 1 beträgt 15 vom Hundert",
+      "uses": [
+        "letters/mieterhoehung",
+        "topics/wohnen"
+      ]
+    },
+    {
+      "id": "heizkosten-verbrauch-min",
+      "value": "50 %",
+      "what": "Mindestanteil der Heizkosten nach erfasstem Verbrauch",
+      "source": "heizkostenv 7 1",
+      "quote": "Heizungsanlage sind mindestens 50 vom Hundert, höchstens 70 vom Hundert",
+      "uses": [
+        "letters/betriebskostenabrechnung"
+      ]
+    },
+    {
+      "id": "heizkosten-verbrauch-max",
+      "value": "70 %",
+      "what": "Höchstanteil der Heizkosten nach erfasstem Verbrauch",
+      "source": "heizkostenv 7 1",
+      "quote": "mindestens 50 vom Hundert, höchstens 70 vom Hundert nach dem erfassten Wärmeverbrauch",
+      "uses": [
+        "letters/betriebskostenabrechnung"
+      ]
+    },
+    {
+      "id": "minderung-meldeversaeumnis",
+      "value": "30 %",
+      "what": "Minderung des Grundsicherungsgeldes bei wiederholtem Meldeversäumnis",
+      "source": "sgb-ii 32 1",
+      "quote": "mindert sich das Grundsicherungsgeld jeweils um 30 Prozent",
+      "uses": [
+        "letters/jobcenter-einladung"
+      ]
+    },
+    {
+      "id": "minderung-pflichtverletzung",
+      "value": "30 %",
+      "what": "Minderung des Grundsicherungsgeldes bei Pflichtverletzung (auch Obergrenze bei Wiederholung, § 31a Abs. 4)",
+      "source": "sgb-ii 31a 1",
+      "quote": "Bei einer Pflichtverletzung nach § 31 mindert sich das Grundsicherungsgeld um 30 Prozent",
+      "uses": [
+        "letters/jobcenter-leistungsminderung",
+        "topics/jobcenter"
+      ]
+    },
+    {
+      "id": "bagatellgrenze-sgb-ii",
+      "value": "50 €",
+      "what": "Keine Aufhebung für die Vergangenheit bei Erstattung unter 50 Euro je Bedarfsgemeinschaft",
+      "source": "sgb-ii 40 1",
+      "quote": "von insgesamt weniger als 50 Euro für die Gesamtheit der Mitglieder",
+      "uses": [
+        "letters/jobcenter-aufhebung-erstattung"
+      ]
+    },
+    {
+      "id": "aufrechnung-einkommen",
+      "value": "10 %",
+      "what": "Aufrechnung bei Erstattung wegen Einkommens (§ 41a, § 48 SGB X): Anteil des Regelbedarfs",
+      "source": "sgb-ii 43 2",
+      "quote": "Nummer 3 in Verbindung mit § 50 des Zehnten Buches beruhen, 10 Prozent",
+      "uses": [
+        "letters/jobcenter-aufhebung-erstattung"
+      ]
+    },
+    {
+      "id": "aufrechnung-sonst",
+      "value": "30 %",
+      "what": "Aufrechnung in den übrigen Fällen: Anteil des Regelbedarfs",
+      "source": "sgb-ii 43 2",
+      "quote": "maßgebenden Regelbedarfs, in den übrigen Fällen 30 Prozent",
+      "uses": [
+        "letters/jobcenter-aufhebung-erstattung"
+      ]
+    },
+    {
+      "id": "kindergeld",
+      "value": "259 €",
+      "what": "Kindergeld monatlich je Kind",
+      "source": "estg 66 1",
+      "quote": "Das Kindergeld beträgt monatlich für jedes Kind 259 Euro",
+      "uses": [
+        "letters/familienkasse-kindergeld-bescheid",
+        "topics/steuern-kindergeld"
+      ]
+    },
+    {
+      "id": "saeumniszuschlag-ao",
+      "value": "1 %",
+      "what": "Säumniszuschlag nach AO je angefangenen Monat",
+      "source": "ao 240 1",
+      "quote": "ein Säumniszuschlag von 1 Prozent des abgerundeten rückständigen Steuerbetrags",
+      "uses": [
+        "letters/familienkasse-aufhebung-rueckforderung",
+        "letters/finanzamt-saeumnis-mahnung",
+        "glossary/Säumniszuschlag"
+      ]
+    },
+    {
+      "id": "saeumnis-abrundung-ao",
+      "value": "50 €",
+      "what": "Abrundung des Rückstands für den Säumniszuschlag nach AO",
+      "source": "ao 240 1",
+      "quote": "abzurunden ist auf den nächsten durch 50 Euro teilbaren Betrag",
+      "uses": [
+        "letters/finanzamt-saeumnis-mahnung",
+        "glossary/Säumniszuschlag"
+      ]
+    },
+    {
+      "id": "stundungszinsen",
+      "value": "0,5 %",
+      "what": "Stundungszinsen je vollen Monat",
+      "source": "ao 238 1",
+      "quote": "Die Zinsen betragen für jeden Monat einhalb Prozent",
+      "uses": [
+        "letters/familienkasse-aufhebung-rueckforderung"
+      ]
+    },
+    {
+      "id": "abgabepflicht-410",
+      "value": "410 €",
+      "what": "Grenze für Nebeneinkünfte und Lohnersatzleistungen bei der Pflichtveranlagung",
+      "source": "estg 46 2",
+      "quote": "dem Progressionsvorbehalt unterliegen, jeweils mehr als 410 Euro beträgt",
+      "uses": [
+        "letters/finanzamt-abgabeaufforderung",
+        "topics/steuern-kindergeld"
+      ]
+    },
+    {
+      "id": "zwangsgeld-ao-hoechst",
+      "value": "25000 €",
+      "what": "Höchstbetrag des einzelnen Zwangsgeldes nach AO",
+      "source": "ao 329",
+      "quote": "Das einzelne Zwangsgeld darf 25.000 Euro nicht übersteigen",
+      "uses": [
+        "letters/finanzamt-abgabeaufforderung"
+      ]
+    },
+    {
+      "id": "zwangsgeld-vwvg-hoechst",
+      "value": "25000 €",
+      "what": "Höchstbetrag des Zwangsgeldes nach VwVG",
+      "source": "vwvg 11 3",
+      "quote": "Die Höhe des Zwangsgeldes beträgt bis zu 25 000 Euro",
+      "uses": [
+        "glossary/Zwangsgeld"
+      ]
+    },
+    {
+      "id": "verspaetungszuschlag-satz",
+      "value": "0,25 %",
+      "what": "Verspätungszuschlag je angefangenen Monat: Anteil der Nachzahlung (Jahreserklärungen)",
+      "source": "ao 152 5",
+      "quote": "Verspätung 0,25 Prozent der um die festgesetzten Vorauszahlungen",
+      "uses": [
+        "letters/finanzamt-verspaetungszuschlag"
+      ]
+    },
+    {
+      "id": "verspaetungszuschlag-mindest",
+      "value": "25 €",
+      "what": "Mindest-Verspätungszuschlag je angefangenen Monat (Jahreserklärungen)",
+      "source": "ao 152 5",
+      "quote": "verminderten festgesetzten Steuer, mindestens jedoch 25 Euro für jeden angefangenen Monat",
+      "uses": [
+        "letters/finanzamt-abgabeaufforderung",
+        "letters/finanzamt-verspaetungszuschlag"
+      ]
+    },
+    {
+      "id": "verspaetungszuschlag-hoechst",
+      "value": "25000 €",
+      "what": "Höchstbetrag des Verspätungszuschlags",
+      "source": "ao 152 10",
+      "quote": "Der Verspätungszuschlag ist auf volle Euro abzurunden und darf höchstens 25 000 Euro betragen",
+      "uses": [
+        "letters/finanzamt-verspaetungszuschlag"
+      ]
+    },
+    {
+      "id": "fahreignungsregister-60",
+      "value": "60 €",
+      "what": "Eintragung ins Fahreignungsregister ab Geldbuße von 60 Euro",
+      "source": "stvg 28 3",
+      "quote": "eine Geldbuße von mindestens sechzig Euro festgesetzt worden ist",
+      "uses": [
+        "letters/anhoerungsbogen",
+        "letters/bussgeldbescheid"
+      ]
+    },
+    {
+      "id": "verwarnungsgeld-hoechst",
+      "value": "55 €",
+      "what": "Verwarnungsgeld: höchstens 55 Euro (5 bis 55 Euro)",
+      "source": "owig 56 1",
+      "quote": "ein Verwarnungsgeld von fünf bis fünfundfünfzig Euro erheben",
+      "uses": [
+        "letters/verwarnungsgeld",
+        "letters/meldebehoerde-bussgeld",
+        "glossary/Verwarnungsgeld"
+      ]
+    },
+    {
+      "id": "bkat-parken-2h",
+      "value": "30 €",
+      "what": "Regelsatz: Parken ohne Parkschein bis zu 2 Stunden (BKat Nr. 63.3)",
+      "source": "bkatv anlage",
+      "quote": "63.3 | | bis zu 2 Stunden | | 30 €",
+      "uses": [
+        "letters/verwarnungsgeld"
+      ]
+    },
+    {
+      "id": "bkat-11-3-7-ausserorts",
+      "value": "320 €",
+      "what": "Regelsatz: Geschwindigkeitsüberschreitung 41–50 km/h außerorts, Pkw (BKat Nr. 11.3.7)",
+      "source": "bkatv anhang",
+      "quote": "11.3.7 | 41 – 50 | 400 | 320 | 1 Monat | 1 Monat",
+      "uses": [
+        "letters/bussgeldbescheid"
+      ]
+    },
+    {
+      "id": "bussgeld-gebuehr-mindest",
+      "value": "25 €",
+      "what": "Mindestgebühr im Bußgeldverfahren der Verwaltungsbehörde",
+      "source": "owig 107 1",
+      "quote": "fünf vom Hundert des Betrages der festgesetzten Geldbuße erhoben, jedoch mindestens 25 Euro",
+      "uses": [
+        "letters/verwarnungsgeld",
+        "letters/bussgeldbescheid",
+        "letters/meldebehoerde-bussgeld"
+      ]
+    },
+    {
+      "id": "bussgeld-zustellung",
+      "value": "3,5 €",
+      "what": "Auslagenpauschale für eine förmliche Zustellung im Bußgeldverfahren",
+      "source": "owig 107 3",
+      "quote": "Bedienstete der Verwaltungsbehörde pauschal 3,50 Euro",
+      "uses": [
+        "letters/bussgeldbescheid"
+      ]
+    },
+    {
+      "id": "mahnverfahren-gebuehr",
+      "value": "38 €",
+      "what": "Gerichtsgebühr für den Mahnbescheid: Mindestbetrag (KV GKG Nr. 1100)",
+      "source": "gkg anlage-1",
+      "quote": "oder eines Europäischen Zahlungsbefehls .......... | 0,5 – mindestens 38,00 €",
+      "uses": [
+        "letters/mahnbescheid"
+      ]
+    },
+    {
+      "id": "kv-beitragssatz",
+      "value": "14,6 %",
+      "what": "Allgemeiner Beitragssatz der gesetzlichen Krankenversicherung",
+      "source": "sgb-v 241",
+      "quote": "Der allgemeine Beitragssatz beträgt 14,6 Prozent",
+      "uses": [
+        "letters/krankenkasse-beitragsbescheid"
+      ]
+    },
+    {
+      "id": "kv-beitragssatz-ermaessigt",
+      "value": "14 %",
+      "what": "Ermäßigter Beitragssatz der Krankenversicherung (ohne Krankengeldanspruch)",
+      "source": "sgb-v 243",
+      "quote": "Der ermäßigte Beitragssatz beträgt 14,0 Prozent",
+      "uses": [
+        "letters/krankenkasse-beitragsbescheid"
+      ]
+    },
+    {
+      "id": "pflege-beitragssatz",
+      "value": "3,6 %",
+      "what": "Beitragssatz der sozialen Pflegeversicherung",
+      "source": "pbav-2025 1 1",
+      "quote": "wird zum 1. Januar 2025 auf 3,6 Prozent der beitragspflichtigen Einnahmen",
+      "watch": "pbav-",
+      "uses": [
+        "letters/krankenkasse-beitragsbescheid"
+      ]
+    },
+    {
+      "id": "pflege-zuschlag-kinderlose",
+      "value": "0,6 %",
+      "what": "Beitragszuschlag für Kinderlose ab 23 Jahren (Beitragssatzpunkte)",
+      "source": "sgb-xi 55 3",
+      "quote": "um einen Beitragszuschlag in Höhe von 0,6 Beitragssatzpunkten",
+      "uses": [
+        "letters/krankenkasse-beitragsbescheid"
+      ]
+    },
+    {
+      "id": "saeumniszuschlag-sgb-iv",
+      "value": "1 %",
+      "what": "Säumniszuschlag auf Sozialversicherungsbeiträge je angefangenen Monat",
+      "source": "sgb-iv 24 1",
+      "quote": "ein Säumniszuschlag von 1 Prozent des rückständigen",
+      "uses": [
+        "letters/krankenkasse-beitragsbescheid"
+      ]
+    },
+    {
+      "id": "saeumnis-abrundung-sgb-iv",
+      "value": "50 €",
+      "what": "Abrundung des Beitragsrückstands für den Säumniszuschlag",
+      "source": "sgb-iv 24 1",
+      "quote": "des rückständigen, auf 50 Euro nach unten abgerundeten Betrages",
+      "uses": [
+        "letters/krankenkasse-beitragsbescheid"
+      ]
+    },
+    {
+      "id": "pflegegeld-pg2",
+      "value": "347 €",
+      "what": "Pflegegeld monatlich bei Pflegegrad 2",
+      "source": "sgb-xi 37 1",
+      "quote": "347 Euro für Pflegebedürftige des Pflegegrades 2",
+      "uses": [
+        "letters/pflegekasse-pflegegrad"
+      ]
+    },
+    {
+      "id": "pflege-fristueberschreitung",
+      "value": "70 €",
+      "what": "Zahlung der Pflegekasse je begonnene Woche der Fristüberschreitung",
+      "source": "sgb-xi 18c 5",
+      "quote": "für jede begonnene Woche der Fristüberschreitung 70 Euro",
+      "uses": [
+        "letters/pflegekasse-pflegegrad"
+      ]
+    },
+    {
+      "id": "meldegesetz-bussgeld",
+      "value": "1000 €",
+      "what": "Höchstbetrag der Geldbuße für Meldeverstöße (übrige Fälle, § 54 Abs. 2 BMG)",
+      "source": "bmg 54 3",
+      "quote": "in den übrigen Fällen mit einer Geldbuße bis zu tausend Euro geahndet werden",
+      "uses": [
+        "letters/meldebehoerde-anmeldung",
+        "letters/meldebehoerde-bussgeld"
+      ]
+    },
+    {
+      "id": "erhoehtes-befoerderungsentgelt",
+      "value": "60 €",
+      "what": "Erhöhtes Beförderungsentgelt: Höchstbetrag (oder doppelter Fahrpreis)",
+      "source": "befbedv 9 2",
+      "quote": "kann der Unternehmer ein erhöhtes Beförderungsentgelt bis zu 60 Euro erheben",
+      "uses": [
+        "topics/bussgeld-polizei-gericht",
+        "glossary/Erhöhtes Beförderungsentgelt"
+      ]
+    },
+    {
+      "id": "befoerderungsentgelt-zeitkarte",
+      "value": "7 €",
+      "what": "Ermäßigtes erhöhtes Beförderungsentgelt bei nachgewiesener persönlicher Zeitkarte",
+      "source": "befbedv 9 3",
+      "quote": "ermäßigt sich im Falle von Absatz 1 Nr. 2 auf 7 Euro",
+      "uses": [
+        "glossary/Erhöhtes Beförderungsentgelt"
+      ]
+    },
+    {
+      "id": "mindestlohn-2026",
+      "value": "13,9 €",
+      "what": "Mindestlohn je Zeitstunde ab 1. Januar 2026",
+      "source": "milov5 1",
+      "quote": "ab 1. Januar 2026 | 13,90 Euro brutto je Zeitstunde",
+      "watch": "milov",
+      "uses": [
+        "topics/arbeit"
+      ]
+    },
+    {
+      "id": "mindestlohn-2027",
+      "value": "14,6 €",
+      "what": "Mindestlohn je Zeitstunde ab 1. Januar 2027",
+      "source": "milov5 1",
+      "quote": "ab 1. Januar 2027 | 14,60 Euro brutto je Zeitstunde",
+      "watch": "milov",
+      "uses": [
+        "topics/arbeit"
+      ]
+    },
+    {
+      "id": "unterhaltsvorschuss-einkommen-600",
+      "value": "600 €",
+      "what": "Mindesteinkommen des Elternteils für Unterhaltsvorschuss ab 12 Jahren",
+      "source": "uhvorschg 1 1a",
+      "quote": "in Höhe von mindestens 600 Euro verfügt",
+      "uses": [
+        "topics/familie"
+      ]
+    },
+    {
+      "id": "sperrklausel-bundestag",
+      "value": "5 %",
+      "what": "Sperrklausel bei der Bundestagswahl (5 %-Hürde)",
+      "source": "bwahlg 4 2",
+      "quote": "Parteien, die weniger als 5 Prozent der im Wahlgebiet abgegebenen gültigen Zweitstimmen",
+      "uses": [
+        "test/I-013",
+        "test/I-117",
+        "test/I-121",
+        "test/I-123",
+        "test/I-127"
+      ]
+    },
+    {
+      "id": "zusatzbeitrag-durchschnitt",
+      "value": "2,9 %",
+      "what": "Zusatzbeitragssatz in der Beispielrechnung; entspricht dem durchschnittlichen Zusatzbeitragssatz 2026 (der kassenindividuelle Satz steht in der Satzung, § 242 SGB V)",
+      "external": "Bekanntmachung des BMG über den durchschnittlichen Zusatzbeitragssatz (§ 242a SGB V), jährlich bis 1. November für das Folgejahr im Bundesanzeiger",
+      "nextCheck": "2026-11-15",
+      "uses": [
+        "letters/krankenkasse-beitragsbescheid"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "use": "letters/mieterhoehung",
+      "value": "600 €",
+      "why": "Пример: условная прежняя арендная плата в образце письма.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/mieterhoehung",
+      "value": "660 €",
+      "why": "Пример: условная новая плата (+10 %, в пределах Kappungsgrenze).",
+      "dependsOn": "kappungsgrenze"
+    },
+    {
+      "use": "letters/betriebskostenabrechnung",
+      "value": "1200 €",
+      "why": "Пример: условная сумма авансовых платежей за год.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/betriebskostenabrechnung",
+      "value": "1350 €",
+      "why": "Пример: условная доля жильца в расходах.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/betriebskostenabrechnung",
+      "value": "150 €",
+      "why": "Пример: доплата, вычисленная из условных сумм (1350 − 1200).",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/betriebskostenabrechnung",
+      "value": "115 €",
+      "why": "Пример: условный новый ежемесячный аванс.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/anhoerung",
+      "value": "250 €",
+      "why": "Пример: условная сумма возврата в образце письма.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/jobcenter-bewilligung",
+      "value": "450 €",
+      "why": "Пример: условная основная арендная плата.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/jobcenter-bewilligung",
+      "value": "90 €",
+      "why": "Пример: условные коммунальные расходы.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/jobcenter-bewilligung",
+      "value": "70 €",
+      "why": "Пример: условные расходы на отопление.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/jobcenter-aenderung",
+      "value": "412,3 €",
+      "why": "Пример: условная сумма пособия после изменения.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/jobcenter-aufhebung-erstattung",
+      "value": "690 €",
+      "why": "Пример: условная сумма к возврату.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/jobcenter-kostensenkung",
+      "value": "720 €",
+      "why": "Пример: условная арендная плата брутто без отопления.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/jobcenter-kostensenkung",
+      "value": "560 €",
+      "why": "Пример: условный «соразмерный» предел в вымышленном Musterstadt; задаётся местными правилами, не федеральным законом.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/familienkasse-aufhebung-rueckforderung",
+      "value": "1554 €",
+      "why": "Пример: вычислено из Kindergeld за 6 месяцев (6 × 259 €).",
+      "dependsOn": "kindergeld"
+    },
+    {
+      "use": "letters/finanzamt-steuerbescheid",
+      "value": "4120 €",
+      "why": "Пример: условная сумма налога.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/finanzamt-steuerbescheid",
+      "value": "4500 €",
+      "why": "Пример: условная удержанная Lohnsteuer.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/finanzamt-steuerbescheid",
+      "value": "380 €",
+      "why": "Пример: возврат, вычисленный из условных сумм (4500 − 4120).",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/finanzamt-abgabeaufforderung",
+      "value": "300 €",
+      "why": "Пример: условный размер Zwangsgeld в образце (закон задаёт только максимум).",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/finanzamt-verspaetungszuschlag",
+      "value": "150 €",
+      "why": "Пример: вычислено из минимальной надбавки (6 месяцев × 25 €).",
+      "dependsOn": "verspaetungszuschlag-mindest"
+    },
+    {
+      "use": "letters/finanzamt-saeumnis-mahnung",
+      "value": "1230 €",
+      "why": "Пример: условная сумма недоимки.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/finanzamt-saeumnis-mahnung",
+      "value": "24 €",
+      "why": "Пример: вычислено — 1 % от 1200 € за два начатых месяца.",
+      "dependsOn": "saeumniszuschlag-ao"
+    },
+    {
+      "use": "letters/finanzamt-saeumnis-mahnung",
+      "value": "1200 €",
+      "why": "Пример: условная недоимка 1230 €, округлённая вниз до кратной 50 €.",
+      "dependsOn": "saeumnis-abrundung-ao"
+    },
+    {
+      "use": "letters/finanzamt-saeumnis-mahnung",
+      "value": "1254 €",
+      "why": "Пример: вычислено — 1230 € недоимки + 24 € пени.",
+      "dependsOn": "saeumniszuschlag-ao"
+    },
+    {
+      "use": "letters/krankenkasse-beitragsbescheid",
+      "value": "1250 €",
+      "why": "Пример: условная сумма долга по взносам.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/bussgeldbescheid",
+      "value": "348,5 €",
+      "why": "Пример: сумма из штрафа по каталогу, пошлины и расходов (320 + 25 + 3,50).",
+      "dependsOn": "bkat-11-3-7-ausserorts"
+    },
+    {
+      "use": "letters/mahnbescheid",
+      "value": "249 €",
+      "why": "Пример: вымышленный долг за товар.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/vollstreckungsbescheid",
+      "value": "249 €",
+      "why": "Пример: вымышленный долг за товар (тот же, что в Mahnbescheid).",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/vollstreckungsbescheid",
+      "value": "61,5 €",
+      "why": "Пример: условная сумма прежних расходов; включает судебную пошлину Mahnbescheid (38 €), остальное — условно.",
+      "dependsOn": "mahnverfahren-gebuehr"
+    },
+    {
+      "use": "letters/strafbefehl",
+      "value": "45 €",
+      "why": "Пример: условная стоимость украденного товара.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/strafbefehl",
+      "value": "40 €",
+      "why": "Пример: условный размер Tagessatz; закон задаёт только рамки (§ 40 StGB).",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/gerichtsvollzieher",
+      "value": "412,3 €",
+      "why": "Пример: условная сумма долга.",
+      "dependsOn": null
+    },
+    {
+      "use": "letters/meldebehoerde-bussgeld",
+      "value": "500 €",
+      "why": "Не отдельное число закона: половина максимума 1000 € при неосторожности (§ 17 Abs. 2 OWiG).",
+      "dependsOn": "meldegesetz-bussgeld"
+    },
+    {
+      "use": "test/I-117",
+      "value": "3 %",
+      "why": "Неверный вариант ответа в вопросе теста, не число закона.",
+      "dependsOn": null
+    },
+    {
+      "use": "test/I-117",
+      "value": "4 %",
+      "why": "Неверный вариант ответа в вопросе теста, не число закона.",
+      "dependsOn": null
+    },
+    {
+      "use": "test/I-117",
+      "value": "6 %",
+      "why": "Неверный вариант ответа в вопросе теста, не число закона.",
+      "dependsOn": null
+    }
+  ]
+}

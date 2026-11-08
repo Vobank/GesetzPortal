@@ -68,6 +68,8 @@ public static class DependencyInjection
         services.Add(new ServiceDescriptor(typeof(LawSearch), typeof(LawSearch), lifetime));
         services.AddScoped<EmbeddingIndexer>();
         services.AddScoped<TranslatedTitleIndexer>();
+        // Сверка сумм и ставок в текстах с законами (D69)
+        services.AddScoped<GesetzPortal.Infrastructure.Editorial.FigureCheck>();
         services.AddScoped<GesetzPortal.Infrastructure.Translation.TitleTranslationBackup>();
         // Тема вопроса по смыслу (D37): векторы тем считаются один раз
         services.TryAddSingleton<Topics.TopicCatalog>();

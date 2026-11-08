@@ -112,6 +112,11 @@ public sealed class ImportWorker(
             await scope.ServiceProvider.GetRequiredService<ReferenceResolver>().ResolveAsync(null, ct);
             return;
         }
+        if (o.FiguresOnly)
+        {
+            await CheckFiguresAsync(ct);
+            return;
+        }
         if (o.TitleIndexOnly)
         {
             await IndexTranslatedTitlesAsync(ct);
@@ -184,6 +189,7 @@ public sealed class ImportWorker(
         await TranslateTitlesAsync(force: false, ct);
         await IndexTranslatedTitlesAsync(ct);
         await CheckTopicsAsync(ct);
+        await CheckFiguresAsync(ct);
         await DeleteOldErrorReportsAsync(ct);
     }
 
@@ -210,6 +216,23 @@ public sealed class ImportWorker(
         using (var scope = scopes.CreateScope())
             await scope.ServiceProvider.GetRequiredService<ReferenceResolver>().ResolveAsync(null, ct);
         await IndexEmbeddingsAsync(ct);   // поиск по смыслу — локально (Ollama), бесплатно
+    }
+
+    /// <summary>
+    /// Суммы и ставки в текстах (D69): норма-источник изменилась после сверки, пропали слова-источник или вышло новое
+    /// ежегодное постановление — «проверить» (в журнал; страница редакции и пометки «проверено» — на сайте сами).
+    /// </summary>
+    private async Task CheckFiguresAsync(CancellationToken ct)
+    {
+        using var scope = scopes.CreateScope();
+        var check = scope.ServiceProvider.GetRequiredService<GesetzPortal.Infrastructure.Editorial.FigureCheck>();
+        var registry = GesetzPortal.Infrastructure.Editorial.FigureRegistry.Load();
+        var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(time.GetUtcNow(), Berlin).DateTime);
+        var issues = await check.CheckAsync(registry, today, ct);
+        if (issues.Count == 0)
+            logger.LogInformation("Цифры в текстах: все {Count} совпадают с законами", registry.Figures.Count);
+        foreach (var i in issues)
+            logger.LogWarning("Цифры: проверить {Value} ({What}) — {Reason}; где: {Uses}", i.Value, i.What, i.Reason, string.Join(", ", i.Uses));
     }
 
     private async Task CheckTopicsAsync(CancellationToken ct)

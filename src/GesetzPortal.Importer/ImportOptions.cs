@@ -83,6 +83,12 @@ public sealed class ImportOptions
     public bool TitleIndexOnly { get; set; }
 
     /// <summary>
+    /// Только сверка сумм и ставок в текстах с законами (D69, реестр Editorial/figures.json): что надо проверить — в журнал.
+    /// dotnet run --project src\GesetzPortal.Importer -- --Import:FiguresOnly=true --Import:ExitAfterRun=true
+    /// </summary>
+    public bool FiguresOnly { get; set; }
+
+    /// <summary>
     /// Только распознать нераспознанные ссылки между нормами (после изменения правил, D34), законы не загружать:
     /// dotnet run --project src\GesetzPortal.Importer -- --Import:ResolveOnly=true --Import:ExitAfterRun=true
     /// </summary>

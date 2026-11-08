@@ -28,7 +28,12 @@ public sealed record EditorialRepository(EditorialStore? Store)
     /// Реестр проверок для пометки «проверено редакцией» на страницах сайта: локально — файл репозитория (отметка видна сразу
     /// после кнопки «Проверено»), на сервере — реестр, встроенный при сборке.
     /// </summary>
-    public EditorialReviews Reviews() => Store?.Reviews() ?? EditorialReviews.Load();
+    public EditorialReviews Reviews() =>
+        (Store?.Reviews() ?? EditorialReviews.Load()) is var reviews && FlaggedTexts?.Invoke() is { Count: > 0 } flagged
+            ? reviews.Without(flagged) : reviews;
+
+    /// <summary>Тексты с цифрой «проверить» (D69, <see cref="FigureFlags"/>): у них пометка «проверено редакцией» не показывается.</summary>
+    public Func<IReadOnlySet<(string Kind, string Id)>>? FlaggedTexts { get; init; }
 }
 
 public static class EditorialAccess
