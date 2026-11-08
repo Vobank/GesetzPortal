@@ -14,6 +14,10 @@
   // Бесплатные консультации после первого входа по e-mail (Q4, предложение — вариант 3; 0 — без бесплатных).
   // Число меняется здесь; при числе не от 2 до 4 поправьте окончание в ru.freeTitle и ru.freeCredits («ответа»)
   "freeCreditsOnSignup": 3,
+  // Общий месячный потолок бесплатных ответов (Q4, вариант 3; 08.11.2026): сколько бесплатных ответов можно раздать
+  // новым аккаунтам за календарный месяц (по Берлину). Дошли до потолка — новые аккаунты до 1-го числа без бесплатных.
+  // 300 ответов ≈ $21 при ~$0,07 за ответ Opus (C14). 0 — без потолка.
+  "freeCreditsMonthlyCap": 300,
   // Списывать ли консультацию, если ответа по существу не было (нет основания, вне темы, модель недоступна)
   "chargeRefusals": false,
   // Срок отзыва в днях (§ 355 Abs. 2 BGB) — пока он идёт, в «Мой остаток» видна кнопка «Vertrag widerrufen» (§ 356a BGB)
@@ -37,6 +41,7 @@
       "perAnswer": "{0} je Auskunft",
       "price": "{0} inkl. {1} % MwSt.",
       "freeCredits": "Nach der ersten Anmeldung erhalten Sie {0} Auskünfte kostenlos.",
+      "freeSoldOut": "Die kostenlosen Auskünfte für diesen Monat sind vergeben – ab dem 1. gibt es wieder welche. Pakete sind weiter erhältlich.",
       "noChargeRefusals": "Kommt keine Auskunft zustande (keine passende Vorschrift, Frage nicht zum deutschen Bundesrecht, Dienst nicht verfügbar), wird nichts abgezogen.",
       "choose": "Auswählen",
       "freeTitle": "{0} Auskünfte kostenlos nach der Anmeldung",
@@ -131,6 +136,7 @@
       "perAnswer": "{0} за ответ",
       "price": "{0} с НДС {1} %",
       "freeCredits": "После первого входа — {0} ответа бесплатно.",
+      "freeSoldOut": "Бесплатные ответы на этот месяц закончились — с 1-го числа будут снова. Пакеты можно купить как обычно.",
       "noChargeRefusals": "Если ответа не получилось (нет подходящей нормы, вопрос не о федеральном праве Германии, сервис недоступен), ничего не списывается.",
       "choose": "Выбрать",
       "freeTitle": "{0} ответа бесплатно после входа",

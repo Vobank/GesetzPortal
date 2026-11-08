@@ -229,6 +229,45 @@ public class CreditLedgerDbTests
         });
     }
 
+    // Общий месячный потолок бесплатных (Q4, вариант 3; 08.11.2026): месяц — по Берлину
+    [DbFact]
+    public async Task Free_answers_stop_at_the_monthly_cap_and_return_next_month_in_Berlin()
+    {
+        await WithTempDatabaseAsync(async options =>
+        {
+            var loaded = PackageOffer.Load();
+            var offer = new PackageOffer
+            {
+                TermsVersion = loaded.TermsVersion, Currency = loaded.Currency, VatPercent = loaded.VatPercent,
+                FreeCreditsOnSignup = 3, FreeCreditsMonthlyCap = 6, Packages = loaded.Packages, Texts = loaded.Texts,
+            };
+            // 30.11.2026, 23:30 по Берлину (UTC+1) — ещё ноябрь
+            var time = new ManualTime(new DateTimeOffset(2026, 11, 30, 22, 30, 0, TimeSpan.Zero));
+            var ct = CancellationToken.None;
+            async Task<int> SignIn(string email)
+            {
+                await using var db = new GesetzPortalDbContext(options);
+                var ledger = new CreditLedger(db, offer, time);
+                return await ledger.BalanceAsync((await ledger.SignInAsync(email, ct)).Id, ct);
+            }
+            async Task<bool> Available()
+            {
+                await using var db = new GesetzPortalDbContext(options);
+                return await new CreditLedger(db, offer, time).FreeAvailableAsync(ct);
+            }
+
+            Assert.Equal(3, await SignIn("a@example.de"));
+            Assert.Equal(3, await SignIn("b@example.de"));
+            Assert.False(await Available());
+            Assert.Equal(0, await SignIn("c@example.de"));          // потолок 6 достигнут — без бесплатных
+
+            time.Now = new DateTimeOffset(2026, 11, 30, 23, 30, 0, TimeSpan.Zero); // 01.12.2026, 00:30 в Берлине
+            Assert.True(await Available());
+            Assert.Equal(3, await SignIn("d@example.de"));
+            Assert.Equal(0, await SignIn("c@example.de"));          // уже есть аккаунт — новых бесплатных нет
+        });
+    }
+
     [DbFact]
     public async Task Login_links_are_limited_per_hour_and_expire()
     {

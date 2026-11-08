@@ -33,7 +33,12 @@
             <p class="lede">@X("packagesLead")</p>
         </header>
 
-        @if (Offer.FreeCreditsOnSignup > 0)
+        @if (Offer.FreeCreditsOnSignup > 0 && !_freeAvailable && !_signedIn)
+        {
+            @* Общий месячный потолок бесплатных достигнут (Q4, вариант 3) — честно, без кнопки «бесплатно» *@
+            <p class="note package-free-soldout">@X("freeSoldOut")</p>
+        }
+        else if (Offer.FreeCreditsOnSignup > 0)
         {
             <section class="package-free" aria-labelledby="package-free">
                 <div>
@@ -111,6 +116,7 @@
     private AnswerSections _sections = null!;
     private GesetzPortal.Web.Consultation.AnswerHtml _html = null!;
     private bool _signedIn;
+    private bool _freeAvailable = true;
 
     private string TextLang => Offer.TextLanguage(Lang);
     private string ExampleLang => Lang == "ru" ? "ru" : "de";
@@ -133,5 +139,6 @@
         _sections = AnswerParser.Split(_example.Answer);
         _html = PackageExample.Html(_example, Lang, T["AnswerUnchecked"], T["NewTabHint"]);
         _signedIn = await AccountSession.CurrentAsync(HttpContext, Ledger, HttpContext?.RequestAborted ?? default) is not null;
+        _freeAvailable = await Ledger.FreeAvailableAsync(HttpContext?.RequestAborted ?? default);
     }
 }

@@ -34,7 +34,9 @@ public sealed class CreditLedger(GesetzPortalDbContext db, PackageOffer offer, T
         var now = time.GetUtcNow();
         var account = new CustomerAccount { Id = Guid.NewGuid(), Email = email, CreatedAt = now };
         db.CustomerAccounts.Add(account);
-        if (offer.FreeCreditsOnSignup > 0)
+        // Бесплатные — пока не достигнут общий месячный потолок (Q4, вариант 3). Два входа в одну секунду могут превысить
+        // потолок на одну раздачу — допустимо (это предел расходов, а не счёт)
+        if (offer.FreeCreditsOnSignup > 0 && await FreeAvailableAsync(ct))
             db.CreditEntries.Add(new CreditEntry { AccountId = account.Id, Kind = CreditEntryKind.FreeGrant, Credits = offer.FreeCreditsOnSignup, CreatedAt = now });
         try
         {
@@ -48,6 +50,29 @@ public sealed class CreditLedger(GesetzPortalDbContext db, PackageOffer offer, T
             return await db.CustomerAccounts.FirstAsync(a => a.Email == email, ct);
         }
     }
+
+    private static readonly TimeZoneInfo Berlin = TimeZoneInfo.FindSystemTimeZoneById("Europe/Berlin");
+
+    /// <summary>Начало текущего месяца по Берлину — в UTC.</summary>
+    private DateTimeOffset MonthStartUtc()
+    {
+        var berlin = TimeZoneInfo.ConvertTime(time.GetUtcNow(), Berlin);
+        var start = new DateTime(berlin.Year, berlin.Month, 1, 0, 0, 0, DateTimeKind.Unspecified);
+        return new DateTimeOffset(start, Berlin.GetUtcOffset(start)).ToUniversalTime();
+    }
+
+    /// <summary>Сколько бесплатных ответов роздано новым аккаунтам в этом месяце (по Берлину).</summary>
+    public async Task<int> FreeGrantedThisMonthAsync(CancellationToken ct)
+    {
+        var from = MonthStartUtc();
+        return await db.CreditEntries.Where(e => e.Kind == CreditEntryKind.FreeGrant && e.CreatedAt >= from)
+            .SumAsync(e => (int?)e.Credits, ct) ?? 0;
+    }
+
+    /// <summary>Получит ли новый аккаунт бесплатные ответы сейчас (месячный потолок не достигнут).</summary>
+    public async Task<bool> FreeAvailableAsync(CancellationToken ct) =>
+        offer.FreeCreditsOnSignup > 0
+        && (offer.FreeCreditsMonthlyCap <= 0 || await FreeGrantedThisMonthAsync(ct) + offer.FreeCreditsOnSignup <= offer.FreeCreditsMonthlyCap);
 
     /// <summary>Живой аккаунт (не удалённый).</summary>
     public Task<CustomerAccount?> FindAsync(Guid accountId, CancellationToken ct) =>
