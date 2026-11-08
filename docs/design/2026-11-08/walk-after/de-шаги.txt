@@ -1,0 +1,9 @@
+главная	/de	h1: Deutsche Gesetze – verständlich und in Ihrer Sprache	вверх: —
+поиск	/de/suche/hAB6-skIljOJ	h1: Suche	вверх: ‹ Startseite
+искать-точнее	/de/suche/fovOQRUY8Fhx	h1: Suche	вверх: ‹ Startseite
+норма	/de/gesetze/bgb/573	h1: § 573Ordentliche Kündigung des Vermieters	вверх: ‹ BGB – Inhaltsübersicht
+тема	/de/themen/wohnen	h1: Wohnen und Miete	вверх: ‹ Themen
+тест	/de/lernen/einbuergerungstest	h1: Test „Leben in Deutschland“ – Vorbereitung	вверх: ‹ Startseite
+вопрос	/de/frage	h1: Frage zum Bundesrecht	вверх: ‹ Startseite
+пакеты	/de/pakete	h1: Pakete für Auskünfte	вверх: ‹ Startseite
+назад	/de/frage	h1: Frage zum Bundesrecht	вверх: ‹ Startseite

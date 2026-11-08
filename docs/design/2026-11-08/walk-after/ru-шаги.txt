@@ -1,0 +1,9 @@
+главная	/ru	h1: Законы Германии — понятно и на вашем языке	вверх: —
+поиск	/ru/suche/9SBw4FAk6AhO	h1: Поиск	вверх: ‹ Главная
+искать-точнее	/ru/suche/OFddRrr516Rp	h1: Поиск	вверх: ‹ Главная
+норма	/ru/gesetze/bgb/573	h1: § 573Ordentliche Kündigung des Vermieters	вверх: ‹ BGB — оглавление
+тема	/ru/themen/wohnen	h1: Жильё и аренда	вверх: ‹ Темы
+тест	/ru/lernen/einbuergerungstest	h1: Подготовка к тесту «Leben in Deutschland»	вверх: ‹ Главная
+вопрос	/ru/frage	h1: Вопрос о федеральном праве	вверх: ‹ Главная
+пакеты	/ru/pakete	h1: Пакеты ответов	вверх: ‹ Главная
+назад	/ru/frage	h1: Вопрос о федеральном праве	вверх: ‹ Главная

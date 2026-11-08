@@ -405,7 +405,7 @@
     /// </summary>
     private RenderFragment AiPicked() => __builder =>
     {
-        if (_result is { } r && (r.Rewritten is not null || r.NormCandidates.Count > 0)) { <p class="search-ai-note">@T["SearchAiPicked"]</p> }
+        if (_result is { } r && (r.Rewritten is not null || r.NormCandidates.Count > 0)) { <StatusNote Class="search-ai-note" Items="@([T["SearchAiPicked"].Value])" /> }
     };
 
     /// <summary>Одна пометка над списком: переводы заголовков — автоматические.</summary>

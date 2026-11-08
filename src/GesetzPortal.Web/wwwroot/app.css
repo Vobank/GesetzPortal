@@ -1119,8 +1119,10 @@ a.gp-ref:hover { text-decoration-color: currentColor; }
 .glossary__definition { font-family: var(--font-text); }
 
 /* ---------- Результаты поиска (D13, пункт 4.1 задания по дизайну) ---------- */
+/* «‹ Главная» на страницах поиска, вопроса, ошибки — тем же видом, что «‹ …» в цепочке (.trail__up; задание 08.11.2026, п. 9) */
 .back-link { margin-block-end: var(--space-4); font-size: 0.9375rem; }
-.back-link a { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: none; }
+.back-link a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; text-decoration: none; }
+@media (max-width: 40rem) { .back-link { margin-block-end: var(--space-2); } }
 .back-link a:hover { text-decoration: underline; }
 
 .search-page h1 { font-family: var(--font-ui); font-size: 1.75rem; font-weight: 600; margin-block-end: var(--space-4); }
@@ -1234,7 +1236,7 @@ a.gp-ref:hover { text-decoration-color: currentColor; }
 .search-precise button { min-height: var(--tap); }
 
 /* Подпись после «Искать точнее» (S21): спокойная строка, без значков */
-.search-ai-note { margin: 0 0 var(--space-3); color: var(--ink-soft); font-size: 0.9375rem; }
+.search-ai-note { margin-block: var(--space-2) var(--space-3); }
 
 /* Вопрос о праве земель (Q27): та же рамка, что у «Подходящих норм не нашли»; порталы 16 земель — свёрнуто */
 .land-law {

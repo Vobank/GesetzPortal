@@ -29,7 +29,7 @@
        две одинаковые области для программ чтения с экрана (axe: landmark-unique, 05.11.2026) *@
     <div class="learn-section">
         <p>@T["LearnRules"] <span class="learn-ref">@T["LearnRulesSource"] <a href="@Citation.UrlFor(Lang, "einbtestv", "1")">§ 1 EinbTestV</a></span></p>
-        <p class="note">@T["LearnGerman"] @T["LearnSource", Catalog.Meta.BamfStand] @T["LearnExplanationsStatus", Explained, Catalog.Questions.Count]</p>
+        <p class="note">@T["LearnGerman"] @T["LearnSource", Catalog.Meta.BamfStand] @if (Explained < Catalog.Questions.Count) { @T["LearnExplanationsStatus", Explained, Catalog.Questions.Count] }</p>
     </div>
 
     <section class="learn-section" aria-labelledby="topics">
