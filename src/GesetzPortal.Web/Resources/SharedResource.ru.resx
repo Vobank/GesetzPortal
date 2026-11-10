@@ -413,4 +413,48 @@
   <data name="AnswerWaitNote" xml:space="preserve"><value>Обычно 15–30 секунд, иногда до минуты.</value></data>
   <data name="AnswerWaitNorms" xml:space="preserve"><value>Найденные нормы — ответ готовится по ним</value></data>
   <data name="AnswerTimeout" xml:space="preserve"><value>Сервис не ответил, ответ не списан, попробуйте ещё раз.</value></data>
+  <data name="Mail_LinkFallback" xml:space="preserve"><value>Если кнопка не работает, скопируйте эту ссылку в браузер:</value></data>
+  <data name="Mail_Footer" xml:space="preserve"><value>Это служебное письмо GesetzPortal. Оно пришло, потому что с вашим адресом выполнено действие в аккаунте. Рассылок мы не делаем.</value></data>
+  <data name="Mail_Tagline" xml:space="preserve"><value>GesetzPortal — правовая информация о федеральном праве Германии. Не юридическая консультация (Rechtsberatung).</value></data>
+  <data name="Mail_Confirm_Subject" xml:space="preserve"><value>Подтвердите адрес e-mail</value></data>
+  <data name="Mail_Confirm_P1" xml:space="preserve"><value>Вы зарегистрировались на GesetzPortal. Чтобы завершить регистрацию, подтвердите, что это ваш адрес.</value></data>
+  <data name="Mail_Confirm_Button" xml:space="preserve"><value>Подтвердить адрес</value></data>
+  <data name="Mail_Confirm_Note" xml:space="preserve"><value>Ссылка действует 24 часа. Если вы не регистрировались, просто проигнорируйте письмо: без подтверждения аккаунт удаляется через 7 дней.</value></data>
+  <data name="Mail_Exists_Subject" xml:space="preserve"><value>Попытка регистрации с вашим адресом</value></data>
+  <data name="Mail_Exists_Heading" xml:space="preserve"><value>Этот адрес уже зарегистрирован</value></data>
+  <data name="Mail_Exists_P1" xml:space="preserve"><value>Кто-то — возможно, вы — пытался зарегистрироваться на GesetzPortal с этим адресом. Аккаунт с ним уже есть, новый не создан.</value></data>
+  <data name="Mail_Exists_P2" xml:space="preserve"><value>Если это были вы — войдите. Забыли пароль? На странице входа можно задать новый.</value></data>
+  <data name="Mail_Exists_Button" xml:space="preserve"><value>Войти</value></data>
+  <data name="Mail_Exists_Note" xml:space="preserve"><value>Если это были не вы, ничего делать не нужно: ваш аккаунт не изменён.</value></data>
+  <data name="Mail_Reset_Subject" xml:space="preserve"><value>Сброс пароля</value></data>
+  <data name="Mail_Reset_Heading" xml:space="preserve"><value>Новый пароль для GesetzPortal</value></data>
+  <data name="Mail_Reset_P1" xml:space="preserve"><value>Мы получили запрос на сброс пароля вашего аккаунта. Новый пароль можно задать по кнопке.</value></data>
+  <data name="Mail_Reset_Button" xml:space="preserve"><value>Задать новый пароль</value></data>
+  <data name="Mail_Reset_Note" xml:space="preserve"><value>Ссылка действует 1 час и срабатывает один раз. Если вы не запрашивали сброс, проигнорируйте письмо — пароль не изменится.</value></data>
+  <data name="Mail_PwChanged_Subject" xml:space="preserve"><value>Пароль изменён</value></data>
+  <data name="Mail_PwChanged_P1" xml:space="preserve"><value>Пароль вашего аккаунта GesetzPortal изменён {0} (время по Берлину). Вход на других устройствах закрыт.</value></data>
+  <data name="Mail_PwChanged_P2" xml:space="preserve"><value>Если это были не вы, сразу задайте новый пароль:</value></data>
+  <data name="Mail_PwChanged_Button" xml:space="preserve"><value>Восстановить пароль</value></data>
+  <data name="Mail_NewEmail_Subject" xml:space="preserve"><value>Подтвердите новый адрес e-mail</value></data>
+  <data name="Mail_NewEmail_P1" xml:space="preserve"><value>Вы попросили сменить адрес e-mail аккаунта GesetzPortal на этот. Новый адрес начнёт действовать только после подтверждения.</value></data>
+  <data name="Mail_NewEmail_Button" xml:space="preserve"><value>Подтвердить новый адрес</value></data>
+  <data name="Mail_NewEmail_Note" xml:space="preserve"><value>Ссылка действует 24 часа. Если вы этого не делали, проигнорируйте письмо.</value></data>
+  <data name="Mail_EmailChanged_Subject" xml:space="preserve"><value>Адрес e-mail аккаунта изменён</value></data>
+  <data name="Mail_EmailChanged_P1" xml:space="preserve"><value>Адрес e-mail вашего аккаунта GesetzPortal изменён на {0} — {1} (время по Берлину). Письма теперь приходят на новый адрес.</value></data>
+  <data name="Mail_EmailChanged_P2" xml:space="preserve"><value>Если это были не вы, нажмите кнопку: смена отменится, вход закроется на всех устройствах. После этого задайте новый пароль.</value></data>
+  <data name="Mail_EmailChanged_Button" xml:space="preserve"><value>Это был не я</value></data>
+  <data name="Mail_EmailChanged_Note" xml:space="preserve"><value>Ссылка действует 7 дней.</value></data>
+  <data name="Mail_Security_Subject" xml:space="preserve"><value>Изменены настройки входа</value></data>
+  <data name="Mail_Security_P1" xml:space="preserve"><value>{0} Время: {1} (по Берлину).</value></data>
+  <data name="Mail_Security_P2" xml:space="preserve"><value>Если это были не вы, сразу смените пароль и проверьте раздел «Безопасность» в аккаунте.</value></data>
+  <data name="Mail_Security_Button" xml:space="preserve"><value>Открыть «Безопасность»</value></data>
+  <data name="Mail_Security_2faOn" xml:space="preserve"><value>Включён двухфакторный вход.</value></data>
+  <data name="Mail_Security_2faOff" xml:space="preserve"><value>Двухфакторный вход выключен.</value></data>
+  <data name="Mail_Security_RecoveryCodes" xml:space="preserve"><value>Созданы новые резервные коды, старые больше не действуют.</value></data>
+  <data name="Mail_Security_PasskeyAdded" xml:space="preserve"><value>Добавлен ключ доступа (passkey) «{0}».</value></data>
+  <data name="Mail_Security_PasskeyRemoved" xml:space="preserve"><value>Удалён ключ доступа (passkey) «{0}».</value></data>
+  <data name="Mail_Deleted_Subject" xml:space="preserve"><value>Аккаунт удалён</value></data>
+  <data name="Mail_Deleted_P1" xml:space="preserve"><value>Ваш аккаунт GesetzPortal удалён {0} (время по Берлину). Вопросы, ответы и данные для входа удалены. Квитанции об оплате мы храним без вашего адреса столько, сколько требует закон.</value></data>
+  <data name="Mail_Deleted_P2" xml:space="preserve"><value>Это последнее письмо на этот адрес.</value></data>
+  <data name="Mail_Withdrawal_Note" xml:space="preserve"><value>Сохраните это письмо: это подтверждение, что ваш отзыв договора получен (§ 356a Abs. 4 BGB).</value></data>
 </root>

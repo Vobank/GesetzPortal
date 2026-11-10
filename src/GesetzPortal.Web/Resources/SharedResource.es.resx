@@ -415,4 +415,48 @@
   <data name="AnswerWaitNote" xml:space="preserve"><value>Normalmente 15–30 segundos, a veces hasta un minuto.</value><comment>не проверено</comment></data>
   <data name="AnswerWaitNorms" xml:space="preserve"><value>Normas encontradas: la respuesta se basa en ellas</value><comment>не проверено</comment></data>
   <data name="AnswerTimeout" xml:space="preserve"><value>El servicio no respondió, la respuesta no se ha descontado; vuelva a intentarlo.</value><comment>не проверено</comment></data>
+  <data name="Mail_LinkFallback" xml:space="preserve"><value>Si el botón no funciona, copie este enlace en su navegador:</value><comment>не проверено</comment></data>
+  <data name="Mail_Footer" xml:space="preserve"><value>Este es un correo de servicio de GesetzPortal. Lo recibe porque se realizó una acción en la cuenta con su dirección. No enviamos boletines.</value><comment>не проверено</comment></data>
+  <data name="Mail_Tagline" xml:space="preserve"><value>GesetzPortal – información jurídica sobre el derecho federal alemán. No es asesoramiento jurídico (Rechtsberatung).</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_Subject" xml:space="preserve"><value>Confirme su dirección de correo electrónico</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_P1" xml:space="preserve"><value>Se ha registrado en GesetzPortal. Para completar el registro, confirme que esta es su dirección.</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_Button" xml:space="preserve"><value>Confirmar dirección</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_Note" xml:space="preserve"><value>El enlace es válido durante 24 horas. Si no se ha registrado, ignore este correo: sin confirmación, la cuenta se elimina a los 7 días.</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Subject" xml:space="preserve"><value>Intento de registro con su dirección</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Heading" xml:space="preserve"><value>Esta dirección ya está registrada</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_P1" xml:space="preserve"><value>Alguien – quizá usted – intentó registrarse en GesetzPortal con esta dirección. Ya existe una cuenta con ella; no se ha creado otra.</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_P2" xml:space="preserve"><value>Si fue usted, inicie sesión. ¿Ha olvidado la contraseña? En la página de inicio de sesión puede establecer una nueva.</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Button" xml:space="preserve"><value>Iniciar sesión</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Note" xml:space="preserve"><value>Si no fue usted, no tiene que hacer nada: su cuenta no se ha modificado.</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Subject" xml:space="preserve"><value>Restablecer la contraseña</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Heading" xml:space="preserve"><value>Nueva contraseña para GesetzPortal</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_P1" xml:space="preserve"><value>Hemos recibido una solicitud para restablecer la contraseña de su cuenta. Con el botón puede establecer una nueva.</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Button" xml:space="preserve"><value>Establecer nueva contraseña</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Note" xml:space="preserve"><value>El enlace es válido durante 1 hora y funciona una sola vez. Si no lo ha solicitado, ignore este correo: su contraseña no cambiará.</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_Subject" xml:space="preserve"><value>Su contraseña ha sido cambiada</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_P1" xml:space="preserve"><value>La contraseña de su cuenta de GesetzPortal se cambió el {0} (hora de Berlín). Se ha cerrado la sesión en otros dispositivos.</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_P2" xml:space="preserve"><value>Si no fue usted, establezca de inmediato una nueva contraseña:</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_Button" xml:space="preserve"><value>Restablecer contraseña</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_Subject" xml:space="preserve"><value>Confirme su nueva dirección de correo electrónico</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_P1" xml:space="preserve"><value>Ha pedido cambiar la dirección de correo de su cuenta de GesetzPortal por esta. La nueva dirección solo será válida tras la confirmación.</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_Button" xml:space="preserve"><value>Confirmar nueva dirección</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_Note" xml:space="preserve"><value>El enlace es válido durante 24 horas. Si no lo ha solicitado, ignore este correo.</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_Subject" xml:space="preserve"><value>La dirección de correo de su cuenta ha sido cambiada</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_P1" xml:space="preserve"><value>La dirección de correo de su cuenta de GesetzPortal se cambió a {0} el {1} (hora de Berlín). Los correos llegan ahora a la nueva dirección.</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_P2" xml:space="preserve"><value>Si no fue usted, pulse el botón: el cambio se deshará y se cerrará la sesión en todos los dispositivos. Después, establezca una nueva contraseña.</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_Button" xml:space="preserve"><value>No fui yo</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_Note" xml:space="preserve"><value>El enlace es válido durante 7 días.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_Subject" xml:space="preserve"><value>Se ha cambiado la configuración de inicio de sesión</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_P1" xml:space="preserve"><value>{0} Hora: {1} (hora de Berlín).</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_P2" xml:space="preserve"><value>Si no fue usted, cambie de inmediato la contraseña y revise la sección «Seguridad» de su cuenta.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_Button" xml:space="preserve"><value>Abrir «Seguridad»</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_2faOn" xml:space="preserve"><value>Se ha activado el inicio de sesión en dos pasos.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_2faOff" xml:space="preserve"><value>Se ha desactivado el inicio de sesión en dos pasos.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_RecoveryCodes" xml:space="preserve"><value>Se han creado nuevos códigos de recuperación; los antiguos ya no sirven.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_PasskeyAdded" xml:space="preserve"><value>Se ha añadido una clave de acceso (passkey): «{0}».</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_PasskeyRemoved" xml:space="preserve"><value>Se ha eliminado una clave de acceso (passkey): «{0}».</value><comment>не проверено</comment></data>
+  <data name="Mail_Deleted_Subject" xml:space="preserve"><value>Su cuenta ha sido eliminada</value><comment>не проверено</comment></data>
+  <data name="Mail_Deleted_P1" xml:space="preserve"><value>Su cuenta de GesetzPortal se eliminó el {0} (hora de Berlín). Se han eliminado las preguntas, las respuestas y los datos de acceso. Conservamos los recibos de pago sin su dirección durante el tiempo que exige la ley.</value><comment>не проверено</comment></data>
+  <data name="Mail_Deleted_P2" xml:space="preserve"><value>Este es el último correo a esta dirección.</value><comment>не проверено</comment></data>
+  <data name="Mail_Withdrawal_Note" xml:space="preserve"><value>Conserve este correo: confirma la recepción de su desistimiento (§ 356a Abs. 4 BGB).</value><comment>не проверено</comment></data>
 </root>

@@ -415,4 +415,48 @@
   <data name="AnswerWaitNote" xml:space="preserve"><value>De obicei 15–30 de secunde, uneori până la un minut.</value><comment>не проверено</comment></data>
   <data name="AnswerWaitNorms" xml:space="preserve"><value>Prevederi găsite – răspunsul se bazează pe ele</value><comment>не проверено</comment></data>
   <data name="AnswerTimeout" xml:space="preserve"><value>Serviciul nu a răspuns, răspunsul nu a fost scăzut – încercați din nou.</value><comment>не проверено</comment></data>
+  <data name="Mail_LinkFallback" xml:space="preserve"><value>Dacă butonul nu funcționează, copiați acest link în browser:</value><comment>не проверено</comment></data>
+  <data name="Mail_Footer" xml:space="preserve"><value>Acesta este un e-mail de serviciu GesetzPortal. L-ați primit pentru că a fost efectuată o acțiune în cont cu adresa dumneavoastră. Nu trimitem buletine informative.</value><comment>не проверено</comment></data>
+  <data name="Mail_Tagline" xml:space="preserve"><value>GesetzPortal – informații juridice despre dreptul federal german. Nu constituie consultanță juridică (Rechtsberatung).</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_Subject" xml:space="preserve"><value>Vă rugăm să confirmați adresa de e-mail</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_P1" xml:space="preserve"><value>V-ați înregistrat pe GesetzPortal. Pentru a finaliza înregistrarea, confirmați că aceasta este adresa dumneavoastră.</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_Button" xml:space="preserve"><value>Confirmă adresa</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_Note" xml:space="preserve"><value>Linkul este valabil 24 de ore. Dacă nu v-ați înregistrat, ignorați acest e-mail: fără confirmare, contul este șters după 7 zile.</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Subject" xml:space="preserve"><value>Încercare de înregistrare cu adresa dumneavoastră</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Heading" xml:space="preserve"><value>Această adresă este deja înregistrată</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_P1" xml:space="preserve"><value>Cineva – poate dumneavoastră – a încercat să se înregistreze pe GesetzPortal cu această adresă. Un cont cu această adresă există deja; nu s-a creat unul nou.</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_P2" xml:space="preserve"><value>Dacă ați fost dumneavoastră, autentificați-vă. Ați uitat parola? Pe pagina de autentificare puteți seta una nouă.</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Button" xml:space="preserve"><value>Autentificare</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Note" xml:space="preserve"><value>Dacă nu ați fost dumneavoastră, nu trebuie să faceți nimic: contul nu a fost modificat.</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Subject" xml:space="preserve"><value>Resetarea parolei</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Heading" xml:space="preserve"><value>Parolă nouă pentru GesetzPortal</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_P1" xml:space="preserve"><value>Am primit o solicitare de resetare a parolei contului dumneavoastră. Puteți seta una nouă folosind butonul.</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Button" xml:space="preserve"><value>Setează o parolă nouă</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Note" xml:space="preserve"><value>Linkul este valabil 1 oră și funcționează o singură dată. Dacă nu ați solicitat acest lucru, ignorați e-mailul – parola nu se schimbă.</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_Subject" xml:space="preserve"><value>Parola a fost schimbată</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_P1" xml:space="preserve"><value>Parola contului dumneavoastră GesetzPortal a fost schimbată la {0} (ora Berlinului). Ați fost deconectat pe celelalte dispozitive.</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_P2" xml:space="preserve"><value>Dacă nu ați fost dumneavoastră, setați imediat o parolă nouă:</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_Button" xml:space="preserve"><value>Resetează parola</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_Subject" xml:space="preserve"><value>Vă rugăm să confirmați noua adresă de e-mail</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_P1" xml:space="preserve"><value>Ați solicitat schimbarea adresei de e-mail a contului GesetzPortal cu aceasta. Noua adresă intră în vigoare doar după confirmare.</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_Button" xml:space="preserve"><value>Confirmă noua adresă</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_Note" xml:space="preserve"><value>Linkul este valabil 24 de ore. Dacă nu ați solicitat acest lucru, ignorați e-mailul.</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_Subject" xml:space="preserve"><value>Adresa de e-mail a contului a fost schimbată</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_P1" xml:space="preserve"><value>Adresa de e-mail a contului dumneavoastră GesetzPortal a fost schimbată în {0} la {1} (ora Berlinului). E-mailurile ajung acum la noua adresă.</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_P2" xml:space="preserve"><value>Dacă nu ați fost dumneavoastră, apăsați butonul: schimbarea se anulează și sunteți deconectat pe toate dispozitivele. Apoi setați o parolă nouă.</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_Button" xml:space="preserve"><value>Nu am fost eu</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_Note" xml:space="preserve"><value>Linkul este valabil 7 zile.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_Subject" xml:space="preserve"><value>Setările de autentificare au fost modificate</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_P1" xml:space="preserve"><value>{0} Ora: {1} (ora Berlinului).</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_P2" xml:space="preserve"><value>Dacă nu ați fost dumneavoastră, schimbați imediat parola și verificați secțiunea „Securitate” din cont.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_Button" xml:space="preserve"><value>Deschide „Securitate”</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_2faOn" xml:space="preserve"><value>Autentificarea în doi pași a fost activată.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_2faOff" xml:space="preserve"><value>Autentificarea în doi pași a fost dezactivată.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_RecoveryCodes" xml:space="preserve"><value>Au fost create coduri de recuperare noi; cele vechi nu mai sunt valabile.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_PasskeyAdded" xml:space="preserve"><value>A fost adăugată o cheie de acces (passkey): „{0}”.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_PasskeyRemoved" xml:space="preserve"><value>A fost eliminată o cheie de acces (passkey): „{0}”.</value><comment>не проверено</comment></data>
+  <data name="Mail_Deleted_Subject" xml:space="preserve"><value>Contul a fost șters</value><comment>не проверено</comment></data>
+  <data name="Mail_Deleted_P1" xml:space="preserve"><value>Contul dumneavoastră GesetzPortal a fost șters la {0} (ora Berlinului). Întrebările, răspunsurile și datele de autentificare au fost șterse. Chitanțele de plată le păstrăm fără adresa dumneavoastră atât cât cere legea.</value><comment>не проверено</comment></data>
+  <data name="Mail_Deleted_P2" xml:space="preserve"><value>Acesta este ultimul e-mail către această adresă.</value><comment>не проверено</comment></data>
+  <data name="Mail_Withdrawal_Note" xml:space="preserve"><value>Păstrați acest e-mail: confirmă primirea retragerii dumneavoastră (§ 356a Abs. 4 BGB).</value><comment>не проверено</comment></data>
 </root>

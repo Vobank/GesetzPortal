@@ -11,7 +11,7 @@ public interface IPackageMailer
 {
     Task SendLoginLinkAsync(string email, string url, CancellationToken ct);
 
-    Task SendWithdrawalReceiptAsync(string email, string text, CancellationToken ct);
+    Task SendWithdrawalReceiptAsync(string email, string lang, string text, CancellationToken ct);
 }
 
 /// <summary>
@@ -26,7 +26,7 @@ public sealed class DevelopmentLogMailer(ILogger<DevelopmentLogMailer> logger) :
         return Task.CompletedTask;
     }
 
-    public Task SendWithdrawalReceiptAsync(string email, string text, CancellationToken ct)
+    public Task SendWithdrawalReceiptAsync(string email, string lang, string text, CancellationToken ct)
     {
         logger.LogInformation("Разработка, письмо не отправлено. Подтверждение отзыва для {Email}: {Text}", email, text);
         return Task.CompletedTask;

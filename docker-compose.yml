@@ -1,4 +1,4 @@
-# База данных и модель эмбеддингов для GesetzPortal
+# База данных, модель эмбеддингов и почта для разработки (Mailpit) для GesetzPortal
 # Запуск:    docker compose up -d
 # Остановка: docker compose down   (данные сохраняются в томах pgdata и ollama)
 #
@@ -30,6 +30,19 @@ services:
       - "127.0.0.1:11434:11434"
     volumes:
       - ollama:/root/.ollama
+
+  # Mailpit — ловит письма сайта при разработке (аккаунты, 10.11.2026): настоящие письма не уходят никуда.
+  # Письма видны в браузере: http://localhost:8025. Лицензия MIT, без регистрации.
+  mailpit:
+    image: axllent/mailpit:v1.33.1
+    container_name: gesetzportal-mailpit
+    restart: unless-stopped
+    environment:
+      # Не ходить в интернет за проверкой новой версии
+      MP_DISABLE_VERSION_CHECK: "true"
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
 
 volumes:
   pgdata:

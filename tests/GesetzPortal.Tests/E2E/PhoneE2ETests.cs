@@ -97,7 +97,7 @@ public sealed class SiteFixture : IAsyncLifetime
             return Task.CompletedTask;
         }
 
-        public Task SendWithdrawalReceiptAsync(string email, string text, CancellationToken ct)
+        public Task SendWithdrawalReceiptAsync(string email, string lang, string text, CancellationToken ct)
         {
             WithdrawalReceipts[email] = text;
             return Task.CompletedTask;

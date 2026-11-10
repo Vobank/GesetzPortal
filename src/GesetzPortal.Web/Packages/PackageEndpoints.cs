@@ -114,7 +114,7 @@ public static class PackageEndpoints
                 if (name.Length == 0) return SeeOther(context, $"/{lang}/konto/widerruf/{id:N}?fehler=name");
                 if (await ledger.WithdrawAsync(id, account.Id, name, context.RequestAborted) is not { } result)
                     return SeeOther(context, $"/{lang}/konto/widerruf/{id:N}");
-                await mailer.SendWithdrawalReceiptAsync(email, WithdrawalText(offer, lang, result, email), context.RequestAborted);
+                await mailer.SendWithdrawalReceiptAsync(email, lang, WithdrawalText(offer, lang, result, email), context.RequestAborted);
                 return SeeOther(context, $"/{lang}/konto/widerruf/{id:N}");
             }));
 

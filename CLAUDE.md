@@ -93,7 +93,7 @@ Web→Core,Infrastructure,Ai; Tests→Core,Infrastructure,Ai,Web.
 ## Команды (PowerShell, из корня репозитория)
 
 ```powershell
-docker compose up -d                                   # база (gesetzportal-db, 5432) и Ollama (gesetzportal-ollama, 11434; на этой машине — на видеокарте через .env, S5)
+docker compose up -d                                   # база (gesetzportal-db, 5432), Ollama (gesetzportal-ollama, 11434; на этой машине — на видеокарте через .env, S5) и Mailpit (письма сайта — http://localhost:8025, D73; просмотр шаблонов — /dev/briefe)
 docker exec gesetzportal-ollama ollama pull bge-m3      # модель для поиска по смыслу (один раз, ~1,2 ГБ)
 dotnet build GesetzPortal.slnx
 dotnet test GesetzPortal.slnx

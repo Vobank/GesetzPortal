@@ -413,4 +413,48 @@
   <data name="AnswerWaitNote" xml:space="preserve"><value>Meist 15–30 Sekunden, manchmal bis zu einer Minute.</value></data>
   <data name="AnswerWaitNorms" xml:space="preserve"><value>Gefundene Vorschriften – die Auskunft stützt sich auf sie</value></data>
   <data name="AnswerTimeout" xml:space="preserve"><value>Der Dienst hat nicht geantwortet, die Auskunft wurde nicht abgebucht – versuchen Sie es bitte noch einmal.</value></data>
+  <data name="Mail_LinkFallback" xml:space="preserve"><value>Falls die Schaltfläche nicht funktioniert, kopieren Sie diesen Link in Ihren Browser:</value></data>
+  <data name="Mail_Footer" xml:space="preserve"><value>Dies ist eine Service-E-Mail von GesetzPortal. Sie erhalten sie, weil mit Ihrer Adresse eine Aktion im Konto ausgeführt wurde. Newsletter versenden wir nicht.</value></data>
+  <data name="Mail_Tagline" xml:space="preserve"><value>GesetzPortal – Rechtsinformation zum Bundesrecht. Keine Rechtsberatung.</value></data>
+  <data name="Mail_Confirm_Subject" xml:space="preserve"><value>Bitte bestätigen Sie Ihre E-Mail-Adresse</value></data>
+  <data name="Mail_Confirm_P1" xml:space="preserve"><value>Sie haben sich bei GesetzPortal registriert. Um die Registrierung abzuschließen, bestätigen Sie bitte, dass dies Ihre Adresse ist.</value></data>
+  <data name="Mail_Confirm_Button" xml:space="preserve"><value>E-Mail-Adresse bestätigen</value></data>
+  <data name="Mail_Confirm_Note" xml:space="preserve"><value>Der Link ist 24 Stunden gültig. Wenn Sie sich nicht registriert haben, ignorieren Sie diese E-Mail einfach: Ohne Bestätigung wird das Konto nach 7 Tagen gelöscht.</value></data>
+  <data name="Mail_Exists_Subject" xml:space="preserve"><value>Registrierungsversuch mit Ihrer Adresse</value></data>
+  <data name="Mail_Exists_Heading" xml:space="preserve"><value>Diese Adresse ist bereits registriert</value></data>
+  <data name="Mail_Exists_P1" xml:space="preserve"><value>Jemand – vielleicht Sie – wollte sich mit dieser Adresse bei GesetzPortal registrieren. Ein Konto mit dieser Adresse gibt es bereits; ein neues wurde nicht angelegt.</value></data>
+  <data name="Mail_Exists_P2" xml:space="preserve"><value>Wenn Sie das waren: Melden Sie sich an. Passwort vergessen? Auf der Anmeldeseite können Sie ein neues festlegen.</value></data>
+  <data name="Mail_Exists_Button" xml:space="preserve"><value>Anmelden</value></data>
+  <data name="Mail_Exists_Note" xml:space="preserve"><value>Wenn Sie das nicht waren, müssen Sie nichts tun: Ihr Konto wurde nicht verändert.</value></data>
+  <data name="Mail_Reset_Subject" xml:space="preserve"><value>Passwort zurücksetzen</value></data>
+  <data name="Mail_Reset_Heading" xml:space="preserve"><value>Neues Passwort für GesetzPortal</value></data>
+  <data name="Mail_Reset_P1" xml:space="preserve"><value>Wir haben eine Anfrage erhalten, das Passwort Ihres Kontos zurückzusetzen. Über die Schaltfläche legen Sie ein neues fest.</value></data>
+  <data name="Mail_Reset_Button" xml:space="preserve"><value>Neues Passwort festlegen</value></data>
+  <data name="Mail_Reset_Note" xml:space="preserve"><value>Der Link ist 1 Stunde gültig und funktioniert nur einmal. Wenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail – Ihr Passwort bleibt unverändert.</value></data>
+  <data name="Mail_PwChanged_Subject" xml:space="preserve"><value>Ihr Passwort wurde geändert</value></data>
+  <data name="Mail_PwChanged_P1" xml:space="preserve"><value>Das Passwort Ihres GesetzPortal-Kontos wurde am {0} (Berliner Zeit) geändert. Auf anderen Geräten wurden Sie abgemeldet.</value></data>
+  <data name="Mail_PwChanged_P2" xml:space="preserve"><value>Wenn Sie das nicht waren, legen Sie sofort ein neues Passwort fest:</value></data>
+  <data name="Mail_PwChanged_Button" xml:space="preserve"><value>Passwort zurücksetzen</value></data>
+  <data name="Mail_NewEmail_Subject" xml:space="preserve"><value>Bitte bestätigen Sie Ihre neue E-Mail-Adresse</value></data>
+  <data name="Mail_NewEmail_P1" xml:space="preserve"><value>Sie möchten die E-Mail-Adresse Ihres GesetzPortal-Kontos auf diese Adresse ändern. Die neue Adresse gilt erst nach der Bestätigung.</value></data>
+  <data name="Mail_NewEmail_Button" xml:space="preserve"><value>Neue Adresse bestätigen</value></data>
+  <data name="Mail_NewEmail_Note" xml:space="preserve"><value>Der Link ist 24 Stunden gültig. Wenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail.</value></data>
+  <data name="Mail_EmailChanged_Subject" xml:space="preserve"><value>Die E-Mail-Adresse Ihres Kontos wurde geändert</value></data>
+  <data name="Mail_EmailChanged_P1" xml:space="preserve"><value>Die E-Mail-Adresse Ihres GesetzPortal-Kontos wurde am {1} (Berliner Zeit) auf {0} geändert. E-Mails gehen ab jetzt an die neue Adresse.</value></data>
+  <data name="Mail_EmailChanged_P2" xml:space="preserve"><value>Wenn Sie das nicht waren, klicken Sie auf die Schaltfläche: Die Änderung wird rückgängig gemacht und Sie werden auf allen Geräten abgemeldet. Legen Sie danach ein neues Passwort fest.</value></data>
+  <data name="Mail_EmailChanged_Button" xml:space="preserve"><value>Das war ich nicht</value></data>
+  <data name="Mail_EmailChanged_Note" xml:space="preserve"><value>Der Link ist 7 Tage gültig.</value></data>
+  <data name="Mail_Security_Subject" xml:space="preserve"><value>Anmeldeeinstellungen geändert</value></data>
+  <data name="Mail_Security_P1" xml:space="preserve"><value>{0} Zeitpunkt: {1} (Berliner Zeit).</value></data>
+  <data name="Mail_Security_P2" xml:space="preserve"><value>Wenn Sie das nicht waren, ändern Sie sofort Ihr Passwort und prüfen Sie den Bereich „Sicherheit“ in Ihrem Konto.</value></data>
+  <data name="Mail_Security_Button" xml:space="preserve"><value>Sicherheit öffnen</value></data>
+  <data name="Mail_Security_2faOn" xml:space="preserve"><value>Die Zwei-Faktor-Anmeldung wurde eingeschaltet.</value></data>
+  <data name="Mail_Security_2faOff" xml:space="preserve"><value>Die Zwei-Faktor-Anmeldung wurde ausgeschaltet.</value></data>
+  <data name="Mail_Security_RecoveryCodes" xml:space="preserve"><value>Neue Wiederherstellungscodes wurden erstellt; die alten gelten nicht mehr.</value></data>
+  <data name="Mail_Security_PasskeyAdded" xml:space="preserve"><value>Ein Passkey wurde hinzugefügt: „{0}“.</value></data>
+  <data name="Mail_Security_PasskeyRemoved" xml:space="preserve"><value>Ein Passkey wurde entfernt: „{0}“.</value></data>
+  <data name="Mail_Deleted_Subject" xml:space="preserve"><value>Ihr Konto wurde gelöscht</value></data>
+  <data name="Mail_Deleted_P1" xml:space="preserve"><value>Ihr GesetzPortal-Konto wurde am {0} (Berliner Zeit) gelöscht. Fragen, Auskünfte und Anmeldedaten sind gelöscht. Zahlungsbelege bewahren wir ohne Ihre Adresse so lange auf, wie es gesetzlich vorgeschrieben ist.</value></data>
+  <data name="Mail_Deleted_P2" xml:space="preserve"><value>Dies ist die letzte E-Mail an diese Adresse.</value></data>
+  <data name="Mail_Withdrawal_Note" xml:space="preserve"><value>Bitte bewahren Sie diese E-Mail auf: Sie ist die Bestätigung, dass Ihr Widerruf eingegangen ist (§ 356a Abs. 4 BGB).</value></data>
 </root>

@@ -415,4 +415,48 @@
   <data name="AnswerWaitNote" xml:space="preserve"><value>Obično 15–30 sekundi, ponekad do minute.</value><comment>не проверено</comment></data>
   <data name="AnswerWaitNorms" xml:space="preserve"><value>Pronađeni propisi – odgovor se temelji na njima</value><comment>не проверено</comment></data>
   <data name="AnswerTimeout" xml:space="preserve"><value>Usluga nije odgovorila, odgovor nije naplaćen – pokušajte ponovno.</value><comment>не проверено</comment></data>
+  <data name="Mail_LinkFallback" xml:space="preserve"><value>Ako gumb ne radi, kopirajte ovu poveznicu u preglednik:</value><comment>не проверено</comment></data>
+  <data name="Mail_Footer" xml:space="preserve"><value>Ovo je servisna poruka GesetzPortala. Primili ste je jer je s vašom adresom izvršena radnja na računu. Ne šaljemo biltene.</value><comment>не проверено</comment></data>
+  <data name="Mail_Tagline" xml:space="preserve"><value>GesetzPortal – pravne informacije o njemačkom saveznom pravu. Nije pravni savjet (Rechtsberatung).</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_Subject" xml:space="preserve"><value>Potvrdite svoju adresu e-pošte</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_P1" xml:space="preserve"><value>Registrirali ste se na GesetzPortalu. Za dovršetak registracije potvrdite da je ovo vaša adresa.</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_Button" xml:space="preserve"><value>Potvrdi adresu</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_Note" xml:space="preserve"><value>Poveznica vrijedi 24 sata. Ako se niste registrirali, zanemarite ovu poruku: nepotvrđeni račun briše se nakon 7 dana.</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Subject" xml:space="preserve"><value>Pokušaj registracije s vašom adresom</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Heading" xml:space="preserve"><value>Ova je adresa već registrirana</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_P1" xml:space="preserve"><value>Netko – možda vi – pokušao se registrirati na GesetzPortalu s ovom adresom. Račun s tom adresom već postoji; novi nije otvoren.</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_P2" xml:space="preserve"><value>Ako ste to bili vi, prijavite se. Zaboravili ste lozinku? Na stranici za prijavu možete postaviti novu.</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Button" xml:space="preserve"><value>Prijava</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Note" xml:space="preserve"><value>Ako to niste bili vi, ne morate ništa poduzeti: vaš račun nije promijenjen.</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Subject" xml:space="preserve"><value>Ponovno postavljanje lozinke</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Heading" xml:space="preserve"><value>Nova lozinka za GesetzPortal</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_P1" xml:space="preserve"><value>Primili smo zahtjev za ponovno postavljanje lozinke vašeg računa. Novu lozinku postavite gumbom.</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Button" xml:space="preserve"><value>Postavi novu lozinku</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Note" xml:space="preserve"><value>Poveznica vrijedi 1 sat i radi samo jednom. Ako to niste zatražili, zanemarite poruku – lozinka se neće promijeniti.</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_Subject" xml:space="preserve"><value>Lozinka je promijenjena</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_P1" xml:space="preserve"><value>Lozinka vašeg GesetzPortal računa promijenjena je {0} (berlinsko vrijeme). Na drugim uređajima odjavljeni ste.</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_P2" xml:space="preserve"><value>Ako to niste bili vi, odmah postavite novu lozinku:</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_Button" xml:space="preserve"><value>Ponovno postavi lozinku</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_Subject" xml:space="preserve"><value>Potvrdite novu adresu e-pošte</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_P1" xml:space="preserve"><value>Zatražili ste promjenu adrese e-pošte GesetzPortal računa na ovu. Nova adresa vrijedi tek nakon potvrde.</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_Button" xml:space="preserve"><value>Potvrdi novu adresu</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_Note" xml:space="preserve"><value>Poveznica vrijedi 24 sata. Ako to niste zatražili, zanemarite ovu poruku.</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_Subject" xml:space="preserve"><value>Adresa e-pošte računa je promijenjena</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_P1" xml:space="preserve"><value>Adresa e-pošte vašeg GesetzPortal računa promijenjena je u {0} – {1} (berlinsko vrijeme). Poruke sada stižu na novu adresu.</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_P2" xml:space="preserve"><value>Ako to niste bili vi, kliknite gumb: promjena će se poništiti i bit ćete odjavljeni na svim uređajima. Zatim postavite novu lozinku.</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_Button" xml:space="preserve"><value>To nisam bio ja</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_Note" xml:space="preserve"><value>Poveznica vrijedi 7 dana.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_Subject" xml:space="preserve"><value>Promijenjene postavke prijave</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_P1" xml:space="preserve"><value>{0} Vrijeme: {1} (berlinsko).</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_P2" xml:space="preserve"><value>Ako to niste bili vi, odmah promijenite lozinku i provjerite odjeljak „Sigurnost” na računu.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_Button" xml:space="preserve"><value>Otvori „Sigurnost”</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_2faOn" xml:space="preserve"><value>Uključena je prijava u dva koraka.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_2faOff" xml:space="preserve"><value>Isključena je prijava u dva koraka.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_RecoveryCodes" xml:space="preserve"><value>Izrađeni su novi pričuvni kodovi; stari više ne vrijede.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_PasskeyAdded" xml:space="preserve"><value>Dodan je pristupni ključ (passkey) „{0}”.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_PasskeyRemoved" xml:space="preserve"><value>Uklonjen je pristupni ključ (passkey) „{0}”.</value><comment>не проверено</comment></data>
+  <data name="Mail_Deleted_Subject" xml:space="preserve"><value>Račun je izbrisan</value><comment>не проверено</comment></data>
+  <data name="Mail_Deleted_P1" xml:space="preserve"><value>Vaš GesetzPortal račun izbrisan je {0} (berlinsko vrijeme). Pitanja, odgovori i podaci za prijavu izbrisani su. Potvrde o plaćanju čuvamo bez vaše adrese onoliko dugo koliko zakon zahtijeva.</value><comment>не проверено</comment></data>
+  <data name="Mail_Deleted_P2" xml:space="preserve"><value>Ovo je posljednja poruka na ovu adresu.</value><comment>не проверено</comment></data>
+  <data name="Mail_Withdrawal_Note" xml:space="preserve"><value>Sačuvajte ovu poruku: potvrda je da je vaš raskid ugovora zaprimljen (§ 356a Abs. 4 BGB).</value><comment>не проверено</comment></data>
 </root>

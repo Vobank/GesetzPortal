@@ -68,7 +68,20 @@ builder.Services.AddSingleton<GesetzPortal.Web.Packages.LoginLinkLimiter>();
 // «Дела» (Q28): вопрос и уточнения; удаление по сроку — фоновая очистка (только при включённых пакетах)
 builder.Services.AddTransient<GesetzPortal.Infrastructure.Cases.CaseStore>();
 if (packageOptions.Enabled) builder.Services.AddHostedService<GesetzPortal.Web.Cases.CaseCleanupService>();
-builder.Services.AddSingleton<GesetzPortal.Infrastructure.Packages.IPackageMailer, GesetzPortal.Infrastructure.Packages.DevelopmentLogMailer>();
+// Почта (аккаунты, шаг 1, 10.11.2026): только служебные письма; у себя их ловит Mailpit (docker-compose.yml, Mail:Host),
+// без почтового сервера — письмо не отправляется (в журнал — только вид письма, без адреса и ссылки)
+var mailOptions = builder.Configuration.GetSection(GesetzPortal.Infrastructure.Mail.MailOptions.Section).Get<GesetzPortal.Infrastructure.Mail.MailOptions>()
+    ?? new GesetzPortal.Infrastructure.Mail.MailOptions();
+builder.Services.AddSingleton(mailOptions);
+if (mailOptions.Host is { Length: > 0 })
+    builder.Services.AddSingleton<GesetzPortal.Infrastructure.Mail.IMailSender, GesetzPortal.Infrastructure.Mail.SmtpMailSender>();
+else
+    builder.Services.AddSingleton<GesetzPortal.Infrastructure.Mail.IMailSender, GesetzPortal.Infrastructure.Mail.LogOnlyMailSender>();
+builder.Services.AddSingleton<GesetzPortal.Web.Mail.MailQueue>();
+builder.Services.AddHostedService<GesetzPortal.Web.Mail.MailQueueWorker>();
+builder.Services.AddSingleton<GesetzPortal.Web.Mail.MailComposer>();
+builder.Services.AddSingleton<GesetzPortal.Web.Mail.MailOutbox>();
+builder.Services.AddSingleton<GesetzPortal.Infrastructure.Packages.IPackageMailer, GesetzPortal.Web.Mail.QueuedPackageMailer>();
 builder.Services.AddSingleton<GesetzPortal.Infrastructure.Packages.IPaymentProvider, GesetzPortal.Infrastructure.Packages.TestPaymentProvider>();
 // Редакционная проверка и сообщения об ошибках для владельца (D46) — только локально, файлы репозитория
 var editorialOptions = builder.Configuration.GetSection(GesetzPortal.Web.Editorial.EditorialOptions.Section).Get<GesetzPortal.Web.Editorial.EditorialOptions>()
@@ -257,6 +270,8 @@ MissedQueries.Map(app);
 GesetzPortal.Web.Editorial.EditorialAccess.Map(app);
 GesetzPortal.Web.Editorial.EditorialAccess.MapMissedQueries(app);
 GesetzPortal.Web.Packages.PackageEndpoints.Map(app, packageOptions);
+// Просмотр писем с примерными данными — только у себя (Development): /dev/briefe, /dev/briefe/ru/confirm-email
+if (app.Environment.IsDevelopment()) GesetzPortal.Web.Mail.MailPreview.Map(app);
 
 // Проверка здоровья (D31): 200 — сайт и база работают, 503 — база недоступна. Для Docker и мониторинга; без подробностей.
 app.MapGet("/health", async (GesetzPortal.Infrastructure.Reading.SiteHealth health, HttpContext context) =>

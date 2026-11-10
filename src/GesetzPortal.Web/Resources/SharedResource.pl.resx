@@ -415,4 +415,48 @@
   <data name="AnswerWaitNote" xml:space="preserve"><value>Zwykle 15–30 sekund, czasem do minuty.</value><comment>не проверено</comment></data>
   <data name="AnswerWaitNorms" xml:space="preserve"><value>Znalezione przepisy – odpowiedź opiera się na nich</value><comment>не проверено</comment></data>
   <data name="AnswerTimeout" xml:space="preserve"><value>Usługa nie odpowiedziała, odpowiedź nie została pobrana – spróbuj ponownie.</value><comment>не проверено</comment></data>
+  <data name="Mail_LinkFallback" xml:space="preserve"><value>Jeśli przycisk nie działa, skopiuj ten link do przeglądarki:</value><comment>не проверено</comment></data>
+  <data name="Mail_Footer" xml:space="preserve"><value>To wiadomość serwisowa GesetzPortal. Otrzymujesz ją, ponieważ z Twoim adresem wykonano działanie na koncie. Nie wysyłamy newsletterów.</value><comment>не проверено</comment></data>
+  <data name="Mail_Tagline" xml:space="preserve"><value>GesetzPortal – informacja prawna o niemieckim prawie federalnym. Nie stanowi porady prawnej (Rechtsberatung).</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_Subject" xml:space="preserve"><value>Potwierdź swój adres e-mail</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_P1" xml:space="preserve"><value>Zarejestrowałeś się w GesetzPortal. Aby zakończyć rejestrację, potwierdź, że to Twój adres.</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_Button" xml:space="preserve"><value>Potwierdź adres</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_Note" xml:space="preserve"><value>Link jest ważny 24 godziny. Jeśli to nie Ty się rejestrowałeś, zignoruj tę wiadomość: niepotwierdzone konto zostanie usunięte po 7 dniach.</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Subject" xml:space="preserve"><value>Próba rejestracji z Twoim adresem</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Heading" xml:space="preserve"><value>Ten adres jest już zarejestrowany</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_P1" xml:space="preserve"><value>Ktoś – być może Ty – próbował zarejestrować się w GesetzPortal z tym adresem. Konto z tym adresem już istnieje; nowe nie zostało utworzone.</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_P2" xml:space="preserve"><value>Jeśli to Ty – zaloguj się. Nie pamiętasz hasła? Na stronie logowania możesz ustawić nowe.</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Button" xml:space="preserve"><value>Zaloguj się</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Note" xml:space="preserve"><value>Jeśli to nie Ty, nic nie musisz robić: Twoje konto nie zostało zmienione.</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Subject" xml:space="preserve"><value>Resetowanie hasła</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Heading" xml:space="preserve"><value>Nowe hasło do GesetzPortal</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_P1" xml:space="preserve"><value>Otrzymaliśmy prośbę o zresetowanie hasła do Twojego konta. Nowe hasło ustawisz przyciskiem.</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Button" xml:space="preserve"><value>Ustaw nowe hasło</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Note" xml:space="preserve"><value>Link jest ważny 1 godzinę i działa tylko raz. Jeśli to nie Ty o to prosiłeś, zignoruj wiadomość – hasło się nie zmieni.</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_Subject" xml:space="preserve"><value>Hasło zostało zmienione</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_P1" xml:space="preserve"><value>Hasło do Twojego konta GesetzPortal zostało zmienione {0} (czas berliński). Na innych urządzeniach zostałeś wylogowany.</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_P2" xml:space="preserve"><value>Jeśli to nie Ty, natychmiast ustaw nowe hasło:</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_Button" xml:space="preserve"><value>Zresetuj hasło</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_Subject" xml:space="preserve"><value>Potwierdź nowy adres e-mail</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_P1" xml:space="preserve"><value>Poprosiłeś o zmianę adresu e-mail konta GesetzPortal na ten. Nowy adres zacznie obowiązywać dopiero po potwierdzeniu.</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_Button" xml:space="preserve"><value>Potwierdź nowy adres</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_Note" xml:space="preserve"><value>Link jest ważny 24 godziny. Jeśli to nie Ty, zignoruj tę wiadomość.</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_Subject" xml:space="preserve"><value>Adres e-mail konta został zmieniony</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_P1" xml:space="preserve"><value>Adres e-mail Twojego konta GesetzPortal został zmieniony na {0} – {1} (czas berliński). Wiadomości trafiają teraz na nowy adres.</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_P2" xml:space="preserve"><value>Jeśli to nie Ty, kliknij przycisk: zmiana zostanie cofnięta, a Ty zostaniesz wylogowany na wszystkich urządzeniach. Potem ustaw nowe hasło.</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_Button" xml:space="preserve"><value>To nie byłem ja</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_Note" xml:space="preserve"><value>Link jest ważny 7 dni.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_Subject" xml:space="preserve"><value>Zmieniono ustawienia logowania</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_P1" xml:space="preserve"><value>{0} Czas: {1} (berliński).</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_P2" xml:space="preserve"><value>Jeśli to nie Ty, natychmiast zmień hasło i sprawdź sekcję „Bezpieczeństwo” na koncie.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_Button" xml:space="preserve"><value>Otwórz „Bezpieczeństwo”</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_2faOn" xml:space="preserve"><value>Włączono logowanie dwuskładnikowe.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_2faOff" xml:space="preserve"><value>Wyłączono logowanie dwuskładnikowe.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_RecoveryCodes" xml:space="preserve"><value>Utworzono nowe kody zapasowe; stare już nie działają.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_PasskeyAdded" xml:space="preserve"><value>Dodano klucz dostępu (passkey) „{0}”.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_PasskeyRemoved" xml:space="preserve"><value>Usunięto klucz dostępu (passkey) „{0}”.</value><comment>не проверено</comment></data>
+  <data name="Mail_Deleted_Subject" xml:space="preserve"><value>Konto zostało usunięte</value><comment>не проверено</comment></data>
+  <data name="Mail_Deleted_P1" xml:space="preserve"><value>Twoje konto GesetzPortal zostało usunięte {0} (czas berliński). Pytania, odpowiedzi i dane logowania zostały usunięte. Potwierdzenia płatności przechowujemy bez Twojego adresu tak długo, jak wymaga prawo.</value><comment>не проверено</comment></data>
+  <data name="Mail_Deleted_P2" xml:space="preserve"><value>To ostatnia wiadomość na ten adres.</value><comment>не проверено</comment></data>
+  <data name="Mail_Withdrawal_Note" xml:space="preserve"><value>Zachowaj tę wiadomość: potwierdza ona otrzymanie Twojego odstąpienia od umowy (§ 356a Abs. 4 BGB).</value><comment>не проверено</comment></data>
 </root>

@@ -413,4 +413,48 @@
   <data name="AnswerWaitNote" xml:space="preserve"><value>Usually 15–30 seconds, sometimes up to a minute.</value><comment>не проверено</comment></data>
   <data name="AnswerWaitNorms" xml:space="preserve"><value>Provisions found – the answer is based on them</value><comment>не проверено</comment></data>
   <data name="AnswerTimeout" xml:space="preserve"><value>The service did not respond, no answer was deducted – please try again.</value><comment>не проверено</comment></data>
+  <data name="Mail_LinkFallback" xml:space="preserve"><value>If the button does not work, copy this link into your browser:</value><comment>не проверено</comment></data>
+  <data name="Mail_Footer" xml:space="preserve"><value>This is a service email from GesetzPortal. You are receiving it because an action was taken in an account with your address. We do not send newsletters.</value><comment>не проверено</comment></data>
+  <data name="Mail_Tagline" xml:space="preserve"><value>GesetzPortal – legal information on German federal law. Not legal advice (Rechtsberatung).</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_Subject" xml:space="preserve"><value>Please confirm your email address</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_P1" xml:space="preserve"><value>You have registered with GesetzPortal. To complete your registration, please confirm that this is your address.</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_Button" xml:space="preserve"><value>Confirm email address</value><comment>не проверено</comment></data>
+  <data name="Mail_Confirm_Note" xml:space="preserve"><value>The link is valid for 24 hours. If you did not register, simply ignore this email: without confirmation, the account is deleted after 7 days.</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Subject" xml:space="preserve"><value>Registration attempt with your address</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Heading" xml:space="preserve"><value>This address is already registered</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_P1" xml:space="preserve"><value>Someone – perhaps you – tried to register with GesetzPortal using this address. An account with this address already exists; no new one was created.</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_P2" xml:space="preserve"><value>If it was you, sign in. Forgot your password? You can set a new one on the sign-in page.</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Button" xml:space="preserve"><value>Sign in</value><comment>не проверено</comment></data>
+  <data name="Mail_Exists_Note" xml:space="preserve"><value>If it was not you, you do not need to do anything: your account has not been changed.</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Subject" xml:space="preserve"><value>Reset your password</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Heading" xml:space="preserve"><value>New password for GesetzPortal</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_P1" xml:space="preserve"><value>We received a request to reset the password for your account. Use the button to set a new one.</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Button" xml:space="preserve"><value>Set a new password</value><comment>не проверено</comment></data>
+  <data name="Mail_Reset_Note" xml:space="preserve"><value>The link is valid for 1 hour and works only once. If you did not request this, ignore this email – your password will not change.</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_Subject" xml:space="preserve"><value>Your password has been changed</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_P1" xml:space="preserve"><value>The password of your GesetzPortal account was changed on {0} (Berlin time). You have been signed out on other devices.</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_P2" xml:space="preserve"><value>If it was not you, set a new password immediately:</value><comment>не проверено</comment></data>
+  <data name="Mail_PwChanged_Button" xml:space="preserve"><value>Reset password</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_Subject" xml:space="preserve"><value>Please confirm your new email address</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_P1" xml:space="preserve"><value>You asked to change the email address of your GesetzPortal account to this one. The new address takes effect only after confirmation.</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_Button" xml:space="preserve"><value>Confirm new address</value><comment>не проверено</comment></data>
+  <data name="Mail_NewEmail_Note" xml:space="preserve"><value>The link is valid for 24 hours. If you did not request this, ignore this email.</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_Subject" xml:space="preserve"><value>The email address of your account has been changed</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_P1" xml:space="preserve"><value>The email address of your GesetzPortal account was changed to {0} on {1} (Berlin time). Emails now go to the new address.</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_P2" xml:space="preserve"><value>If it was not you, click the button: the change will be undone and you will be signed out on all devices. Then set a new password.</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_Button" xml:space="preserve"><value>This was not me</value><comment>не проверено</comment></data>
+  <data name="Mail_EmailChanged_Note" xml:space="preserve"><value>The link is valid for 7 days.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_Subject" xml:space="preserve"><value>Sign-in settings changed</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_P1" xml:space="preserve"><value>{0} Time: {1} (Berlin time).</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_P2" xml:space="preserve"><value>If it was not you, change your password immediately and check the “Security” section of your account.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_Button" xml:space="preserve"><value>Open Security</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_2faOn" xml:space="preserve"><value>Two-factor sign-in was turned on.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_2faOff" xml:space="preserve"><value>Two-factor sign-in was turned off.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_RecoveryCodes" xml:space="preserve"><value>New recovery codes were created; the old ones no longer work.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_PasskeyAdded" xml:space="preserve"><value>A passkey was added: “{0}”.</value><comment>не проверено</comment></data>
+  <data name="Mail_Security_PasskeyRemoved" xml:space="preserve"><value>A passkey was removed: “{0}”.</value><comment>не проверено</comment></data>
+  <data name="Mail_Deleted_Subject" xml:space="preserve"><value>Your account has been deleted</value><comment>не проверено</comment></data>
+  <data name="Mail_Deleted_P1" xml:space="preserve"><value>Your GesetzPortal account was deleted on {0} (Berlin time). Questions, answers and sign-in data have been deleted. We keep payment receipts without your address for as long as the law requires.</value><comment>не проверено</comment></data>
+  <data name="Mail_Deleted_P2" xml:space="preserve"><value>This is the last email to this address.</value><comment>не проверено</comment></data>
+  <data name="Mail_Withdrawal_Note" xml:space="preserve"><value>Please keep this email: it confirms that your withdrawal has been received (§ 356a Abs. 4 BGB).</value><comment>не проверено</comment></data>
 </root>

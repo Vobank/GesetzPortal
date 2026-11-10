@@ -1,0 +1,75 @@
+@using GesetzPortal.Web.Mail
+@* Письмо в стиле сайта (аккаунты, шаг 1, 10.11.2026): знак «§» в петролевом квадрате, заголовок, абзацы, одна кнопка,
+   ссылка текстом на случай, если кнопка не работает, пояснение мелко и подвал «служебное письмо, не рассылка».
+   Вёрстка таблицами со стилями в самих тегах — так письмо одинаково выглядит в Gmail, Outlook, Apple Mail и на телефоне.
+   Картинок с чужих серверов и счётчиков открытия нет. Все строки уже переведены (MailLetter) — здесь только раскладка. *@
+<!DOCTYPE html>
+<html lang="@Letter.Lang" dir="ltr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="supported-color-schemes" content="light" />
+    <title>@Letter.Subject</title>
+</head>
+<body style="margin:0;padding:0;background:#F8F6F1;color:#17212B;font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%;">
+    @if (Letter.Preheader is { Length: > 0 } preheader)
+    {
+        @* Строка-превью в списке писем (не видна в самом письме) *@
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0;">@preheader</div>
+    }
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F8F6F1;">
+        <tr>
+            <td align="center" style="padding:24px 12px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+                    <tr>
+                        <td style="padding:0 4px 16px;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td width="32" height="32" align="center" valign="middle" style="width:32px;height:32px;background:#0E5A5F;border-radius:8px;color:#FFFFFF;font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:bold;line-height:32px;">§</td>
+                                    <td style="padding-left:10px;font-size:17px;font-weight:bold;color:#17212B;">GesetzPortal</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="background:#FFFFFF;border:1px solid #E4DFD4;border-radius:12px;padding:28px 28px 24px;">
+                            <h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1.25;font-weight:bold;color:#17212B;">@Letter.Heading</h1>
+                            @foreach (var paragraph in Letter.Paragraphs)
+                            {
+                                <p style="margin:0 0 14px;font-size:16px;line-height:1.55;color:#17212B;">@paragraph</p>
+                            }
+                            @if (Letter.Button is { } button)
+                            {
+                                <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 22px;">
+                                    <tr>
+                                        <td align="center" bgcolor="#0E5A5F" style="background:#0E5A5F;border-radius:10px;">
+                                            <a href="@button.Url" style="display:inline-block;padding:13px 24px;font-size:16px;font-weight:bold;color:#FFFFFF;text-decoration:none;border-radius:10px;">@button.Text</a>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <p style="margin:0 0 6px;font-size:13px;line-height:1.5;color:#586474;">@Letter.LinkFallback</p>
+                                <p style="margin:0 0 18px;font-size:13px;line-height:1.5;word-break:break-all;"><a href="@button.Url" style="color:#0E5A5F;">@button.Url</a></p>
+                            }
+                            @if (Letter.Note is { Length: > 0 } note)
+                            {
+                                <p style="margin:18px 0 0;padding-top:14px;border-top:1px solid #E4DFD4;font-size:14px;line-height:1.5;color:#3C4755;">@note</p>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:16px 8px 0;font-size:12px;line-height:1.5;color:#586474;">
+                            <p style="margin:0 0 6px;">@Letter.Footer</p>
+                            <p style="margin:0;">@Letter.Tagline</p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
+
+@code {
+    [Parameter, EditorRequired] public MailLetter Letter { get; set; } = null!;
+}
