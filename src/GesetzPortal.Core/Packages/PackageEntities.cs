@@ -128,21 +128,3 @@ public sealed class PackageOrder
     /// <summary>Сумма к возврату при отзыве, в центах (расчёт — вопрос к юристу, § 357a BGB).</summary>
     public int? RefundCents { get; set; }
 }
-
-/// <summary>
-/// Ссылка для входа из письма. Хранится только хеш (SHA-256) кода из ссылки; ссылка одноразовая и действует недолго.
-/// </summary>
-public sealed class LoginToken
-{
-    public long Id { get; set; }
-
-    public required string Email { get; set; }
-
-    public required string TokenHash { get; set; }
-
-    public DateTimeOffset CreatedAt { get; set; }
-
-    public DateTimeOffset ExpiresAt { get; set; }
-
-    public DateTimeOffset? UsedAt { get; set; }
-}

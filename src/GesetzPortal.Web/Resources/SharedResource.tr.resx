@@ -459,4 +459,52 @@
   <data name="Mail_Deleted_P1" xml:space="preserve"><value>GesetzPortal hesabınız {0} tarihinde (Berlin saati) silindi. Sorular, yanıtlar ve giriş bilgileri silindi. Ödeme makbuzlarını adresiniz olmadan yasanın gerektirdiği süre boyunca saklıyoruz.</value><comment>не проверено</comment></data>
   <data name="Mail_Deleted_P2" xml:space="preserve"><value>Bu, bu adrese gönderilen son e-postadır.</value><comment>не проверено</comment></data>
   <data name="Mail_Withdrawal_Note" xml:space="preserve"><value>Lütfen bu e-postayı saklayın: cayma bildiriminizin alındığının teyididir (§ 356a Abs. 4 BGB).</value><comment>не проверено</comment></data>
+  <data name="Acc_Email" xml:space="preserve"><value>E-posta adresi</value><comment>не проверено</comment></data>
+  <data name="Acc_Password" xml:space="preserve"><value>Şifre</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordNew" xml:space="preserve"><value>Yeni şifre</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordHint" xml:space="preserve"><value>En az 10 karakter. Art arda birkaç kelime iyi bir seçimdir – hatırlaması kolay, tahmin etmesi zor.</value><comment>не проверено</comment></data>
+  <data name="Acc_ShowPassword" xml:space="preserve"><value>Göster</value><comment>не проверено</comment></data>
+  <data name="Acc_HidePassword" xml:space="preserve"><value>Gizle</value><comment>не проверено</comment></data>
+  <data name="Acc_TooMany" xml:space="preserve"><value>Çok fazla deneme. Lütfen birkaç dakika bekleyip tekrar deneyin.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailInvalid" xml:space="preserve"><value>Lütfen e-posta adresini kontrol edin – bir hata var gibi görünüyor.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordTooShort" xml:space="preserve"><value>Şifre en az 10 karakter olmalıdır.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordTooLong" xml:space="preserve"><value>Şifre çok uzun (128 karakterden fazla).</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordCommon" xml:space="preserve"><value>Bu şifre çok yaygın ve kolay tahmin edilir. Lütfen başka bir şifre seçin.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordLikeEmail" xml:space="preserve"><value>Şifre e-posta adresiyle aynı olmamalı veya onu içermemelidir.</value><comment>не проверено</comment></data>
+  <data name="Acc_Error" xml:space="preserve"><value>Olmadı. Lütfen tekrar deneyin.</value><comment>не проверено</comment></data>
+  <data name="Acc_LinkInvalid" xml:space="preserve"><value>Bağlantı geçersiz veya süresi dolmuş. Lütfen yenisini isteyin.</value><comment>не проверено</comment></data>
+  <data name="Acc_AccountOnlyForQuestions" xml:space="preserve"><value>Hesap yalnızca danışma yanıtları için gerekir. Kanunları hesap olmadan okuyabilir ve arayabilirsiniz.</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisterTitle" xml:space="preserve"><value>Kayıt ol</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisterButton" xml:space="preserve"><value>Kayıt ol</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisterPrivacy" xml:space="preserve"><value>Verilerinizi nasıl sakladığımız ve kullandığımız:</value><comment>не проверено</comment></data>
+  <data name="Acc_HaveAccount" xml:space="preserve"><value>Zaten hesabınız var mı?</value><comment>не проверено</comment></data>
+  <data name="Acc_CheckMailTitle" xml:space="preserve"><value>Lütfen gelen kutunuzu kontrol edin</value><comment>не проверено</comment></data>
+  <data name="Acc_CheckMailText" xml:space="preserve"><value>Adres doğruysa kısa süre içinde onay bağlantısı içeren bir e-posta alacaksınız. Bağlantı 24 saat geçerlidir.</value><comment>не проверено</comment></data>
+  <data name="Acc_CheckMailSpam" xml:space="preserve"><value>Birkaç dakika içinde e-posta gelmedi mi? İstenmeyen klasörüne bakın veya</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendLink" xml:space="preserve"><value>e-postayı yeniden gönderin</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmTitle" xml:space="preserve"><value>Adresi onaylama</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmText" xml:space="preserve"><value>Adresinizi onaylamak ve kaydı tamamlamak için düğmeye tıklayın.</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmButton" xml:space="preserve"><value>Adresi onayla</value><comment>не проверено</comment></data>
+  <data name="Acc_Confirmed" xml:space="preserve"><value>Adresiniz onaylandı. Hoş geldiniz!</value><comment>не проверено</comment></data>
+  <data name="Acc_AlreadyConfirmed" xml:space="preserve"><value>Bu adres zaten onaylandı. Lütfen giriş yapın.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendTitle" xml:space="preserve"><value>Onay e-postasını yeniden gönder</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendText" xml:space="preserve"><value>Kaydolurken kullandığınız adresi girin – e-postayı yeniden göndereceğiz.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendButton" xml:space="preserve"><value>E-posta gönder</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendDone" xml:space="preserve"><value>Bu adres için onaylanmamış bir kayıt varsa e-posta yola çıktı.</value><comment>не проверено</comment></data>
+  <data name="Acc_LoginTitle" xml:space="preserve"><value>Giriş</value><comment>не проверено</comment></data>
+  <data name="Acc_LoginButton" xml:space="preserve"><value>Giriş yap</value><comment>не проверено</comment></data>
+  <data name="Acc_RememberMe" xml:space="preserve"><value>Bu cihazda oturumum açık kalsın (30 gün)</value><comment>не проверено</comment></data>
+  <data name="Acc_Forgot" xml:space="preserve"><value>Şifrenizi mi unuttunuz?</value><comment>не проверено</comment></data>
+  <data name="Acc_NoAccount" xml:space="preserve"><value>Hesabınız yok mu?</value><comment>не проверено</comment></data>
+  <data name="Acc_LoginFailed" xml:space="preserve"><value>E-posta adresi veya şifre hatalı ya da birkaç başarısız denemeden sonra giriş geçici olarak kapatıldı. 15 dakika sonra tekrar deneyin veya şifrenizi sıfırlayın.</value><comment>не проверено</comment></data>
+  <data name="Acc_NotConfirmed" xml:space="preserve"><value>Adresiniz henüz onaylanmadı. Onay bağlantısını yeniden gönderdik – lütfen gelen kutunuzu kontrol edin.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordChangedLogin" xml:space="preserve"><value>Şifreniz değiştirildi. Lütfen yeni şifrenizle giriş yapın.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignInOthers" xml:space="preserve"><value>Diğer giriş yolları</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotTitle" xml:space="preserve"><value>Şifremi unuttum</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotText" xml:space="preserve"><value>Hesabınızın e-posta adresini girin – yeni şifre belirleyebileceğiniz bir bağlantı göndereceğiz.</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotButton" xml:space="preserve"><value>Bağlantı gönder</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotDone" xml:space="preserve"><value>Adres kayıtlıysa bir bağlantı gönderdik. Bağlantı 1 saat geçerlidir.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResetTitle" xml:space="preserve"><value>Yeni şifre belirleme</value><comment>не проверено</comment></data>
+  <data name="Acc_ResetText" xml:space="preserve"><value>Yeni bir şifre belirleyin. Ardından tüm cihazlarda oturumunuz kapanır – yeniden giriş yapın.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResetButton" xml:space="preserve"><value>Şifreyi kaydet</value><comment>не проверено</comment></data>
 </root>

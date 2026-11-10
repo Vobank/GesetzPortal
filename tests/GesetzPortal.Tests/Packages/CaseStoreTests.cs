@@ -32,8 +32,8 @@ public class CaseStoreTests
             await using (var db = new GesetzPortalDbContext(options))
             {
                 var ledger = new CreditLedger(db, offer, time);
-                anna = (await ledger.SignInAsync("anna@example.de", ct)).Id;
-                bert = (await ledger.SignInAsync("bert@example.de", ct)).Id;
+                anna = (await ledger.SignInAsync(db, "anna@example.de", ct)).Id;
+                bert = (await ledger.SignInAsync(db, "bert@example.de", ct)).Id;
             }
             CaseStore Store(GesetzPortalDbContext db) => new(db, offer, time);
 

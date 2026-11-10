@@ -28,7 +28,6 @@ public sealed class PackageOffer
     public int FreeFollowUps { get; init; } = 1;
     public bool ChargeRefusals { get; init; }
     public int WithdrawalDays { get; init; } = 14;
-    public int LoginLinkMinutes { get; init; } = 30;
     public required IReadOnlyList<PackageDefinition> Packages { get; init; }
 
     /// <summary>Тексты по языкам: "de", "ru".</summary>
@@ -104,13 +103,12 @@ public sealed class PackageOffer
             FreeFollowUps = file.FreeFollowUps,
             ChargeRefusals = file.ChargeRefusals,
             WithdrawalDays = file.WithdrawalDays,
-            LoginLinkMinutes = file.LoginLinkMinutes,
             Packages = file.Packages,
             Texts = file.Texts.ToDictionary(t => t.Key, t => (IReadOnlyDictionary<string, string>)t.Value),
         };
     }
 
     private sealed record OfferFile(string TermsVersion, string Currency, int VatPercent, int FreeCreditsOnSignup, bool ChargeRefusals,
-        int WithdrawalDays, int LoginLinkMinutes, List<PackageDefinition> Packages, Dictionary<string, Dictionary<string, string>> Texts,
+        int WithdrawalDays, List<PackageDefinition> Packages, Dictionary<string, Dictionary<string, string>> Texts,
         int FreeCreditsMonthlyCap = 0, int CaseRetentionMonths = 3, int FreeFollowUps = 1);
 }

@@ -1,0 +1,140 @@
+@page "/{Lang}/konto/registrieren"
+@using GesetzPortal.Infrastructure.Accounts
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Accounts
+@using GesetzPortal.Web.Packages
+@using Microsoft.AspNetCore.Identity
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject UserManager<AccountUser> Users
+@inject IPasswordHasher<AccountUser> Hasher
+@inject AccountMailer Mailer
+@inject TimeProvider Time
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Регистрация (D73): e-mail и пароль → письмо «Подтвердите адрес» (double opt-in). Ответ всегда один — «Проверьте почту»:
+   занят адрес или нет, по странице не узнать (владельцу занятого адреса уходит письмо «уже зарегистрирован, войдите»).
+   Ошибки пароля проверяются до поиска адреса — и тоже не зависят от того, есть ли аккаунт. *@
+
+<PageTitle>@T["Acc_RegisterTitle"] – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+</HeadContent>
+
+<div class="page-narrow packages-page account-page">
+    <Trail UpHref="@($"/{Lang}")" UpLabel="@T["NavHome"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["Acc_RegisterTitle"])])" />
+    <StatusNote Items="@([Offer.Text(Lang, "draft")])" />
+
+    @if (Gesendet == "1")
+    {
+        <header class="page-head">
+            <h1>@T["Acc_CheckMailTitle"]</h1>
+            <p class="lede">@T["Acc_CheckMailText"]</p>
+        </header>
+        <p class="note">@T["Acc_CheckMailSpam"] <a href="@($"/{Lang}/konto/bestaetigung-senden")">@T["Acc_ResendLink"]</a>.</p>
+    }
+    else
+    {
+        <header class="page-head">
+            <h1>@T["Acc_RegisterTitle"]</h1>
+            <p class="lede">@T["Acc_AccountOnlyForQuestions"]</p>
+        </header>
+
+        <form class="account-form" method="post" @formname="register" @onsubmit="SubmitAsync">
+            <AntiforgeryToken />
+            <input type="hidden" name="Input.Zurueck" value="@Zurueck" />
+            @if (_error is not null || Fehler == "zuoft")
+            {
+                <p class="form-error" role="alert" id="register-error">@(_error ?? T["Acc_TooMany"])</p>
+            }
+            <div class="field">
+                <label for="email">@T["Acc_Email"]</label>
+                <input id="email" name="Input.Email" type="email" autocomplete="email" required maxlength="254" value="@Input!.Email"
+                       aria-invalid="@(_emailInvalid ? "true" : null)" aria-describedby="@(_emailInvalid ? "register-error" : null)" />
+            </div>
+            <PasswordInput Id="password" Name="Input.Password" Label="@T["Acc_Password"]" NewPassword="true"
+                           Invalid="@_passwordInvalid" ErrorId="register-error" />
+            <p class="note">@T["Acc_RegisterPrivacy"] <a href="@($"/{Lang}/datenschutz")">Datenschutz</a></p>
+            <button class="button" type="submit">@T["Acc_RegisterButton"]</button>
+        </form>
+        <p class="account-links">@T["Acc_HaveAccount"] <a href="@LoginHref">@T["Acc_LoginButton"]</a></p>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "gesendet")] public string? Gesendet { get; set; }
+    [SupplyParameterFromQuery(Name = "fehler")] public string? Fehler { get; set; }
+    [SupplyParameterFromQuery(Name = "zurueck")] public string? ZurueckQuery { get; set; }
+    [SupplyParameterFromForm(FormName = "register")] private RegisterInput? Input { get; set; }
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
+    private string? _error;
+    private bool _emailInvalid;
+    private bool _passwordInvalid;
+
+    private string? Zurueck => AccountSession.LocalReturn(Input?.Zurueck ?? ZurueckQuery);
+    private string LoginHref => $"/{Lang}/konto/anmelden" + (Zurueck is { } z ? "?zurueck=" + Uri.EscapeDataString(z) : "");
+
+    public sealed class RegisterInput
+    {
+        public string? Email { get; set; }
+        public string? Password { get; set; }
+        public string? Zurueck { get; set; }
+    }
+
+    protected override void OnInitialized()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        Input ??= new RegisterInput();
+    }
+
+    private async Task SubmitAsync()
+    {
+        if (HttpContext is null || Input is null) return;
+        var password = Input.Password ?? "";
+        if (CreditLedger.NormalizeEmail(Input.Email) is not { } email)
+        {
+            (_error, _emailInvalid) = (T["Acc_EmailInvalid"], true);
+            return;
+        }
+        // Пароль — до поиска адреса: ответ не зависит от того, есть ли аккаунт
+        var draft = new AccountUser { Email = email, UserName = email };
+        foreach (var validator in Users.PasswordValidators)
+        {
+            var result = await validator.ValidateAsync(Users, draft, password);
+            if (!result.Succeeded)
+            {
+                (_error, _passwordInvalid) = (AccountErrors.Message(T, result.Errors), true);
+                return;
+            }
+        }
+
+        if (await Users.FindByEmailAsync(email) is { } existing)
+        {
+            // Столько же работы, сколько у новой регистрации (хеш пароля) — по времени ответа адрес не узнать
+            _ = Hasher.HashPassword(draft, password);
+            if (existing.EmailConfirmed) await Mailer.SendAlreadyRegisteredAsync(HttpContext, existing);
+            else await Mailer.SendConfirmationAsync(HttpContext, existing, Zurueck);
+        }
+        else
+        {
+            var user = new AccountUser
+            {
+                Id = Guid.NewGuid(), Email = email, UserName = email, Language = Lang, CreatedAt = Time.GetUtcNow(),
+            };
+            var created = await Users.CreateAsync(user, password);
+            if (created.Succeeded) await Mailer.SendConfirmationAsync(HttpContext, user, Zurueck);
+            else if (!created.Errors.Any(e => e.Code is "DuplicateEmail" or "DuplicateUserName"))
+            {
+                // Две регистрации одного адреса одновременно — как «адрес занят»; иное — общая ошибка
+                _error = T["Acc_Error"];
+                return;
+            }
+        }
+        Nav.NavigateTo($"/{Lang}/konto/registrieren?gesendet=1");
+    }
+}

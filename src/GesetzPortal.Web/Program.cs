@@ -63,8 +63,12 @@ builder.Services.AddSingleton(packageOptions);
 builder.Services.AddSingleton(GesetzPortal.Infrastructure.Packages.PackageOffer.Load());
 builder.Services.AddSingleton(GesetzPortal.Infrastructure.Packages.AnswerExamples.Load());
 builder.Services.AddTransient<GesetzPortal.Infrastructure.Packages.CreditLedger>();
-builder.Services.AddTransient<GesetzPortal.Infrastructure.Packages.LoginLinks>();
-builder.Services.AddSingleton<GesetzPortal.Web.Packages.LoginLinkLimiter>();
+// Аккаунты (D73): ASP.NET Core Identity — регистрация с подтверждением адреса, вход по паролю, сброс пароля; неподтверждённые
+// регистрации удаляются через 7 дней (фоновая очистка — только при включённых пакетах)
+var accountOptions = builder.Configuration.GetSection(GesetzPortal.Web.Accounts.AccountOptions.Section).Get<GesetzPortal.Web.Accounts.AccountOptions>()
+    ?? new GesetzPortal.Web.Accounts.AccountOptions();
+GesetzPortal.Web.Accounts.AccountSetup.Add(builder, accountOptions);
+if (packageOptions.Enabled) builder.Services.AddHostedService<GesetzPortal.Web.Accounts.AccountCleanupService>();
 // «Дела» (Q28): вопрос и уточнения; удаление по сроку — фоновая очистка (только при включённых пакетах)
 builder.Services.AddTransient<GesetzPortal.Infrastructure.Cases.CaseStore>();
 if (packageOptions.Enabled) builder.Services.AddHostedService<GesetzPortal.Web.Cases.CaseCleanupService>();
@@ -112,7 +116,7 @@ builder.Services.AddSingleton<MissedQueryLimiter>();
 var seo = builder.Configuration.GetSection(SeoOptions.Section).Get<SeoOptions>() ?? new SeoOptions();
 builder.Services.AddSingleton(seo);
 // Защита от ботов (D30): ограничение частоты поиска и «Сообщить об ошибке» по IP — только счётчик в памяти
-SecurityHeaders.AddRateLimits(builder.Services);
+SecurityHeaders.AddRateLimits(builder.Services, accountOptions);
 // Сжатие страниц (D32): оглавление BGB — 1 МБ HTML; на сервере сжимает и Caddy, здесь — на случай работы без него.
 // Секретов в страницах рядом с введённым текстом нет (форма консультации на сервере выключена) — риск BREACH не возникает.
 builder.Services.AddResponseCompression(options =>
@@ -203,6 +207,8 @@ app.UseRequestLocalization(new RequestLocalizationOptions
     RequestCultureProviders = [new PathCultureProvider()],
 });
 
+// Кто вошёл — cookie входа Identity (D73); до проверки форм и страниц
+app.UseAuthentication();
 app.UseAntiforgery();
 
 app.MapStaticAssets();

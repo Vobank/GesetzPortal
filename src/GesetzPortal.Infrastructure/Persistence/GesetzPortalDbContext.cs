@@ -45,7 +45,6 @@ public sealed class GesetzPortalDbContext(DbContextOptions<GesetzPortalDbContext
 
     public DbSet<GesetzPortal.Core.Packages.PackageOrder> PackageOrders => Set<GesetzPortal.Core.Packages.PackageOrder>();
 
-    public DbSet<GesetzPortal.Core.Packages.LoginToken> LoginTokens => Set<GesetzPortal.Core.Packages.LoginToken>();
 
     /// <summary>Кому уже выданы бесплатные ответы — только хеш приведённого адреса.</summary>
     public DbSet<GesetzPortal.Core.Packages.FreeGrantClaim> FreeGrantClaims => Set<GesetzPortal.Core.Packages.FreeGrantClaim>();

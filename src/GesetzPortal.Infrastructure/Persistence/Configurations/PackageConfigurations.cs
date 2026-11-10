@@ -49,14 +49,3 @@ public sealed class FreeGrantClaimConfiguration : IEntityTypeConfiguration<FreeG
         b.HasIndex(x => x.EmailHash).IsUnique();
     }
 }
-
-public sealed class LoginTokenConfiguration : IEntityTypeConfiguration<LoginToken>
-{
-    public void Configure(EntityTypeBuilder<LoginToken> b)
-    {
-        b.Property(x => x.Email).HasMaxLength(254);
-        b.Property(x => x.TokenHash).HasMaxLength(64);
-        b.HasIndex(x => x.TokenHash).IsUnique();
-        b.HasIndex(x => x.Email);
-    }
-}

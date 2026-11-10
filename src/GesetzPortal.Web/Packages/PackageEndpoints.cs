@@ -2,6 +2,7 @@ using GesetzPortal.Core.Localization;
 using GesetzPortal.Core.Packages;
 using GesetzPortal.Infrastructure.Packages;
 using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.AspNetCore.Identity;
 
 namespace GesetzPortal.Web.Packages;
 
@@ -27,47 +28,11 @@ public static class PackageEndpoints
             return Results.Redirect($"/{lang}/konto/fragen/{created.Id:N}#nachfrage");
         });
 
-        // Ссылка для входа на e-mail
-        app.MapPost("/{lang}/konto-aktion/link-senden", (string lang, HttpContext context, CreditLedger ledger, LoginLinks links, IPackageMailer mailer,
-                LoginLinkLimiter limiter) =>
-            Guarded(context, lang, options, async form =>
-            {
-                var back = AccountSession.LocalReturn(form["zurueck"]);
-                if (CreditLedger.NormalizeEmail(form["email"]) is not { } email)
-                    return SeeOther(context, $"/{lang}/konto/anmelden?fehler=email{Back(back)}");
-                // Ответ одинаковый, есть аккаунт или нет и сработал ли предел ссылок: по нему нельзя узнать чужой адрес
-                if (limiter.TryAcquire(GesetzPortal.Web.Consultation.SecurityHeaders.ClientKey(context.Connection.RemoteIpAddress))
-                    && await links.CreateAsync(email, context.RequestAborted) is { } token)
-                {
-                    // Адрес сайта — из настройки Seo:PublicBaseUrl, если задан: заголовок Host подделывается (проверка 08.11.2026)
-                    var site = context.RequestServices.GetRequiredService<GesetzPortal.Web.Consultation.SeoOptions>().PublicBaseUrl is { Length: > 0 } configured
-                        ? configured.TrimEnd('/') : $"{context.Request.Scheme}://{context.Request.Host}";
-                    var url = $"{site}/{lang}/konto/anmelden/{token}{(back is null ? "" : "?zurueck=" + Uri.EscapeDataString(back))}";
-                    await mailer.SendLoginLinkAsync(email, url, context.RequestAborted);
-                    DevelopmentLoginLink.Remember(context, url); // только в Development: ссылка — прямо на странице
-                }
-                return SeeOther(context, $"/{lang}/konto/anmelden?gesendet=1");
-            }));
-
-        // Подтверждение входа: ссылка из письма открывает страницу с кнопкой, вход — только по нажатию (почтовые
-        // программы сами открывают ссылки из писем для проверки — такой заход не должен тратить одноразовую ссылку)
-        app.MapPost("/{lang}/konto-aktion/anmelden/{token}", (string lang, string token, HttpContext context, CreditLedger ledger, LoginLinks links) =>
-            Guarded(context, lang, options, async form =>
-            {
-                if (await links.RedeemAsync(token, context.RequestAborted) is not { } email)
-                    return SeeOther(context, $"/{lang}/konto/anmelden?fehler=link");
-                var account = await ledger.SignInAsync(email, context.RequestAborted);
-                AccountSession.SignIn(context, account);
-                return SeeOther(context, AccountSession.LocalReturn(form["zurueck"]) ?? $"/{lang}/konto");
-            }));
-
-        app.MapPost("/{lang}/konto-aktion/abmelden", (string lang, HttpContext context, CreditLedger ledger) =>
+        // «Выйти» — на этом устройстве (D73); «Выйти на всех устройствах» — отдельной кнопкой в «Безопасности»
+        app.MapPost("/{lang}/konto-aktion/abmelden", (string lang, HttpContext context, SignInManager<GesetzPortal.Infrastructure.Accounts.AccountUser> signIn) =>
             Guarded(context, lang, options, async _ =>
             {
-                // «Выйти» — на всех устройствах: копии cookie перестают действовать (проверка безопасности 08.11.2026)
-                if (await AccountSession.CurrentAsync(context, ledger, context.RequestAborted) is { } account)
-                    await ledger.EndSessionsAsync(account.Id, context.RequestAborted);
-                AccountSession.SignOut(context);
+                await signIn.SignOutAsync();
                 return SeeOther(context, $"/{lang}");
             }));
 
@@ -118,13 +83,14 @@ public static class PackageEndpoints
                 return SeeOther(context, $"/{lang}/konto/widerruf/{id:N}");
             }));
 
-        app.MapPost("/{lang}/konto-aktion/loeschen", (string lang, HttpContext context, CreditLedger ledger) =>
+        app.MapPost("/{lang}/konto-aktion/loeschen", (string lang, HttpContext context, CreditLedger ledger,
+            SignInManager<GesetzPortal.Infrastructure.Accounts.AccountUser> signIn) =>
             Guarded(context, lang, options, async form =>
             {
                 if (await AccountSession.CurrentAsync(context, ledger, context.RequestAborted) is not { Id: var id }) return SeeOther(context, $"/{lang}/konto/anmelden");
                 if (form["bestaetigt"] != "1") return SeeOther(context, $"/{lang}/konto?fehler=loeschen#loeschen");
                 await ledger.DeleteAccountAsync(id, context.RequestAborted);
-                AccountSession.SignOut(context);
+                await signIn.SignOutAsync();
                 return SeeOther(context, $"/{lang}/konto/anmelden?geloescht=1");
             }));
 

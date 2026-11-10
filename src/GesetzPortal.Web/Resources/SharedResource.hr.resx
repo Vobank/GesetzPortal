@@ -459,4 +459,52 @@
   <data name="Mail_Deleted_P1" xml:space="preserve"><value>Vaš GesetzPortal račun izbrisan je {0} (berlinsko vrijeme). Pitanja, odgovori i podaci za prijavu izbrisani su. Potvrde o plaćanju čuvamo bez vaše adrese onoliko dugo koliko zakon zahtijeva.</value><comment>не проверено</comment></data>
   <data name="Mail_Deleted_P2" xml:space="preserve"><value>Ovo je posljednja poruka na ovu adresu.</value><comment>не проверено</comment></data>
   <data name="Mail_Withdrawal_Note" xml:space="preserve"><value>Sačuvajte ovu poruku: potvrda je da je vaš raskid ugovora zaprimljen (§ 356a Abs. 4 BGB).</value><comment>не проверено</comment></data>
+  <data name="Acc_Email" xml:space="preserve"><value>Adresa e-pošte</value><comment>не проверено</comment></data>
+  <data name="Acc_Password" xml:space="preserve"><value>Lozinka</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordNew" xml:space="preserve"><value>Nova lozinka</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordHint" xml:space="preserve"><value>Najmanje 10 znakova. Dobro je nekoliko riječi zaredom – lako se pamti, teško se pogađa.</value><comment>не проверено</comment></data>
+  <data name="Acc_ShowPassword" xml:space="preserve"><value>Prikaži</value><comment>не проверено</comment></data>
+  <data name="Acc_HidePassword" xml:space="preserve"><value>Sakrij</value><comment>не проверено</comment></data>
+  <data name="Acc_TooMany" xml:space="preserve"><value>Previše pokušaja. Pričekajte nekoliko minuta i pokušajte ponovno.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailInvalid" xml:space="preserve"><value>Provjerite adresu e-pošte – čini se da sadrži pogrešku.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordTooShort" xml:space="preserve"><value>Lozinka mora imati najmanje 10 znakova.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordTooLong" xml:space="preserve"><value>Lozinka je predugačka (više od 128 znakova).</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordCommon" xml:space="preserve"><value>Ova je lozinka vrlo raširena i lako se pogađa. Odaberite drugu.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordLikeEmail" xml:space="preserve"><value>Lozinka ne smije biti adresa e-pošte niti je sadržavati.</value><comment>не проверено</comment></data>
+  <data name="Acc_Error" xml:space="preserve"><value>Nije uspjelo. Pokušajte ponovno.</value><comment>не проверено</comment></data>
+  <data name="Acc_LinkInvalid" xml:space="preserve"><value>Poveznica nije valjana ili je istekla. Zatražite novu.</value><comment>не проверено</comment></data>
+  <data name="Acc_AccountOnlyForQuestions" xml:space="preserve"><value>Račun vam treba samo za savjete. Zakone možete čitati i pretraživati bez registracije.</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisterTitle" xml:space="preserve"><value>Registracija</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisterButton" xml:space="preserve"><value>Registriraj se</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisterPrivacy" xml:space="preserve"><value>Kako pohranjujemo i koristimo vaše podatke:</value><comment>не проверено</comment></data>
+  <data name="Acc_HaveAccount" xml:space="preserve"><value>Već imate račun?</value><comment>не проверено</comment></data>
+  <data name="Acc_CheckMailTitle" xml:space="preserve"><value>Provjerite poštu</value><comment>не проверено</comment></data>
+  <data name="Acc_CheckMailText" xml:space="preserve"><value>Ako je adresa točna, uskoro ćete primiti poruku s poveznicom za potvrdu. Poveznica vrijedi 24 sata.</value><comment>не проверено</comment></data>
+  <data name="Acc_CheckMailSpam" xml:space="preserve"><value>Nema poruke nakon nekoliko minuta? Provjerite mapu neželjene pošte ili</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendLink" xml:space="preserve"><value>ponovno pošaljite poruku</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmTitle" xml:space="preserve"><value>Potvrda adrese</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmText" xml:space="preserve"><value>Kliknite gumb kako biste potvrdili adresu i dovršili registraciju.</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmButton" xml:space="preserve"><value>Potvrdi adresu</value><comment>не проверено</comment></data>
+  <data name="Acc_Confirmed" xml:space="preserve"><value>Adresa je potvrđena. Dobro došli!</value><comment>не проверено</comment></data>
+  <data name="Acc_AlreadyConfirmed" xml:space="preserve"><value>Adresa je već potvrđena. Prijavite se.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendTitle" xml:space="preserve"><value>Ponovno slanje potvrde</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendText" xml:space="preserve"><value>Unesite adresu s kojom ste se registrirali – ponovno ćemo poslati poruku.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendButton" xml:space="preserve"><value>Pošalji poruku</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendDone" xml:space="preserve"><value>Ako za ovu adresu postoji nepotvrđena registracija, poruka je na putu.</value><comment>не проверено</comment></data>
+  <data name="Acc_LoginTitle" xml:space="preserve"><value>Prijava</value><comment>не проверено</comment></data>
+  <data name="Acc_LoginButton" xml:space="preserve"><value>Prijavi se</value><comment>не проверено</comment></data>
+  <data name="Acc_RememberMe" xml:space="preserve"><value>Zapamti me na ovom uređaju (30 dana)</value><comment>не проверено</comment></data>
+  <data name="Acc_Forgot" xml:space="preserve"><value>Zaboravili ste lozinku?</value><comment>не проверено</comment></data>
+  <data name="Acc_NoAccount" xml:space="preserve"><value>Nemate račun?</value><comment>не проверено</comment></data>
+  <data name="Acc_LoginFailed" xml:space="preserve"><value>Adresa e-pošte ili lozinka nisu točni ili je prijava privremeno blokirana nakon nekoliko neuspjelih pokušaja. Pokušajte za 15 minuta ili ponovno postavite lozinku.</value><comment>не проверено</comment></data>
+  <data name="Acc_NotConfirmed" xml:space="preserve"><value>Adresa još nije potvrđena. Ponovno smo poslali poveznicu – provjerite poštu.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordChangedLogin" xml:space="preserve"><value>Lozinka je promijenjena. Prijavite se novom lozinkom.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignInOthers" xml:space="preserve"><value>Drugi načini prijave</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotTitle" xml:space="preserve"><value>Zaboravljena lozinka</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotText" xml:space="preserve"><value>Unesite adresu e-pošte računa – poslat ćemo poveznicu za postavljanje nove lozinke.</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotButton" xml:space="preserve"><value>Pošalji poveznicu</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotDone" xml:space="preserve"><value>Ako je adresa registrirana, poslali smo poveznicu. Vrijedi 1 sat.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResetTitle" xml:space="preserve"><value>Nova lozinka</value><comment>не проверено</comment></data>
+  <data name="Acc_ResetText" xml:space="preserve"><value>Postavite novu lozinku. Nakon toga bit ćete odjavljeni na svim uređajima – ponovno se prijavite.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResetButton" xml:space="preserve"><value>Spremi lozinku</value><comment>не проверено</comment></data>
 </root>

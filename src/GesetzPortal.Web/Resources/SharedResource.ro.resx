@@ -459,4 +459,52 @@
   <data name="Mail_Deleted_P1" xml:space="preserve"><value>Contul dumneavoastră GesetzPortal a fost șters la {0} (ora Berlinului). Întrebările, răspunsurile și datele de autentificare au fost șterse. Chitanțele de plată le păstrăm fără adresa dumneavoastră atât cât cere legea.</value><comment>не проверено</comment></data>
   <data name="Mail_Deleted_P2" xml:space="preserve"><value>Acesta este ultimul e-mail către această adresă.</value><comment>не проверено</comment></data>
   <data name="Mail_Withdrawal_Note" xml:space="preserve"><value>Păstrați acest e-mail: confirmă primirea retragerii dumneavoastră (§ 356a Abs. 4 BGB).</value><comment>не проверено</comment></data>
+  <data name="Acc_Email" xml:space="preserve"><value>Adresă de e-mail</value><comment>не проверено</comment></data>
+  <data name="Acc_Password" xml:space="preserve"><value>Parolă</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordNew" xml:space="preserve"><value>Parolă nouă</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordHint" xml:space="preserve"><value>Cel puțin 10 caractere. Mai multe cuvinte la rând sunt o alegere bună – ușor de reținut, greu de ghicit.</value><comment>не проверено</comment></data>
+  <data name="Acc_ShowPassword" xml:space="preserve"><value>Arată</value><comment>не проверено</comment></data>
+  <data name="Acc_HidePassword" xml:space="preserve"><value>Ascunde</value><comment>не проверено</comment></data>
+  <data name="Acc_TooMany" xml:space="preserve"><value>Prea multe încercări. Așteptați câteva minute și încercați din nou.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailInvalid" xml:space="preserve"><value>Verificați adresa de e-mail – pare să conțină o greșeală.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordTooShort" xml:space="preserve"><value>Parola trebuie să aibă cel puțin 10 caractere.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordTooLong" xml:space="preserve"><value>Parola este prea lungă (peste 128 de caractere).</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordCommon" xml:space="preserve"><value>Această parolă este foarte răspândită și ușor de ghicit. Alegeți alta.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordLikeEmail" xml:space="preserve"><value>Parola nu poate fi adresa de e-mail și nici nu o poate conține.</value><comment>не проверено</comment></data>
+  <data name="Acc_Error" xml:space="preserve"><value>Nu a funcționat. Încercați din nou.</value><comment>не проверено</comment></data>
+  <data name="Acc_LinkInvalid" xml:space="preserve"><value>Linkul nu este valid sau a expirat. Solicitați unul nou.</value><comment>не проверено</comment></data>
+  <data name="Acc_AccountOnlyForQuestions" xml:space="preserve"><value>Contul este necesar doar pentru consultații. Legile le puteți citi și căuta fără înregistrare.</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisterTitle" xml:space="preserve"><value>Înregistrare</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisterButton" xml:space="preserve"><value>Înregistrează-te</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisterPrivacy" xml:space="preserve"><value>Cum stocăm și folosim datele dumneavoastră:</value><comment>не проверено</comment></data>
+  <data name="Acc_HaveAccount" xml:space="preserve"><value>Aveți deja un cont?</value><comment>не проверено</comment></data>
+  <data name="Acc_CheckMailTitle" xml:space="preserve"><value>Verificați căsuța de e-mail</value><comment>не проверено</comment></data>
+  <data name="Acc_CheckMailText" xml:space="preserve"><value>Dacă adresa este corectă, veți primi în curând un e-mail cu un link de confirmare. Linkul este valabil 24 de ore.</value><comment>не проверено</comment></data>
+  <data name="Acc_CheckMailSpam" xml:space="preserve"><value>Niciun e-mail după câteva minute? Verificați dosarul spam sau</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendLink" xml:space="preserve"><value>retrimiteți e-mailul</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmTitle" xml:space="preserve"><value>Confirmarea adresei</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmText" xml:space="preserve"><value>Apăsați butonul pentru a confirma adresa și a finaliza înregistrarea.</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmButton" xml:space="preserve"><value>Confirmă adresa</value><comment>не проверено</comment></data>
+  <data name="Acc_Confirmed" xml:space="preserve"><value>Adresa a fost confirmată. Bine ați venit!</value><comment>не проверено</comment></data>
+  <data name="Acc_AlreadyConfirmed" xml:space="preserve"><value>Această adresă este deja confirmată. Autentificați-vă.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendTitle" xml:space="preserve"><value>Retrimiterea e-mailului de confirmare</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendText" xml:space="preserve"><value>Introduceți adresa cu care v-ați înregistrat – vom retrimite e-mailul.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendButton" xml:space="preserve"><value>Trimite e-mailul</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendDone" xml:space="preserve"><value>Dacă pentru această adresă există o înregistrare neconfirmată, e-mailul este pe drum.</value><comment>не проверено</comment></data>
+  <data name="Acc_LoginTitle" xml:space="preserve"><value>Autentificare</value><comment>не проверено</comment></data>
+  <data name="Acc_LoginButton" xml:space="preserve"><value>Autentificare</value><comment>не проверено</comment></data>
+  <data name="Acc_RememberMe" xml:space="preserve"><value>Ține-mă minte pe acest dispozitiv (30 de zile)</value><comment>не проверено</comment></data>
+  <data name="Acc_Forgot" xml:space="preserve"><value>Ați uitat parola?</value><comment>не проверено</comment></data>
+  <data name="Acc_NoAccount" xml:space="preserve"><value>Nu aveți cont?</value><comment>не проверено</comment></data>
+  <data name="Acc_LoginFailed" xml:space="preserve"><value>Adresa de e-mail sau parola este greșită ori autentificarea este blocată temporar după mai multe încercări eșuate. Încercați peste 15 minute sau resetați parola.</value><comment>не проверено</comment></data>
+  <data name="Acc_NotConfirmed" xml:space="preserve"><value>Adresa nu este încă confirmată. Am retrimis linkul de confirmare – verificați căsuța de e-mail.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordChangedLogin" xml:space="preserve"><value>Parola a fost schimbată. Autentificați-vă cu parola nouă.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignInOthers" xml:space="preserve"><value>Alte modalități de autentificare</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotTitle" xml:space="preserve"><value>Am uitat parola</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotText" xml:space="preserve"><value>Introduceți adresa de e-mail a contului – vă trimitem un link pentru a seta o parolă nouă.</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotButton" xml:space="preserve"><value>Trimite linkul</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotDone" xml:space="preserve"><value>Dacă adresa este înregistrată, am trimis un link. Linkul este valabil 1 oră.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResetTitle" xml:space="preserve"><value>Parolă nouă</value><comment>не проверено</comment></data>
+  <data name="Acc_ResetText" xml:space="preserve"><value>Alegeți o parolă nouă. Apoi veți fi deconectat pe toate dispozitivele – autentificați-vă din nou.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResetButton" xml:space="preserve"><value>Salvează parola</value><comment>не проверено</comment></data>
 </root>

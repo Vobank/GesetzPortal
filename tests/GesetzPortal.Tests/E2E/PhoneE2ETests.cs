@@ -53,8 +53,11 @@ public sealed class SiteFixture : IAsyncLifetime
             .UseSetting("Editorial:RepositoryPath", EditorialRoot)
             // Страница вопроса — только из остатка пакета (шаг h): так проверяется связь с пакетами
             .UseSetting("Packages:QuestionsNeedCredits", "true")
-            // Письма пакетов (ссылка для входа, подтверждение отзыва) — в память проверки, а не в журнал
-            .ConfigureTestServices(s => s.AddSingleton<GesetzPortal.Infrastructure.Packages.IPackageMailer>(Mail))
+            // Попыток входа и писем на адрес — сколько нужно проверкам (на сайте — 10 сразу и 5 писем в час, D73)
+            .UseSetting("Accounts:AttemptsBurst", "1000")
+            .UseSetting("Accounts:MailsPerAddressPerHour", "1000")
+            // Все письма сайта (подтверждение адреса, сброс пароля, отзыв договора) — в память проверки, а не в Mailpit
+            .ConfigureTestServices(s => s.AddSingleton<GesetzPortal.Infrastructure.Mail.IMailSender>(Mail))
             // GESETZPORTAL_E2E_LOG=<файл> — журнал сайта во время проверок (поиск причины сбоя)
             .ConfigureLogging(l =>
             {
@@ -83,25 +86,58 @@ public sealed class SiteFixture : IAsyncLifetime
     /// <summary>Настройки пакетов запущенного в проверке сайта (проверки одной коллекции идут по очереди — можно менять на время).</summary>
     public GesetzPortal.Web.Packages.PackageOptions Packages => _factory!.Services.GetRequiredService<GesetzPortal.Web.Packages.PackageOptions>();
 
-    /// <summary>Письма пакетов, «отправленные» сайтом во время проверок.</summary>
-    public CapturingMailer Mail { get; } = new();
+    /// <summary>Письма, «отправленные» сайтом во время проверок.</summary>
+    public CapturingMailSender Mail { get; } = new();
 
-    public sealed class CapturingMailer : GesetzPortal.Infrastructure.Packages.IPackageMailer
+    public sealed class CapturingMailSender : GesetzPortal.Infrastructure.Mail.IMailSender
     {
-        public System.Collections.Concurrent.ConcurrentDictionary<string, string> LoginLinks { get; } = new();
-        public System.Collections.Concurrent.ConcurrentDictionary<string, string> WithdrawalReceipts { get; } = new();
+        public System.Collections.Concurrent.ConcurrentQueue<GesetzPortal.Infrastructure.Mail.OutgoingMail> Sent { get; } = new();
 
-        public Task SendLoginLinkAsync(string email, string url, CancellationToken ct)
+        public Task SendAsync(GesetzPortal.Infrastructure.Mail.OutgoingMail mail, CancellationToken ct)
         {
-            LoginLinks[email] = url;
+            Sent.Enqueue(mail);
             return Task.CompletedTask;
         }
 
-        public Task SendWithdrawalReceiptAsync(string email, string lang, string text, CancellationToken ct)
+        /// <summary>Последнее письмо вида <paramref name="kind"/> на адрес (письма уходят из очереди в фоне — ждём до 10 с).</summary>
+        public async Task<GesetzPortal.Infrastructure.Mail.OutgoingMail> WaitForAsync(string to, string kind, int count = 1)
         {
-            WithdrawalReceipts[email] = text;
-            return Task.CompletedTask;
+            for (var i = 0; i < 100; i++)
+            {
+                var found = Sent.Where(m => m.To == to && m.Kind == kind).ToList();
+                if (found.Count >= count) return found[^1];
+                await Task.Delay(100);
+            }
+            throw new Xunit.Sdk.XunitException($"Письмо «{kind}» на {to} не пришло. Пришли: " + string.Join(", ", Sent.Select(m => $"{m.Kind}→{m.To}")));
         }
+
+        /// <summary>Ссылка из письма (кнопка — первая ссылка в тексте письма).</summary>
+        public async Task<string> LinkAsync(string to, string kind, int count = 1) =>
+            Regex.Match((await WaitForAsync(to, kind, count)).Text, @"https?://\S+").Value;
+
+        public int Count(string to, string kind) => Sent.Count(m => m.To == to && m.Kind == kind);
+    }
+
+    /// <summary>Пароль тестовых аккаунтов: длинный и не из списка частых.</summary>
+    public const string TestPassword = "Lindenbaum-Sommerwiese-42";
+
+    /// <summary>Регистрация и подтверждение адреса через страницы сайта (D73) — после этого аккаунт вошёл.</summary>
+    public async Task SignUpAsync(IPage page, string email, string lang = "ru")
+    {
+        await page.GotoAsync(BaseUrl + $"/{lang}/konto/registrieren");
+        await page.FillAsync("#email", email);
+        await page.FillAsync("#password", TestPassword);
+        await page.ClickAsync(".account-form button[type=submit]");
+        await page.WaitForURLAsync(new Regex("gesendet=1"));
+        await ConfirmAsync(page, email);
+    }
+
+    /// <summary>Открыть ссылку из письма «Подтвердите адрес» и нажать «Подтвердить адрес».</summary>
+    public async Task ConfirmAsync(IPage page, string email)
+    {
+        await page.GotoAsync(await Mail.LinkAsync(email, GesetzPortal.Web.Mail.AccountMails.ConfirmEmail));
+        await page.ClickAsync(".account-form button[type=submit]");
+        await page.WaitForURLAsync(u => !u.Contains("/konto/bestaetigen", StringComparison.Ordinal));
     }
 
     /// <summary>Убрать из локальной базы всё, что создала проверка пакетов (аккаунт по номеру).</summary>
@@ -113,9 +149,11 @@ public sealed class SiteFixture : IAsyncLifetime
         return n;
     });
 
-    /// <summary>Ссылки для входа тестового адреса (остаются, если проверка упала до входа).</summary>
-    public Task<int> DeleteTestLoginLinksAsync(string email) => WithDbAsync(db =>
-        Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ExecuteDeleteAsync(db.LoginTokens.Where(t => t.Email == email)));
+    /// <summary>Тестовый аккаунт по адресу (если проверка упала до получения номера) — убрать целиком.</summary>
+    public async Task DeleteTestAccountAsync(string email)
+    {
+        if (await AccountIdAsync(email) is { } id) await DeleteTestAccountAsync(id);
+    }
 
     public Task<Guid?> AccountIdAsync(string email) => WithDbAsync(db =>
         Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.FirstOrDefaultAsync(

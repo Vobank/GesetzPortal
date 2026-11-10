@@ -21,6 +21,8 @@
     <!-- Платные пакеты (шаг h): цены, НДС и все тексты заказа и отзыва — в одном месте, черновик -->
     <EmbeddedResource Include="Packages\packages.json" />
     <EmbeddedResource Include="Packages\answer-examples.json" />
+    <!-- Частые пароли (D73): SecLists, MIT — Accounts/common-passwords.SOURCE.md -->
+    <EmbeddedResource Include="Accounts\common-passwords.txt" />
     <!-- Вопросы теста «Leben in Deutschland» / Einbürgerungstest (E2): Anlage 1 EinbTestV и каталог BAMF -->
     <EmbeddedResource Include="Learning\einbuergerungstest.json" />
     <!-- Словарь писем ведомств и арендодателя (E8): черновик, на сайте не показывается до проверки юристом -->

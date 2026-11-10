@@ -459,4 +459,52 @@
   <data name="Mail_Deleted_P1" xml:space="preserve"><value>Il suo account GesetzPortal è stato eliminato il {0} (ora di Berlino). Domande, risposte e dati di accesso sono stati eliminati. Conserviamo le ricevute di pagamento senza il suo indirizzo per il tempo previsto dalla legge.</value><comment>не проверено</comment></data>
   <data name="Mail_Deleted_P2" xml:space="preserve"><value>Questa è l’ultima e-mail a questo indirizzo.</value><comment>не проверено</comment></data>
   <data name="Mail_Withdrawal_Note" xml:space="preserve"><value>Conservi questa e-mail: conferma la ricezione del suo recesso (§ 356a Abs. 4 BGB).</value><comment>не проверено</comment></data>
+  <data name="Acc_Email" xml:space="preserve"><value>Indirizzo e-mail</value><comment>не проверено</comment></data>
+  <data name="Acc_Password" xml:space="preserve"><value>Password</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordNew" xml:space="preserve"><value>Nuova password</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordHint" xml:space="preserve"><value>Almeno 10 caratteri. Vanno bene più parole di seguito: facili da ricordare, difficili da indovinare.</value><comment>не проверено</comment></data>
+  <data name="Acc_ShowPassword" xml:space="preserve"><value>Mostra</value><comment>не проверено</comment></data>
+  <data name="Acc_HidePassword" xml:space="preserve"><value>Nascondi</value><comment>не проверено</comment></data>
+  <data name="Acc_TooMany" xml:space="preserve"><value>Troppi tentativi. Attenda qualche minuto e riprovi.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailInvalid" xml:space="preserve"><value>Controlli l’indirizzo e-mail: sembra contenere un errore.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordTooShort" xml:space="preserve"><value>La password deve avere almeno 10 caratteri.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordTooLong" xml:space="preserve"><value>La password è troppo lunga (oltre 128 caratteri).</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordCommon" xml:space="preserve"><value>Questa password è molto diffusa e facile da indovinare. Ne scelga un’altra.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordLikeEmail" xml:space="preserve"><value>La password non deve coincidere con l’indirizzo e-mail né contenerlo.</value><comment>не проверено</comment></data>
+  <data name="Acc_Error" xml:space="preserve"><value>Non è riuscito. Riprovi.</value><comment>не проверено</comment></data>
+  <data name="Acc_LinkInvalid" xml:space="preserve"><value>Il link non è valido o è scaduto. Ne richieda uno nuovo.</value><comment>не проверено</comment></data>
+  <data name="Acc_AccountOnlyForQuestions" xml:space="preserve"><value>L’account serve solo per le consulenze. Leggere e cercare le leggi si può senza registrazione.</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisterTitle" xml:space="preserve"><value>Registrazione</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisterButton" xml:space="preserve"><value>Registrati</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisterPrivacy" xml:space="preserve"><value>Come conserviamo e usiamo i suoi dati:</value><comment>не проверено</comment></data>
+  <data name="Acc_HaveAccount" xml:space="preserve"><value>Ha già un account?</value><comment>не проверено</comment></data>
+  <data name="Acc_CheckMailTitle" xml:space="preserve"><value>Controlli la posta</value><comment>не проверено</comment></data>
+  <data name="Acc_CheckMailText" xml:space="preserve"><value>Se l’indirizzo è corretto, riceverà a breve un’e-mail con un link di conferma. Il link è valido 24 ore.</value><comment>не проверено</comment></data>
+  <data name="Acc_CheckMailSpam" xml:space="preserve"><value>Nessuna e-mail dopo qualche minuto? Controlli lo spam oppure</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendLink" xml:space="preserve"><value>invii di nuovo l’e-mail</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmTitle" xml:space="preserve"><value>Conferma dell’indirizzo</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmText" xml:space="preserve"><value>Clicchi il pulsante per confermare l’indirizzo e completare la registrazione.</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmButton" xml:space="preserve"><value>Conferma indirizzo</value><comment>не проверено</comment></data>
+  <data name="Acc_Confirmed" xml:space="preserve"><value>Indirizzo confermato. Benvenuto!</value><comment>не проверено</comment></data>
+  <data name="Acc_AlreadyConfirmed" xml:space="preserve"><value>L’indirizzo è già confermato. Acceda.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendTitle" xml:space="preserve"><value>Nuovo invio dell’e-mail di conferma</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendText" xml:space="preserve"><value>Indichi l’indirizzo con cui si è registrato: invieremo di nuovo l’e-mail.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendButton" xml:space="preserve"><value>Invia e-mail</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendDone" xml:space="preserve"><value>Se per questo indirizzo esiste una registrazione non confermata, l’e-mail è in arrivo.</value><comment>не проверено</comment></data>
+  <data name="Acc_LoginTitle" xml:space="preserve"><value>Accesso</value><comment>не проверено</comment></data>
+  <data name="Acc_LoginButton" xml:space="preserve"><value>Accedi</value><comment>не проверено</comment></data>
+  <data name="Acc_RememberMe" xml:space="preserve"><value>Ricordami su questo dispositivo (30 giorni)</value><comment>не проверено</comment></data>
+  <data name="Acc_Forgot" xml:space="preserve"><value>Ha dimenticato la password?</value><comment>не проверено</comment></data>
+  <data name="Acc_NoAccount" xml:space="preserve"><value>Non ha un account?</value><comment>не проверено</comment></data>
+  <data name="Acc_LoginFailed" xml:space="preserve"><value>E-mail o password errati, oppure l’accesso è temporaneamente bloccato dopo diversi tentativi falliti. Riprovi tra 15 minuti o reimposti la password.</value><comment>не проверено</comment></data>
+  <data name="Acc_NotConfirmed" xml:space="preserve"><value>L’indirizzo non è ancora confermato. Abbiamo inviato di nuovo il link: controlli la posta.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordChangedLogin" xml:space="preserve"><value>La password è stata modificata. Acceda con la nuova password.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignInOthers" xml:space="preserve"><value>Altri modi di accesso</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotTitle" xml:space="preserve"><value>Password dimenticata</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotText" xml:space="preserve"><value>Indichi l’indirizzo e-mail dell’account: le invieremo un link per impostare una nuova password.</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotButton" xml:space="preserve"><value>Invia link</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotDone" xml:space="preserve"><value>Se l’indirizzo è registrato, abbiamo inviato un link. È valido 1 ora.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResetTitle" xml:space="preserve"><value>Nuova password</value><comment>не проверено</comment></data>
+  <data name="Acc_ResetText" xml:space="preserve"><value>Scelga una nuova password. Poi verrà disconnesso su tutti i dispositivi: acceda di nuovo.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResetButton" xml:space="preserve"><value>Salva password</value><comment>не проверено</comment></data>
 </root>

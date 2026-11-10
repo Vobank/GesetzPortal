@@ -39,18 +39,15 @@ public class PackagesE2ETests(SiteFixture site)
             await Assertions.Expect(page.Locator(".header-account")).ToHaveAttributeAsync("href", "/ru/konto/anmelden");
             await Assertions.Expect(page.Locator(".header-account")).ToHaveAttributeAsync("aria-label", "Войти");
 
-            // Выбор пакета без входа → вход, потом обратно к заказу
+            // Выбор пакета без входа → вход → «Зарегистрироваться» → письмо → «Подтвердить адрес» → обратно к заказу (D73)
             await page.ClickAsync($"a[href='/ru/pakete/bestellen/{package.Code}']");
             await page.WaitForURLAsync(new Regex("/ru/konto/anmelden"));
+            await page.ClickAsync("a[href^='/ru/konto/registrieren']");
             await page.FillAsync("#email", email);
-            await page.ClickAsync(".package-form button[type=submit]");
+            await page.FillAsync("#password", SiteFixture.TestPassword);
+            await page.ClickAsync(".account-form button[type=submit]");
             await page.WaitForURLAsync(new Regex("gesendet=1"));
-            Assert.True(site.Mail.LoginLinks.TryGetValue(email, out var link), "Ссылка для входа не «отправлена»");
-            // Development: та же ссылка прямо на странице (задание 08.11.2026, п. 4; в рабочем режиме — никогда, DevelopmentLoginLinkTests)
-            Assert.Equal(link, await page.Locator(".dev-login-link a").GetAttributeAsync("href"));
-
-            await page.GotoAsync(link!);
-            await page.ClickAsync("form[action*='/konto-aktion/anmelden/'] button");
+            await site.ConfirmAsync(page, email);
             await page.WaitForURLAsync(new Regex($"/ru/pakete/bestellen/{package.Code}$"));
             accountId = await site.AccountIdAsync(email);
             // После входа в шапке — «Мой аккаунт»
@@ -85,7 +82,7 @@ public class PackagesE2ETests(SiteFixture site)
             await page.FillAsync("#name", "Erika Muster");
             await page.ClickAsync(".package-form button[type=submit]");
             await Assertions.Expect(page.Locator(".answer-message")).ToContainTextAsync(email);
-            Assert.True(site.Mail.WithdrawalReceipts.TryGetValue(email, out var receipt) && receipt.Contains("Erika Muster"));
+            Assert.Contains("Erika Muster", (await site.Mail.WaitForAsync(email, GesetzPortal.Web.Mail.AccountMails.Withdrawal)).Text);
             await page.GotoAsync(Url("/ru/konto"));
             await Assertions.Expect(page.Locator(".account-balance strong")).ToHaveTextAsync(offer.FreeCreditsOnSignup.ToString());
             await Assertions.Expect(page.Locator(".account-withdraw")).ToHaveCountAsync(0);
@@ -100,7 +97,7 @@ public class PackagesE2ETests(SiteFixture site)
         finally
         {
             if (accountId is { } id) await site.DeleteTestAccountAsync(id);
-            await site.DeleteTestLoginLinksAsync(email);
+            await site.DeleteTestAccountAsync(email);
         }
     }
 

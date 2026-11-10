@@ -459,4 +459,52 @@
   <data name="Mail_Deleted_P1" xml:space="preserve"><value>Ваш акаунт GesetzPortal видалено {0} (час за Берліном). Запитання, відповіді та дані для входу видалено. Квитанції про оплату ми зберігаємо без вашої адреси стільки, скільки вимагає закон.</value><comment>не проверено</comment></data>
   <data name="Mail_Deleted_P2" xml:space="preserve"><value>Це останній лист на цю адресу.</value><comment>не проверено</comment></data>
   <data name="Mail_Withdrawal_Note" xml:space="preserve"><value>Збережіть цей лист: це підтвердження, що ваше відкликання договору отримано (§ 356a Abs. 4 BGB).</value><comment>не проверено</comment></data>
+  <data name="Acc_Email" xml:space="preserve"><value>E-mail</value><comment>не проверено</comment></data>
+  <data name="Acc_Password" xml:space="preserve"><value>Пароль</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordNew" xml:space="preserve"><value>Новий пароль</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordHint" xml:space="preserve"><value>Не коротше 10 знаків. Добре — кілька слів поспіль: легко запам’ятати, важко вгадати.</value><comment>не проверено</comment></data>
+  <data name="Acc_ShowPassword" xml:space="preserve"><value>Показати</value><comment>не проверено</comment></data>
+  <data name="Acc_HidePassword" xml:space="preserve"><value>Сховати</value><comment>не проверено</comment></data>
+  <data name="Acc_TooMany" xml:space="preserve"><value>Забагато спроб. Зачекайте кілька хвилин і спробуйте знову.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailInvalid" xml:space="preserve"><value>Перевірте адресу e-mail — схоже, у ній помилка.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordTooShort" xml:space="preserve"><value>Пароль має бути не коротшим за 10 знаків.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordTooLong" xml:space="preserve"><value>Пароль задовгий (понад 128 знаків).</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordCommon" xml:space="preserve"><value>Цей пароль дуже поширений — його легко вгадати. Виберіть інший.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordLikeEmail" xml:space="preserve"><value>Пароль не повинен збігатися з адресою e-mail або містити її.</value><comment>не проверено</comment></data>
+  <data name="Acc_Error" xml:space="preserve"><value>Не вдалося. Спробуйте ще раз.</value><comment>не проверено</comment></data>
+  <data name="Acc_LinkInvalid" xml:space="preserve"><value>Посилання недійсне або застаріло. Запросіть нове.</value><comment>не проверено</comment></data>
+  <data name="Acc_AccountOnlyForQuestions" xml:space="preserve"><value>Акаунт потрібен лише для консультацій. Читати закони й шукати в них можна без реєстрації.</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisterTitle" xml:space="preserve"><value>Реєстрація</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisterButton" xml:space="preserve"><value>Зареєструватися</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisterPrivacy" xml:space="preserve"><value>Як ми зберігаємо й використовуємо ваші дані:</value><comment>не проверено</comment></data>
+  <data name="Acc_HaveAccount" xml:space="preserve"><value>Вже маєте акаунт?</value><comment>не проверено</comment></data>
+  <data name="Acc_CheckMailTitle" xml:space="preserve"><value>Перевірте пошту</value><comment>не проверено</comment></data>
+  <data name="Acc_CheckMailText" xml:space="preserve"><value>Якщо адресу вказано правильно, на неї надійде лист із посиланням для підтвердження. Посилання дійсне 24 години.</value><comment>не проверено</comment></data>
+  <data name="Acc_CheckMailSpam" xml:space="preserve"><value>Листа немає кілька хвилин? Перевірте папку «Спам» або</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendLink" xml:space="preserve"><value>надішліть лист ще раз</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmTitle" xml:space="preserve"><value>Підтвердження адреси</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmText" xml:space="preserve"><value>Натисніть кнопку, щоб підтвердити адресу й завершити реєстрацію.</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmButton" xml:space="preserve"><value>Підтвердити адресу</value><comment>не проверено</comment></data>
+  <data name="Acc_Confirmed" xml:space="preserve"><value>Адресу підтверджено. Ласкаво просимо!</value><comment>не проверено</comment></data>
+  <data name="Acc_AlreadyConfirmed" xml:space="preserve"><value>Адресу вже підтверджено. Увійдіть.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendTitle" xml:space="preserve"><value>Лист для підтвердження</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendText" xml:space="preserve"><value>Вкажіть адресу, з якою ви реєструвалися, — ми надішлемо лист ще раз.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendButton" xml:space="preserve"><value>Надіслати лист</value><comment>не проверено</comment></data>
+  <data name="Acc_ResendDone" xml:space="preserve"><value>Якщо для цієї адреси є непідтверджена реєстрація, лист уже в дорозі.</value><comment>не проверено</comment></data>
+  <data name="Acc_LoginTitle" xml:space="preserve"><value>Вхід</value><comment>не проверено</comment></data>
+  <data name="Acc_LoginButton" xml:space="preserve"><value>Увійти</value><comment>не проверено</comment></data>
+  <data name="Acc_RememberMe" xml:space="preserve"><value>Запам’ятати мене на цьому пристрої (30 днів)</value><comment>не проверено</comment></data>
+  <data name="Acc_Forgot" xml:space="preserve"><value>Забули пароль?</value><comment>не проверено</comment></data>
+  <data name="Acc_NoAccount" xml:space="preserve"><value>Немає акаунта?</value><comment>не проверено</comment></data>
+  <data name="Acc_LoginFailed" xml:space="preserve"><value>Неправильний e-mail або пароль, або вхід тимчасово закрито після кількох невдалих спроб. Спробуйте через 15 хвилин або відновіть пароль.</value><comment>не проверено</comment></data>
+  <data name="Acc_NotConfirmed" xml:space="preserve"><value>Адресу ще не підтверджено. Ми надіслали лист із посиланням ще раз — перевірте пошту.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordChangedLogin" xml:space="preserve"><value>Пароль змінено. Увійдіть із новим паролем.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignInOthers" xml:space="preserve"><value>Інші способи входу</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotTitle" xml:space="preserve"><value>Забули пароль</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotText" xml:space="preserve"><value>Вкажіть адресу e-mail акаунта — ми надішлемо посилання, за яким можна задати новий пароль.</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotButton" xml:space="preserve"><value>Надіслати посилання</value><comment>не проверено</comment></data>
+  <data name="Acc_ForgotDone" xml:space="preserve"><value>Якщо адресу зареєстровано, ми надіслали на неї лист із посиланням. Посилання дійсне 1 годину.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResetTitle" xml:space="preserve"><value>Новий пароль</value><comment>не проверено</comment></data>
+  <data name="Acc_ResetText" xml:space="preserve"><value>Придумайте новий пароль. Після цього вхід на всіх пристроях закриється — увійдіть знову.</value><comment>не проверено</comment></data>
+  <data name="Acc_ResetButton" xml:space="preserve"><value>Зберегти пароль</value><comment>не проверено</comment></data>
 </root>

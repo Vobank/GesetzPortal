@@ -1,0 +1,102 @@
+@page "/{Lang}/konto/bestaetigen"
+@using GesetzPortal.Infrastructure.Accounts
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Accounts
+@using GesetzPortal.Web.Packages
+@using Microsoft.AspNetCore.Identity
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject UserManager<AccountUser> Users
+@inject SignInManager<AccountUser> SignIn
+@inject CreditLedger Ledger
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Подтверждение адреса (D73, double opt-in): ссылка из письма открывает страницу с кнопкой, подтверждение — только по
+   нажатию (почтовые программы сами открывают ссылки из писем для проверки). После первого подтверждения — бесплатные
+   ответы (решение владельца 10.11.2026: только после подтверждения) и вход на этом устройстве; повторное нажатие той же
+   ссылки уже не входит — только «адрес уже подтверждён, войдите». *@
+
+<PageTitle>@T["Acc_ConfirmTitle"] – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+</HeadContent>
+
+<div class="page-narrow packages-page account-page">
+    <Trail UpHref="@($"/{Lang}")" UpLabel="@T["NavHome"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["Acc_ConfirmTitle"])])" />
+    <StatusNote Items="@([Offer.Text(Lang, "draft")])" />
+    <header class="page-head"><h1>@T["Acc_ConfirmTitle"]</h1></header>
+
+    @if (_invalid)
+    {
+        <p class="form-error" role="alert">@T["Acc_LinkInvalid"]</p>
+        <p><a href="@($"/{Lang}/konto/bestaetigung-senden")">@T["Acc_ResendTitle"] →</a></p>
+    }
+    else
+    {
+        @if (Fehler == "zuoft")
+        {
+            <p class="form-error" role="alert">@T["Acc_TooMany"]</p>
+        }
+        <p class="lede">@T["Acc_ConfirmText"]</p>
+        <form class="account-form" method="post" @formname="confirm" @onsubmit="SubmitAsync">
+            <AntiforgeryToken />
+            <input type="hidden" name="Input.Id" value="@(Input!.Id ?? Id)" />
+            <input type="hidden" name="Input.Code" value="@(Input.Code ?? Code)" />
+            <input type="hidden" name="Input.Zurueck" value="@(Input.Zurueck ?? ZurueckQuery)" />
+            <button class="button" type="submit">@T["Acc_ConfirmButton"]</button>
+        </form>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "id")] public string? Id { get; set; }
+    [SupplyParameterFromQuery(Name = "code")] public string? Code { get; set; }
+    [SupplyParameterFromQuery(Name = "zurueck")] public string? ZurueckQuery { get; set; }
+    [SupplyParameterFromQuery(Name = "fehler")] public string? Fehler { get; set; }
+    [SupplyParameterFromForm(FormName = "confirm")] private ConfirmInput? Input { get; set; }
+
+    private bool _invalid;
+
+    public sealed class ConfirmInput
+    {
+        public string? Id { get; set; }
+        public string? Code { get; set; }
+        public string? Zurueck { get; set; }
+    }
+
+    protected override void OnInitialized()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        Input ??= new ConfirmInput();
+        if (Input.Id is null && (Id is null || Code is null)) _invalid = true;
+    }
+
+    private async Task SubmitAsync()
+    {
+        if (Input is null) return;
+        if (!Guid.TryParse(Input.Id, out var id) || AccountMailer.DecodeCode(Input.Code) is not { } code
+            || await Users.FindByIdAsync(id.ToString()) is not { Email: { } email } user || user.DeletedAt is not null)
+        {
+            _invalid = true;
+            return;
+        }
+        if (user.EmailConfirmed)
+        {
+            Nav.NavigateTo($"/{Lang}/konto/anmelden?bestaetigt=schon");
+            return;
+        }
+        var result = await Users.ConfirmEmailAsync(user, code);
+        if (!result.Succeeded)
+        {
+            _invalid = true;
+            return;
+        }
+        await Ledger.GrantFreeAsync(user.Id, email, CancellationToken.None);
+        await SignIn.SignInAsync(user, isPersistent: false);
+        Nav.NavigateTo(AccountSession.LocalReturn(Input.Zurueck) ?? $"/{user.Language}/konto?bestaetigt=1");
+    }
+}

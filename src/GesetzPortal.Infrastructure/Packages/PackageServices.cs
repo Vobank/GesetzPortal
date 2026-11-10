@@ -9,8 +9,6 @@ namespace GesetzPortal.Infrastructure.Packages;
 /// </summary>
 public interface IPackageMailer
 {
-    Task SendLoginLinkAsync(string email, string url, CancellationToken ct);
-
     Task SendWithdrawalReceiptAsync(string email, string lang, string text, CancellationToken ct);
 }
 
@@ -20,12 +18,6 @@ public interface IPackageMailer
 /// </summary>
 public sealed class DevelopmentLogMailer(ILogger<DevelopmentLogMailer> logger) : IPackageMailer
 {
-    public Task SendLoginLinkAsync(string email, string url, CancellationToken ct)
-    {
-        logger.LogInformation("Разработка, письмо не отправлено. Вход для {Email}: {Url}", email, url);
-        return Task.CompletedTask;
-    }
-
     public Task SendWithdrawalReceiptAsync(string email, string lang, string text, CancellationToken ct)
     {
         logger.LogInformation("Разработка, письмо не отправлено. Подтверждение отзыва для {Email}: {Text}", email, text);

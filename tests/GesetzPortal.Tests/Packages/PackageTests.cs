@@ -180,25 +180,12 @@ public class CreditLedgerDbTests
             CreditLedger Ledger(GesetzPortalDbContext db) => new(db, offer, time);
             var ct = CancellationToken.None;
 
-            // Вход по ссылке: одноразовая, хранится только хеш
-            string token;
-            await using (var db = new GesetzPortalDbContext(options))
-            {
-                var links = new LoginLinks(db, offer, time);
-                token = (await links.CreateAsync("anna@example.de", ct))!;
-                Assert.False(await db.LoginTokens.AnyAsync(t => t.TokenHash == token));
-                Assert.True(await links.IsValidAsync(token, ct));
-                Assert.Equal("anna@example.de", await links.RedeemAsync(token, ct));
-                Assert.Null(await links.RedeemAsync(token, ct));
-                Assert.Null(await links.RedeemAsync("чужой", ct));
-            }
-
-            // Первый вход — бесплатные консультации; второй — тот же аккаунт без новых
+            // Подтверждение адреса — бесплатные консультации; повторно — тот же аккаунт без новых
             Guid account;
             await using (var db = new GesetzPortalDbContext(options))
             {
-                account = (await Ledger(db).SignInAsync("anna@example.de", ct)).Id;
-                Assert.Equal(account, (await Ledger(db).SignInAsync("anna@example.de", ct)).Id);
+                account = (await Ledger(db).SignInAsync(db, "anna@example.de", ct)).Id;
+                Assert.Equal(account, (await Ledger(db).SignInAsync(db, "anna@example.de", ct)).Id);
                 Assert.Equal(offer.FreeCreditsOnSignup, await Ledger(db).BalanceAsync(account, ct));
             }
 
@@ -273,16 +260,15 @@ public class CreditLedgerDbTests
                 Assert.Null(await Ledger(db).WithdrawAsync(second.Id, account, "Anna Muster", ct)); // второй раз — нет
             }
 
-            // Удаление: e-mail стёрт, ссылки для входа удалены, заказы и журнал остались
+            // Удаление: e-mail стёрт, заказы и журнал остались
             await using (var db = new GesetzPortalDbContext(options))
             {
                 await Ledger(db).DeleteAccountAsync(account, ct);
                 Assert.Null(await Ledger(db).FindAsync(account, ct));
                 Assert.Null((await db.Users.SingleAsync(a => a.Id == account)).Email);
-                Assert.False(await db.LoginTokens.AnyAsync());
                 Assert.Equal(2, await db.PackageOrders.CountAsync());
                 // Тот же адрес снова — новый аккаунт
-                Assert.NotEqual(account, (await Ledger(db).SignInAsync("anna@example.de", ct)).Id);
+                Assert.NotEqual(account, (await Ledger(db).SignInAsync(db, "anna@example.de", ct)).Id);
             }
         });
     }
@@ -306,7 +292,7 @@ public class CreditLedgerDbTests
             {
                 await using var db = new GesetzPortalDbContext(options);
                 var ledger = new CreditLedger(db, offer, time);
-                return await ledger.BalanceAsync((await ledger.SignInAsync(email, ct)).Id, ct);
+                return await ledger.BalanceAsync((await ledger.SignInAsync(db, email, ct)).Id, ct);
             }
             async Task<bool> Available()
             {
@@ -326,23 +312,6 @@ public class CreditLedgerDbTests
         });
     }
 
-    [DbFact]
-    public async Task Login_links_are_limited_per_hour_and_expire()
-    {
-        await WithTempDatabaseAsync(async options =>
-        {
-            var offer = PackageOffer.Load();
-            var time = new ManualTime(new DateTimeOffset(2026, 11, 7, 20, 0, 0, TimeSpan.Zero));
-            await using var db = new GesetzPortalDbContext(options);
-            var links = new LoginLinks(db, offer, time);
-            var tokens = new List<string?>();
-            for (var i = 0; i < LoginLinks.MaxLinksPerHour + 1; i++) tokens.Add(await links.CreateAsync("bob@example.de", CancellationToken.None));
-            Assert.Null(tokens[^1]);
-            time.Now = time.Now.AddMinutes(offer.LoginLinkMinutes + 1);
-            Assert.Null(await links.RedeemAsync(tokens[0]!, CancellationToken.None));
-        });
-    }
-
     // Проверка безопасности 08.11.2026 (D67): бесплатные — один раз на адрес; «Выйти» и удаление гасят все копии cookie
     [DbFact]
     public async Task Free_answers_once_per_address_and_sign_out_ends_all_sessions()
@@ -354,20 +323,10 @@ public class CreditLedgerDbTests
             var ct = CancellationToken.None;
             CreditLedger Ledger(GesetzPortalDbContext db) => new(db, offer, time);
 
-            // Ссылка показывает, для какого адреса она, и при этом не тратится
-            await using (var db = new GesetzPortalDbContext(options))
-            {
-                var links = new LoginLinks(db, offer, time);
-                var token = (await links.CreateAsync("anna@example.de", ct))!;
-                Assert.Equal("anna@example.de", await links.EmailForAsync(token, ct));
-                Assert.Equal("anna@example.de", await links.RedeemAsync(token, ct));
-                Assert.Null(await links.EmailForAsync(token, ct));
-            }
-
             Guid first;
             await using (var db = new GesetzPortalDbContext(options))
             {
-                first = (await Ledger(db).SignInAsync("anna@example.de", ct)).Id;
+                first = (await Ledger(db).SignInAsync(db, "anna@example.de", ct)).Id;
                 Assert.Equal(offer.FreeCreditsOnSignup, await Ledger(db).BalanceAsync(first, ct));
                 // В базе — только хеш адреса
                 Assert.Equal(CreditLedger.EmailHash("anna@example.de"), (await db.FreeGrantClaims.SingleAsync()).EmailHash);
@@ -376,36 +335,33 @@ public class CreditLedgerDbTests
             // «+метка» и другой регистр — тот же адрес для бесплатных
             await using (var db = new GesetzPortalDbContext(options))
             {
-                var tagged = (await Ledger(db).SignInAsync("Anna+2@example.de", ct)).Id;
+                var tagged = (await Ledger(db).SignInAsync(db, "Anna+2@example.de", ct)).Id;
                 Assert.NotEqual(first, tagged);
                 Assert.Equal(0, await Ledger(db).BalanceAsync(tagged, ct));
             }
 
-            // Cookie входа: действует, пока версия входа совпадает
-            var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection()
-                .AddSingleton<Microsoft.AspNetCore.DataProtection.IDataProtectionProvider>(new Microsoft.AspNetCore.DataProtection.EphemeralDataProtectionProvider())
-                .BuildServiceProvider();
-            Microsoft.AspNetCore.Http.DefaultHttpContext WithCookie(string? value)
+            // Вход (cookie Identity с номером и «печатью безопасности»): действует, пока печать совпадает с базой
+            Microsoft.AspNetCore.Http.DefaultHttpContext SignedIn(Guid id, string? stamp) => new()
             {
-                var context = new Microsoft.AspNetCore.Http.DefaultHttpContext { RequestServices = services };
-                if (value is not null) context.Request.Headers.Cookie = $"{GesetzPortal.Web.Packages.AccountSession.Cookie}={value}";
-                return context;
-            }
-            string cookie;
+                User = new System.Security.Claims.ClaimsPrincipal(new System.Security.Claims.ClaimsIdentity(
+                [
+                    new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.NameIdentifier, id.ToString()),
+                    new System.Security.Claims.Claim(GesetzPortal.Web.Packages.AccountSession.StampClaim, stamp ?? ""),
+                ], "Identity.Application")),
+            };
+            string stampBefore;
             await using (var db = new GesetzPortalDbContext(options))
             {
-                var signIn = WithCookie(null);
-                GesetzPortal.Web.Packages.AccountSession.SignIn(signIn, (await Ledger(db).FindAsync(first, ct))!);
-                var header = signIn.Response.Headers.SetCookie.ToString();
-                cookie = header[(header.IndexOf('=') + 1)..header.IndexOf(';')];
-                Assert.Equal(first, (await GesetzPortal.Web.Packages.AccountSession.CurrentAsync(WithCookie(cookie), Ledger(db), ct))?.Id);
-                Assert.Null(await GesetzPortal.Web.Packages.AccountSession.CurrentAsync(WithCookie("поддельная"), Ledger(db), ct));
+                stampBefore = (await Ledger(db).FindAsync(first, ct))!.SecurityStamp!;
+                Assert.Equal(first, (await GesetzPortal.Web.Packages.AccountSession.CurrentAsync(SignedIn(first, stampBefore), Ledger(db), ct))?.Id);
+                Assert.Null(await GesetzPortal.Web.Packages.AccountSession.CurrentAsync(SignedIn(first, "поддельная"), Ledger(db), ct));
+                Assert.Null(await GesetzPortal.Web.Packages.AccountSession.CurrentAsync(new Microsoft.AspNetCore.Http.DefaultHttpContext(), Ledger(db), ct));
             }
-            // «Выйти» на одном устройстве — копия cookie на другом больше не действует
+            // «Выйти на всех устройствах» — копия cookie на другом устройстве больше не действует
             await using (var db = new GesetzPortalDbContext(options))
             {
                 await Ledger(db).EndSessionsAsync(first, ct);
-                Assert.Null(await GesetzPortal.Web.Packages.AccountSession.CurrentAsync(WithCookie(cookie), Ledger(db), ct));
+                Assert.Null(await GesetzPortal.Web.Packages.AccountSession.CurrentAsync(SignedIn(first, stampBefore), Ledger(db), ct));
             }
 
             // Удалить аккаунт и войти снова — новых бесплатных нет; удаление — целиком
@@ -421,11 +377,11 @@ public class CreditLedgerDbTests
             }
             await using (var db = new GesetzPortalDbContext(options))
             {
-                var again = (await Ledger(db).SignInAsync("anna@example.de", ct)).Id;
+                var again = (await Ledger(db).SignInAsync(db, "anna@example.de", ct)).Id;
                 Assert.NotEqual(first, again);
                 Assert.Equal(0, await Ledger(db).BalanceAsync(again, ct));
                 // Другой человек — как обычно с бесплатными
-                var other = (await Ledger(db).SignInAsync("bob@example.de", ct)).Id;
+                var other = (await Ledger(db).SignInAsync(db, "bob@example.de", ct)).Id;
                 Assert.Equal(offer.FreeCreditsOnSignup, await Ledger(db).BalanceAsync(other, ct));
             }
         });

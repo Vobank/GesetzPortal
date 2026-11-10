@@ -66,22 +66,6 @@ public class SecurityFixesTests
         Assert.DoesNotContain("anna", hash);
     }
 
-    // Рассылка ссылок для входа: не больше 10 в час с одного подключения и 200 в час на весь сайт
-    [Fact]
-    public void Login_links_are_limited_per_client_and_globally()
-    {
-        var time = new ManualTime(new DateTimeOffset(2026, 11, 8, 12, 0, 0, TimeSpan.Zero));
-        var limiter = new LoginLinkLimiter(time);
-        for (var i = 0; i < LoginLinkLimiter.PerClientPerHour; i++) Assert.True(limiter.TryAcquire("a"));
-        Assert.False(limiter.TryAcquire("a"));
-        Assert.True(limiter.TryAcquire("b"));
-        for (var i = 1; i < LoginLinkLimiter.GlobalPerHour - LoginLinkLimiter.PerClientPerHour; i++) Assert.True(limiter.TryAcquire("c" + i));
-        Assert.False(limiter.TryAcquire("новый"));            // общий предел на сайт
-        time.Now = time.Now.AddHours(1);
-        Assert.True(limiter.TryAcquire("a"));
-        Assert.True(limiter.TryAcquire("новый"));
-    }
-
     // Редакция — только для этого компьютера по адресу соединения: «X-Forwarded-For: 127.0.0.1» из сети не помогает
     [Fact]
     public void Editorial_uses_the_connection_address_not_the_forwarded_one()

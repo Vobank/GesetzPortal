@@ -457,4 +457,52 @@
   <data name="Mail_Deleted_P1" xml:space="preserve"><value>Ваш аккаунт GesetzPortal удалён {0} (время по Берлину). Вопросы, ответы и данные для входа удалены. Квитанции об оплате мы храним без вашего адреса столько, сколько требует закон.</value></data>
   <data name="Mail_Deleted_P2" xml:space="preserve"><value>Это последнее письмо на этот адрес.</value></data>
   <data name="Mail_Withdrawal_Note" xml:space="preserve"><value>Сохраните это письмо: это подтверждение, что ваш отзыв договора получен (§ 356a Abs. 4 BGB).</value></data>
+  <data name="Acc_Email" xml:space="preserve"><value>E-mail</value></data>
+  <data name="Acc_Password" xml:space="preserve"><value>Пароль</value></data>
+  <data name="Acc_PasswordNew" xml:space="preserve"><value>Новый пароль</value></data>
+  <data name="Acc_PasswordHint" xml:space="preserve"><value>Не короче 10 знаков. Хорошо — несколько слов подряд: легко запомнить, трудно угадать.</value></data>
+  <data name="Acc_ShowPassword" xml:space="preserve"><value>Показать</value></data>
+  <data name="Acc_HidePassword" xml:space="preserve"><value>Скрыть</value></data>
+  <data name="Acc_TooMany" xml:space="preserve"><value>Слишком много попыток. Подождите несколько минут и попробуйте снова.</value></data>
+  <data name="Acc_EmailInvalid" xml:space="preserve"><value>Проверьте адрес e-mail — похоже, в нём ошибка.</value></data>
+  <data name="Acc_PasswordTooShort" xml:space="preserve"><value>Пароль должен быть не короче 10 знаков.</value></data>
+  <data name="Acc_PasswordTooLong" xml:space="preserve"><value>Пароль слишком длинный (больше 128 знаков).</value></data>
+  <data name="Acc_PasswordCommon" xml:space="preserve"><value>Этот пароль очень распространён — его легко угадать. Выберите другой.</value></data>
+  <data name="Acc_PasswordLikeEmail" xml:space="preserve"><value>Пароль не должен совпадать с адресом e-mail или содержать его.</value></data>
+  <data name="Acc_Error" xml:space="preserve"><value>Не получилось. Попробуйте ещё раз.</value></data>
+  <data name="Acc_LinkInvalid" xml:space="preserve"><value>Ссылка недействительна или устарела. Запросите новую.</value></data>
+  <data name="Acc_AccountOnlyForQuestions" xml:space="preserve"><value>Аккаунт нужен только для консультаций. Читать законы и искать по ним можно без регистрации.</value></data>
+  <data name="Acc_RegisterTitle" xml:space="preserve"><value>Регистрация</value></data>
+  <data name="Acc_RegisterButton" xml:space="preserve"><value>Зарегистрироваться</value></data>
+  <data name="Acc_RegisterPrivacy" xml:space="preserve"><value>Как мы храним и используем ваши данные:</value></data>
+  <data name="Acc_HaveAccount" xml:space="preserve"><value>Уже есть аккаунт?</value></data>
+  <data name="Acc_CheckMailTitle" xml:space="preserve"><value>Проверьте почту</value></data>
+  <data name="Acc_CheckMailText" xml:space="preserve"><value>Если адрес указан верно, на него придёт письмо со ссылкой для подтверждения. Ссылка действует 24 часа.</value></data>
+  <data name="Acc_CheckMailSpam" xml:space="preserve"><value>Письма нет несколько минут? Проверьте папку «Спам» или</value></data>
+  <data name="Acc_ResendLink" xml:space="preserve"><value>отправьте письмо ещё раз</value></data>
+  <data name="Acc_ConfirmTitle" xml:space="preserve"><value>Подтверждение адреса</value></data>
+  <data name="Acc_ConfirmText" xml:space="preserve"><value>Нажмите кнопку, чтобы подтвердить адрес и завершить регистрацию.</value></data>
+  <data name="Acc_ConfirmButton" xml:space="preserve"><value>Подтвердить адрес</value></data>
+  <data name="Acc_Confirmed" xml:space="preserve"><value>Адрес подтверждён. Добро пожаловать!</value></data>
+  <data name="Acc_AlreadyConfirmed" xml:space="preserve"><value>Адрес уже подтверждён. Войдите.</value></data>
+  <data name="Acc_ResendTitle" xml:space="preserve"><value>Письмо для подтверждения</value></data>
+  <data name="Acc_ResendText" xml:space="preserve"><value>Укажите адрес, с которым вы регистрировались, — мы отправим письмо ещё раз.</value></data>
+  <data name="Acc_ResendButton" xml:space="preserve"><value>Отправить письмо</value></data>
+  <data name="Acc_ResendDone" xml:space="preserve"><value>Если для этого адреса есть неподтверждённая регистрация, письмо уже в пути.</value></data>
+  <data name="Acc_LoginTitle" xml:space="preserve"><value>Вход</value></data>
+  <data name="Acc_LoginButton" xml:space="preserve"><value>Войти</value></data>
+  <data name="Acc_RememberMe" xml:space="preserve"><value>Запомнить меня на этом устройстве (30 дней)</value></data>
+  <data name="Acc_Forgot" xml:space="preserve"><value>Забыли пароль?</value></data>
+  <data name="Acc_NoAccount" xml:space="preserve"><value>Нет аккаунта?</value></data>
+  <data name="Acc_LoginFailed" xml:space="preserve"><value>Неверный e-mail или пароль, или вход временно закрыт после нескольких неудачных попыток. Попробуйте через 15 минут или восстановите пароль.</value></data>
+  <data name="Acc_NotConfirmed" xml:space="preserve"><value>Адрес ещё не подтверждён. Мы отправили письмо со ссылкой ещё раз — проверьте почту.</value></data>
+  <data name="Acc_PasswordChangedLogin" xml:space="preserve"><value>Пароль изменён. Войдите с новым паролем.</value></data>
+  <data name="Acc_SignInOthers" xml:space="preserve"><value>Другие способы входа</value></data>
+  <data name="Acc_ForgotTitle" xml:space="preserve"><value>Забыли пароль</value></data>
+  <data name="Acc_ForgotText" xml:space="preserve"><value>Укажите адрес e-mail аккаунта — мы отправим ссылку, по которой можно задать новый пароль.</value></data>
+  <data name="Acc_ForgotButton" xml:space="preserve"><value>Отправить ссылку</value></data>
+  <data name="Acc_ForgotDone" xml:space="preserve"><value>Если адрес зарегистрирован, мы отправили на него письмо со ссылкой. Ссылка действует 1 час.</value></data>
+  <data name="Acc_ResetTitle" xml:space="preserve"><value>Новый пароль</value></data>
+  <data name="Acc_ResetText" xml:space="preserve"><value>Придумайте новый пароль. После этого вход на всех устройствах закроется — войдите заново.</value></data>
+  <data name="Acc_ResetButton" xml:space="preserve"><value>Сохранить пароль</value></data>
 </root>

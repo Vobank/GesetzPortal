@@ -48,40 +48,29 @@ public sealed class CreditLedger(GesetzPortalDbContext db, PackageOffer offer, T
     public static string EmailHash(string email) =>
         Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(CanonicalEmail(email))));
 
-    /// <summary>Вход по e-mail: найти аккаунт или создать (с бесплатными консультациями).</summary>
-    public async Task<Accounts.AccountUser> SignInAsync(string email, CancellationToken ct)
+    /// <summary>
+    /// Бесплатные ответы — после подтверждения адреса (решение владельца 10.11.2026), один раз на адрес: «+метка», точки Gmail
+    /// и «удалить → зарегистрироваться снова» новых бесплатных не дают (D67); пока не достигнут месячный потолок (Q4, вариант
+    /// 3). Две раздачи в одну секунду могут превысить потолок на одну — допустимо (это предел расходов, а не счёт).
+    /// </summary>
+    public async Task<bool> GrantFreeAsync(Guid accountId, string email, CancellationToken ct)
     {
-        var existing = await db.Users.FirstOrDefaultAsync(a => a.Email == email, ct);
-        if (existing is not null) return existing;
-
-        var now = time.GetUtcNow();
-        // Временный вход по ссылке (до шага 3 аккаунтов): адрес подтверждён самой ссылкой из письма
-        var account = new Accounts.AccountUser
-        {
-            Id = Guid.NewGuid(), Email = email, NormalizedEmail = email.ToUpperInvariant(), UserName = email,
-            NormalizedUserName = email.ToUpperInvariant(), EmailConfirmed = true, SecurityStamp = Guid.NewGuid().ToString("N"),
-            ConcurrencyStamp = Guid.NewGuid().ToString(), LockoutEnabled = true, CreatedAt = now,
-        };
-        db.Users.Add(account);
-        // Бесплатные — пока не достигнут общий месячный потолок (Q4, вариант 3). Два входа в одну секунду могут превысить
-        // потолок на одну раздачу — допустимо (это предел расходов, а не счёт)
-        // Один раз на адрес: «+метка», точки Gmail и «удалить → войти снова» новых бесплатных не дают (проверка 08.11.2026)
+        if (offer.FreeCreditsOnSignup <= 0 || !await FreeAvailableAsync(ct)) return false;
         var hash = EmailHash(email);
-        if (offer.FreeCreditsOnSignup > 0 && await FreeAvailableAsync(ct) && !await db.FreeGrantClaims.AnyAsync(c => c.EmailHash == hash, ct))
-        {
-            db.CreditEntries.Add(new CreditEntry { AccountId = account.Id, Kind = CreditEntryKind.FreeGrant, Credits = offer.FreeCreditsOnSignup, CreatedAt = now });
-            db.FreeGrantClaims.Add(new FreeGrantClaim { EmailHash = hash, ClaimedAt = now });
-        }
+        if (await db.FreeGrantClaims.AnyAsync(c => c.EmailHash == hash, ct)) return false;
+        var now = time.GetUtcNow();
+        db.CreditEntries.Add(new CreditEntry { AccountId = accountId, Kind = CreditEntryKind.FreeGrant, Credits = offer.FreeCreditsOnSignup, CreatedAt = now });
+        db.FreeGrantClaims.Add(new FreeGrantClaim { EmailHash = hash, ClaimedAt = now });
         try
         {
             await db.SaveChangesAsync(ct);
-            return account;
+            return true;
         }
         catch (DbUpdateException)
         {
-            // Две ссылки одновременно: аккаунт уже создан другим запросом
+            // Тот же адрес одновременно другим запросом — бесплатные уже выданы
             db.ChangeTracker.Clear();
-            return await db.Users.FirstAsync(a => a.Email == email, ct);
+            return false;
         }
     }
 
@@ -268,17 +257,16 @@ public sealed class CreditLedger(GesetzPortalDbContext db, PackageOffer offer, T
             .OrderByDescending(o => o.CreatedAt).ToListAsync(ct);
 
     /// <summary>
-    /// Удаление аккаунта: e-mail стирается, ссылки для входа удаляются; журнал и заказы остаются без адреса (сроки
-    /// хранения — вопрос к налоговому консультанту).
+    /// Удаление аккаунта: e-mail и данные входа стираются; журнал и заказы остаются без адреса (сроки хранения — вопрос к
+    /// налоговому консультанту).
     /// </summary>
     public async Task DeleteAccountAsync(Guid accountId, CancellationToken ct)
     {
-        // Одной транзакцией: адрес, ссылки входа и «дела» — всё или ничего (проверка безопасности 08.11.2026)
+        // Одной транзакцией: адрес, данные входа и «дела» — всё или ничего (проверка безопасности 08.11.2026)
         await using var tx = await db.Database.BeginTransactionAsync(ct);
         var account = await db.Users.FirstOrDefaultAsync(a => a.Id == accountId && a.DeletedAt == null, ct);
         if (account is null) return;
         // Копии cookie входа больше не действуют; e-mail и данные входа стираются, строка остаётся для журнала и квитанций
-        var email = account.Email;
         account.SecurityStamp = Guid.NewGuid().ToString("N");
         account.Email = null;
         account.NormalizedEmail = null;
@@ -289,7 +277,6 @@ public sealed class CreditLedger(GesetzPortalDbContext db, PackageOffer offer, T
         account.TwoFactorEnabled = false;
         account.DeletedAt = time.GetUtcNow();
         await db.SaveChangesAsync(ct);
-        if (email is not null) await db.LoginTokens.Where(t => t.Email == email).ExecuteDeleteAsync(ct);
         await db.UserTokens.Where(t => t.UserId == accountId).ExecuteDeleteAsync(ct);
         await db.UserLogins.Where(t => t.UserId == accountId).ExecuteDeleteAsync(ct);
         await db.UserClaims.Where(t => t.UserId == accountId).ExecuteDeleteAsync(ct);

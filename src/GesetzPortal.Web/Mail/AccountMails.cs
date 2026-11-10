@@ -81,18 +81,9 @@ public sealed class MailOutbox(MailComposer composer, MailQueue queue)
     public async Task SendAsync(string to, string kind, MailLetter letter) => queue.Enqueue(await composer.ComposeAsync(to, kind, letter));
 }
 
-/// <summary>
-/// Письма пакетов через общую почту. Ссылка для входа пока — как раньше, в журнал и на страницу (только Development);
-/// вход по ссылке убирается на шаге 3 аккаунтов (решение владельца 10.11.2026).
-/// </summary>
-public sealed class QueuedPackageMailer(MailOutbox outbox, PackageOffer offer, ILogger<QueuedPackageMailer> logger) : IPackageMailer
+/// <summary>Письма пакетов через общую почту (подтверждение отзыва договора).</summary>
+public sealed class QueuedPackageMailer(MailOutbox outbox, PackageOffer offer) : IPackageMailer
 {
-    public Task SendLoginLinkAsync(string email, string url, CancellationToken ct)
-    {
-        logger.LogInformation("Разработка, письмо не отправлено. Вход для {Email}: {Url}", email, url);
-        return Task.CompletedTask;
-    }
-
     public Task SendWithdrawalReceiptAsync(string email, string lang, string text, CancellationToken ct) =>
         outbox.SendAsync(email, AccountMails.Withdrawal, AccountMails.WithdrawalReceipt(lang, offer, text));
 }

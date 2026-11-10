@@ -37,14 +37,8 @@ public class CasesE2ETests(SiteFixture site)
             page.Console += (_, m) => { if (m.Type is "error" or "warning") console.Add(m.Text); };
             page.PageError += (_, e) => console.Add("pageerror: " + e);
 
-            // Вход по ссылке (письмо — в память проверки)
-            await page.GotoAsync(Url("/ru/konto/anmelden"));
-            await page.FillAsync("#email", email);
-            await page.ClickAsync(".package-form button[type=submit]");
-            await page.WaitForURLAsync(new Regex("gesendet=1"));
-            Assert.True(site.Mail.LoginLinks.TryGetValue(email, out var link));
-            await page.GotoAsync(link!);
-            await page.ClickAsync("form[action*='/konto-aktion/anmelden/'] button");
+            // Регистрация и подтверждение адреса (письмо — в память проверки)
+            await site.SignUpAsync(page, email);
             await page.WaitForURLAsync(new Regex("/ru/konto"));
             accountId = await site.AccountIdAsync(email);
 
@@ -103,7 +97,7 @@ public class CasesE2ETests(SiteFixture site)
         finally
         {
             if (accountId is { } id) await site.DeleteTestAccountAsync(id);
-            await site.DeleteTestLoginLinksAsync(email);
+            await site.DeleteTestAccountAsync(email);
         }
     }
 
@@ -142,14 +136,14 @@ public class CasesE2ETests(SiteFixture site)
             await ShotAsync(page, "ru-360-utochnenie-bez-vhoda");
             await login.ClickAsync();
 
-            // Вход по ссылке из письма — и сразу к делу
+            // Нет аккаунта: «Зарегистрироваться» → письмо → «Подтвердить адрес» — и сразу к делу (возврат сохраняется)
             await page.WaitForURLAsync(new Regex("/ru/konto/anmelden"));
+            await page.ClickAsync("a[href^='/ru/konto/registrieren']");
             await page.FillAsync("#email", email);
-            await page.ClickAsync(".package-form button[type=submit]");
+            await page.FillAsync("#password", SiteFixture.TestPassword);
+            await page.ClickAsync(".account-form button[type=submit]");
             await page.WaitForURLAsync(new Regex("gesendet=1"));
-            Assert.True(site.Mail.LoginLinks.TryGetValue(email, out var link));
-            await page.GotoAsync(link!);
-            await page.ClickAsync("form[action*='/konto-aktion/anmelden/'] button");
+            await site.ConfirmAsync(page, email);
             await page.WaitForURLAsync(new Regex("/ru/konto/fragen/[0-9a-f]{32}#nachfrage$"));
             accountId = await site.AccountIdAsync(email);
             await Assertions.Expect(page.Locator(".case-section")).ToHaveCountAsync(1);
@@ -164,7 +158,7 @@ public class CasesE2ETests(SiteFixture site)
         {
             site.Packages.QuestionsNeedCredits = needCredits;
             if (accountId is { } id) await site.DeleteTestAccountAsync(id);
-            await site.DeleteTestLoginLinksAsync(email);
+            await site.DeleteTestAccountAsync(email);
         }
     }
 

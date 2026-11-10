@@ -457,4 +457,52 @@
   <data name="Mail_Deleted_P1" xml:space="preserve"><value>Ihr GesetzPortal-Konto wurde am {0} (Berliner Zeit) gelöscht. Fragen, Auskünfte und Anmeldedaten sind gelöscht. Zahlungsbelege bewahren wir ohne Ihre Adresse so lange auf, wie es gesetzlich vorgeschrieben ist.</value></data>
   <data name="Mail_Deleted_P2" xml:space="preserve"><value>Dies ist die letzte E-Mail an diese Adresse.</value></data>
   <data name="Mail_Withdrawal_Note" xml:space="preserve"><value>Bitte bewahren Sie diese E-Mail auf: Sie ist die Bestätigung, dass Ihr Widerruf eingegangen ist (§ 356a Abs. 4 BGB).</value></data>
+  <data name="Acc_Email" xml:space="preserve"><value>E-Mail-Adresse</value></data>
+  <data name="Acc_Password" xml:space="preserve"><value>Passwort</value></data>
+  <data name="Acc_PasswordNew" xml:space="preserve"><value>Neues Passwort</value></data>
+  <data name="Acc_PasswordHint" xml:space="preserve"><value>Mindestens 10 Zeichen. Gut sind mehrere Wörter hintereinander – leicht zu merken, schwer zu erraten.</value></data>
+  <data name="Acc_ShowPassword" xml:space="preserve"><value>Anzeigen</value></data>
+  <data name="Acc_HidePassword" xml:space="preserve"><value>Verbergen</value></data>
+  <data name="Acc_TooMany" xml:space="preserve"><value>Zu viele Versuche. Bitte warten Sie einige Minuten und versuchen Sie es dann erneut.</value></data>
+  <data name="Acc_EmailInvalid" xml:space="preserve"><value>Bitte prüfen Sie die E-Mail-Adresse – sie scheint einen Fehler zu enthalten.</value></data>
+  <data name="Acc_PasswordTooShort" xml:space="preserve"><value>Das Passwort muss mindestens 10 Zeichen lang sein.</value></data>
+  <data name="Acc_PasswordTooLong" xml:space="preserve"><value>Das Passwort ist zu lang (mehr als 128 Zeichen).</value></data>
+  <data name="Acc_PasswordCommon" xml:space="preserve"><value>Dieses Passwort ist sehr verbreitet und leicht zu erraten. Bitte wählen Sie ein anderes.</value></data>
+  <data name="Acc_PasswordLikeEmail" xml:space="preserve"><value>Das Passwort darf nicht die E-Mail-Adresse sein oder sie enthalten.</value></data>
+  <data name="Acc_Error" xml:space="preserve"><value>Das hat nicht geklappt. Bitte versuchen Sie es erneut.</value></data>
+  <data name="Acc_LinkInvalid" xml:space="preserve"><value>Der Link ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen an.</value></data>
+  <data name="Acc_AccountOnlyForQuestions" xml:space="preserve"><value>Ein Konto brauchen Sie nur für Auskünfte. Gesetze lesen und suchen können Sie ohne Anmeldung.</value></data>
+  <data name="Acc_RegisterTitle" xml:space="preserve"><value>Registrieren</value></data>
+  <data name="Acc_RegisterButton" xml:space="preserve"><value>Registrieren</value></data>
+  <data name="Acc_RegisterPrivacy" xml:space="preserve"><value>Wie wir Ihre Daten speichern und verwenden:</value></data>
+  <data name="Acc_HaveAccount" xml:space="preserve"><value>Schon ein Konto?</value></data>
+  <data name="Acc_CheckMailTitle" xml:space="preserve"><value>Bitte prüfen Sie Ihr Postfach</value></data>
+  <data name="Acc_CheckMailText" xml:space="preserve"><value>Wenn die Adresse stimmt, erhalten Sie gleich eine E-Mail mit einem Bestätigungslink. Der Link ist 24 Stunden gültig.</value></data>
+  <data name="Acc_CheckMailSpam" xml:space="preserve"><value>Keine E-Mail nach einigen Minuten? Schauen Sie im Spam-Ordner nach oder</value></data>
+  <data name="Acc_ResendLink" xml:space="preserve"><value>senden Sie die E-Mail erneut</value></data>
+  <data name="Acc_ConfirmTitle" xml:space="preserve"><value>Adresse bestätigen</value></data>
+  <data name="Acc_ConfirmText" xml:space="preserve"><value>Klicken Sie auf die Schaltfläche, um Ihre Adresse zu bestätigen und die Registrierung abzuschließen.</value></data>
+  <data name="Acc_ConfirmButton" xml:space="preserve"><value>Adresse bestätigen</value></data>
+  <data name="Acc_Confirmed" xml:space="preserve"><value>Ihre Adresse ist bestätigt. Willkommen!</value></data>
+  <data name="Acc_AlreadyConfirmed" xml:space="preserve"><value>Diese Adresse ist bereits bestätigt. Bitte melden Sie sich an.</value></data>
+  <data name="Acc_ResendTitle" xml:space="preserve"><value>Bestätigungs-E-Mail erneut senden</value></data>
+  <data name="Acc_ResendText" xml:space="preserve"><value>Geben Sie die Adresse an, mit der Sie sich registriert haben – wir senden die E-Mail erneut.</value></data>
+  <data name="Acc_ResendButton" xml:space="preserve"><value>E-Mail senden</value></data>
+  <data name="Acc_ResendDone" xml:space="preserve"><value>Wenn für diese Adresse eine unbestätigte Registrierung besteht, ist die E-Mail unterwegs.</value></data>
+  <data name="Acc_LoginTitle" xml:space="preserve"><value>Anmelden</value></data>
+  <data name="Acc_LoginButton" xml:space="preserve"><value>Anmelden</value></data>
+  <data name="Acc_RememberMe" xml:space="preserve"><value>Auf diesem Gerät angemeldet bleiben (30 Tage)</value></data>
+  <data name="Acc_Forgot" xml:space="preserve"><value>Passwort vergessen?</value></data>
+  <data name="Acc_NoAccount" xml:space="preserve"><value>Noch kein Konto?</value></data>
+  <data name="Acc_LoginFailed" xml:space="preserve"><value>E-Mail-Adresse oder Passwort ist falsch, oder die Anmeldung ist nach mehreren Fehlversuchen vorübergehend gesperrt. Versuchen Sie es in 15 Minuten erneut oder setzen Sie das Passwort zurück.</value></data>
+  <data name="Acc_NotConfirmed" xml:space="preserve"><value>Ihre Adresse ist noch nicht bestätigt. Wir haben den Bestätigungslink erneut gesendet – bitte prüfen Sie Ihr Postfach.</value></data>
+  <data name="Acc_PasswordChangedLogin" xml:space="preserve"><value>Ihr Passwort wurde geändert. Bitte melden Sie sich mit dem neuen Passwort an.</value></data>
+  <data name="Acc_SignInOthers" xml:space="preserve"><value>Weitere Anmeldewege</value></data>
+  <data name="Acc_ForgotTitle" xml:space="preserve"><value>Passwort vergessen</value></data>
+  <data name="Acc_ForgotText" xml:space="preserve"><value>Geben Sie die E-Mail-Adresse Ihres Kontos an – wir senden Ihnen einen Link, über den Sie ein neues Passwort festlegen können.</value></data>
+  <data name="Acc_ForgotButton" xml:space="preserve"><value>Link senden</value></data>
+  <data name="Acc_ForgotDone" xml:space="preserve"><value>Wenn die Adresse registriert ist, haben wir einen Link gesendet. Er ist 1 Stunde gültig.</value></data>
+  <data name="Acc_ResetTitle" xml:space="preserve"><value>Neues Passwort festlegen</value></data>
+  <data name="Acc_ResetText" xml:space="preserve"><value>Legen Sie ein neues Passwort fest. Danach werden Sie auf allen Geräten abgemeldet – melden Sie sich neu an.</value></data>
+  <data name="Acc_ResetButton" xml:space="preserve"><value>Passwort speichern</value></data>
 </root>

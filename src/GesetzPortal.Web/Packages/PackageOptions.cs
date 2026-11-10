@@ -1,5 +1,4 @@
 using GesetzPortal.Infrastructure.Packages;
-using Microsoft.AspNetCore.DataProtection;
 
 namespace GesetzPortal.Web.Packages;
 
@@ -28,53 +27,30 @@ public sealed class PackageOptions
 }
 
 /// <summary>
-/// Кто вошёл: cookie с номером аккаунта, зашифрованным ASP.NET Data Protection, на 30 дней. Других данных в cookie нет.
+/// Кто вошёл (D73): cookie входа ASP.NET Core Identity — в ней номер аккаунта и «печать безопасности». Личные страницы и
+/// действия сверяют печать с базой при каждом запросе: после «Выйти везде», смены пароля или удаления старые копии cookie
+/// сразу не действуют.
 /// </summary>
 public static class AccountSession
 {
-    public const string Cookie = "gp_konto";
-    public static readonly TimeSpan Lifetime = TimeSpan.FromDays(30);
-
-    private static ITimeLimitedDataProtector Protector(HttpContext context) =>
-        context.RequestServices.GetRequiredService<IDataProtectionProvider>().CreateProtector("GesetzPortal.Konto.v1").ToTimeLimitedDataProtector();
-
-    /// <summary>Вход: в cookie — номер аккаунта и «печать безопасности» Identity (меняется при «Выйти» и удалении).</summary>
-    public static void SignIn(HttpContext context, GesetzPortal.Infrastructure.Accounts.AccountUser account) =>
-        context.Response.Cookies.Append(Cookie, Protector(context).Protect($"{account.Id:N}:{account.SecurityStamp}", Lifetime), new CookieOptions
-        {
-            HttpOnly = true,
-            Secure = context.Request.IsHttps,
-            SameSite = SameSiteMode.Lax,
-            MaxAge = Lifetime,
-            Path = "/",
-            IsEssential = true,
-        });
-
-    public static void SignOut(HttpContext context) => context.Response.Cookies.Delete(Cookie, new CookieOptions { Path = "/" });
+    /// <summary>Где Identity кладёт «печать безопасности» в cookie входа.</summary>
+    public const string StampClaim = "AspNet.Identity.SecurityStamp";
 
     /// <summary>
     /// Номер аккаунта из cookie — только для показа в шапке «Войти / Мой аккаунт». Для действий и личных страниц —
-    /// <see cref="CurrentAsync"/> (проверяет, что аккаунт жив и версия входа не устарела).
+    /// <see cref="CurrentAsync"/> (проверяет, что аккаунт жив и печать не устарела).
     /// </summary>
-    public static Guid? AccountId(HttpContext? context) => Read(context)?.Id;
+    public static Guid? AccountId(HttpContext? context) =>
+        context?.User is { Identity.IsAuthenticated: true } user
+        && Guid.TryParse(user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var id) ? id : null;
 
-    private static (Guid Id, string Stamp)? Read(HttpContext? context)
+    /// <summary>Живой подтверждённый аккаунт того, кто вошёл, или null.</summary>
+    public static async Task<GesetzPortal.Infrastructure.Accounts.AccountUser?> CurrentAsync(HttpContext? context, CreditLedger ledger, CancellationToken ct)
     {
-        if (context?.Request.Cookies[Cookie] is not { Length: > 0 } value) return null;
-        try
-        {
-            var parts = Protector(context).Unprotect(value).Split(':');
-            return parts.Length == 2 && Guid.TryParseExact(parts[0], "N", out var id) && parts[1].Length > 0 ? (id, parts[1]) : null;
-        }
-        catch (System.Security.Cryptography.CryptographicException)
-        {
-            return null; // поддельная, устаревшая или зашифрованная старым ключом cookie
-        }
+        if (AccountId(context) is not { } id) return null;
+        var stamp = context!.User.FindFirst(StampClaim)?.Value;
+        return await ledger.FindAsync(id, ct) is { EmailConfirmed: true } account && stamp is not null && account.SecurityStamp == stamp ? account : null;
     }
-
-    /// <summary>Живой аккаунт того, кто вошёл, или null (удалён или после «Выйти» на другом устройстве — null).</summary>
-    public static async Task<GesetzPortal.Infrastructure.Accounts.AccountUser?> CurrentAsync(HttpContext? context, CreditLedger ledger, CancellationToken ct) =>
-        Read(context) is { } s && await ledger.FindAsync(s.Id, ct) is { } account && account.SecurityStamp == s.Stamp ? account : null;
 
     /// <summary>Внутренний адрес для возврата после входа (только пути этого сайта).</summary>
     public static string? LocalReturn(string? path) =>

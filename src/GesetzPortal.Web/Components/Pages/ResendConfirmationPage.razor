@@ -1,0 +1,88 @@
+@page "/{Lang}/konto/bestaetigung-senden"
+@using GesetzPortal.Infrastructure.Accounts
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Accounts
+@using GesetzPortal.Web.Packages
+@using Microsoft.AspNetCore.Identity
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject UserManager<AccountUser> Users
+@inject AccountMailer Mailer
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Письмо «Подтвердите адрес» ещё раз (D73). Ответ всегда один и тот же — есть ли такая регистрация, не узнать. *@
+
+<PageTitle>@T["Acc_ResendTitle"] – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-narrow packages-page account-page">
+    <Trail UpHref="@($"/{Lang}")" UpLabel="@T["NavHome"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["Acc_ResendTitle"])])" />
+    <StatusNote Items="@([Offer.Text(Lang, "draft")])" />
+    <header class="page-head">
+        <h1>@T["Acc_ResendTitle"]</h1>
+        @if (Gesendet != "1")
+        {
+            <p class="lede">@T["Acc_ResendText"]</p>
+        }
+    </header>
+
+    @if (Gesendet == "1")
+    {
+        <p class="answer-message" role="status">@T["Acc_ResendDone"]</p>
+        <p class="note">@T["Acc_CheckMailSpam"] <a href="@($"/{Lang}/konto/bestaetigung-senden")">@T["Acc_ResendLink"]</a>.</p>
+    }
+    else
+    {
+        <form class="account-form" method="post" @formname="resend" @onsubmit="SubmitAsync">
+            <AntiforgeryToken />
+            @if (_error is not null || Fehler == "zuoft")
+            {
+                <p class="form-error" role="alert" id="resend-error">@(_error ?? T["Acc_TooMany"])</p>
+            }
+            <div class="field">
+                <label for="email">@T["Acc_Email"]</label>
+                <input id="email" name="Input.Email" type="email" autocomplete="email" required maxlength="254" value="@Input!.Email"
+                       aria-invalid="@(_error is not null ? "true" : null)" aria-describedby="@(_error is not null ? "resend-error" : null)" />
+            </div>
+            <button class="button" type="submit">@T["Acc_ResendButton"]</button>
+        </form>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "gesendet")] public string? Gesendet { get; set; }
+    [SupplyParameterFromQuery(Name = "fehler")] public string? Fehler { get; set; }
+    [SupplyParameterFromForm(FormName = "resend")] private EmailInput? Input { get; set; }
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
+    private string? _error;
+
+    public sealed class EmailInput
+    {
+        public string? Email { get; set; }
+    }
+
+    protected override void OnInitialized()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        Input ??= new EmailInput();
+    }
+
+    private async Task SubmitAsync()
+    {
+        if (HttpContext is null || Input is null) return;
+        if (CreditLedger.NormalizeEmail(Input.Email) is not { } email)
+        {
+            _error = T["Acc_EmailInvalid"];
+            return;
+        }
+        if (await Users.FindByEmailAsync(email) is { EmailConfirmed: false, DeletedAt: null } user)
+            await Mailer.SendConfirmationAsync(HttpContext, user, null);
+        Nav.NavigateTo($"/{Lang}/konto/bestaetigung-senden?gesendet=1");
+    }
+}

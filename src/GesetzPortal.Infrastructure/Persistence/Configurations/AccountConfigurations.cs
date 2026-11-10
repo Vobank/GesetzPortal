@@ -14,6 +14,9 @@ public sealed class AccountUserConfiguration : IEntityTypeConfiguration<AccountU
     {
         b.ToTable("CustomerAccounts");
         b.Property(x => x.Language).HasMaxLength(10);
+        // Длины, которые Identity задаёт только при своей настройке схемы (версии 2–3) — у нас всегда, чтобы модель базы была
+        // одной и той же у сайта, импорта и проверок (тест AccountModelTests)
+        b.Property(x => x.PhoneNumber).HasMaxLength(256);
         // Один живой аккаунт на адрес (у удалённых адреса нет — null в уникальном индексе не мешает)
         b.HasIndex(x => x.NormalizedEmail).HasDatabaseName("EmailIndex").IsUnique();
         // Неподтверждённые регистрации удаляются через 7 дней (решение владельца 10.11.2026) — поиск по дате
@@ -29,13 +32,23 @@ public sealed class AccountClaimConfiguration : IEntityTypeConfiguration<Identit
 /// <summary>Вход через Google / Apple — место предусмотрено (D73), таблица пока пустая.</summary>
 public sealed class AccountLoginConfiguration : IEntityTypeConfiguration<IdentityUserLogin<Guid>>
 {
-    public void Configure(EntityTypeBuilder<IdentityUserLogin<Guid>> b) => b.ToTable("AccountLogins");
+    public void Configure(EntityTypeBuilder<IdentityUserLogin<Guid>> b)
+    {
+        b.ToTable("AccountLogins");
+        b.Property(x => x.LoginProvider).HasMaxLength(128);
+        b.Property(x => x.ProviderKey).HasMaxLength(128);
+    }
 }
 
 /// <summary>Ключ приложения-аутентификатора и хеши резервных кодов.</summary>
 public sealed class AccountTokenConfiguration : IEntityTypeConfiguration<IdentityUserToken<Guid>>
 {
-    public void Configure(EntityTypeBuilder<IdentityUserToken<Guid>> b) => b.ToTable("AccountTokens");
+    public void Configure(EntityTypeBuilder<IdentityUserToken<Guid>> b)
+    {
+        b.ToTable("AccountTokens");
+        b.Property(x => x.LoginProvider).HasMaxLength(128);
+        b.Property(x => x.Name).HasMaxLength(128);
+    }
 }
 
 /// <summary>

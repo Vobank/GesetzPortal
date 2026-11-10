@@ -80,13 +80,20 @@ public static class SecurityHeaders
     /// <see cref="ErrorReportsPer10Minutes"/> за 10 минут с одного IP-адреса. Адрес — только ключ счётчика в памяти, на время
     /// окна; не пишется ни в базу, ни в журнал. Остальные страницы не ограничиваются.
     /// </summary>
-    public static void AddRateLimits(IServiceCollection services) => services.AddRateLimiter(options =>
+    public static void AddRateLimits(IServiceCollection services, GesetzPortal.Web.Accounts.AccountOptions accounts) => services.AddRateLimiter(options =>
     {
         options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
         {
             var kind = Kind(context.Request.Path.Value ?? "", context.Request.Method);
             if (kind is null) return RateLimitPartition.GetNoLimiter("");
             var key = kind + ":" + ClientKey(context.Connection.RemoteIpAddress);
+            // Вход, регистрация, сброс пароля (D73): сразу — несколько попыток, дальше — одна в 30 секунд (до 120 в час)
+            if (kind == "konto")
+                return RateLimitPartition.GetTokenBucketLimiter(key, _ => new TokenBucketRateLimiterOptions
+                {
+                    TokenLimit = accounts.AttemptsBurst, TokensPerPeriod = 1, ReplenishmentPeriod = TimeSpan.FromSeconds(30),
+                    QueueLimit = 0, AutoReplenishment = true,
+                });
             return kind == "fehler"
                 ? RateLimitPartition.GetFixedWindowLimiter(key, _ => new FixedWindowRateLimiterOptions
                     { PermitLimit = ErrorReportsPer10Minutes, Window = TimeSpan.FromMinutes(10), QueueLimit = 0 })
@@ -99,6 +106,14 @@ public static class SecurityHeaders
             var response = context.HttpContext.Response;
             // Страница «не найдено» для 429 не подходит — короткий ответ на двух языках
             if (context.HttpContext.Features.Get<IStatusCodePagesFeature>() is { } pages) pages.Enabled = false;
+            // Формы аккаунта — обратно на ту же страницу с понятным сообщением «слишком много попыток»
+            var request = context.HttpContext.Request;
+            if (Kind(request.Path.Value ?? "", request.Method) == "konto")
+            {
+                response.StatusCode = StatusCodes.Status303SeeOther;
+                response.Headers.Location = (request.Path.Value ?? "/") + "?fehler=zuoft";
+                return;
+            }
             response.Headers.RetryAfter = "60";
             response.ContentType = "text/html; charset=utf-8";
             await response.WriteAsync(
@@ -121,6 +136,13 @@ public static class SecurityHeaders
         return new System.Net.IPAddress(bytes) + "/64";
     }
 
+    /// <summary>Формы входа и регистрации (D73): POST на эти страницы ограничивается.</summary>
+    public static readonly IReadOnlySet<string> AccountForms = new HashSet<string>
+    {
+        "anmelden", "registrieren", "bestaetigen", "bestaetigung-senden", "passwort-vergessen", "passwort-neu", "zwei-faktor",
+        "sicherheit", "email", "email-bestaetigen", "email-zuruecknehmen", "daten",
+    };
+
     /// <summary>Что ограничивать: поиск (POST /{язык}/suchen и GET /{язык}/suche…) и отправку сообщения об ошибке.</summary>
     public static string? Kind(string path, string method)
     {
@@ -131,6 +153,8 @@ public static class SecurityHeaders
             "suchen" when HttpMethods.IsPost(method) => "suche",
             "suche" when HttpMethods.IsGet(method) && segments.Length <= 3 => "suche",
             "fehler-senden" or "frage-senden" when HttpMethods.IsPost(method) => "fehler",
+            "konto-aktion" when HttpMethods.IsPost(method) => "konto",
+            "konto" when HttpMethods.IsPost(method) && segments.Length >= 3 && AccountForms.Contains(segments[2].ToLowerInvariant()) => "konto",
             _ => null,
         };
     }

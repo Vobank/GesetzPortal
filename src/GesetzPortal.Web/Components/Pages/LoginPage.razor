@@ -1,119 +1,148 @@
 @page "/{Lang}/konto/anmelden"
-@page "/{Lang}/konto/anmelden/{Token}"
+@using GesetzPortal.Infrastructure.Accounts
 @using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Accounts
 @using GesetzPortal.Web.Packages
+@using Microsoft.AspNetCore.Identity
 @inject PackageOptions Options
 @inject PackageOffer Offer
-@inject LoginLinks Links
-@inject IWebHostEnvironment Env
+@inject UserManager<AccountUser> Users
+@inject SignInManager<AccountUser> SignIn
+@inject IPasswordHasher<AccountUser> Hasher
+@inject AccountMailer Mailer
 @inject NavigationManager Nav
 @inject IStringLocalizer<SharedResource> T
 
-@* Вход без пароля (шаг h, 07.11.2026): адрес → ссылка в письме → страница с кнопкой «Войти». Вход — только по нажатию:
-   почтовые программы сами открывают ссылки из писем, такой заход не должен тратить одноразовую ссылку. *@
+@* Вход (D73): e-mail и пароль, «Запомнить меня» (30 дней), «Забыли пароль?», регистрация. Любая неудача — одна и та же
+   фраза: неверный адрес, неверный пароль и временная блокировка после 5 попыток неразличимы (по странице не узнать, есть
+   ли аккаунт). Адрес не подтверждён — об этом говорится только при верном пароле. Вход по ссылке из письма убран
+   (решение владельца 10.11.2026). Место под «Войти через Google / Apple» — блок other-sign-in (пока скрыт). *@
 
-<PageTitle>@X(Token is null ? "loginTitle" : "loginConfirmTitle") – GesetzPortal</PageTitle>
+<PageTitle>@T["Acc_LoginTitle"] – GesetzPortal</PageTitle>
 <HeadContent>
     <meta name="robots" content="noindex, nofollow" />
     <meta name="referrer" content="no-referrer" />
 </HeadContent>
 
-<div class="page-narrow packages-page">
+<div class="page-narrow packages-page account-page">
     <Trail UpHref="@($"/{Lang}")" UpLabel="@T["NavHome"]"
-           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(X("loginTitle"))])" />
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["Acc_LoginTitle"])])" />
+    <StatusNote Items="@([Offer.Text(Lang, "draft")])" />
+    <header class="page-head">
+        <h1>@T["Acc_LoginTitle"]</h1>
+        <p class="lede">@T["Acc_AccountOnlyForQuestions"]</p>
+    </header>
 
-    <div lang="@Offer.TextLanguage(Lang)">
-        <StatusNote Items="@([X("draft")])" />
+    @if (Geloescht == "1")
+    {
+        <p class="answer-message" role="status" lang="@Offer.TextLanguage(Lang)">@Offer.Text(Lang, "deleted")</p>
+    }
+    @if (Passwort == "neu")
+    {
+        <p class="answer-message" role="status">@T["Acc_PasswordChangedLogin"]</p>
+    }
+    @if (Bestaetigt == "schon")
+    {
+        <p class="answer-message" role="status">@T["Acc_AlreadyConfirmed"]</p>
+    }
+    @if (_notConfirmed)
+    {
+        <p class="answer-message" role="status">@T["Acc_NotConfirmed"]</p>
+    }
 
-        @if (Token is not null)
+    <form class="account-form" method="post" @formname="login" @onsubmit="SubmitAsync">
+        <AntiforgeryToken />
+        <input type="hidden" name="Input.Zurueck" value="@Zurueck" />
+        @if (_failed || Fehler == "zuoft")
         {
-            <header class="page-head"><h1>@X("loginConfirmTitle")</h1></header>
-            @if (_tokenValid)
-            {
-                @* Видно, в какой аккаунт вход (проверка безопасности 08.11.2026): чужую ссылку на свой адрес не подсунуть *@
-                <p class="lede">@X("loginConfirmFor", _tokenEmail!)</p>
-                <p class="note">@X("loginConfirmNotYou")</p>
-                <form method="post" action="@($"/{Lang}/konto-aktion/anmelden/{Token}")">
-                    <AntiforgeryToken />
-                    <input type="hidden" name="zurueck" value="@Zurueck" />
-                    <button class="button" type="submit">@X("loginConfirm")</button>
-                </form>
-            }
-            else
-            {
-                <p class="answer-message">@X("loginInvalid")</p>
-                <p><a href="@($"/{Lang}/konto/anmelden")">@X("loginTitle") →</a></p>
-            }
+            <p class="form-error" role="alert" id="login-error">@(_failed ? T["Acc_LoginFailed"] : T["Acc_TooMany"])</p>
         }
-        else
-        {
-            <header class="page-head">
-                <h1>@X("loginTitle")</h1>
-                <p class="lede">@X("loginLead")</p>
-            </header>
-
-            @if (Geloescht == "1")
-            {
-                <p class="answer-message" role="status">@X("deleted")</p>
-            }
-            @if (Gesendet == "1")
-            {
-                <p class="answer-message" role="status">@X("loginSent", Offer.LoginLinkMinutes)</p>
-                @if (Env.IsDevelopment() && _devLink is not null)
-                {
-                    @* Только Development (DevelopmentLoginLink): писем нет — ссылка прямо здесь *@
-                    <p class="note dev-login-link">@X("loginSentDev") <a href="@_devLink">@X("loginConfirm") →</a></p>
-                }
-            }
-            else
-            {
-                @if (Fehler == "link")
-                {
-                    <p class="answer-message" role="alert">@X("loginInvalid")</p>
-                }
-                <form class="package-form" method="post" action="@($"/{Lang}/konto-aktion/link-senden")">
-                    <AntiforgeryToken />
-                    <input type="hidden" name="zurueck" value="@Zurueck" />
-                    <label for="email">@X("loginEmail")</label>
-                    <input id="email" name="email" type="email" autocomplete="email" required maxlength="254"
-                           aria-invalid="@(Fehler == "email" ? "true" : null)" />
-                    <button class="button" type="submit">@X("loginSend")</button>
-                </form>
-            }
-        }
-    </div>
+        <div class="field">
+            <label for="email">@T["Acc_Email"]</label>
+            <input id="email" name="Input.Email" type="email" autocomplete="username" required maxlength="254" value="@Input!.Email"
+                   aria-invalid="@(_failed ? "true" : null)" aria-describedby="@(_failed ? "login-error" : null)" />
+        </div>
+        <PasswordInput Id="password" Name="Input.Password" Label="@T["Acc_Password"]" Invalid="@_failed" ErrorId="login-error" />
+        @* Галочка внутри подписи: нажимается вся строка (не меньше 44 px на телефоне) *@
+        <label class="field-check">
+            <input id="remember" name="Input.Remember" type="checkbox" value="true" checked="@Input.Remember" />
+            <span>@T["Acc_RememberMe"]</span>
+        </label>
+        <button class="button" type="submit">@T["Acc_LoginButton"]</button>
+    </form>
+    <p class="account-links">
+        <a href="@($"/{Lang}/konto/passwort-vergessen")">@T["Acc_Forgot"]</a>
+    </p>
+    <p class="account-links">@T["Acc_NoAccount"] <a href="@RegisterHref">@T["Acc_RegisterButton"]</a></p>
 </div>
 
 @code {
     [Parameter] public string Lang { get; set; } = "";
-    [Parameter] public string? Token { get; set; }
-    [SupplyParameterFromQuery(Name = "gesendet")] public string? Gesendet { get; set; }
     [SupplyParameterFromQuery(Name = "fehler")] public string? Fehler { get; set; }
     [SupplyParameterFromQuery(Name = "geloescht")] public string? Geloescht { get; set; }
+    [SupplyParameterFromQuery(Name = "passwort")] public string? Passwort { get; set; }
+    [SupplyParameterFromQuery(Name = "bestaetigt")] public string? Bestaetigt { get; set; }
     [SupplyParameterFromQuery(Name = "zurueck")] public string? ZurueckQuery { get; set; }
-
+    [SupplyParameterFromForm(FormName = "login")] private LoginInput? Input { get; set; }
     [CascadingParameter] private HttpContext? HttpContext { get; set; }
 
-    private bool _tokenValid;
-    private string? _tokenEmail;
-    private string? _devLink;
+    private bool _failed;
+    private bool _notConfirmed;
 
-    private string? Zurueck => AccountSession.LocalReturn(ZurueckQuery);
+    private string? Zurueck => AccountSession.LocalReturn(Input?.Zurueck ?? ZurueckQuery);
+    private string RegisterHref => $"/{Lang}/konto/registrieren" + (Zurueck is { } z ? "?zurueck=" + Uri.EscapeDataString(z) : "");
 
-    private string X(string key, params object[] args) => Offer.Text(Lang, key, args);
-
-    protected override async Task OnInitializedAsync()
+    public sealed class LoginInput
     {
-        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang))
+        public string? Email { get; set; }
+        public string? Password { get; set; }
+        public bool Remember { get; set; }
+        public string? Zurueck { get; set; }
+    }
+
+    protected override void OnInitialized()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        Input ??= new LoginInput();
+    }
+
+    private async Task SubmitAsync()
+    {
+        if (HttpContext is null || Input is null) return;
+        var password = Input.Password ?? "";
+        if (CreditLedger.NormalizeEmail(Input.Email) is not { } email
+            || await Users.FindByEmailAsync(email) is not { DeletedAt: null } user)
         {
-            Nav.NotFound();
+            // Столько же работы, сколько при проверке пароля — по времени ответа адрес не узнать
+            _ = Hasher.HashPassword(new AccountUser(), password);
+            _failed = true;
             return;
         }
-        if (Token is not null)
+
+        var result = await SignIn.PasswordSignInAsync(user, password, Input.Remember, lockoutOnFailure: true);
+        if (result.Succeeded)
         {
-            _tokenEmail = await Links.EmailForAsync(Token, CancellationToken.None);
-            _tokenValid = _tokenEmail is not null;
+            Nav.NavigateTo(Zurueck ?? $"/{user.Language}/konto");
+            return;
         }
-        if (Gesendet == "1") _devLink = DevelopmentLoginLink.Take(HttpContext);
+        if (result.RequiresTwoFactor)
+        {
+            var query = $"?merken={(Input.Remember ? "1" : "0")}" + (Zurueck is { } z ? "&zurueck=" + Uri.EscapeDataString(z) : "");
+            Nav.NavigateTo($"/{Lang}/konto/zwei-faktor{query}");
+            return;
+        }
+        if (result.IsNotAllowed && !await Users.IsLockedOutAsync(user))
+        {
+            // Адрес не подтверждён: Identity отвечает так до проверки пароля — о неподтверждённом адресе говорим только при
+            // верном пароле, иначе — как обычная неудача (и счётчик попыток растёт)
+            if (await Users.CheckPasswordAsync(user, password))
+            {
+                await Mailer.SendConfirmationAsync(HttpContext, user, Zurueck);
+                _notConfirmed = true;
+                return;
+            }
+            await Users.AccessFailedAsync(user);
+        }
+        _failed = true;
     }
 }

@@ -30,6 +30,10 @@
                 <p class="lede">@account.Email</p>
             </header>
 
+            @if (Bestaetigt == "1")
+            {
+                <p class="answer-message" role="status" lang="@Lang">@T["Acc_Confirmed"]</p>
+            }
             @if (_paidOrder is { } paid)
             {
                 <p class="answer-message" role="status">@X("paid", paid.Credits)</p>
@@ -120,6 +124,7 @@
     [CascadingParameter] public HttpContext? HttpContext { get; set; }
     [SupplyParameterFromQuery(Name = "bezahlt")] public string? Bezahlt { get; set; }
     [SupplyParameterFromQuery(Name = "abgebrochen")] public string? Abgebrochen { get; set; }
+    [SupplyParameterFromQuery(Name = "bestaetigt")] public string? Bestaetigt { get; set; }
 
     private GesetzPortal.Infrastructure.Accounts.AccountUser? _account;
     private int _balance;
