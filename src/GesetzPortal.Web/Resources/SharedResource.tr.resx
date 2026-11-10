@@ -507,4 +507,34 @@
   <data name="Acc_ResetTitle" xml:space="preserve"><value>Yeni şifre belirleme</value><comment>не проверено</comment></data>
   <data name="Acc_ResetText" xml:space="preserve"><value>Yeni bir şifre belirleyin. Ardından tüm cihazlarda oturumunuz kapanır – yeniden giriş yapın.</value><comment>не проверено</comment></data>
   <data name="Acc_ResetButton" xml:space="preserve"><value>Şifreyi kaydet</value><comment>не проверено</comment></data>
+  <data name="Acc_SectionData" xml:space="preserve"><value>Hesap bilgileri</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisteredSince" xml:space="preserve"><value>{0} tarihinden beri kayıtlı</value><comment>не проверено</comment></data>
+  <data name="Acc_ChangeEmail" xml:space="preserve"><value>E-posta adresini değiştir</value><comment>не проверено</comment></data>
+  <data name="Acc_Language" xml:space="preserve"><value>E-postalar ve site dili</value><comment>не проверено</comment></data>
+  <data name="Acc_Save" xml:space="preserve"><value>Kaydet</value><comment>не проверено</comment></data>
+  <data name="Acc_LanguageSaved" xml:space="preserve"><value>Dil kaydedildi.</value><comment>не проверено</comment></data>
+  <data name="Acc_SecurityTitle" xml:space="preserve"><value>Güvenlik</value><comment>не проверено</comment></data>
+  <data name="Acc_SecurityLede" xml:space="preserve"><value>Şifre, diğer cihazlarda oturum, geçiş anahtarları ve iki adımlı giriş.</value><comment>не проверено</comment></data>
+  <data name="Acc_ChangePassword" xml:space="preserve"><value>Şifreyi değiştir</value><comment>не проверено</comment></data>
+  <data name="Acc_CurrentPassword" xml:space="preserve"><value>Mevcut şifre</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordChanged" xml:space="preserve"><value>Şifre değiştirildi. Diğer cihazlarda oturumunuz kapatıldı.</value><comment>не проверено</comment></data>
+  <data name="Acc_WrongCurrentPassword" xml:space="preserve"><value>Mevcut şifre yanlış.</value><comment>не проверено</comment></data>
+  <data name="Acc_SetPassword" xml:space="preserve"><value>Şifre belirle</value><comment>не проверено</comment></data>
+  <data name="Acc_SetPasswordText" xml:space="preserve"><value>Hesabınızın henüz şifresi yok (önceden giriş e-postadaki bağlantıyla yapılıyordu). Şifreyle giriş için bir şifre belirleyin.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignOutEverywhere" xml:space="preserve"><value>Tüm cihazlarda oturumu kapat</value><comment>не проверено</comment></data>
+  <data name="Acc_SignOutEverywhereText" xml:space="preserve"><value>Bu cihaz dahil her yerde oturumu kapatır – başkasının bilgisayarında giriş yaptıysanız veya telefonunuzu kaybettiyseniz işe yarar.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignedOutEverywhere" xml:space="preserve"><value>Tüm cihazlarda oturum kapatıldı. Lütfen yeniden giriş yapın.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailCurrent" xml:space="preserve"><value>Şu anki: {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailNew" xml:space="preserve"><value>Yeni e-posta adresi</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailText" xml:space="preserve"><value>Yeni adrese bir bağlantı göndereceğiz. Adres yalnızca onaydan sonra değişir; önceki adrese bir bildirim gider.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailButton" xml:space="preserve"><value>Bağlantı gönder</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailSent" xml:space="preserve"><value>Adres kullanılabiliyorsa oraya bir bağlantı gönderdik (24 saat geçerli). Adres onaydan sonra değişir.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailSame" xml:space="preserve"><value>Bu sizin mevcut adresiniz.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailConfirmTitle" xml:space="preserve"><value>Yeni adresi onaylama</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailConfirmText" xml:space="preserve"><value>Hesabınızın adresini {0} olarak değiştirmek için düğmeye tıklayın.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailChanged" xml:space="preserve"><value>E-posta adresi değiştirildi. Önceki adrese bir bildirim gönderildi.</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertTitle" xml:space="preserve"><value>Adres değişikliğini geri al</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertText" xml:space="preserve"><value>Hesabınızın e-posta adresi değişikliği geri alınacak. Tüm cihazlarda oturum kapanır; şifre, geçiş anahtarları ve iki adımlı giriş sıfırlanır – ardından yeni bir şifre belirlersiniz.</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertButton" xml:space="preserve"><value>Değişikliği geri al ve oturumu kapat</value><comment>не проверено</comment></data>
+  <data name="Acc_Reverted" xml:space="preserve"><value>Adres değişikliği geri alındı, tüm cihazlarda oturum kapatıldı, geçiş anahtarları ve iki adımlı giriş sıfırlandı. Şimdi yeni bir şifre belirleyin.</value><comment>не проверено</comment></data>
 </root>

@@ -505,4 +505,34 @@
   <data name="Acc_ResetTitle" xml:space="preserve"><value>Neues Passwort festlegen</value></data>
   <data name="Acc_ResetText" xml:space="preserve"><value>Legen Sie ein neues Passwort fest. Danach werden Sie auf allen Geräten abgemeldet – melden Sie sich neu an.</value></data>
   <data name="Acc_ResetButton" xml:space="preserve"><value>Passwort speichern</value></data>
+  <data name="Acc_SectionData" xml:space="preserve"><value>Kontodaten</value></data>
+  <data name="Acc_RegisteredSince" xml:space="preserve"><value>Registriert seit {0}</value></data>
+  <data name="Acc_ChangeEmail" xml:space="preserve"><value>E-Mail-Adresse ändern</value></data>
+  <data name="Acc_Language" xml:space="preserve"><value>Sprache für E-Mails und Website</value></data>
+  <data name="Acc_Save" xml:space="preserve"><value>Speichern</value></data>
+  <data name="Acc_LanguageSaved" xml:space="preserve"><value>Die Sprache wurde gespeichert.</value></data>
+  <data name="Acc_SecurityTitle" xml:space="preserve"><value>Sicherheit</value></data>
+  <data name="Acc_SecurityLede" xml:space="preserve"><value>Passwort, Anmeldung auf anderen Geräten, Passkeys und Zwei-Faktor-Anmeldung.</value></data>
+  <data name="Acc_ChangePassword" xml:space="preserve"><value>Passwort ändern</value></data>
+  <data name="Acc_CurrentPassword" xml:space="preserve"><value>Aktuelles Passwort</value></data>
+  <data name="Acc_PasswordChanged" xml:space="preserve"><value>Das Passwort wurde geändert. Auf anderen Geräten sind Sie abgemeldet.</value></data>
+  <data name="Acc_WrongCurrentPassword" xml:space="preserve"><value>Das aktuelle Passwort ist falsch.</value></data>
+  <data name="Acc_SetPassword" xml:space="preserve"><value>Passwort festlegen</value></data>
+  <data name="Acc_SetPasswordText" xml:space="preserve"><value>Ihr Konto hat noch kein Passwort (früher erfolgte die Anmeldung über einen Link per E-Mail). Legen Sie ein Passwort fest, um sich damit anzumelden.</value></data>
+  <data name="Acc_SignOutEverywhere" xml:space="preserve"><value>Auf allen Geräten abmelden</value></data>
+  <data name="Acc_SignOutEverywhereText" xml:space="preserve"><value>Beendet die Anmeldung überall, auch auf diesem Gerät – nützlich, wenn Sie an einem fremden Computer angemeldet waren oder ein Telefon verloren haben.</value></data>
+  <data name="Acc_SignedOutEverywhere" xml:space="preserve"><value>Sie wurden auf allen Geräten abgemeldet. Bitte melden Sie sich erneut an.</value></data>
+  <data name="Acc_EmailCurrent" xml:space="preserve"><value>Aktuell: {0}</value></data>
+  <data name="Acc_EmailNew" xml:space="preserve"><value>Neue E-Mail-Adresse</value></data>
+  <data name="Acc_EmailText" xml:space="preserve"><value>An die neue Adresse senden wir einen Link. Die Adresse ändert sich erst nach der Bestätigung; an die bisherige Adresse geht eine Benachrichtigung.</value></data>
+  <data name="Acc_EmailButton" xml:space="preserve"><value>Link senden</value></data>
+  <data name="Acc_EmailSent" xml:space="preserve"><value>Wenn die Adresse verwendet werden kann, haben wir einen Link dorthin gesendet (24 Stunden gültig). Die Adresse ändert sich nach der Bestätigung.</value></data>
+  <data name="Acc_EmailSame" xml:space="preserve"><value>Das ist Ihre aktuelle Adresse.</value></data>
+  <data name="Acc_EmailConfirmTitle" xml:space="preserve"><value>Neue Adresse bestätigen</value></data>
+  <data name="Acc_EmailConfirmText" xml:space="preserve"><value>Klicken Sie auf die Schaltfläche, um die Adresse Ihres Kontos auf {0} zu ändern.</value></data>
+  <data name="Acc_EmailChanged" xml:space="preserve"><value>Die E-Mail-Adresse wurde geändert. An die bisherige Adresse ging eine Benachrichtigung.</value></data>
+  <data name="Acc_RevertTitle" xml:space="preserve"><value>Adressänderung rückgängig machen</value></data>
+  <data name="Acc_RevertText" xml:space="preserve"><value>Die Änderung der E-Mail-Adresse Ihres Kontos wird rückgängig gemacht. Sie werden auf allen Geräten abgemeldet; Passwort, Passkeys und Zwei-Faktor-Anmeldung werden zurückgesetzt – danach legen Sie ein neues Passwort fest.</value></data>
+  <data name="Acc_RevertButton" xml:space="preserve"><value>Änderung rückgängig machen und abmelden</value></data>
+  <data name="Acc_Reverted" xml:space="preserve"><value>Die Adressänderung wurde rückgängig gemacht, Sie sind auf allen Geräten abgemeldet, Passkeys und Zwei-Faktor-Anmeldung sind zurückgesetzt. Legen Sie jetzt ein neues Passwort fest.</value></data>
 </root>

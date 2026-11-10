@@ -41,6 +41,14 @@
     {
         <p class="answer-message" role="status">@T["Acc_PasswordChangedLogin"]</p>
     }
+    @if (Ueberall == "1")
+    {
+        <p class="answer-message" role="status">@T["Acc_SignedOutEverywhere"]</p>
+    }
+    @if (EmailNeu == "neu")
+    {
+        <p class="answer-message" role="status">@T["Acc_EmailChanged"]</p>
+    }
     @if (Bestaetigt == "schon")
     {
         <p class="answer-message" role="status">@T["Acc_AlreadyConfirmed"]</p>
@@ -82,6 +90,8 @@
     [SupplyParameterFromQuery(Name = "geloescht")] public string? Geloescht { get; set; }
     [SupplyParameterFromQuery(Name = "passwort")] public string? Passwort { get; set; }
     [SupplyParameterFromQuery(Name = "bestaetigt")] public string? Bestaetigt { get; set; }
+    [SupplyParameterFromQuery(Name = "ueberall")] public string? Ueberall { get; set; }
+    [SupplyParameterFromQuery(Name = "email")] public string? EmailNeu { get; set; }
     [SupplyParameterFromQuery(Name = "zurueck")] public string? ZurueckQuery { get; set; }
     [SupplyParameterFromForm(FormName = "login")] private LoginInput? Input { get; set; }
     [CascadingParameter] private HttpContext? HttpContext { get; set; }

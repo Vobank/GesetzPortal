@@ -79,6 +79,28 @@ public sealed class AccountMailer(UserManager<AccountUser> users, MailOutbox out
         await outbox.SendAsync(email, AccountMails.PasswordReset, AccountMails.Reset(user.Language, url));
     }
 
+    /// <summary>Ссылка «Подтвердите новый адрес» — на новый адрес, на языке аккаунта (24 часа).</summary>
+    public async Task SendConfirmNewEmailAsync(HttpContext context, AccountUser user, string newEmail)
+    {
+        if (!throttle.TryAcquire(newEmail)) return;
+        var code = EncodeCode(await users.GenerateChangeEmailTokenAsync(user, newEmail));
+        var url = $"{SiteBase(context)}/{user.Language}/konto/email-bestaetigen?id={user.Id:N}&email={Uri.EscapeDataString(newEmail)}&code={code}";
+        await outbox.SendAsync(newEmail, AccountMails.ConfirmNewEmail, AccountMails.NewEmail(user.Language, url));
+    }
+
+    /// <summary>На прежний адрес: «адрес изменён» и ссылка «Это был не я» (7 дней).</summary>
+    public Task SendEmailChangedAsync(HttpContext context, string oldEmail, string language, string newEmail, string revertToken) =>
+        outbox.SendAsync(oldEmail, AccountMails.EmailChanged, AccountMails.EmailWasChanged(language, newEmail, DateTimeOffset.UtcNow,
+            $"{SiteBase(context)}/{language}/konto/email-zuruecknehmen?c={Uri.EscapeDataString(revertToken)}"));
+
+    /// <summary>Изменения входа (двухфакторный вход, passkeys, резервные коды): <paramref name="changeKey"/> — строка «Mail_Security_…».</summary>
+    public async Task SendSecurityChangedAsync(HttpContext context, AccountUser user, string changeKey, params object[] args)
+    {
+        if (user.Email is not { } email) return;
+        await outbox.SendAsync(email, AccountMails.SecurityChanged, AccountMails.Security(user.Language,
+            MailText.Get(user.Language, changeKey, args), DateTimeOffset.UtcNow, $"{SiteBase(context)}/{user.Language}/konto/sicherheit"));
+    }
+
     /// <summary>Уведомление «пароль изменён» — без предела: его вызывает только сам владелец аккаунта.</summary>
     public async Task SendPasswordChangedAsync(HttpContext context, AccountUser user)
     {

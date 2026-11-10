@@ -507,4 +507,34 @@
   <data name="Acc_ResetTitle" xml:space="preserve"><value>Nova palavra-passe</value><comment>не проверено</comment></data>
   <data name="Acc_ResetText" xml:space="preserve"><value>Escolha uma nova palavra-passe. Depois a sessão será terminada em todos os dispositivos – inicie sessão novamente.</value><comment>не проверено</comment></data>
   <data name="Acc_ResetButton" xml:space="preserve"><value>Guardar palavra-passe</value><comment>не проверено</comment></data>
+  <data name="Acc_SectionData" xml:space="preserve"><value>Dados da conta</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisteredSince" xml:space="preserve"><value>Registado desde {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_ChangeEmail" xml:space="preserve"><value>Alterar e-mail</value><comment>не проверено</comment></data>
+  <data name="Acc_Language" xml:space="preserve"><value>Idioma dos e-mails e do site</value><comment>не проверено</comment></data>
+  <data name="Acc_Save" xml:space="preserve"><value>Guardar</value><comment>не проверено</comment></data>
+  <data name="Acc_LanguageSaved" xml:space="preserve"><value>O idioma foi guardado.</value><comment>не проверено</comment></data>
+  <data name="Acc_SecurityTitle" xml:space="preserve"><value>Segurança</value><comment>не проверено</comment></data>
+  <data name="Acc_SecurityLede" xml:space="preserve"><value>Palavra-passe, sessões noutros dispositivos, chaves de acesso e início de sessão em dois passos.</value><comment>не проверено</comment></data>
+  <data name="Acc_ChangePassword" xml:space="preserve"><value>Alterar palavra-passe</value><comment>не проверено</comment></data>
+  <data name="Acc_CurrentPassword" xml:space="preserve"><value>Palavra-passe atual</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordChanged" xml:space="preserve"><value>A palavra-passe foi alterada. A sessão foi terminada nos outros dispositivos.</value><comment>не проверено</comment></data>
+  <data name="Acc_WrongCurrentPassword" xml:space="preserve"><value>A palavra-passe atual está incorreta.</value><comment>не проверено</comment></data>
+  <data name="Acc_SetPassword" xml:space="preserve"><value>Definir palavra-passe</value><comment>не проверено</comment></data>
+  <data name="Acc_SetPasswordText" xml:space="preserve"><value>A conta ainda não tem palavra-passe (antes o início de sessão era por ligação no e-mail). Defina uma para iniciar sessão.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignOutEverywhere" xml:space="preserve"><value>Terminar sessão em todos os dispositivos</value><comment>не проверено</comment></data>
+  <data name="Acc_SignOutEverywhereText" xml:space="preserve"><value>Termina a sessão em todo o lado, incluindo neste dispositivo – útil se iniciou sessão num computador alheio ou perdeu o telemóvel.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignedOutEverywhere" xml:space="preserve"><value>A sessão foi terminada em todos os dispositivos. Inicie sessão novamente.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailCurrent" xml:space="preserve"><value>Atual: {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailNew" xml:space="preserve"><value>Novo endereço de e-mail</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailText" xml:space="preserve"><value>Enviaremos uma ligação para o novo endereço. O endereço só muda após a confirmação; o anterior recebe um aviso.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailButton" xml:space="preserve"><value>Enviar ligação</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailSent" xml:space="preserve"><value>Se o endereço puder ser usado, enviámos uma ligação (válida 24 horas). O endereço muda após a confirmação.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailSame" xml:space="preserve"><value>Este é o seu endereço atual.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailConfirmTitle" xml:space="preserve"><value>Confirmação do novo endereço</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailConfirmText" xml:space="preserve"><value>Clique no botão para alterar o endereço da conta para {0}.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailChanged" xml:space="preserve"><value>O endereço de e-mail foi alterado. Foi enviado um aviso para o endereço anterior.</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertTitle" xml:space="preserve"><value>Anular a alteração do endereço</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertText" xml:space="preserve"><value>A alteração do endereço de e-mail da sua conta será anulada. A sessão será terminada em todos os dispositivos; a palavra-passe, as chaves de acesso e o início de sessão em dois passos serão repostos – depois define uma nova palavra-passe.</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertButton" xml:space="preserve"><value>Anular a alteração e terminar sessão</value><comment>не проверено</comment></data>
+  <data name="Acc_Reverted" xml:space="preserve"><value>A alteração do endereço foi anulada, a sessão foi terminada em todos os dispositivos e as chaves de acesso e o início em dois passos foram repostos. Defina agora uma nova palavra-passe.</value><comment>не проверено</comment></data>
 </root>

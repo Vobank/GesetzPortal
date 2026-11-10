@@ -40,6 +40,9 @@ public sealed class GesetzPortalDbContext(DbContextOptions<GesetzPortalDbContext
     public DbSet<GesetzPortal.Core.Translation.TitleTranslation> TitleTranslations => Set<GesetzPortal.Core.Translation.TitleTranslation>();
 
     // Платные пакеты (шаг h, 07.11.2026); аккаунты — Users (Identity, D73)
+    /// <summary>Смены e-mail для ссылки «Это был не я» (D73), 7 дней.</summary>
+    public DbSet<Accounts.AccountEmailChange> AccountEmailChanges => Set<Accounts.AccountEmailChange>();
+
 
     public DbSet<GesetzPortal.Core.Packages.CreditEntry> CreditEntries => Set<GesetzPortal.Core.Packages.CreditEntry>();
 

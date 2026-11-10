@@ -1,0 +1,80 @@
+@page "/{Lang}/konto/email-zuruecknehmen"
+@using GesetzPortal.Infrastructure.Accounts
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Accounts
+@using GesetzPortal.Web.Packages
+@using Microsoft.AspNetCore.Identity
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject SignInManager<AccountUser> SignIn
+@inject EmailChanges Changes
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* «Это был не я» (решение владельца 10.11.2026): ссылка из письма на прежний адрес → кнопка. Смена адреса отменяется,
+   вход везде закрывается, пароль, passkeys и двухфакторный вход сбрасываются — дальше сразу «Новый пароль». Ссылка — 7
+   дней и один раз. *@
+
+<PageTitle>@T["Acc_RevertTitle"] – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+</HeadContent>
+
+<div class="page-narrow packages-page account-page">
+    <Trail UpHref="@($"/{Lang}")" UpLabel="@T["NavHome"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["Acc_RevertTitle"])])" />
+    <StatusNote Items="@([Offer.Text(Lang, "draft")])" />
+    <header class="page-head"><h1>@T["Acc_RevertTitle"]</h1></header>
+
+    @if (_invalid)
+    {
+        <p class="form-error" role="alert">@T["Acc_LinkInvalid"]</p>
+    }
+    else
+    {
+        @if (Fehler == "zuoft")
+        {
+            <p class="form-error" role="alert">@T["Acc_TooMany"]</p>
+        }
+        <p class="lede">@T["Acc_RevertText"]</p>
+        <form class="account-form" method="post" @formname="revert" @onsubmit="SubmitAsync">
+            <AntiforgeryToken />
+            <input type="hidden" name="Input.Token" value="@(Input!.Token ?? C)" />
+            <button class="button" type="submit">@T["Acc_RevertButton"]</button>
+        </form>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "c")] public string? C { get; set; }
+    [SupplyParameterFromQuery(Name = "fehler")] public string? Fehler { get; set; }
+    [SupplyParameterFromForm(FormName = "revert")] private RevertInput? Input { get; set; }
+
+    private bool _invalid;
+
+    public sealed class RevertInput
+    {
+        public string? Token { get; set; }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        Input ??= new RevertInput();
+        if (await Changes.FindForRevertAsync(Input.Token ?? C) is null) _invalid = true;
+    }
+
+    private async Task SubmitAsync()
+    {
+        if (_invalid || await Changes.FindForRevertAsync(Input?.Token) is not { } change || await Changes.RevertAsync(change) is not { } done)
+        {
+            _invalid = true;
+            return;
+        }
+        await SignIn.SignOutAsync();
+        var (user, code) = done;
+        Nav.NavigateTo($"/{user.Language}/konto/passwort-neu?id={user.Id:N}&code={AccountMailer.EncodeCode(code)}&zurueckgenommen=1");
+    }
+}

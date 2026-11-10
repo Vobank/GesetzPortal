@@ -176,4 +176,111 @@ public class AccountsE2ETests(SiteFixture site)
             await site.DeleteTestAccountAsync(email);
         }
     }
+
+    [E2EFact]
+    public async Task Change_password_sign_out_everywhere_language_and_email_with_revert()
+    {
+        var email = $"e2e-chg-{Guid.NewGuid():N}@example.de";
+        var other = $"e2e-oth-{Guid.NewGuid():N}@example.de";
+        var newEmail = $"e2e-new-{Guid.NewGuid():N}@example.de";
+        try
+        {
+            var page = await site.PhoneAsync();
+            var second = await site.PhoneAsync();   // другое устройство
+            await site.SignUpAsync(second, other);   // аккаунт с «занятым» адресом
+            await site.SignUpAsync(page, email);
+            await LoginAsync(second, email, SiteFixture.TestPassword);
+            await second.WaitForURLAsync(new Regex("/ru/konto$"));
+
+            // Смена пароля: неверный текущий — ошибка; верный — письмо, другое устройство выходит, это остаётся
+            await page.GotoAsync(Url("/ru/konto/sicherheit"));
+            await ShotAsync(page, "ru-360-bezopasnost");
+            await page.FillAsync("#current", "Falsches-Passwort-99");
+            await page.FillAsync("#password", "Kastanienallee-Herbst-17");
+            await page.Locator("section[aria-labelledby=password-title] button[type=submit]").ClickAsync();
+            await Assertions.Expect(page.Locator(".form-error")).ToContainTextAsync("Текущий пароль неверный");
+            await page.FillAsync("#current", SiteFixture.TestPassword);
+            await page.FillAsync("#password", "Kastanienallee-Herbst-17");
+            await page.Locator("section[aria-labelledby=password-title] button[type=submit]").ClickAsync();
+            await page.WaitForURLAsync(new Regex("/ru/konto/sicherheit[?]passwort=neu$"));
+            await site.Mail.WaitForAsync(email, AccountMails.PasswordChanged);
+            await second.GotoAsync(Url("/ru/konto"));
+            await second.WaitForURLAsync(new Regex("/ru/konto/anmelden"));
+            await page.GotoAsync(Url("/ru/konto"));
+            await page.WaitForURLAsync(new Regex("/ru/konto$"));
+
+            // Язык писем и сайта
+            await page.SelectOptionAsync("#language", "de");
+            await page.ClickAsync(".account-language button[type=submit]");
+            await page.WaitForURLAsync(new Regex("/de/konto[?]sprache=1$"));
+            await Assertions.Expect(page.Locator("#language")).ToHaveValueAsync("de");
+            await page.SelectOptionAsync("#language", "ru");
+            await page.ClickAsync(".account-language button[type=submit]");
+            await page.WaitForURLAsync(new Regex("/ru/konto[?]sprache=1$"));
+            await ShotAsync(page, "ru-360-akkaunt-dannye");
+
+            // Смена e-mail на занятый адрес — ответ тот же, письма нет
+            await page.GotoAsync(Url("/ru/konto/email"));
+            await page.FillAsync("#email", other);
+            await page.FillAsync("#current", "Kastanienallee-Herbst-17");
+            await page.ClickAsync(".account-form button[type=submit]");
+            await page.WaitForURLAsync(new Regex("/ru/konto/email[?]gesendet=1$"));
+            var sentText = await page.Locator("main").InnerTextAsync();
+            await Task.Delay(500);
+            Assert.Equal(0, site.Mail.Count(other, AccountMails.ConfirmNewEmail));
+
+            // Свободный адрес — то же сообщение и письмо на новый адрес
+            await page.GotoAsync(Url("/ru/konto/email"));
+            await page.FillAsync("#email", newEmail);
+            await page.FillAsync("#current", "Kastanienallee-Herbst-17");
+            await page.ClickAsync(".account-form button[type=submit]");
+            await page.WaitForURLAsync(new Regex("/ru/konto/email[?]gesendet=1$"));
+            Assert.Equal(sentText, await page.Locator("main").InnerTextAsync());
+            await page.GotoAsync(await site.Mail.LinkAsync(newEmail, AccountMails.ConfirmNewEmail));
+            await Assertions.Expect(page.Locator(".lede")).ToContainTextAsync(newEmail);
+            await page.ClickAsync(".account-form button[type=submit]");
+            await page.WaitForURLAsync(new Regex("/ru/konto[?]email=neu$"));
+            await Assertions.Expect(page.Locator(".account-data")).ToContainTextAsync(newEmail);
+
+            // На прежний адрес — уведомление с частью нового адреса и «Это был не я»
+            var notice = await site.Mail.WaitForAsync(email, AccountMails.EmailChanged);
+            Assert.DoesNotContain(newEmail, notice.Text);
+            Assert.Contains("Это был не я", notice.Text);
+            var revert = await site.Mail.LinkAsync(email, AccountMails.EmailChanged);
+
+            // «Это был не я» (другое устройство): адрес возвращён, вход везде закрыт, пароль сброшен → новый пароль
+            await second.GotoAsync(revert);
+            await ShotAsync(second, "ru-360-eto-byl-ne-ja");
+            await second.ClickAsync(".account-form button[type=submit]");
+            await second.WaitForURLAsync(new Regex("/ru/konto/passwort-neu[?].*zurueckgenommen=1$"));
+            await Assertions.Expect(second.Locator(".answer-message")).ToContainTextAsync("Смена адреса отменена");
+            await page.GotoAsync(Url("/ru/konto"));
+            await page.WaitForURLAsync(new Regex("/ru/konto/anmelden"));
+            await LoginAsync(page, newEmail, "Kastanienallee-Herbst-17");
+            await Assertions.Expect(page.Locator(".form-error")).ToBeVisibleAsync();
+            await LoginAsync(page, email, "Kastanienallee-Herbst-17");
+            await Assertions.Expect(page.Locator(".form-error")).ToBeVisibleAsync();   // пароль сброшен
+            await second.FillAsync("#password", "Rosenhecke-Winterabend-8");
+            await second.ClickAsync(".account-form button[type=submit]");
+            await second.WaitForURLAsync(new Regex("/ru/konto/anmelden[?]passwort=neu$"));
+            await LoginAsync(second, email, "Rosenhecke-Winterabend-8");
+            await second.WaitForURLAsync(new Regex("/ru/konto$"));
+            // Ссылка второй раз не работает
+            await page.GotoAsync(revert);
+            await Assertions.Expect(page.Locator(".form-error")).ToContainTextAsync("Ссылка недействительна");
+
+            // «Выйти на всех устройствах»
+            await second.GotoAsync(Url("/ru/konto/sicherheit"));
+            await second.Locator("section[aria-labelledby=everywhere-title] button[type=submit]").ClickAsync();
+            await second.WaitForURLAsync(new Regex("/ru/konto/anmelden[?]ueberall=1$"));
+            await second.GotoAsync(Url("/ru/konto"));
+            await second.WaitForURLAsync(new Regex("/ru/konto/anmelden"));
+        }
+        finally
+        {
+            await site.DeleteTestAccountAsync(email);
+            await site.DeleteTestAccountAsync(other);
+            await site.DeleteTestAccountAsync(newEmail);
+        }
+    }
 }

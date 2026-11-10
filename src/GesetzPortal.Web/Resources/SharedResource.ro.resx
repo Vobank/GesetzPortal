@@ -507,4 +507,34 @@
   <data name="Acc_ResetTitle" xml:space="preserve"><value>Parolă nouă</value><comment>не проверено</comment></data>
   <data name="Acc_ResetText" xml:space="preserve"><value>Alegeți o parolă nouă. Apoi veți fi deconectat pe toate dispozitivele – autentificați-vă din nou.</value><comment>не проверено</comment></data>
   <data name="Acc_ResetButton" xml:space="preserve"><value>Salvează parola</value><comment>не проверено</comment></data>
+  <data name="Acc_SectionData" xml:space="preserve"><value>Datele contului</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisteredSince" xml:space="preserve"><value>Înregistrat din {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_ChangeEmail" xml:space="preserve"><value>Schimbă adresa de e-mail</value><comment>не проверено</comment></data>
+  <data name="Acc_Language" xml:space="preserve"><value>Limba e-mailurilor și a site-ului</value><comment>не проверено</comment></data>
+  <data name="Acc_Save" xml:space="preserve"><value>Salvează</value><comment>не проверено</comment></data>
+  <data name="Acc_LanguageSaved" xml:space="preserve"><value>Limba a fost salvată.</value><comment>не проверено</comment></data>
+  <data name="Acc_SecurityTitle" xml:space="preserve"><value>Securitate</value><comment>не проверено</comment></data>
+  <data name="Acc_SecurityLede" xml:space="preserve"><value>Parola, autentificarea pe alte dispozitive, cheile de acces și autentificarea în doi pași.</value><comment>не проверено</comment></data>
+  <data name="Acc_ChangePassword" xml:space="preserve"><value>Schimbă parola</value><comment>не проверено</comment></data>
+  <data name="Acc_CurrentPassword" xml:space="preserve"><value>Parola actuală</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordChanged" xml:space="preserve"><value>Parola a fost schimbată. Ați fost deconectat pe celelalte dispozitive.</value><comment>не проверено</comment></data>
+  <data name="Acc_WrongCurrentPassword" xml:space="preserve"><value>Parola actuală este greșită.</value><comment>не проверено</comment></data>
+  <data name="Acc_SetPassword" xml:space="preserve"><value>Setează o parolă</value><comment>не проверено</comment></data>
+  <data name="Acc_SetPasswordText" xml:space="preserve"><value>Contul nu are încă o parolă (anterior autentificarea se făcea printr-un link din e-mail). Setați o parolă pentru a vă autentifica.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignOutEverywhere" xml:space="preserve"><value>Deconectare de pe toate dispozitivele</value><comment>не проверено</comment></data>
+  <data name="Acc_SignOutEverywhereText" xml:space="preserve"><value>Închide autentificarea peste tot, inclusiv pe acest dispozitiv – util dacă v-ați autentificat pe un calculator străin sau ați pierdut telefonul.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignedOutEverywhere" xml:space="preserve"><value>Ați fost deconectat de pe toate dispozitivele. Autentificați-vă din nou.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailCurrent" xml:space="preserve"><value>Acum: {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailNew" xml:space="preserve"><value>Adresă de e-mail nouă</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailText" xml:space="preserve"><value>Trimitem un link la noua adresă. Adresa se schimbă doar după confirmare; la adresa anterioară merge o notificare.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailButton" xml:space="preserve"><value>Trimite linkul</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailSent" xml:space="preserve"><value>Dacă adresa poate fi folosită, am trimis un link (valabil 24 de ore). Adresa se schimbă după confirmare.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailSame" xml:space="preserve"><value>Aceasta este adresa dumneavoastră actuală.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailConfirmTitle" xml:space="preserve"><value>Confirmarea noii adrese</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailConfirmText" xml:space="preserve"><value>Apăsați butonul pentru a schimba adresa contului în {0}.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailChanged" xml:space="preserve"><value>Adresa de e-mail a fost schimbată. La adresa anterioară s-a trimis o notificare.</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertTitle" xml:space="preserve"><value>Anulează schimbarea adresei</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertText" xml:space="preserve"><value>Schimbarea adresei de e-mail a contului va fi anulată. Veți fi deconectat pe toate dispozitivele; parola, cheile de acces și autentificarea în doi pași vor fi resetate – apoi setați o parolă nouă.</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertButton" xml:space="preserve"><value>Anulează schimbarea și deconectează</value><comment>не проверено</comment></data>
+  <data name="Acc_Reverted" xml:space="preserve"><value>Schimbarea adresei a fost anulată, sunteți deconectat pe toate dispozitivele, cheile de acces și autentificarea în doi pași au fost resetate. Setați acum o parolă nouă.</value><comment>не проверено</comment></data>
 </root>

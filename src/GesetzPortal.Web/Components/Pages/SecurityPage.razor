@@ -1,0 +1,157 @@
+@page "/{Lang}/konto/sicherheit"
+@using GesetzPortal.Infrastructure.Accounts
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Accounts
+@using GesetzPortal.Web.Packages
+@using Microsoft.AspNetCore.Identity
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject CreditLedger Ledger
+@inject UserManager<AccountUser> Users
+@inject SignInManager<AccountUser> SignIn
+@inject AccountMailer Mailer
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* «Безопасность» (D73): смена пароля (у прежних аккаунтов без пароля — «Задать пароль»), «Выйти на всех устройствах».
+   Двухфакторный вход и passkeys — шаги 5 и 6. Неверный текущий пароль засчитывается в блокировку, как при входе. *@
+
+<PageTitle>@T["Acc_SecurityTitle"] – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-narrow packages-page account-page">
+    <Trail UpHref="@($"/{Lang}/konto")" UpLabel="@Offer.Text(Lang, "accountTitle")"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(Offer.Text(Lang, "accountTitle"), $"/{Lang}/konto"), new TrailItem(T["Acc_SecurityTitle"])])" />
+    <StatusNote Items="@([Offer.Text(Lang, "draft")])" />
+    <header class="page-head">
+        <h1>@T["Acc_SecurityTitle"]</h1>
+        <p class="lede">@T["Acc_SecurityLede"]</p>
+    </header>
+
+    @if (_account is not null)
+    {
+        @if (Fehler == "zuoft")
+        {
+            <p class="form-error" role="alert">@T["Acc_TooMany"]</p>
+        }
+        @if (Passwort == "neu")
+        {
+            <p class="answer-message" role="status">@T["Acc_PasswordChanged"]</p>
+        }
+
+        <section class="account-section" aria-labelledby="password-title">
+            <h2 id="password-title">@(_hasPassword ? T["Acc_ChangePassword"] : T["Acc_SetPassword"])</h2>
+            @if (!_hasPassword)
+            {
+                <p>@T["Acc_SetPasswordText"]</p>
+            }
+            <form class="account-form" method="post" @formname="password" @onsubmit="ChangePasswordAsync">
+                <AntiforgeryToken />
+                @if (_passwordError is not null)
+                {
+                    <p class="form-error" role="alert" id="password-error">@_passwordError</p>
+                }
+                @* Имя входа — для менеджеров паролей (запомнить новый пароль к нужному адресу) *@
+                <input type="email" name="username" autocomplete="username" value="@_account.Email" hidden readonly />
+                @if (_hasPassword)
+                {
+                    <PasswordInput Id="current" Name="PasswordForm.Current" Label="@T["Acc_CurrentPassword"]"
+                                   Invalid="@(_passwordError is not null)" ErrorId="password-error" />
+                }
+                <PasswordInput Id="password" Name="PasswordForm.New" Label="@T["Acc_PasswordNew"]" NewPassword="true" />
+                <button class="button" type="submit">@(_hasPassword ? T["Acc_ChangePassword"] : T["Acc_SetPassword"])</button>
+            </form>
+        </section>
+
+        <section class="account-section" aria-labelledby="everywhere-title">
+            <h2 id="everywhere-title">@T["Acc_SignOutEverywhere"]</h2>
+            <p>@T["Acc_SignOutEverywhereText"]</p>
+            <form method="post" @formname="everywhere" @onsubmit="SignOutEverywhereAsync">
+                <AntiforgeryToken />
+                <button class="button-secondary" type="submit">@T["Acc_SignOutEverywhere"]</button>
+            </form>
+        </section>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "fehler")] public string? Fehler { get; set; }
+    [SupplyParameterFromQuery(Name = "passwort")] public string? Passwort { get; set; }
+    [SupplyParameterFromForm(FormName = "password")] private PasswordInputModel? PasswordForm { get; set; }
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
+    private AccountUser? _account;
+    private bool _hasPassword;
+    private string? _passwordError;
+
+    public sealed class PasswordInputModel
+    {
+        public string? Current { get; set; }
+        public string? New { get; set; }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        PasswordForm ??= new PasswordInputModel();
+        _account = await AccountSession.CurrentAsync(HttpContext, Ledger, CancellationToken.None);
+        if (_account is null)
+        {
+            Nav.NavigateTo($"/{Lang}/konto/anmelden?zurueck={Uri.EscapeDataString($"/{Lang}/konto/sicherheit")}");
+            return;
+        }
+        _hasPassword = _account.PasswordHash is not null;
+    }
+
+    /// <summary>Аккаунт для изменения — отслеживаемый Identity (а не копия для показа).</summary>
+    private async Task<AccountUser?> TrackedAsync() => _account is null ? null : await Users.FindByIdAsync(_account.Id.ToString());
+
+    private async Task ChangePasswordAsync()
+    {
+        if (HttpContext is null || PasswordForm is null || await TrackedAsync() is not { } user) return;
+        IdentityResult result;
+        if (await Users.HasPasswordAsync(user))
+        {
+            if (!await Users.CheckPasswordAsync(user, PasswordForm.Current ?? ""))
+            {
+                // Подбор текущего пароля через эту форму — как подбор при входе: 5 ошибок — блокировка и выход
+                await Users.AccessFailedAsync(user);
+                if (await Users.IsLockedOutAsync(user))
+                {
+                    await SignIn.SignOutAsync();
+                    Nav.NavigateTo($"/{Lang}/konto/anmelden");
+                    return;
+                }
+                _passwordError = T["Acc_WrongCurrentPassword"];
+                return;
+            }
+            result = await Users.ChangePasswordAsync(user, PasswordForm.Current!, PasswordForm.New ?? "");
+        }
+        else
+        {
+            result = await Users.AddPasswordAsync(user, PasswordForm.New ?? "");
+            if (result.Succeeded) await Users.UpdateSecurityStampAsync(user);
+        }
+        if (!result.Succeeded)
+        {
+            _passwordError = AccountErrors.Message(T, result.Errors);
+            return;
+        }
+        await Users.ResetAccessFailedCountAsync(user);
+        // Новая «печать безопасности»: другие устройства выходят, это — остаётся во входе
+        await SignIn.RefreshSignInAsync(user);
+        await Mailer.SendPasswordChangedAsync(HttpContext, user);
+        Nav.NavigateTo($"/{Lang}/konto/sicherheit?passwort=neu");
+    }
+
+    private async Task SignOutEverywhereAsync()
+    {
+        if (await TrackedAsync() is not { } user) return;
+        await Users.UpdateSecurityStampAsync(user);
+        await SignIn.SignOutAsync();
+        Nav.NavigateTo($"/{Lang}/konto/anmelden?ueberall=1");
+    }
+}

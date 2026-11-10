@@ -89,5 +89,6 @@ public static class AccountSetup
         services.AddTransient<AccountStore>();
         services.AddSingleton<MailThrottle>();
         services.AddTransient<AccountMailer>();
+        services.AddTransient<EmailChanges>();
     }
 }

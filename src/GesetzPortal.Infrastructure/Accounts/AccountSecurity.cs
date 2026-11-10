@@ -69,4 +69,13 @@ public sealed class AccountStore(GesetzPortalDbContext db, TimeProvider time)
             .ExecuteDeleteAsync(ct);
     }
 
+    /// <summary>Смены e-mail старше 7 дней (ссылка «Это был не я» уже не действует) — прежние адреса больше не храним.</summary>
+    public async Task<int> DeleteOldEmailChangesAsync(CancellationToken ct)
+    {
+        var before = time.GetUtcNow() - EmailChangeRevertLifetime;
+        return await db.AccountEmailChanges.Where(c => c.ChangedAt < before).ExecuteDeleteAsync(ct);
+    }
+
+    /// <summary>Сколько действует ссылка «Это был не я» в письме на прежний адрес.</summary>
+    public static readonly TimeSpan EmailChangeRevertLifetime = TimeSpan.FromDays(7);
 }

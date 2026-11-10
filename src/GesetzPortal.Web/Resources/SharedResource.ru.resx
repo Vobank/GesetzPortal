@@ -505,4 +505,34 @@
   <data name="Acc_ResetTitle" xml:space="preserve"><value>Новый пароль</value></data>
   <data name="Acc_ResetText" xml:space="preserve"><value>Придумайте новый пароль. После этого вход на всех устройствах закроется — войдите заново.</value></data>
   <data name="Acc_ResetButton" xml:space="preserve"><value>Сохранить пароль</value></data>
+  <data name="Acc_SectionData" xml:space="preserve"><value>Данные аккаунта</value></data>
+  <data name="Acc_RegisteredSince" xml:space="preserve"><value>Зарегистрирован {0}</value></data>
+  <data name="Acc_ChangeEmail" xml:space="preserve"><value>Сменить e-mail</value></data>
+  <data name="Acc_Language" xml:space="preserve"><value>Язык писем и сайта</value></data>
+  <data name="Acc_Save" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="Acc_LanguageSaved" xml:space="preserve"><value>Язык сохранён.</value></data>
+  <data name="Acc_SecurityTitle" xml:space="preserve"><value>Безопасность</value></data>
+  <data name="Acc_SecurityLede" xml:space="preserve"><value>Пароль, вход на других устройствах, ключи доступа и двухфакторный вход.</value></data>
+  <data name="Acc_ChangePassword" xml:space="preserve"><value>Сменить пароль</value></data>
+  <data name="Acc_CurrentPassword" xml:space="preserve"><value>Текущий пароль</value></data>
+  <data name="Acc_PasswordChanged" xml:space="preserve"><value>Пароль изменён. Вход на других устройствах закрыт.</value></data>
+  <data name="Acc_WrongCurrentPassword" xml:space="preserve"><value>Текущий пароль неверный.</value></data>
+  <data name="Acc_SetPassword" xml:space="preserve"><value>Задать пароль</value></data>
+  <data name="Acc_SetPasswordText" xml:space="preserve"><value>У аккаунта пока нет пароля (раньше вход был по ссылке из письма). Задайте пароль, чтобы входить с ним.</value></data>
+  <data name="Acc_SignOutEverywhere" xml:space="preserve"><value>Выйти на всех устройствах</value></data>
+  <data name="Acc_SignOutEverywhereText" xml:space="preserve"><value>Закрывает вход везде, включая это устройство. Пригодится, если вы входили на чужом компьютере или потеряли телефон.</value></data>
+  <data name="Acc_SignedOutEverywhere" xml:space="preserve"><value>Вход закрыт на всех устройствах. Войдите снова.</value></data>
+  <data name="Acc_EmailCurrent" xml:space="preserve"><value>Сейчас: {0}</value></data>
+  <data name="Acc_EmailNew" xml:space="preserve"><value>Новый адрес e-mail</value></data>
+  <data name="Acc_EmailText" xml:space="preserve"><value>На новый адрес придёт письмо со ссылкой. Адрес сменится только после подтверждения; на прежний адрес придёт уведомление.</value></data>
+  <data name="Acc_EmailButton" xml:space="preserve"><value>Отправить ссылку</value></data>
+  <data name="Acc_EmailSent" xml:space="preserve"><value>Если адрес можно использовать, на него отправлено письмо со ссылкой (действует 24 часа). Адрес сменится после подтверждения.</value></data>
+  <data name="Acc_EmailSame" xml:space="preserve"><value>Это ваш текущий адрес.</value></data>
+  <data name="Acc_EmailConfirmTitle" xml:space="preserve"><value>Подтверждение нового адреса</value></data>
+  <data name="Acc_EmailConfirmText" xml:space="preserve"><value>Нажмите кнопку, чтобы сменить адрес аккаунта на {0}.</value></data>
+  <data name="Acc_EmailChanged" xml:space="preserve"><value>Адрес e-mail изменён. На прежний адрес отправлено уведомление.</value></data>
+  <data name="Acc_RevertTitle" xml:space="preserve"><value>Отменить смену адреса</value></data>
+  <data name="Acc_RevertText" xml:space="preserve"><value>Смена адреса e-mail вашего аккаунта будет отменена. Вход закроется на всех устройствах, пароль, ключи доступа (passkeys) и двухфакторный вход будут сброшены — после этого вы зададите новый пароль.</value></data>
+  <data name="Acc_RevertButton" xml:space="preserve"><value>Отменить смену и закрыть вход</value></data>
+  <data name="Acc_Reverted" xml:space="preserve"><value>Смена адреса отменена, вход на всех устройствах закрыт, ключи доступа и двухфакторный вход сброшены. Задайте новый пароль.</value></data>
 </root>

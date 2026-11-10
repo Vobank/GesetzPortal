@@ -19,6 +19,8 @@ public sealed class AccountCleanupService(IServiceScopeFactory scopes, ILogger<A
                 var store = scope.ServiceProvider.GetRequiredService<AccountStore>();
                 var removed = await store.DeleteUnconfirmedAsync(stoppingToken);
                 if (removed > 0) logger.LogInformation("Удалено неподтверждённых регистраций: {Count}", removed);
+                // Прежние адреса после смены e-mail — не дольше 7 дней (ссылка «Это был не я»)
+                await store.DeleteOldEmailChangesAsync(stoppingToken);
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {

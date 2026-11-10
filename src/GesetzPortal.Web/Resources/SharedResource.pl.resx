@@ -507,4 +507,34 @@
   <data name="Acc_ResetTitle" xml:space="preserve"><value>Nowe hasło</value><comment>не проверено</comment></data>
   <data name="Acc_ResetText" xml:space="preserve"><value>Ustaw nowe hasło. Potem zostaniesz wylogowany na wszystkich urządzeniach – zaloguj się ponownie.</value><comment>не проверено</comment></data>
   <data name="Acc_ResetButton" xml:space="preserve"><value>Zapisz hasło</value><comment>не проверено</comment></data>
+  <data name="Acc_SectionData" xml:space="preserve"><value>Dane konta</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisteredSince" xml:space="preserve"><value>Zarejestrowany od {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_ChangeEmail" xml:space="preserve"><value>Zmień adres e-mail</value><comment>не проверено</comment></data>
+  <data name="Acc_Language" xml:space="preserve"><value>Język wiadomości i strony</value><comment>не проверено</comment></data>
+  <data name="Acc_Save" xml:space="preserve"><value>Zapisz</value><comment>не проверено</comment></data>
+  <data name="Acc_LanguageSaved" xml:space="preserve"><value>Język został zapisany.</value><comment>не проверено</comment></data>
+  <data name="Acc_SecurityTitle" xml:space="preserve"><value>Bezpieczeństwo</value><comment>не проверено</comment></data>
+  <data name="Acc_SecurityLede" xml:space="preserve"><value>Hasło, logowanie na innych urządzeniach, klucze dostępu i logowanie dwuskładnikowe.</value><comment>не проверено</comment></data>
+  <data name="Acc_ChangePassword" xml:space="preserve"><value>Zmień hasło</value><comment>не проверено</comment></data>
+  <data name="Acc_CurrentPassword" xml:space="preserve"><value>Obecne hasło</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordChanged" xml:space="preserve"><value>Hasło zostało zmienione. Na innych urządzeniach zostałeś wylogowany.</value><comment>не проверено</comment></data>
+  <data name="Acc_WrongCurrentPassword" xml:space="preserve"><value>Obecne hasło jest nieprawidłowe.</value><comment>не проверено</comment></data>
+  <data name="Acc_SetPassword" xml:space="preserve"><value>Ustaw hasło</value><comment>не проверено</comment></data>
+  <data name="Acc_SetPasswordText" xml:space="preserve"><value>Konto nie ma jeszcze hasła (wcześniej logowanie odbywało się przez link z e-maila). Ustaw hasło, aby się nim logować.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignOutEverywhere" xml:space="preserve"><value>Wyloguj na wszystkich urządzeniach</value><comment>не проверено</comment></data>
+  <data name="Acc_SignOutEverywhereText" xml:space="preserve"><value>Kończy logowanie wszędzie, także na tym urządzeniu – przydatne, jeśli logowałeś się na cudzym komputerze lub zgubiłeś telefon.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignedOutEverywhere" xml:space="preserve"><value>Wylogowano na wszystkich urządzeniach. Zaloguj się ponownie.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailCurrent" xml:space="preserve"><value>Obecnie: {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailNew" xml:space="preserve"><value>Nowy adres e-mail</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailText" xml:space="preserve"><value>Na nowy adres wyślemy link. Adres zmieni się dopiero po potwierdzeniu; na dotychczasowy adres trafi powiadomienie.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailButton" xml:space="preserve"><value>Wyślij link</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailSent" xml:space="preserve"><value>Jeśli adresu można użyć, wysłaliśmy na niego link (ważny 24 godziny). Adres zmieni się po potwierdzeniu.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailSame" xml:space="preserve"><value>To jest Twój obecny adres.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailConfirmTitle" xml:space="preserve"><value>Potwierdzenie nowego adresu</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailConfirmText" xml:space="preserve"><value>Kliknij przycisk, aby zmienić adres konta na {0}.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailChanged" xml:space="preserve"><value>Adres e-mail został zmieniony. Na dotychczasowy adres wysłano powiadomienie.</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertTitle" xml:space="preserve"><value>Cofnij zmianę adresu</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertText" xml:space="preserve"><value>Zmiana adresu e-mail konta zostanie cofnięta. Zostaniesz wylogowany na wszystkich urządzeniach; hasło, klucze dostępu i logowanie dwuskładnikowe zostaną zresetowane – potem ustawisz nowe hasło.</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertButton" xml:space="preserve"><value>Cofnij zmianę i wyloguj</value><comment>не проверено</comment></data>
+  <data name="Acc_Reverted" xml:space="preserve"><value>Zmiana adresu została cofnięta, wylogowano Cię na wszystkich urządzeniach, klucze dostępu i logowanie dwuskładnikowe zresetowano. Ustaw teraz nowe hasło.</value><comment>не проверено</comment></data>
 </root>

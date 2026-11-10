@@ -507,4 +507,34 @@
   <data name="Acc_ResetTitle" xml:space="preserve"><value>Nova lozinka</value><comment>не проверено</comment></data>
   <data name="Acc_ResetText" xml:space="preserve"><value>Postavite novu lozinku. Nakon toga bit ćete odjavljeni na svim uređajima – ponovno se prijavite.</value><comment>не проверено</comment></data>
   <data name="Acc_ResetButton" xml:space="preserve"><value>Spremi lozinku</value><comment>не проверено</comment></data>
+  <data name="Acc_SectionData" xml:space="preserve"><value>Podaci računa</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisteredSince" xml:space="preserve"><value>Registriran od {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_ChangeEmail" xml:space="preserve"><value>Promijeni adresu e-pošte</value><comment>не проверено</comment></data>
+  <data name="Acc_Language" xml:space="preserve"><value>Jezik poruka i stranice</value><comment>не проверено</comment></data>
+  <data name="Acc_Save" xml:space="preserve"><value>Spremi</value><comment>не проверено</comment></data>
+  <data name="Acc_LanguageSaved" xml:space="preserve"><value>Jezik je spremljen.</value><comment>не проверено</comment></data>
+  <data name="Acc_SecurityTitle" xml:space="preserve"><value>Sigurnost</value><comment>не проверено</comment></data>
+  <data name="Acc_SecurityLede" xml:space="preserve"><value>Lozinka, prijava na drugim uređajima, pristupni ključevi i prijava u dva koraka.</value><comment>не проверено</comment></data>
+  <data name="Acc_ChangePassword" xml:space="preserve"><value>Promijeni lozinku</value><comment>не проверено</comment></data>
+  <data name="Acc_CurrentPassword" xml:space="preserve"><value>Trenutačna lozinka</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordChanged" xml:space="preserve"><value>Lozinka je promijenjena. Na drugim uređajima odjavljeni ste.</value><comment>не проверено</comment></data>
+  <data name="Acc_WrongCurrentPassword" xml:space="preserve"><value>Trenutačna lozinka nije točna.</value><comment>не проверено</comment></data>
+  <data name="Acc_SetPassword" xml:space="preserve"><value>Postavi lozinku</value><comment>не проверено</comment></data>
+  <data name="Acc_SetPasswordText" xml:space="preserve"><value>Račun još nema lozinku (prije se prijava obavljala poveznicom iz poruke). Postavite lozinku za prijavu.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignOutEverywhere" xml:space="preserve"><value>Odjava na svim uređajima</value><comment>не проверено</comment></data>
+  <data name="Acc_SignOutEverywhereText" xml:space="preserve"><value>Zatvara prijavu svugdje, i na ovom uređaju – korisno ako ste se prijavili na tuđem računalu ili izgubili telefon.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignedOutEverywhere" xml:space="preserve"><value>Odjavljeni ste na svim uređajima. Ponovno se prijavite.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailCurrent" xml:space="preserve"><value>Trenutačno: {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailNew" xml:space="preserve"><value>Nova adresa e-pošte</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailText" xml:space="preserve"><value>Na novu adresu poslat ćemo poveznicu. Adresa se mijenja tek nakon potvrde; na dosadašnju adresu stiže obavijest.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailButton" xml:space="preserve"><value>Pošalji poveznicu</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailSent" xml:space="preserve"><value>Ako se adresa može koristiti, poslali smo poveznicu (vrijedi 24 sata). Adresa se mijenja nakon potvrde.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailSame" xml:space="preserve"><value>To je vaša trenutačna adresa.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailConfirmTitle" xml:space="preserve"><value>Potvrda nove adrese</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailConfirmText" xml:space="preserve"><value>Kliknite gumb kako biste adresu računa promijenili u {0}.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailChanged" xml:space="preserve"><value>Adresa e-pošte je promijenjena. Na dosadašnju adresu poslana je obavijest.</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertTitle" xml:space="preserve"><value>Poništi promjenu adrese</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertText" xml:space="preserve"><value>Promjena adrese e-pošte vašeg računa bit će poništena. Bit ćete odjavljeni na svim uređajima; lozinka, pristupni ključevi i prijava u dva koraka bit će poništeni – zatim postavljate novu lozinku.</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertButton" xml:space="preserve"><value>Poništi promjenu i odjavi</value><comment>не проверено</comment></data>
+  <data name="Acc_Reverted" xml:space="preserve"><value>Promjena adrese je poništena, odjavljeni ste na svim uređajima, pristupni ključevi i prijava u dva koraka su poništeni. Sada postavite novu lozinku.</value><comment>не проверено</comment></data>
 </root>

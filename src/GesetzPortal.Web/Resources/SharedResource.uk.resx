@@ -507,4 +507,34 @@
   <data name="Acc_ResetTitle" xml:space="preserve"><value>Новий пароль</value><comment>не проверено</comment></data>
   <data name="Acc_ResetText" xml:space="preserve"><value>Придумайте новий пароль. Після цього вхід на всіх пристроях закриється — увійдіть знову.</value><comment>не проверено</comment></data>
   <data name="Acc_ResetButton" xml:space="preserve"><value>Зберегти пароль</value><comment>не проверено</comment></data>
+  <data name="Acc_SectionData" xml:space="preserve"><value>Дані акаунта</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisteredSince" xml:space="preserve"><value>Зареєстровано {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_ChangeEmail" xml:space="preserve"><value>Змінити e-mail</value><comment>не проверено</comment></data>
+  <data name="Acc_Language" xml:space="preserve"><value>Мова листів і сайту</value><comment>не проверено</comment></data>
+  <data name="Acc_Save" xml:space="preserve"><value>Зберегти</value><comment>не проверено</comment></data>
+  <data name="Acc_LanguageSaved" xml:space="preserve"><value>Мову збережено.</value><comment>не проверено</comment></data>
+  <data name="Acc_SecurityTitle" xml:space="preserve"><value>Безпека</value><comment>не проверено</comment></data>
+  <data name="Acc_SecurityLede" xml:space="preserve"><value>Пароль, вхід на інших пристроях, ключі доступу та двофакторний вхід.</value><comment>не проверено</comment></data>
+  <data name="Acc_ChangePassword" xml:space="preserve"><value>Змінити пароль</value><comment>не проверено</comment></data>
+  <data name="Acc_CurrentPassword" xml:space="preserve"><value>Поточний пароль</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordChanged" xml:space="preserve"><value>Пароль змінено. Вхід на інших пристроях закрито.</value><comment>не проверено</comment></data>
+  <data name="Acc_WrongCurrentPassword" xml:space="preserve"><value>Поточний пароль неправильний.</value><comment>не проверено</comment></data>
+  <data name="Acc_SetPassword" xml:space="preserve"><value>Задати пароль</value><comment>не проверено</comment></data>
+  <data name="Acc_SetPasswordText" xml:space="preserve"><value>Акаунт ще не має пароля (раніше вхід був за посиланням із листа). Задайте пароль, щоб входити з ним.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignOutEverywhere" xml:space="preserve"><value>Вийти на всіх пристроях</value><comment>не проверено</comment></data>
+  <data name="Acc_SignOutEverywhereText" xml:space="preserve"><value>Закриває вхід усюди, включно з цим пристроєм. Знадобиться, якщо ви входили на чужому комп’ютері або загубили телефон.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignedOutEverywhere" xml:space="preserve"><value>Вхід закрито на всіх пристроях. Увійдіть знову.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailCurrent" xml:space="preserve"><value>Зараз: {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailNew" xml:space="preserve"><value>Нова адреса e-mail</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailText" xml:space="preserve"><value>На нову адресу надійде лист із посиланням. Адреса зміниться лише після підтвердження; на попередню адресу надійде сповіщення.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailButton" xml:space="preserve"><value>Надіслати посилання</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailSent" xml:space="preserve"><value>Якщо адресу можна використати, на неї надіслано лист із посиланням (дійсне 24 години). Адреса зміниться після підтвердження.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailSame" xml:space="preserve"><value>Це ваша поточна адреса.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailConfirmTitle" xml:space="preserve"><value>Підтвердження нової адреси</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailConfirmText" xml:space="preserve"><value>Натисніть кнопку, щоб змінити адресу акаунта на {0}.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailChanged" xml:space="preserve"><value>Адресу e-mail змінено. На попередню адресу надіслано сповіщення.</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertTitle" xml:space="preserve"><value>Скасувати зміну адреси</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertText" xml:space="preserve"><value>Зміну адреси e-mail вашого акаунта буде скасовано. Вхід закриється на всіх пристроях, пароль, ключі доступу (passkeys) і двофакторний вхід буде скинуто — після цього ви задасте новий пароль.</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertButton" xml:space="preserve"><value>Скасувати зміну й закрити вхід</value><comment>не проверено</comment></data>
+  <data name="Acc_Reverted" xml:space="preserve"><value>Зміну адреси скасовано, вхід на всіх пристроях закрито, ключі доступу та двофакторний вхід скинуто. Задайте новий пароль.</value><comment>не проверено</comment></data>
 </root>

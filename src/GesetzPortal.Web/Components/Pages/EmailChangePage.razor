@@ -1,0 +1,130 @@
+@page "/{Lang}/konto/email"
+@using GesetzPortal.Infrastructure.Accounts
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Accounts
+@using GesetzPortal.Web.Packages
+@using Microsoft.AspNetCore.Identity
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject CreditLedger Ledger
+@inject UserManager<AccountUser> Users
+@inject SignInManager<AccountUser> SignIn
+@inject AccountMailer Mailer
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Сменить e-mail (D73): новый адрес и текущий пароль → ссылка на новый адрес. Ответ одинаковый, занят новый адрес или
+   нет (решение владельца 10.11.2026: смена не выдаёт, что адрес занят) — на занятый адрес письмо просто не уходит.
+   Адрес меняется только после подтверждения; на прежний адрес — уведомление с «Это был не я». *@
+
+<PageTitle>@T["Acc_ChangeEmail"] – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-narrow packages-page account-page">
+    <Trail UpHref="@($"/{Lang}/konto")" UpLabel="@Offer.Text(Lang, "accountTitle")"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(Offer.Text(Lang, "accountTitle"), $"/{Lang}/konto"), new TrailItem(T["Acc_ChangeEmail"])])" />
+    <StatusNote Items="@([Offer.Text(Lang, "draft")])" />
+    <header class="page-head">
+        <h1>@T["Acc_ChangeEmail"]</h1>
+        @if (_account?.Email is { } current)
+        {
+            <p class="lede">@T["Acc_EmailCurrent", current]</p>
+        }
+    </header>
+
+    @if (_account is not null)
+    {
+        @if (Gesendet == "1")
+        {
+            <p class="answer-message" role="status">@T["Acc_EmailSent"]</p>
+            <p><a href="@($"/{Lang}/konto")">@Offer.Text(Lang, "accountTitle") →</a></p>
+        }
+        else if (_account.PasswordHash is null)
+        {
+            @* Прежний аккаунт без пароля: сначала задать пароль — им подтверждается смена адреса *@
+            <p>@T["Acc_SetPasswordText"]</p>
+            <p><a class="button" href="@($"/{Lang}/konto/sicherheit")">@T["Acc_SetPassword"]</a></p>
+        }
+        else
+        {
+            <p>@T["Acc_EmailText"]</p>
+            <form class="account-form" method="post" @formname="email" @onsubmit="SubmitAsync">
+                <AntiforgeryToken />
+                @if (_error is not null || Fehler == "zuoft")
+                {
+                    <p class="form-error" role="alert" id="email-error">@(_error ?? T["Acc_TooMany"])</p>
+                }
+                <div class="field">
+                    <label for="email">@T["Acc_EmailNew"]</label>
+                    <input id="email" name="Input.Email" type="email" autocomplete="email" required maxlength="254" value="@Input!.Email"
+                           aria-invalid="@(_emailError ? "true" : null)" aria-describedby="@(_emailError ? "email-error" : null)" />
+                </div>
+                <PasswordInput Id="current" Name="Input.Password" Label="@T["Acc_CurrentPassword"]"
+                               Invalid="@(_error is not null && !_emailError)" ErrorId="email-error" />
+                <button class="button" type="submit">@T["Acc_EmailButton"]</button>
+            </form>
+        }
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "gesendet")] public string? Gesendet { get; set; }
+    [SupplyParameterFromQuery(Name = "fehler")] public string? Fehler { get; set; }
+    [SupplyParameterFromForm(FormName = "email")] private EmailForm? Input { get; set; }
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
+    private AccountUser? _account;
+    private string? _error;
+    private bool _emailError;
+
+    public sealed class EmailForm
+    {
+        public string? Email { get; set; }
+        public string? Password { get; set; }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        Input ??= new EmailForm();
+        _account = await AccountSession.CurrentAsync(HttpContext, Ledger, CancellationToken.None);
+        if (_account is null)
+            Nav.NavigateTo($"/{Lang}/konto/anmelden?zurueck={Uri.EscapeDataString($"/{Lang}/konto/email")}");
+    }
+
+    private async Task SubmitAsync()
+    {
+        if (HttpContext is null || Input is null || _account is null
+            || await Users.FindByIdAsync(_account.Id.ToString()) is not { Email: { } current } user) return;
+        if (CreditLedger.NormalizeEmail(Input.Email) is not { } email)
+        {
+            (_error, _emailError) = (T["Acc_EmailInvalid"], true);
+            return;
+        }
+        if (string.Equals(email, current, StringComparison.OrdinalIgnoreCase))
+        {
+            (_error, _emailError) = (T["Acc_EmailSame"], true);
+            return;
+        }
+        if (!await Users.CheckPasswordAsync(user, Input.Password ?? ""))
+        {
+            await Users.AccessFailedAsync(user);
+            if (await Users.IsLockedOutAsync(user))
+            {
+                await SignIn.SignOutAsync();
+                Nav.NavigateTo($"/{Lang}/konto/anmelden");
+                return;
+            }
+            _error = T["Acc_WrongCurrentPassword"];
+            return;
+        }
+        await Users.ResetAccessFailedCountAsync(user);
+        // Занятый адрес — письма нет, ответ тот же
+        if (await Users.FindByEmailAsync(email) is null)
+            await Mailer.SendConfirmNewEmailAsync(HttpContext, user, email);
+        Nav.NavigateTo($"/{Lang}/konto/email?gesendet=1");
+    }
+}

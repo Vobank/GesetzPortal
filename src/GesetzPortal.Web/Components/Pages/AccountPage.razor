@@ -5,6 +5,8 @@
 @inject PackageOptions Options
 @inject PackageOffer Offer
 @inject CreditLedger Ledger
+@inject Microsoft.AspNetCore.Identity.UserManager<GesetzPortal.Infrastructure.Accounts.AccountUser> Users
+@inject VisibleLanguages Visible
 @inject NavigationManager Nav
 @inject IStringLocalizer<SharedResource> T
 
@@ -33,6 +35,14 @@
             @if (Bestaetigt == "1")
             {
                 <p class="answer-message" role="status" lang="@Lang">@T["Acc_Confirmed"]</p>
+            }
+            @if (EmailNeu == "neu")
+            {
+                <p class="answer-message" role="status" lang="@Lang">@T["Acc_EmailChanged"]</p>
+            }
+            @if (Sprache == "1")
+            {
+                <p class="answer-message" role="status" lang="@Lang">@T["Acc_LanguageSaved"]</p>
             }
             @if (_paidOrder is { } paid)
             {
@@ -101,6 +111,31 @@
                 </ul>
             }
 
+            @* Данные аккаунта и безопасность (D73) *@
+            <section class="account-section" aria-labelledby="data-title" lang="@Lang">
+                <h2 id="data-title">@T["Acc_SectionData"]</h2>
+                <dl class="account-data">
+                    <dt>@T["Acc_Email"]</dt>
+                    <dd>@account.Email · <a href="@($"/{Lang}/konto/email")">@T["Acc_ChangeEmail"]</a></dd>
+                    <dt>@T["Acc_SecurityTitle"]</dt>
+                    <dd><a href="@($"/{Lang}/konto/sicherheit")">@T["Acc_SecurityLede"]</a></dd>
+                </dl>
+                <p class="note">@T["Acc_RegisteredSince", SiteLanguage.BerlinDate(account.CreatedAt)]</p>
+                <form class="account-form account-language" method="post" @formname="language" @onsubmit="SaveLanguageAsync">
+                    <AntiforgeryToken />
+                    <div class="field">
+                        <label for="language">@T["Acc_Language"]</label>
+                        <select id="language" name="LanguageForm.Code">
+                            @foreach (var language in Visible.All)
+                            {
+                                <option value="@language.Code" selected="@(language.Code == account.Language)" lang="@language.Code">@language.NativeName</option>
+                            }
+                        </select>
+                    </div>
+                    <button class="button-secondary" type="submit">@T["Acc_Save"]</button>
+                </form>
+            </section>
+
             <form method="post" action="@($"/{Lang}/konto-aktion/abmelden")">
                 <AntiforgeryToken />
                 <button class="button-secondary" type="submit">@X("logout")</button>
@@ -125,6 +160,24 @@
     [SupplyParameterFromQuery(Name = "bezahlt")] public string? Bezahlt { get; set; }
     [SupplyParameterFromQuery(Name = "abgebrochen")] public string? Abgebrochen { get; set; }
     [SupplyParameterFromQuery(Name = "bestaetigt")] public string? Bestaetigt { get; set; }
+    [SupplyParameterFromQuery(Name = "email")] public string? EmailNeu { get; set; }
+    [SupplyParameterFromQuery(Name = "sprache")] public string? Sprache { get; set; }
+    [SupplyParameterFromForm(FormName = "language")] private LanguageInput? LanguageForm { get; set; }
+
+    public sealed class LanguageInput
+    {
+        public string? Code { get; set; }
+    }
+
+    /// <summary>Язык писем и сайта (D73): только видимые на сайте языки; после сохранения — аккаунт на этом языке.</summary>
+    private async Task SaveLanguageAsync()
+    {
+        if (_account is null || LanguageForm?.Code is not { } code || !SupportedLanguages.TryGet(code, out var language)
+            || !Visible.IsVisible(language) || await Users.FindByIdAsync(_account.Id.ToString()) is not { } user) return;
+        user.Language = language.Code;
+        await Users.UpdateAsync(user);
+        Nav.NavigateTo($"/{language.Code}/konto?sprache=1");
+    }
 
     private GesetzPortal.Infrastructure.Accounts.AccountUser? _account;
     private int _balance;

@@ -505,4 +505,34 @@
   <data name="Acc_ResetTitle" xml:space="preserve"><value>Set a new password</value><comment>не проверено</comment></data>
   <data name="Acc_ResetText" xml:space="preserve"><value>Choose a new password. You will then be signed out on all devices – sign in again.</value><comment>не проверено</comment></data>
   <data name="Acc_ResetButton" xml:space="preserve"><value>Save password</value><comment>не проверено</comment></data>
+  <data name="Acc_SectionData" xml:space="preserve"><value>Account details</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisteredSince" xml:space="preserve"><value>Registered since {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_ChangeEmail" xml:space="preserve"><value>Change email address</value><comment>не проверено</comment></data>
+  <data name="Acc_Language" xml:space="preserve"><value>Language for emails and the website</value><comment>не проверено</comment></data>
+  <data name="Acc_Save" xml:space="preserve"><value>Save</value><comment>не проверено</comment></data>
+  <data name="Acc_LanguageSaved" xml:space="preserve"><value>The language has been saved.</value><comment>не проверено</comment></data>
+  <data name="Acc_SecurityTitle" xml:space="preserve"><value>Security</value><comment>не проверено</comment></data>
+  <data name="Acc_SecurityLede" xml:space="preserve"><value>Password, sign-in on other devices, passkeys and two-factor sign-in.</value><comment>не проверено</comment></data>
+  <data name="Acc_ChangePassword" xml:space="preserve"><value>Change password</value><comment>не проверено</comment></data>
+  <data name="Acc_CurrentPassword" xml:space="preserve"><value>Current password</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordChanged" xml:space="preserve"><value>Your password has been changed. You have been signed out on other devices.</value><comment>не проверено</comment></data>
+  <data name="Acc_WrongCurrentPassword" xml:space="preserve"><value>The current password is incorrect.</value><comment>не проверено</comment></data>
+  <data name="Acc_SetPassword" xml:space="preserve"><value>Set a password</value><comment>не проверено</comment></data>
+  <data name="Acc_SetPasswordText" xml:space="preserve"><value>Your account has no password yet (sign-in used to be via an emailed link). Set a password to sign in with it.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignOutEverywhere" xml:space="preserve"><value>Sign out on all devices</value><comment>не проверено</comment></data>
+  <data name="Acc_SignOutEverywhereText" xml:space="preserve"><value>Ends the sign-in everywhere, including this device – useful if you signed in on someone else’s computer or lost a phone.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignedOutEverywhere" xml:space="preserve"><value>You have been signed out on all devices. Please sign in again.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailCurrent" xml:space="preserve"><value>Current: {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailNew" xml:space="preserve"><value>New email address</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailText" xml:space="preserve"><value>We will send a link to the new address. The address changes only after confirmation; a notice goes to the previous address.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailButton" xml:space="preserve"><value>Send link</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailSent" xml:space="preserve"><value>If the address can be used, we have sent a link to it (valid for 24 hours). The address changes after confirmation.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailSame" xml:space="preserve"><value>This is your current address.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailConfirmTitle" xml:space="preserve"><value>Confirm new address</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailConfirmText" xml:space="preserve"><value>Click the button to change your account’s address to {0}.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailChanged" xml:space="preserve"><value>Your email address has been changed. A notice was sent to the previous address.</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertTitle" xml:space="preserve"><value>Undo the address change</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertText" xml:space="preserve"><value>The change of your account’s email address will be undone. You will be signed out on all devices; your password, passkeys and two-factor sign-in will be reset – then you set a new password.</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertButton" xml:space="preserve"><value>Undo the change and sign out</value><comment>не проверено</comment></data>
+  <data name="Acc_Reverted" xml:space="preserve"><value>The address change has been undone, you are signed out on all devices, and passkeys and two-factor sign-in have been reset. Set a new password now.</value><comment>не проверено</comment></data>
 </root>

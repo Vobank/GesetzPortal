@@ -943,6 +943,40 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                     b.ToTable("TitleTranslations");
                 });
 
+            modelBuilder.Entity("GesetzPortal.Infrastructure.Accounts.AccountEmailChange", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("ChangedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("NewEmail")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("OldEmail")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<DateTimeOffset?>("RevertedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChangedAt");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AccountEmailChanges", (string)null);
+                });
+
             modelBuilder.Entity("GesetzPortal.Infrastructure.Accounts.AccountUser", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1342,6 +1376,15 @@ namespace GesetzPortal.Infrastructure.Persistence.Migrations
                         .WithMany()
                         .HasForeignKey("AccountId")
                         .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("GesetzPortal.Infrastructure.Accounts.AccountEmailChange", b =>
+                {
+                    b.HasOne("GesetzPortal.Infrastructure.Accounts.AccountUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 

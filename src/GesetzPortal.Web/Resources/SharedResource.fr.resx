@@ -507,4 +507,34 @@
   <data name="Acc_ResetTitle" xml:space="preserve"><value>Nouveau mot de passe</value><comment>не проверено</comment></data>
   <data name="Acc_ResetText" xml:space="preserve"><value>Choisissez un nouveau mot de passe. Vous serez ensuite déconnecté sur tous les appareils : reconnectez-vous.</value><comment>не проверено</comment></data>
   <data name="Acc_ResetButton" xml:space="preserve"><value>Enregistrer le mot de passe</value><comment>не проверено</comment></data>
+  <data name="Acc_SectionData" xml:space="preserve"><value>Données du compte</value><comment>не проверено</comment></data>
+  <data name="Acc_RegisteredSince" xml:space="preserve"><value>Inscrit depuis le {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_ChangeEmail" xml:space="preserve"><value>Modifier l’adresse e-mail</value><comment>не проверено</comment></data>
+  <data name="Acc_Language" xml:space="preserve"><value>Langue des e-mails et du site</value><comment>не проверено</comment></data>
+  <data name="Acc_Save" xml:space="preserve"><value>Enregistrer</value><comment>не проверено</comment></data>
+  <data name="Acc_LanguageSaved" xml:space="preserve"><value>La langue a été enregistrée.</value><comment>не проверено</comment></data>
+  <data name="Acc_SecurityTitle" xml:space="preserve"><value>Sécurité</value><comment>не проверено</comment></data>
+  <data name="Acc_SecurityLede" xml:space="preserve"><value>Mot de passe, connexion sur d’autres appareils, clés d’accès et connexion à deux facteurs.</value><comment>не проверено</comment></data>
+  <data name="Acc_ChangePassword" xml:space="preserve"><value>Modifier le mot de passe</value><comment>не проверено</comment></data>
+  <data name="Acc_CurrentPassword" xml:space="preserve"><value>Mot de passe actuel</value><comment>не проверено</comment></data>
+  <data name="Acc_PasswordChanged" xml:space="preserve"><value>Le mot de passe a été modifié. Vous avez été déconnecté sur les autres appareils.</value><comment>не проверено</comment></data>
+  <data name="Acc_WrongCurrentPassword" xml:space="preserve"><value>Le mot de passe actuel est incorrect.</value><comment>не проверено</comment></data>
+  <data name="Acc_SetPassword" xml:space="preserve"><value>Définir un mot de passe</value><comment>не проверено</comment></data>
+  <data name="Acc_SetPasswordText" xml:space="preserve"><value>Votre compte n’a pas encore de mot de passe (la connexion se faisait par un lien envoyé par e-mail). Définissez-en un pour vous connecter.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignOutEverywhere" xml:space="preserve"><value>Se déconnecter de tous les appareils</value><comment>не проверено</comment></data>
+  <data name="Acc_SignOutEverywhereText" xml:space="preserve"><value>Ferme la connexion partout, y compris sur cet appareil – utile si vous vous êtes connecté sur l’ordinateur de quelqu’un d’autre ou avez perdu votre téléphone.</value><comment>не проверено</comment></data>
+  <data name="Acc_SignedOutEverywhere" xml:space="preserve"><value>Vous avez été déconnecté de tous les appareils. Reconnectez-vous.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailCurrent" xml:space="preserve"><value>Actuelle : {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailNew" xml:space="preserve"><value>Nouvelle adresse e-mail</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailText" xml:space="preserve"><value>Nous enverrons un lien à la nouvelle adresse. L’adresse ne change qu’après confirmation ; un avis est envoyé à l’ancienne.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailButton" xml:space="preserve"><value>Envoyer le lien</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailSent" xml:space="preserve"><value>Si l’adresse peut être utilisée, nous y avons envoyé un lien (valable 24 heures). L’adresse change après confirmation.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailSame" xml:space="preserve"><value>C’est votre adresse actuelle.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailConfirmTitle" xml:space="preserve"><value>Confirmation de la nouvelle adresse</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailConfirmText" xml:space="preserve"><value>Cliquez sur le bouton pour remplacer l’adresse de votre compte par {0}.</value><comment>не проверено</comment></data>
+  <data name="Acc_EmailChanged" xml:space="preserve"><value>L’adresse e-mail a été modifiée. Un avis a été envoyé à l’ancienne adresse.</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertTitle" xml:space="preserve"><value>Annuler le changement d’adresse</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertText" xml:space="preserve"><value>Le changement d’adresse e-mail de votre compte sera annulé. Vous serez déconnecté sur tous les appareils ; le mot de passe, les clés d’accès et la connexion à deux facteurs seront réinitialisés – vous définirez ensuite un nouveau mot de passe.</value><comment>не проверено</comment></data>
+  <data name="Acc_RevertButton" xml:space="preserve"><value>Annuler la modification et se déconnecter</value><comment>не проверено</comment></data>
+  <data name="Acc_Reverted" xml:space="preserve"><value>Le changement d’adresse a été annulé, vous êtes déconnecté sur tous les appareils, les clés d’accès et la connexion à deux facteurs ont été réinitialisées. Définissez maintenant un nouveau mot de passe.</value><comment>не проверено</comment></data>
 </root>

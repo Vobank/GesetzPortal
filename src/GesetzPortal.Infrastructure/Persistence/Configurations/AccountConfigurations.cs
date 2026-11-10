@@ -24,6 +24,19 @@ public sealed class AccountUserConfiguration : IEntityTypeConfiguration<AccountU
     }
 }
 
+/// <summary>Смены e-mail для ссылки «Это был не я» — 7 дней (D73).</summary>
+public sealed class AccountEmailChangeConfiguration : IEntityTypeConfiguration<AccountEmailChange>
+{
+    public void Configure(EntityTypeBuilder<AccountEmailChange> b)
+    {
+        b.ToTable("AccountEmailChanges");
+        b.Property(x => x.OldEmail).HasMaxLength(256);
+        b.Property(x => x.NewEmail).HasMaxLength(256);
+        b.HasOne<AccountUser>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
+        b.HasIndex(x => x.ChangedAt);
+    }
+}
+
 public sealed class AccountClaimConfiguration : IEntityTypeConfiguration<IdentityUserClaim<Guid>>
 {
     public void Configure(EntityTypeBuilder<IdentityUserClaim<Guid>> b) => b.ToTable("AccountClaims");
