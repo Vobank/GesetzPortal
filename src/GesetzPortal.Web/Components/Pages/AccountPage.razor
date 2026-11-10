@@ -121,7 +121,7 @@
     [SupplyParameterFromQuery(Name = "bezahlt")] public string? Bezahlt { get; set; }
     [SupplyParameterFromQuery(Name = "abgebrochen")] public string? Abgebrochen { get; set; }
 
-    private CustomerAccount? _account;
+    private GesetzPortal.Infrastructure.Accounts.AccountUser? _account;
     private int _balance;
     private List<PackageOrder> _orders = [];
     private List<PackageOrder> _withdrawable = [];

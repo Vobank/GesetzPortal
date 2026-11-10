@@ -6,15 +6,7 @@ namespace GesetzPortal.Infrastructure.Persistence.Configurations;
 
 // Платные пакеты (шаг h, 07.11.2026). Перечисления — строками (договорённость проекта).
 
-public sealed class CustomerAccountConfiguration : IEntityTypeConfiguration<CustomerAccount>
-{
-    public void Configure(EntityTypeBuilder<CustomerAccount> b)
-    {
-        b.Property(x => x.Email).HasMaxLength(254);
-        // Один живой аккаунт на адрес; у удалённых адреса нет
-        b.HasIndex(x => x.Email).IsUnique();
-    }
-}
+// Аккаунт — Identity (AccountConfigurations.cs, D73).
 
 public sealed class CreditEntryConfiguration : IEntityTypeConfiguration<CreditEntry>
 {
@@ -22,7 +14,7 @@ public sealed class CreditEntryConfiguration : IEntityTypeConfiguration<CreditEn
     {
         b.Property(x => x.Kind).HasConversion<string>().HasMaxLength(20);
         b.Property(x => x.Note).HasMaxLength(200);
-        b.HasOne<CustomerAccount>().WithMany().HasForeignKey(x => x.AccountId).OnDelete(DeleteBehavior.Restrict);
+        b.HasOne<GesetzPortal.Infrastructure.Accounts.AccountUser>().WithMany().HasForeignKey(x => x.AccountId).OnDelete(DeleteBehavior.Restrict);
         b.HasIndex(x => x.AccountId);
         b.HasIndex(x => x.OrderId);
     }
@@ -43,7 +35,7 @@ public sealed class PackageOrderConfiguration : IEntityTypeConfiguration<Package
         b.Property(x => x.TermsVersion).HasMaxLength(30);
         b.Property(x => x.WithdrawalName).HasMaxLength(200);
         b.Property(x => x.Status).HasConversion<string>().HasMaxLength(20);
-        b.HasOne<CustomerAccount>().WithMany().HasForeignKey(x => x.AccountId).OnDelete(DeleteBehavior.Restrict);
+        b.HasOne<GesetzPortal.Infrastructure.Accounts.AccountUser>().WithMany().HasForeignKey(x => x.AccountId).OnDelete(DeleteBehavior.Restrict);
         b.HasIndex(x => x.AccountId);
         b.HasIndex(x => x.ReceiptNumber).IsUnique();
     }

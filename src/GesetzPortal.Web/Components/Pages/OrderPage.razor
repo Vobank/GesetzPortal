@@ -64,7 +64,7 @@
     [CascadingParameter] public HttpContext? HttpContext { get; set; }
     [SupplyParameterFromQuery(Name = "fehler")] public string? Fehler { get; set; }
 
-    private CustomerAccount? _account;
+    private GesetzPortal.Infrastructure.Accounts.AccountUser? _account;
     private PackageDefinition? _package;
 
     private string X(string key, params object[] args) => Offer.Text(Lang, key, args);

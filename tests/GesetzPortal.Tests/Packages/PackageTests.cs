@@ -278,7 +278,7 @@ public class CreditLedgerDbTests
             {
                 await Ledger(db).DeleteAccountAsync(account, ct);
                 Assert.Null(await Ledger(db).FindAsync(account, ct));
-                Assert.Null((await db.CustomerAccounts.SingleAsync(a => a.Id == account)).Email);
+                Assert.Null((await db.Users.SingleAsync(a => a.Id == account)).Email);
                 Assert.False(await db.LoginTokens.AnyAsync());
                 Assert.Equal(2, await db.PackageOrders.CountAsync());
                 // Тот же адрес снова — новый аккаунт
@@ -411,11 +411,13 @@ public class CreditLedgerDbTests
             // Удалить аккаунт и войти снова — новых бесплатных нет; удаление — целиком
             await using (var db = new GesetzPortalDbContext(options))
             {
-                var version = (await db.CustomerAccounts.AsNoTracking().SingleAsync(a => a.Id == first)).SessionVersion;
+                var stamp = (await db.Users.AsNoTracking().SingleAsync(a => a.Id == first)).SecurityStamp;
                 await Ledger(db).DeleteAccountAsync(first, ct);
-                var deleted = await db.CustomerAccounts.AsNoTracking().SingleAsync(a => a.Id == first);
+                var deleted = await db.Users.AsNoTracking().SingleAsync(a => a.Id == first);
                 Assert.Null(deleted.Email);
-                Assert.Equal(version + 1, deleted.SessionVersion);
+                Assert.Null(deleted.NormalizedEmail);
+                Assert.Null(deleted.PasswordHash);
+                Assert.NotEqual(stamp, deleted.SecurityStamp);
             }
             await using (var db = new GesetzPortalDbContext(options))
             {

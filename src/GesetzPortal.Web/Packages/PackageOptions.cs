@@ -38,9 +38,9 @@ public static class AccountSession
     private static ITimeLimitedDataProtector Protector(HttpContext context) =>
         context.RequestServices.GetRequiredService<IDataProtectionProvider>().CreateProtector("GesetzPortal.Konto.v1").ToTimeLimitedDataProtector();
 
-    /// <summary>Вход: в cookie — номер аккаунта и версия входа (<see cref="GesetzPortal.Core.Packages.CustomerAccount.SessionVersion"/>).</summary>
-    public static void SignIn(HttpContext context, GesetzPortal.Core.Packages.CustomerAccount account) =>
-        context.Response.Cookies.Append(Cookie, Protector(context).Protect($"{account.Id:N}:{account.SessionVersion}", Lifetime), new CookieOptions
+    /// <summary>Вход: в cookie — номер аккаунта и «печать безопасности» Identity (меняется при «Выйти» и удалении).</summary>
+    public static void SignIn(HttpContext context, GesetzPortal.Infrastructure.Accounts.AccountUser account) =>
+        context.Response.Cookies.Append(Cookie, Protector(context).Protect($"{account.Id:N}:{account.SecurityStamp}", Lifetime), new CookieOptions
         {
             HttpOnly = true,
             Secure = context.Request.IsHttps,
@@ -58,14 +58,13 @@ public static class AccountSession
     /// </summary>
     public static Guid? AccountId(HttpContext? context) => Read(context)?.Id;
 
-    private static (Guid Id, int Version)? Read(HttpContext? context)
+    private static (Guid Id, string Stamp)? Read(HttpContext? context)
     {
         if (context?.Request.Cookies[Cookie] is not { Length: > 0 } value) return null;
         try
         {
             var parts = Protector(context).Unprotect(value).Split(':');
-            return parts.Length == 2 && Guid.TryParseExact(parts[0], "N", out var id) && int.TryParse(parts[1], out var version)
-                ? (id, version) : null;
+            return parts.Length == 2 && Guid.TryParseExact(parts[0], "N", out var id) && parts[1].Length > 0 ? (id, parts[1]) : null;
         }
         catch (System.Security.Cryptography.CryptographicException)
         {
@@ -74,8 +73,8 @@ public static class AccountSession
     }
 
     /// <summary>Живой аккаунт того, кто вошёл, или null (удалён или после «Выйти» на другом устройстве — null).</summary>
-    public static async Task<GesetzPortal.Core.Packages.CustomerAccount?> CurrentAsync(HttpContext? context, CreditLedger ledger, CancellationToken ct) =>
-        Read(context) is { } s && await ledger.FindAsync(s.Id, ct) is { } account && account.SessionVersion == s.Version ? account : null;
+    public static async Task<GesetzPortal.Infrastructure.Accounts.AccountUser?> CurrentAsync(HttpContext? context, CreditLedger ledger, CancellationToken ct) =>
+        Read(context) is { } s && await ledger.FindAsync(s.Id, ct) is { } account && account.SecurityStamp == s.Stamp ? account : null;
 
     /// <summary>Внутренний адрес для возврата после входа (только пути этого сайта).</summary>
     public static string? LocalReturn(string? path) =>

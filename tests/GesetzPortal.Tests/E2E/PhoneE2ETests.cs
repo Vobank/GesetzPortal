@@ -109,7 +109,7 @@ public sealed class SiteFixture : IAsyncLifetime
     {
         var n = await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ExecuteDeleteAsync(db.CreditEntries.Where(e => e.AccountId == accountId));
         n += await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ExecuteDeleteAsync(db.PackageOrders.Where(o => o.AccountId == accountId));
-        n += await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ExecuteDeleteAsync(db.CustomerAccounts.Where(a => a.Id == accountId));
+        n += await Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ExecuteDeleteAsync(db.Users.Where(a => a.Id == accountId));
         return n;
     });
 
@@ -119,7 +119,7 @@ public sealed class SiteFixture : IAsyncLifetime
 
     public Task<Guid?> AccountIdAsync(string email) => WithDbAsync(db =>
         Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.FirstOrDefaultAsync(
-            db.CustomerAccounts.Where(a => a.Email == email).Select(a => (Guid?)a.Id)));
+            db.Users.Where(a => a.Email == email).Select(a => (Guid?)a.Id)));
 
     /// <summary>Начало текста тестовых сообщений об ошибке — по нему проверки убирают их из базы.</summary>
     public const string TestReportPrefix = "[E2E] ";

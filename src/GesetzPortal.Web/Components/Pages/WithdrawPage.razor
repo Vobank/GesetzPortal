@@ -59,7 +59,7 @@
     [CascadingParameter] public HttpContext? HttpContext { get; set; }
     [SupplyParameterFromQuery(Name = "fehler")] public string? Fehler { get; set; }
 
-    private CustomerAccount? _account;
+    private GesetzPortal.Infrastructure.Accounts.AccountUser? _account;
     private PackageOrder? _order;
     private int _unused;
     private bool _canWithdraw;

@@ -5,8 +5,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GesetzPortal.Infrastructure.Persistence;
 
-public sealed class GesetzPortalDbContext(DbContextOptions<GesetzPortalDbContext> options) : DbContext(options)
+/// <summary>
+/// База сайта. Аккаунты — ASP.NET Core Identity (D73): пользователь <see cref="Accounts.AccountUser"/> без ролей, со схемой
+/// Identity версии 3 (passkeys).
+/// </summary>
+public sealed class GesetzPortalDbContext(DbContextOptions<GesetzPortalDbContext> options)
+    : Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityUserContext<Accounts.AccountUser, Guid>(options)
 {
+
     public DbSet<Law> Laws => Set<Law>();
     public DbSet<StructureNode> StructureNodes => Set<StructureNode>();
     public DbSet<Norm> Norms => Set<Norm>();
@@ -33,8 +39,7 @@ public sealed class GesetzPortalDbContext(DbContextOptions<GesetzPortalDbContext
 
     public DbSet<GesetzPortal.Core.Translation.TitleTranslation> TitleTranslations => Set<GesetzPortal.Core.Translation.TitleTranslation>();
 
-    // Платные пакеты (шаг h, 07.11.2026)
-    public DbSet<GesetzPortal.Core.Packages.CustomerAccount> CustomerAccounts => Set<GesetzPortal.Core.Packages.CustomerAccount>();
+    // Платные пакеты (шаг h, 07.11.2026); аккаунты — Users (Identity, D73)
 
     public DbSet<GesetzPortal.Core.Packages.CreditEntry> CreditEntries => Set<GesetzPortal.Core.Packages.CreditEntry>();
 
@@ -52,6 +57,10 @@ public sealed class GesetzPortalDbContext(DbContextOptions<GesetzPortalDbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // Сначала таблицы Identity (в .NET 10 — схема с passkeys при любых настройках; проверено 10.11.2026 сравнением моделей
+        // версий 1–3 — у импорта и инструментов модель та же), потом наши настройки (Configurations): имена таблиц и индексы
+        base.OnModelCreating(modelBuilder);
+
         // Расширение pgvector для смыслового поиска
         modelBuilder.HasPostgresExtension("vector");
         // Поиск законов по названию с опечатками (Q17); индекс по выражению — в миграции LawNameSearch

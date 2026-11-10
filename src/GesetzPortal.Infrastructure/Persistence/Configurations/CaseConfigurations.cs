@@ -13,7 +13,7 @@ public sealed class ConsultationCaseConfiguration : IEntityTypeConfiguration<Con
     {
         b.Property(x => x.Title).HasMaxLength(200);
         b.Property(x => x.Language).HasMaxLength(10);
-        b.HasOne<CustomerAccount>().WithMany().HasForeignKey(x => x.AccountId).OnDelete(DeleteBehavior.Cascade);
+        b.HasOne<GesetzPortal.Infrastructure.Accounts.AccountUser>().WithMany().HasForeignKey(x => x.AccountId).OnDelete(DeleteBehavior.Cascade);
         b.HasMany(x => x.Entries).WithOne().HasForeignKey(x => x.CaseId).OnDelete(DeleteBehavior.Cascade);
         b.HasIndex(x => new { x.AccountId, x.Number }).IsUnique();
         b.HasIndex(x => x.LastActivityAt);

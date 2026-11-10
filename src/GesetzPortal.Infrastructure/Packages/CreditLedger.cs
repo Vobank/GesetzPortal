@@ -49,14 +49,20 @@ public sealed class CreditLedger(GesetzPortalDbContext db, PackageOffer offer, T
         Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(CanonicalEmail(email))));
 
     /// <summary>Вход по e-mail: найти аккаунт или создать (с бесплатными консультациями).</summary>
-    public async Task<CustomerAccount> SignInAsync(string email, CancellationToken ct)
+    public async Task<Accounts.AccountUser> SignInAsync(string email, CancellationToken ct)
     {
-        var existing = await db.CustomerAccounts.FirstOrDefaultAsync(a => a.Email == email, ct);
+        var existing = await db.Users.FirstOrDefaultAsync(a => a.Email == email, ct);
         if (existing is not null) return existing;
 
         var now = time.GetUtcNow();
-        var account = new CustomerAccount { Id = Guid.NewGuid(), Email = email, CreatedAt = now };
-        db.CustomerAccounts.Add(account);
+        // Временный вход по ссылке (до шага 3 аккаунтов): адрес подтверждён самой ссылкой из письма
+        var account = new Accounts.AccountUser
+        {
+            Id = Guid.NewGuid(), Email = email, NormalizedEmail = email.ToUpperInvariant(), UserName = email,
+            NormalizedUserName = email.ToUpperInvariant(), EmailConfirmed = true, SecurityStamp = Guid.NewGuid().ToString("N"),
+            ConcurrencyStamp = Guid.NewGuid().ToString(), LockoutEnabled = true, CreatedAt = now,
+        };
+        db.Users.Add(account);
         // Бесплатные — пока не достигнут общий месячный потолок (Q4, вариант 3). Два входа в одну секунду могут превысить
         // потолок на одну раздачу — допустимо (это предел расходов, а не счёт)
         // Один раз на адрес: «+метка», точки Gmail и «удалить → войти снова» новых бесплатных не дают (проверка 08.11.2026)
@@ -75,7 +81,7 @@ public sealed class CreditLedger(GesetzPortalDbContext db, PackageOffer offer, T
         {
             // Две ссылки одновременно: аккаунт уже создан другим запросом
             db.ChangeTracker.Clear();
-            return await db.CustomerAccounts.FirstAsync(a => a.Email == email, ct);
+            return await db.Users.FirstAsync(a => a.Email == email, ct);
         }
     }
 
@@ -103,8 +109,8 @@ public sealed class CreditLedger(GesetzPortalDbContext db, PackageOffer offer, T
         && (offer.FreeCreditsMonthlyCap <= 0 || await FreeGrantedThisMonthAsync(ct) + offer.FreeCreditsOnSignup <= offer.FreeCreditsMonthlyCap);
 
     /// <summary>Живой аккаунт (не удалённый).</summary>
-    public Task<CustomerAccount?> FindAsync(Guid accountId, CancellationToken ct) =>
-        db.CustomerAccounts.AsNoTracking().FirstOrDefaultAsync(a => a.Id == accountId && a.DeletedAt == null, ct);
+    public Task<Accounts.AccountUser?> FindAsync(Guid accountId, CancellationToken ct) =>
+        db.Users.AsNoTracking().FirstOrDefaultAsync(a => a.Id == accountId && a.DeletedAt == null, ct);
 
     public async Task<int> BalanceAsync(Guid accountId, CancellationToken ct) =>
         await db.CreditEntries.Where(e => e.AccountId == accountId).SumAsync(e => (int?)e.Credits, ct) ?? 0;
@@ -269,14 +275,25 @@ public sealed class CreditLedger(GesetzPortalDbContext db, PackageOffer offer, T
     {
         // Одной транзакцией: адрес, ссылки входа и «дела» — всё или ничего (проверка безопасности 08.11.2026)
         await using var tx = await db.Database.BeginTransactionAsync(ct);
-        var account = await db.CustomerAccounts.FirstOrDefaultAsync(a => a.Id == accountId && a.DeletedAt == null, ct);
+        var account = await db.Users.FirstOrDefaultAsync(a => a.Id == accountId && a.DeletedAt == null, ct);
         if (account is null) return;
-        account.SessionVersion += 1;   // копии cookie входа больше не действуют
+        // Копии cookie входа больше не действуют; e-mail и данные входа стираются, строка остаётся для журнала и квитанций
         var email = account.Email;
+        account.SecurityStamp = Guid.NewGuid().ToString("N");
         account.Email = null;
+        account.NormalizedEmail = null;
+        account.UserName = $"deleted-{account.Id:N}";
+        account.NormalizedUserName = account.UserName.ToUpperInvariant();
+        account.PasswordHash = null;
+        account.EmailConfirmed = false;
+        account.TwoFactorEnabled = false;
         account.DeletedAt = time.GetUtcNow();
         await db.SaveChangesAsync(ct);
         if (email is not null) await db.LoginTokens.Where(t => t.Email == email).ExecuteDeleteAsync(ct);
+        await db.UserTokens.Where(t => t.UserId == accountId).ExecuteDeleteAsync(ct);
+        await db.UserLogins.Where(t => t.UserId == accountId).ExecuteDeleteAsync(ct);
+        await db.UserClaims.Where(t => t.UserId == accountId).ExecuteDeleteAsync(ct);
+        await db.UserPasskeys.Where(t => t.UserId == accountId).ExecuteDeleteAsync(ct);
         // «Дела» с вопросами и ответами — тоже сразу (Q28)
         await db.ConsultationCases.Where(c => c.AccountId == accountId).ExecuteDeleteAsync(ct);
         await tx.CommitAsync(ct);
@@ -284,10 +301,10 @@ public sealed class CreditLedger(GesetzPortalDbContext db, PackageOffer offer, T
 
     /// <summary>«Выйти»: все копии cookie входа (на всех устройствах) перестают действовать.</summary>
     public Task EndSessionsAsync(Guid accountId, CancellationToken ct) =>
-        db.CustomerAccounts.Where(a => a.Id == accountId).ExecuteUpdateAsync(s => s.SetProperty(a => a.SessionVersion, a => a.SessionVersion + 1), ct);
+        db.Users.Where(a => a.Id == accountId).ExecuteUpdateAsync(s => s.SetProperty(a => a.SecurityStamp, Guid.NewGuid().ToString("N")), ct);
 
     private async Task<bool> LockAccountAsync(Guid accountId, CancellationToken ct) =>
-        await db.CustomerAccounts.FromSql($"""SELECT * FROM "CustomerAccounts" WHERE "Id" = {accountId} AND "DeletedAt" IS NULL FOR UPDATE""")
+        await db.Users.FromSql($"""SELECT * FROM "CustomerAccounts" WHERE "Id" = {accountId} AND "DeletedAt" IS NULL FOR UPDATE""")
             .AnyAsync(ct);
 
     private async Task<int> NextReceiptNumberAsync(CancellationToken ct) =>
