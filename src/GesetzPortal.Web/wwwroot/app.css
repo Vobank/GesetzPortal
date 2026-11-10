@@ -2621,3 +2621,17 @@ input[type="text"], input[type="email"], input[type="search"]:not(.field-group i
 .button-danger { justify-self: start; min-height: var(--tap); padding: var(--space-2) var(--space-4); font: inherit; font-weight: 600;
     color: var(--on-accent); background: var(--danger); border: 1px solid var(--danger); border-radius: var(--radius); cursor: pointer; }
 .button-danger:hover { filter: brightness(0.92); }
+
+/* Шапка на компьютере (исправление 10.11.2026): боковые колонки — не уже 10rem и одинаковые, поэтому «GesetzPortal»
+   (158 px) и «BGB › § 573» (не шире 10rem) не наезжают на меню (на 1280 px по-русски наезжал на «Темы»), а меню и поиск
+   остаются точно по центру (D55); до 90rem у пунктов меню отступы меньше — так на 1280 px на всех 12 языках помещаются
+   меню и поле с подсказкой целиком (замер 10.11.2026: меню до 447 px, подсказка до 227 px, кнопка до 195 px) */
+@media (min-width: 64rem) {
+    .site-header__inner { grid-template-columns: minmax(10rem, 1fr) minmax(0, auto) minmax(10rem, 1fr); }
+    .header-center { min-width: 0; }
+    .header-where { max-width: 10rem; }
+}
+@media (min-width: 64rem) and (max-width: 89.99rem) {
+    .site-nav a { padding-inline: 0.5rem; }
+    .header-center { gap: var(--space-4); }
+}

@@ -1,4 +1,4 @@
-using Microsoft.Playwright;
+﻿using Microsoft.Playwright;
 
 namespace GesetzPortal.Tests.E2E;
 
@@ -49,6 +49,45 @@ public class DesignAE2ETests(SiteFixture site)
             if (m[5] != (phone ? 1 : 0)) problems.Add($"{where}: кнопка «Все законы» {(phone ? "не видна" : "видна")}");
             if (m[6] != 0) problems.Add($"{where}: полоска «also available»");
             if (m[7] != (width >= 768 ? 1 : 0)) problems.Add($"{where}: число законов в полосе доверия {(m[7] == 0 ? "не видно" : "видно")}");
+        }
+        Assert.True(problems.Count == 0, string.Join("\n", problems));
+    }
+
+    /// <summary>
+    /// Шапка на компьютере (исправление 10.11.2026): части шапки не наезжают друг на друга — на 1280 px по-русски
+    /// «GesetzPortal» наезжал на «Темы»; проверка ширин искала только прокрутку вбок и наложение не ловила.
+    /// </summary>
+    [E2EFact]
+    public async Task Header_parts_do_not_overlap_on_desktop_widths()
+    {
+        var problems = new List<string>();
+        foreach (var lang in new[] { "ru", "de", "uk" })
+        foreach (var path in new[] { "", "/gesetze", "/gesetze/bgb/573", "/konto/anmelden" })
+        foreach (var width in new[] { 1024, 1152, 1280, 1366, 1440, 1600, 1920 })
+        {
+            await using var context = await site.Browser.NewContextAsync(new() { ViewportSize = new() { Width = width, Height = 800 } });
+            var page = await context.NewPageAsync();
+            await page.GotoAsync($"{site.BaseUrl}/{lang}{path}");
+            var overlaps = await page.EvaluateAsync<string[]>("""
+                () => {
+                  const parts = ['.brand', '.header-where', '.site-nav a', '.header-search input', '.header-search button',
+                                 '.header-account', '.lang-switch, .header-lang']
+                    .flatMap(s => [...document.querySelectorAll('.site-header ' + s)])
+                    .filter(e => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; });
+                  const out = [];
+                  for (let i = 0; i < parts.length; i++)
+                    for (let j = i + 1; j < parts.length; j++) {
+                      if (parts[i].contains(parts[j]) || parts[j].contains(parts[i])) continue;
+                      const a = parts[i].getBoundingClientRect(), b = parts[j].getBoundingClientRect();
+                      const x = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+                      const y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+                      if (x > 1 && y > 1) out.push((parts[i].className || parts[i].tagName) + ' / ' + (parts[j].textContent || parts[j].className).trim().slice(0, 20));
+                    }
+                  if (document.documentElement.scrollWidth > document.documentElement.clientWidth) out.push('прокрутка вбок');
+                  return out;
+                }
+                """);
+            foreach (var o in overlaps) problems.Add($"{lang}{path} {width}: {o}");
         }
         Assert.True(problems.Count == 0, string.Join("\n", problems));
     }
