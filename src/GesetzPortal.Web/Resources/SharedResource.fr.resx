@@ -537,4 +537,32 @@
   <data name="Acc_RevertText" xml:space="preserve"><value>Le changement d’adresse e-mail de votre compte sera annulé. Vous serez déconnecté sur tous les appareils ; le mot de passe, les clés d’accès et la connexion à deux facteurs seront réinitialisés – vous définirez ensuite un nouveau mot de passe.</value><comment>не проверено</comment></data>
   <data name="Acc_RevertButton" xml:space="preserve"><value>Annuler la modification et se déconnecter</value><comment>не проверено</comment></data>
   <data name="Acc_Reverted" xml:space="preserve"><value>Le changement d’adresse a été annulé, vous êtes déconnecté sur tous les appareils, les clés d’accès et la connexion à deux facteurs ont été réinitialisées. Définissez maintenant un nouveau mot de passe.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faTitle" xml:space="preserve"><value>Connexion à deux facteurs</value><comment>не проверено</comment></data>
+  <data name="Acc_2faText" xml:space="preserve"><value>Après le mot de passe, vous confirmez la connexion avec un code d’une application sur votre téléphone (par exemple Google Authenticator, Microsoft Authenticator, Aegis ou « Mots de passe » sur iPhone). Facultatif.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faIsOn" xml:space="preserve"><value>Activée.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faIsOff" xml:space="preserve"><value>Désactivée.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faEnable" xml:space="preserve"><value>Activer la connexion à deux facteurs</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisable" xml:space="preserve"><value>Désactiver la connexion à deux facteurs</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisableText" xml:space="preserve"><value>Pour la désactiver, saisissez votre mot de passe.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faSetupTitle" xml:space="preserve"><value>Configurer la connexion à deux facteurs</value><comment>не проверено</comment></data>
+  <data name="Acc_2faStep1" xml:space="preserve"><value>1. Ouvrez l’application d’authentification et scannez le code QR.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faKeyText" xml:space="preserve"><value>Impossible de scanner ? Saisissez cette clé à la main :</value><comment>не проверено</comment></data>
+  <data name="Acc_2faStep2" xml:space="preserve"><value>2. Saisissez le code à 6 chiffres affiché par l’application.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faCode" xml:space="preserve"><value>Code de l’application</value><comment>не проверено</comment></data>
+  <data name="Acc_2faConfirmButton" xml:space="preserve"><value>Vérifier et activer</value><comment>не проверено</comment></data>
+  <data name="Acc_2faCodeWrong" xml:space="preserve"><value>Le code ne correspond pas. Vérifiez l’heure du téléphone et saisissez le nouveau code.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryTitle" xml:space="preserve"><value>Codes de récupération</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryText" xml:space="preserve"><value>Si vous perdez votre téléphone, vous pourrez vous connecter avec l’un de ces codes – chacun fonctionne une fois. Conservez-les maintenant (imprimez-les ou notez-les) : nous ne les afficherons plus.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryLeft" xml:space="preserve"><value>Codes de récupération restants : {0}.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryNew" xml:space="preserve"><value>Créer de nouveaux codes de récupération</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryNewText" xml:space="preserve"><value>Les anciens codes ne fonctionneront plus.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoverySaved" xml:space="preserve"><value>J’ai enregistré les codes</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginTitle" xml:space="preserve"><value>Code de vérification</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginText" xml:space="preserve"><value>Saisissez le code à 6 chiffres de votre application d’authentification.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faRememberDevice" xml:space="preserve"><value>Ne plus demander le code sur cet appareil pendant 30 jours</value><comment>не проверено</comment></data>
+  <data name="Acc_2faUseRecovery" xml:space="preserve"><value>Pas d’accès au téléphone ? Connectez-vous avec un code de récupération</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryCode" xml:space="preserve"><value>Code de récupération</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginFailed" xml:space="preserve"><value>Le code est erroné, ou la connexion est temporairement bloquée après plusieurs échecs.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faEnabledDone" xml:space="preserve"><value>La connexion à deux facteurs est activée.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisabledDone" xml:space="preserve"><value>La connexion à deux facteurs est désactivée.</value><comment>не проверено</comment></data>
 </root>

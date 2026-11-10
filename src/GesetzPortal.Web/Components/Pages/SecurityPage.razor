@@ -14,7 +14,8 @@
 @inject IStringLocalizer<SharedResource> T
 
 @* «Безопасность» (D73): смена пароля (у прежних аккаунтов без пароля — «Задать пароль»), «Выйти на всех устройствах».
-   Двухфакторный вход и passkeys — шаги 5 и 6. Неверный текущий пароль засчитывается в блокировку, как при входе. *@
+   Двухфакторный вход по желанию: включить (страница zwei-faktor-einrichten), новые резервные коды, выключить с паролем.
+   Passkeys — шаг 6. Неверный текущий пароль засчитывается в блокировку, как при входе. *@
 
 <PageTitle>@T["Acc_SecurityTitle"] – GesetzPortal</PageTitle>
 <HeadContent>
@@ -65,6 +66,50 @@
             </form>
         </section>
 
+        <section class="account-section" aria-labelledby="twofa-title">
+            <h2 id="twofa-title">@T["Acc_2faTitle"]</h2>
+            <p>@T["Acc_2faText"]</p>
+            @if (TwoFa == "aus")
+            {
+                <p class="answer-message" role="status">@T["Acc_2faDisabledDone"]</p>
+            }
+            @if (_twoFactor)
+            {
+                <p><strong>@T["Acc_2faIsOn"]</strong> @T["Acc_RecoveryLeft", _recoveryLeft]</p>
+                @if (_newCodes is { } codes)
+                {
+                    <RecoveryCodes Codes="codes" />
+                }
+                else
+                {
+                    <form method="post" @formname="recovery-codes" @onsubmit="NewRecoveryCodesAsync" class="account-inline-form">
+                        <AntiforgeryToken />
+                        <button class="button-secondary" type="submit">@T["Acc_RecoveryNew"]</button>
+                        <span class="note">@T["Acc_RecoveryNewText"]</span>
+                    </form>
+                }
+                <form class="account-form" method="post" @formname="disable-2fa" @onsubmit="DisableTwoFactorAsync">
+                    <AntiforgeryToken />
+                    <p class="note">@T["Acc_2faDisableText"]</p>
+                    @if (_twoFaError is not null)
+                    {
+                        <p class="form-error" role="alert" id="twofa-error">@_twoFaError</p>
+                    }
+                    <PasswordInput Id="twofa-password" Name="DisableForm.Password" Label="@T["Acc_Password"]"
+                                   Invalid="@(_twoFaError is not null)" ErrorId="twofa-error" />
+                    <button class="button-secondary" type="submit">@T["Acc_2faDisable"]</button>
+                </form>
+            }
+            else
+            {
+                <p><strong>@T["Acc_2faIsOff"]</strong></p>
+                @if (_hasPassword)
+                {
+                    <p><a class="button-secondary" href="@($"/{Lang}/konto/zwei-faktor-einrichten")">@T["Acc_2faEnable"]</a></p>
+                }
+            }
+        </section>
+
         <section class="account-section" aria-labelledby="everywhere-title">
             <h2 id="everywhere-title">@T["Acc_SignOutEverywhere"]</h2>
             <p>@T["Acc_SignOutEverywhereText"]</p>
@@ -81,6 +126,18 @@
     [SupplyParameterFromQuery(Name = "fehler")] public string? Fehler { get; set; }
     [SupplyParameterFromQuery(Name = "passwort")] public string? Passwort { get; set; }
     [SupplyParameterFromForm(FormName = "password")] private PasswordInputModel? PasswordForm { get; set; }
+    [SupplyParameterFromForm(FormName = "disable-2fa")] private DisableInput? DisableForm { get; set; }
+    [SupplyParameterFromQuery(Name = "2fa")] public string? TwoFa { get; set; }
+
+    private bool _twoFactor;
+    private int _recoveryLeft;
+    private IReadOnlyList<string>? _newCodes;
+    private string? _twoFaError;
+
+    public sealed class DisableInput
+    {
+        public string? Password { get; set; }
+    }
     [CascadingParameter] private HttpContext? HttpContext { get; set; }
 
     private AccountUser? _account;
@@ -104,6 +161,46 @@
             return;
         }
         _hasPassword = _account.PasswordHash is not null;
+        DisableForm ??= new DisableInput();
+        if (await TrackedAsync() is { } user)
+        {
+            _twoFactor = await Users.GetTwoFactorEnabledAsync(user);
+            if (_twoFactor) _recoveryLeft = await Users.CountRecoveryCodesAsync(user);
+        }
+    }
+
+    /// <summary>Новые резервные коды — показываются один раз, старые больше не действуют; письмо об изменении входа.</summary>
+    private async Task NewRecoveryCodesAsync()
+    {
+        if (HttpContext is null || await TrackedAsync() is not { } user || !await Users.GetTwoFactorEnabledAsync(user)) return;
+        _newCodes = (await Users.GenerateNewTwoFactorRecoveryCodesAsync(user, TwoFactor.RecoveryCodeCount))?.ToList();
+        _recoveryLeft = _newCodes?.Count ?? 0;
+        await Mailer.SendSecurityChangedAsync(HttpContext, user, "Mail_Security_RecoveryCodes");
+    }
+
+    /// <summary>Выключить двухфакторный вход — с паролем; ключ приложения сбрасывается (при новом включении — новый QR-код).</summary>
+    private async Task DisableTwoFactorAsync()
+    {
+        if (HttpContext is null || DisableForm is null || await TrackedAsync() is not { } user) return;
+        if (!await Users.CheckPasswordAsync(user, DisableForm.Password ?? ""))
+        {
+            await Users.AccessFailedAsync(user);
+            if (await Users.IsLockedOutAsync(user))
+            {
+                await SignIn.SignOutAsync();
+                Nav.NavigateTo($"/{Lang}/konto/anmelden");
+                return;
+            }
+            _twoFaError = T["Acc_WrongCurrentPassword"];
+            return;
+        }
+        await Users.SetTwoFactorEnabledAsync(user, false);
+        await Users.ResetAuthenticatorKeyAsync(user);
+        await Users.RemoveAuthenticationTokenAsync(user, "[AspNetUserStore]", "RecoveryCodes");
+        await SignIn.ForgetTwoFactorClientAsync();
+        await SignIn.RefreshSignInAsync(user);
+        await Mailer.SendSecurityChangedAsync(HttpContext, user, "Mail_Security_2faOff");
+        Nav.NavigateTo($"/{Lang}/konto/sicherheit?2fa=aus");
     }
 
     /// <summary>Аккаунт для изменения — отслеживаемый Identity (а не копия для показа).</summary>

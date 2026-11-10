@@ -537,4 +537,32 @@
   <data name="Acc_RevertText" xml:space="preserve"><value>Promjena adrese e-pošte vašeg računa bit će poništena. Bit ćete odjavljeni na svim uređajima; lozinka, pristupni ključevi i prijava u dva koraka bit će poništeni – zatim postavljate novu lozinku.</value><comment>не проверено</comment></data>
   <data name="Acc_RevertButton" xml:space="preserve"><value>Poništi promjenu i odjavi</value><comment>не проверено</comment></data>
   <data name="Acc_Reverted" xml:space="preserve"><value>Promjena adrese je poništena, odjavljeni ste na svim uređajima, pristupni ključevi i prijava u dva koraka su poništeni. Sada postavite novu lozinku.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faTitle" xml:space="preserve"><value>Prijava u dva koraka</value><comment>не проверено</comment></data>
+  <data name="Acc_2faText" xml:space="preserve"><value>Nakon lozinke prijavu potvrđujete kodom iz aplikacije na telefonu (npr. Google Authenticator, Microsoft Authenticator, Aegis ili „Lozinke” na iPhoneu). Po želji.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faIsOn" xml:space="preserve"><value>Uključeno.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faIsOff" xml:space="preserve"><value>Isključeno.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faEnable" xml:space="preserve"><value>Uključi prijavu u dva koraka</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisable" xml:space="preserve"><value>Isključi prijavu u dva koraka</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisableText" xml:space="preserve"><value>Za isključivanje unesite lozinku.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faSetupTitle" xml:space="preserve"><value>Postavljanje prijave u dva koraka</value><comment>не проверено</comment></data>
+  <data name="Acc_2faStep1" xml:space="preserve"><value>1. Otvorite aplikaciju za autentifikaciju i skenirajte QR kod.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faKeyText" xml:space="preserve"><value>Ne možete skenirati? Ručno unesite ovaj ključ:</value><comment>не проверено</comment></data>
+  <data name="Acc_2faStep2" xml:space="preserve"><value>2. Unesite šesteroznamenkasti kod koji prikazuje aplikacija.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faCode" xml:space="preserve"><value>Kod iz aplikacije</value><comment>не проверено</comment></data>
+  <data name="Acc_2faConfirmButton" xml:space="preserve"><value>Provjeri i uključi</value><comment>не проверено</comment></data>
+  <data name="Acc_2faCodeWrong" xml:space="preserve"><value>Kod ne odgovara. Provjerite vrijeme na telefonu i unesite novi kod.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryTitle" xml:space="preserve"><value>Pričuvni kodovi</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryText" xml:space="preserve"><value>Ako izgubite telefon, možete se prijaviti jednim od ovih kodova – svaki vrijedi jednom. Spremite ih sada (ispišite ili zapišite): više ih nećemo prikazati.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryLeft" xml:space="preserve"><value>Preostalo pričuvnih kodova: {0}.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryNew" xml:space="preserve"><value>Izradi nove pričuvne kodove</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryNewText" xml:space="preserve"><value>Stari kodovi prestat će vrijediti.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoverySaved" xml:space="preserve"><value>Spremio sam kodove</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginTitle" xml:space="preserve"><value>Kod za potvrdu</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginText" xml:space="preserve"><value>Unesite šesteroznamenkasti kod iz aplikacije za autentifikaciju.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faRememberDevice" xml:space="preserve"><value>Ne traži kod na ovom uređaju 30 dana</value><comment>не проверено</comment></data>
+  <data name="Acc_2faUseRecovery" xml:space="preserve"><value>Nemate pristup telefonu? Prijavite se pričuvnim kodom</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryCode" xml:space="preserve"><value>Pričuvni kod</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginFailed" xml:space="preserve"><value>Kod nije točan ili je prijava privremeno blokirana nakon nekoliko neuspjelih pokušaja.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faEnabledDone" xml:space="preserve"><value>Prijava u dva koraka je uključena.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisabledDone" xml:space="preserve"><value>Prijava u dva koraka je isključena.</value><comment>не проверено</comment></data>
 </root>

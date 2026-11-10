@@ -537,4 +537,32 @@
   <data name="Acc_RevertText" xml:space="preserve"><value>Schimbarea adresei de e-mail a contului va fi anulată. Veți fi deconectat pe toate dispozitivele; parola, cheile de acces și autentificarea în doi pași vor fi resetate – apoi setați o parolă nouă.</value><comment>не проверено</comment></data>
   <data name="Acc_RevertButton" xml:space="preserve"><value>Anulează schimbarea și deconectează</value><comment>не проверено</comment></data>
   <data name="Acc_Reverted" xml:space="preserve"><value>Schimbarea adresei a fost anulată, sunteți deconectat pe toate dispozitivele, cheile de acces și autentificarea în doi pași au fost resetate. Setați acum o parolă nouă.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faTitle" xml:space="preserve"><value>Autentificare în doi pași</value><comment>не проверено</comment></data>
+  <data name="Acc_2faText" xml:space="preserve"><value>După parolă, confirmați autentificarea cu un cod dintr-o aplicație de pe telefon (de exemplu Google Authenticator, Microsoft Authenticator, Aegis sau „Parole” pe iPhone). Opțional.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faIsOn" xml:space="preserve"><value>Activată.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faIsOff" xml:space="preserve"><value>Dezactivată.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faEnable" xml:space="preserve"><value>Activează autentificarea în doi pași</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisable" xml:space="preserve"><value>Dezactivează autentificarea în doi pași</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisableText" xml:space="preserve"><value>Pentru dezactivare, introduceți parola.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faSetupTitle" xml:space="preserve"><value>Configurarea autentificării în doi pași</value><comment>не проверено</comment></data>
+  <data name="Acc_2faStep1" xml:space="preserve"><value>1. Deschideți aplicația de autentificare și scanați codul QR.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faKeyText" xml:space="preserve"><value>Nu reușiți să scanați? Introduceți manual această cheie:</value><comment>не проверено</comment></data>
+  <data name="Acc_2faStep2" xml:space="preserve"><value>2. Introduceți codul de 6 cifre afișat de aplicație.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faCode" xml:space="preserve"><value>Codul din aplicație</value><comment>не проверено</comment></data>
+  <data name="Acc_2faConfirmButton" xml:space="preserve"><value>Verifică și activează</value><comment>не проверено</comment></data>
+  <data name="Acc_2faCodeWrong" xml:space="preserve"><value>Codul nu se potrivește. Verificați ora de pe telefon și introduceți noul cod.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryTitle" xml:space="preserve"><value>Coduri de recuperare</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryText" xml:space="preserve"><value>Dacă pierdeți telefonul, vă puteți autentifica cu unul dintre aceste coduri – fiecare funcționează o dată. Salvați-le acum (tipăriți sau notați): nu le mai afișăm.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryLeft" xml:space="preserve"><value>Coduri de recuperare rămase: {0}.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryNew" xml:space="preserve"><value>Creează coduri de recuperare noi</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryNewText" xml:space="preserve"><value>Codurile vechi nu vor mai funcționa.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoverySaved" xml:space="preserve"><value>Am salvat codurile</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginTitle" xml:space="preserve"><value>Cod de verificare</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginText" xml:space="preserve"><value>Introduceți codul de 6 cifre din aplicația de autentificare.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faRememberDevice" xml:space="preserve"><value>Nu cere codul pe acest dispozitiv timp de 30 de zile</value><comment>не проверено</comment></data>
+  <data name="Acc_2faUseRecovery" xml:space="preserve"><value>Nu aveți acces la telefon? Autentificați-vă cu un cod de recuperare</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryCode" xml:space="preserve"><value>Cod de recuperare</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginFailed" xml:space="preserve"><value>Codul este greșit sau autentificarea este blocată temporar după mai multe încercări eșuate.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faEnabledDone" xml:space="preserve"><value>Autentificarea în doi pași este activată.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisabledDone" xml:space="preserve"><value>Autentificarea în doi pași este dezactivată.</value><comment>не проверено</comment></data>
 </root>

@@ -535,4 +535,32 @@
   <data name="Acc_RevertText" xml:space="preserve"><value>Смена адреса e-mail вашего аккаунта будет отменена. Вход закроется на всех устройствах, пароль, ключи доступа (passkeys) и двухфакторный вход будут сброшены — после этого вы зададите новый пароль.</value></data>
   <data name="Acc_RevertButton" xml:space="preserve"><value>Отменить смену и закрыть вход</value></data>
   <data name="Acc_Reverted" xml:space="preserve"><value>Смена адреса отменена, вход на всех устройствах закрыт, ключи доступа и двухфакторный вход сброшены. Задайте новый пароль.</value></data>
+  <data name="Acc_2faTitle" xml:space="preserve"><value>Двухфакторный вход</value></data>
+  <data name="Acc_2faText" xml:space="preserve"><value>После пароля вход подтверждается кодом из приложения на телефоне (например, Google Authenticator, Microsoft Authenticator, Aegis или «Пароли» на iPhone). Включается по желанию.</value></data>
+  <data name="Acc_2faIsOn" xml:space="preserve"><value>Включён.</value></data>
+  <data name="Acc_2faIsOff" xml:space="preserve"><value>Выключен.</value></data>
+  <data name="Acc_2faEnable" xml:space="preserve"><value>Включить двухфакторный вход</value></data>
+  <data name="Acc_2faDisable" xml:space="preserve"><value>Выключить двухфакторный вход</value></data>
+  <data name="Acc_2faDisableText" xml:space="preserve"><value>Чтобы выключить, введите пароль.</value></data>
+  <data name="Acc_2faSetupTitle" xml:space="preserve"><value>Включение двухфакторного входа</value></data>
+  <data name="Acc_2faStep1" xml:space="preserve"><value>1. Откройте приложение-аутентификатор и отсканируйте QR-код.</value></data>
+  <data name="Acc_2faKeyText" xml:space="preserve"><value>Не получается отсканировать? Введите ключ вручную:</value></data>
+  <data name="Acc_2faStep2" xml:space="preserve"><value>2. Введите 6-значный код, который показывает приложение.</value></data>
+  <data name="Acc_2faCode" xml:space="preserve"><value>Код из приложения</value></data>
+  <data name="Acc_2faConfirmButton" xml:space="preserve"><value>Проверить и включить</value></data>
+  <data name="Acc_2faCodeWrong" xml:space="preserve"><value>Код не подошёл. Проверьте время на телефоне и введите новый код.</value></data>
+  <data name="Acc_RecoveryTitle" xml:space="preserve"><value>Резервные коды</value></data>
+  <data name="Acc_RecoveryText" xml:space="preserve"><value>Если телефон потеряется, войти можно одним из этих кодов — каждый действует один раз. Сохраните их сейчас (распечатайте или запишите): больше мы их не покажем.</value></data>
+  <data name="Acc_RecoveryLeft" xml:space="preserve"><value>Осталось резервных кодов: {0}.</value></data>
+  <data name="Acc_RecoveryNew" xml:space="preserve"><value>Создать новые резервные коды</value></data>
+  <data name="Acc_RecoveryNewText" xml:space="preserve"><value>Старые коды перестанут действовать.</value></data>
+  <data name="Acc_RecoverySaved" xml:space="preserve"><value>Я сохранил коды</value></data>
+  <data name="Acc_2faLoginTitle" xml:space="preserve"><value>Код подтверждения</value></data>
+  <data name="Acc_2faLoginText" xml:space="preserve"><value>Введите 6-значный код из приложения-аутентификатора.</value></data>
+  <data name="Acc_2faRememberDevice" xml:space="preserve"><value>Не спрашивать код на этом устройстве 30 дней</value></data>
+  <data name="Acc_2faUseRecovery" xml:space="preserve"><value>Нет доступа к телефону? Войти с резервным кодом</value></data>
+  <data name="Acc_RecoveryCode" xml:space="preserve"><value>Резервный код</value></data>
+  <data name="Acc_2faLoginFailed" xml:space="preserve"><value>Код неверный, или вход временно закрыт после нескольких неудачных попыток.</value></data>
+  <data name="Acc_2faEnabledDone" xml:space="preserve"><value>Двухфакторный вход включён.</value></data>
+  <data name="Acc_2faDisabledDone" xml:space="preserve"><value>Двухфакторный вход выключен.</value></data>
 </root>

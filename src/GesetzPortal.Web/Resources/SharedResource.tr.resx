@@ -537,4 +537,32 @@
   <data name="Acc_RevertText" xml:space="preserve"><value>Hesabınızın e-posta adresi değişikliği geri alınacak. Tüm cihazlarda oturum kapanır; şifre, geçiş anahtarları ve iki adımlı giriş sıfırlanır – ardından yeni bir şifre belirlersiniz.</value><comment>не проверено</comment></data>
   <data name="Acc_RevertButton" xml:space="preserve"><value>Değişikliği geri al ve oturumu kapat</value><comment>не проверено</comment></data>
   <data name="Acc_Reverted" xml:space="preserve"><value>Adres değişikliği geri alındı, tüm cihazlarda oturum kapatıldı, geçiş anahtarları ve iki adımlı giriş sıfırlandı. Şimdi yeni bir şifre belirleyin.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faTitle" xml:space="preserve"><value>İki adımlı giriş</value><comment>не проверено</comment></data>
+  <data name="Acc_2faText" xml:space="preserve"><value>Şifreden sonra girişi telefonunuzdaki bir uygulamanın kodu ile onaylarsınız (örneğin Google Authenticator, Microsoft Authenticator, Aegis veya iPhone’da “Parolalar”). İsteğe bağlıdır.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faIsOn" xml:space="preserve"><value>Açık.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faIsOff" xml:space="preserve"><value>Kapalı.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faEnable" xml:space="preserve"><value>İki adımlı girişi aç</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisable" xml:space="preserve"><value>İki adımlı girişi kapat</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisableText" xml:space="preserve"><value>Kapatmak için şifrenizi girin.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faSetupTitle" xml:space="preserve"><value>İki adımlı girişi kurma</value><comment>не проверено</comment></data>
+  <data name="Acc_2faStep1" xml:space="preserve"><value>1. Kimlik doğrulama uygulamasını açın ve QR kodunu tarayın.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faKeyText" xml:space="preserve"><value>Taranamıyor mu? Bu anahtarı elle girin:</value><comment>не проверено</comment></data>
+  <data name="Acc_2faStep2" xml:space="preserve"><value>2. Uygulamanın gösterdiği 6 haneli kodu girin.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faCode" xml:space="preserve"><value>Uygulamadaki kod</value><comment>не проверено</comment></data>
+  <data name="Acc_2faConfirmButton" xml:space="preserve"><value>Kontrol et ve aç</value><comment>не проверено</comment></data>
+  <data name="Acc_2faCodeWrong" xml:space="preserve"><value>Kod eşleşmedi. Telefonunuzdaki saati kontrol edip yeni kodu girin.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryTitle" xml:space="preserve"><value>Kurtarma kodları</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryText" xml:space="preserve"><value>Telefonunuzu kaybederseniz bu kodlardan biriyle giriş yapabilirsiniz – her biri bir kez geçerlidir. Şimdi kaydedin (yazdırın veya not alın): onları tekrar göstermeyeceğiz.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryLeft" xml:space="preserve"><value>Kalan kurtarma kodu: {0}.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryNew" xml:space="preserve"><value>Yeni kurtarma kodları oluştur</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryNewText" xml:space="preserve"><value>Eski kodlar geçersiz olur.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoverySaved" xml:space="preserve"><value>Kodları kaydettim</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginTitle" xml:space="preserve"><value>Doğrulama kodu</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginText" xml:space="preserve"><value>Kimlik doğrulama uygulamanızdaki 6 haneli kodu girin.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faRememberDevice" xml:space="preserve"><value>Bu cihazda 30 gün boyunca kod sorma</value><comment>не проверено</comment></data>
+  <data name="Acc_2faUseRecovery" xml:space="preserve"><value>Telefonunuza erişiminiz yok mu? Kurtarma koduyla giriş yapın</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryCode" xml:space="preserve"><value>Kurtarma kodu</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginFailed" xml:space="preserve"><value>Kod yanlış ya da birkaç başarısız denemeden sonra giriş geçici olarak kapatıldı.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faEnabledDone" xml:space="preserve"><value>İki adımlı giriş açıldı.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisabledDone" xml:space="preserve"><value>İki adımlı giriş kapatıldı.</value><comment>не проверено</comment></data>
 </root>

@@ -537,4 +537,32 @@
   <data name="Acc_RevertText" xml:space="preserve"><value>Se deshará el cambio de la dirección de correo de su cuenta. Se cerrará la sesión en todos los dispositivos; la contraseña, las claves de acceso y el inicio de sesión en dos pasos se restablecerán; después establecerá una nueva contraseña.</value><comment>не проверено</comment></data>
   <data name="Acc_RevertButton" xml:space="preserve"><value>Deshacer el cambio y cerrar sesión</value><comment>не проверено</comment></data>
   <data name="Acc_Reverted" xml:space="preserve"><value>Se ha deshecho el cambio de dirección, se ha cerrado la sesión en todos los dispositivos y se han restablecido las claves de acceso y el inicio en dos pasos. Establezca ahora una nueva contraseña.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faTitle" xml:space="preserve"><value>Inicio de sesión en dos pasos</value><comment>не проверено</comment></data>
+  <data name="Acc_2faText" xml:space="preserve"><value>Tras la contraseña, confirma el inicio de sesión con un código de una aplicación del teléfono (por ejemplo, Google Authenticator, Microsoft Authenticator, Aegis o «Contraseñas» en iPhone). Opcional.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faIsOn" xml:space="preserve"><value>Activado.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faIsOff" xml:space="preserve"><value>Desactivado.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faEnable" xml:space="preserve"><value>Activar el inicio de sesión en dos pasos</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisable" xml:space="preserve"><value>Desactivar el inicio de sesión en dos pasos</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisableText" xml:space="preserve"><value>Para desactivarlo, introduzca su contraseña.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faSetupTitle" xml:space="preserve"><value>Configurar el inicio de sesión en dos pasos</value><comment>не проверено</comment></data>
+  <data name="Acc_2faStep1" xml:space="preserve"><value>1. Abra la aplicación de autenticación y escanee el código QR.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faKeyText" xml:space="preserve"><value>¿No puede escanear? Introduzca esta clave a mano:</value><comment>не проверено</comment></data>
+  <data name="Acc_2faStep2" xml:space="preserve"><value>2. Introduzca el código de 6 dígitos que muestra la aplicación.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faCode" xml:space="preserve"><value>Código de la aplicación</value><comment>не проверено</comment></data>
+  <data name="Acc_2faConfirmButton" xml:space="preserve"><value>Comprobar y activar</value><comment>не проверено</comment></data>
+  <data name="Acc_2faCodeWrong" xml:space="preserve"><value>El código no coincide. Compruebe la hora del teléfono e introduzca el nuevo código.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryTitle" xml:space="preserve"><value>Códigos de recuperación</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryText" xml:space="preserve"><value>Si pierde el teléfono, puede iniciar sesión con uno de estos códigos: cada uno sirve una vez. Guárdelos ahora (imprímalos o anótelos): no volveremos a mostrarlos.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryLeft" xml:space="preserve"><value>Códigos de recuperación restantes: {0}.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryNew" xml:space="preserve"><value>Crear nuevos códigos de recuperación</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryNewText" xml:space="preserve"><value>Los códigos antiguos dejarán de funcionar.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoverySaved" xml:space="preserve"><value>He guardado los códigos</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginTitle" xml:space="preserve"><value>Código de verificación</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginText" xml:space="preserve"><value>Introduzca el código de 6 dígitos de su aplicación de autenticación.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faRememberDevice" xml:space="preserve"><value>No pedir el código en este dispositivo durante 30 días</value><comment>не проверено</comment></data>
+  <data name="Acc_2faUseRecovery" xml:space="preserve"><value>¿Sin acceso al teléfono? Inicie sesión con un código de recuperación</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryCode" xml:space="preserve"><value>Código de recuperación</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginFailed" xml:space="preserve"><value>El código no es correcto o el inicio de sesión está bloqueado temporalmente tras varios intentos fallidos.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faEnabledDone" xml:space="preserve"><value>El inicio de sesión en dos pasos está activado.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisabledDone" xml:space="preserve"><value>El inicio de sesión en dos pasos está desactivado.</value><comment>не проверено</comment></data>
 </root>

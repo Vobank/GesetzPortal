@@ -537,4 +537,32 @@
   <data name="Acc_RevertText" xml:space="preserve"><value>Zmiana adresu e-mail konta zostanie cofnięta. Zostaniesz wylogowany na wszystkich urządzeniach; hasło, klucze dostępu i logowanie dwuskładnikowe zostaną zresetowane – potem ustawisz nowe hasło.</value><comment>не проверено</comment></data>
   <data name="Acc_RevertButton" xml:space="preserve"><value>Cofnij zmianę i wyloguj</value><comment>не проверено</comment></data>
   <data name="Acc_Reverted" xml:space="preserve"><value>Zmiana adresu została cofnięta, wylogowano Cię na wszystkich urządzeniach, klucze dostępu i logowanie dwuskładnikowe zresetowano. Ustaw teraz nowe hasło.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faTitle" xml:space="preserve"><value>Logowanie dwuskładnikowe</value><comment>не проверено</comment></data>
+  <data name="Acc_2faText" xml:space="preserve"><value>Po haśle logowanie potwierdzasz kodem z aplikacji w telefonie (np. Google Authenticator, Microsoft Authenticator, Aegis lub „Hasła” na iPhonie). Opcjonalnie.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faIsOn" xml:space="preserve"><value>Włączone.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faIsOff" xml:space="preserve"><value>Wyłączone.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faEnable" xml:space="preserve"><value>Włącz logowanie dwuskładnikowe</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisable" xml:space="preserve"><value>Wyłącz logowanie dwuskładnikowe</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisableText" xml:space="preserve"><value>Aby wyłączyć, wpisz hasło.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faSetupTitle" xml:space="preserve"><value>Konfiguracja logowania dwuskładnikowego</value><comment>не проверено</comment></data>
+  <data name="Acc_2faStep1" xml:space="preserve"><value>1. Otwórz aplikację uwierzytelniającą i zeskanuj kod QR.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faKeyText" xml:space="preserve"><value>Nie możesz zeskanować? Wpisz ten klucz ręcznie:</value><comment>не проверено</comment></data>
+  <data name="Acc_2faStep2" xml:space="preserve"><value>2. Wpisz 6-cyfrowy kod wyświetlany w aplikacji.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faCode" xml:space="preserve"><value>Kod z aplikacji</value><comment>не проверено</comment></data>
+  <data name="Acc_2faConfirmButton" xml:space="preserve"><value>Sprawdź i włącz</value><comment>не проверено</comment></data>
+  <data name="Acc_2faCodeWrong" xml:space="preserve"><value>Kod nie pasuje. Sprawdź godzinę w telefonie i wpisz nowy kod.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryTitle" xml:space="preserve"><value>Kody zapasowe</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryText" xml:space="preserve"><value>Jeśli zgubisz telefon, zalogujesz się jednym z tych kodów – każdy działa raz. Zapisz je teraz (wydrukuj lub zanotuj): nie pokażemy ich ponownie.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryLeft" xml:space="preserve"><value>Pozostałe kody zapasowe: {0}.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryNew" xml:space="preserve"><value>Utwórz nowe kody zapasowe</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryNewText" xml:space="preserve"><value>Stare kody przestaną działać.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoverySaved" xml:space="preserve"><value>Zapisałem kody</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginTitle" xml:space="preserve"><value>Kod weryfikacyjny</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginText" xml:space="preserve"><value>Wpisz 6-cyfrowy kod z aplikacji uwierzytelniającej.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faRememberDevice" xml:space="preserve"><value>Nie pytaj o kod na tym urządzeniu przez 30 dni</value><comment>не проверено</comment></data>
+  <data name="Acc_2faUseRecovery" xml:space="preserve"><value>Brak dostępu do telefonu? Zaloguj się kodem zapasowym</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryCode" xml:space="preserve"><value>Kod zapasowy</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginFailed" xml:space="preserve"><value>Kod jest błędny albo logowanie jest tymczasowo zablokowane po kilku nieudanych próbach.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faEnabledDone" xml:space="preserve"><value>Logowanie dwuskładnikowe jest włączone.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisabledDone" xml:space="preserve"><value>Logowanie dwuskładnikowe jest wyłączone.</value><comment>не проверено</comment></data>
 </root>

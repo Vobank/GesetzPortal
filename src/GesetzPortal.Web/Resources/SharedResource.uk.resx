@@ -537,4 +537,32 @@
   <data name="Acc_RevertText" xml:space="preserve"><value>Зміну адреси e-mail вашого акаунта буде скасовано. Вхід закриється на всіх пристроях, пароль, ключі доступу (passkeys) і двофакторний вхід буде скинуто — після цього ви задасте новий пароль.</value><comment>не проверено</comment></data>
   <data name="Acc_RevertButton" xml:space="preserve"><value>Скасувати зміну й закрити вхід</value><comment>не проверено</comment></data>
   <data name="Acc_Reverted" xml:space="preserve"><value>Зміну адреси скасовано, вхід на всіх пристроях закрито, ключі доступу та двофакторний вхід скинуто. Задайте новий пароль.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faTitle" xml:space="preserve"><value>Двофакторний вхід</value><comment>не проверено</comment></data>
+  <data name="Acc_2faText" xml:space="preserve"><value>Після пароля вхід підтверджується кодом із застосунку на телефоні (наприклад, Google Authenticator, Microsoft Authenticator, Aegis або «Паролі» на iPhone). Вмикається за бажанням.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faIsOn" xml:space="preserve"><value>Увімкнено.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faIsOff" xml:space="preserve"><value>Вимкнено.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faEnable" xml:space="preserve"><value>Увімкнути двофакторний вхід</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisable" xml:space="preserve"><value>Вимкнути двофакторний вхід</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisableText" xml:space="preserve"><value>Щоб вимкнути, введіть пароль.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faSetupTitle" xml:space="preserve"><value>Увімкнення двофакторного входу</value><comment>не проверено</comment></data>
+  <data name="Acc_2faStep1" xml:space="preserve"><value>1. Відкрийте застосунок-автентифікатор і відскануйте QR-код.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faKeyText" xml:space="preserve"><value>Не вдається відсканувати? Введіть ключ вручну:</value><comment>не проверено</comment></data>
+  <data name="Acc_2faStep2" xml:space="preserve"><value>2. Введіть 6-значний код, який показує застосунок.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faCode" xml:space="preserve"><value>Код із застосунку</value><comment>не проверено</comment></data>
+  <data name="Acc_2faConfirmButton" xml:space="preserve"><value>Перевірити й увімкнути</value><comment>не проверено</comment></data>
+  <data name="Acc_2faCodeWrong" xml:space="preserve"><value>Код не підійшов. Перевірте час на телефоні й введіть новий код.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryTitle" xml:space="preserve"><value>Резервні коди</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryText" xml:space="preserve"><value>Якщо телефон загубиться, увійти можна одним із цих кодів — кожен діє один раз. Збережіть їх зараз (роздрукуйте або запишіть): більше ми їх не покажемо.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryLeft" xml:space="preserve"><value>Залишилось резервних кодів: {0}.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryNew" xml:space="preserve"><value>Створити нові резервні коди</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryNewText" xml:space="preserve"><value>Старі коди перестануть діяти.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoverySaved" xml:space="preserve"><value>Я зберіг коди</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginTitle" xml:space="preserve"><value>Код підтвердження</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginText" xml:space="preserve"><value>Введіть 6-значний код із застосунку-автентифікатора.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faRememberDevice" xml:space="preserve"><value>Не питати код на цьому пристрої 30 днів</value><comment>не проверено</comment></data>
+  <data name="Acc_2faUseRecovery" xml:space="preserve"><value>Немає доступу до телефону? Увійти з резервним кодом</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryCode" xml:space="preserve"><value>Резервний код</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginFailed" xml:space="preserve"><value>Код неправильний, або вхід тимчасово закрито після кількох невдалих спроб.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faEnabledDone" xml:space="preserve"><value>Двофакторний вхід увімкнено.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisabledDone" xml:space="preserve"><value>Двофакторний вхід вимкнено.</value><comment>не проверено</comment></data>
 </root>

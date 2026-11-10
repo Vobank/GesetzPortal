@@ -283,4 +283,99 @@ public class AccountsE2ETests(SiteFixture site)
             await site.DeleteTestAccountAsync(newEmail);
         }
     }
+
+    /// <summary>Код приложения-аутентификатора (TOTP, RFC 6238): ключ Base32, шаг 30 с, 6 цифр.</summary>
+    private static string Totp(string base32Key, DateTimeOffset? at = null)
+    {
+        var key = Base32(base32Key.Replace(" ", "").ToUpperInvariant());
+        var counter = (at ?? DateTimeOffset.UtcNow).ToUnixTimeSeconds() / 30;
+        var data = BitConverter.GetBytes(counter);
+        if (BitConverter.IsLittleEndian) Array.Reverse(data);
+        var hash = System.Security.Cryptography.HMACSHA1.HashData(key, data);
+        var offset = hash[^1] & 0x0F;
+        var value = ((hash[offset] & 0x7F) << 24) | (hash[offset + 1] << 16) | (hash[offset + 2] << 8) | hash[offset + 3];
+        return (value % 1_000_000).ToString("D6");
+    }
+
+    private static byte[] Base32(string text)
+    {
+        const string alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+        var bits = 0; var buffer = 0; var output = new List<byte>();
+        foreach (var c in text.TrimEnd('='))
+        {
+            buffer = (buffer << 5) | alphabet.IndexOf(c);
+            bits += 5;
+            if (bits >= 8) { output.Add((byte)(buffer >> (bits - 8))); bits -= 8; }
+        }
+        return [.. output];
+    }
+
+    [E2EFact]
+    public async Task Two_factor_sign_in_with_app_code_remembered_device_and_recovery_code()
+    {
+        var email = $"e2e-2fa-{Guid.NewGuid():N}@example.de";
+        try
+        {
+            var page = await site.PhoneAsync();
+            await site.SignUpAsync(page, email);
+
+            // Включить: QR-код и ключ; неверный код — ошибка; верный — 10 резервных кодов и письмо
+            await page.GotoAsync(Url("/ru/konto/sicherheit"));
+            await page.ClickAsync("a[href='/ru/konto/zwei-faktor-einrichten']");
+            await Assertions.Expect(page.Locator(".twofa-qr")).ToBeVisibleAsync();
+            await ShotAsync(page, "ru-360-2fa-vkljuchenie");
+            var key = await page.Locator(".twofa-key").InnerTextAsync();
+            await page.FillAsync("#code", "000000" == Totp(key) ? "111111" : "000000");
+            await page.ClickAsync(".account-form button[type=submit]");
+            await Assertions.Expect(page.Locator(".form-error")).ToContainTextAsync("Код не подошёл");
+            await page.FillAsync("#code", Totp(key));
+            await page.ClickAsync(".account-form button[type=submit]");
+            var codes = await page.Locator(".recovery-codes__list code").AllInnerTextsAsync();
+            Assert.Equal(10, codes.Count);
+            await ShotAsync(page, "ru-360-2fa-rezervnye-kody");
+            await site.Mail.WaitForAsync(email, AccountMails.SecurityChanged);
+
+            // Вход: пароль → код; неверный код — одна фраза; верный с «не спрашивать 30 дней»
+            await LogoutAsync(page);
+            await LoginAsync(page, email, SiteFixture.TestPassword);
+            await page.WaitForURLAsync(new Regex("/ru/konto/zwei-faktor"));
+            await ShotAsync(page, "ru-360-2fa-vhod");
+            await page.FillAsync("#code", Totp(key, DateTimeOffset.UtcNow.AddMinutes(-10)));
+            await page.ClickAsync(".account-form button[type=submit]");
+            await Assertions.Expect(page.Locator(".form-error")).ToContainTextAsync("Код неверный");
+            await page.FillAsync("#code", Totp(key));
+            await page.CheckAsync("input[name='CodeInput.RememberDevice']");
+            await page.ClickAsync(".account-form button[type=submit]");
+            await page.WaitForURLAsync(new Regex("/ru/konto$"));
+
+            // Это устройство запомнено — код не спрашивается
+            await LogoutAsync(page);
+            await LoginAsync(page, email, SiteFixture.TestPassword);
+            await page.WaitForURLAsync(new Regex("/ru/konto$"));
+
+            // Другое устройство: резервный код (один раз)
+            var other = await site.PhoneAsync();
+            await LoginAsync(other, email, SiteFixture.TestPassword);
+            await other.WaitForURLAsync(new Regex("/ru/konto/zwei-faktor"));
+            await other.ClickAsync("a[href*='reserve=1']");
+            await other.FillAsync("#recovery", codes[0]);
+            await other.ClickAsync(".account-form button[type=submit]");
+            await other.WaitForURLAsync(new Regex("/ru/konto$"));
+            await other.GotoAsync(Url("/ru/konto/sicherheit"));
+            await Assertions.Expect(other.Locator("section[aria-labelledby=twofa-title]")).ToContainTextAsync("Осталось резервных кодов: 9");
+
+            // Выключить — с паролем; дальше вход без кода
+            await other.FillAsync("#twofa-password", SiteFixture.TestPassword);
+            await other.Locator("section[aria-labelledby=twofa-title] form.account-form button[type=submit]").ClickAsync();
+            await other.WaitForURLAsync(new Regex("/ru/konto/sicherheit[?]2fa=aus$"));
+            await site.Mail.WaitForAsync(email, AccountMails.SecurityChanged, count: 2);
+            await LogoutAsync(other);
+            await LoginAsync(other, email, SiteFixture.TestPassword);
+            await other.WaitForURLAsync(new Regex("/ru/konto$"));
+        }
+        finally
+        {
+            await site.DeleteTestAccountAsync(email);
+        }
+    }
 }

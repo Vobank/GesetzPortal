@@ -140,7 +140,7 @@ public static class SecurityHeaders
     public static readonly IReadOnlySet<string> AccountForms = new HashSet<string>
     {
         "anmelden", "registrieren", "bestaetigen", "bestaetigung-senden", "passwort-vergessen", "passwort-neu", "zwei-faktor",
-        "sicherheit", "email", "email-bestaetigen", "email-zuruecknehmen", "daten",
+        "sicherheit", "email", "email-bestaetigen", "email-zuruecknehmen", "daten", "zwei-faktor-einrichten",
     };
 
     /// <summary>Что ограничивать: поиск (POST /{язык}/suchen и GET /{язык}/suche…) и отправку сообщения об ошибке.</summary>

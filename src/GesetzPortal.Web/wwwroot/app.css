@@ -2594,3 +2594,13 @@ input[type="text"], input[type="email"], input[type="search"]:not(.field-group i
     .account-data { grid-template-columns: 1fr; gap: 0 var(--space-4); }
     .account-data dd { margin-block-end: var(--space-2); }
 }
+
+/* ---------- Двухфакторный вход (D73) ---------- */
+.twofa-steps { padding-inline-start: 0; list-style: none; display: grid; gap: var(--space-5); max-width: var(--measure); }
+.twofa-qr { display: block; width: 200px; height: 200px; margin-block: var(--space-3); background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); image-rendering: pixelated; }
+.twofa-key { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 1.0625rem; letter-spacing: 0.05em; overflow-wrap: anywhere; }
+.code-input { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 1.25rem; letter-spacing: 0.2em; max-width: 12rem; }
+.recovery-codes { margin-block: var(--space-5); padding: var(--space-4) var(--space-5); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); max-width: var(--measure); }
+.recovery-codes__list { display: grid; grid-template-columns: repeat(2, max-content); gap: var(--space-2) var(--space-6); padding: 0; list-style: none; }
+.recovery-codes__list code { font-size: 1.0625rem; }
+.account-inline-form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-block: var(--space-3); }

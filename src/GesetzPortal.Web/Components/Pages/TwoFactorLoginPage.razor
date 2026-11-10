@@ -1,0 +1,131 @@
+@page "/{Lang}/konto/zwei-faktor"
+@using GesetzPortal.Infrastructure.Accounts
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Accounts
+@using GesetzPortal.Web.Packages
+@using Microsoft.AspNetCore.Identity
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject SignInManager<AccountUser> SignIn
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Второй шаг входа (D73): код из приложения или резервный код. Неверный код засчитывается в блокировку, как неверный
+   пароль; любая неудача — одна фраза. «Не спрашивать на этом устройстве 30 дней» — cookie устройства (Identity). *@
+
+<PageTitle>@T["Acc_2faLoginTitle"] – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-narrow packages-page account-page">
+    <Trail UpHref="@($"/{Lang}/konto/anmelden")" UpLabel="@T["Acc_LoginTitle"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["Acc_LoginTitle"], $"/{Lang}/konto/anmelden"), new TrailItem(T["Acc_2faLoginTitle"])])" />
+    <StatusNote Items="@([Offer.Text(Lang, "draft")])" />
+    <header class="page-head">
+        <h1>@(Reserve == "1" ? T["Acc_RecoveryCode"] : T["Acc_2faLoginTitle"])</h1>
+        @if (Reserve != "1")
+        {
+            <p class="lede">@T["Acc_2faLoginText"]</p>
+        }
+    </header>
+
+    @if (_failed || Fehler == "zuoft")
+    {
+        <p class="form-error" role="alert" id="twofa-error">@(_failed ? T["Acc_2faLoginFailed"] : T["Acc_TooMany"])</p>
+    }
+
+    @if (Reserve == "1")
+    {
+        <form class="account-form" method="post" @formname="recovery" @onsubmit="RecoveryAsync">
+            <AntiforgeryToken />
+            <div class="field">
+                <label for="recovery">@T["Acc_RecoveryCode"]</label>
+                <input id="recovery" name="RecoveryInput.Code" type="text" autocomplete="off" required maxlength="20" class="code-input"
+                       aria-invalid="@(_failed ? "true" : null)" aria-describedby="@(_failed ? "twofa-error" : null)" />
+            </div>
+            <button class="button" type="submit">@T["Acc_LoginButton"]</button>
+        </form>
+    }
+    else
+    {
+        <form class="account-form" method="post" @formname="authenticator" @onsubmit="AuthenticatorAsync">
+            <AntiforgeryToken />
+            <div class="field">
+                <label for="code">@T["Acc_2faCode"]</label>
+                <input id="code" name="CodeInput.Code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}"
+                       maxlength="7" required class="code-input" aria-invalid="@(_failed ? "true" : null)"
+                       aria-describedby="@(_failed ? "twofa-error" : null)" />
+            </div>
+            <label class="field-check">
+                <input name="CodeInput.RememberDevice" type="checkbox" value="true" />
+                <span>@T["Acc_2faRememberDevice"]</span>
+            </label>
+            <button class="button" type="submit">@T["Acc_LoginButton"]</button>
+        </form>
+        <p class="account-links"><a href="@Link(reserve: true)">@T["Acc_2faUseRecovery"]</a></p>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "fehler")] public string? Fehler { get; set; }
+    [SupplyParameterFromQuery(Name = "merken")] public string? Merken { get; set; }
+    [SupplyParameterFromQuery(Name = "reserve")] public string? Reserve { get; set; }
+    [SupplyParameterFromQuery(Name = "zurueck")] public string? ZurueckQuery { get; set; }
+    [SupplyParameterFromForm(FormName = "authenticator")] private AuthenticatorInput? CodeInput { get; set; }
+    [SupplyParameterFromForm(FormName = "recovery")] private RecoveryForm? RecoveryInput { get; set; }
+
+    private bool _failed;
+
+    private string? Zurueck => AccountSession.LocalReturn(ZurueckQuery);
+    private bool Remember => Merken == "1";
+
+    public sealed class AuthenticatorInput
+    {
+        public string? Code { get; set; }
+        public bool RememberDevice { get; set; }
+    }
+
+    public sealed class RecoveryForm
+    {
+        public string? Code { get; set; }
+    }
+
+    private string Link(bool reserve) =>
+        $"/{Lang}/konto/zwei-faktor?merken={(Remember ? "1" : "0")}{(reserve ? "&reserve=1" : "")}" + (Zurueck is { } z ? "&zurueck=" + Uri.EscapeDataString(z) : "");
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        CodeInput ??= new AuthenticatorInput();
+        RecoveryInput ??= new RecoveryForm();
+        // Без первого шага (верного пароля) — ко входу
+        if (await SignIn.GetTwoFactorAuthenticationUserAsync() is null) Nav.NavigateTo($"/{Lang}/konto/anmelden");
+    }
+
+    private async Task AuthenticatorAsync()
+    {
+        var code = (CodeInput?.Code ?? "").Replace(" ", "").Replace("-", "");
+        var result = await SignIn.TwoFactorAuthenticatorSignInAsync(code, Remember, CodeInput?.RememberDevice ?? false);
+        await FinishAsync(result);
+    }
+
+    private async Task RecoveryAsync()
+    {
+        var code = (RecoveryInput?.Code ?? "").Replace(" ", "");
+        var result = await SignIn.TwoFactorRecoveryCodeSignInAsync(code);
+        await FinishAsync(result);
+    }
+
+    private Task FinishAsync(SignInResult result)
+    {
+        if (result.Succeeded)
+        {
+            Nav.NavigateTo(Zurueck ?? $"/{Lang}/konto");
+            return Task.CompletedTask;
+        }
+        _failed = true;
+        return Task.CompletedTask;
+    }
+}

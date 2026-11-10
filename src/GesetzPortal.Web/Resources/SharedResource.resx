@@ -535,4 +535,32 @@
   <data name="Acc_RevertText" xml:space="preserve"><value>Die Änderung der E-Mail-Adresse Ihres Kontos wird rückgängig gemacht. Sie werden auf allen Geräten abgemeldet; Passwort, Passkeys und Zwei-Faktor-Anmeldung werden zurückgesetzt – danach legen Sie ein neues Passwort fest.</value></data>
   <data name="Acc_RevertButton" xml:space="preserve"><value>Änderung rückgängig machen und abmelden</value></data>
   <data name="Acc_Reverted" xml:space="preserve"><value>Die Adressänderung wurde rückgängig gemacht, Sie sind auf allen Geräten abgemeldet, Passkeys und Zwei-Faktor-Anmeldung sind zurückgesetzt. Legen Sie jetzt ein neues Passwort fest.</value></data>
+  <data name="Acc_2faTitle" xml:space="preserve"><value>Zwei-Faktor-Anmeldung</value></data>
+  <data name="Acc_2faText" xml:space="preserve"><value>Nach dem Passwort bestätigen Sie die Anmeldung mit einem Code aus einer App auf dem Telefon (zum Beispiel Google Authenticator, Microsoft Authenticator, Aegis oder „Passwörter“ auf dem iPhone). Freiwillig.</value></data>
+  <data name="Acc_2faIsOn" xml:space="preserve"><value>Eingeschaltet.</value></data>
+  <data name="Acc_2faIsOff" xml:space="preserve"><value>Ausgeschaltet.</value></data>
+  <data name="Acc_2faEnable" xml:space="preserve"><value>Zwei-Faktor-Anmeldung einschalten</value></data>
+  <data name="Acc_2faDisable" xml:space="preserve"><value>Zwei-Faktor-Anmeldung ausschalten</value></data>
+  <data name="Acc_2faDisableText" xml:space="preserve"><value>Zum Ausschalten geben Sie Ihr Passwort ein.</value></data>
+  <data name="Acc_2faSetupTitle" xml:space="preserve"><value>Zwei-Faktor-Anmeldung einrichten</value></data>
+  <data name="Acc_2faStep1" xml:space="preserve"><value>1. Öffnen Sie die Authenticator-App und scannen Sie den QR-Code.</value></data>
+  <data name="Acc_2faKeyText" xml:space="preserve"><value>Scannen klappt nicht? Geben Sie diesen Schlüssel von Hand ein:</value></data>
+  <data name="Acc_2faStep2" xml:space="preserve"><value>2. Geben Sie den 6-stelligen Code ein, den die App anzeigt.</value></data>
+  <data name="Acc_2faCode" xml:space="preserve"><value>Code aus der App</value></data>
+  <data name="Acc_2faConfirmButton" xml:space="preserve"><value>Prüfen und einschalten</value></data>
+  <data name="Acc_2faCodeWrong" xml:space="preserve"><value>Der Code passt nicht. Prüfen Sie die Uhrzeit am Telefon und geben Sie den neuen Code ein.</value></data>
+  <data name="Acc_RecoveryTitle" xml:space="preserve"><value>Wiederherstellungscodes</value></data>
+  <data name="Acc_RecoveryText" xml:space="preserve"><value>Wenn das Telefon verloren geht, können Sie sich mit einem dieser Codes anmelden – jeder gilt einmal. Bewahren Sie sie jetzt auf (ausdrucken oder notieren): Wir zeigen sie nicht noch einmal.</value></data>
+  <data name="Acc_RecoveryLeft" xml:space="preserve"><value>Verbleibende Wiederherstellungscodes: {0}.</value></data>
+  <data name="Acc_RecoveryNew" xml:space="preserve"><value>Neue Wiederherstellungscodes erstellen</value></data>
+  <data name="Acc_RecoveryNewText" xml:space="preserve"><value>Die alten Codes gelten dann nicht mehr.</value></data>
+  <data name="Acc_RecoverySaved" xml:space="preserve"><value>Ich habe die Codes gespeichert</value></data>
+  <data name="Acc_2faLoginTitle" xml:space="preserve"><value>Bestätigungscode</value></data>
+  <data name="Acc_2faLoginText" xml:space="preserve"><value>Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein.</value></data>
+  <data name="Acc_2faRememberDevice" xml:space="preserve"><value>Auf diesem Gerät 30 Tage lang nicht nach dem Code fragen</value></data>
+  <data name="Acc_2faUseRecovery" xml:space="preserve"><value>Kein Zugriff aufs Telefon? Mit einem Wiederherstellungscode anmelden</value></data>
+  <data name="Acc_RecoveryCode" xml:space="preserve"><value>Wiederherstellungscode</value></data>
+  <data name="Acc_2faLoginFailed" xml:space="preserve"><value>Der Code ist falsch, oder die Anmeldung ist nach mehreren Fehlversuchen vorübergehend gesperrt.</value></data>
+  <data name="Acc_2faEnabledDone" xml:space="preserve"><value>Die Zwei-Faktor-Anmeldung ist eingeschaltet.</value></data>
+  <data name="Acc_2faDisabledDone" xml:space="preserve"><value>Die Zwei-Faktor-Anmeldung ist ausgeschaltet.</value></data>
 </root>

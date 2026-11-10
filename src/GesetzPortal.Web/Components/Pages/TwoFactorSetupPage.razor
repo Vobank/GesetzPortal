@@ -1,0 +1,136 @@
+@page "/{Lang}/konto/zwei-faktor-einrichten"
+@using GesetzPortal.Infrastructure.Accounts
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Accounts
+@using GesetzPortal.Web.Packages
+@using Microsoft.AspNetCore.Identity
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject CreditLedger Ledger
+@inject UserManager<AccountUser> Users
+@inject SignInManager<AccountUser> SignIn
+@inject AccountMailer Mailer
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* Двухфакторный вход (D73, по желанию): QR-код для приложения-аутентификатора (рисуется у нас, QRCoder — без внешних
+   сервисов) и тот же ключ текстом → 6-значный код → включено и сразу 10 резервных кодов (показываются один раз). Письмо
+   «Включён двухфакторный вход». *@
+
+<PageTitle>@T["Acc_2faSetupTitle"] – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+</HeadContent>
+
+<div class="page-narrow packages-page account-page">
+    <Trail UpHref="@($"/{Lang}/konto/sicherheit")" UpLabel="@T["Acc_SecurityTitle"]"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(T["Acc_SecurityTitle"], $"/{Lang}/konto/sicherheit"), new TrailItem(T["Acc_2faSetupTitle"])])" />
+    <StatusNote Items="@([Offer.Text(Lang, "draft")])" />
+    <header class="page-head">
+        <h1>@(_codes is null ? T["Acc_2faSetupTitle"] : T["Acc_RecoveryTitle"])</h1>
+        @if (_codes is null)
+        {
+            <p class="lede">@T["Acc_2faText"]</p>
+        }
+    </header>
+
+    @if (_codes is { } codes)
+    {
+        <p class="answer-message" role="status">@T["Acc_2faEnabledDone"]</p>
+        <RecoveryCodes Codes="codes" />
+        <p><a class="button" href="@($"/{Lang}/konto/sicherheit")">@T["Acc_RecoverySaved"]</a></p>
+    }
+    else if (_key is not null)
+    {
+        <ol class="twofa-steps">
+            <li>
+                <p>@T["Acc_2faStep1"]</p>
+                <img class="twofa-qr" src="@_qr" width="200" height="200" alt="QR" />
+                <p class="note">@T["Acc_2faKeyText"]</p>
+                <p class="twofa-key" translate="no">@FormatKey(_key)</p>
+            </li>
+            <li>
+                <p>@T["Acc_2faStep2"]</p>
+                <form class="account-form" method="post" @formname="enable-2fa" @onsubmit="EnableAsync">
+                    <AntiforgeryToken />
+                    @if (_error is not null || Fehler == "zuoft")
+                    {
+                        <p class="form-error" role="alert" id="code-error">@(_error ?? T["Acc_TooMany"])</p>
+                    }
+                    <div class="field">
+                        <label for="code">@T["Acc_2faCode"]</label>
+                        <input id="code" name="Input.Code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}"
+                               maxlength="7" required class="code-input" aria-invalid="@(_error is not null ? "true" : null)"
+                               aria-describedby="@(_error is not null ? "code-error" : null)" />
+                    </div>
+                    <button class="button" type="submit">@T["Acc_2faConfirmButton"]</button>
+                </form>
+            </li>
+        </ol>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "fehler")] public string? Fehler { get; set; }
+    [SupplyParameterFromForm(FormName = "enable-2fa")] private CodeInput? Input { get; set; }
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
+    private AccountUser? _user;
+    private string? _key;
+    private string? _qr;
+    private string? _error;
+    private IReadOnlyList<string>? _codes;
+
+    public sealed class CodeInput
+    {
+        public string? Code { get; set; }
+    }
+
+    /// <summary>Ключ группами по 4 знака — легче переписать вручную.</summary>
+    private static string FormatKey(string key) =>
+        string.Join(' ', Enumerable.Range(0, (key.Length + 3) / 4).Select(i => key.Substring(i * 4, Math.Min(4, key.Length - i * 4)))).ToLowerInvariant();
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        Input ??= new CodeInput();
+        if (await AccountSession.CurrentAsync(HttpContext, Ledger, CancellationToken.None) is not { } account)
+        {
+            Nav.NavigateTo($"/{Lang}/konto/anmelden?zurueck={Uri.EscapeDataString($"/{Lang}/konto/zwei-faktor-einrichten")}");
+            return;
+        }
+        _user = await Users.FindByIdAsync(account.Id.ToString());
+        if (_user is null || await Users.GetTwoFactorEnabledAsync(_user))
+        {
+            Nav.NavigateTo($"/{Lang}/konto/sicherheit");
+            return;
+        }
+        // Ключ создаётся один раз и хранится до включения: обновление страницы не ломает уже отсканированный код
+        _key = await Users.GetAuthenticatorKeyAsync(_user);
+        if (string.IsNullOrEmpty(_key))
+        {
+            await Users.ResetAuthenticatorKeyAsync(_user);
+            _key = await Users.GetAuthenticatorKeyAsync(_user);
+            // Новый ключ меняет «печать безопасности» — вход на этом устройстве обновляется (другие устройства выходят)
+            await SignIn.RefreshSignInAsync(_user);
+        }
+        _qr = TwoFactor.QrDataUri(_user.Email ?? "", _key!);
+    }
+
+    private async Task EnableAsync()
+    {
+        if (HttpContext is null || _user is null || Input is null) return;
+        var code = (Input.Code ?? "").Replace(" ", "").Replace("-", "");
+        if (!await Users.VerifyTwoFactorTokenAsync(_user, Users.Options.Tokens.AuthenticatorTokenProvider, code))
+        {
+            _error = T["Acc_2faCodeWrong"];
+            return;
+        }
+        await Users.SetTwoFactorEnabledAsync(_user, true);
+        _codes = (await Users.GenerateNewTwoFactorRecoveryCodesAsync(_user, TwoFactor.RecoveryCodeCount))?.ToList();
+        await SignIn.RefreshSignInAsync(_user);
+        await Mailer.SendSecurityChangedAsync(HttpContext, _user, "Mail_Security_2faOn");
+    }
+}

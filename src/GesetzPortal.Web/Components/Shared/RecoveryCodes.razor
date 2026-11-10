@@ -1,0 +1,17 @@
+@inject IStringLocalizer<SharedResource> T
+
+@* Резервные коды двухфакторного входа (D73) — показываются один раз: при включении и при создании новых. *@
+<section class="recovery-codes" aria-labelledby="recovery-title">
+    <h2 id="recovery-title">@T["Acc_RecoveryTitle"]</h2>
+    <p>@T["Acc_RecoveryText"]</p>
+    <ul class="recovery-codes__list" translate="no">
+        @foreach (var item in Codes)
+        {
+            <li><code>@item</code></li>
+        }
+    </ul>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<string> Codes { get; set; } = [];
+}

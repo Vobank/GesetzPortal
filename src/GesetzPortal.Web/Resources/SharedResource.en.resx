@@ -535,4 +535,32 @@
   <data name="Acc_RevertText" xml:space="preserve"><value>The change of your account’s email address will be undone. You will be signed out on all devices; your password, passkeys and two-factor sign-in will be reset – then you set a new password.</value><comment>не проверено</comment></data>
   <data name="Acc_RevertButton" xml:space="preserve"><value>Undo the change and sign out</value><comment>не проверено</comment></data>
   <data name="Acc_Reverted" xml:space="preserve"><value>The address change has been undone, you are signed out on all devices, and passkeys and two-factor sign-in have been reset. Set a new password now.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faTitle" xml:space="preserve"><value>Two-factor sign-in</value><comment>не проверено</comment></data>
+  <data name="Acc_2faText" xml:space="preserve"><value>After your password, you confirm the sign-in with a code from an app on your phone (for example Google Authenticator, Microsoft Authenticator, Aegis or “Passwords” on iPhone). Optional.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faIsOn" xml:space="preserve"><value>On.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faIsOff" xml:space="preserve"><value>Off.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faEnable" xml:space="preserve"><value>Turn on two-factor sign-in</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisable" xml:space="preserve"><value>Turn off two-factor sign-in</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisableText" xml:space="preserve"><value>Enter your password to turn it off.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faSetupTitle" xml:space="preserve"><value>Set up two-factor sign-in</value><comment>не проверено</comment></data>
+  <data name="Acc_2faStep1" xml:space="preserve"><value>1. Open your authenticator app and scan the QR code.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faKeyText" xml:space="preserve"><value>Can’t scan? Enter this key manually:</value><comment>не проверено</comment></data>
+  <data name="Acc_2faStep2" xml:space="preserve"><value>2. Enter the 6-digit code shown in the app.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faCode" xml:space="preserve"><value>Code from the app</value><comment>не проверено</comment></data>
+  <data name="Acc_2faConfirmButton" xml:space="preserve"><value>Check and turn on</value><comment>не проверено</comment></data>
+  <data name="Acc_2faCodeWrong" xml:space="preserve"><value>The code did not match. Check the time on your phone and enter the new code.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryTitle" xml:space="preserve"><value>Recovery codes</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryText" xml:space="preserve"><value>If you lose your phone, you can sign in with one of these codes – each works once. Save them now (print or write them down): we will not show them again.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryLeft" xml:space="preserve"><value>Recovery codes left: {0}.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryNew" xml:space="preserve"><value>Create new recovery codes</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryNewText" xml:space="preserve"><value>The old codes will stop working.</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoverySaved" xml:space="preserve"><value>I have saved the codes</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginTitle" xml:space="preserve"><value>Verification code</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginText" xml:space="preserve"><value>Enter the 6-digit code from your authenticator app.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faRememberDevice" xml:space="preserve"><value>Don’t ask for a code on this device for 30 days</value><comment>не проверено</comment></data>
+  <data name="Acc_2faUseRecovery" xml:space="preserve"><value>No access to your phone? Sign in with a recovery code</value><comment>не проверено</comment></data>
+  <data name="Acc_RecoveryCode" xml:space="preserve"><value>Recovery code</value><comment>не проверено</comment></data>
+  <data name="Acc_2faLoginFailed" xml:space="preserve"><value>The code is wrong, or sign-in is temporarily blocked after several failed attempts.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faEnabledDone" xml:space="preserve"><value>Two-factor sign-in is on.</value><comment>не проверено</comment></data>
+  <data name="Acc_2faDisabledDone" xml:space="preserve"><value>Two-factor sign-in is off.</value><comment>не проверено</comment></data>
 </root>
