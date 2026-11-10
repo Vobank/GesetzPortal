@@ -15,7 +15,8 @@
 
 @* «Безопасность» (D73): смена пароля (у прежних аккаунтов без пароля — «Задать пароль»), «Выйти на всех устройствах».
    Двухфакторный вход по желанию: включить (страница zwei-faktor-einrichten), новые резервные коды, выключить с паролем.
-   Passkeys — шаг 6. Неверный текущий пароль засчитывается в блокировку, как при входе. *@
+   Passkeys: список (название, дата), «Добавить ключ доступа» (passkey.js), «Удалить». Неверный текущий пароль
+   засчитывается в блокировку, как при входе. *@
 
 <PageTitle>@T["Acc_SecurityTitle"] – GesetzPortal</PageTitle>
 <HeadContent>
@@ -64,6 +65,56 @@
                 <PasswordInput Id="password" Name="PasswordForm.New" Label="@T["Acc_PasswordNew"]" NewPassword="true" />
                 <button class="button" type="submit">@(_hasPassword ? T["Acc_ChangePassword"] : T["Acc_SetPassword"])</button>
             </form>
+        </section>
+
+        <section class="account-section" aria-labelledby="passkeys-title">
+            <h2 id="passkeys-title">@T["Acc_PasskeysTitle"]</h2>
+            <p>@T["Acc_PasskeysText"]</p>
+            @if (PasskeyFlag == "neu")
+            {
+                <p class="answer-message" role="status">@T["Acc_PasskeyAdded"]</p>
+            }
+            @if (PasskeyFlag == "weg")
+            {
+                <p class="answer-message" role="status">@T["Acc_PasskeyRemoved"]</p>
+            }
+            @if (_passkeys.Count == 0)
+            {
+                <p class="note">@T["Acc_PasskeyNone"]</p>
+            }
+            else
+            {
+                @* Одна форма на список: нажатая кнопка «Удалить» передаёт номер ключа *@
+                <form method="post" @formname="remove-passkey" @onsubmit="RemovePasskeyAsync">
+                    <AntiforgeryToken />
+                    <ul class="passkey-list">
+                        @foreach (var key in _passkeys)
+                        {
+                            <li>
+                                <span><strong>@(key.Name ?? T["Acc_PasskeyDefaultName"])</strong>
+                                    <span class="note">@T["Acc_PasskeyCreated", SiteLanguage.BerlinDate(key.CreatedAt)]</span></span>
+                                <button class="button-secondary" type="submit" name="RemoveForm.Id" value="@Microsoft.AspNetCore.WebUtilities.WebEncoders.Base64UrlEncode(key.CredentialId)">@T["Acc_PasskeyRemove"]</button>
+                            </li>
+                        }
+                    </ul>
+                </form>
+            }
+            <form class="account-form" method="post" @formname="add-passkey" @onsubmit="AddPasskeyAsync" hidden
+                  data-passkey="create" data-passkey-options="@($"/{Lang}/konto-aktion/passkey-erstellen-optionen")">
+                <AntiforgeryToken />
+                <input type="hidden" name="PasskeyForm.Credential" data-passkey-credential />
+                @if (_passkeyError)
+                {
+                    <p class="form-error" role="alert">@T["Acc_PasskeyFailed"]</p>
+                }
+                <p class="form-error" role="alert" data-passkey-error hidden>@T["Acc_PasskeyFailed"]</p>
+                <div class="field">
+                    <label for="passkey-name">@T["Acc_PasskeyName"]</label>
+                    <input id="passkey-name" name="PasskeyForm.Name" type="text" maxlength="60" autocomplete="off" />
+                </div>
+                <button class="button-secondary" type="button" data-passkey-start>@T["Acc_PasskeyAdd"]</button>
+            </form>
+            <p class="note" data-passkey-unsupported>@T["Acc_PasskeyUnsupported"]</p>
         </section>
 
         <section class="account-section" aria-labelledby="twofa-title">
@@ -128,6 +179,57 @@
     [SupplyParameterFromForm(FormName = "password")] private PasswordInputModel? PasswordForm { get; set; }
     [SupplyParameterFromForm(FormName = "disable-2fa")] private DisableInput? DisableForm { get; set; }
     [SupplyParameterFromQuery(Name = "2fa")] public string? TwoFa { get; set; }
+    [SupplyParameterFromQuery(Name = "passkey")] public string? PasskeyFlag { get; set; }
+    [SupplyParameterFromForm(FormName = "add-passkey")] private PasskeyInput? PasskeyForm { get; set; }
+    [SupplyParameterFromForm(FormName = "remove-passkey")] private RemovePasskeyInput? RemoveForm { get; set; }
+
+    private IList<UserPasskeyInfo> _passkeys = [];
+    private bool _passkeyError;
+
+    public sealed class PasskeyInput
+    {
+        public string? Credential { get; set; }
+        public string? Name { get; set; }
+    }
+
+    public sealed class RemovePasskeyInput
+    {
+        public string? Id { get; set; }
+    }
+
+    /// <summary>Ответ браузера (navigator.credentials.create) → проверка Identity → ключ в аккаунт; письмо об изменении входа.</summary>
+    private async Task AddPasskeyAsync()
+    {
+        if (HttpContext is null || PasskeyForm?.Credential is not { Length: > 0 } credential || await TrackedAsync() is not { } user) return;
+        var result = await SignIn.PerformPasskeyAttestationAsync(credential);
+        if (!result.Succeeded)
+        {
+            _passkeyError = true;
+            return;
+        }
+        var name = (PasskeyForm.Name ?? "").Trim();
+        result.Passkey.Name = name.Length > 0 ? (name.Length > 60 ? name[..60] : name) : T["Acc_PasskeyDefaultName"];
+        var added = await Users.AddOrUpdatePasskeyAsync(user, result.Passkey);
+        if (!added.Succeeded)
+        {
+            _passkeyError = true;
+            return;
+        }
+        await Mailer.SendSecurityChangedAsync(HttpContext, user, "Mail_Security_PasskeyAdded", result.Passkey.Name);
+        Nav.NavigateTo($"/{Lang}/konto/sicherheit?passkey=neu");
+    }
+
+    private async Task RemovePasskeyAsync()
+    {
+        if (HttpContext is null || RemoveForm?.Id is not { Length: > 0 } id || await TrackedAsync() is not { } user) return;
+        byte[] credentialId;
+        try { credentialId = Microsoft.AspNetCore.WebUtilities.WebEncoders.Base64UrlDecode(id); }
+        catch (FormatException) { return; }
+        if (await Users.GetPasskeyAsync(user, credentialId) is not { } passkey) return;
+        await Users.RemovePasskeyAsync(user, credentialId);
+        await Mailer.SendSecurityChangedAsync(HttpContext, user, "Mail_Security_PasskeyRemoved", passkey.Name ?? T["Acc_PasskeyDefaultName"]);
+        Nav.NavigateTo($"/{Lang}/konto/sicherheit?passkey=weg");
+    }
 
     private bool _twoFactor;
     private int _recoveryLeft;
@@ -164,6 +266,7 @@
         DisableForm ??= new DisableInput();
         if (await TrackedAsync() is { } user)
         {
+            _passkeys = await Users.GetPasskeysAsync(user);
             _twoFactor = await Users.GetTwoFactorEnabledAsync(user);
             if (_twoFactor) _recoveryLeft = await Users.CountRecoveryCodesAsync(user);
         }

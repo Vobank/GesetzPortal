@@ -565,4 +565,18 @@
   <data name="Acc_2faLoginFailed" xml:space="preserve"><value>Kod yanlış ya da birkaç başarısız denemeden sonra giriş geçici olarak kapatıldı.</value><comment>не проверено</comment></data>
   <data name="Acc_2faEnabledDone" xml:space="preserve"><value>İki adımlı giriş açıldı.</value><comment>не проверено</comment></data>
   <data name="Acc_2faDisabledDone" xml:space="preserve"><value>İki adımlı giriş kapatıldı.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeysTitle" xml:space="preserve"><value>Geçiş anahtarları (passkeys)</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeysText" xml:space="preserve"><value>Şifresiz giriş – parmak izi, yüz veya cihaz PIN’i ile. Gizli anahtar telefonunuzda veya bilgisayarınızda kalır; yalnızca açık kısmını saklarız.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyName" xml:space="preserve"><value>Ad (örneğin “Telefonum”)</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyDefaultName" xml:space="preserve"><value>Geçiş anahtarı</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyAdd" xml:space="preserve"><value>Geçiş anahtarı ekle</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyAdded" xml:space="preserve"><value>Geçiş anahtarı eklendi.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyRemoved" xml:space="preserve"><value>Geçiş anahtarı kaldırıldı.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyRemove" xml:space="preserve"><value>Kaldır</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyCreated" xml:space="preserve"><value>{0} tarihinde eklendi</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyNone" xml:space="preserve"><value>Henüz geçiş anahtarı yok.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyUnsupported" xml:space="preserve"><value>Bu tarayıcı geçiş anahtarlarını desteklemiyor.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyFailed" xml:space="preserve"><value>Geçiş anahtarı çalışmadı. Tekrar deneyin veya şifrenizle giriş yapın.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyLogin" xml:space="preserve"><value>Geçiş anahtarıyla giriş yap</value><comment>не проверено</comment></data>
+  <data name="Acc_Or" xml:space="preserve"><value>veya</value><comment>не проверено</comment></data>
 </root>

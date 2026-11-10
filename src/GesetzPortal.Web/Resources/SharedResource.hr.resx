@@ -565,4 +565,18 @@
   <data name="Acc_2faLoginFailed" xml:space="preserve"><value>Kod nije točan ili je prijava privremeno blokirana nakon nekoliko neuspjelih pokušaja.</value><comment>не проверено</comment></data>
   <data name="Acc_2faEnabledDone" xml:space="preserve"><value>Prijava u dva koraka je uključena.</value><comment>не проверено</comment></data>
   <data name="Acc_2faDisabledDone" xml:space="preserve"><value>Prijava u dva koraka je isključena.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeysTitle" xml:space="preserve"><value>Pristupni ključevi (passkeys)</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeysText" xml:space="preserve"><value>Prijava bez lozinke – otiskom prsta, licem ili PIN-om uređaja. Tajni ključ ostaje na vašem telefonu ili računalu; mi pohranjujemo samo javni dio.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyName" xml:space="preserve"><value>Naziv (npr. „Moj telefon”)</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyDefaultName" xml:space="preserve"><value>Pristupni ključ</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyAdd" xml:space="preserve"><value>Dodaj pristupni ključ</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyAdded" xml:space="preserve"><value>Pristupni ključ je dodan.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyRemoved" xml:space="preserve"><value>Pristupni ključ je uklonjen.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyRemove" xml:space="preserve"><value>Ukloni</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyCreated" xml:space="preserve"><value>dodan {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyNone" xml:space="preserve"><value>Još nema pristupnih ključeva.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyUnsupported" xml:space="preserve"><value>Ovaj preglednik ne podržava pristupne ključeve.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyFailed" xml:space="preserve"><value>Pristupni ključ nije uspio. Pokušajte ponovno ili se prijavite lozinkom.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyLogin" xml:space="preserve"><value>Prijava pristupnim ključem</value><comment>не проверено</comment></data>
+  <data name="Acc_Or" xml:space="preserve"><value>ili</value><comment>не проверено</comment></data>
 </root>

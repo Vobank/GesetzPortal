@@ -2604,3 +2604,13 @@ input[type="text"], input[type="email"], input[type="search"]:not(.field-group i
 .recovery-codes__list { display: grid; grid-template-columns: repeat(2, max-content); gap: var(--space-2) var(--space-6); padding: 0; list-style: none; }
 .recovery-codes__list code { font-size: 1.0625rem; }
 .account-inline-form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-block: var(--space-3); }
+
+/* ---------- Passkeys (D73) ---------- */
+.passkey-list { list-style: none; padding: 0; margin: 0 0 var(--space-4); display: grid; gap: var(--space-2); }
+.passkey-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4);
+    padding: var(--space-3) var(--space-4); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); }
+.passkey-list .note { display: block; }
+.passkey-login { max-width: 28rem; margin-block: var(--space-5); display: grid; gap: var(--space-3); }
+.passkey-login__or { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--ink-faint); }
+.passkey-login__or::before, .passkey-login__or::after { content: ""; flex: 1; border-block-start: 1px solid var(--rule); }
+.passkey-login__button { justify-self: stretch; }

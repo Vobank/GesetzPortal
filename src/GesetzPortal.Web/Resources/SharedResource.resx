@@ -563,4 +563,18 @@
   <data name="Acc_2faLoginFailed" xml:space="preserve"><value>Der Code ist falsch, oder die Anmeldung ist nach mehreren Fehlversuchen vorübergehend gesperrt.</value></data>
   <data name="Acc_2faEnabledDone" xml:space="preserve"><value>Die Zwei-Faktor-Anmeldung ist eingeschaltet.</value></data>
   <data name="Acc_2faDisabledDone" xml:space="preserve"><value>Die Zwei-Faktor-Anmeldung ist ausgeschaltet.</value></data>
+  <data name="Acc_PasskeysTitle" xml:space="preserve"><value>Passkeys (Zugangsschlüssel)</value></data>
+  <data name="Acc_PasskeysText" xml:space="preserve"><value>Anmelden ohne Passwort – mit Fingerabdruck, Gesicht oder der PIN des Geräts. Der geheime Schlüssel bleibt auf Ihrem Telefon oder Computer; wir speichern nur den öffentlichen Teil.</value></data>
+  <data name="Acc_PasskeyName" xml:space="preserve"><value>Name (zum Beispiel „Mein Telefon“)</value></data>
+  <data name="Acc_PasskeyDefaultName" xml:space="preserve"><value>Passkey</value></data>
+  <data name="Acc_PasskeyAdd" xml:space="preserve"><value>Passkey hinzufügen</value></data>
+  <data name="Acc_PasskeyAdded" xml:space="preserve"><value>Der Passkey wurde hinzugefügt.</value></data>
+  <data name="Acc_PasskeyRemoved" xml:space="preserve"><value>Der Passkey wurde entfernt.</value></data>
+  <data name="Acc_PasskeyRemove" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="Acc_PasskeyCreated" xml:space="preserve"><value>hinzugefügt am {0}</value></data>
+  <data name="Acc_PasskeyNone" xml:space="preserve"><value>Noch keine Passkeys.</value></data>
+  <data name="Acc_PasskeyUnsupported" xml:space="preserve"><value>Dieser Browser unterstützt keine Passkeys.</value></data>
+  <data name="Acc_PasskeyFailed" xml:space="preserve"><value>Mit dem Passkey hat es nicht geklappt. Versuchen Sie es erneut oder melden Sie sich mit dem Passwort an.</value></data>
+  <data name="Acc_PasskeyLogin" xml:space="preserve"><value>Mit Passkey anmelden</value></data>
+  <data name="Acc_Or" xml:space="preserve"><value>oder</value></data>
 </root>

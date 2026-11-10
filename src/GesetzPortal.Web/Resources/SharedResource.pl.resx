@@ -565,4 +565,18 @@
   <data name="Acc_2faLoginFailed" xml:space="preserve"><value>Kod jest błędny albo logowanie jest tymczasowo zablokowane po kilku nieudanych próbach.</value><comment>не проверено</comment></data>
   <data name="Acc_2faEnabledDone" xml:space="preserve"><value>Logowanie dwuskładnikowe jest włączone.</value><comment>не проверено</comment></data>
   <data name="Acc_2faDisabledDone" xml:space="preserve"><value>Logowanie dwuskładnikowe jest wyłączone.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeysTitle" xml:space="preserve"><value>Klucze dostępu (passkeys)</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeysText" xml:space="preserve"><value>Logowanie bez hasła – odciskiem palca, twarzą lub kodem PIN urządzenia. Tajny klucz zostaje w telefonie lub komputerze; przechowujemy tylko część publiczną.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyName" xml:space="preserve"><value>Nazwa (np. „Mój telefon”)</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyDefaultName" xml:space="preserve"><value>Klucz dostępu</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyAdd" xml:space="preserve"><value>Dodaj klucz dostępu</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyAdded" xml:space="preserve"><value>Klucz dostępu został dodany.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyRemoved" xml:space="preserve"><value>Klucz dostępu został usunięty.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyRemove" xml:space="preserve"><value>Usuń</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyCreated" xml:space="preserve"><value>dodany {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyNone" xml:space="preserve"><value>Brak kluczy dostępu.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyUnsupported" xml:space="preserve"><value>Ta przeglądarka nie obsługuje kluczy dostępu.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyFailed" xml:space="preserve"><value>Klucz dostępu nie zadziałał. Spróbuj ponownie lub zaloguj się hasłem.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyLogin" xml:space="preserve"><value>Zaloguj się kluczem dostępu</value><comment>не проверено</comment></data>
+  <data name="Acc_Or" xml:space="preserve"><value>lub</value><comment>не проверено</comment></data>
 </root>

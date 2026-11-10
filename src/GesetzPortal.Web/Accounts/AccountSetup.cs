@@ -17,6 +17,9 @@ public sealed class AccountOptions
 
     /// <summary>Писем на один адрес e-mail в час (все виды вместе) — чтобы сайтом нельзя было завалить чужой ящик.</summary>
     public int MailsPerAddressPerHour { get; set; } = 5;
+
+    /// <summary>Домен для passkeys (WebAuthn RP ID): на сервере — домен сайта; пусто — адрес из запроса (у себя — localhost).</summary>
+    public string? PasskeyDomain { get; set; }
 }
 
 /// <summary>
@@ -85,6 +88,14 @@ public static class AccountSetup
         services.Configure<SecurityStampValidatorOptions>(o => o.ValidationInterval = TimeSpan.FromMinutes(5));
         services.Configure<ConfirmEmailTokenProviderOptions>(_ => { });
         services.Configure<ResetPasswordTokenProviderOptions>(_ => { });
+
+        // Passkeys (WebAuthn): подтверждение отпечатком, лицом или PIN обязательно; ключ хранится на устройстве («обнаруживаемый»)
+        services.Configure<IdentityPasskeyOptions>(o =>
+        {
+            o.ServerDomain = accounts.PasskeyDomain is { Length: > 0 } domain ? domain : null;
+            o.UserVerificationRequirement = "required";
+            o.ResidentKeyRequirement = "required";
+        });
 
         services.AddTransient<AccountStore>();
         services.AddSingleton<MailThrottle>();

@@ -565,4 +565,18 @@
   <data name="Acc_2faLoginFailed" xml:space="preserve"><value>El código no es correcto o el inicio de sesión está bloqueado temporalmente tras varios intentos fallidos.</value><comment>не проверено</comment></data>
   <data name="Acc_2faEnabledDone" xml:space="preserve"><value>El inicio de sesión en dos pasos está activado.</value><comment>не проверено</comment></data>
   <data name="Acc_2faDisabledDone" xml:space="preserve"><value>El inicio de sesión en dos pasos está desactivado.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeysTitle" xml:space="preserve"><value>Claves de acceso (passkeys)</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeysText" xml:space="preserve"><value>Inicie sesión sin contraseña: con la huella, la cara o el PIN del dispositivo. La clave secreta se queda en su teléfono u ordenador; solo guardamos la parte pública.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyName" xml:space="preserve"><value>Nombre (por ejemplo, «Mi teléfono»)</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyDefaultName" xml:space="preserve"><value>Clave de acceso</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyAdd" xml:space="preserve"><value>Añadir clave de acceso</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyAdded" xml:space="preserve"><value>Se ha añadido la clave de acceso.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyRemoved" xml:space="preserve"><value>Se ha eliminado la clave de acceso.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyRemove" xml:space="preserve"><value>Eliminar</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyCreated" xml:space="preserve"><value>añadida el {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyNone" xml:space="preserve"><value>Aún no hay claves de acceso.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyUnsupported" xml:space="preserve"><value>Este navegador no admite claves de acceso.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyFailed" xml:space="preserve"><value>La clave de acceso no ha funcionado. Inténtelo de nuevo o inicie sesión con la contraseña.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyLogin" xml:space="preserve"><value>Iniciar sesión con clave de acceso</value><comment>не проверено</comment></data>
+  <data name="Acc_Or" xml:space="preserve"><value>o</value><comment>не проверено</comment></data>
 </root>

@@ -565,4 +565,18 @@
   <data name="Acc_2faLoginFailed" xml:space="preserve"><value>Codul este greșit sau autentificarea este blocată temporar după mai multe încercări eșuate.</value><comment>не проверено</comment></data>
   <data name="Acc_2faEnabledDone" xml:space="preserve"><value>Autentificarea în doi pași este activată.</value><comment>не проверено</comment></data>
   <data name="Acc_2faDisabledDone" xml:space="preserve"><value>Autentificarea în doi pași este dezactivată.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeysTitle" xml:space="preserve"><value>Chei de acces (passkeys)</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeysText" xml:space="preserve"><value>Autentificare fără parolă – cu amprenta, fața sau PIN-ul dispozitivului. Cheia secretă rămâne pe telefon sau calculator; noi păstrăm doar partea publică.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyName" xml:space="preserve"><value>Nume (de exemplu „Telefonul meu”)</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyDefaultName" xml:space="preserve"><value>Cheie de acces</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyAdd" xml:space="preserve"><value>Adaugă o cheie de acces</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyAdded" xml:space="preserve"><value>Cheia de acces a fost adăugată.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyRemoved" xml:space="preserve"><value>Cheia de acces a fost eliminată.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyRemove" xml:space="preserve"><value>Elimină</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyCreated" xml:space="preserve"><value>adăugată la {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyNone" xml:space="preserve"><value>Nicio cheie de acces încă.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyUnsupported" xml:space="preserve"><value>Acest browser nu acceptă chei de acces.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyFailed" xml:space="preserve"><value>Cheia de acces nu a funcționat. Încercați din nou sau autentificați-vă cu parola.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyLogin" xml:space="preserve"><value>Autentificare cu cheie de acces</value><comment>не проверено</comment></data>
+  <data name="Acc_Or" xml:space="preserve"><value>sau</value><comment>не проверено</comment></data>
 </root>

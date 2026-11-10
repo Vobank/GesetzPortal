@@ -565,4 +565,18 @@
   <data name="Acc_2faLoginFailed" xml:space="preserve"><value>Le code est erroné, ou la connexion est temporairement bloquée après plusieurs échecs.</value><comment>не проверено</comment></data>
   <data name="Acc_2faEnabledDone" xml:space="preserve"><value>La connexion à deux facteurs est activée.</value><comment>не проверено</comment></data>
   <data name="Acc_2faDisabledDone" xml:space="preserve"><value>La connexion à deux facteurs est désactivée.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeysTitle" xml:space="preserve"><value>Clés d’accès (passkeys)</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeysText" xml:space="preserve"><value>Connexion sans mot de passe – avec l’empreinte, le visage ou le code PIN de l’appareil. La clé secrète reste sur votre téléphone ou ordinateur ; nous ne conservons que la partie publique.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyName" xml:space="preserve"><value>Nom (par exemple « Mon téléphone »)</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyDefaultName" xml:space="preserve"><value>Clé d’accès</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyAdd" xml:space="preserve"><value>Ajouter une clé d’accès</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyAdded" xml:space="preserve"><value>La clé d’accès a été ajoutée.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyRemoved" xml:space="preserve"><value>La clé d’accès a été supprimée.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyRemove" xml:space="preserve"><value>Supprimer</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyCreated" xml:space="preserve"><value>ajoutée le {0}</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyNone" xml:space="preserve"><value>Aucune clé d’accès pour l’instant.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyUnsupported" xml:space="preserve"><value>Ce navigateur ne prend pas en charge les clés d’accès.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyFailed" xml:space="preserve"><value>La clé d’accès n’a pas fonctionné. Réessayez ou connectez-vous avec votre mot de passe.</value><comment>не проверено</comment></data>
+  <data name="Acc_PasskeyLogin" xml:space="preserve"><value>Se connecter avec une clé d’accès</value><comment>не проверено</comment></data>
+  <data name="Acc_Or" xml:space="preserve"><value>ou</value><comment>не проверено</comment></data>
 </root>

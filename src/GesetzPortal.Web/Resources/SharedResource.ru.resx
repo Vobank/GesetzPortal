@@ -563,4 +563,18 @@
   <data name="Acc_2faLoginFailed" xml:space="preserve"><value>Код неверный, или вход временно закрыт после нескольких неудачных попыток.</value></data>
   <data name="Acc_2faEnabledDone" xml:space="preserve"><value>Двухфакторный вход включён.</value></data>
   <data name="Acc_2faDisabledDone" xml:space="preserve"><value>Двухфакторный вход выключен.</value></data>
+  <data name="Acc_PasskeysTitle" xml:space="preserve"><value>Ключи доступа (passkeys)</value></data>
+  <data name="Acc_PasskeysText" xml:space="preserve"><value>Вход без пароля — отпечатком пальца, лицом или PIN-кодом устройства. Секретный ключ остаётся на вашем телефоне или компьютере, сайт хранит только открытую часть.</value></data>
+  <data name="Acc_PasskeyName" xml:space="preserve"><value>Название (например, «Мой телефон»)</value></data>
+  <data name="Acc_PasskeyDefaultName" xml:space="preserve"><value>Ключ доступа</value></data>
+  <data name="Acc_PasskeyAdd" xml:space="preserve"><value>Добавить ключ доступа</value></data>
+  <data name="Acc_PasskeyAdded" xml:space="preserve"><value>Ключ доступа добавлен.</value></data>
+  <data name="Acc_PasskeyRemoved" xml:space="preserve"><value>Ключ доступа удалён.</value></data>
+  <data name="Acc_PasskeyRemove" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Acc_PasskeyCreated" xml:space="preserve"><value>добавлен {0}</value></data>
+  <data name="Acc_PasskeyNone" xml:space="preserve"><value>Ключей доступа пока нет.</value></data>
+  <data name="Acc_PasskeyUnsupported" xml:space="preserve"><value>Этот браузер не поддерживает ключи доступа.</value></data>
+  <data name="Acc_PasskeyFailed" xml:space="preserve"><value>Не получилось с ключом доступа. Попробуйте ещё раз или войдите с паролем.</value></data>
+  <data name="Acc_PasskeyLogin" xml:space="preserve"><value>Войти с ключом доступа</value></data>
+  <data name="Acc_Or" xml:space="preserve"><value>или</value></data>
 </root>

@@ -56,7 +56,7 @@ public class AccountsE2ETests(SiteFixture site)
             await page.FillAsync("#email", email);
             await page.FillAsync("#password", "passwort123");
             await page.ClickAsync(".account-form button[type=submit]");
-            await Assertions.Expect(page.Locator(".form-error")).ToContainTextAsync("очень распространён");
+            await Assertions.Expect(page.Locator(".form-error:visible")).ToContainTextAsync("очень распространён");
             await Assertions.Expect(page.Locator("#email")).ToHaveValueAsync(email);
             await Assertions.Expect(page.Locator("#password")).ToHaveValueAsync("");   // пароль обратно не подставляется
             await page.FillAsync("#password", SiteFixture.TestPassword);
@@ -90,16 +90,16 @@ public class AccountsE2ETests(SiteFixture site)
 
             // Неверный пароль и неизвестный адрес — одна и та же фраза
             await LoginAsync(page, email, "Falsches-Passwort-99");
-            var failed = await page.Locator(".form-error").InnerTextAsync();
+            var failed = await page.Locator(".form-error:visible").InnerTextAsync();
             Assert.Contains("Неверный e-mail или пароль", failed);
             await ShotAsync(page, "ru-360-vhod-oshibka");
             await LoginAsync(page, $"nobody-{Guid.NewGuid():N}@example.de", "Falsches-Passwort-99");
-            Assert.Equal(failed, await page.Locator(".form-error").InnerTextAsync());
+            Assert.Equal(failed, await page.Locator(".form-error:visible").InnerTextAsync());
 
             // Ещё 4 неудачи (всего 5) — блокировка: даже верный пароль не пускает, фраза та же
             for (var i = 0; i < 4; i++) await LoginAsync(page, email, "Falsches-Passwort-99");
             await LoginAsync(page, email, SiteFixture.TestPassword);
-            Assert.Equal(failed, await page.Locator(".form-error").InnerTextAsync());
+            Assert.Equal(failed, await page.Locator(".form-error:visible").InnerTextAsync());
 
             // «Забыли пароль»: ответ один для любого адреса; ссылка из письма; новый пароль снимает блокировку
             await page.GotoAsync(Url("/ru/konto/passwort-vergessen"));
@@ -125,11 +125,11 @@ public class AccountsE2ETests(SiteFixture site)
             await page.GotoAsync(reset);
             await page.FillAsync("#password", "Noch-ein-anderes-Passwort-5");
             await page.ClickAsync(".account-form button[type=submit]");
-            await Assertions.Expect(page.Locator(".form-error")).ToContainTextAsync("Ссылка недействительна");
+            await Assertions.Expect(page.Locator(".form-error:visible")).ToContainTextAsync("Ссылка недействительна");
 
             // Старый пароль — нет; новый — да; «Запомнить меня» — cookie на 30 дней, без него — до закрытия браузера
             await LoginAsync(page, email, SiteFixture.TestPassword);
-            Assert.Equal(failed, await page.Locator(".form-error").InnerTextAsync());
+            Assert.Equal(failed, await page.Locator(".form-error:visible").InnerTextAsync());
             await LoginAsync(page, email, newPassword);
             await page.WaitForURLAsync(new Regex("/ru/konto$"));
             Assert.True((await page.Context.CookiesAsync()).Single(c => c.Name == "gp_konto").Expires < 0, "без «Запомнить меня» — cookie до закрытия браузера");
@@ -162,7 +162,7 @@ public class AccountsE2ETests(SiteFixture site)
             await site.Mail.WaitForAsync(email, AccountMails.ConfirmEmail);
 
             await LoginAsync(page, email, "Falsches-Passwort-99");
-            await Assertions.Expect(page.Locator(".form-error")).ToContainTextAsync("Неверный e-mail или пароль");
+            await Assertions.Expect(page.Locator(".form-error:visible")).ToContainTextAsync("Неверный e-mail или пароль");
             await LoginAsync(page, email, SiteFixture.TestPassword);
             await Assertions.Expect(page.Locator(".answer-message")).ToContainTextAsync("Адрес ещё не подтверждён");
             await site.Mail.WaitForAsync(email, AccountMails.ConfirmEmail, count: 2);
@@ -198,7 +198,7 @@ public class AccountsE2ETests(SiteFixture site)
             await page.FillAsync("#current", "Falsches-Passwort-99");
             await page.FillAsync("#password", "Kastanienallee-Herbst-17");
             await page.Locator("section[aria-labelledby=password-title] button[type=submit]").ClickAsync();
-            await Assertions.Expect(page.Locator(".form-error")).ToContainTextAsync("Текущий пароль неверный");
+            await Assertions.Expect(page.Locator(".form-error:visible")).ToContainTextAsync("Текущий пароль неверный");
             await page.FillAsync("#current", SiteFixture.TestPassword);
             await page.FillAsync("#password", "Kastanienallee-Herbst-17");
             await page.Locator("section[aria-labelledby=password-title] button[type=submit]").ClickAsync();
@@ -257,9 +257,9 @@ public class AccountsE2ETests(SiteFixture site)
             await page.GotoAsync(Url("/ru/konto"));
             await page.WaitForURLAsync(new Regex("/ru/konto/anmelden"));
             await LoginAsync(page, newEmail, "Kastanienallee-Herbst-17");
-            await Assertions.Expect(page.Locator(".form-error")).ToBeVisibleAsync();
+            await Assertions.Expect(page.Locator(".form-error:visible")).ToBeVisibleAsync();
             await LoginAsync(page, email, "Kastanienallee-Herbst-17");
-            await Assertions.Expect(page.Locator(".form-error")).ToBeVisibleAsync();   // пароль сброшен
+            await Assertions.Expect(page.Locator(".form-error:visible")).ToBeVisibleAsync();   // пароль сброшен
             await second.FillAsync("#password", "Rosenhecke-Winterabend-8");
             await second.ClickAsync(".account-form button[type=submit]");
             await second.WaitForURLAsync(new Regex("/ru/konto/anmelden[?]passwort=neu$"));
@@ -267,7 +267,7 @@ public class AccountsE2ETests(SiteFixture site)
             await second.WaitForURLAsync(new Regex("/ru/konto$"));
             // Ссылка второй раз не работает
             await page.GotoAsync(revert);
-            await Assertions.Expect(page.Locator(".form-error")).ToContainTextAsync("Ссылка недействительна");
+            await Assertions.Expect(page.Locator(".form-error:visible")).ToContainTextAsync("Ссылка недействительна");
 
             // «Выйти на всех устройствах»
             await second.GotoAsync(Url("/ru/konto/sicherheit"));
@@ -327,7 +327,7 @@ public class AccountsE2ETests(SiteFixture site)
             var key = await page.Locator(".twofa-key").InnerTextAsync();
             await page.FillAsync("#code", "000000" == Totp(key) ? "111111" : "000000");
             await page.ClickAsync(".account-form button[type=submit]");
-            await Assertions.Expect(page.Locator(".form-error")).ToContainTextAsync("Код не подошёл");
+            await Assertions.Expect(page.Locator(".form-error:visible")).ToContainTextAsync("Код не подошёл");
             await page.FillAsync("#code", Totp(key));
             await page.ClickAsync(".account-form button[type=submit]");
             var codes = await page.Locator(".recovery-codes__list code").AllInnerTextsAsync();
@@ -342,7 +342,7 @@ public class AccountsE2ETests(SiteFixture site)
             await ShotAsync(page, "ru-360-2fa-vhod");
             await page.FillAsync("#code", Totp(key, DateTimeOffset.UtcNow.AddMinutes(-10)));
             await page.ClickAsync(".account-form button[type=submit]");
-            await Assertions.Expect(page.Locator(".form-error")).ToContainTextAsync("Код неверный");
+            await Assertions.Expect(page.Locator(".form-error:visible")).ToContainTextAsync("Код неверный");
             await page.FillAsync("#code", Totp(key));
             await page.CheckAsync("input[name='CodeInput.RememberDevice']");
             await page.ClickAsync(".account-form button[type=submit]");
@@ -372,6 +372,66 @@ public class AccountsE2ETests(SiteFixture site)
             await LogoutAsync(other);
             await LoginAsync(other, email, SiteFixture.TestPassword);
             await other.WaitForURLAsync(new Regex("/ru/konto$"));
+        }
+        finally
+        {
+            await site.DeleteTestAccountAsync(email);
+        }
+    }
+
+    /// <summary>Виртуальный аутентификатор Chrome (WebAuthn в DevTools): «отпечаток» подтверждается сам.</summary>
+    private static async Task AddVirtualAuthenticatorAsync(IPage page)
+    {
+        var cdp = await page.Context.NewCDPSessionAsync(page);
+        await cdp.SendAsync("WebAuthn.enable");
+        await cdp.SendAsync("WebAuthn.addVirtualAuthenticator", new Dictionary<string, object>
+        {
+            ["options"] = new Dictionary<string, object>
+            {
+                ["protocol"] = "ctap2", ["transport"] = "internal", ["hasResidentKey"] = true,
+                ["hasUserVerification"] = true, ["isUserVerified"] = true, ["automaticPresenceSimulation"] = true,
+            },
+        });
+    }
+
+    [E2EFact]
+    public async Task Passkey_is_added_used_to_sign_in_and_removed()
+    {
+        var email = $"e2e-pk-{Guid.NewGuid():N}@example.de";
+        try
+        {
+            var page = await site.PhoneAsync();
+            await AddVirtualAuthenticatorAsync(page);
+            await site.SignUpAsync(page, email);
+
+            // Добавить ключ доступа с названием
+            await page.GotoAsync(Url("/ru/konto/sicherheit"));
+            await Assertions.Expect(page.Locator("form[data-passkey=create]")).ToBeVisibleAsync();
+            await Assertions.Expect(page.Locator("[data-passkey-unsupported]")).ToBeHiddenAsync();
+            await page.FillAsync("#passkey-name", "Тестовый телефон");
+            await page.ClickAsync("form[data-passkey=create] [data-passkey-start]");
+            await page.WaitForURLAsync(new Regex("/ru/konto/sicherheit[?]passkey=neu$"));
+            await Assertions.Expect(page.Locator(".passkey-list")).ToContainTextAsync("Тестовый телефон");
+            await ShotAsync(page, "ru-360-passkeys");
+            Assert.Contains("Тестовый телефон", (await site.Mail.WaitForAsync(email, AccountMails.SecurityChanged)).Text);
+
+            // Выйти и войти ключом — без пароля
+            await LogoutAsync(page);
+            await page.GotoAsync(Url("/ru/konto/anmelden"));
+            await Assertions.Expect(page.Locator(".passkey-login")).ToBeVisibleAsync();
+            await ShotAsync(page, "ru-360-vhod-passkey");
+            await page.ClickAsync(".passkey-login [data-passkey-start]");
+            await page.WaitForURLAsync(new Regex("/ru/konto$"));
+
+            // Удалить ключ — письмо; вход этим ключом больше не работает
+            await page.GotoAsync(Url("/ru/konto/sicherheit"));
+            await page.ClickAsync(".passkey-list button[type=submit]");
+            await page.WaitForURLAsync(new Regex("/ru/konto/sicherheit[?]passkey=weg$"));
+            await site.Mail.WaitForAsync(email, AccountMails.SecurityChanged, count: 2);
+            await LogoutAsync(page);
+            await page.GotoAsync(Url("/ru/konto/anmelden"));
+            await page.ClickAsync(".passkey-login [data-passkey-start]");
+            await Assertions.Expect(page.Locator(".passkey-login .form-error:visible")).ToContainTextAsync("Не получилось с ключом доступа");
         }
         finally
         {

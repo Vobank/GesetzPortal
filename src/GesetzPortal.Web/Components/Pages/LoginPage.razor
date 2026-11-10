@@ -16,12 +16,13 @@
 @* Вход (D73): e-mail и пароль, «Запомнить меня» (30 дней), «Забыли пароль?», регистрация. Любая неудача — одна и та же
    фраза: неверный адрес, неверный пароль и временная блокировка после 5 попыток неразличимы (по странице не узнать, есть
    ли аккаунт). Адрес не подтверждён — об этом говорится только при верном пароле. Вход по ссылке из письма убран
-   (решение владельца 10.11.2026). Место под «Войти через Google / Apple» — блок other-sign-in (пока скрыт). *@
+   (решение владельца 10.11.2026). Passkey — отдельной кнопкой под формой. *@
 
 <PageTitle>@T["Acc_LoginTitle"] – GesetzPortal</PageTitle>
 <HeadContent>
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="referrer" content="no-referrer" />
+    @* Без «no-referrer»: с ним браузер отправляет форму с «Origin: null», и проверка passkey (сверка сайта) не проходит;
+       секретов в адресе страницы входа нет (вход по ссылке убран, D73) — действует общая политика сайта strict-origin *@
 </HeadContent>
 
 <div class="page-narrow packages-page account-page">
@@ -81,6 +82,22 @@
     <p class="account-links">
         <a href="@($"/{Lang}/konto/passwort-vergessen")">@T["Acc_Forgot"]</a>
     </p>
+
+    @* Passkey (D73): кнопка видна, только если браузер умеет passkeys (passkey.js). Место под «Войти через Google / Apple» —
+       здесь же, ниже (пока не делаем). *@
+    <form class="passkey-login" method="post" @formname="passkey-login" @onsubmit="PasskeyLoginAsync" hidden
+          data-passkey="get" data-passkey-options="@($"/{Lang}/konto-aktion/passkey-anmelden-optionen")">
+        <AntiforgeryToken />
+        <input type="hidden" name="PasskeyLogin.Credential" data-passkey-credential />
+        <input type="hidden" name="PasskeyLogin.Zurueck" value="@Zurueck" />
+        <p class="passkey-login__or"><span>@T["Acc_Or"]</span></p>
+        @if (_passkeyFailed)
+        {
+            <p class="form-error" role="alert">@T["Acc_PasskeyFailed"]</p>
+        }
+        <p class="form-error" role="alert" data-passkey-error hidden>@T["Acc_PasskeyFailed"]</p>
+        <button class="button-secondary passkey-login__button" type="button" data-passkey-start>@T["Acc_PasskeyLogin"]</button>
+    </form>
     <p class="account-links">@T["Acc_NoAccount"] <a href="@RegisterHref">@T["Acc_RegisterButton"]</a></p>
 </div>
 
@@ -94,6 +111,24 @@
     [SupplyParameterFromQuery(Name = "email")] public string? EmailNeu { get; set; }
     [SupplyParameterFromQuery(Name = "zurueck")] public string? ZurueckQuery { get; set; }
     [SupplyParameterFromForm(FormName = "login")] private LoginInput? Input { get; set; }
+    [SupplyParameterFromForm(FormName = "passkey-login")] private PasskeyLoginInput? PasskeyLogin { get; set; }
+
+    private bool _passkeyFailed;
+
+    public sealed class PasskeyLoginInput
+    {
+        public string? Credential { get; set; }
+        public string? Zurueck { get; set; }
+    }
+
+    /// <summary>Вход по passkey: ответ браузера (navigator.credentials.get) проверяет Identity; ключ сам по себе — два фактора.</summary>
+    private async Task PasskeyLoginAsync()
+    {
+        if (PasskeyLogin?.Credential is not { Length: > 0 } credential) { _passkeyFailed = true; return; }
+        var result = await SignIn.PasskeySignInAsync(credential);
+        if (!result.Succeeded) { _passkeyFailed = true; return; }
+        Nav.NavigateTo(AccountSession.LocalReturn(PasskeyLogin.Zurueck) ?? $"/{Lang}/konto");
+    }
     [CascadingParameter] private HttpContext? HttpContext { get; set; }
 
     private bool _failed;
@@ -114,6 +149,7 @@
     {
         if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
         Input ??= new LoginInput();
+        PasskeyLogin ??= new PasskeyLoginInput();
     }
 
     private async Task SubmitAsync()

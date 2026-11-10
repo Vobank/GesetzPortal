@@ -28,6 +28,22 @@ public static class PackageEndpoints
             return Results.Redirect($"/{lang}/konto/fragen/{created.Id:N}#nachfrage");
         });
 
+        // Passkeys (D73): параметры для navigator.credentials.create / get — их запрашивает passkey.js (POST с защитой от
+        // подделки в заголовке), ответ браузера уходит обычной формой страницы
+        app.MapPost("/{lang}/konto-aktion/passkey-erstellen-optionen", (string lang, HttpContext context, CreditLedger ledger,
+                SignInManager<GesetzPortal.Infrastructure.Accounts.AccountUser> signIn) =>
+            GuardedJson(context, lang, options, async () =>
+            {
+                if (await AccountSession.CurrentAsync(context, ledger, context.RequestAborted) is not { Email: { } email } account)
+                    return Results.Unauthorized();
+                var json = await signIn.MakePasskeyCreationOptionsAsync(new PasskeyUserEntity { Id = account.Id.ToString(), Name = email, DisplayName = email });
+                return Results.Content(json, "application/json");
+            }));
+        app.MapPost("/{lang}/konto-aktion/passkey-anmelden-optionen", (string lang, HttpContext context,
+                SignInManager<GesetzPortal.Infrastructure.Accounts.AccountUser> signIn) =>
+            GuardedJson(context, lang, options, async () =>
+                Results.Content(await signIn.MakePasskeyRequestOptionsAsync(null), "application/json")));
+
         // «Выйти» — на этом устройстве (D73); «Выйти на всех устройствах» — отдельной кнопкой в «Безопасности»
         app.MapPost("/{lang}/konto-aktion/abmelden", (string lang, HttpContext context, SignInManager<GesetzPortal.Infrastructure.Accounts.AccountUser> signIn) =>
             Guarded(context, lang, options, async _ =>
@@ -121,6 +137,21 @@ public static class PackageEndpoints
     {
         context.Response.Headers.Location = location;
         return Results.StatusCode(StatusCodes.Status303SeeOther);
+    }
+
+    /// <summary>Запрос скрипта без формы (passkeys): пакеты включены, язык известен, защита от подделки — в заголовке.</summary>
+    private static async Task<IResult> GuardedJson(HttpContext context, string lang, PackageOptions options, Func<Task<IResult>> action)
+    {
+        if (!options.Enabled || !SupportedLanguages.IsSupported(lang)) return Results.NotFound();
+        try
+        {
+            await context.RequestServices.GetRequiredService<IAntiforgery>().ValidateRequestAsync(context);
+        }
+        catch (AntiforgeryValidationException)
+        {
+            return Results.BadRequest();
+        }
+        return await action();
     }
 
     /// <summary>Пакеты включены, язык известен, форма с защитой от подделки — тогда действие.</summary>
