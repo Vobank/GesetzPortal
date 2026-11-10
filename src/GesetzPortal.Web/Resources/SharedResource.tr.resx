@@ -579,4 +579,18 @@
   <data name="Acc_PasskeyFailed" xml:space="preserve"><value>Geçiş anahtarı çalışmadı. Tekrar deneyin veya şifrenizle giriş yapın.</value><comment>не проверено</comment></data>
   <data name="Acc_PasskeyLogin" xml:space="preserve"><value>Geçiş anahtarıyla giriş yap</value><comment>не проверено</comment></data>
   <data name="Acc_Or" xml:space="preserve"><value>veya</value><comment>не проверено</comment></data>
+  <data name="Acc_DataTitle" xml:space="preserve"><value>Verilerim</value><comment>не проверено</comment></data>
+  <data name="Acc_DataLede" xml:space="preserve"><value>Verilerinizi tek dosya olarak indirin veya hesabınızı silin (GDPR).</value><comment>не проверено</comment></data>
+  <data name="Acc_ExportTitle" xml:space="preserve"><value>Verilerimi indir</value><comment>не проверено</comment></data>
+  <data name="Acc_ExportText" xml:space="preserve"><value>Tek dosya (JSON): hesap bilgileri, giriş yöntemleri (gizli bilgiler olmadan), sorular ve yanıtlarla dosyalar, siparişler, makbuzlar ve bakiye hareketleri (GDPR md. 15, 20).</value><comment>не проверено</comment></data>
+  <data name="Acc_ExportButton" xml:space="preserve"><value>Dosyayı indir</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteTitle" xml:space="preserve"><value>Hesabı sil</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteText" xml:space="preserve"><value>Hemen silinir: e-posta adresi, şifre, geçiş anahtarları, iki adımlı giriş ve sorular ile yanıtları içeren tüm dosyalar. Ödeme makbuzları, adresiniz olmadan yasanın gerektirdiği süre saklanır (GDPR md. 17/3).</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteBalance" xml:space="preserve"><value>Dikkat: bakiyeniz {0} yanıt. Hesapla birlikte kaybolur ve geri getirilemez.</value><comment>не проверено</comment></data>
+  <data name="Acc_DeletePaid" xml:space="preserve"><value>Bunlardan ödenmiş ve kullanılmamış: {0}. Silme sırasında bunların ücreti otomatik olarak iade edilmez. Cayma süresi devam ederken lütfen önce sözleşmeden cayın (hesabınızdaki “Vertrag widerrufen”) – o zaman kullanılmayan kısım iade edilir.</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteConfirm" xml:space="preserve"><value>Silinsin mi? Bu geri alınamaz.</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteButton" xml:space="preserve"><value>Hesabı kalıcı olarak sil</value><comment>не проверено</comment></data>
+  <data name="Acc_DeletePasswordHint" xml:space="preserve"><value>Onaylamak için şifrenizi girin.</value><comment>не проверено</comment></data>
+  <data name="Acc_DataLink" xml:space="preserve"><value>Verilerim (GDPR): indir, hesabı sil</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmNeeded" xml:space="preserve"><value>Lütfen silmeyi kutuyu işaretleyerek onaylayın.</value><comment>не проверено</comment></data>
 </root>

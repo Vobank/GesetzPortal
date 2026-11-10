@@ -577,4 +577,18 @@
   <data name="Acc_PasskeyFailed" xml:space="preserve"><value>Не получилось с ключом доступа. Попробуйте ещё раз или войдите с паролем.</value></data>
   <data name="Acc_PasskeyLogin" xml:space="preserve"><value>Войти с ключом доступа</value></data>
   <data name="Acc_Or" xml:space="preserve"><value>или</value></data>
+  <data name="Acc_DataTitle" xml:space="preserve"><value>Мои данные</value></data>
+  <data name="Acc_DataLede" xml:space="preserve"><value>Скачать свои данные одним файлом или удалить аккаунт (DSGVO).</value></data>
+  <data name="Acc_ExportTitle" xml:space="preserve"><value>Скачать мои данные</value></data>
+  <data name="Acc_ExportText" xml:space="preserve"><value>Один файл (JSON): данные аккаунта, способы входа (без секретов), дела с вопросами и ответами, заказы, квитанции и движение остатка (Art. 15, 20 DSGVO).</value></data>
+  <data name="Acc_ExportButton" xml:space="preserve"><value>Скачать файл</value></data>
+  <data name="Acc_DeleteTitle" xml:space="preserve"><value>Удалить аккаунт</value></data>
+  <data name="Acc_DeleteText" xml:space="preserve"><value>Сразу удаляются: e-mail, пароль, ключи доступа, двухфакторный вход и все дела с вопросами и ответами. Квитанции об оплате остаются без вашего адреса столько, сколько требует закон (Art. 17 Abs. 3 DSGVO).</value></data>
+  <data name="Acc_DeleteBalance" xml:space="preserve"><value>Внимание: остаток консультаций — {0}. Он пропадёт вместе с аккаунтом, восстановить его будет нельзя.</value></data>
+  <data name="Acc_DeletePaid" xml:space="preserve"><value>Из них оплачено и не использовано: {0}. Деньги за них при удалении автоматически не возвращаются. Пока идёт срок отзыва договора, сначала отзовите договор (кнопка «Vertrag widerrufen» в аккаунте) — тогда неиспользованная часть оплаты вернётся.</value></data>
+  <data name="Acc_DeleteConfirm" xml:space="preserve"><value>Удалить? Это нельзя отменить.</value></data>
+  <data name="Acc_DeleteButton" xml:space="preserve"><value>Удалить аккаунт навсегда</value></data>
+  <data name="Acc_DeletePasswordHint" xml:space="preserve"><value>Для подтверждения введите пароль.</value></data>
+  <data name="Acc_DataLink" xml:space="preserve"><value>Мои данные (DSGVO): скачать, удалить аккаунт</value></data>
+  <data name="Acc_ConfirmNeeded" xml:space="preserve"><value>Подтвердите удаление галочкой.</value></data>
 </root>

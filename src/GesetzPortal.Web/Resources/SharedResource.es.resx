@@ -579,4 +579,18 @@
   <data name="Acc_PasskeyFailed" xml:space="preserve"><value>La clave de acceso no ha funcionado. Inténtelo de nuevo o inicie sesión con la contraseña.</value><comment>не проверено</comment></data>
   <data name="Acc_PasskeyLogin" xml:space="preserve"><value>Iniciar sesión con clave de acceso</value><comment>не проверено</comment></data>
   <data name="Acc_Or" xml:space="preserve"><value>o</value><comment>не проверено</comment></data>
+  <data name="Acc_DataTitle" xml:space="preserve"><value>Mis datos</value><comment>не проверено</comment></data>
+  <data name="Acc_DataLede" xml:space="preserve"><value>Descargue sus datos en un solo archivo o elimine la cuenta (RGPD).</value><comment>не проверено</comment></data>
+  <data name="Acc_ExportTitle" xml:space="preserve"><value>Descargar mis datos</value><comment>не проверено</comment></data>
+  <data name="Acc_ExportText" xml:space="preserve"><value>Un archivo (JSON): datos de la cuenta, formas de acceso (sin secretos), casos con preguntas y respuestas, pedidos, recibos y movimientos del saldo (art. 15, 20 RGPD).</value><comment>не проверено</comment></data>
+  <data name="Acc_ExportButton" xml:space="preserve"><value>Descargar archivo</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteTitle" xml:space="preserve"><value>Eliminar cuenta</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteText" xml:space="preserve"><value>Se eliminan de inmediato: correo electrónico, contraseña, claves de acceso, inicio en dos pasos y todos los casos con preguntas y respuestas. Los recibos de pago se conservan sin su dirección el tiempo que exige la ley (art. 17.3 RGPD).</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteBalance" xml:space="preserve"><value>Atención: su saldo es de {0} respuestas. Se perderá con la cuenta y no podrá recuperarse.</value><comment>не проверено</comment></data>
+  <data name="Acc_DeletePaid" xml:space="preserve"><value>De ellas, pagadas y sin usar: {0}. Su importe no se reembolsa automáticamente al eliminar la cuenta. Mientras dure el plazo de desistimiento, desista primero del contrato («Vertrag widerrufen» en su cuenta): así se reembolsará la parte no utilizada.</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteConfirm" xml:space="preserve"><value>¿Eliminar? No se puede deshacer.</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteButton" xml:space="preserve"><value>Eliminar la cuenta definitivamente</value><comment>не проверено</comment></data>
+  <data name="Acc_DeletePasswordHint" xml:space="preserve"><value>Para confirmar, introduzca su contraseña.</value><comment>не проверено</comment></data>
+  <data name="Acc_DataLink" xml:space="preserve"><value>Mis datos (RGPD): descargar, eliminar la cuenta</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmNeeded" xml:space="preserve"><value>Confirme la eliminación marcando la casilla.</value><comment>не проверено</comment></data>
 </root>

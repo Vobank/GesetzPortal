@@ -249,6 +249,19 @@ public sealed class CreditLedger(GesetzPortalDbContext db, PackageOffer offer, T
         return orders.Where(o => UnusedCredits(entries, o.Id) > 0 || o.WaiverAcceptedAt is null).ToList();
     }
 
+    /// <summary>
+    /// Оплаченные и ещё не использованные консультации (действующие оплаченные пакеты): их видно в предупреждении перед
+    /// удалением аккаунта (решение владельца 10.11.2026) — они пропадут вместе с аккаунтом.
+    /// </summary>
+    public async Task<int> PaidUnusedAsync(Guid accountId, CancellationToken ct)
+    {
+        var paid = await db.PackageOrders.AsNoTracking().Where(o => o.AccountId == accountId && o.Status == PackageOrderStatus.Paid)
+            .Select(o => o.Id).ToListAsync(ct);
+        if (paid.Count == 0) return 0;
+        var entries = await db.CreditEntries.AsNoTracking().Where(e => e.AccountId == accountId).OrderBy(e => e.Id).ToListAsync(ct);
+        return paid.Sum(id => UnusedCredits(entries, id));
+    }
+
     public Task<List<CreditEntry>> HistoryAsync(Guid accountId, CancellationToken ct) =>
         db.CreditEntries.AsNoTracking().Where(e => e.AccountId == accountId).OrderByDescending(e => e.Id).Take(200).ToListAsync(ct);
 

@@ -1,0 +1,142 @@
+@page "/{Lang}/konto/daten"
+@using GesetzPortal.Infrastructure.Accounts
+@using GesetzPortal.Infrastructure.Packages
+@using GesetzPortal.Web.Accounts
+@using GesetzPortal.Web.Mail
+@using GesetzPortal.Web.Packages
+@using Microsoft.AspNetCore.Identity
+@inject PackageOptions Options
+@inject PackageOffer Offer
+@inject CreditLedger Ledger
+@inject UserManager<AccountUser> Users
+@inject SignInManager<AccountUser> SignIn
+@inject MailOutbox Outbox
+@inject NavigationManager Nav
+@inject IStringLocalizer<SharedResource> T
+
+@* «Мои данные» (D73, DSGVO): скачать всё одним файлом (Art. 15, 20) и удалить аккаунт (Art. 17). Перед удалением —
+   ясное предупреждение об остатке консультаций и об оплаченных неиспользованных (решение владельца 10.11.2026; возврат
+   денег — вопрос юристу, E23). Подтверждение — галочка «Удалить? Это нельзя отменить.» и пароль (у аккаунта без пароля —
+   только галочка). После удаления — письмо «Аккаунт удалён» на прежний адрес. *@
+
+<PageTitle>@T["Acc_DataTitle"] – GesetzPortal</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow" />
+</HeadContent>
+
+<div class="page-narrow packages-page account-page">
+    <Trail UpHref="@($"/{Lang}/konto")" UpLabel="@Offer.Text(Lang, "accountTitle")"
+           Items="@([new TrailItem(T["NavHome"], $"/{Lang}"), new TrailItem(Offer.Text(Lang, "accountTitle"), $"/{Lang}/konto"), new TrailItem(T["Acc_DataTitle"])])" />
+    <StatusNote Items="@([Offer.Text(Lang, "draft")])" />
+    <header class="page-head">
+        <h1>@T["Acc_DataTitle"]</h1>
+        <p class="lede">@T["Acc_DataLede"]</p>
+    </header>
+
+    @if (_account is { } account)
+    {
+        <section class="account-section" aria-labelledby="export-title">
+            <h2 id="export-title">@T["Acc_ExportTitle"]</h2>
+            <p>@T["Acc_ExportText"]</p>
+            <form method="post" action="@($"/{Lang}/konto-aktion/daten-export")">
+                <AntiforgeryToken />
+                <button class="button-secondary" type="submit">@T["Acc_ExportButton"]</button>
+            </form>
+        </section>
+
+        <section id="loeschen" class="account-section account-delete" aria-labelledby="delete-title">
+            <h2 id="delete-title">@T["Acc_DeleteTitle"]</h2>
+            <p>@T["Acc_DeleteText"]</p>
+            @if (_balance > 0)
+            {
+                <div class="delete-warning" role="note">
+                    <p><strong>@T["Acc_DeleteBalance", _balance]</strong></p>
+                    @if (_paidUnused > 0)
+                    {
+                        <p>@T["Acc_DeletePaid", _paidUnused]</p>
+                    }
+                </div>
+            }
+            <form class="account-form" method="post" @formname="delete-account" @onsubmit="DeleteAsync">
+                <AntiforgeryToken />
+                @if (_error is not null || Fehler == "zuoft")
+                {
+                    <p class="form-error" role="alert" id="delete-error">@(_error ?? T["Acc_TooMany"])</p>
+                }
+                @if (_hasPassword)
+                {
+                    <p class="note">@T["Acc_DeletePasswordHint"]</p>
+                    <PasswordInput Id="delete-password" Name="Input.Password" Label="@T["Acc_Password"]"
+                                   Invalid="@_passwordError" ErrorId="delete-error" />
+                }
+                <label class="field-check">
+                    <input name="Input.Confirmed" type="checkbox" value="true" required />
+                    <span>@T["Acc_DeleteConfirm"]</span>
+                </label>
+                <button class="button-danger" type="submit">@T["Acc_DeleteButton"]</button>
+            </form>
+        </section>
+    }
+</div>
+
+@code {
+    [Parameter] public string Lang { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "fehler")] public string? Fehler { get; set; }
+    [SupplyParameterFromForm(FormName = "delete-account")] private DeleteInput? Input { get; set; }
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
+    private AccountUser? _account;
+    private bool _hasPassword;
+    private int _balance;
+    private int _paidUnused;
+    private string? _error;
+    private bool _passwordError;
+
+    public sealed class DeleteInput
+    {
+        public string? Password { get; set; }
+        public bool Confirmed { get; set; }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!Options.Enabled || !SupportedLanguages.IsSupported(Lang)) { Nav.NotFound(); return; }
+        Input ??= new DeleteInput();
+        _account = await AccountSession.CurrentAsync(HttpContext, Ledger, CancellationToken.None);
+        if (_account is null)
+        {
+            Nav.NavigateTo($"/{Lang}/konto/anmelden?zurueck={Uri.EscapeDataString($"/{Lang}/konto/daten")}");
+            return;
+        }
+        _hasPassword = _account.PasswordHash is not null;
+        _balance = await Ledger.BalanceAsync(_account.Id, CancellationToken.None);
+        _paidUnused = await Ledger.PaidUnusedAsync(_account.Id, CancellationToken.None);
+    }
+
+    private async Task DeleteAsync()
+    {
+        if (Input is null || _account is null || await Users.FindByIdAsync(_account.Id.ToString()) is not { Email: { } email } user) return;
+        if (!Input.Confirmed)
+        {
+            _error = T["Acc_ConfirmNeeded"];
+            return;
+        }
+        if (await Users.HasPasswordAsync(user) && !await Users.CheckPasswordAsync(user, Input.Password ?? ""))
+        {
+            await Users.AccessFailedAsync(user);
+            if (await Users.IsLockedOutAsync(user))
+            {
+                await SignIn.SignOutAsync();
+                Nav.NavigateTo($"/{Lang}/konto/anmelden");
+                return;
+            }
+            (_error, _passwordError) = (T["Acc_WrongCurrentPassword"], true);
+            return;
+        }
+        var language = user.Language;
+        await Ledger.DeleteAccountAsync(user.Id, CancellationToken.None);
+        await SignIn.SignOutAsync();
+        await Outbox.SendAsync(email, AccountMails.AccountDeleted, AccountMails.Deleted(language, DateTimeOffset.UtcNow));
+        Nav.NavigateTo($"/{Lang}/konto/anmelden?geloescht=1");
+    }
+}

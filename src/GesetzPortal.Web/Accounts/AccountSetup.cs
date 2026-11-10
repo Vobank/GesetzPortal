@@ -101,5 +101,6 @@ public static class AccountSetup
         services.AddSingleton<MailThrottle>();
         services.AddTransient<AccountMailer>();
         services.AddTransient<EmailChanges>();
+        services.AddTransient<AccountDataExport>();
     }
 }

@@ -579,4 +579,18 @@
   <data name="Acc_PasskeyFailed" xml:space="preserve"><value>Pristupni ključ nije uspio. Pokušajte ponovno ili se prijavite lozinkom.</value><comment>не проверено</comment></data>
   <data name="Acc_PasskeyLogin" xml:space="preserve"><value>Prijava pristupnim ključem</value><comment>не проверено</comment></data>
   <data name="Acc_Or" xml:space="preserve"><value>ili</value><comment>не проверено</comment></data>
+  <data name="Acc_DataTitle" xml:space="preserve"><value>Moji podaci</value><comment>не проверено</comment></data>
+  <data name="Acc_DataLede" xml:space="preserve"><value>Preuzmite svoje podatke kao jednu datoteku ili izbrišite račun (GDPR).</value><comment>не проверено</comment></data>
+  <data name="Acc_ExportTitle" xml:space="preserve"><value>Preuzmi moje podatke</value><comment>не проверено</comment></data>
+  <data name="Acc_ExportText" xml:space="preserve"><value>Jedna datoteka (JSON): podaci računa, načini prijave (bez tajni), predmeti s pitanjima i odgovorima, narudžbe, potvrde i promjene stanja (čl. 15, 20 GDPR).</value><comment>не проверено</comment></data>
+  <data name="Acc_ExportButton" xml:space="preserve"><value>Preuzmi datoteku</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteTitle" xml:space="preserve"><value>Izbriši račun</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteText" xml:space="preserve"><value>Odmah se brišu: adresa e-pošte, lozinka, pristupni ključevi, prijava u dva koraka i svi predmeti s pitanjima i odgovorima. Potvrde o plaćanju čuvaju se bez vaše adrese onoliko dugo koliko zakon zahtijeva (čl. 17. st. 3. GDPR).</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteBalance" xml:space="preserve"><value>Pažnja: stanje iznosi {0} odgovora. Nestat će s računom i neće se moći vratiti.</value><comment>не проверено</comment></data>
+  <data name="Acc_DeletePaid" xml:space="preserve"><value>Od toga plaćeno i neiskorišteno: {0}. Novac za njih ne vraća se automatski pri brisanju. Dok traje rok za raskid, najprije raskinite ugovor („Vertrag widerrufen” na računu) – tada će se vratiti neiskorišteni dio.</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteConfirm" xml:space="preserve"><value>Izbrisati? To se ne može poništiti.</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteButton" xml:space="preserve"><value>Trajno izbriši račun</value><comment>не проверено</comment></data>
+  <data name="Acc_DeletePasswordHint" xml:space="preserve"><value>Za potvrdu unesite lozinku.</value><comment>не проверено</comment></data>
+  <data name="Acc_DataLink" xml:space="preserve"><value>Moji podaci (GDPR): preuzmi, izbriši račun</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmNeeded" xml:space="preserve"><value>Potvrdite brisanje kvačicom.</value><comment>не проверено</comment></data>
 </root>

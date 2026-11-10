@@ -579,4 +579,18 @@
   <data name="Acc_PasskeyFailed" xml:space="preserve"><value>La passkey non ha funzionato. Riprovi o acceda con la password.</value><comment>не проверено</comment></data>
   <data name="Acc_PasskeyLogin" xml:space="preserve"><value>Accedi con una passkey</value><comment>не проверено</comment></data>
   <data name="Acc_Or" xml:space="preserve"><value>oppure</value><comment>не проверено</comment></data>
+  <data name="Acc_DataTitle" xml:space="preserve"><value>I miei dati</value><comment>не проверено</comment></data>
+  <data name="Acc_DataLede" xml:space="preserve"><value>Scarichi i suoi dati in un unico file o elimini l’account (GDPR).</value><comment>не проверено</comment></data>
+  <data name="Acc_ExportTitle" xml:space="preserve"><value>Scarica i miei dati</value><comment>не проверено</comment></data>
+  <data name="Acc_ExportText" xml:space="preserve"><value>Un file (JSON): dati dell’account, modalità di accesso (senza segreti), pratiche con domande e risposte, ordini, ricevute e movimenti del saldo (art. 15, 20 GDPR).</value><comment>не проверено</comment></data>
+  <data name="Acc_ExportButton" xml:space="preserve"><value>Scarica il file</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteTitle" xml:space="preserve"><value>Elimina account</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteText" xml:space="preserve"><value>Vengono eliminati subito: indirizzo e-mail, password, passkey, accesso a due fattori e tutte le pratiche con domande e risposte. Le ricevute di pagamento restano senza il suo indirizzo per il tempo previsto dalla legge (art. 17, par. 3 GDPR).</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteBalance" xml:space="preserve"><value>Attenzione: il saldo è di {0} risposte. Andrà perso con l’account e non potrà essere ripristinato.</value><comment>не проверено</comment></data>
+  <data name="Acc_DeletePaid" xml:space="preserve"><value>Di cui pagate e non usate: {0}. Il denaro per queste non viene rimborsato automaticamente con l’eliminazione. Finché è aperto il termine di recesso, receda prima dal contratto («Vertrag widerrufen» nell’account): allora la parte non usata verrà rimborsata.</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteConfirm" xml:space="preserve"><value>Eliminare? Non si può annullare.</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteButton" xml:space="preserve"><value>Elimina l’account definitivamente</value><comment>не проверено</comment></data>
+  <data name="Acc_DeletePasswordHint" xml:space="preserve"><value>Per confermare inserisca la password.</value><comment>не проверено</comment></data>
+  <data name="Acc_DataLink" xml:space="preserve"><value>I miei dati (GDPR): scarica, elimina l’account</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmNeeded" xml:space="preserve"><value>Confermi l’eliminazione con la spunta.</value><comment>не проверено</comment></data>
 </root>

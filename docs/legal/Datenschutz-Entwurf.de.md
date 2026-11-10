@@ -95,6 +95,26 @@ automatisch übersetzt. Dabei werden **keine Daten der Besucher** übermittelt.
 - [Rechtsgrundlage, Drittlandübermittlung, ggf. Einwilligung, Datenschutz-Folgenabschätzung – Anwalt]
 - [Zahlung: Anbieter, Daten – erst bei kostenpflichtigen Paketen]
 
+## 8a. Konto (nur wenn eingeschaltet – derzeit ausgeschaltet; Ergänzung 10.11.2026)
+
+- **Registrierung** mit E-Mail-Adresse und Passwort; die Adresse bestätigen Sie über einen Link per E-Mail (Double-Opt-in).
+  Nicht bestätigte Registrierungen werden nach **7 Tagen** gelöscht.
+- **Gespeichert:** E-Mail-Adresse, Datum der Registrierung, Sprache, Passwort **nur als Hash** (ASP.NET Core Identity),
+  ein technischer Sicherheitsstempel, Zähler fehlgeschlagener Anmeldungen und ggf. Ende einer vorübergehenden Sperre.
+  Freiwillig: Zwei-Faktor-Anmeldung (Schlüssel für die Authenticator-App, Wiederherstellungscodes nur als Hash) und Passkeys
+  (öffentlicher Schlüssel, Name, Datum – der geheime Schlüssel bleibt auf Ihrem Gerät). **Nicht** gespeichert: Name,
+  Telefonnummer, Anschrift, Protokoll der Anmeldungen.
+- **Änderung der E-Mail-Adresse:** Die bisherige Adresse speichern wir **7 Tage**, damit Sie die Änderung über den Link
+  „Das war ich nicht“ rückgängig machen können; danach wird sie gelöscht.
+- **E-Mails:** nur Service-E-Mails zum Konto (Bestätigung, Passwort, Sicherheitshinweise, Widerruf) – kein Newsletter.
+  Versand über [E-Mail-Dienst – noch nicht ausgewählt].
+- **Cookies:** Anmelde-Cookie (bis zum Schließen des Browsers oder 30 Tage mit „Angemeldet bleiben“); bei
+  Zwei-Faktor-Anmeldung auf Wunsch „Gerät merken“ für 30 Tage. Technisch notwendig.
+- **Schutz:** Begrenzung der Versuche je Verbindung (die IP-Adresse dient nur als Zähler im Arbeitsspeicher, wird nicht
+  gespeichert) und je E-Mail-Adresse (nur ein Prüfwert im Arbeitsspeicher, eine Stunde).
+- **Rechtsgrundlage:** Art. 6 Abs. 1 lit. b DSGVO [Anwalt prüfen, E22].
+- **Ihre Daten herunterladen und das Konto löschen** können Sie selbst unter „Mein Konto → Meine Daten“ (Art. 15, 17, 20 DSGVO).
+
 ## 9. Ihre Rechte
 
 **Löschung und Datensicherungen.** Was Sie gelöscht haben (Konto, Fall mit Fragen) oder was nach Fristablauf gelöscht wurde, ist sofort von der Website entfernt. In den verschlüsselten Sicherungen der Datenbank bleibt es noch **höchstens 35 Tage**: Die Sicherung auf dem Server wird 8 Tage aufbewahrt, die Sicherung außerhalb des Servers als 7 tägliche und 4 wöchentliche Stände (der älteste bis zu 35 Tage); danach werden sie automatisch gelöscht. Aus Sicherungen stellen wir nur die ganze Website nach einem Ausfall wieder her, keine einzelnen Daten.

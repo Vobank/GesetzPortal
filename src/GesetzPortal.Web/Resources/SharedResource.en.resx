@@ -577,4 +577,18 @@
   <data name="Acc_PasskeyFailed" xml:space="preserve"><value>The passkey did not work. Try again or sign in with your password.</value><comment>не проверено</comment></data>
   <data name="Acc_PasskeyLogin" xml:space="preserve"><value>Sign in with a passkey</value><comment>не проверено</comment></data>
   <data name="Acc_Or" xml:space="preserve"><value>or</value><comment>не проверено</comment></data>
+  <data name="Acc_DataTitle" xml:space="preserve"><value>My data</value><comment>не проверено</comment></data>
+  <data name="Acc_DataLede" xml:space="preserve"><value>Download your data as one file or delete your account (GDPR).</value><comment>не проверено</comment></data>
+  <data name="Acc_ExportTitle" xml:space="preserve"><value>Download my data</value><comment>не проверено</comment></data>
+  <data name="Acc_ExportText" xml:space="preserve"><value>One file (JSON): account details, sign-in methods (without secrets), cases with questions and answers, orders, receipts and balance history (Art. 15, 20 GDPR).</value><comment>не проверено</comment></data>
+  <data name="Acc_ExportButton" xml:space="preserve"><value>Download file</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteTitle" xml:space="preserve"><value>Delete account</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteText" xml:space="preserve"><value>Deleted immediately: email address, password, passkeys, two-factor sign-in and all cases with questions and answers. Payment receipts are kept without your address for as long as the law requires (Art. 17(3) GDPR).</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteBalance" xml:space="preserve"><value>Note: your balance is {0} answers. It will be lost with the account and cannot be restored.</value><comment>не проверено</comment></data>
+  <data name="Acc_DeletePaid" xml:space="preserve"><value>Of these, paid and unused: {0}. The money for them is not refunded automatically on deletion. While the withdrawal period is running, please withdraw from the contract first (“Vertrag widerrufen” in your account) – then the unused part will be refunded.</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteConfirm" xml:space="preserve"><value>Delete? This cannot be undone.</value><comment>не проверено</comment></data>
+  <data name="Acc_DeleteButton" xml:space="preserve"><value>Delete account permanently</value><comment>не проверено</comment></data>
+  <data name="Acc_DeletePasswordHint" xml:space="preserve"><value>Enter your password to confirm.</value><comment>не проверено</comment></data>
+  <data name="Acc_DataLink" xml:space="preserve"><value>My data (GDPR): download, delete account</value><comment>не проверено</comment></data>
+  <data name="Acc_ConfirmNeeded" xml:space="preserve"><value>Please tick the box to confirm deletion.</value><comment>не проверено</comment></data>
 </root>

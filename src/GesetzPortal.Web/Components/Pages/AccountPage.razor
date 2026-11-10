@@ -119,6 +119,8 @@
                     <dd>@account.Email · <a href="@($"/{Lang}/konto/email")">@T["Acc_ChangeEmail"]</a></dd>
                     <dt>@T["Acc_SecurityTitle"]</dt>
                     <dd><a href="@($"/{Lang}/konto/sicherheit")">@T["Acc_SecurityLede"]</a></dd>
+                    <dt>@T["Acc_DataTitle"]</dt>
+                    <dd><a href="@($"/{Lang}/konto/daten")">@T["Acc_DataLink"]</a></dd>
                 </dl>
                 <p class="note">@T["Acc_RegisteredSince", SiteLanguage.BerlinDate(account.CreatedAt)]</p>
                 <form class="account-form account-language" method="post" @formname="language" @onsubmit="SaveLanguageAsync">
@@ -141,15 +143,6 @@
                 <button class="button-secondary" type="submit">@X("logout")</button>
             </form>
 
-            <section id="loeschen" class="account-delete">
-                <h2>@X("deleteTitle")</h2>
-                <p>@X("deleteLead")</p>
-                <form method="post" action="@($"/{Lang}/konto-aktion/loeschen")">
-                    <AntiforgeryToken />
-                    <label class="checkbox"><input type="checkbox" name="bestaetigt" value="1" required /> @X("deleteConfirm")</label>
-                    <button class="button-secondary" type="submit">@X("deleteButton")</button>
-                </form>
-            </section>
         </div>
     }
 </div>

@@ -1,4 +1,4 @@
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 using GesetzPortal.Infrastructure.Packages;
 using Microsoft.Playwright;
 
@@ -14,6 +14,16 @@ namespace GesetzPortal.Tests.E2E;
 public class PackagesE2ETests(SiteFixture site)
 {
     private string Url(string path) => site.BaseUrl + path;
+
+    private static async Task ShotAsync(IPage page, string name)
+    {
+        // GESETZPORTAL_SHOTS=<папка> — снимки для владельца
+        if (Environment.GetEnvironmentVariable("GESETZPORTAL_SHOTS") is { Length: > 0 } dir)
+        {
+            Directory.CreateDirectory(dir);
+            await page.ScreenshotAsync(new() { Path = Path.Combine(dir, name + ".png"), FullPage = true });
+        }
+    }
 
     private static async Task AssertNoHorizontalScrollAsync(IPage page)
     {
@@ -77,6 +87,18 @@ public class PackagesE2ETests(SiteFixture site)
             await Assertions.Expect(page.Locator(".receipt")).ToContainTextAsync("[Anschrift]");
             await page.GoBackAsync();
 
+            // «Мои данные» (D73): перед удалением видно, что оплаченные ответы пропадут; файл с данными — с заказом и квитанцией
+            await page.GotoAsync(Url("/ru/konto/daten"));
+            await Assertions.Expect(page.Locator(".delete-warning")).ToContainTextAsync($"Из них оплачено и не использовано: {package.Credits}");
+            await ShotAsync(page, "ru-360-moi-dannye");
+            var download = await page.RunAndWaitForDownloadAsync(() => page.ClickAsync("form[action$='/konto-aktion/daten-export'] button"));
+            Assert.Matches("^gesetzportal-daten-\\d{4}-\\d{2}-\\d{2}\\.json$", download.SuggestedFilename);
+            var exported = await File.ReadAllTextAsync((await download.PathAsync())!);
+            Assert.Contains(email, exported);
+            Assert.Contains("\"receiptNumber\"", exported);
+            Assert.DoesNotContain("PasswordHash", exported);
+            await page.GotoAsync(Url("/ru/konto"));
+
             // «Vertrag widerrufen» → имя → «Widerruf bestätigen» → подтверждение получения письмом
             await page.ClickAsync(".account-withdraw a");
             await page.FillAsync("#name", "Erika Muster");
@@ -87,10 +109,13 @@ public class PackagesE2ETests(SiteFixture site)
             await Assertions.Expect(page.Locator(".account-balance strong")).ToHaveTextAsync(offer.FreeCreditsOnSignup.ToString());
             await Assertions.Expect(page.Locator(".account-withdraw")).ToHaveCountAsync(0);
 
-            // Удаление аккаунта
-            await page.CheckAsync("input[name=bestaetigt]");
-            await page.ClickAsync("#loeschen button");
+            // Удаление аккаунта — на «Мои данные»: пароль и «Удалить? Это нельзя отменить.»; письмо «Аккаунт удалён»
+            await page.GotoAsync(Url("/ru/konto/daten"));
+            await page.FillAsync("#delete-password", SiteFixture.TestPassword);
+            await page.CheckAsync("input[name='Input.Confirmed']");
+            await page.ClickAsync("#loeschen button[type=submit]");
             await page.WaitForURLAsync(new Regex("/ru/konto/anmelden\\?geloescht=1"));
+            await site.Mail.WaitForAsync(email, GesetzPortal.Web.Mail.AccountMails.AccountDeleted);
             await page.GotoAsync(Url("/ru/konto"));
             await page.WaitForURLAsync(new Regex("/ru/konto/anmelden"));
         }

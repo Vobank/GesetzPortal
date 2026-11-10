@@ -2614,3 +2614,12 @@ input[type="text"], input[type="email"], input[type="search"]:not(.field-group i
 .passkey-login__or { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--ink-faint); }
 .passkey-login__or::before, .passkey-login__or::after { content: ""; flex: 1; border-block-start: 1px solid var(--rule); }
 .passkey-login__button { justify-self: stretch; }
+
+/* ---------- «Мои данные»: удаление аккаунта (D73) ---------- */
+.delete-warning { margin-block: var(--space-3); padding: var(--space-3) var(--space-4); color: var(--ink); background: var(--deadline-soft);
+    border: 1px solid var(--deadline); border-radius: var(--radius-lg); max-width: var(--measure); }
+.delete-warning p { margin: 0 0 var(--space-2); }
+.delete-warning p:last-child { margin-block-end: 0; }
+.button-danger { justify-self: start; min-height: var(--tap); padding: var(--space-2) var(--space-4); font: inherit; font-weight: 600;
+    color: var(--on-accent); background: var(--danger); border: 1px solid var(--danger); border-radius: var(--radius); cursor: pointer; }
+.button-danger:hover { filter: brightness(0.92); }

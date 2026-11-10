@@ -577,4 +577,18 @@
   <data name="Acc_PasskeyFailed" xml:space="preserve"><value>Mit dem Passkey hat es nicht geklappt. Versuchen Sie es erneut oder melden Sie sich mit dem Passwort an.</value></data>
   <data name="Acc_PasskeyLogin" xml:space="preserve"><value>Mit Passkey anmelden</value></data>
   <data name="Acc_Or" xml:space="preserve"><value>oder</value></data>
+  <data name="Acc_DataTitle" xml:space="preserve"><value>Meine Daten</value></data>
+  <data name="Acc_DataLede" xml:space="preserve"><value>Ihre Daten als eine Datei herunterladen oder das Konto löschen (DSGVO).</value></data>
+  <data name="Acc_ExportTitle" xml:space="preserve"><value>Meine Daten herunterladen</value></data>
+  <data name="Acc_ExportText" xml:space="preserve"><value>Eine Datei (JSON): Kontodaten, Anmeldewege (ohne Geheimnisse), Fälle mit Fragen und Auskünften, Bestellungen, Belege und Kontobewegungen (Art. 15, 20 DSGVO).</value></data>
+  <data name="Acc_ExportButton" xml:space="preserve"><value>Datei herunterladen</value></data>
+  <data name="Acc_DeleteTitle" xml:space="preserve"><value>Konto löschen</value></data>
+  <data name="Acc_DeleteText" xml:space="preserve"><value>Sofort gelöscht werden: E-Mail-Adresse, Passwort, Passkeys, Zwei-Faktor-Anmeldung und alle Fälle mit Fragen und Auskünften. Zahlungsbelege bleiben ohne Ihre Adresse so lange gespeichert, wie es gesetzlich vorgeschrieben ist (Art. 17 Abs. 3 DSGVO).</value></data>
+  <data name="Acc_DeleteBalance" xml:space="preserve"><value>Achtung: Ihr Guthaben beträgt {0} Auskünfte. Es verfällt mit dem Konto und kann nicht wiederhergestellt werden.</value></data>
+  <data name="Acc_DeletePaid" xml:space="preserve"><value>Davon bezahlt und nicht genutzt: {0}. Das Geld dafür wird beim Löschen nicht automatisch erstattet. Solange die Widerrufsfrist läuft, widerrufen Sie bitte zuerst den Vertrag („Vertrag widerrufen“ in Ihrem Konto) – dann wird der nicht genutzte Teil erstattet.</value></data>
+  <data name="Acc_DeleteConfirm" xml:space="preserve"><value>Löschen? Das kann nicht rückgängig gemacht werden.</value></data>
+  <data name="Acc_DeleteButton" xml:space="preserve"><value>Konto endgültig löschen</value></data>
+  <data name="Acc_DeletePasswordHint" xml:space="preserve"><value>Zur Bestätigung geben Sie Ihr Passwort ein.</value></data>
+  <data name="Acc_DataLink" xml:space="preserve"><value>Meine Daten (DSGVO): herunterladen, Konto löschen</value></data>
+  <data name="Acc_ConfirmNeeded" xml:space="preserve"><value>Bitte bestätigen Sie das Löschen mit dem Häkchen.</value></data>
 </root>

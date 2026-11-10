@@ -517,6 +517,21 @@ Häkchen) stehen in einer Datei und lassen sich nach Ihrer Prüfung ohne Program
   KI (Frage zur Mietminderung) als Beispiel, gekennzeichnet als „echte Auskunft, redaktionell nicht geprüft“. Ist das als
   Werbung zulässig (UWG, Irreführung; RDG — wirkt es wie Rechtsberatung)? Muss die Kennzeichnung anders lauten?
 
+- E22. **Konto mit Passwort, Passkeys und Zwei-Faktor-Anmeldung** (Ergänzung 10.11.2026; ersetzt die Anmeldung per Link aus
+  E4): Registrierung mit E-Mail und Passwort, Bestätigung per Link (Double-Opt-in); gespeichert werden E-Mail, Datum,
+  Sprache, Passwort-Hash, Sicherheitsstempel, Fehlversuche/Sperre, freiwillig Schlüssel der Authenticator-App,
+  Wiederherstellungscodes (Hash) und Passkeys (öffentlicher Schlüssel). Nicht bestätigte Registrierungen werden nach 7 Tagen
+  gelöscht; nach einer Änderung der E-Mail-Adresse bleibt die bisherige Adresse 7 Tage gespeichert (Link „Das war ich
+  nicht“ in der Benachrichtigung an die alte Adresse). Datenexport als JSON und Löschen selbst unter „Meine Daten“.
+  Fragen: Ist Art. 6 Abs. 1 lit. b DSGVO die richtige Rechtsgrundlage? Sind die Fristen (7 Tage) in Ordnung? Muss die
+  Datenschutzerklärung (Entwurf, Abschnitt 8a) ergänzt werden?
+- E23. **Konto löschen mit bezahltem, nicht genutztem Guthaben** (Ergänzung 10.11.2026, Wunsch des Betreibers): Beim Löschen
+  verfällt das Guthaben. Vor dem Löschen zeigen wir deutlich: Guthaben X Auskünfte, davon bezahlt und nicht genutzt Y; „Das
+  Geld dafür wird beim Löschen nicht automatisch erstattet. Solange die Widerrufsfrist läuft, widerrufen Sie bitte zuerst
+  den Vertrag – dann wird der nicht genutzte Teil erstattet.“ Fragen: Müssen wir nach Ablauf der Widerrufsfrist beim
+  Löschen das nicht genutzte Guthaben erstatten (z. B. § 812 BGB, AGB-Kontrolle einer Verfallklausel)? Reicht der Hinweis,
+  oder brauchen wir eine Regel in den AGB (Entwurf § …) bzw. eine Erstattung auf Antrag?
+
 Steuerliche Fragen (Gewerbe, Umsatzsteuer/OSS, Kleinunternehmer) gehen an eine Steuerberaterin / einen Steuerberater:
 `Fragen-Steuerberater.md`.
 

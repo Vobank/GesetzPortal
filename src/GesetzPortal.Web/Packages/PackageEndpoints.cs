@@ -99,15 +99,17 @@ public static class PackageEndpoints
                 return SeeOther(context, $"/{lang}/konto/widerruf/{id:N}");
             }));
 
-        app.MapPost("/{lang}/konto-aktion/loeschen", (string lang, HttpContext context, CreditLedger ledger,
-            SignInManager<GesetzPortal.Infrastructure.Accounts.AccountUser> signIn) =>
-            Guarded(context, lang, options, async form =>
+        // «Скачать мои данные» (D73; Art. 15, 20 DSGVO) — один файл JSON; POST с защитой от подделки
+        app.MapPost("/{lang}/konto-aktion/daten-export", (string lang, HttpContext context, CreditLedger ledger,
+                UserManager<GesetzPortal.Infrastructure.Accounts.AccountUser> users, GesetzPortal.Web.Accounts.AccountDataExport export) =>
+            Guarded(context, lang, options, async _ =>
             {
-                if (await AccountSession.CurrentAsync(context, ledger, context.RequestAborted) is not { Id: var id }) return SeeOther(context, $"/{lang}/konto/anmelden");
-                if (form["bestaetigt"] != "1") return SeeOther(context, $"/{lang}/konto?fehler=loeschen#loeschen");
-                await ledger.DeleteAccountAsync(id, context.RequestAborted);
-                await signIn.SignOutAsync();
-                return SeeOther(context, $"/{lang}/konto/anmelden?geloescht=1");
+                if (await AccountSession.CurrentAsync(context, ledger, context.RequestAborted) is not { } account
+                    || await users.FindByIdAsync(account.Id.ToString()) is not { } user)
+                    return SeeOther(context, $"/{lang}/konto/anmelden");
+                var file = await export.CreateAsync(user, context.RequestAborted);
+                context.Response.Headers.CacheControl = "no-store";
+                return Results.File(file, "application/json", $"gesetzportal-daten-{DateTime.UtcNow:yyyy-MM-dd}.json");
             }));
 
         // Удалить «дело» (Q28): после подтверждения на странице «Удалить? Это нельзя отменить.» — сразу и целиком
