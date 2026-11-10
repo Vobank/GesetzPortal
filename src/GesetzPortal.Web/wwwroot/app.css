@@ -2445,7 +2445,7 @@ details.package-withdrawal summary::-webkit-details-marker { display: none; }
 details.package-withdrawal[open] .package-withdrawal__more { display: none; }
 details.package-withdrawal p { margin: var(--space-2) 0 0; }
 .package-withdrawal { border-block-start: 1px solid var(--rule); margin-block: var(--space-5); padding-block-start: var(--space-3); }
-.package-withdrawal h2, .account-delete h2 { font-size: 1rem; }
+.package-withdrawal h2 { font-size: 1rem; }
 .package-withdrawal p { color: var(--ink-soft); font-size: 0.9375rem; }
 
 .package-form { display: grid; gap: var(--space-2); margin-block: var(--space-4); max-width: 34rem; }
@@ -2482,8 +2482,6 @@ details.package-withdrawal p { margin: var(--space-2) 0 0; }
     border-block-end: 1px solid var(--rule);
 }
 .account-list a { display: inline-flex; align-items: center; min-height: var(--tap); }
-.account-delete { border-block-start: 1px solid var(--rule); margin-block-start: var(--space-6); padding-block-start: var(--space-3); }
-.account-delete p { color: var(--ink-soft); }
 .packages-page form { margin-block: var(--space-3); }
 
 .receipt__test {
