@@ -20,7 +20,7 @@ jobs:
       CATALOG: src/GesetzPortal.Infrastructure/Learning/einbuergerungstest.json
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Скачать PDF и сравнить
         id: pdf
         run: |
