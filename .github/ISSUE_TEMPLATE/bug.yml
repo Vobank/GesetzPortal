@@ -1,0 +1,20 @@
+name: Something is wrong
+description: A wrong or missing provision, a search that misses, a broken page, a bad translation
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: For a law, name the provision (for example "§ 573 BGB") and what differs from gesetze-im-internet.de.
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where and how?
+      description: The page or the search words, the language, and your device or browser if it looks broken.
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?

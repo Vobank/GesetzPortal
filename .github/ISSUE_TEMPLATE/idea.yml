@@ -1,0 +1,16 @@
+name: Idea
+description: Something the rebuilt GesetzPortal should do or do better
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should it do, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it matter?
+      description: A real situation where you missed it helps most.
