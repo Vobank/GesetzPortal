@@ -329,6 +329,12 @@
   после последней выгрузки, до этого есть только в базе сервера. **[долг: при запуске сервера — выгрузка раз в неделю в
   резервную копию сервера]**
 
+- **Уязвимости ASP.NET Core Identity 10.0.0–10.0.15 (19.12.2026):** GHSA-47j5-f64q-w7xc (средняя) и GHSA-fq9x-gv3c-8fxr
+  (высокая); сборка в GitHub Actions с `-warnaserror` падала с 15.12. Пакет `Microsoft.AspNetCore.Identity.EntityFrameworkCore`
+  поднят до 10.0.16 (вместе с ним `Microsoft.Extensions.Identity.Core`). Те же уязвимости — в самой среде выполнения ASP.NET
+  Core 10.0.0–10.0.15: **на сервере пересобрать образы** (`mcr.microsoft.com/dotnet/aspnet:10.0` подтянет 10.0.16) при
+  следующем обновлении — только с «да» владельца (план обновления). Аккаунты на сервере выключены. **[не проверено]** у себя:
+  в облаке нет .NET SDK, сборку и тесты проверил GitHub Actions.
 - Пароль БД `dev_password_change_me` лежит в `docker-compose.yml` и `appsettings.Development.json`
   (только для разработки). Для продакшена нужны user-secrets / переменные окружения. **[долг]**
 - Часовой пояс «Europe/Berlin» по IANA-имени: на Windows работает через ICU (Windows 10 1903+).
